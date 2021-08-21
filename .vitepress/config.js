@@ -1,0 +1,64 @@
+const pkg = require('../package.json');
+const commentsDoc = require('../create');
+module.exports = {
+  title: 'Meri UI',
+  lang: 'zh-CN',
+  description: '下一代前端开发与构建工具',
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+  themeConfig: {
+    repo: pkg.repository,
+    logo: '/logo.svg',
+    docsBranch: 'main',
+    lastUpdated:true,
+    prevLinks: false,
+    nextLinks:false,
+    algolia: {
+      apiKey: 'b573aa848fd57fb47d693b531297403c',
+      indexName: 'vitejs',
+      searchParameters: {
+        facetFilters: ['tags:cn']
+      }
+    },
+    // carbonAds: {
+    //   carbon: 'CEBIEK3N',
+    //   placement: 'vitejsdev'
+    // },
+
+    nav: [
+      { text: '指引', link: '/guide/' , activeMatch: '^/guide/'},
+      { text: '组件', link: '/packages/button/', activeMatch: '^/packages/' },
+      {
+        text: '相关链接',
+        items: [
+          {
+            text: 'Twitter',
+            link: 'https://twitter.com/vite_js'
+          },
+          {
+            text: 'Discord Chat',
+            link: 'https://chat.vitejs.dev'
+          },
+          {
+            text: 'Awesome Vite',
+            link: 'https://github.com/vitejs/awesome-vite'
+          },
+          {
+            text: 'Dev.to 社区',
+            link: 'https://dev.to/t/vite'
+          },
+          {
+            text: 'Rollup 插件兼容',
+            link: 'https://vite-rollup-plugins.patak.dev/'
+          },
+          {
+            text: '更新日志',
+            link: 'https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md'
+          }
+        ]
+      }
+    ],
+    sidebar: {
+      '/packages/': commentsDoc,
+    }
+  },
+}
