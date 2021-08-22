@@ -1,10 +1,10 @@
 ---
 index: 0
-text: Alert
+text: 头像 Avatar
 sidebarDepth: 2
 ---
 
-# Button按钮
+# 头像 Avatar
 
 ## 引入啊啊
 666

@@ -1,0 +1,1 @@
+export { default as MAvatar } from './src/Avatar'

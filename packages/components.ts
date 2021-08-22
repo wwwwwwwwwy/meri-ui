@@ -1,2 +1,2 @@
-export * from './aaa'
+export * from './avatar'
 export * from './button'

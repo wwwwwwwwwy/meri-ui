@@ -1,1 +1,0 @@
-export { default as MAAA } from './src/Button'
