@@ -19,5 +19,5 @@ Vue.use(Button);
 ### 基础用法
 
 <section>
-
+<m-button></m-button>
 </section>

@@ -12,6 +12,7 @@
         "jsxFragmentFactory": "Fragment",
         "moduleResolution": "Node",
         "declaration": true,
+        "suppressImplicitAnyIndexErrors": true,
         "forceConsistentCasingInFileNames": true,
         "composite": true,
         "lib": [

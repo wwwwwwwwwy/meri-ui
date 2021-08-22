@@ -2,15 +2,27 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-20 16:37:26
+ * @LastEditTime: 2021-08-22 16:53:10
  * @Description: 
  */
-import { defineComponent, h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 const Button = defineComponent({
     setup() {
-        return () => (
-            <span class={['btn']}>
-                999
+        const readersNumber = ref(100)
+        return {
+            readersNumber
+        }
+    },
+    methods: {
+        handleClick() {
+            this.readersNumber = 200;
+        }
+    },
+    render() {
+        const { $slots, readersNumber } = this
+        return (
+            <span onClick={this.handleClick}>
+                {readersNumber}
             </span>
         )
     }

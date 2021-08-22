@@ -1,5 +1,5 @@
 const pkg = require('../package.json');
-const commentsDoc = require('../create');
+const { packagesSidebar } = require('./utils/create');
 module.exports = {
   title: 'Meri UI',
   lang: 'zh-CN',
@@ -9,9 +9,9 @@ module.exports = {
     repo: pkg.repository,
     logo: '/logo.svg',
     docsBranch: 'main',
-    lastUpdated:true,
+    lastUpdated: true,
     prevLinks: false,
-    nextLinks:false,
+    nextLinks: false,
     algolia: {
       apiKey: 'b573aa848fd57fb47d693b531297403c',
       indexName: 'vitejs',
@@ -25,7 +25,7 @@ module.exports = {
     // },
 
     nav: [
-      { text: '指引', link: '/guide/' , activeMatch: '^/guide/'},
+      { text: '指引', link: '/guide/', activeMatch: '^/guide/' },
       { text: '组件', link: '/packages/button/', activeMatch: '^/packages/' },
       {
         text: '相关链接',
@@ -58,7 +58,7 @@ module.exports = {
       }
     ],
     sidebar: {
-      '/packages/': commentsDoc,
+      '/packages/': packagesSidebar,
     }
   },
 }

@@ -1,1 +1,1 @@
-export { default as NButton } from './src/Button'
+export { default as MButton } from './src/Button'

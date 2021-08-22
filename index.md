@@ -17,6 +17,6 @@ features:
 footer: Meri UI · Made by Persagy
 ---
 <script setup>
-import fetchReleaseTag from './.vitepress/theme/fetchReleaseTag.js'
+import fetchReleaseTag from './.vitepress/utils/fetchReleaseTag.js'
 fetchReleaseTag()
 </script>

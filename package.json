@@ -27,10 +27,10 @@
   ],
   "scripts": {
     "dev": "vitepress dev",
+    "serve": "vitepress serve",
     "build": "npm run build:package && npm run build:docs",
     "build:package": "tsc -b --force packages/tsconfig.cjs.json && tsc -b --force packages/tsconfig.esm.json && rimraf {es,lib}/*.tsbuildinfo",
     "build:docs": "vitepress build",
-    "serve": "vitepress serve",
     "publish": "npm publish",
     "release:package": "npm run test && npm run build:package && npm publish"
   },
