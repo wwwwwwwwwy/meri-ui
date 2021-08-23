@@ -1,5 +1,7 @@
 const pkg = require('../package.json');
-const { packagesSidebar } = require('./utils/create');
+const { packagesNav, packagesSidebar } = require('./utils/createPackagesDocs');
+const { guideNav, guideSidebar } = require('./utils/createGuideDocs');
+
 module.exports = {
   title: 'Meri UI',
   lang: 'zh-CN',
@@ -25,8 +27,8 @@ module.exports = {
     // },
 
     nav: [
-      { text: '指引', link: '/guide/', activeMatch: '^/guide/' },
-      { text: '组件', link: '/packages/button/', activeMatch: '^/packages/' },
+      guideNav,
+      packagesNav,
       {
         text: '相关链接',
         items: [
@@ -58,6 +60,7 @@ module.exports = {
       }
     ],
     sidebar: {
+      '/guide/': guideSidebar,
       '/packages/': packagesSidebar,
     }
   },

@@ -6,18 +6,24 @@ sidebarDepth: 2
 
 # 头像 Avatar
 
-## 引入啊啊
-666
-### 引入
+## 演示
 
-``` js
-import Vue from 'vue';
-import { Button} from 'momo-ui';
-Vue.use(Button);
+### 尺寸
+
+```js
+title: Blogging Like a Hacker
+lang: en-US
 ```
 
-### 基础用法
+### 形状
 
-<section>
+```js
+title: Blogging Like a Hacker
+lang: en-US
+```
 
-</section>
+## Attributes
+
+| 参数 | 说明  | 类型  | 可选值 | 默认值 |
+| ---- | :---: | :---: | :----: | -----: |
+| size |  aa   |  ccc  |  ccc   |    ccc |
