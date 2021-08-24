@@ -9,11 +9,11 @@ sidebarDepth: 2
 ## 演示
 
 ### 尺寸
-
-```js
-title: Blogging Like a Hacker
-lang: en-US
-```
+<section>
+<m-avatar src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg">
+666
+</m-avatar>
+</section>
 
 ### 形状
 

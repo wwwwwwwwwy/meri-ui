@@ -7,6 +7,9 @@ module.exports = {
   lang: 'zh-CN',
   description: '下一代前端开发与构建工具',
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+  markdown: {
+    lineNumbers: true
+  },
   themeConfig: {
     repo: pkg.repository,
     logo: '/logo.svg',
@@ -25,7 +28,6 @@ module.exports = {
     //   carbon: 'CEBIEK3N',
     //   placement: 'vitejsdev'
     // },
-
     nav: [
       guideNav,
       packagesNav,
