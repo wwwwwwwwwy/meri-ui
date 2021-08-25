@@ -2,11 +2,11 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-24 20:05:02
+ * @LastEditTime: 2021-08-25 21:13:44
  * @Description: 头像 Avatar
  */
 import { h, defineComponent, PropType } from 'vue';
-import styles from '.module.css';
+import classes from './index.module.css'
 
 const avatarProps = {
     color: String,
@@ -31,9 +31,8 @@ const Avatar = defineComponent({
     props: avatarProps,
     render() {
         const { $slots, src } = this;
-        console.log(styles)
         return (
-            <span class={styles.test}>
+            <span class={classes.test}>
                 {
                     !$slots.default && src ?
                         (<img src={src} onError={this.onError}></img>) : ($slots)

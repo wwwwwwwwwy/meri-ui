@@ -15,6 +15,7 @@
         "suppressImplicitAnyIndexErrors": true,
         "forceConsistentCasingInFileNames": true,
         "composite": true,
+        "removeComments": true, // 删除注释
         "lib": [
             "ESNext",
             "DOM"

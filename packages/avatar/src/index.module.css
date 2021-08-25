@@ -1,0 +1,4 @@
+@import url('../../_styles/variable.css');
+.test {
+    color: var(--bule)
+}

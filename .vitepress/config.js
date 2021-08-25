@@ -1,7 +1,6 @@
 const pkg = require('../package.json');
 const { packagesNav, packagesSidebar } = require('./utils/createPackagesDocs');
 const { guideNav, guideSidebar } = require('./utils/createGuideDocs');
-
 module.exports = {
   title: 'Meri UI',
   lang: 'zh-CN',
