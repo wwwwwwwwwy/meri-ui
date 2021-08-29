@@ -5,25 +5,62 @@ sidebarDepth: 2
 ---
 
 # 头像 Avatar
+做一个有头有脸的小人物
 
 ## 演示
 
-### 尺寸
+<demo>
+<template #demo>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+</template>
+
+  ```vue
+ <template>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+</template>
+  ```
+</demo>
+
+
+### 大小
 <section>
-<m-avatar src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg">
-999
-</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+
+```vue
+<template>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+</template>
+```
 </section>
 
 ### 形状
+<section>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
 
-```js
-title: Blogging Like a Hacker
-lang: en-US
+```vue
+<template>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+  <m-avatar class="sb" radius="60px" size="large" >999</m-avatar>
+</template>
 ```
+</section>
 
-## Attributes
+## API
 
-| 参数 | 说明  | 类型  | 可选值 | 默认值 |
-| ---- | :---: | :---: | :----: | -----: |
-| size |  aa   |  ccc  |  ccc   |    ccc |
+### props
+| 参数 | 说明 | 类型                  | 可选值 | 默认值 |
+| :--- | :--- | :-------------------- | :----- | :----- |
+| size | aa   | ccccccccccccccccccccc | ccc    | ccc    |
+
+### props
+| 参数 | 说明 | 类型                  | 可选值 | 默认值 |
+| :--- | :--- | :-------------------- | :----- | :----- |
+| size | aa   | ccccccccccccccccccccc | ccc    | ccc    |

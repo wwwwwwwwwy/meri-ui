@@ -6,16 +6,13 @@ module.exports = {
   lang: 'zh-CN',
   description: '下一代前端开发与构建工具',
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
-  markdown: {
-    lineNumbers: true
-  },
   themeConfig: {
     repo: pkg.repository,
     logo: '/logo.svg',
     docsBranch: 'main',
-    lastUpdated: true,
-    prevLinks: false,
-    nextLinks: false,
+    lastUpdated: false,
+    prevLinks: true,
+    nextLinks: true,
     algolia: {
       apiKey: 'b573aa848fd57fb47d693b531297403c',
       indexName: 'vitejs',

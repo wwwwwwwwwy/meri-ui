@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 15:43:51
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-25 22:07:51
+ * @LastEditTime: 2021-08-28 23:59:03
  * @Description: 扩展配置
  */
 import DefaultTheme from 'vitepress/theme'; //引入默认主题

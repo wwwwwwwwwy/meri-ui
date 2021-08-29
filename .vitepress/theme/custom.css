@@ -12,10 +12,23 @@
   border-radius: 10px;
 }
 
-#main-title{
+#main-title {
   width: fit-content;
   margin: 0 auto;
 }
+
+/* 页面宽度 */
+.page .container {
+  max-width: 60rem;
+}
+
+/* 表格宽度100% */
+.page .container .content>div>table {
+  width: 100%;
+  display: table;
+}
+
+/* 当前版本号样式 */
 .release-tag {
   font-size: 20px;
   font-weight: bold;
@@ -29,3 +42,4 @@
   color: white;
   border-radius: 10px;
 }
+

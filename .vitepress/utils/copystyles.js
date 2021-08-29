@@ -2,14 +2,14 @@
  * @Author: wangyongcun
  * @Date: 2021-08-25 19:07:17
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-25 20:52:19
+ * @LastEditTime: 2021-08-29 13:43:39
  * @Description:  复制样式文件
  */
 const path = require('path');
 const fs = require('fs');
 const toPath = ['lib', 'es'];
 const fromPath = path.resolve(__dirname, '../../packages');
-const filterReg = /module\.css$/;
+const filterReg = /\.*ss$/;
 toPath.forEach(t => {
     const tPath = path.join(__dirname, '../../', t, '/_styles');
     if (!fs.existsSync(tPath)) fs.mkdirSync(tPath);
