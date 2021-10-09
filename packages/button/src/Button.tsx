@@ -2,30 +2,36 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-22 16:53:10
- * @Description: 
+ * @LastEditTime: 2021-09-28 17:25:11
+ * @Description: 头像组件
  */
-import { defineComponent, h, ref } from 'vue';
+import { defineComponent, h, ref, PropType, computed } from 'vue';
+import '../styles/index.css';
+
+const buttonProps = {
+    size: {
+        type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
+        default: 'medium'
+    },
+    type: {
+        type: String as PropType<'primary' | 'success' | 'warning' | 'danger' | 'info' | 'text'>
+    }
+} as const;
+
 const Button = defineComponent({
-    setup() {
-        const readersNumber = ref(100)
-        return {
-            readersNumber
-        }
-    },
-    methods: {
-        handleClick() {
-            this.readersNumber = 200;
-        }
-    },
-    render() {
-        const { $slots, readersNumber } = this
-        return (
-            <span onClick={this.handleClick}>
-                {readersNumber}
-            </span>
+    name: "Button",
+    props: buttonProps,
+    setup(props, { slots }) {
+        const classVars = 'm-button';
+        const styleVars = computed(() => {
+            const { size } = props;
+            return {
+                '--size': `var(--size-${size})`,
+            }
+        });
+        return () => (
+            <button class={classVars} style={styleVars as any}>{slots}</button>
         )
     }
 })
-
 export default Button;

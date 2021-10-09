@@ -10,9 +10,12 @@ module.exports = {
     repo: pkg.repository,
     logo: '/logo.svg',
     docsBranch: 'main',
-    lastUpdated: false,
+    // 上次更新时间
+    lastUpdated: '最近更新于',
+    // 上一个&下一个
     prevLinks: true,
     nextLinks: true,
+    // algolia搜索
     algolia: {
       apiKey: 'b573aa848fd57fb47d693b531297403c',
       indexName: 'vitejs',
@@ -20,6 +23,7 @@ module.exports = {
         facetFilters: ['tags:cn']
       }
     },
+    // 广告
     // carbonAds: {
     //   carbon: 'CEBIEK3N',
     //   placement: 'vitejsdev'

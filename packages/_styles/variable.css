@@ -2,14 +2,23 @@
  * @Author: wangyongcun
  * @Date: 2021-08-13 14:45:08
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-26 11:24:04
+ * @LastEditTime: 2021-09-29 10:11:42
  * @Description: 全局样式变量
  */
 
 /* base */
 :root {
     --prefix: 'm';
+    --white: #ffffff;
+    --black: #000000;
     --primary-color: #0091ff;
+    --success-color: #00D6B9;
+    --info-color: #8D9399;
+    --warning-color: #F58300;
+    --error-color: #f54e45;
+    --fontSize: 14px;
+    --fontColor: #1F2429;
+    --borderColor: #C3C7CB;
     /* blue */
     --blue-900: #8ccdff;
     --blue-800: #73c2ff;

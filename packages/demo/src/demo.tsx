@@ -2,11 +2,11 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-29 15:51:39
+ * @LastEditTime: 2021-08-30 15:05:58
  * @Description: vitePress demo 
  */
 import { h, ref, Transition, toRefs, reactive, computed, defineComponent, PropType } from 'vue';
-import './styles/index.css';
+import '../styles/index.css';
 
 const avatarProps = {
     src: String,

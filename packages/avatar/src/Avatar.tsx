@@ -2,15 +2,27 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-26 23:38:19
+ * @LastEditTime: 2021-09-28 10:56:28
  * @Description: 头像 Avatar
  */
-import { h, ref, computed, defineComponent, PropType } from 'vue';
-import classes from './index.module.css'
+import { h, computed, defineComponent, PropType } from 'vue';
+import '../styles/index.css';
 
 const avatarProps = {
     src: String,
     radius: String,
+    fontSize: {
+        type: Number,
+        default: 14
+    },
+    color: {
+        type: String,
+        default: '#8d9399'
+    },
+    bgColor: {
+        type: String,
+        default: '#eff0f1'
+    },
     size: {
         type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
         default: 'medium'
@@ -25,37 +37,30 @@ const avatarProps = {
 const Avatar = defineComponent({
     name: 'Avatar',
     props: avatarProps,
-    setup(props) {
-        const cssVars = computed(() => {
-            const { size, radius } = props;
+    setup(props, { slots }) {
+        const classVars = 'm-avatar';
+        const styleVars = computed(() => {
+            const { size, radius, color, bgColor, fontSize, } = props;
             let height: string
             if (typeof size === 'number') {
-                height = `${size}px`
+                height = `${size}`
             } else {
                 height = `var(--size-${size})`
             }
             return {
                 '--border-radius': radius || '100%',
-                '--size': height
+                '--size': height,
+                '--color': color,
+                '--bgColor': bgColor,
+                '--fontSize': fontSize,
             }
         });
-        const classVars = computed(() => {
-            let classStr: String = '';
-            Object.keys(classes).forEach(c => {
-                classStr += classes[c] + ' ';
-            });
-            return classStr;
-        })
-        return { cssVars, classVars };
-    },
-    render() {
-        const { $props, $slots, cssVars, classVars } = this;
-        const { size, src, onError } = $props;
-        return (
-            <span class={classVars} style={cssVars as any}>
+        const { src, onError } = props;
+        return () => (
+            <span class={classVars} style={styleVars.value as any}>
                 {
-                    !$slots.default && src ?
-                        (<img src={src} onError={onError}></img>) : ($slots)
+                    !slots.default && src ?
+                        (<img src={src} onError={onError}></img>) : (slots)
                 }
             </span>
         )

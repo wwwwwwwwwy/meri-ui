@@ -1,0 +1,33 @@
+@import url('@/_styles/variable.css');
+
+.m-button {
+    // 变量
+    --size-small: 22;
+    --size-medium: 32;
+    --size-large: 40;
+    --size: var(--size-medium);
+    --min-Width: 80;
+    --border-radius: 4;
+    --cursor: pointer;
+    --color: var(--fontColor);
+    --background-color: var(--white);
+    --border-color: var(--borderColor);
+    --border-style: solid;
+    // 样式
+    text-align: center;
+    white-space: nowrap;
+    transition: .36s;
+    outline: none;
+    user-select: none;
+    font-size: var(--fontSize);
+    height: calc(var(--size-medium) * 1px);
+    line-height: calc(var(--size-medium) * 1px);
+    min-width: calc(var(--min-Width) * 1px);
+    cursor: var(--cursor);
+    border-width: 1px;
+    border-radius: calc(var(--border-radius) * 1px);
+    border-color: var(--border-color);
+    border-style: var(--border-style);
+    color: var(--color);
+    background-color: var(--background-color);
+}
