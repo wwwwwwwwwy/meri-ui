@@ -3,8 +3,7 @@ export * from './components'
 import * as components from './components'
 
 // 引入全局css变量
-const cssVar = await import('./styles/variable.css');
-document.createElement('style').innerHTML = cssVar.default;
+import './styles/variable.css';
 
 // 组件注册
 const initDemand: string[] = Object.keys(components);

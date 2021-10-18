@@ -2,11 +2,10 @@
  * @Author: wangyongcun
  * @Date: 2021-08-13 14:45:08
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-18 18:21:44
+ * @LastEditTime: 2021-10-18 20:26:32
  * @Description: 全局样式变量
  */
 :root {
-    --prefix: 'M';
     --white: #ffffff;
     --black: #000000;
     --primary-color: #0091ff;
