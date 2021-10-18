@@ -1,8 +1,0 @@
-@import url('@/_styles/variable.css');
-.m-row {
-  display: grid;
-  grid-gap: calc(var(--yGap) * 1px) calc(var(--xGap) * 1px);
-  grid-template-columns: repeat(var(--cols), minmax(0px, 1fr));
-  justify-items: var(--justify);
-  align-items: var(--align);
-}

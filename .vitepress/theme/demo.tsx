@@ -2,26 +2,10 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-08-30 15:05:58
+ * @LastEditTime: 2021-10-18 19:29:22
  * @Description: vitePress demo 
  */
-import { h, ref, Transition, toRefs, reactive, computed, defineComponent, PropType } from 'vue';
-import '../styles/index.css';
-
-const avatarProps = {
-    src: String,
-    radius: String,
-    size: {
-        type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
-        default: 'medium'
-    },
-    fit: {
-        type: String as PropType<'fill' | 'contain' | 'cover' | 'none' | 'scale-down'>,
-        default: 'fill'
-    },
-    onError: Function as PropType<(e: Event) => void>,
-} as const;
-
+import { h, ref, Transition, toRefs, reactive, computed, defineComponent } from 'vue';
 interface dataProps {
     isDemoHover?: Boolean,
     demoMounseEnter?: (e: MouseEvent) => void,
@@ -31,10 +15,9 @@ interface dataProps {
     controlMounseLeave?: (e: MouseEvent) => void,
 };
 
-const demo = defineComponent({
+export default defineComponent({
     name: 'demo',
-    props: avatarProps,
-    setup(props) {
+    setup() {
         let open = ref(false);
         const changeOpen = () => {
             open.value = !open.value;
@@ -104,5 +87,3 @@ const demo = defineComponent({
         )
     }
 });
-
-export default demo;

@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-09-28 17:25:11
+ * @LastEditTime: 2021-10-18 19:08:11
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, computed } from 'vue';

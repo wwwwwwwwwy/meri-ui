@@ -27,8 +27,9 @@
   "scripts": {
     "dev": "vitepress dev",
     "serve": "vitepress serve",
-    "build": "npm run build:package && npm run build:docs",
-    "build:package": "rimraf {es,lib} && tsc -b --force packages/tsconfig.cjs.json && tsc -b --force packages/tsconfig.esm.json && rimraf {es,lib}/*.tsbuildinfo && node .vitepress/utils/copystyles.js",
+    "build": "npm run build:es && npm run build:lib && npm run build:docs",
+    "build:es": "rimraf es && tsc -b --force packages/tsconfig.esm.json && rimraf es/*.tsbuildinfo && postcss packages/**/*.css -u autoprefixer --base packages --dir es",
+    "build:lib": "rimraf lib && tsc -b --force packages/tsconfig.cjs.json && rimraf lib/*.tsbuildinfo && postcss packages/**/*.css -u autoprefixer --base packages --dir lib",
     "build:docs": "vitepress build"
   },
   "browserslist": [
@@ -36,7 +37,11 @@
     ">1%"
   ],
   "devDependencies": {
+    "@babel/types": "^7.15.6",
+    "autoprefixer": "^10.3.7",
     "less": "^4.1.1",
+    "postcss": "^8.3.9",
+    "postcss-cli": "^9.0.1",
     "rimraf": "^3.0.2",
     "typescript": "^4.3.5",
     "vitepress": "^0.16.1"
