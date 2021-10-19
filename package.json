@@ -25,7 +25,7 @@
     "vue"
   ],
   "scripts": {
-    "dev": "vitepress dev",
+    "dev": "vitepress dev --host",
     "serve": "vitepress serve",
     "build": "npm run build:es && npm run build:lib && npm run build:docs",
     "build:es": "rimraf es && tsc -b --force packages/tsconfig.esm.json && rimraf es/*.tsbuildinfo && postcss packages/**/*.css -u autoprefixer --base packages --dir es",
