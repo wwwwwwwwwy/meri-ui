@@ -2,17 +2,35 @@
  * @Author: wangyongcun
  * @Date: 2021-08-13 14:45:08
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-18 20:26:32
+ * @LastEditTime: 2021-10-19 18:56:49
  * @Description: 全局样式变量
  */
+
 :root {
-    --white: #ffffff;
-    --black: #000000;
+    /* 主色 */
     --primary-color: #0091ff;
+    /* 辅助色-成功 */
     --success-color: #00D6B9;
-    --info-color: #8D9399;
+    /* 辅助色-危险 */
+    --danger-color: #f54e45;
+    /* 辅助色-警示 */
     --warning-color: #F58300;
-    --error-color: #f54e45;
+    /* 辅助色-禁用 */
+    --disable-color: #C3C7CB;
+    /* 中性色-一级标题/二级标题/已输入文字 */
+    --title-color: #0091FF;
+    /* 中性色-注释文字/有底色表头文字*/
+    --notes-color: #0091FF;
+    /* 中性色-辅助信息文字/描述文字*/
+    --describe-color: #8D9399;
+    /* 中性色-输入框提示文字/按钮边框/输入框边框*/
+    --border-color: #C3C7CB;
+    /*  中性色-细分割线/表格描边线 */
+    --stroke-color: #E4E6E7;
+    /*  中性色-细分割线/表格描边线 */
+    --divider-color: #EFF0F1;
+    /* 中性色-页面背景色 */
+    --background-color: #F8F9FA;
     --fontSize: 14px;
     --fontColor: #1F2429;
     --borderColor: #C3C7CB;

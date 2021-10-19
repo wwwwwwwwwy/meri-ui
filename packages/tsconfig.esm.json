@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "../es",
-    "module": "ES6",
+    "module": "esnext",
     "target": "ES6"
   }
 }
