@@ -25,11 +25,12 @@
     "vue"
   ],
   "scripts": {
+    "s": "postcss --use autoprefixer -o main.css css/*.css",
     "dev": "vitepress dev --host",
     "serve": "vitepress serve",
     "build": "npm run build:es && npm run build:lib && npm run build:docs",
-    "build:es": "rimraf es && tsc -b --force packages/tsconfig.esm.json && rimraf es/*.tsbuildinfo && postcss packages/**/*.css -u autoprefixer --base packages --dir es",
-    "build:lib": "rimraf lib && tsc -b --force packages/tsconfig.cjs.json && rimraf lib/*.tsbuildinfo && postcss packages/**/*.css -u autoprefixer --base packages --dir lib",
+    "build:es": "rimraf es && tsc -b --force packages/tsconfig.esm.json && rimraf es/*.tsbuildinfo && postcss packages/**/*.less -u autoprefixer --base packages --dir es",
+    "build:lib": "rimraf lib && tsc -b --force packages/tsconfig.cjs.json && rimraf lib/*.tsbuildinfo && postcss packages/**/*.less -u autoprefixer --base packages --dir lib",
     "build:docs": "vitepress build"
   },
   "browserslist": [
@@ -39,7 +40,6 @@
   "devDependencies": {
     "@babel/types": "^7.15.6",
     "autoprefixer": "^10.3.7",
-    "less": "^4.1.1",
     "postcss": "^8.3.9",
     "postcss-cli": "^9.0.1",
     "rimraf": "^3.0.2",
@@ -47,6 +47,6 @@
     "vitepress": "^0.16.1"
   },
   "dependencies": {
-    "rollup-plugin-less": "^1.1.3"
+    "less": "^4.1.2"
   }
 }

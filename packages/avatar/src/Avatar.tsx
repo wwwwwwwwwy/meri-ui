@@ -2,11 +2,11 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-19 11:01:52
+ * @LastEditTime: 2021-10-19 14:42:22
  * @Description: 头像 Avatar
  */
 import { h, computed, defineComponent, PropType } from 'vue';
-import '../styles/index.less'
+import '../styles/index.less';
 
 const avatarProps = {
     src: String,

@@ -61,6 +61,23 @@ html.dark .DocSearch {
 .page .container {
   max-width: 60rem;
 }
+.toggle-dark-button {
+  display: flex;
+  margin: auto;
+  margin-left: 1rem;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  opacity: 0.8;
+  cursor: pointer;
+}
+.toggle-dark-button:hover {
+  opacity: 1;
+}
+.toggle-dark-button .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
 /* table宽度100% */
 .page .container .content > div > table {
   width: 100%;

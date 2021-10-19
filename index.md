@@ -17,6 +17,6 @@ features:
 footer: Meri UI · Made by Persagy
 ---
 <script setup>
-import fetchReleaseTag from './.vitepress/utils/fetchReleaseTag.js'
-fetchReleaseTag()
+import {animationTitle} from './.vitepress/utils/handelSelf.js'
+animationTitle()
 </script>
