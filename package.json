@@ -25,7 +25,6 @@
     "vue"
   ],
   "scripts": {
-    "s": "postcss --use autoprefixer -o main.css css/*.css",
     "dev": "vitepress dev --host",
     "serve": "vitepress serve",
     "build": "npm run build:es && npm run build:lib && npm run build:docs",
