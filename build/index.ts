@@ -1,24 +1,21 @@
 import { series, parallel, TaskFunction } from "gulp";
 
 import clear from "./clean"
-import es from "./es"
-import cjs from "./cjs"
+import ts from "./ts"
 import less from "./less"
 import doc from "./doc"
-import { withTaskName, run } from "./utils";
+import { withTaskName } from "./utils";
 
 const tasks: TaskFunction = series(
-    //  删除lib es 文件夹
+    // 删除文件夹
     withTaskName("clear", clear),
     parallel(
         // 构建ES
-        withTaskName("es", es),
-        // 构建commonjs
-        withTaskName("cjs", cjs),
+        withTaskName("ts", ts),
         // 构建Less
         withTaskName("less", less),
-        // 构建文档
-        withTaskName("doc", doc)
+        // // 构建文档
+        // withTaskName("doc", doc)
     )
 )
 

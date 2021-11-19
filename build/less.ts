@@ -1,10 +1,18 @@
-import { run } from "./utils";
+// 打包样式
+import less from "gulp-less";
+import autoprefixer from "gulp-autoprefixer";
+import cleanCss from "gulp-clean-css";
+import path from "path";
+import { packagesSrc, outThemeSrc } from "./utils/paths";
 
+import { src, dest } from "gulp";
 
-// 删除之前的文件
-export default async () => {
-    return Promise.all([
-        run('postcss packages/**/*.less -u autoprefixer --base packages --dir es'),
-        run('postcss packages/**/*.less -u autoprefixer --base packages --dir lib')
-    ])
-};
+function lessTask() {
+    return src(path.resolve(packagesSrc, "**/*.less"))
+        .pipe(less())
+        .pipe(autoprefixer())
+        .pipe(cleanCss())
+        .pipe(dest(path.resolve(outThemeSrc)));
+}
+
+export default lessTask;
