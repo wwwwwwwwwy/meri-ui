@@ -30,7 +30,8 @@
     "build": "npm run build:es && npm run build:lib && npm run build:docs",
     "build:es": "rimraf es && tsc -b --force packages/tsconfig.esm.json && rimraf es/*.tsbuildinfo && postcss packages/**/*.less -u autoprefixer --base packages --dir es",
     "build:lib": "rimraf lib && tsc -b --force packages/tsconfig.cjs.json && rimraf lib/*.tsbuildinfo && postcss packages/**/*.less -u autoprefixer --base packages --dir lib",
-    "build:docs": "vitepress build"
+    "build:docs": "vitepress build",
+    "b": "gulp -f build/index.ts"
   },
   "browserslist": [
     "last 2 versions",
@@ -38,12 +39,16 @@
   ],
   "devDependencies": {
     "@babel/types": "^7.15.6",
+    "@types/gulp": "^4.0.9",
     "autoprefixer": "^10.3.7",
+    "gulp": "^4.0.2",
     "postcss": "^8.3.9",
     "postcss-cli": "^9.0.1",
     "rimraf": "^3.0.2",
+    "sucrase": "^3.20.3",
     "typescript": "^4.3.5",
-    "vitepress": "^0.16.1"
+    "vitepress": "^0.16.1",
+    "vue": "^3.2.22"
   },
   "dependencies": {
     "less": "^4.1.2"
