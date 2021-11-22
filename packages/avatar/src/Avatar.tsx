@@ -6,7 +6,7 @@
  * @Description: 头像 Avatar
  */
 import { h, computed, defineComponent, PropType } from 'vue';
-import '../styles/index.less';
+// import '../styles/index.less';
 
 const avatarProps = {
     src: String,

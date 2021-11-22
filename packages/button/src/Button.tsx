@@ -6,7 +6,7 @@
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, computed } from 'vue';
-import '../styles/index.less';
+// import '../styles/index.less';
 
 const buttonProps = {
     size: {

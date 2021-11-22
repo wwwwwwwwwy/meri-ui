@@ -9,6 +9,7 @@ import DefaultTheme from 'vitepress/theme'; //引入默认主题
 import './theme.less'; //引入自定义主题
 import demo from './demo';//代码块组件
 import meri from '../../packages';// 组件库组件
+import '../../packages/index.less';// 组件库组件
 // 主题切换
 import('./themeToggle').then(res => {
     res.default();
