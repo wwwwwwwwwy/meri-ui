@@ -3,6 +3,7 @@ import { series, parallel, TaskFunction } from "gulp";
 import clear from "./clean"
 import ts from "./ts"
 import less from "./less"
+import packages from './packages'
 import doc from "./doc"
 import { withTaskName } from "./utils";
 
@@ -16,7 +17,9 @@ const tasks: TaskFunction = series(
         withTaskName("less", less),
         // // 构建文档
         // withTaskName("doc", doc)
-    )
+    ),
+    // 复制package文件
+    withTaskName("package", packages),
 )
 
 //1.打包样式 2.打包工具方法 2.打包所有组件 3.打包每个组件 4.生成一个组件库 5.发布组件 

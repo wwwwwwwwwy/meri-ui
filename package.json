@@ -1,6 +1,6 @@
 {
   "name": "meri-ui",
-  "version": "0.0.1-base",
+  "version": "1.1.15",
   "description": "A Vue 3 Component Library",
   "author": "wangyongcun",
   "license": "MIT",
@@ -10,6 +10,7 @@
   "files": [
     "es",
     "lib",
+    "theme",
     "README.md"
   ],
   "homepage": "https://www.naiveui.com",
@@ -25,13 +26,12 @@
     "vue"
   ],
   "scripts": {
-    "dev": "vitepress dev --host",
-    "serve": "vitepress serve",
-    "build": "npm run build:es && npm run build:lib && npm run build:docs",
-    "build:es": "rimraf es && tsc -b --force packages/tsconfig.esm.json && rimraf es/*.tsbuildinfo && postcss packages/**/*.less -u autoprefixer --base packages --dir es",
-    "build:lib": "rimraf lib && tsc -b --force packages/tsconfig.cjs.json && rimraf lib/*.tsbuildinfo && postcss packages/**/*.less -u autoprefixer --base packages --dir lib",
+    "doc:dev": "vitepress dev --host",
     "build:docs": "vitepress build",
-    "b": "gulp -f build/index.ts"
+    "serve": "vitepress serve",
+    "dev": "pnpm -C play dev",
+    "build": "gulp -f build/index.ts",
+    "push": "cd ./dist && npm publish"
   },
   "browserslist": [
     "last 2 versions",
@@ -40,13 +40,23 @@
   "devDependencies": {
     "@babel/types": "^7.15.6",
     "@types/gulp": "^4.0.9",
+    "@types/gulp-autoprefixer": "^0.0.33",
+    "@types/gulp-clean-css": "^4.3.0",
+    "@types/gulp-less": "^0.0.32",
+    "@vitejs/plugin-vue": "^1.9.4",
+    "@vitejs/plugin-vue-jsx": "^1.2.0",
     "autoprefixer": "^10.3.7",
     "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-less": "^5.0.0",
+    "gulp-typescript": "^6.0.0-alpha.1",
     "postcss": "^8.3.9",
     "postcss-cli": "^9.0.1",
     "rimraf": "^3.0.2",
     "sucrase": "^3.20.3",
     "typescript": "^4.3.5",
+    "vite": "^2.6.14",
     "vitepress": "^0.16.1",
     "vue": "^3.2.22"
   },
