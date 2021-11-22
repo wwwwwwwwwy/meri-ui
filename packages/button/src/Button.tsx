@@ -30,7 +30,7 @@ const Button = defineComponent({
             }
         });
         return () => (
-            <button class={classVars} style={styleVars as any}>{slots}</button>
+            <button class={classVars} style={styleVars as any}>Button</button>
         )
     }
 })
