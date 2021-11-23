@@ -6,32 +6,98 @@
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, computed } from 'vue';
-// import '../styles/index.less';
+import { Disabled, Size, Type } from '../../utils/types';
 
 const buttonProps = {
+    // 尺寸
     size: {
-        type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
-        default: 'medium'
+        type: String as PropType<Size>,
+        default: Size.medium
     },
+    // 类型
     type: {
-        type: String as PropType<'primary' | 'success' | 'warning' | 'danger' | 'info' | 'text'>
+        type: String as PropType<Type>,
+        default: Type.default
+    },
+    // 禁用
+    disabled: {
+        type: Boolean as PropType<Disabled>,
+        default: false
+    },
+    // title
+    title: {
+        type: String,
+        default: ""
+    },
+    width: {
+        type: Number,
+    },
+    height: {
+        type: Number
     }
 } as const;
 
 const Button = defineComponent({
     name: "Button",
     props: buttonProps,
-    setup(props, { slots }) {
+    emits: ['click'],
+    setup(props, { slots, attrs, emit }) {
+
         const classVars = 'm-button';
         const styleVars = computed(() => {
-            const { size } = props;
+            const { size, width: w, height: h } = props;
+            let width, height: number;
+            // 根据Size 计算大小
+            switch (props.size) {
+                case Size.large:
+                    width = 82;
+                    height = 40;
+                    break;
+                case Size.medium:
+                    width = 80;
+                    height = 32;
+                    break;
+                case Size.small:
+                    width = 68;
+                    height = 28;
+                    break;
+                default:
+                    width = 80;
+                    height = 32;
+                    break;
+            }
+            // 如果外部传入直接使用外部的对应得值
+            w && (width = w);
+            h && (height = h);
+
             return {
-                '--size': `var(--size-${size})`,
+                width: `${width}px`,
+                height: `${height}px`
             }
         });
-        return () => (
-            <button class={classVars} style={styleVars as any}>Button</button>
-        )
+
+        return (...argu) => {
+            console.log(argu)
+
+            const title = props.title;
+            const disabled = props.disabled;
+
+            const buttonProps = {
+                ...attrs,
+                title,
+                disabled,
+                class: [
+                    attrs.class,
+                ],
+                // onClick: handleClick,
+            };
+
+            return (
+                <div class="w-20 text-green-500" style={styleVars.value}>
+                    {slots.default?.()}
+                </div>
+            )
+        }
     }
 })
 export default Button;

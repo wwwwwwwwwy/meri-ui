@@ -5,8 +5,6 @@ export type SFCWithInstall<T> = T & Plugin;
 
 export const withInstall = <T>(comp: T) => {
   (comp as SFCWithInstall<T>).install = function (app: App, prefix: string = 'M') {
-   
-    console.log(`${prefix.toUpperCase()}${(comp as any).name}`)
     app.component(`${prefix.toUpperCase()}${(comp as any).name}`, comp);
   };
   return comp as SFCWithInstall<T>;
