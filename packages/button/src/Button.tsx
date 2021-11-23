@@ -6,7 +6,8 @@
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, computed } from 'vue';
-import { Disabled, Size, Type } from '../../utils/types';
+import { Disabled, Size } from '../../utils/types';
+import { ButtonType, ButtonShape } from "./ButtonProps"
 
 const buttonProps = {
     // 尺寸
@@ -16,8 +17,12 @@ const buttonProps = {
     },
     // 类型
     type: {
-        type: String as PropType<Type>,
-        default: Type.default
+        type: String as PropType<ButtonType>,
+        default: ButtonType.default
+    },
+    // 圆角
+    shape: {
+        type: String as PropType<ButtonShape>
     },
     // 禁用
     disabled: {
@@ -45,57 +50,40 @@ const Button = defineComponent({
 
         const classVars = 'm-button';
         const styleVars = computed(() => {
-            const { size, width: w, height: h } = props;
-            let width, height: number;
-            // 根据Size 计算大小
-            switch (props.size) {
-                case Size.large:
-                    width = 82;
-                    height = 40;
-                    break;
-                case Size.medium:
-                    width = 80;
-                    height = 32;
-                    break;
-                case Size.small:
-                    width = 68;
-                    height = 28;
-                    break;
-                default:
-                    width = 80;
-                    height = 32;
-                    break;
-            }
-            // 如果外部传入直接使用外部的对应得值
-            w && (width = w);
-            h && (height = h);
 
             return {
-                width: `${width}px`,
-                height: `${height}px`
+                // width: `${width}px`,
+                // height: `${height}px`
             }
         });
 
         return (...argu) => {
-            console.log(argu)
+
 
             const title = props.title;
             const disabled = props.disabled;
+
+            const classNames = ['m-button'];
+
+            // 普通按钮
+            // 添加背景演示
+            classNames.push(props.type)
+            // 添加大小
+            classNames.push(props.size)
+            // 添加形状
+            if (props.shape) classNames.push(props.shape)
 
             const buttonProps = {
                 ...attrs,
                 title,
                 disabled,
-                class: [
-                    attrs.class,
-                ],
                 // onClick: handleClick,
             };
 
             return (
-                <div class="w-20 text-green-500" style={styleVars.value}>
+                <button class={classNames} style={styleVars.value}>
                     {slots.default?.()}
-                </div>
+                </button>
             )
         }
     }

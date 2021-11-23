@@ -7,15 +7,6 @@ export enum Size {
     // 小
     small = "small",
 }
-// 类型
-export enum Type {
-    // 默认
-    default = "default",
-    // 主要
-    primary = "primary",
-    // 错误
-    error = "error",
-}
 
 // 状态
 export type Loading = boolean;
