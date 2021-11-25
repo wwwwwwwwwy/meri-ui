@@ -10,9 +10,11 @@ import { packagesSrc, outThemeSrc } from "./utils/paths";
 import { src, dest, parallel, series } from "gulp";
 import { sync } from "fast-glob";
 
+import { withTaskName } from "./utils/index";
+
 
 // 清理合并的配置
-const clean = cleanCss({
+const clean = {
     level: {
         2: {
             mergeAdjacentRules: true, // controls adjacent rules merging; defaults to true
@@ -31,7 +33,7 @@ const clean = cleanCss({
             skipProperties: [] // controls which properties won't be optimized, defaults to `[]` which means all will be optimized (since 4.1.0)
         }
     }
-})
+}
 
 // 构建整体的CSS文件
 async function lessTask() {
@@ -41,42 +43,39 @@ async function lessTask() {
             tailwindcss(tailwindcssconfig as any)
         ]))
         .pipe(autoprefixer())
-        .pipe(clean)
+        .pipe(cleanCss(clean))
         .pipe(dest(path.resolve(outThemeSrc)));
 }
 
 // 构建单个的组件样式 （单独构建因为需要传入不容的 观察文件便于tailwindcss 优化）
-// function everys() {
+function everys() {
 
-//     // 获取组件下的所有目录
-//     const dirs = sync("*", {
-//         cwd: packagesSrc,
-//         onlyDirectories: true,
-//     }).filter(dirName => !["styles", "utils"].includes(dirName));
+    // 获取组件下的所有目录
+    const dirs = sync("*", {
+        cwd: packagesSrc,
+        onlyDirectories: true,
+    }).filter(dirName => !["styles", "utils"].includes(dirName));
 
-//     return dirs.map(dirName => {
-//         return () => {
-//             const tailwind: any = { ...tailwindcssconfig };
-//             // 将每个匹配的模板修改为组件内部
-//             tailwind.purge = {
-//                 enabled: true,
-//                 content: [
-//                     path.resolve(packagesSrc, dirName, "**/*.{tsx,ts}")
-//                 ]
-//             }
+    return dirs.map(dirName => {
+        return withTaskName(`${dirName}/less`, () => {
+            const tailwind: any = { ...tailwindcssconfig };
+            // 将每个匹配的模板修改为组件内部
+            tailwind.purge = {
+                enabled: true,
+                content: [
+                    path.resolve(packagesSrc, dirName, "**/*.{tsx,ts}")
+                ]
+            }
+            return src(path.resolve(packagesSrc, dirName, 'styles', "*.{less,css}"))
+                .pipe(less())
+                .pipe(postcss([
+                    tailwindcss(tailwind)
+                ]))
+                .pipe(autoprefixer())
+                .pipe(cleanCss(clean))
+                .pipe(dest(path.resolve(outThemeSrc, dirName)));
+        })
+    })
+}
 
-//             return src(path.resolve(packagesSrc, dirName, 'styles', "*.{less,css}"))
-//                 .pipe(less())
-//                 .pipe(postcss([
-//                     tailwindcss(tailwind)
-//                 ]))
-//                 .pipe(autoprefixer())
-//                 .pipe(clean)
-//                 .pipe(dest(path.resolve(outThemeSrc, dirName)));
-//         }
-//     })
-// }
-
-export default lessTask;
-
-// export default parallel(lessTask, ...createEverys());
+export default parallel(lessTask, ...everys());
