@@ -6,9 +6,12 @@ specifiers:
   '@types/gulp-autoprefixer': ^0.0.33
   '@types/gulp-clean-css': ^4.3.0
   '@types/gulp-less': ^0.0.32
+  '@types/gulp-postcss': ^8.0.1
+  '@types/tailwindcss': ^2.2.4
   '@vitejs/plugin-vue': ^1.9.4
   '@vitejs/plugin-vue-jsx': ^1.2.0
   autoprefixer: ^10.3.7
+  fast-glob: ^3.2.7
   gulp: ^4.0.2
   gulp-autoprefixer: ^8.0.0
   gulp-clean-css: ^4.3.0
@@ -35,9 +38,12 @@ devDependencies:
   '@types/gulp-autoprefixer': 0.0.33
   '@types/gulp-clean-css': 4.3.0
   '@types/gulp-less': 0.0.32
+  '@types/gulp-postcss': registry.npmmirror.com/@types/gulp-postcss/8.0.1
+  '@types/tailwindcss': registry.npmmirror.com/@types/tailwindcss/2.2.4
   '@vitejs/plugin-vue': 1.9.4_vite@2.6.14
   '@vitejs/plugin-vue-jsx': 1.2.0
   autoprefixer: 10.4.0_postcss@8.3.11
+  fast-glob: registry.nlark.com/fast-glob/3.2.7
   gulp: 4.0.2
   gulp-autoprefixer: 8.0.0_gulp@4.0.2
   gulp-clean-css: 4.3.0
@@ -493,10 +499,6 @@ packages:
       source-map: 0.6.1
     dev: true
 
-  /@types/expect/1.20.4:
-    resolution: {integrity: sha512-Q5Vn3yjTDyCMV50TB6VRIbQNxSE4OmZR86VSbGaNpfUolm0iePBB4KdEEHmxoY5sT2+2DIvXW0rvMDP2nHZ4Mg==}
-    dev: true
-
   /@types/glob-stream/6.1.1:
     resolution: {integrity: sha512-AGOUTsTdbPkRS0qDeyeS+6KypmfVpbT5j23SN8UPG63qjKXNKjXn6V9wZUr8Fin0m9l8oGYaPK8b2WUMF8xI1A==}
     dependencies:
@@ -584,7 +586,7 @@ packages:
   /@types/vinyl/2.0.6:
     resolution: {integrity: sha512-ayJ0iOCDNHnKpKTgBG6Q6JOnHTj9zFta+3j2b8Ejza0e4cvRyMn0ZoLEmbPrTHe5YYRlDYPvPWVdV4cTaRyH7g==}
     dependencies:
-      '@types/expect': 1.20.4
+      '@types/expect': registry.npmmirror.com/@types/expect/1.20.4
       '@types/node': registry.npmmirror.com/@types/node/16.11.9
     dev: true
 
@@ -5115,6 +5117,21 @@ packages:
       js-tokens: registry.nlark.com/js-tokens/4.0.0
     dev: true
 
+  registry.npmmirror.com/@types/expect/1.20.4:
+    resolution: {integrity: sha1-gojlFze/fjq118d7+mlYg3RSZOU=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@types/expect/download/@types/expect-1.20.4.tgz}
+    name: '@types/expect'
+    version: 1.20.4
+    dev: true
+
+  registry.npmmirror.com/@types/gulp-postcss/8.0.1:
+    resolution: {integrity: sha1-QTCrook4TokAOcmmBas9qLw3ZtE=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@types/gulp-postcss/download/@types/gulp-postcss-8.0.1.tgz}
+    name: '@types/gulp-postcss'
+    version: 8.0.1
+    dependencies:
+      '@types/node': registry.npmmirror.com/@types/node/16.11.9
+      '@types/vinyl': registry.npmmirror.com/@types/vinyl/2.0.6
+    dev: true
+
   registry.npmmirror.com/@types/node/16.11.9:
     resolution: {integrity: sha512-MKmdASMf3LtPzwLyRrFjtFFZ48cMf8jmX5VRYrDQiJa8Ybu5VAmkqBWqKU8fdCwD8ysw4mQ9nrEHvzg6gunR7A==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@types/node/download/@types/node-16.11.9.tgz}
     name: '@types/node'
@@ -5125,6 +5142,21 @@ packages:
     resolution: {integrity: sha1-L4u0QUNNFjs1+4/9zNcTiSf/uMA=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@types/parse-json/download/@types/parse-json-4.0.0.tgz}
     name: '@types/parse-json'
     version: 4.0.0
+    dev: true
+
+  registry.npmmirror.com/@types/tailwindcss/2.2.4:
+    resolution: {integrity: sha1-w7yn0mXmCP/FCm0aSTK1tTvhRVM=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@types/tailwindcss/download/@types/tailwindcss-2.2.4.tgz}
+    name: '@types/tailwindcss'
+    version: 2.2.4
+    dev: true
+
+  registry.npmmirror.com/@types/vinyl/2.0.6:
+    resolution: {integrity: sha1-stE0YDVXp8PStdPcI4Y+orXrKbA=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@types/vinyl/download/@types/vinyl-2.0.6.tgz}
+    name: '@types/vinyl'
+    version: 2.0.6
+    dependencies:
+      '@types/expect': registry.npmmirror.com/@types/expect/1.20.4
+      '@types/node': registry.npmmirror.com/@types/node/16.11.9
     dev: true
 
   registry.npmmirror.com/acorn/7.4.1:
