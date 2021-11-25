@@ -2,6 +2,7 @@ import { createApp } from "vue";
 import App from "./app";
 // import App from "./app.vue";
 import "../packages/index.less"
+import "../packages/tailwindcss.css"
 import meri from "../packages/index"
 
 

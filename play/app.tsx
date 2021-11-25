@@ -27,9 +27,9 @@ export default defineComponent({
           <p><m-button size="large" shape="circle">circle</m-button></p>
           <p><m-button size="medium" shape="circle">circle</m-button></p>
           <p><m-button size="medium" shape="round">round</m-button></p>
+          <div class="w-20 bg-red-500">123</div>
         </div>
       </div>
-
     )
   }
 })

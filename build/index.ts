@@ -14,7 +14,7 @@ const tasks: TaskFunction = series(
         // 构建ES
         withTaskName("ts", ts),
         // 构建Less
-        withTaskName("less", less),
+        less,
         // // 构建文档
         // withTaskName("doc", doc)
     ),
