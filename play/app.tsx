@@ -1,12 +1,10 @@
 import { defineComponent, h } from "vue";
 import { MButton, MAvatar } from "../packages/index"
-import demo from "./demo"
 
 export default defineComponent({
   components: {
     MButton,
     MAvatar,
-    demo
   },
   setup() {
     return () => (

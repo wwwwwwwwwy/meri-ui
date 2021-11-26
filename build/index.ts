@@ -17,7 +17,7 @@ const tasks: TaskFunction = series(
         // 复制字体 主题等文件
         withTaskName("theme", theme),
         // 构建Less
-        less,
+        withTaskName("less", less),
         // // 构建文档
         // withTaskName("doc", doc)
     ),
