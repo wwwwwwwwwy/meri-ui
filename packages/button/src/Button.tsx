@@ -79,8 +79,16 @@ const Button = defineComponent({
                 // onClick: handleClick,
             };
 
+            if (props.type === ButtonType.primary) {
+                return (
+                    <button class="bg-type-primary" style={styleVars.value}>
+                        {slots.default?.()}
+                    </button>
+                )
+            }
+
             return (
-                <button class="bg-red-500 dark:bg-green-800" style={styleVars.value}>
+                <button class="bg-type-primary" style={styleVars.value}>
                     {slots.default?.()}
                 </button>
             )

@@ -37,7 +37,7 @@ const clean = {
 
 // 构建整体的CSS文件
 async function lessTask() {
-    return src(path.resolve(packagesSrc, "*.{less,css}"))
+    return src([path.resolve(packagesSrc, "*.{less,css}"), path.resolve(packagesSrc, "styles", "*.{less,css}")])
         .pipe(less())
         .pipe(postcss([
             tailwindcss(tailwindcssconfig as any)

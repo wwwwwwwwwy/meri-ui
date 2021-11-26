@@ -3,6 +3,7 @@ import { series, parallel, TaskFunction } from "gulp";
 import clear from "./clean"
 import ts from "./ts"
 import less from "./less"
+import theme from "./theme";
 import packages from './packages'
 import doc from "./doc"
 import { withTaskName } from "./utils";
@@ -13,6 +14,8 @@ const tasks: TaskFunction = series(
     parallel(
         // 构建ES
         withTaskName("ts", ts),
+        // 复制字体 主题等文件
+        withTaskName("theme", theme),
         // 构建Less
         less,
         // // 构建文档
