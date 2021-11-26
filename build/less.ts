@@ -21,11 +21,6 @@ function every() {
         .pipe(less())
         .pipe(autoprefixer())
         .pipe(cleanCss())
-        // .pipe(rename(p => ({
-        //     {
-        //         dirname:
-        //     }
-        // })))
         .pipe(rename(p => ({
             ...p,
             dirname: `m-${path.join(p.dirname, '..')}`
