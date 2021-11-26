@@ -48,7 +48,6 @@ const Button = defineComponent({
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
 
-        const classVars = 'm-button';
         const styleVars = computed(() => {
 
             return {
@@ -57,13 +56,13 @@ const Button = defineComponent({
             }
         });
 
-        return (...argu) => {
+        return () => {
 
 
             const title = props.title;
             const disabled = props.disabled;
 
-            const classNames = ['m-button'];
+            const classNames = [' bg-blue-500'];
 
             // 普通按钮
             // 添加背景演示
@@ -81,7 +80,7 @@ const Button = defineComponent({
             };
 
             return (
-                <button class="bg-gray-500" style={styleVars.value}>
+                <button class="bg-red-500 dark:bg-green-800" style={styleVars.value}>
                     {slots.default?.()}
                 </button>
             )
