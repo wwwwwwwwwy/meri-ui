@@ -1,7 +1,7 @@
 import { createApp } from "vue";
 import App from "./app";
-import "../packages/index.less"
-import meri from "../packages/index"
+import "../packages/theme/index.less"
+import meri from "../packages/components"
 
 
 const app = createApp(App);

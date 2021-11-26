@@ -1,5 +1,5 @@
 import { defineComponent, h } from "vue";
-import { MButton, MAvatar } from "../packages/index"
+import { MButton, MAvatar } from "../packages/components"
 
 export default defineComponent({
   components: {

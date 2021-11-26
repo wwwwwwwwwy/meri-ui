@@ -6,11 +6,10 @@
  * @Description: 主题切换
  */
 export default () => {
-    let theme = localStorage.getItem('theme');
+    let theme = window.localStorage.getItem('theme');
     let isDark = theme == 'dark';
     if (isDark) {
         document.documentElement.classList.add('dark');
-        import('../../packages/styles/theme/dark.css');
     }
     setTimeout(function () {
         if (!document.getElementById('toggle-dark-button')) {
@@ -27,23 +26,23 @@ export default () => {
                 theme = isDark ? 'dark' : 'default';
                 toggleDom.title = isDark ? '深色主题' : '亮色主题';
                 if (isDark) {
-                    import('../../packages/styles/theme/dark.css').then(res => {
-                        let style = document.createElement('style');
-                        style.innerHTML = res.default;
-                        document.head.appendChild(style);
-                    });
-                    document.getElementById('theme').style.display = 'none';
-                    document.getElementById('theme1').style.display = 'block';
+                    // import('../../packages/styles/theme/dark.css').then(res => {
+                    //     let style = document.createElement('style');
+                    //     style.innerHTML = res.default;
+                    //     document.head.appendChild(style);
+                    // });
+                    // document.getElementById('theme').style.display = 'none';
+                    // document.getElementById('theme1').style.display = 'block';
                     document.documentElement.classList.add('dark');
                     window.localStorage.setItem('theme', theme);
                 } else {
-                    import('../../packages/styles/theme/default.css').then(res => {
-                        let style = document.createElement('style');
-                        style.innerHTML = res.default;
-                        document.head.appendChild(style);
-                    });
-                    document.getElementById('theme1').style.display = 'none';
-                    document.getElementById('theme').style.display = 'block';
+                    // import('../../packages/styles/theme/default.css').then(res => {
+                    //     let style = document.createElement('style');
+                    //     style.innerHTML = res.default;
+                    //     document.head.appendChild(style);
+                    // });
+                    // document.getElementById('theme1').style.display = 'none';
+                    // document.getElementById('theme').style.display = 'block';
                     document.documentElement.classList.remove('dark');
                     window.localStorage.setItem('theme', 'default');
                 }

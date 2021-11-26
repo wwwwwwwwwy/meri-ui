@@ -88,7 +88,7 @@ const Button = defineComponent({
             }
 
             return (
-                <button class="bg-type-primary" style={styleVars.value}>
+                <button class="m-button m-button-primary" style={styleVars.value}>
                     {slots.default?.()}
                 </button>
             )

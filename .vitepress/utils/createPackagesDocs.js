@@ -8,10 +8,10 @@
 const fs = require('fs');
 const matter = require('gray-matter');
 const path = require('path');
-const packagesPath = path.join(__dirname, '../../packages'); //组件库路径
+const packagesPath = path.join(__dirname, '../../packages/components'); //组件库路径
 const packagesDocs = fs.readdirSync(packagesPath);//读取组件下所有的文件
 // 组件库侧边栏配置
-let packagesNav = { text: '组件', link: '/packages/', activeMatch: '^/packages/' };
+let packagesNav = { text: '组件', link: '/packages/components/', activeMatch: '^/packages/' };
 
 let packagesSidebar = [
     {
@@ -28,7 +28,7 @@ packagesDocs.forEach(docs => {
         const { index, text } = matter.read(docPath).data;
         packagesSidebar[index].children.push({
             text,
-            link: `/packages/${docs}/`
+            link: `/packages/components/${docs}/`
         });
         // 导出所有的组件
         components += `export * from './${docs}'\n`
