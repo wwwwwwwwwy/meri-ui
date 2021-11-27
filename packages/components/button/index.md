@@ -10,54 +10,141 @@ sidebarDepth: 2
 
 ## 演示
 
-### 基础用法
+### Type 类型
 
 <demo>
 <template #source>
-  <m-button>default</m-button>
-  <m-button>primary</m-button>
+  <m-button type="primary">primary</m-button>
+  <m-button type="error" >error</m-button>
+  <m-button type="default" >default</m-button>
+  <m-button type="primary" disabled >disabled</m-button>
+  <m-button type="link" >link</m-button>
+  <m-button type="text" >text</m-button>
 </template>
 
-通过 `size` 等于small、medium、large、或者自定义number来设置头像大小，通过 `radius` 设置为px或者%自定义圆角
+通过 `type` 等于primary、error、default、或者disabled 来控制按钮的状态。
   
 
 ```vue
  <template>
-    <m-avatar  size="small" src="/avatar-default.png"></m-avatar>
-    <m-avatar  size="medium" src="/avatar-default.png"></m-avatar>
-    <m-avatar  size="large" src="/avatar-default.png"></m-avatar>
-    <m-avatar  :size="48" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="0" size="small" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="4px" size="medium" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="10%" size="large" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="20px" :size="48" src="/avatar-default.png"></m-avatar>
+  <m-button type="primary">primary</m-button>
+  <m-button type="error" >error</m-button>
+  <m-button type="default" >default</m-button>
+  <m-button type="primary" disabled >disabled</m-button>
+  <m-button type="link" >link</m-button>
+  <m-button type="text" >text</m-button>
 </template>
  ```
 
 </demo>
 
+### Size 尺寸
+
+<demo>
+<template #source>
+  <m-button type="primary" size="large">large</m-button>
+  <m-button type="primary" size="medium">medium</m-button>
+  <m-button type="primary" size="small">small</m-button>
+</template>
+
+通过 `size` 等于large、medium、small、来控制按钮的状态。
+  
+
+```vue
+ <template>
+  <m-button type="primary" size="large">large</m-button>
+  <m-button type="primary" size="medium">medium</m-button>
+  <m-button type="primary" size="small">small</m-button>
+</template>
+ ```
+
+</demo>
+
+### Icon 图标
+
+<demo>
+<template #source>
+  <m-button type="primary">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+  <m-button type="primary">
+    编辑
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+   <m-button>
+    <m-icon type="iconbianji2"></m-icon>
+    编辑
+  </m-button>
+   <m-button type="error">
+    编
+    <m-icon type="iconbianji2"></m-icon>
+    辑
+  </m-button>
+   <m-button type="link">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+     <m-button type="text">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+  <m-button icon="true" type="primary">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+    <m-button icon="true">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+</template>
+
+通过 `icon` 来改变按钮的形状，内部图标的样式采用的插槽的方式传入（为了更加灵活）。
+  
+
+```vue
+ <template>
+ <m-button type="primary">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+  <m-button type="primary">
+    编辑
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+   <m-button>
+    <m-icon type="iconbianji2"></m-icon>
+    编辑
+  </m-button>
+   <m-button type="error">
+    编
+    <m-icon type="iconbianji2"></m-icon>
+    辑
+  </m-button>
+   <m-button type="link">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+     <m-button type="text">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+  <m-button icon="true" type="primary">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+    <m-button icon="true">
+    <m-icon type="iconbianji2"></m-icon>
+  </m-button>
+</template>
+ ```
+
+</demo>
+
+
+
 ## API
 
 ### Attributes
 
-| 名称 | 类型 | 可选值                 | 默认值   | 说明 |
-| :--- | :--- | :-------------------- | :----- | :----- |
-| color | String   | 颜色名 / RGB / 十六进制 / hsl |  #8d9399    |文本头像的颜色|
-| bgColor | String   | 颜色名 / RGB / 十六进制 / hsl |  #eff0f1    |文本头像的背景色|
-| fontSize | Number   |  |  14    |文本头像的大小|
-| radius | String   |  |  100%    |圆角大小|
-| src | String   |  |  undefined    |图片头像的资源地址	|
-| size | String   | small / medium / large |  undefined    |图片头像的大小	|
-| fit | String   | fill / contain / cover / none / scale-down  |  fill    |头像的图片在容器内的的适应类型	|
+| 名称     | 类型   | 可选值                                     | 默认值    | 说明                           |
+| :------- | :----- | :----------------------------------------- | :-------- | :----------------------------- |
+| size     | String | large / medium / small                     | medium    | 按钮大小                       |
+| type     | String | default / primary / error / link /  text   | default   | 按钮类型                       |
 
 ### Events
 
-| 名称	 | 参数 |           说明       |
-| :--- | :--- | :-------------------- | 
-|onError|(e: Event)|图片类头像加载失败的回调|
-
-### Slot
-
-| 名称	 | 参数   |     说明           |
-| :--- | :--- | :-------------------- | 
-|onError||头像内填充的内容|
+| 名称    | 参数       | 说明                     |
+| :------ | :--------- | :----------------------- |
+| onClick | (e: Event) | 按钮点击回调 |

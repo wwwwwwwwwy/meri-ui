@@ -17,10 +17,6 @@
     cursor: pointer;
     border-radius: var(--big-radius);
 
-    // 默认边框1px
-    &.border {
-        border-width: 1px;
-    }
 
     &:after {
         border: none;
@@ -28,11 +24,16 @@
 
     &:disabled {
         background-color: var(--disable-color) !important;
-        cursor: not-allowed;
+        cursor: not-allowed !important;
+        border: none !important;
+        color: var(--disable-title) !important;
 
         &:hover {
             opacity: 1 !important;
             background-color: var(--disable-color) !important;
+            cursor: not-allowed !important;
+            border: none !important;
+            color: var(--disable-title) !important;
         }
     }
 
@@ -51,6 +52,7 @@
         color: var(--title-color);
         border-color: var(--border-color);
         border-style: solid;
+        border-width: 1px;
 
         &:hover {
             border-color: var(--primary-color);
@@ -106,6 +108,14 @@
             min-width: 82px;
             min-height: 40px;
             font-size: var(--font-xl);
+
+            &.icon {
+                min-width: initial;
+                min-height: initial;
+                height: 32px;
+                width: 32px;
+                padding: 0;
+            }
         }
 
         &.link,
@@ -129,6 +139,14 @@
             min-width: 80px;
             min-height: 32px;
             font-size: var(--font-m);
+
+            &.icon {
+                min-width: initial;
+                min-height: initial;
+                height: 32px;
+                width: 32px;
+                padding: 0;
+            }
         }
 
         &.link,
@@ -152,6 +170,14 @@
             min-width: 68px;
             min-height: 28px;
             font-size: var(--font-m);
+
+            &.icon {
+                min-width: initial;
+                min-height: initial;
+                height: 32px;
+                width: 32px;
+                padding: 0;
+            }
         }
 
         &.link,
