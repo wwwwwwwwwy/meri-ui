@@ -9,7 +9,9 @@ export enum ButtonType {
     // 链接
     link = "link",
     // 文字
-    text = "text"
+    text = "text",
+    // 图标
+    // icon = "icon",
 }
 
 export enum ButtonShape {

@@ -29,6 +29,11 @@ const buttonProps = {
         type: Boolean as PropType<Disabled>,
         default: false
     },
+    // 是否需要边框
+    border: {
+        type: Boolean as PropType<boolean>,
+        default: true
+    },
     // title
     title: {
         type: String,
@@ -58,11 +63,17 @@ const Button = defineComponent({
 
         return () => {
 
+            const onClick = (e: any) => {
+                console.log(e);
+            }
 
             const title = props.title;
             const disabled = props.disabled;
 
-            const classNames = [' bg-blue-500'];
+            // 获取按钮是Icon 合适对应得Button
+            const classNames = ['m-button'];
+            // 添加边框
+            if (props.border) classNames.push("border");
 
             // 普通按钮
             // 添加背景演示
@@ -76,19 +87,26 @@ const Button = defineComponent({
                 ...attrs,
                 title,
                 disabled,
-                // onClick: handleClick,
+                onClick,
+                class: classNames,
+                style: styleVars
             };
 
-            if (props.type === ButtonType.primary) {
+            const varattrs = {
+
+            }
+
+            if (props.type === ButtonType.icon) {
+
                 return (
-                    <button class="bg-type-primary" style={styleVars.value}>
-                        {slots.default?.()}
-                    </button>
+                    <div {...buttonProps} style={styleVars.value}>
+                        <span class="iconcreate"></span>
+                    </div>
                 )
             }
 
             return (
-                <button class="m-button m-button-primary" style={styleVars.value}>
+                <button  {...buttonProps} style={styleVars.value}>
                     {slots.default?.()}
                 </button>
             )

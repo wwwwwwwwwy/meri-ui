@@ -1,11 +1,201 @@
+// 素有按钮的标签
 .m-button {
     position: relative;
-    display: inline-block;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
+
+    // 清理按钮样式
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border-radius: 0;
+    background-color: transparent;
+    line-height: inherit;
+    width: max-content;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--big-radius);
+
+    // 默认边框1px
+    &.border {
+        border-width: 1px;
+    }
+
+    &:after {
+        border: none;
+    }
+
+    &:disabled {
+        background-color: var(--disable-color) !important;
+        cursor: not-allowed;
+
+        &:hover {
+            opacity: 1 !important;
+            background-color: var(--disable-color) !important;
+        }
+    }
+
+    // 绑定不同按钮的颜色
+    &.primary {
+        background: var(--primary-color);
+        color: var(--title-white);
+
+        &:hover {
+            opacity: var(--opacity-hover);
+        }
+    }
+
+    &.default {
+        background: var(--background-color);
+        color: var(--title-color);
+        border-color: var(--border-color);
+        border-style: solid;
+
+        &:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+    }
+
+    &.error {
+        background: var(--danger-color);
+        color: var(--title-white);
+
+        &:hover {
+            opacity: var(--opacity-hover);
+        }
+    }
+
+    &.link {
+        color: var(--primary-color);
+
+        &:hover {
+            opacity: var(--opacity-hover);
+        }
+    }
+
+    // &.icon {
+    //     font-family: icon;
+    //     color: var(--title-color);
+
+    //     border-color: var(--border-color);
+    //     border-style: solid;
+
+    //     &:hover {
+    //         border-color: var(--primary-color);
+    //         color: var(--primary-color);
+    //     }
+    // }
+
+    &.text {
+        color: var(--title-color);
+
+        &:hover {
+            color: var(--primary-color);
+        }
+    }
+
+    // 不同尺寸的样式
+    &.large {
+
+        &.primary,
+        &.default,
+        &.error {
+            padding: 0 20px;
+            min-width: 82px;
+            min-height: 40px;
+            font-size: var(--font-xl);
+        }
+
+        &.link,
+        &.text {
+            font-size: var(--font-xl);
+        }
+
+        // &.icon {
+        //     // width: 32px;
+        //     // height: 32px;
+        //     font-size: var(--font-xl);
+        // }
+    }
+
+    &.medium {
+
+        &.primary,
+        &.default,
+        &.error {
+            padding: 0 20px;
+            min-width: 80px;
+            min-height: 32px;
+            font-size: var(--font-m);
+        }
+
+        &.link,
+        &.text {
+            font-size: var(--font-m);
+        }
+
+        // &.icon {
+        //     width: 32px;
+        //     height: 32px;
+        //     font-size: var(--font-xl);
+        // }
+    }
+
+    &.small {
+
+        &.primary,
+        &.default,
+        &.error {
+            padding: 0 20px;
+            min-width: 68px;
+            min-height: 28px;
+            font-size: var(--font-m);
+        }
+
+        &.link,
+        &.text {
+            font-size: var(--font-m);
+        }
+
+        // &.icon {
+        //     width: 32px;
+        //     height: 32px;
+        //     font-size: var(--font-xl);
+        // }
+    }
+
 }
 
-.m-button-primary {
-    background: var(--primary-color);
-    color: var(--title-white);
-}
+// .m-icon {
+//     position: relative;
+//     display: inline-block;
+//     justify-content: center;
+//     align-items: center;
+
+//     // 清理按钮样式
+//     margin: 0;
+//     padding: 0;
+//     outline: none;
+//     border-radius: 0;
+//     background-color: transparent;
+//     line-height: inherit;
+//     width: max-content;
+//     border: none;
+//     cursor: pointer;
+//     border-radius: var(--big-radius);
+//     font-family: "icon";
+
+//     &.large {
+//         font-size: var(--font-xl);
+//     }
+
+//     &.medium {
+//         font-size: var(--font-m);
+//     }
+
+//     &.small {
+//         font-size: var(--font-m);
+//     }
+// }
