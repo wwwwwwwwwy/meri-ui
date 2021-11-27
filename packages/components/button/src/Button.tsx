@@ -92,19 +92,6 @@ const Button = defineComponent({
                 style: styleVars
             };
 
-            const varattrs = {
-
-            }
-
-            if (props.type === ButtonType.icon) {
-
-                return (
-                    <div {...buttonProps} style={styleVars.value}>
-                        <span class="iconcreate"></span>
-                    </div>
-                )
-            }
-
             return (
                 <button  {...buttonProps} style={styleVars.value}>
                     {slots.default?.()}
