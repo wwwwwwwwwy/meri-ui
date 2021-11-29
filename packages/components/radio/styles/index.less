@@ -1,0 +1,68 @@
+// 素有按钮的标签
+.m-radio {
+    display: inline-flex;
+    vertical-align: center;
+    line-height: 16px;
+    cursor: pointer;
+
+    .radio {
+        display: inline-block;
+        box-sizing: border-box;
+        height: 16px;
+        width: 16px;
+        border-radius: 50%;
+        margin-right: 8px;
+        border-width: 1px;
+        border-style: solid;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+
+
+        // 绑定不同按钮的颜色
+        &.uncheck {
+            border-color: var(--border-color);
+            background: var(--background-color);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &.checked {
+            border-color: var(--primary-color);
+            background: var(--background-color);
+
+            &::after {
+                display: block;
+                background: var(--primary-color);
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                content: " ";
+            }
+        }
+    }
+
+    &.disabled {
+        cursor: not-allowed;
+
+        .radio {
+
+            // 绑定不同按钮的颜色
+            &.uncheck {
+                border-color: var(--disable-title);
+                background: var(--disable-color);
+            }
+
+            &.checked {
+                background: var(--background-color);
+                border-color: var(--disable-title);
+
+                &:after {
+                    background: var(--disable-title);
+                }
+            }
+
+        }
+    }
+}
