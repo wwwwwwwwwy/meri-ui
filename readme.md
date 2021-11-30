@@ -1,32 +1,114 @@
 
 # 组件开发文档
 
+### 常用命令行
+
+默认地址 http://localhost:3000/
+
+```shell
+pnpm run doc:dev // 运行开发中的文档
+pnpm run build:docs // 构建文档
+pnpm run dev // 启动开发项目
+pnpm run build // 构建组件库
+pnpm run push // 推送组件库到npn 仓库
+```
+
+### 目录接口简介
+
+```
+├── build
+│   ├── clean.ts // 清理之前的构建的dist 包
+│   ├── doc.ts   // 构建文档的gulp任务
+│   ├── font.ts  // 构建字体文件的gulp 任务
+│   ├── index.ts // 整体构建组件的任务
+│   ├── less.ts  // 构建less 文件的任务，包含全局样式和按需加载的样式
+│   ├── packages.ts // 复制当前 packages.json 到dist 的任务
+│   ├── ts.ts    // 构建Ts,Tsx的gulp任务
+│   └── utils    // 构建过程中常用的函数
+│       ├── config.ts // 构建TS的配置以及输出的文件夹
+│       ├── index.ts  // 公用函数
+│       └── paths.ts  // 构建过程中常用的路径
+├── dist  // 构建输出的文件夹
+├── guide // 组件库文档的介绍
+│   └── introduction.md
+├── index.md  // 组件库文档的介绍
+├── node_modules
+├── package.json
+├── packages 
+│   ├── components  // 组件的内容文件
+│   │   ├── button
+│   │   │   ├── index.md
+│   │   │   ├── index.ts
+│   │   │   ├── src
+│   │   │   │   ├── Button.tsx
+│   │   │   │   └── ButtonProps.ts
+│   │   │   └── styles
+│   │   │       └── index.less
+│   │   ├── components.ts // 组件汇总暴露的文件
+│   │   ├── index.ts  // 组件库全局安装文件
+│   │   ├── shims.d.ts
+│   │   └── utils // 组件开发过程中通用的函数
+│   │       ├── position.ts
+│   │       ├── types.ts
+│   │       └── with-intall.ts
+│   └── theme // 组件库用到的公用样式以及字体文件
+│       ├── fonts
+│       │   ├── font.less  // 图标子图的文件样式
+│       │   ├── iconfont.ttf
+│       │   ├── iconfont.woff
+│       │   └── iconfont.woff2
+│       ├── index.less // 全局加载的样式
+│       ├── styles
+│       │   ├── base.less
+│       │   ├── dark.less
+│       │   └── default.less
+│       └── theme.css // 主题的样式文件
+├── play // 开发过程中使用的项目
+│   ├── app.tsx
+│   ├── app.vue
+│   ├── index.html
+│   ├── main.ts
+│   ├── node_modules
+│   ├── package.json
+│   └── vite.config.ts
+├── public
+│   ├── avatar-default.png
+│   └── logo.svg
+├── readme.md
+├── storage
+├── tsconfig.json
+└── vite.config.js
+```
+
+
 ### 新建一个新的组件
 
-1、 新建组件文件夹
+1. 新建组件文件夹
 
 ```
 mkdir packages/components/breadcrumb
 ```
 
-2、 新建组件文件夹
+2. 新建组件文件夹
 
 ```
 mkdir packages/components/breadcrumb/styles
 mkdir packages/components/breadcrumb/src
 ```
 
-3、 添加入口文件
+3. 添加入口文件
 
 ```
 touch packages/components/breadcrumb/index.ts
-touch packages/components/breadcrumb/src/Breadcrumb.tsx
-touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 touch packages/components/breadcrumb/styles/index.less
 touch packages/components/breadcrumb/index.md
+touch packages/components/breadcrumb/src/Breadcrumb.tsx
+touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 ```
 
 4. 组件内容
+
+packages/components/breadcrumb/src/Breadcrumb.tsx
    
 ```vue
 import { defineComponent, h, ref, PropType, computed } from 'vue';
@@ -59,7 +141,9 @@ const Button = defineComponent({
 export default Button;
 ```
 
-5、 样式文件
+5. 样式文件
+
+packages/components/breadcrumb/styles/index.less
 
 ```less
 .m-breadcrumb {
@@ -67,7 +151,9 @@ export default Button;
 }
 ```
 
-6. 添加整个组件的入口文件
+6. 添加组件的入口文件
+
+packages/components/breadcrumb/index.ts
 
 ```ts
 import { withInstall, SFCWithInstall } from '../utils/with-intall'
@@ -80,6 +166,8 @@ export * from './src/Breadcrumb'
 
 7. TS组件暴露到全局
 
+packages/components/components.ts
+
 ```diff
 export * from './avatar'
 export * from './button'
@@ -89,7 +177,9 @@ export * from './radio'
 + export * from './breadcrumb'
 ```
 
-8、 组件样式暴露到全局
+8. 组件样式暴露到全局
+
+packages/theme/index.less
 
 ```diff
 // 获取每个组件的单独样式
@@ -100,3 +190,15 @@ export * from './radio'
 @import '../components/radio/styles/index.less';
 + @import '../components/breadcrumb/styles/index.less';
 ```
+
+### 样式管理
+
+1. 每个组件的需要的样式必须只能暴露出一个当前组件类的作用域下,避免全局污染。
+
+```less
+.m-demo{
+
+}
+```
+
+2. 开发组件用到的所有演示必须使用 'packages/theme/styles/base.less' 文件中的颜色变量（后期会通过var实现主题切换）。如果base.less 中的颜色不满足需求，请联系的wangying@persagy.com 进行添加。
