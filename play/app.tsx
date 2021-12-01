@@ -11,8 +11,8 @@ export default defineComponent({
     return () => (
       <div>
         <div>
-          <m-breadcrumb onClick={click} modelValue={value.value}>checkbox</m-breadcrumb>
-          <m-breadcrumb v-model={value.value}>checkbox</m-breadcrumb>
+          <m-button onClick={click} modelValue={value.value}>checkbox</m-button>
+          <m-button v-model={value.value}>checkbox</m-button>
         </div>
       </div>
     )
