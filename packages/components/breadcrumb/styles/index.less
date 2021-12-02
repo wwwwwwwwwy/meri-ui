@@ -1,3 +1,11 @@
 .m-breadcrumb {
-    color: var(--primary-color);
+  color: var(--title-color);
+  display: flex;
+  align-items: center;
+
+  &-item {
+    &:last-child .separator {
+      display: none;
+    }
+  }
 }
