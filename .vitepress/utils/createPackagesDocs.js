@@ -34,10 +34,19 @@ packagesDocs.forEach(docs => {
         components += `export * from './${docs}'\n`
     }
 });
+
+
 //第一个组件路径为默认
 packagesNav.link = packagesSidebar[0].children[0].link;
+// 无需index.md文件的组件
+const packagesNoDocs = ['breadcrumbItem'];
+packagesNoDocs.forEach(packages => {
+    components += `export * from './${packages}'\n`
+});
+
 // 把需要导出的组件库，写入指定文件
 fs.writeFileSync(packagesPath + '/components.ts', components)
+
 
 exports.packagesNav = packagesNav;
 exports.packagesSidebar = packagesSidebar;

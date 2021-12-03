@@ -2,9 +2,9 @@
  * @Description: 面包屑item组件
  */
 import {defineComponent, h, inject} from 'vue';
-import {BreadcrumbItemProps} from "./BreadcrumbItemProps";
 import MIcon from "../../icon";
 import {mBreadcrumbKey} from '../../breadcrumb/tokens';
+import {BreadcrumbItemProps} from "./BreadcrumbItemProps";
 
 const BreadcrumbItem = defineComponent({
     name: "BreadcrumbItem",
@@ -22,13 +22,16 @@ const BreadcrumbItem = defineComponent({
                         !props.to ? (
                             <span class="m-breadcrumb__text">{slots.default?.()}</span>
                         ) : (
-                            <a class='m-breadcrumb__link' href={props.to}>{slots.default?.()}</a>
+                            <a
+                                class='m-breadcrumb__link'
+                                href={props.to}
+                            >{slots.default?.()}</a>
                         )
                     }
                     {
                         parent && parent.separator ? (
                             <span class='separator'>{parent.separator}</span>) : (
-                            <m-icon
+                            <MIcon
                                 type='iconyou2x'
                                 class='separator'
                             />

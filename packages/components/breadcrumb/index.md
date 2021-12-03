@@ -21,7 +21,6 @@ sidebarDepth: 2
   </m-breadcrumb>
 </template>
 
-
 ```vue
 <template>
   <m-breadcrumb>
@@ -31,6 +30,7 @@ sidebarDepth: 2
   </m-breadcrumb>
 </template>
 ```
+
 </demo>
 
 ### 自定义分隔符
@@ -53,14 +53,22 @@ sidebarDepth: 2
    </m-breadcrumb>
  </template>
 ```
+
 </demo>
 
 ## API
 
-### Attributes
+### breadcrumb
 
-| 名称     | 类型   | 可选值                                     | 默认值    | 说明                           |
-| :------- | :----- | :----------------------------------------- | :-------- | :----------------------------- |
-| separator     | String                      | medium    |                       |分隔符
+| 名称     | 类型   | 默认值    | 说明
+| :------- | :----- | :----------------------------------------- | :-------- |
+| separator     | String                      |       无             |分隔符
+
+### breadcrumb-item
+
+|名称 | 类型 | 默认值  | 说明
+| :--- | :--- | :--- | :--- |
+| to | string |  无 | 跳转路由
+
 
 
