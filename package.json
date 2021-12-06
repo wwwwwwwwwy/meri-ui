@@ -32,7 +32,8 @@
     "serve": "vitepress serve",
     "dev": "pnpm -C play dev",
     "build": "gulp -f build/index.ts",
-    "push": "cd ./dist && npm publish"
+    "push": "cd ./dist && npm publish",
+    "make": "gulp -f build/make.ts"
   },
   "browserslist": [
     "last 2 versions",
@@ -45,6 +46,7 @@
     "@types/gulp-clean-css": "^4.3.0",
     "@types/gulp-less": "^0.0.32",
     "@types/gulp-rename": "^2.0.1",
+    "@types/lodash": "^4.14.177",
     "@vitejs/plugin-vue": "^1.9.4",
     "@vitejs/plugin-vue-jsx": "^1.2.0",
     "autoprefixer": "^10.3.7",
@@ -56,6 +58,7 @@
     "gulp-postcss": "^9.0.1",
     "gulp-rename": "^2.0.0",
     "gulp-typescript": "^6.0.0-alpha.1",
+    "lodash": "^4.17.21",
     "postcss": "^8.3.9",
     "postcss-cli": "^9.0.1",
     "rimraf": "^3.0.2",

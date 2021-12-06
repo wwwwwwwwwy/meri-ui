@@ -106,7 +106,8 @@ touch packages/components/breadcrumb/src/Breadcrumb.tsx
 touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 ```
 
-4. 组件内容
+
+1. 组件内容
 
 packages/components/breadcrumb/src/Breadcrumb.tsx
    

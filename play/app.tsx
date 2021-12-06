@@ -8,11 +8,16 @@ export default defineComponent({
     };
 
 
+    const slots = {
+      header: () => (
+        <h2>Header</h2>
+      )
+    }
+
     return () => (
       <div>
         <div>
-          <m-button onClick={click} modelValue={value.value}>checkbox</m-button>
-          <m-button v-model={value.value}>checkbox</m-button>
+          <m-select v-slots={slots}><div style="background:red;">111</div></m-select>
         </div>
       </div>
     )
