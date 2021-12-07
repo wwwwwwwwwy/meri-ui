@@ -2,7 +2,9 @@
  * @Description: 开关组件
  */
 import {defineComponent, h, PropType} from 'vue';
+import {isPromise} from '@vue/shared'
 import {SwitchState, SwitchSize} from "./SwitchProps";
+import MIcon from "../../icon";
 
 const SwitchProps = {
     // 是否是禁用状态
@@ -29,16 +31,51 @@ const Switch = defineComponent({
     name: "Switch",
     props: SwitchProps,
     emits: ['update:modelValue', 'change'],
+    components: {
+        MIcon,
+    },
     setup(props, {slots, attrs, emit}) {
         return () => {
-
-
-            // 事件 - 切换
-            const handleChange = (event: Event) => {
+            const handleValueChange = (event: Event | null) => {
                 if (props.disabled) return;
                 const {uncheck, checked} = SwitchState;
                 emit('update:modelValue', props.modelValue === uncheck ? checked : uncheck);
                 emit('change', props.modelValue, event);
+            }
+            // 事件 - 切换
+            const handleChange = (event: Event): void => {
+                if (props.disabled || props.loading) return;
+
+                const {beforeChange} = props
+                if (!beforeChange) {
+                    handleValueChange(event)
+                    return
+                }
+
+                // 返回值必须为promise或bool值
+                const handleBeforeChange = beforeChange();
+                // 是否是bool类型
+                const isBool = (val: unknown): val is boolean => typeof val === 'boolean';
+                // 是否是promise或bool类型
+                const isLegalType = isPromise(handleBeforeChange) || isBool(handleBeforeChange);
+                if (!isLegalType) throw Error('beforeChange must return type `Promise<boolean>` or `boolean`');
+
+                if (isPromise(handleBeforeChange)) {
+                    handleBeforeChange
+                        .then((result) => {
+                            // 返回成功后执行切换
+                            if (result) {
+                                handleValueChange(event)
+                            }
+                        })
+                        .catch((e) => {
+                            // 切换失败 - 异步操作reject
+                            console.warn(Error(`some error occurred: ${e}`));
+                        })
+                } else if (handleBeforeChange) {
+                    // 返回为true时，直接切换
+                    handleValueChange(event);
+                }
             }
 
             return (
@@ -53,7 +90,7 @@ const Switch = defineComponent({
                 >
                     <div class="m-switch__content">
                         <div class="m-switch__content_circle">
-                            {props.loading ? (<span>...</span>) : ''}
+                            {!props.loading ? (<MIcon class='loading' type='iconzujianneijiazai'/>) : ''}
                         </div>
                     </div>
                 </div>

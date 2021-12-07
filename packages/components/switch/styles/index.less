@@ -19,6 +19,18 @@
       transition: all 0.3s;
       display: flex;
       align-items: center;
+      font-size: 12px;
+
+      .loading {
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 12px;
+        height: 12px;
+        animation: loadingCircle 1s linear infinite;
+        color: var(--disable-title);
+        opacity: 0.45;
+      }
     }
   }
 
@@ -29,6 +41,10 @@
       &_circle {
         left: 100%;
         margin-left: -19px;
+
+        .loading {
+          color: var(--primary-color);
+        }
       }
     }
   }
@@ -53,5 +69,11 @@
     &.is-checked .m-switch__content_circle {
       margin-left: -15px;
     }
+  }
+}
+
+@keyframes loadingCircle {
+  100% {
+    transform: rotate(360deg);
   }
 }
