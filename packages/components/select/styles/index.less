@@ -1,0 +1,42 @@
+// 素有按钮的标签
+.m-select {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    // 清理按钮样式
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border-radius: 0;
+    background-color: transparent;
+    line-height: inherit;
+    width: max-content;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--big-radius);
+    box-sizing: border-box;
+
+
+    &:after {
+        border: none;
+    }
+
+    &:disabled {
+        background-color: var(--disable-color) !important;
+        cursor: not-allowed !important;
+        border: none !important;
+        color: var(--disable-title) !important;
+
+        &:hover {
+            opacity: 1 !important;
+            background-color: var(--disable-color) !important;
+            cursor: not-allowed !important;
+            border: none !important;
+            color: var(--disable-title) !important;
+        }
+    }
+
+
+}
