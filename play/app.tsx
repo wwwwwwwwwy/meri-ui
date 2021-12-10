@@ -1,4 +1,5 @@
 import { defineComponent, h, ref } from "vue";
+import {RouterLink, RouterView} from 'vue-router';
 export default defineComponent({
 
   setup() {
@@ -16,9 +17,13 @@ export default defineComponent({
 
     return () => (
       <div>
-        <div>
-          <m-select v-slots={slots}><div style="background:red;">111</div></m-select>
+        <div id="nav">
+          <RouterLink to="/avatar">avatar</RouterLink>
+          <RouterView/>
         </div>
+        {/*<div>*/}
+        {/*<m-select v-slots={slots}><div style="background:red;">111</div></m-select>*/}
+        {/*</div>*/}
       </div>
     )
   }

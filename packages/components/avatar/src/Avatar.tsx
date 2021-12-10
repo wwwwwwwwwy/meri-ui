@@ -60,7 +60,7 @@ const Avatar = defineComponent({
             <span class={classVars} style={styleVars.value as any}>
                 {
                     !slots.default && src ?
-                        (<img src={src} onError={onError}></img>) : (slots)
+                        (<img src={src} onError={onError}></img>) : slots.default?slots.default():''
                 }
             </span>
         )
