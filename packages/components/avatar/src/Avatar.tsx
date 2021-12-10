@@ -6,7 +6,7 @@
  * @Description: 头像 Avatar
  */
 import { h, computed, defineComponent, PropType } from 'vue';
-// import '../styles/index.less';
+import '../styles/index.less';
 
 const avatarProps = {
     src: String,
@@ -17,7 +17,7 @@ const avatarProps = {
     },
     color: {
         type: String,
-        default: '#8d9399'
+        default: '#0091FF'
     },
     bgColor: {
         type: String,
