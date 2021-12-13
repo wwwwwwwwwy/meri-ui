@@ -1,0 +1,90 @@
+.m-message {
+    // position: relative;
+    // top: 0;
+    // left: 50%;
+    // transform: translateX(-50%);
+    // height: 200px;
+    // width: 300px;
+    // text-align: center;
+    // color: var(--title-white);
+
+    // animation-name: message;
+    // animation-duration: 2s;
+    // animation-timing-function: linear;
+    // animation-delay: 2s;
+    // animation-iteration-count: infinite;
+    // animation-direction: alternate;
+    // animation-play-state: running;
+
+    // &.success {
+    //     background: var(--primary-color);
+    // }
+
+    // &.fail {
+    //     background: var(--danger-color);
+    // }
+
+    // @keyframes message {
+    //     from {
+    //         top: 0;
+    //     }
+
+    //     to {
+    //         top: -200px;
+    //     }
+    // }
+
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: center;
+
+    .message-item {
+        display: inline-block;
+        padding: 8px 16px;
+        text-align: center;
+
+        background-color: #e6f3ff;
+        font-size: 14px;
+        color: #007bff;
+        text-align: left;
+        box-shadow: 0 1px 1px 0 hsla(0, 0%, 80.4%, 0.5);
+        border-radius: 2px;
+        cursor: default;
+
+        &.success {
+            background: var(--primary-color);
+            color: var(--title-white);
+        }
+
+        &.fail {
+            color: var(--title-white);
+            background: var(--danger-color);
+        }
+    }
+
+
+
+    .move {
+
+        &-enter-active,
+        &-leave-active {
+            transition: opacity 1s;
+        }
+
+        &-enter-from,
+        &-leave-to {
+            opacity: 0;
+        }
+
+        &-enter-to,
+        &-leave-from {
+            opacity: 1;
+        }
+    }
+}

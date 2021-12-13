@@ -57,9 +57,6 @@ const Button = defineComponent({
             // 获取按钮是Icon 合适对应得Button
             const classNames = ['m-button'];
 
-            // 添加边框
-
-
             // 普通按钮
             // 添加背景演示
             classNames.push(props.type)
