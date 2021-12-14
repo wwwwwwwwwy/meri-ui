@@ -12,6 +12,8 @@ export const themeSrc = path.resolve(packagesSrc, 'theme')
 export const staticSrc = path.resolve(packagesSrc, 'static')
 // 字体文件入口
 export const fontSrc = path.resolve(themeSrc, 'fonts')
+// 模板文件夹
+export const templateSrc = path.resolve(RootSrc, 'build', 'template')
 
 // 项目中的dist文件夹
 export const outDirSrc = path.resolve(RootSrc, './dist')

@@ -1,13 +1,23 @@
 import { series, parallel } from "gulp"
 import { withTaskName, run } from "./utils"
-import { RootSrc } from "./utils/paths";
+import { RootSrc, templateSrc } from "./utils/paths";
 import path from "path";
 import fs from "fs/promises"
 
 // 全部驼峰命名
-const componentName = "Message";
+const componentName = "Dropdown";
 const dir = Array.from(componentName).map((word, index) => index == 0 ? word.toLowerCase() : word).join('');
 const className = `m${componentName}`.replace(/[A-Z]/g, (str) => `-${str.toLowerCase()}`)
+
+
+const replace = (text: string, name: string) => {
+    name = name.trim()
+    if (name === 'componentName') return componentName;
+    if (name === 'className') return className;
+    if (name === 'dir') return dir;
+    console.error(text);
+    return text;
+}
 
 export default series(
     withTaskName("创建一个新的组件", async (...argu) => {
@@ -27,60 +37,16 @@ export default series(
     )),
     withTaskName("写入文件", parallel(
         async () => {
-            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/index.ts`), `
-            import { withInstall, SFCWithInstall } from '../utils/with-intall'
-            import ${componentName} from './src/${componentName}'
-            export const M${componentName}: SFCWithInstall<typeof ${componentName}> = withInstall(${componentName})
-            export default M${componentName};
-            
-            export * from './src/${componentName}'`)
+            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/index.ts`), `${await fs.readFile(path.resolve(templateSrc, 'index.ts'))}`.replace(/\$\{(.*?)\}/g, replace))
         },
         async () => {
-            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/styles/index.less`), `
-            .${className}{
-
-            }`)
+            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/styles/index.less`), `${await fs.readFile(path.resolve(templateSrc, 'index.less'))}`.replace(/\$\{(.*?)\}/g, replace))
         },
         async () => {
-            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/index.md`), `
-            ---
-            index: 0
-            text: ${componentName}
-            sidebarDepth: 2
-            ---
-
-            # ${componentName}
-            `)
+            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/index.md`), `${await fs.readFile(path.resolve(templateSrc, 'index.md'))}`.replace(/\$\{(.*?)\}/g, replace))
         },
         async () => {
-            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/src/${componentName}.tsx`), `
-            import { defineComponent, h, ref, PropType, computed } from 'vue';
-            import { } from '../../utils/types';
-            import { } from "./${componentName}Props"
-            
-            const ${dir}Props = {
-
-            } as const;
-            
-            const ${componentName} = defineComponent({
-                name: "${componentName}",
-                props: ${dir}Props,
-                emits: ['click'],
-                setup(props, { slots, attrs, emit }) {
-            
-            
-                    return () => {
-            
-                        return (
-                            <div>
-                                {slots.default?.()}
-                            </div>
-                        )
-                    }
-                }
-            })
-            export default ${componentName};
-            `)
+            fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/src/${componentName}.tsx`), `${await fs.readFile(path.resolve(templateSrc, 'index.tsx'))}`.replace(/\$\{(.*?)\}/g, replace))
         },
         async () => {
             fs.writeFile(path.resolve(RootSrc, `packages/components/${dir}/src/${componentName}Props.ts`), `export default {}`)
