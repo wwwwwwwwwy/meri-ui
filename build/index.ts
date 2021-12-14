@@ -6,6 +6,7 @@ import less from "./less"
 import font from "./font";
 import packages from './packages'
 import doc from "./doc"
+import staticTask from './static'
 import { withTaskName } from "./utils";
 
 const tasks: TaskFunction = series(
@@ -23,6 +24,8 @@ const tasks: TaskFunction = series(
     ),
     // 复制package文件
     withTaskName("package", packages),
+    // 复制静态文件
+    withTaskName("static", staticTask),
 )
 
 //1.打包样式 2.打包工具方法 2.打包所有组件 3.打包每个组件 4.生成一个组件库 5.发布组件 

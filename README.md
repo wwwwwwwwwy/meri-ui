@@ -74,6 +74,8 @@ pnpm run push // 推送组件库到npn 仓库
 │   │       ├── position.ts
 │   │       ├── types.ts
 │   │       └── with-intall.ts
+│   ├── static  // 静态资源文件夹
+│   │   └── test.txt
 │   └── theme // 组件库用到的公用样式以及字体文件
 │       ├── fonts
 │       │   ├── font.less  // 图标子图的文件样式
