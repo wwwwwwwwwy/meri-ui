@@ -19,14 +19,14 @@ sidebarDepth: 2
   <m-button type="primary" disabled >置灰按钮</m-button>
   <m-button type="error" >删除按钮</m-button>
   <m-button type="text" >
-    <m-icon type="iconxiazai"></m-icon>
+    <m-icon type="icon-IconDownload"></m-icon>
     图标文字按钮
   </m-button>
   <m-button type="link">文字按钮</m-button>
   <m-button type="text" >
-    <m-icon type="iconbianji"></m-icon></m-button>
+    <m-icon type="icon-IconEdit"></m-icon></m-button>
   <m-button type="text" >
-      <m-icon type="iconshanchu"></m-icon>
+      <m-icon type="icon-IconDelete"></m-icon>
   </m-button>
 </template>
 
@@ -72,33 +72,24 @@ sidebarDepth: 2
 
 <demo>
 <template #source>
-  <m-button type="primary">
-    <m-icon type="iconbianji2"></m-icon>
+  <m-button type="text">
+    <m-icon type="icon-IconEdit"></m-icon>
   </m-button>
-  <m-button type="primary">
+  <m-button type="text">
     编辑
-    <m-icon type="iconbianji2"></m-icon>
+    <m-icon type="icon-IconEdit"></m-icon>
   </m-button>
-   <m-button>
-    <m-icon type="iconbianji2"></m-icon>
+   <m-button type="text">
+    <m-icon type="icon-IconEdit"></m-icon>
     编辑
   </m-button>
-   <m-button type="error">
+   <m-button type="text">
     编
-    <m-icon type="iconbianji2"></m-icon>
+    <m-icon type="icon-IconEdit"></m-icon>
     辑
   </m-button>
    <m-button type="link">
-    <m-icon type="iconbianji2"></m-icon>
-  </m-button>
-     <m-button type="text">
-    <m-icon type="iconbianji2"></m-icon>
-  </m-button>
-  <m-button icon="true" type="primary">
-    <m-icon type="iconbianji2"></m-icon>
-  </m-button>
-    <m-button icon="true">
-    <m-icon type="iconbianji2"></m-icon>
+    <m-icon type="icon-IconEdit"></m-icon>
   </m-button>
 </template>
 
@@ -107,33 +98,24 @@ sidebarDepth: 2
 
 ```vue
  <template>
- <m-button type="primary">
-    <m-icon type="iconbianji2"></m-icon>
+  <m-button type="text">
+    <m-icon type="icon-IconEdit"></m-icon>
   </m-button>
-  <m-button type="primary">
+  <m-button type="text">
     编辑
-    <m-icon type="iconbianji2"></m-icon>
+    <m-icon type="icon-IconEdit"></m-icon>
   </m-button>
-   <m-button>
-    <m-icon type="iconbianji2"></m-icon>
+   <m-button type="text">
+    <m-icon type="icon-IconEdit"></m-icon>
     编辑
   </m-button>
-   <m-button type="error">
+   <m-button type="text">
     编
-    <m-icon type="iconbianji2"></m-icon>
+    <m-icon type="icon-IconEdit"></m-icon>
     辑
   </m-button>
    <m-button type="link">
-    <m-icon type="iconbianji2"></m-icon>
-  </m-button>
-     <m-button type="text">
-    <m-icon type="iconbianji2"></m-icon>
-  </m-button>
-  <m-button icon="true" type="primary">
-    <m-icon type="iconbianji2"></m-icon>
-  </m-button>
-    <m-button icon="true">
-    <m-icon type="iconbianji2"></m-icon>
+    <m-icon type="icon-IconEdit"></m-icon>
   </m-button>
 </template>
  ```

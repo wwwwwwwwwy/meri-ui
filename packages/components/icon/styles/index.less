@@ -2,6 +2,7 @@
 .m-icon {
     display: inline;
     font-family: icon;
+    text-align: center;
 
     &.rotate {
         animation: rotate 1s linear infinite;
@@ -27,6 +28,27 @@
         100% {
             transform: rotate(360deg);
         }
+    }
+
+
+
+    // 尺寸
+    &.large {
+        line-height: 40px;
+        font-size: 16px;
+        padding: 0 8px;
+    }
+
+    &.medium {
+        line-height: 32px;
+        font-size: 16px;
+        padding: 0 4px;
+    }
+
+    &.small {
+        line-height: 28px;
+        font-size: 14px;
+        padding: 0 4px;
     }
 
 

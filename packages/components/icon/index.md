@@ -351,3 +351,4 @@ sidebarDepth: 2
 | 名称 | 类型   | 可选值     | 默认值     | 说明        |
 | :--- | :----- | :--------- | :--------- | :---------- |
 | type | String | 如图上所示 | iconcreate | Icon 的类型 |
+| rotate | Boolean | Boolean | false | 是否旋转 |
