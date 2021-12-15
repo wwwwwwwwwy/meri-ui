@@ -1,3 +1,12 @@
 node_modules
 .vitepress/dist
 dist
+.DS_Store
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.zip

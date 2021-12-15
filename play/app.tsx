@@ -1,5 +1,6 @@
 import { defineComponent, h, ref, Transition } from "vue";
 import { $Message } from "../packages/components";
+import {RouterLink, RouterView} from 'vue-router';
 export default defineComponent({
 
   setup() {
@@ -27,7 +28,10 @@ export default defineComponent({
 
     return () => (
       <div>
-
+        <div id="nav">
+          <RouterLink to="/avatar">avatar</RouterLink>
+          <RouterView/>
+        </div>
         <m-button onClick={click}>
           点我
         </m-button>

@@ -6,10 +6,19 @@
  * @Description: 头像 Avatar
  */
 import { h, computed, defineComponent, PropType } from 'vue';
-// import '../styles/index.less';
-
+import '../styles/index.less';
+import avatarDefault from '../../../static/img/avatar_default.png'
+import MIcon from "../../icon"
 const avatarProps = {
-    src: String,
+    type:{
+        type: String as PropType<'image' | 'logo' | 'text'>,
+        default: 'image'
+    },
+    iconName:String,
+    src:{
+        type: String,
+        default: avatarDefault
+    },
     radius: String,
     fontSize: {
         type: Number,
@@ -40,7 +49,7 @@ const Avatar = defineComponent({
     setup(props, { slots }) {
         const classVars = 'm-avatar';
         const styleVars = computed(() => {
-            const { size, radius, color, bgColor, fontSize, } = props;
+            const { size, radius, color, bgColor, fontSize } = props;
             let height: string
             if (typeof size === 'number') {
                 height = `${size}`
@@ -55,12 +64,14 @@ const Avatar = defineComponent({
                 '--fontSize': fontSize,
             }
         });
-        const { src, onError } = props;
+        const { src, onError,type, iconName} = props;
         return () => (
             <span class={classVars} style={styleVars.value as any}>
                 {
-                    !slots.default && src ?
-                        (<img src={src} onError={onError}></img>) : (slots)
+                    type === 'image' ? (<img src={src} onError={onError}></img>)
+                        : type === 'logo' ? (<MIcon type={iconName} />)
+                        : slots.default ? slots.default()
+                            : (<div>示例</div>)
                 }
             </span>
         )
