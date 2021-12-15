@@ -1,15 +1,16 @@
+@import '../../../theme/tools.less';
+
 // 素有按钮的标签
 .m-checkbox {
     display: inline-flex;
     vertical-align: center;
     line-height: 16px;
     cursor: pointer;
-    // &:disabled {
-    //     background: var(--background-color);
-    //     cursor: not-allowed;
-    //     border: 1px solid var(--disable-title);
-    //     color: var(--disable-title);
-    // }
+
+    .bg-blue();
+    .bg-white();
+    .font-gray();
+    .border-gray();
 
     .checkbox {
         display: inline-block;
@@ -20,109 +21,44 @@
         margin-right: 8px;
 
         // 绑定不同按钮的颜色
-        &.uncheck {
-            border: 1px solid var(--border-color);
-            background: var(--background-color);
-        }
 
         &.checked {
             display: inline-block;
             justify-content: center;
             align-items: center;
             position: relative;
-            background: var(--primary-color);
 
             &:after {
                 position: absolute;
-                top: 2px;
-                left: 5px;
-                border-right: 2px solid var(--title-white);
-                border-bottom: 2px solid var(--title-white);
+                top: 3px;
+                left: 6px;
+                border-right: 2px solid var(--gray-50);
+                border-bottom: 2px solid var(--gray-50);
                 width: 4px;
                 height: 8px;
                 transform: rotate(45deg) scale(1);
                 content: " ";
+                box-sizing: border-box;
             }
         }
 
         &.notNull {
             display: inline-block;
             position: relative;
-            background: var(--primary-color);
 
             &:after {
                 position: absolute;
                 top: 7px;
                 left: 4px;
-                background-color: var(--title-white);
+                background-color: var(--gray-50);
                 width: 8px;
                 height: 2px;
                 transform: scale(1);
                 content: " ";
+                box-sizing: border-box;
             }
         }
     }
 
-    &.disabled {
-        cursor: not-allowed;
-
-        .checkbox {
-
-            // 绑定不同按钮的颜色
-            &.uncheck {
-                border: 1px solid var(--disable-title);
-                background: var(--disable-color);
-            }
-
-            &.checked {
-                background: var(--disable-color);
-
-                &:after {
-                    border-right: 2px solid var(--disable-title);
-                    border-bottom: 2px solid var(--disable-title);
-                }
-            }
-
-            &.notNull {
-                background: var(--disable-color);
-
-                &:after {
-                    background-color: var(--disable-title);
-                }
-            }
-        }
-    }
 
 }
-
-// .m-icon {
-//     position: relative;
-//     display: inline-block;
-//     justify-content: center;
-//     align-items: center;
-
-//     // 清理按钮样式
-//     margin: 0;
-//     padding: 0;
-//     outline: none;
-//     border-radius: 0;
-//     background-color: transparent;
-//     line-height: inherit;
-//     width: max-content;
-//     border: none;
-//     cursor: pointer;
-//     border-radius: var(--big-radius);
-//     font-family: "icon";
-
-//     &.large {
-//         font-size: var(--font-xl);
-//     }
-
-//     &.medium {
-//         font-size: var(--font-m);
-//     }
-
-//     &.small {
-//         font-size: var(--font-m);
-//     }
-// }

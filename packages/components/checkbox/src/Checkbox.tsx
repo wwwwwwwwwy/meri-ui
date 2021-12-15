@@ -12,8 +12,7 @@ import { State } from './CheckboxProps';
 const CheckboxProps = {
     // 禁用
     disabled: {
-        type: Boolean as PropType<Disabled>,
-        default: false
+        type: Boolean as PropType<Disabled>
     },
     modelValue: {
         type: String as PropType<State>,
@@ -27,7 +26,7 @@ const Checkbox = defineComponent({
     emits: ['click', "input", "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
 
-        return () => { 
+        return () => {
             const onClick = (event: Event) => {
                 if (props.disabled) {
                     event.preventDefault();
@@ -43,18 +42,30 @@ const Checkbox = defineComponent({
 
             // 获取最上级的Class
             const classNames = ['m-checkbox'];
-            props.disabled && classNames.push('disabled')
+
+            classNames.push('font-gray')
+
+            // props.disabled && classNames.push('disabled')
 
             // 添加边框
             const CheckboxProps = {
                 ...attrs,
-                disabled,
                 onClick,
                 class: classNames,
             };
+            if(props.disabled)CheckboxProps['disabled']=true;
 
             // 添加checkbox 的状态和类型
             const checkboxClass = ['checkbox', props.modelValue];
+
+            if (props.modelValue === State.uncheck) {
+                checkboxClass.push('border-gray')
+                checkboxClass.push('bg-white')
+            } else if (props.modelValue === State.checked) {
+                checkboxClass.push('bg-blue')
+            } else if (props.modelValue === State.notNull) {
+                checkboxClass.push('bg-blue')
+            }
 
             return (
                 <div {...CheckboxProps}>
