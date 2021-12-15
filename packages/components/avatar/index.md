@@ -29,14 +29,14 @@ sidebarDepth: 2
 
 ```vue
  <template>
-    <m-avatar  size="small" src="/avatar-default.png"></m-avatar>
-    <m-avatar  size="medium" src="/avatar-default.png"></m-avatar>
-    <m-avatar  size="large" src="/avatar-default.png"></m-avatar>
-    <m-avatar  :size="48" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="0" size="small" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="4px" size="medium" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="10%" size="large" src="/avatar-default.png"></m-avatar>
-    <m-avatar  radius="20px" :size="48" src="/avatar-default.png"></m-avatar>
+    <m-avatar size="small" />
+    <m-avatar size="medium" />
+    <m-avatar size="large" />
+    <m-avatar  :size="48" />
+    <m-avatar  radius="0" size="small"></m-avatar>
+    <m-avatar  radius="4px" size="medium"></m-avatar>
+    <m-avatar  radius="10%" size="large"></m-avatar>
+    <m-avatar  radius="20px" :size="48"></m-avatar>
 </template>
  ```
 
@@ -70,6 +70,8 @@ sidebarDepth: 2
 
 | 名称 | 类型 | 可选值                 | 默认值   | 说明 |
 | :--- | :--- | :-------------------- | :----- | :----- |
+| type | String | image / logo / text | image | 图片、图标、文字
+| iconName | String | 图标的icon名称
 | color | String   | 颜色名 / RGB / 十六进制 / hsl |  #8d9399    |文本头像的颜色|
 | bgColor | String   | 颜色名 / RGB / 十六进制 / hsl |  #eff0f1    |文本头像的背景色|
 | fontSize | Number   |  |  14    |文本头像的大小|
