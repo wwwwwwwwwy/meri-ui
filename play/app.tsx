@@ -27,7 +27,7 @@ export default defineComponent({
 
     return () => (
       <div>
-        <ul>
+        {/* <ul>
           <li><m-button type="primary">主要按钮</m-button></li>
           <li><m-button type="default" >默认按钮</m-button></li>
           <li><m-button type="primary" disabled >置灰按钮</m-button></li>
@@ -46,6 +46,23 @@ export default defineComponent({
           <li><m-radio modelValue='checked'>选中</m-radio></li>
           <li><m-radio modelValue='uncheck'>未选中</m-radio></li>
           <li><m-radio modelValue='uncheck' disabled>未选中</m-radio></li>
+        </ul> */}
+        <ul>
+          <li>
+            <m-dropdown type="primary" open="true">primary</m-dropdown>
+          </li>
+          {/* <li>
+            <m-dropdown type="default">default</m-dropdown>
+          </li>
+          <li>
+            <m-dropdown type="primary" size="large">large</m-dropdown>
+          </li>
+          <li>
+            <m-dropdown type="primary" size="medium">medium</m-dropdown>
+          </li>
+          <li>
+            <m-dropdown type="primary" flow="bottomRight" size="small">small</m-dropdown>
+          </li> */}
         </ul>
       </div>
     )

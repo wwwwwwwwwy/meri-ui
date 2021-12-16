@@ -11,23 +11,25 @@
 
     .bg-blue {
         .default(background-color, var(--blue-500));
-        .hover(background-color, var(--blue-400));
-        .active(background-color, var(--blue-600));
-        .disabled(background-color, var(--gray-200));
-    };
+        .hover-global(background-color, var(--blue-400));
+        .active-global(background-color, var(--blue-600));
+        .disabled-global(background-color, var(--gray-200));
+    }
 
     .bg-white {
         background-color: var(--gray-50);
-    };
+    }
 
     .border-gray {
         .default(border-color, var(--gray-200));
-        .hover(border-color, var(--blue-400));
-        .active(border-color, var(--blue-600));
-        .disabled(border-color, var(--gray-400));
+        .hover-global(border-color, var(--blue-400));
+        .active-global(border-color, var(--blue-600));
+        .disabled-global(border-color, var(--gray-400));
         border-width: 1px;
         border-style: solid;
-    };
+    }
+
+    ;
 
     .checkbox {
         display: inline-block;

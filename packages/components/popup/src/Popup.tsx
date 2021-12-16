@@ -101,7 +101,10 @@ const Popup = defineComponent({
         // 父组件的移出事件
         const onMouseleaveParent = () => {
             // 定位关闭
-            timer = setTimeout(() => styleVars.value.show = false, DEBOUNCE_NUMBER)
+            timer = setTimeout(() => {
+                if (props.open !== void 0) emit('update:modelValue', false);
+                else styleVars.value.show = false
+            }, DEBOUNCE_NUMBER)
         };
 
         // 子组件移入事件

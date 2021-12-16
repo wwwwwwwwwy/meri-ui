@@ -1,7 +1,20 @@
 // 单个选择器的函数
-.selector(@selector, @attr, @disabled) {
+.selector-global(@selector, @attr, @disabled) {
+    [class^=m-]@{selector}& {
+        @{attr}: @disabled;
+    }
+}
 
-    [class^=m-]@{selector}&,
+// 单个选择器的函数
+.selector-global(@selector, @attr, @disabled, @cursor) {
+    [class^=m-]@{selector}& {
+        @{attr}: @disabled;
+        cursor: @cursor;
+    }
+}
+
+// 单个选择器的函数
+.selector(@selector, @attr, @disabled) {
     &@{selector} {
         @{attr}: @disabled;
     }
@@ -9,8 +22,6 @@
 
 // 单个选择器的函数
 .selector(@selector, @attr, @disabled, @cursor) {
-
-    [class^=m-]@{selector}&,
     &@{selector} {
         @{attr}: @disabled;
         cursor: @cursor;
@@ -24,7 +35,7 @@
 
 // disable 状态下的颜色
 .disabled(@attr, @disabled) {
-    .selector([disabled], @attr, @disabled, not-allowed);
+    .selector(~"[disabled]:not([disabled=false])", @attr, @disabled, not-allowed);
 }
 
 // active 状态
@@ -35,4 +46,20 @@
 // hover 状态
 .hover(@attr, @disabled) {
     .selector(~':hover', @attr, @disabled);
+}
+
+// 全局触发的函数
+// disable 状态下的颜色
+.disabled-global(@attr, @disabled) {
+    .selector-global(~"[disabled]:not([disabled=false])", @attr, @disabled, not-allowed);
+}
+
+// active 状态
+.active-global(@attr, @disabled) {
+    .selector-global(~':active', @attr, @disabled);
+}
+
+// hover 状态
+.hover-global(@attr, @disabled) {
+    .selector-global(~':hover', @attr, @disabled);
 }
