@@ -38,14 +38,10 @@ const Checkbox = defineComponent({
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
             };
 
-            const disabled = props.disabled;
-
             // 获取最上级的Class
             const classNames = ['m-checkbox'];
 
-            classNames.push('font-gray')
-
-            // props.disabled && classNames.push('disabled')
+            classNames.push('text')
 
             // 添加边框
             const CheckboxProps = {

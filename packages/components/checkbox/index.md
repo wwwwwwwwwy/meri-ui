@@ -64,6 +64,7 @@ sidebarDepth: 2
 <template #source>
   <div>
     <m-checkbox v-model="value">checkbox</m-checkbox>
+    <m-checkbox v-model="value">checkbox1</m-checkbox>
   </div>
 </template>
 

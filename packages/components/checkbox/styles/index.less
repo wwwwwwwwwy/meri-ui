@@ -6,11 +6,28 @@
     vertical-align: center;
     line-height: 16px;
     cursor: pointer;
+    .default(color, var(--gray-900));
+    .disabled(color, var(--gray-200));
 
-    .bg-blue();
-    .bg-white();
-    .font-gray();
-    .border-gray();
+    .bg-blue {
+        .default(background-color, var(--blue-500));
+        .hover(background-color, var(--blue-400));
+        .active(background-color, var(--blue-600));
+        .disabled(background-color, var(--gray-200));
+    };
+
+    .bg-white {
+        background-color: var(--gray-50);
+    };
+
+    .border-gray {
+        .default(border-color, var(--gray-200));
+        .hover(border-color, var(--blue-400));
+        .active(border-color, var(--blue-600));
+        .disabled(border-color, var(--gray-400));
+        border-width: 1px;
+        border-style: solid;
+    };
 
     .checkbox {
         display: inline-block;

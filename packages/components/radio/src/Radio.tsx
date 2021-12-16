@@ -27,7 +27,7 @@ const Radio = defineComponent({
     emits: ['click', "input", "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
 
-        return () => { 
+        return () => {
             const onClick = (event: Event) => {
                 if (props.disabled) {
                     event.preventDefault();
@@ -39,27 +39,27 @@ const Radio = defineComponent({
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
             };
 
-            const disabled = props.disabled;
 
             // 获取最上级的Class
             const classNames = ['m-radio'];
-            props.disabled && classNames.push('disabled')
+            classNames.push('font-gray')
 
             // 添加边框
             const CheckboxProps = {
                 ...attrs,
-                disabled,
                 onClick,
                 class: classNames,
             };
 
+            if (props.disabled) CheckboxProps['disabled'] = true;
+
             // 添加checkbox 的状态和类型
-            const checkboxClass = ['radio', props.modelValue];
+            const checkboxClass = ['radio', props.modelValue, 'border-gray', 'bg-gray'];
 
             return (
                 <div {...CheckboxProps}>
                     <span class={checkboxClass}>
-
+                        <span class="icon bg-blue"></span>
                     </span>
                     {slots.default?.()}
                 </div>

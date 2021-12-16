@@ -1,102 +1,38 @@
-// 颜色函数
-.color(@name, @attr, @default, @hover, @active, @disabled) {
+// 单个选择器的函数
+.selector(@selector, @attr, @disabled) {
 
-    // 常态
-    & .@{name},
-    &.@{name} {
-        @{attr}: @default;
-    }
-
-    // hover 状态
-    &:hover .@{name},
-    &.@{name}:hover {
-        @{attr}: @hover;
-    }
-
-    // 点击时
-    &:active .@{name},
-    &.@{name}:active {
-        @{attr}: @active;
-    }
-
-    // // 禁用状态
-    &[disabled] .@{name},
-    &.@{name}[disabled] {
+    [class^=m-]@{selector}&,
+    &@{selector} {
         @{attr}: @disabled;
-        cursor: not-allowed;
     }
 }
 
+// 单个选择器的函数
+.selector(@selector, @attr, @disabled, @cursor) {
 
-// 背景色函数
-.bg-color(@name, @default, @hover, @active, @disabled) {
-    .color(@name, background-color, @default, @hover, @active, @disabled); // 常态
-}
-
-// 背景颜色
-.bg-blue() {
-    .bg-color(bg-blue, var(--blue-500), var(--blue-400), var(--blue-600), var(--gray-200));
-}
-
-.bg-red() {
-    .bg-color(bg-red, var(--red-500), var(--red-400), var(--red-600), var(--gray-200));
-}
-
-.bg-white() {
-    .bg-color(bg-white, var(--gray-50), var(--gray-50), var(--gray-50), var(--gray-50));
-}
-
-// 字体颜色函数
-.font-color(@name, @default, @hover, @active, @disabled) {
-    .color(@name, color, @default, @hover, @active, @disabled); // 常态
-}
-
-// 字体颜色
-.font-white() {
-    .font-color(font-white, var(--gray-50), var(--gray-50), var(--gray-50), var(--gray-400));
-}
-
-.font-gray() {
-    .font-color(font-gray, var(--gray-900), var(--blue-400), var(--blue-600), var(--gray-400));
-}
-
-.font-blue() {
-    .font-color(font-blue, var(--blue-500), var(--blue-400), var(--blue-600), var(--gray-400));
-}
-
-// 边框颜色
-.border-color(@name, @default, @hover, @active, @disabled) {
-
-    @attr: border-color;
-    // 常态
-    & .@{name},
-    &.@{name} {
-        @{attr}: @default;
-        border-width: 1px;
-        border-style: solid;
-    }
-
-    // hover 状态
-    &:hover .@{name},
-    &.@{name}:hover {
-        @{attr}: @hover;
-    }
-
-    // 点击时
-    &:active .@{name},
-    &.@{name}:active {
-        @{attr}: @active;
-    }
-
-    // // 禁用状态
-    &[disabled] .@{name},
-    &.@{name}[disabled] {
+    [class^=m-]@{selector}&,
+    &@{selector} {
         @{attr}: @disabled;
-        cursor: not-allowed;
+        cursor: @cursor;
     }
 }
 
-// 黑色边框
-.border-gray() {
-    .border-color(border-gray, var(--gray-200), var(--blue-400), var(--blue-600), var(--gray-400));
+// 默认显示颜色
+.default(@attr, @default) {
+    .selector(~'', @attr, @default);
+}
+
+// disable 状态下的颜色
+.disabled(@attr, @disabled) {
+    .selector([disabled], @attr, @disabled, not-allowed);
+}
+
+// active 状态
+.active(@attr, @disabled) {
+    .selector(~':active', @attr, @disabled);
+}
+
+// hover 状态
+.hover(@attr, @disabled) {
+    .selector(~':hover', @attr, @disabled);
 }
