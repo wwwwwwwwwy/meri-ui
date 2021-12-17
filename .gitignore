@@ -1,5 +1,18 @@
 .DS_Store
 node_modules
 .vitepress/dist
+<<<<<<< HEAD
 dist
 .idea/
+=======
+dist
+.DS_Store
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.zip
+>>>>>>> master

@@ -12,6 +12,7 @@
 头像|2021.10.19| |裴明团
 按钮|2021.10.24||  王莹
 单选/复选|2021.10.25||  王莹
+下拉菜单|2021.10.25||  王莹
 开关|2021.10.25||  王敬云
 抽屉|2021.10.29| 
 选择器|2021.11.10|| 王莹
@@ -73,6 +74,8 @@ pnpm run push // 推送组件库到npn 仓库
 │   │       ├── position.ts
 │   │       ├── types.ts
 │   │       └── with-intall.ts
+│   ├── static  // 静态资源文件夹
+│   │   └── test.txt
 │   └── theme // 组件库用到的公用样式以及字体文件
 │       ├── fonts
 │       │   ├── font.less  // 图标子图的文件样式
@@ -225,6 +228,34 @@ packages/theme/index.less
 ```
 
 2. 开发组件用到的所有演示必须使用 'packages/theme/styles/base.less' 文件中的颜色变量（后期会通过var实现主题切换）。如果base.less 中的颜色不满足需求，请联系的wangying@persagy.com 进行添加。
+
+3. 颜色更新：为了满足不同状态（hover,active,disable,focus）的下的颜色展示,扩展了基础颜色，详情见 'packages/theme/styles/default.less'
+[颜色使用地址](https://www.figma.com/file/2ADxxmlFLlSOI8WReMknWN/%E3%80%90%E9%9B%86%E5%9B%A2%E6%A0%87%E5%87%86%E3%80%91Meri%E7%BB%84%E4%BB%B6%E5%BA%93?node-id=73%3A2316)
+
+提供了控制的颜色的less函数，详情见：packages/theme/tools.less
+
+使用方式
+```less
+@import '../../../theme/tools.less';
+// 素有按钮的标签
+.m-button {
+    // 在需要的位置下引用
+    // 背景颜色
+    .bg-blue();
+    .bg-red();
+    .bg-white();
+
+    // 字体颜色
+    .font-white();
+    .font-gray();
+    .font-blue();
+    // 边框颜色
+    .border-gray();
+}
+```
+
+
+
 
 ### 分支管理
 

@@ -30,7 +30,7 @@ const buttonProps = {
         default: false
     },
     icon: {
-        type: Boolean as PropType<boolean>,
+        type: String as PropType<String>,
         default: false
     }
 } as const;
@@ -56,19 +56,33 @@ const Button = defineComponent({
 
             // 获取按钮是Icon 合适对应得Button
             const classNames = ['m-button'];
-
-            // 添加边框
-
+            // 添加大小
+            classNames.push(props.size)
 
             // 普通按钮
             // 添加背景演示
-            classNames.push(props.type)
-            // 添加大小
-            classNames.push(props.size)
-            // 
-            if (props.icon) classNames.push("icon");
-            // 添加形状
-            if (props.shape) classNames.push(props.shape)
+            if (props.type === ButtonType.primary) {
+                classNames.push("bg-blue")
+                classNames.push("font-white")
+                classNames.push("padding")
+            }
+            if (props.type === ButtonType.default) {
+                classNames.push("bg-white")
+                classNames.push("font-gray")
+                classNames.push("border-gray")
+                classNames.push("padding")
+            }
+            if (props.type === ButtonType.error) {
+                classNames.push("bg-red")
+                classNames.push("font-white")
+                classNames.push("padding")
+            }
+            if (props.type === ButtonType.link) {
+                classNames.push("font-blue")
+            }
+            if (props.type === ButtonType.text) {
+                classNames.push("font-gray")
+            }
 
             const buttonProps = {
                 ...attrs,
@@ -76,8 +90,6 @@ const Button = defineComponent({
                 onClick,
                 class: classNames,
             };
-
-            console.log(JSON.stringify(attrs));
 
             return (
                 <button  {...buttonProps}>

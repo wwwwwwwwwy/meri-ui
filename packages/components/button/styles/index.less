@@ -1,11 +1,12 @@
+@import '../../../theme/tools.less';
+
 // 素有按钮的标签
 .m-button {
     position: relative;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-
-    // 清理按钮样式
+    // // 清理按钮样式
     margin: 0;
     padding: 0;
     outline: none;
@@ -18,210 +19,44 @@
     border-radius: var(--big-radius);
 
 
-    &:after {
-        border: none;
-    }
+    // 背景颜色
+    .bg-blue();
+    .bg-red();
+    .bg-white();
 
-    &:disabled {
-        background-color: var(--disable-color) !important;
-        cursor: not-allowed !important;
-        border: none !important;
-        color: var(--disable-title) !important;
+    // 字体颜色
+    .font-white();
+    .font-gray();
+    .font-blue();
+    // 边框颜色
+    .border-gray();
 
-        &:hover {
-            opacity: 1 !important;
-            background-color: var(--disable-color) !important;
-            cursor: not-allowed !important;
-            border: none !important;
-            color: var(--disable-title) !important;
-        }
-    }
 
-    // 绑定不同按钮的颜色
-    &.primary {
-        background: var(--primary-color);
-        color: var(--title-white);
-
-        &:hover {
-            opacity: var(--opacity-hover);
-        }
-    }
-
-    &.default {
-        background: var(--background-color);
-        color: var(--title-color);
-        border-color: var(--border-color);
-        border-style: solid;
-        border-width: 1px;
-
-        &:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-        }
-    }
-
-    &.error {
-        background: var(--danger-color);
-        color: var(--title-white);
-
-        &:hover {
-            opacity: var(--opacity-hover);
-        }
-    }
-
-    &.link {
-        color: var(--primary-color);
-
-        &:hover {
-            opacity: var(--opacity-hover);
-        }
-    }
-
-    // &.icon {
-    //     font-family: icon;
-    //     color: var(--title-color);
-
-    //     border-color: var(--border-color);
-    //     border-style: solid;
-
-    //     &:hover {
-    //         border-color: var(--primary-color);
-    //         color: var(--primary-color);
-    //     }
-    // }
-
-    &.text {
-        color: var(--title-color);
-
-        &:hover {
-            color: var(--primary-color);
-        }
-    }
-
-    // 不同尺寸的样式
+    // 尺寸
     &.large {
-
-        &.primary,
-        &.default,
-        &.error {
-            padding: 0 20px;
-            min-width: 82px;
-            min-height: 40px;
-            font-size: var(--font-xl);
-
-            &.icon {
-                min-width: initial;
-                min-height: initial;
-                height: 32px;
-                width: 32px;
-                padding: 0;
-            }
+        &.padding {
+            padding: 0 16px;
         }
 
-        &.link,
-        &.text {
-            font-size: var(--font-xl);
-        }
-
-        // &.icon {
-        //     // width: 32px;
-        //     // height: 32px;
-        //     font-size: var(--font-xl);
-        // }
+        line-height: 40px;
+        font-size: 16px;
     }
 
     &.medium {
-
-        &.primary,
-        &.default,
-        &.error {
-            padding: 0 20px;
-            min-width: 80px;
-            min-height: 32px;
-            font-size: var(--font-m);
-
-            &.icon {
-                min-width: initial;
-                min-height: initial;
-                height: 32px;
-                width: 32px;
-                padding: 0;
-            }
+        &.padding {
+            padding: 0 16px;
         }
 
-        &.link,
-        &.text {
-            font-size: var(--font-m);
-        }
-
-        // &.icon {
-        //     width: 32px;
-        //     height: 32px;
-        //     font-size: var(--font-xl);
-        // }
+        line-height: 32px;
+        font-size: 16px;
     }
 
     &.small {
-
-        &.primary,
-        &.default,
-        &.error {
-            padding: 0 20px;
-            min-width: 68px;
-            min-height: 28px;
-            font-size: var(--font-m);
-
-            &.icon {
-                min-width: initial;
-                min-height: initial;
-                height: 32px;
-                width: 32px;
-                padding: 0;
-            }
+        &.padding {
+            padding: 0 12px;
         }
 
-        &.link,
-        &.text {
-            font-size: var(--font-m);
-        }
-
-        // &.icon {
-        //     width: 32px;
-        //     height: 32px;
-        //     font-size: var(--font-xl);
-        // }
+        line-height: 28px;
+        font-size: 14px;
     }
-
 }
-
-// .m-icon {
-//     position: relative;
-//     display: inline-block;
-//     justify-content: center;
-//     align-items: center;
-
-//     // 清理按钮样式
-//     margin: 0;
-//     padding: 0;
-//     outline: none;
-//     border-radius: 0;
-//     background-color: transparent;
-//     line-height: inherit;
-//     width: max-content;
-//     border: none;
-//     cursor: pointer;
-//     border-radius: var(--big-radius);
-//     font-family: "icon";
-
-//     &.large {
-//         font-size: var(--font-xl);
-//     }
-
-//     &.medium {
-//         font-size: var(--font-m);
-//     }
-
-//     &.small {
-//         font-size: var(--font-m);
-//     }
-// }

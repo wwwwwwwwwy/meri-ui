@@ -14,12 +14,20 @@ sidebarDepth: 2
 
 <demo>
 <template #source>
-  <m-button type="primary">primary</m-button>
-  <m-button type="error" >error</m-button>
-  <m-button type="default" >default</m-button>
-  <m-button type="primary" disabled >disabled</m-button>
-  <m-button type="link" >link</m-button>
-  <m-button type="text" >text</m-button>
+  <m-button type="primary">主要按钮</m-button>
+  <m-button type="default" >默认按钮</m-button>
+  <m-button type="primary" disabled >置灰按钮</m-button>
+  <m-button type="error" >删除按钮</m-button>
+  <m-button type="text" >
+    <m-icon type="iconxiazai"></m-icon>
+    图标文字按钮
+  </m-button>
+  <m-button type="link">文字按钮</m-button>
+  <m-button type="text" >
+    <m-icon type="iconbianji"></m-icon></m-button>
+  <m-button type="text" >
+      <m-icon type="iconshanchu"></m-icon>
+  </m-button>
 </template>
 
 通过 `type` 等于primary、error、default、或者disabled 来控制按钮的状态。
@@ -138,13 +146,13 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称     | 类型   | 可选值                                     | 默认值    | 说明                           |
-| :------- | :----- | :----------------------------------------- | :-------- | :----------------------------- |
-| size     | String | large / medium / small                     | medium    | 按钮大小                       |
-| type     | String | default / primary / error / link /  text   | default   | 按钮类型                       |
+| 名称 | 类型   | 可选值                                   | 默认值  | 说明     |
+| :--- | :----- | :--------------------------------------- | :------ | :------- |
+| size | String | large / medium / small                   | medium  | 按钮大小 |
+| type | String | default / primary / error / link /  text | default | 按钮类型 |
 
 ### Events
 
-| 名称    | 参数       | 说明                     |
-| :------ | :--------- | :----------------------- |
+| 名称    | 参数       | 说明         |
+| :------ | :--------- | :----------- |
 | onClick | (e: Event) | 按钮点击回调 |
