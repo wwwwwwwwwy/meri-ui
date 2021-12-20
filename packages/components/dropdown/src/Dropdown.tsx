@@ -2,6 +2,7 @@ import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled, Flow, Size } from '../../utils/types';
 import { DropdownType } from "./DropdownProps"
 import Popup from '../../popup/src/Popup';
+import { EventType } from '../../popup/src/PopupProps';
 
 const dropdownProps = {
     witdh: {
@@ -15,6 +16,11 @@ const dropdownProps = {
     flow: {
         type: String as PropType<Flow>,
         default: Flow.bottomLeft
+    },
+    eventType: {
+        type: String as PropType<EventType>,
+        default: EventType.click
+
     },
     open: {
         type: Boolean as PropType<boolean>,
@@ -39,7 +45,7 @@ const dropdownProps = {
 const Dropdown = defineComponent({
     name: "Dropdown",
     props: dropdownProps,
-    emits: ["click"],
+    emits: ["click", "update:open"],
     setup(props, { slots, attrs, emit }) {
 
         const onClick = (event: Event) => {
@@ -50,7 +56,19 @@ const Dropdown = defineComponent({
             emit('click', event);
         };
 
-        const open = ref(false);
+        // 当前组件私有的状态
+        const _open = ref(false);
+        // 获取当前的弹窗显示状态
+        const getOpen = computed(() => props.open === void 0 ? _open.value : props.open);
+        // 改变Open 状态
+
+        const openChange = () => {
+            if (props.open === void 0) {
+                _open.value = !_open.value;
+            } else {
+                emit("update:open", !props.open)
+            }
+        }
 
         return () => {
             const disabled = props.disabled;
@@ -75,16 +93,24 @@ const Dropdown = defineComponent({
                 class: classNames,
             };
 
+            // 获取传入弹窗的属性
+            const { witdh, height, flow, eventType, open } = props;
+
+            const popupProps = { witdh, height, flow, eventType, open };
+
             return (
                 <div {...DomProps}>
                     <span class="text">
                         {slots.default?.()}
                     </span>
                     <span class="line"></span>
-                    <span class="icon" onClick={() => open.value = !open.value}>
-                        <span class={open.value ? "font icon-IconTreeOpen rotate" : "font icon-IconTreeOpen"}>
+                    <span class="icon" onClick={openChange}>
+                        <span class={getOpen ? "font icon-IconTreeOpen rotate" : "font icon-IconTreeOpen"}>
                             {
-                                open.value ? <Popup {...props} open={open.value}>
+                                // v-model={[open.value, "open", ["modifier"]]}
+                                getOpen ? <Popup {...props} {...{
+                                    "onUpdate:open": openChange
+                                }}>
                                     <div class="m-dropdown panel">
                                         <div class="item">
                                             11112223333444455556666

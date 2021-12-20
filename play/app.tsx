@@ -49,7 +49,7 @@ export default defineComponent({
         </ul> */}
         <ul>
           <li>
-            <m-dropdown type="primary" open="true">primary</m-dropdown>
+            <m-dropdown type="primary" v-model={[show.value,'open']}>primary</m-dropdown>
           </li>
           {/* <li>
             <m-dropdown type="default">default</m-dropdown>

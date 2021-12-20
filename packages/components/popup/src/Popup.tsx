@@ -102,7 +102,7 @@ const Popup = defineComponent({
         const onMouseleaveParent = () => {
             // 定位关闭
             timer = setTimeout(() => {
-                if (props.open !== void 0) emit('update:modelValue', false);
+                if (props.open !== void 0) emit('update:open', false);
                 else styleVars.value.show = false
             }, DEBOUNCE_NUMBER)
         };

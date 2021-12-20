@@ -1,5 +1,5 @@
 import { createApp } from "vue";
-import App from "./app";
+import App from "./app.vue";
 import "../packages/theme/index.less"
 import meri from "../packages/components"
 
