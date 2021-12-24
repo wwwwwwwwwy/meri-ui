@@ -3,7 +3,6 @@
 ### 常用资料
 
 [组件库设计地址](https://www.figma.com/file/7kJJPGtvxmU20Kbx9rguxe/%E7%BB%84%E4%BB%B6%E4%BA%A4%E4%BA%92%E8%AF%B4%E6%98%8E?node-id=455%3A37360)
-
 ### 开发计划
 
 组件名称|UX完成时间|开发完成时间|负责人
@@ -216,6 +215,30 @@ packages/theme/index.less
 @import '../components/radio/styles/index.less';
 + @import '../components/breadcrumb/styles/index.less';
 ```
+### 文档管理
+### 文档管理
+
+> 文档使用markdown进行编辑，涉及到组件展示的地方使用全局组件demo
+
+ - 插槽展示
+
+```javascript
+<demo  
+  language="vue"
+  title="Demo演示"
+  desc="这是一个Demo渲染示例">  <m-avatar  size="small" src="/avatar-default.png"></m-avatar></demo>
+```
+
+ - 源文件展示
+
+```javascript
+<demo src="./test.vue"
+  language="vue"
+  title="Demo演示"
+  desc="这是一个Demo渲染示例">
+</demo>
+```
+
 
 ### 样式管理
 

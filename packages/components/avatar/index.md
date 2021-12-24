@@ -13,7 +13,6 @@ sidebarDepth: 2
 ### 大小和圆角
 
 <demo>
-<template #source>
   <m-avatar  size="small" src="/avatar-default.png"></m-avatar>
   <m-avatar  size="medium" src="/avatar-default.png"></m-avatar>
   <m-avatar  size="large" src="/avatar-default.png"></m-avatar>
@@ -22,46 +21,12 @@ sidebarDepth: 2
   <m-avatar  radius="4px" size="medium" src="/avatar-default.png"></m-avatar>
   <m-avatar  radius="10%" size="large" src="/avatar-default.png"></m-avatar>
   <m-avatar  radius="15%" :size="56" src="/avatar-default.png"></m-avatar>
-</template>
-
-通过 `size` 等于small、medium、large、或者自定义number来设置头像大小，通过 `radius` 设置为px或者%自定义圆角
-  
-
-```vue
- <template>
-    <m-avatar size="small" />
-    <m-avatar size="medium" />
-    <m-avatar size="large" />
-    <m-avatar  :size="48" />
-    <m-avatar  radius="0" size="small"></m-avatar>
-    <m-avatar  radius="4px" size="medium"></m-avatar>
-    <m-avatar  radius="10%" size="large"></m-avatar>
-    <m-avatar  radius="20px" :size="48"></m-avatar>
-</template>
- ```
-
 </demo>
 
 ### 展示文字和图标
 
-<demo>
-<template #source>
-  <m-avatar color="#fff" bgColor="#0091ff">挺</m-avatar>
-  <m-avatar color="#fff" bgColor="#00add4" fontSize="16">能</m-avatar>
-  <m-avatar color="#fff" bgColor="#00d6b9" fontSize="18">活</m-avatar>
-</template>
-
- 可以通过默认的插槽展示任何自定义内容，如果是文本，可以通过 `color` 控制颜色， `bgColor` 控制背景色， `fontSize` 控制字体大小。
-  
-
-```vue
-<template #source>
-  <m-avatar color="#fff" bgColor="#0091ff">挺</m-avatar>
-  <m-avatar color="#fff" bgColor="#00add4" fontSize="16">能</m-avatar>
-  <m-avatar color="#fff" bgColor="#00d6b9" fontSize="18">活</m-avatar>
-</template>
-  ```
-
+<demo src="./test/index.vue" langue="vue"  title="Demo演示" desc=" 可以通过默认的插槽展示任何自定义内容，如果是文本，可以通过 color 控制颜色， bgColor 控制背景色， fontSize 控制字体大小。
+">
 </demo>
 
 ## API

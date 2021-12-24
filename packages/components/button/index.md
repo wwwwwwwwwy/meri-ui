@@ -13,7 +13,6 @@ sidebarDepth: 2
 ### Type 类型
 
 <demo>
-<template #source>
   <m-button type="primary">主要按钮</m-button>
   <m-button type="default" >默认按钮</m-button>
   <m-button type="primary" disabled >置灰按钮</m-button>
@@ -28,22 +27,6 @@ sidebarDepth: 2
   <m-button type="text" >
       <m-icon type="iconshanchu"></m-icon>
   </m-button>
-</template>
-
-通过 `type` 等于primary、error、default、或者disabled 来控制按钮的状态。
-  
-
-```vue
- <template>
-  <m-button type="primary">primary</m-button>
-  <m-button type="error" >error</m-button>
-  <m-button type="default" >default</m-button>
-  <m-button type="primary" disabled >disabled</m-button>
-  <m-button type="link" >link</m-button>
-  <m-button type="text" >text</m-button>
-</template>
- ```
-
 </demo>
 
 ### Size 尺寸
