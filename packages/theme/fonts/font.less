@@ -1,1012 +1,654 @@
-
 @font-face {
     font-family: "icon";
-    /* Project id 1548865 */
     src: url('iconfont.woff2') format('woff2'),
         url('iconfont.woff') format('woff'),
         url('iconfont.ttf') format('truetype');
 }
 
-.iconcreate:before {
-    content: "\e623";
-}
-
-.iconapprove:before {
-    content: "\e61e";
-}
-
-.iconassign:before {
-    content: "\e61f";
-}
-
-.iconevaluate:before {
-    content: "\e620";
-}
-
-.iconaudit:before {
-    content: "\e621";
-}
-
-.iconexecute:before {
-    content: "\e622";
-}
-
-.iconzuhu:before {
-    content: "\e7b4";
-}
-
-.iconsanjiaoxing:before {
-    content: "\e67d";
-}
-
-.iconshenhejiedian:before {
-    content: "\e67e";
-}
-
-.iconliuchengzhong:before {
-    content: "\e67f";
-}
-
-.icondengji:before {
-    content: "\e675";
-}
-
-.iconrenliziyuanbeifen2:before {
-    content: "\e676";
-}
-
-.iconbumen2:before {
-    content: "\e677";
-}
-
-.iconwentizhipairen:before {
-    content: "\e678";
-}
-
-.icondashangye:before {
-    content: "\e679";
-}
-
-.iconHTSCIT_wenti:before {
-    content: "\e67a";
-}
-
-.iconshiwaijie:before {
-    content: "\e67b";
-}
-
-.iconewaikoufen:before {
-    content: "\e67c";
-}
-
-.icontishi2:before {
-    content: "\e674";
-}
-
-.iconqiehuan:before {
-    content: "\e673";
-}
-
-.iconjian1:before {
-    content: "\e672";
-}
-
-.iconjian1-copy:before {
-    content: "\e7b5";
-}
-
-.iconguanbi1:before {
-    content: "\e7b2";
-}
-
-.iconqueding:before {
-    content: "\e62f";
-}
-
-.iconadd:before {
-    content: "\e671";
-}
-
-.iconadd-copy:before {
-    content: "\e7b3";
-}
-
-.iconthumbnail:before {
-    content: "\e7b1";
-}
-
-.icondelete_upload:before {
-    content: "\e7b0";
-}
-
-.iconshanchu1:before {
-    content: "\e7ae";
-}
-
-.iconbianji2:before {
-    content: "\e7af";
-}
-
-.iconbaobiaoguanlixitong:before {
-    content: "\e7ad";
-}
-
-.iconyou2x:before {
-    content: "\e66f";
-}
-
-.iconzuo2x:before {
-    content: "\e670";
-}
-
-.icontishi1:before {
-    content: "\e66e";
-}
-
-.icongangwei1:before {
-    content: "\e7ac";
-}
-
-.iconbumen1:before {
-    content: "\e7ab";
-}
-
-.iconshipin:before {
-    content: "\e7a4";
-}
-
-.iconbumen:before {
-    content: "\e7aa";
-}
-
-.iconwendang:before {
-    content: "\e7a9";
-}
-
-.iconlizhi:before {
-    content: "\e7a8";
-}
-
-.iconshoujiduan:before {
-    content: "\e7a7";
-}
-
-.icondiannaoduan:before {
-    content: "\e7a6";
-}
-
-.icongangwei:before {
-    content: "\e7a5";
-}
-
-.iconqitacailiao:before {
-    content: "\e7a3";
-}
-
-.icongongyinglianxitong1:before {
-    content: "\e792";
-}
-
-.icongongchengziliaoguanli:before {
-    content: "\e793";
-}
-
-.iconnengyuanyusuanguanli:before {
-    content: "\e794";
-}
-
-.iconchengjiechayanxitong:before {
-    content: "\e795";
-}
-
-.icongongchengzichanguanli1:before {
-    content: "\e796";
-}
-
-.iconjituanjiashicang1:before {
-    content: "\e797";
-}
-
-.icongongzuoliuguanli:before {
-    content: "\e798";
-}
-
-.iconlengzhanzhikongxitong:before {
-    content: "\e799";
-}
-
-.iconjihuashijianxitong1:before {
-    content: "\e79a";
-}
-
-.iconyunhangguanlixitong:before {
-    content: "\e79b";
-}
-
-.iconshebeiyunhangzhenduanxitong1:before {
-    content: "\e79c";
-}
-
-.iconhuanjingjiancexitong1:before {
-    content: "\e79d";
-}
-
-.iconrenliziyuanxitong:before {
-    content: "\e79e";
-}
-
-.iconhuanjingjiankangguanli:before {
-    content: "\e79f";
-}
-
-.iconBIfenxixitong1:before {
-    content: "\e7a0";
-}
-
-.iconanquanfengxianguanli1:before {
-    content: "\e7a1";
-}
-
-.iconzongheguanli1:before {
-    content: "\e7a2";
-}
-
-.icondaiban:before {
-    content: "\e78f";
-}
-
-.icondaichuli1:before {
-    content: "\e790";
-}
-
-.icondaizhihang:before {
-    content: "\e791";
-}
-
-.iconkaiguan:before {
-    content: "\e78c";
-}
-
-.iconditu-active:before {
-    content: "\e78d";
-}
-
-.iconditu:before {
-    content: "\e78b";
-}
-
-.iconceyadian:before {
-    content: "\e757";
-}
-
-.icondianbiao:before {
-    content: "\e758";
-}
-
-.iconchudidian:before {
-    content: "\e759";
-}
-
-.icondianliuchuanganqi:before {
-    content: "\e75a";
-}
-
-.icondiaozhuangkongtiaoxiang:before {
-    content: "\e75b";
-}
-
-.iconfenjishuiqi:before {
-    content: "\e75c";
-}
-
-.icongudingzhuixingfa:before {
-    content: "\e75d";
-}
-
-.iconfengji:before {
-    content: "\e75e";
-}
-
-.iconbengzhan:before {
-    content: "\e75f";
-}
-
-.iconfengjipanguan:before {
-    content: "\e760";
-}
-
-.iconjianchajing:before {
-    content: "\e761";
-}
-
-.iconguolvqi:before {
-    content: "\e762";
-}
-
-.iconfuwuqi:before {
-    content: "\e763";
-}
-
-.icondiangui:before {
-    content: "\e764";
-}
-
-.iconguolu:before {
-    content: "\e765";
-}
-
-.iconjianyafa:before {
-    content: "\e766";
-}
-
-.iconguolu1:before {
-    content: "\e767";
-}
-
-.iconjiancejing:before {
-    content: "\e768";
-}
-
-.iconjiaofa:before {
-    content: "\e769";
-}
-
-.iconlengqueta:before {
-    content: "\e76a";
-}
-
-.iconliuliangji:before {
-    content: "\e76b";
-}
-
-.iconkongtiaoxiang:before {
-    content: "\e76c";
-}
-
-.iconlengshuijizu:before {
-    content: "\e76d";
-}
-
-.iconjianzhu:before {
-    content: "\e76e";
-}
-
-.iconlvwang:before {
-    content: "\e76f";
-}
-
-.iconqiufa:before {
-    content: "\e770";
-}
-
-.iconmenjin:before {
-    content: "\e771";
-}
-
-.iconluoganji:before {
-    content: "\e772";
-}
-
-.iconpaiyanfengji:before {
-    content: "\e773";
-}
-
-.iconmiehuoqi:before {
-    content: "\e774";
-}
-
-.iconpaiqifa:before {
-    content: "\e775";
-}
-
-.iconpaiqijing:before {
-    content: "\e776";
-}
-
-.iconshexiangtou:before {
-    content: "\e777";
-}
-
-.iconpaiwukeng:before {
-    content: "\e778";
-}
-
-.iconrebengjizu:before {
-    content: "\e779";
-}
-
-.iconlengdongbeng:before {
-    content: "\e77a";
-}
-
-.iconwushuibeng:before {
-    content: "\e77b";
-}
-
-.iconshuixiang:before {
-    content: "\e77c";
-}
-
-.iconqibiao:before {
-    content: "\e77d";
-}
-
-.iconshuibeng:before {
-    content: "\e77e";
-}
-
-.iconshuibiao:before {
-    content: "\e77f";
-}
-
-.iconshuibiao1:before {
-    content: "\e780";
-}
-
-.iconyuanxingtantou:before {
-    content: "\e781";
-}
-
-.iconxiaofangshuichi:before {
-    content: "\e782";
-}
-
-.iconxinfengji:before {
-    content: "\e783";
-}
-
-.iconwendu1:before {
-    content: "\e784";
-}
-
-.iconzhiti:before {
-    content: "\e785";
-}
-
-.iconsantongfamen:before {
-    content: "\e786";
-}
-
-.iconxiaofangshuibeng:before {
-    content: "\e787";
-}
-
-.iconshoudongbaojingqi:before {
-    content: "\e788";
-}
-
-.iconzhinengxiaofangshuan:before {
-    content: "\e789";
-}
-
-.iconkaohedan:before {
-    content: "\e78a";
-}
-
-.iconquxiaoyinyong:before {
-    content: "\e752";
-}
-
-.iconhuifu1:before {
-    content: "\e750";
-}
-
-.iconxiafajihua:before {
-    content: "\e751";
-}
-
-.iconjiaoji:before {
-    content: "\e753";
-}
-
-.iconzuofei:before {
-    content: "\e754";
-}
-
-.iconcaozuojilu:before {
-    content: "\e755";
-}
-
-.iconxiafaxiangmuguanli:before {
-    content: "\e756";
-}
-
-.iconbianji1:before {
-    content: "\e74f";
-}
-
-.iconxiayi1:before {
-    content: "\e74e";
-}
-
-.iconshangyi1:before {
-    content: "\e74d";
-}
-
-.icongongzuotai-daichuli:before {
-    content: "\e70b";
-}
-
-.icongongzuotai-daizhihang:before {
-    content: "\e714";
-}
-
-.icongongzuotai-daiban:before {
-    content: "\e74c";
-}
-
-.iconkuaituix:before {
-    content: "\e74b";
-}
-
-.iconfenpei:before {
-    content: "\e6f9";
-}
-
-.iconjia:before {
-    content: "\e6fa";
-}
-
-.iconjihua:before {
-    content: "\e6fb";
-}
-
-.iconjian:before {
-    content: "\e6fc";
-}
-
-.iconfuzhi:before {
-    content: "\e6fd";
-}
-
-.iconjilu:before {
-    content: "\e6fe";
-}
-
-.iconjiankong:before {
-    content: "\e6ff";
-}
-
-.iconhuanrejifang:before {
-    content: "\e700";
-}
-
-.iconhuanbi:before {
-    content: "\e701";
-}
-
-.iconguanbi:before {
-    content: "\e702";
-}
-
-.iconjiesuo:before {
-    content: "\e703";
-}
-
-.iconjiaofei:before {
-    content: "\e704";
-}
-
-.iconjiangxu:before {
-    content: "\e705";
-}
-
-.iconkaishi:before {
-    content: "\e706";
-}
-
-.iconjingyin:before {
-    content: "\e707";
-}
-
-.iconjiance:before {
-    content: "\e708";
-}
-
-.iconkongzhi:before {
-    content: "\e709";
-}
-
-.iconjuxing:before {
-    content: "\e70a";
-}
-
-.iconduibi:before {
-    content: "\e70c";
-}
-
-.iconkuaijin:before {
-    content: "\e70d";
-}
-
-.iconfenxiang:before {
-    content: "\e70e";
-}
-
-.iconlengquejifang:before {
-    content: "\e70f";
-}
-
-.iconrili:before {
-    content: "\e710";
-}
-
-.iconlengdongzhan:before {
-    content: "\e711";
-}
-
-.iconrizhi:before {
-    content: "\e712";
-}
-
-.iconsaoma:before {
-    content: "\e713";
-}
-
-.iconshaixuan:before {
-    content: "\e715";
-}
-
-.iconpingjiazhihangren:before {
-    content: "\e716";
-}
-
-.iconshangyi:before {
-    content: "\e717";
-}
-
-.iconshangchuan:before {
-    content: "\e718";
-}
-
-.iconshenji:before {
-    content: "\e719";
-}
-
-.iconqueren:before {
-    content: "\e71a";
-}
-
-.iconshezhi:before {
-    content: "\e71b";
-}
-
-.iconshanchu:before {
-    content: "\e71c";
-}
-
-.iconshengyin:before {
-    content: "\e71d";
-}
-
-.iconshengxu:before {
-    content: "\e71e";
-}
-
-.iconshenghuoshuibengfang:before {
-    content: "\e71f";
-}
-
-.iconshijianbiao:before {
-    content: "\e720";
-}
-
-.iconshenqing:before {
-    content: "\e721";
-}
-
-.iconshoucang:before {
-    content: "\e722";
-}
-
-.iconshoucangjia:before {
-    content: "\e723";
-}
-
-.iconshuju:before {
-    content: "\e724";
-}
-
-.iconsousuo:before {
-    content: "\e725";
-}
-
-.iconsuoding:before {
-    content: "\e726";
-}
-
-.iconshuaxin:before {
-    content: "\e727";
-}
-
-.icontishi:before {
-    content: "\e728";
-}
-
-.icontongji:before {
-    content: "\e729";
-}
-
-.icontongbi:before {
-    content: "\e72a";
-}
-
-.icontousu:before {
-    content: "\e72b";
-}
-
-.icontingzhi:before {
-    content: "\e72c";
-}
-
-.icontuichu:before {
-    content: "\e72d";
-}
-
-.icontianjiashoucang:before {
-    content: "\e72e";
-}
-
-.iconwancheng:before {
-    content: "\e72f";
-}
-
-.iconwendu:before {
-    content: "\e730";
-}
-
-.iconweixiu:before {
-    content: "\e731";
-}
-
-.iconxiayi:before {
-    content: "\e732";
-}
-
-.iconxiazai:before {
-    content: "\e733";
-}
-
-.iconwenyabengfang:before {
-    content: "\e734";
-}
-
-.iconxiangqing:before {
-    content: "\e735";
-}
-
-.iconxiaofangbengfang:before {
-    content: "\e736";
-}
-
-.iconxunjian:before {
-    content: "\e737";
-}
-
-.iconyincang:before {
-    content: "\e738";
-}
-
-.iconyulan:before {
-    content: "\e739";
-}
-
-.iconzanting:before {
-    content: "\e73a";
-}
-
-.iconyunhang:before {
-    content: "\e73b";
-}
-
-.iconzhankai:before {
-    content: "\e73c";
-}
-
-.iconzhidi:before {
-    content: "\e73d";
-}
-
-.iconzhibiao:before {
-    content: "\e73e";
-}
-
-.iconzhuangongdan:before {
-    content: "\e73f";
-}
-
-.iconzhiding:before {
-    content: "\e740";
-}
-
-.iconzhipai:before {
-    content: "\e741";
-}
-
-.iconzonglan:before {
-    content: "\e742";
-}
-
-.iconzhuanjiao:before {
-    content: "\e743";
-}
-
-.iconzhongshuibengfang:before {
-    content: "\e744";
-}
-
-.iconzhuanrenwu:before {
-    content: "\e745";
-}
-
-.iconshouqi:before {
-    content: "\e746";
-}
-
-.iconweizhi:before {
-    content: "\e747";
-}
-
-.iconyujing:before {
-    content: "\e748";
-}
-
-.iconweibao:before {
-    content: "\e749";
-}
-
-.icontianqi:before {
-    content: "\e74a";
-}
-
-.iconfenxiang-active:before {
-    content: "\e78e";
-}
-
-.iconbaocun:before {
-    content: "\e6e3";
-}
-
-.iconbaobiao:before {
-    content: "\e6e4";
-}
-
-.iconcaidan:before {
-    content: "\e6e5";
-}
-
-.iconchexiao:before {
-    content: "\e6e6";
-}
-
-.iconchulizhong:before {
-    content: "\e6e7";
-}
-
-.iconbianji:before {
-    content: "\e6e8";
-}
-
-.iconbaojing:before {
+.icon-IconTransfer:before {
     content: "\e6e9";
 }
 
-.icontiaozhengshijianfanwei:before {
-    content: "\e6ea";
+.icon-IconEdit:before {
+    content: "\e6e1";
 }
 
-.icondaochu:before {
-    content: "\e6eb";
+.icon-IconAnalysis1:before {
+    content: "\e71b";
 }
 
-.iconfeiyong:before {
-    content: "\e6ec";
+.icon-IconMonitor2:before {
+    content: "\e71c";
 }
 
-.icondaichuli:before {
-    content: "\e6ed";
+.icon-IconStrategy:before {
+    content: "\e70f";
 }
 
-.iconfenxi:before {
-    content: "\e6ee";
+.icon-IconYearerlier:before {
+    content: "\e710";
 }
 
-.icongengduo:before {
-    content: "\e6ef";
+.icon-IconReply1:before {
+    content: "\e711";
 }
 
-.iconfabu:before {
-    content: "\e6f0";
+.icon-IconRelation:before {
+    content: "\e712";
 }
 
-.iconcelve:before {
-    content: "\e6f1";
+.icon-IconSubitem:before {
+    content: "\e713";
 }
 
-.iconfanhui:before {
-    content: "\e6f2";
+.icon-IconWarningPolice:before {
+    content: "\e714";
 }
 
-.icondianti:before {
-    content: "\e6f3";
+.icon-IconAudit:before {
+    content: "\e715";
 }
 
-.iconguanli:before {
-    content: "\e6f4";
+.icon-IconWeather:before {
+    content: "\e716";
 }
 
-.iconhuifu:before {
-    content: "\e6f5";
+.icon-IconFastforward1:before {
+    content: "\e717";
 }
 
-.icondayin:before {
-    content: "\e6f6";
+.icon-IconTimetable:before {
+    content: "\e718";
 }
 
-.icongerendingyue:before {
-    content: "\e6f7";
+.icon-IconOverview:before {
+    content: "\e719";
 }
 
-.iconguanlian:before {
-    content: "\e6f8";
+.icon-IconPolice:before {
+    content: "\e71a";
 }
 
-.icongongzuoliuxitong:before {
+.icon-IconStart:before {
     content: "\e6e2";
 }
 
-.iconanquanfengxianguanli:before {
+.icon-IconUnlock:before {
+    content: "\e6e3";
+}
+
+.icon-IconTopping:before {
+    content: "\e6e4";
+}
+
+.icon-IconTick:before {
+    content: "\e6e5";
+}
+
+.icon-IconUpload:before {
+    content: "\e6e6";
+}
+
+.icon-IconReply:before {
+    content: "\e6e7";
+}
+
+.icon-IconPreservation:before {
+    content: "\e6e8";
+}
+
+.icon-IconTips:before {
+    content: "\e6ea";
+}
+
+.icon-IconPosition:before {
+    content: "\e6eb";
+}
+
+.icon-IconReturn:before {
+    content: "\e6ec";
+}
+
+.icon-IconScreen:before {
+    content: "\e6ed";
+}
+
+.icon-IconVoice:before {
+    content: "\e6ee";
+}
+
+.icon-IconRevoke:before {
+    content: "\e6ef";
+}
+
+.icon-IconStop:before {
+    content: "\e6f0";
+}
+
+.icon-IconCalendar:before {
+    content: "\e6f2";
+}
+
+.icon-IconAssign:before {
+    content: "\e6f3";
+}
+
+.icon-IconComplaint:before {
+    content: "\e6f4";
+}
+
+.icon-IconApply:before {
+    content: "\e6f5";
+}
+
+.icon-IconAdministration:before {
+    content: "\e6f6";
+}
+
+.icon-IconDistribution:before {
+    content: "\e6f7";
+}
+
+.icon-IconEvaluationExecutor:before {
+    content: "\e6f8";
+}
+
+.icon-IconElevator:before {
+    content: "\e6f9";
+}
+
+.icon-IconCost:before {
+    content: "\e6fa";
+}
+
+.icon-IconFunction:before {
+    content: "\e6fb";
+}
+
+.icon-IconMonitor1:before {
+    content: "\e6fc";
+}
+
+.icon-IconIndex:before {
+    content: "\e6fd";
+}
+
+.icon-IconInspection:before {
+    content: "\e6fe";
+}
+
+.icon-IconJournal:before {
+    content: "\e6ff";
+}
+
+.icon-IconProcessing:before {
+    content: "\e700";
+}
+
+.icon-IconMonthErlier:before {
+    content: "\e701";
+}
+
+.icon-IconStatistics:before {
+    content: "\e702";
+}
+
+.icon-IconTime:before {
+    content: "\e703";
+}
+
+.icon-IconSearch:before {
+    content: "\e704";
+}
+
+.icon-IconPay:before {
+    content: "\e705";
+}
+
+.icon-IconTemperature:before {
+    content: "\e706";
+}
+
+.icon-IconMaintenance:before {
+    content: "\e707";
+}
+
+.icon-IconPlan:before {
+    content: "\e708";
+}
+
+.icon-IconPending:before {
+    content: "\e709";
+}
+
+.icon-IconData:before {
+    content: "\e70a";
+}
+
+.icon-IconPrint:before {
+    content: "\e70b";
+}
+
+.icon-IconReportForm:before {
+    content: "\e70d";
+}
+
+.icon-IconRepair:before {
+    content: "\e70e";
+}
+
+.icon-IconQualityManagement:before {
+    content: "\e679";
+}
+
+.icon-IconBasicPlus:before {
+    content: "\e67a";
+}
+
+.icon-IconClose:before {
+    content: "\e67b";
+}
+
+.icon-IconBasicMinus:before {
+    content: "\e67c";
+}
+
+.icon-IconAscending:before {
+    content: "\e67d";
+}
+
+.icon-IconBackoff:before {
+    content: "\e67e";
+}
+
+.icon-IconDelete:before {
+    content: "\e67f";
+}
+
+.icon-IconDescending:before {
+    content: "\e680";
+}
+
+.icon-IconDetails:before {
+    content: "\e681";
+}
+
+.icon-IconFastforward:before {
+    content: "\e682";
+}
+
+.icon-IconExport:before {
+    content: "\e683";
+}
+
+.icon-IconCopy:before {
+    content: "\e684";
+}
+
+.icon-IconDownload:before {
+    content: "\e685";
+}
+
+.icon-IconLocking:before {
+    content: "\e686";
+}
+
+.icon-IconCollection:before {
+    content: "\e687";
+}
+
+.icon-IconOpen:before {
+    content: "\e688";
+}
+
+.icon-IconControl:before {
+    content: "\e689";
+}
+
+.icon-IconLoad:before {
+    content: "\e68a";
+}
+
+.icon-IconMovedown:before {
+    content: "\e68b";
+}
+
+.icon-IconFromMinus:before {
+    content: "\e68c";
+}
+
+.icon-IconMore:before {
+    content: "\e68d";
+}
+
+.icon-IconMoveup:before {
+    content: "\e68e";
+}
+
+.icon-IconNextrnLevel:before {
+    content: "\e68f";
+}
+
+.icon-IconRelease:before {
+    content: "\e690";
+}
+
+.icon-IconBottom:before {
+    content: "\e691";
+}
+
+.icon-IconLiftingSequence:before {
+    content: "\e692";
+}
+
+.icon-IconMenu:before {
+    content: "\e693";
+}
+
+.icon-IconSet:before {
+    content: "\e694";
+}
+
+.icon-IconRefresh:before {
+    content: "\e695";
+}
+
+.icon-IconSuspend:before {
+    content: "\e696";
+}
+
+.icon-IconTreeOpen:before {
+    content: "\e697";
+}
+
+.icon-IconMute:before {
+    content: "\e698";
+}
+
+.icon-IconFromPlus:before {
+    content: "\e699";
+}
+
+.icon-IconSignout:before {
+    content: "\e69a";
+}
+
+.icon-IconContrast:before {
+    content: "\e69b";
+}
+
+.icon-IconPreview:before {
+    content: "\e69c";
+}
+
+.icon-IconHide:before {
+    content: "\e69d";
+}
+
+.icon-IconUpperLevel:before {
+    content: "\e69e";
+}
+
+.icon-IconAssessmentSystem:before {
+    content: "\e69f";
+}
+
+.icon-IconBI:before {
+    content: "\e6a0";
+}
+
+.icon-IconBasicData:before {
+    content: "\e6a1";
+}
+
+.icon-IconComprehensive:before {
+    content: "\e6a2";
+}
+
+.icon-IconDeviceManagement:before {
+    content: "\e6a3";
+}
+
+.icon-IconCostSystem:before {
+    content: "\e6a4";
+}
+
+.icon-IconCentralBudget:before {
+    content: "\e6a5";
+}
+
+.icon-IconEngineering:before {
+    content: "\e6a6";
+}
+
+.icon-IconEnvironment:before {
+    content: "\e6a7";
+}
+
+.icon-IconContractManagement:before {
+    content: "\e6a8";
+}
+
+.icon-IconEngineeringDataManagement:before {
+    content: "\e6a9";
+}
+
+.icon-IconcustomerService:before {
+    content: "\e6aa";
+}
+
+.icon-IconEquipmentSpace:before {
+    content: "\e6ab";
+}
+
+.icon-IconFMConfiguration:before {
+    content: "\e6ac";
+}
+
+.icon-IconEnergyManagement:before {
+    content: "\e6ad";
+}
+
+.icon-IconGroupEvents:before {
+    content: "\e6ae";
+}
+
+.icon-IconEventManagement:before {
+    content: "\e6af";
+}
+
+.icon-IconGroupAnnouncement:before {
+    content: "\e6b0";
+}
+
+.icon-IconGroupTask:before {
+    content: "\e6b1";
+}
+
+.icon-IconFileManagement:before {
+    content: "\e6b2";
+}
+
+.icon-IconGroupReport:before {
+    content: "\e6b3";
+}
+
+.icon-IconGroupPlan:before {
+    content: "\e6b4";
+}
+
+.icon-IconHumanResources:before {
+    content: "\e6b5";
+}
+
+.icon-IconIntegratedManagement:before {
+    content: "\e6b6";
+}
+
+.icon-IconOperationalIndicators:before {
+    content: "\e6b7";
+}
+
+.icon-IconMaintenancePlan:before {
+    content: "\e6b8";
+}
+
+.icon-IconLease:before {
+    content: "\e6b9";
+}
+
+.icon-IconOperationManagement:before {
+    content: "\e6ba";
+}
+
+.icon-IconProjectUndertakeInspection:before {
+    content: "\e6bb";
+}
+
+.icon-IconProjectDocument:before {
+    content: "\e6bc";
+}
+
+.icon-IconOrder:before {
+    content: "\e6bd";
+}
+
+.icon-IconGroupPage:before {
+    content: "\e6be";
+}
+
+.icon-IconPersonnelManagement:before {
+    content: "\e6bf";
+}
+
+.icon-IconOrganizationalStructure:before {
+    content: "\e6c0";
+}
+
+.icon-IconPromotionDepartment:before {
+    content: "\e6c1";
+}
+
+.icon-IconProjectReport:before {
+    content: "\e6c2";
+}
+
+.icon-IconSingleOperationManagement:before {
+    content: "\e6c3";
+}
+
+.icon-IconSecurityManagement:before {
+    content: "\e6c4";
+}
+
+.icon-IconPlanManagement:before {
+    content: "\e6c5";
+}
+
+.icon-IconQualityManagement1:before {
+    content: "\e6c6";
+}
+
+.icon-IconSolidSuccess:before {
+    content: "\e6c7";
+}
+
+.icon-IconProjectWork:before {
+    content: "\e6c8";
+}
+
+.icon-IconSolidTips:before {
+    content: "\e6c9";
+}
+
+.icon-IconSolidWarning:before {
+    content: "\e6ca";
+}
+
+.icon-IconSingleBudget:before {
+    content: "\e6cb";
+}
+
+.icon-IconHumanRD:before {
+    content: "\e6cc";
+}
+
+.icon-IconSupplier:before {
+    content: "\e6cd";
+}
+
+.icon-IconSop:before {
+    content: "\e6ce";
+}
+
+.icon-IconSOPManagement:before {
+    content: "\e6cf";
+}
+
+.icon-IconTenant:before {
+    content: "\e6d0";
+}
+
+.icon-IconWorkbench:before {
+    content: "\e6d1";
+}
+
+.icon-IconUndertakeInspection:before {
+    content: "\e6d2";
+}
+
+.icon-IconTaskManagement:before {
+    content: "\e6d3";
+}
+
+.icon-IconSpaceManagement:before {
     content: "\e6d4";
 }
 
-.icongongyinglianxitong:before {
+.icon-IconWorkManagement:before {
     content: "\e6d5";
 }
 
-.iconjituanchengjiechayan:before {
+.icon-IconWorkforceManagement:before {
     content: "\e6d6";
 }
 
-.iconjituanjiashicang:before {
+.icon-IconSolidFail:before {
     content: "\e6d7";
 }
 
-.icongongchengzichanguanli:before {
+.icon-IconSupplierManagement:before {
     content: "\e6d8";
 }
 
-.iconhuanjingjiancexitong:before {
+.icon-IconDomesticWaterPump:before {
     content: "\e6d9";
 }
 
-.iconnenghaoyusuanguanli:before {
+.icon-IconCoolingMachineRoom:before {
     content: "\e6da";
 }
 
-.icondanxiangmuyusuan:before {
+.icon-IconHeatExchangerRoom:before {
     content: "\e6db";
 }
 
-.iconrenliziyuan:before {
+.icon-IconFirePumpRoom:before {
     content: "\e6dc";
 }
 
-.iconjihuashijianxitong:before {
+.icon-IconBasicPlus1:before {
     content: "\e6dd";
 }
 
-.iconzongheguanli:before {
+.icon-IconReclaimedWaterPump:before {
     content: "\e6de";
 }
 
-.iconzhongxinbanyunsuanguanli:before {
+.icon-IconStabilizedPressurePump:before {
     content: "\e6df";
 }
 
-.iconshebeiyunhangzhenduanxitong:before {
+.icon-IconRefrigerationStation:before {
     content: "\e6e0";
-}
-
-.iconBIfenxixitong:before {
-    content: "\e6e1";
 }

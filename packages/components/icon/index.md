@@ -14,257 +14,163 @@ sidebarDepth: 2
 
 <demo>
 <template #source>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconcreate"></m-icon><br/><span>create</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconapprove"></m-icon><br/><span>approve</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconassign"></m-icon><br/><span>assign</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconevaluate"></m-icon><br/><span>evaluate</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconaudit"></m-icon><br/><span>audit</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconexecute"></m-icon><br/><span>execute</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzuhu"></m-icon><br/><span>租户</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconsanjiaoxing"></m-icon><br/><span>三角形</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshenhejiedian"></m-icon><br/><span>审核节点</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconliuchengzhong"></m-icon><br/><span>流程中</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondengji"></m-icon><br/><span>等级</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconrenliziyuanbeifen2"></m-icon><br/><span>人力资源备份</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbumen2"></m-icon><br/><span>部门</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwentizhipairen"></m-icon><br/><span>问题指派人</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondashangye"></m-icon><br/><span>大商业</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconHTSCIT_wenti"></m-icon><br/><span>HTSCIT_问题</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshiwaijie"></m-icon><br/><span>室外街</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconewaikoufen"></m-icon><br/><span>额外扣分</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontishi2"></m-icon><br/><span>提示</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconqiehuan"></m-icon><br/><span>切换</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjian1"></m-icon><br/><span>减</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjian1"></m-icon><br/><span>减</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguanbi1"></m-icon><br/><span>关闭</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconqueding"></m-icon><br/><span>确定</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconadd"></m-icon><br/><span>add</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconadd"></m-icon><br/><span>add</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconthumbnail"></m-icon><br/><span>thumbnail</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondelete_upload"></m-icon><br/><span>delete_upload</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshanchu1"></m-icon><br/><span>删除</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbianji2"></m-icon><br/><span>编辑</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbaobiaoguanlixitong"></m-icon><br/><span>报表管理系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyou2x"></m-icon><br/><span>右</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzuo2x"></m-icon><br/><span>左</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontishi1"></m-icon><br/><span>提示</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongangwei1"></m-icon><br/><span>岗位</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbumen1"></m-icon><br/><span>部门</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshipin"></m-icon><br/><span>视频</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbumen"></m-icon><br/><span>部门</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwendang"></m-icon><br/><span>文档</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlizhi"></m-icon><br/><span>离职</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshoujiduan"></m-icon><br/><span>手机端</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondiannaoduan"></m-icon><br/><span>电脑端</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongangwei"></m-icon><br/><span>岗位</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconqitacailiao"></m-icon><br/><span>其他材料</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongyinglianxitong1"></m-icon><br/><span>供应链系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongchengziliaoguanli"></m-icon><br/><span>工程资料管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconnengyuanyusuanguanli"></m-icon><br/><span>能源预算管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconchengjiechayanxitong"></m-icon><br/><span>承接查验系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongchengzichanguanli1"></m-icon><br/><span>工程资产管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjituanjiashicang1"></m-icon><br/><span>集团驾驶舱</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongzuoliuguanli"></m-icon><br/><span>工作流管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlengzhanzhikongxitong"></m-icon><br/><span>冷站智控系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjihuashijianxitong1"></m-icon><br/><span>计划事件系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyunhangguanlixitong"></m-icon><br/><span>运行管理系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshebeiyunhangzhenduanxitong1"></m-icon><br/><span>设备运行诊断系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuanjingjiancexitong1"></m-icon><br/><span>环境监测系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconrenliziyuanxitong"></m-icon><br/><span>人力资源系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuanjingjiankangguanli"></m-icon><br/><span>环境健康管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconBIfenxixitong1"></m-icon><br/><span>BI分析系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconanquanfengxianguanli1"></m-icon><br/><span>安全风险管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzongheguanli1"></m-icon><br/><span>综合管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondaiban"></m-icon><br/><span>待办</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondaichuli1"></m-icon><br/><span>待处理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondaizhihang"></m-icon><br/><span>待执行</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkaiguan"></m-icon><br/><span>开关</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconditu"></m-icon><br/><span>地图</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconditu"></m-icon><br/><span>地图</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconceyadian"></m-icon><br/><span>测压点</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondianbiao"></m-icon><br/><span>电表</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconchudidian"></m-icon><br/><span>出地点</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondianliuchuanganqi"></m-icon><br/><span>电流传感器</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondiaozhuangkongtiaoxiang"></m-icon><br/><span>吊装空调箱</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfenjishuiqi"></m-icon><br/><span>分集水器</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongudingzhuixingfa"></m-icon><br/><span>固定锥形阀</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfengji"></m-icon><br/><span>风机</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbengzhan"></m-icon><br/><span>泵站</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfengjipanguan"></m-icon><br/><span>风机盘管</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjianchajing"></m-icon><br/><span>检查井</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguolvqi"></m-icon><br/><span>过滤器</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfuwuqi"></m-icon><br/><span>服务器</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondiangui"></m-icon><br/><span>电柜</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguolu"></m-icon><br/><span>锅炉</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjianyafa"></m-icon><br/><span>减压阀</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguolu1"></m-icon><br/><span>锅炉2</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiancejing"></m-icon><br/><span>检测井</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiaofa"></m-icon><br/><span>角阀</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlengqueta"></m-icon><br/><span>冷却塔</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconliuliangji"></m-icon><br/><span>流量计</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkongtiaoxiang"></m-icon><br/><span>空调箱</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlengshuijizu"></m-icon><br/><span>冷水机组</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjianzhu"></m-icon><br/><span>建筑</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlvwang"></m-icon><br/><span>滤网</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconqiufa"></m-icon><br/><span>球阀</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconmenjin"></m-icon><br/><span>门禁</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconluoganji"></m-icon><br/><span>螺杆机</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconpaiyanfengji"></m-icon><br/><span>排烟风机</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconmiehuoqi"></m-icon><br/><span>灭火器</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconpaiqifa"></m-icon><br/><span>排气阀</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconpaiqijing"></m-icon><br/><span>排气井</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshexiangtou"></m-icon><br/><span>摄像头</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconpaiwukeng"></m-icon><br/><span>排污坑</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconrebengjizu"></m-icon><br/><span>热泵机组</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlengdongbeng"></m-icon><br/><span>冷冻泵</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwushuibeng"></m-icon><br/><span>污水泵</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshuixiang"></m-icon><br/><span>水箱</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconqibiao"></m-icon><br/><span>气表</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshuibeng"></m-icon><br/><span>水泵</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshuibiao"></m-icon><br/><span>水表2</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshuibiao1"></m-icon><br/><span>水表</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyuanxingtantou"></m-icon><br/><span>圆形探头</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiaofangshuichi"></m-icon><br/><span>消防水池</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxinfengji"></m-icon><br/><span>新风机</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwendu1"></m-icon><br/><span>温度</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhiti"></m-icon><br/><span>直梯</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconsantongfamen"></m-icon><br/><span>三通阀门</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiaofangshuibeng"></m-icon><br/><span>消防水泵</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshoudongbaojingqi"></m-icon><br/><span>手动报警器</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhinengxiaofangshuan"></m-icon><br/><span>智能消防栓</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkaohedan"></m-icon><br/><span>考核单</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconquxiaoyinyong"></m-icon><br/><span>取消引用</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuifu1"></m-icon><br/><span>恢复</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiafajihua"></m-icon><br/><span>下发计划</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiaoji"></m-icon><br/><span>交集</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzuofei"></m-icon><br/><span>作废</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconcaozuojilu"></m-icon><br/><span>操作记录</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiafaxiangmuguanli"></m-icon><br/><span>下发项目管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbianji1"></m-icon><br/><span>bianji1</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiayi1"></m-icon><br/><span>xiayi1</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshangyi1"></m-icon><br/><span>shangyi1</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongzuotai"></m-icon><br/><span>工作台</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongzuotai"></m-icon><br/><span>工作台</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongzuotai"></m-icon><br/><span>工作台</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkuaituix"></m-icon><br/><span>快退</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfenpei"></m-icon><br/><span>分配</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjia"></m-icon><br/><span>加</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjihua"></m-icon><br/><span>计划</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjian"></m-icon><br/><span>减</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfuzhi"></m-icon><br/><span>复制</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjilu"></m-icon><br/><span>记录</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiankong"></m-icon><br/><span>监控</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuanrejifang"></m-icon><br/><span>换热机房</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuanbi"></m-icon><br/><span>环比</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguanbi"></m-icon><br/><span>关闭</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiesuo"></m-icon><br/><span>解锁</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiaofei"></m-icon><br/><span>缴费</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiangxu"></m-icon><br/><span>降序</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkaishi"></m-icon><br/><span>开始</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjingyin"></m-icon><br/><span>静音</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjiance"></m-icon><br/><span>监测</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkongzhi"></m-icon><br/><span>控制</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjuxing"></m-icon><br/><span>矩形</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconduibi"></m-icon><br/><span>对比</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconkuaijin"></m-icon><br/><span>快进</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfenxiang"></m-icon><br/><span>分项</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlengquejifang"></m-icon><br/><span>冷却机房</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconrili"></m-icon><br/><span>日历</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconlengdongzhan"></m-icon><br/><span>冷冻站</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconrizhi"></m-icon><br/><span>日志</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconsaoma"></m-icon><br/><span>扫码</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshaixuan"></m-icon><br/><span>筛选</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconpingjiazhihangren"></m-icon><br/><span>评价执行人</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshangyi"></m-icon><br/><span>上移</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshangchuan"></m-icon><br/><span>上传</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshenji"></m-icon><br/><span>审计</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconqueren"></m-icon><br/><span>确认</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshezhi"></m-icon><br/><span>设置</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshanchu"></m-icon><br/><span>删除</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshengyin"></m-icon><br/><span>声音</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshengxu"></m-icon><br/><span>升序</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshenghuoshuibengfang"></m-icon><br/><span>生活水泵房</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshijianbiao"></m-icon><br/><span>时间表</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshenqing"></m-icon><br/><span>申请</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshoucang"></m-icon><br/><span>收藏</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshoucangjia"></m-icon><br/><span>收藏夹</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshuju"></m-icon><br/><span>数据</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconsousuo"></m-icon><br/><span>搜索</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconsuoding"></m-icon><br/><span>锁定</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshuaxin"></m-icon><br/><span>刷新</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontishi"></m-icon><br/><span>提示</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontongji"></m-icon><br/><span>统计</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontongbi"></m-icon><br/><span>同比</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontousu"></m-icon><br/><span>投诉</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontingzhi"></m-icon><br/><span>停止</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontuichu"></m-icon><br/><span>退出</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontianjiashoucang"></m-icon><br/><span>添加收藏</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwancheng"></m-icon><br/><span>完成</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwendu"></m-icon><br/><span>温度</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconweixiu"></m-icon><br/><span>维修</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiayi"></m-icon><br/><span>下移</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiazai"></m-icon><br/><span>下载</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconwenyabengfang"></m-icon><br/><span>稳压泵房</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiangqing"></m-icon><br/><span>详情</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxiaofangbengfang"></m-icon><br/><span>消防泵房</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconxunjian"></m-icon><br/><span>巡检</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyincang"></m-icon><br/><span>隐藏</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyulan"></m-icon><br/><span>预览</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzanting"></m-icon><br/><span>暂停</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyunhang"></m-icon><br/><span>运行</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhankai"></m-icon><br/><span>展开</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhidi"></m-icon><br/><span>置底</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhibiao"></m-icon><br/><span>指标</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhuangongdan"></m-icon><br/><span>转工单</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhiding"></m-icon><br/><span>置顶</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhipai"></m-icon><br/><span>指派</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzonglan"></m-icon><br/><span>总览</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhuanjiao"></m-icon><br/><span>转交</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhongshuibengfang"></m-icon><br/><span>中水泵房</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhuanrenwu"></m-icon><br/><span>转任务</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshouqi"></m-icon><br/><span>收起</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconweizhi"></m-icon><br/><span>位置</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconyujing"></m-icon><br/><span>预警</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconweibao"></m-icon><br/><span>维保</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontianqi"></m-icon><br/><span>天气</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfenxiang"></m-icon><br/><span>分项</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbaocun"></m-icon><br/><span>保存</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbaobiao"></m-icon><br/><span>报表</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconcaidan"></m-icon><br/><span>菜单</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconchexiao"></m-icon><br/><span>撤销</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconchulizhong"></m-icon><br/><span>处理中</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbianji"></m-icon><br/><span>编辑</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconbaojing"></m-icon><br/><span>报警</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icontiaozhengshijianfanwei"></m-icon><br/><span>调整时间范围</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondaochu"></m-icon><br/><span>导出</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfeiyong"></m-icon><br/><span>费用</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondaichuli"></m-icon><br/><span>待处理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfenxi"></m-icon><br/><span>分析</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongengduo"></m-icon><br/><span>更多</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfabu"></m-icon><br/><span>发布</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconcelve"></m-icon><br/><span>策略</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconfanhui"></m-icon><br/><span>返回</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondianti"></m-icon><br/><span>电梯</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguanli"></m-icon><br/><span>管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuifu"></m-icon><br/><span>回复</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondayin"></m-icon><br/><span>打印</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongerendingyue"></m-icon><br/><span>个人订阅</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconguanlian"></m-icon><br/><span>关联</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongzuoliuxitong"></m-icon><br/><span>工作流系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconanquanfengxianguanli"></m-icon><br/><span>安全风险管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongyinglianxitong"></m-icon><br/><span>供应链系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjituanchengjiechayan"></m-icon><br/><span>集团承接查验</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjituanjiashicang"></m-icon><br/><span>集团驾驶舱</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icongongchengzichanguanli"></m-icon><br/><span>工程资产管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconhuanjingjiancexitong"></m-icon><br/><span>环境监测系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconnenghaoyusuanguanli"></m-icon><br/><span>能耗预算管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icondanxiangmuyusuan"></m-icon><br/><span>单项目预算</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconrenliziyuan"></m-icon><br/><span>人力资源</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconjihuashijianxitong"></m-icon><br/><span>计划事件系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzongheguanli"></m-icon><br/><span>综合管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconzhongxinbanyunsuanguanli"></m-icon><br/><span>中心版运算管理</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconshebeiyunhangzhenduanxitong"></m-icon><br/><span>设备运行诊断系统</span></span>
-  <span style="width:100px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="iconBIfenxixitong"></m-icon><br/><span>BI分析系统</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTransfer"></m-icon><br/><span>转移</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEdit"></m-icon><br/><span>编辑</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconAnalysis1"></m-icon><br/><span>Analysis1</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMonitor2"></m-icon><br/><span>Monitor2</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconStrategy"></m-icon><br/><span>策略</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconYearerlier"></m-icon><br/><span>Yearerlier</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconReply"></m-icon><br/><span>回复</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconRelation"></m-icon><br/><span>关系</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSubitem"></m-icon><br/><span>子项</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconWarningPolice"></m-icon><br/><span>WarningPolice</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconAudit"></m-icon><br/><span>审计</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconWeather"></m-icon><br/><span>天气</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFastforward"></m-icon><br/><span>fastforwar</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTimetable"></m-icon><br/><span>时间表</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconOverview"></m-icon><br/><span>概述</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPolice"></m-icon><br/><span>警察</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconStart"></m-icon><br/><span>开始</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconUnlock"></m-icon><br/><span>解锁</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTopping"></m-icon><br/><span>一流的</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTick"></m-icon><br/><span>蜱虫</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconUpload"></m-icon><br/><span>上传</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPreservation"></m-icon><br/><span>保存</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTips"></m-icon><br/><span>提示</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPosition"></m-icon><br/><span>位置</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconReturn"></m-icon><br/><span>返回</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconScreen"></m-icon><br/><span>屏幕</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconVoice"></m-icon><br/><span>的声音</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconRevoke"></m-icon><br/><span>撤销</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconStop"></m-icon><br/><span>停止</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCalendar"></m-icon><br/><span>日历</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconAssign"></m-icon><br/><span>分配</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconComplaint"></m-icon><br/><span>投诉</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconApply"></m-icon><br/><span>应用</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconAdministration"></m-icon><br/><span>政府</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDistribution"></m-icon><br/><span>分布</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEvaluationExecutor"></m-icon><br/><span>EvaluationExecutor</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconElevator"></m-icon><br/><span>电梯</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCost"></m-icon><br/><span>成本</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFunction"></m-icon><br/><span>函数</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconIndex"></m-icon><br/><span>指数</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconInspection"></m-icon><br/><span>检查</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconJournal"></m-icon><br/><span>杂志</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconProcessing"></m-icon><br/><span>处理</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMonthErlier"></m-icon><br/><span>MonthErlier</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconStatistics"></m-icon><br/><span>统计数据</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTime"></m-icon><br/><span>时间</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSearch"></m-icon><br/><span>搜索</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPay"></m-icon><br/><span>支付</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTemperature"></m-icon><br/><span>温度</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMaintenance"></m-icon><br/><span>维护</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPlan"></m-icon><br/><span>计划</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPending"></m-icon><br/><span>等待</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconData"></m-icon><br/><span>数据</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPrint"></m-icon><br/><span>打印</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconReportForm"></m-icon><br/><span>ReportForm</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconRepair"></m-icon><br/><span>修复</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconQualityManagement"></m-icon><br/><span>质量管理</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconBasicPlus"></m-icon><br/><span>BasicPlus</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconClose"></m-icon><br/><span>关闭</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconBasicMinus"></m-icon><br/><span>BasicMinus</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconAscending"></m-icon><br/><span>提升</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconBackoff"></m-icon><br/><span>倒扣</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDelete"></m-icon><br/><span>删除</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDescending"></m-icon><br/><span>下行</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDetails"></m-icon><br/><span>细节</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconExport"></m-icon><br/><span>出口</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCopy"></m-icon><br/><span>复制</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDownload"></m-icon><br/><span>下载</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconLocking"></m-icon><br/><span>锁定</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCollection"></m-icon><br/><span>集合</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconOpen"></m-icon><br/><span>开放</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconControl"></m-icon><br/><span>控制</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconLoad" :rotate="true"></m-icon><br/><span>加载</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMovedown"></m-icon><br/><span>Movedown</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFromMinus"></m-icon><br/><span>FromMinus</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMore"></m-icon><br/><span>更多的</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMoveup"></m-icon><br/><span>Moveup</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconNextrnLevel"></m-icon><br/><span>NextrnLevel</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconRelease"></m-icon><br/><span>释放</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconBottom"></m-icon><br/><span>底</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconLiftingSequence"></m-icon><br/><span>LiftingSequence</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMenu"></m-icon><br/><span>菜单</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSet"></m-icon><br/><span>集</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconRefresh"></m-icon><br/><span>刷新</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSuspend"></m-icon><br/><span>暂停</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTreeOpen"></m-icon><br/><span>TreeOpen</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMute"></m-icon><br/><span>沉默的</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFromPlus"></m-icon><br/><span>FromPlus</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSignout"></m-icon><br/><span>Signout</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconContrast"></m-icon><br/><span>对比</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPreview"></m-icon><br/><span>预览</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconHide"></m-icon><br/><span>隐藏</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconUpperLevel"></m-icon><br/><span>UpperLevel</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconAssessmentSystem"></m-icon><br/><span>AssessmentSystem</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconBI"></m-icon><br/><span>BI</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconBasicData"></m-icon><br/><span>BasicData</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconComprehensive"></m-icon><br/><span>全面的</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDeviceManagement"></m-icon><br/><span>DeviceManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCostSystem"></m-icon><br/><span>CostSystem</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCentralBudget"></m-icon><br/><span>CentralBudget</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEngineering"></m-icon><br/><span>工程</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEnvironment"></m-icon><br/><span>环境</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconContractManagement"></m-icon><br/><span>ContractManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEngineeringDataManagement"></m-icon><br/><span>EngineeringDataManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconcustomerService"></m-icon><br/><span>客户服务</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEquipmentSpace"></m-icon><br/><span>EquipmentSpace</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFMConfiguration"></m-icon><br/><span>FMConfiguration</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEnergyManagement"></m-icon><br/><span>精力管理</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconGroupEvents"></m-icon><br/><span>GroupEvents</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconEventManagement"></m-icon><br/><span>EventManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconGroupAnnouncement"></m-icon><br/><span>GroupAnnouncement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconGroupTask"></m-icon><br/><span>GroupTask</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFileManagement"></m-icon><br/><span>FileManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconGroupReport"></m-icon><br/><span>GroupReport</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconGroupPlan"></m-icon><br/><span>GroupPlan</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconHumanResources"></m-icon><br/><span>人力资源</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconIntegratedManagement"></m-icon><br/><span>IntegratedManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconOperationalIndicators"></m-icon><br/><span>OperationalIndicators</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconMaintenancePlan"></m-icon><br/><span>MaintenancePlan</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconLease"></m-icon><br/><span>租赁</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconOperationManagement"></m-icon><br/><span>OperationManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconProjectUndertakeInspection"></m-icon><br/><span>ProjectUndertakeInspection</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconProjectDocument"></m-icon><br/><span>ProjectDocument</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconOrder"></m-icon><br/><span>订单</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconGroupPage"></m-icon><br/><span>GroupPage</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPersonnelManagement"></m-icon><br/><span>PersonnelManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconOrganizationalStructure"></m-icon><br/><span>OrganizationalStructure</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPromotionDepartment"></m-icon><br/><span>PromotionDepartment</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconProjectReport"></m-icon><br/><span>ProjectReport</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSingleOperationManagement"></m-icon><br/><span>SingleOperationManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSecurityManagement"></m-icon><br/><span>SecurityManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconPlanManagement"></m-icon><br/><span>PlanManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSolidSuccess"></m-icon><br/><span>SolidSuccess</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconProjectWork"></m-icon><br/><span>ProjectWork</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSolidTips"></m-icon><br/><span>SolidTips</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSolidWarning"></m-icon><br/><span>SolidWarning</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSingleBudget"></m-icon><br/><span>SingleBudget</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconHumanRD"></m-icon><br/><span>HumanRD</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSupplier"></m-icon><br/><span>供应商</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSop"></m-icon><br/><span>Sop</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSOPManagement"></m-icon><br/><span>SOPManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTenant"></m-icon><br/><span>租户</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconWorkbench"></m-icon><br/><span>工作台</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconUndertakeInspection"></m-icon><br/><span>UndertakeInspection</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconTaskManagement"></m-icon><br/><span>TaskManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSpaceManagement"></m-icon><br/><span>SpaceManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconWorkManagement"></m-icon><br/><span>WorkManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconWorkforceManagement"></m-icon><br/><span>WorkforceManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSolidFail"></m-icon><br/><span>SolidFail</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconSupplierManagement"></m-icon><br/><span>SupplierManagement</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconDomesticWaterPump"></m-icon><br/><span>DomesticWaterPump</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconCoolingMachineRoom"></m-icon><br/><span>CoolingMachineRoom</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconHeatExchangerRoom"></m-icon><br/><span>HeatExchangerRoom</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconFirePumpRoom"></m-icon><br/><span>FirePumpRoom</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconReclaimedWaterPump"></m-icon><br/><span>ReclaimedWaterPump</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconStabilizedPressurePump"></m-icon><br/><span>StabilizedPressurePump</span></span>
+<span style="width:150px;height:80px;display:flex;flex-flow:column;align-items:center"><m-icon type="icon-IconRefrigerationStation"></m-icon><br/><span>RefrigerationStation</span></span>
 </template>
 
 通过 `type` 等于primary、error、default、或者disabled 来控制按钮的状态。
@@ -272,257 +178,163 @@ sidebarDepth: 2
 
 ```vue
  <template>
-<m-icon type="iconcreate"> //create
-<m-icon type="iconapprove"> //approve
-<m-icon type="iconassign"> //assign
-<m-icon type="iconevaluate"> //evaluate
-<m-icon type="iconaudit"> //audit
-<m-icon type="iconexecute"> //execute
-<m-icon type="iconzuhu"> //租户
-<m-icon type="iconsanjiaoxing"> //三角形
-<m-icon type="iconshenhejiedian"> //审核节点
-<m-icon type="iconliuchengzhong"> //流程中
-<m-icon type="icondengji"> //等级
-<m-icon type="iconrenliziyuanbeifen2"> //人力资源备份
-<m-icon type="iconbumen2"> //部门
-<m-icon type="iconwentizhipairen"> //问题指派人
-<m-icon type="icondashangye"> //大商业
-<m-icon type="iconHTSCIT_wenti"> //HTSCIT_问题
-<m-icon type="iconshiwaijie"> //室外街
-<m-icon type="iconewaikoufen"> //额外扣分
-<m-icon type="icontishi2"> //提示
-<m-icon type="iconqiehuan"> //切换
-<m-icon type="iconjian1"> //减
-<m-icon type="iconjian1"> //减
-<m-icon type="iconguanbi1"> //关闭
-<m-icon type="iconqueding"> //确定
-<m-icon type="iconadd"> //add
-<m-icon type="iconadd"> //add
-<m-icon type="iconthumbnail"> //thumbnail
-<m-icon type="icondelete_upload"> //delete_upload
-<m-icon type="iconshanchu1"> //删除
-<m-icon type="iconbianji2"> //编辑
-<m-icon type="iconbaobiaoguanlixitong"> //报表管理系统
-<m-icon type="iconyou2x"> //右
-<m-icon type="iconzuo2x"> //左
-<m-icon type="icontishi1"> //提示
-<m-icon type="icongangwei1"> //岗位
-<m-icon type="iconbumen1"> //部门
-<m-icon type="iconshipin"> //视频
-<m-icon type="iconbumen"> //部门
-<m-icon type="iconwendang"> //文档
-<m-icon type="iconlizhi"> //离职
-<m-icon type="iconshoujiduan"> //手机端
-<m-icon type="icondiannaoduan"> //电脑端
-<m-icon type="icongangwei"> //岗位
-<m-icon type="iconqitacailiao"> //其他材料
-<m-icon type="icongongyinglianxitong1"> //供应链系统
-<m-icon type="icongongchengziliaoguanli"> //工程资料管理
-<m-icon type="iconnengyuanyusuanguanli"> //能源预算管理
-<m-icon type="iconchengjiechayanxitong"> //承接查验系统
-<m-icon type="icongongchengzichanguanli1"> //工程资产管理
-<m-icon type="iconjituanjiashicang1"> //集团驾驶舱
-<m-icon type="icongongzuoliuguanli"> //工作流管理
-<m-icon type="iconlengzhanzhikongxitong"> //冷站智控系统
-<m-icon type="iconjihuashijianxitong1"> //计划事件系统
-<m-icon type="iconyunhangguanlixitong"> //运行管理系统
-<m-icon type="iconshebeiyunhangzhenduanxitong1"> //设备运行诊断系统
-<m-icon type="iconhuanjingjiancexitong1"> //环境监测系统
-<m-icon type="iconrenliziyuanxitong"> //人力资源系统
-<m-icon type="iconhuanjingjiankangguanli"> //环境健康管理
-<m-icon type="iconBIfenxixitong1"> //BI分析系统
-<m-icon type="iconanquanfengxianguanli1"> //安全风险管理
-<m-icon type="iconzongheguanli1"> //综合管理
-<m-icon type="icondaiban"> //待办
-<m-icon type="icondaichuli1"> //待处理
-<m-icon type="icondaizhihang"> //待执行
-<m-icon type="iconkaiguan"> //开关
-<m-icon type="iconditu"> //地图
-<m-icon type="iconditu"> //地图
-<m-icon type="iconceyadian"> //测压点
-<m-icon type="icondianbiao"> //电表
-<m-icon type="iconchudidian"> //出地点
-<m-icon type="icondianliuchuanganqi"> //电流传感器
-<m-icon type="icondiaozhuangkongtiaoxiang"> //吊装空调箱
-<m-icon type="iconfenjishuiqi"> //分集水器
-<m-icon type="icongudingzhuixingfa"> //固定锥形阀
-<m-icon type="iconfengji"> //风机
-<m-icon type="iconbengzhan"> //泵站
-<m-icon type="iconfengjipanguan"> //风机盘管
-<m-icon type="iconjianchajing"> //检查井
-<m-icon type="iconguolvqi"> //过滤器
-<m-icon type="iconfuwuqi"> //服务器
-<m-icon type="icondiangui"> //电柜
-<m-icon type="iconguolu"> //锅炉
-<m-icon type="iconjianyafa"> //减压阀
-<m-icon type="iconguolu1"> //锅炉2
-<m-icon type="iconjiancejing"> //检测井
-<m-icon type="iconjiaofa"> //角阀
-<m-icon type="iconlengqueta"> //冷却塔
-<m-icon type="iconliuliangji"> //流量计
-<m-icon type="iconkongtiaoxiang"> //空调箱
-<m-icon type="iconlengshuijizu"> //冷水机组
-<m-icon type="iconjianzhu"> //建筑
-<m-icon type="iconlvwang"> //滤网
-<m-icon type="iconqiufa"> //球阀
-<m-icon type="iconmenjin"> //门禁
-<m-icon type="iconluoganji"> //螺杆机
-<m-icon type="iconpaiyanfengji"> //排烟风机
-<m-icon type="iconmiehuoqi"> //灭火器
-<m-icon type="iconpaiqifa"> //排气阀
-<m-icon type="iconpaiqijing"> //排气井
-<m-icon type="iconshexiangtou"> //摄像头
-<m-icon type="iconpaiwukeng"> //排污坑
-<m-icon type="iconrebengjizu"> //热泵机组
-<m-icon type="iconlengdongbeng"> //冷冻泵
-<m-icon type="iconwushuibeng"> //污水泵
-<m-icon type="iconshuixiang"> //水箱
-<m-icon type="iconqibiao"> //气表
-<m-icon type="iconshuibeng"> //水泵
-<m-icon type="iconshuibiao"> //水表2
-<m-icon type="iconshuibiao1"> //水表
-<m-icon type="iconyuanxingtantou"> //圆形探头
-<m-icon type="iconxiaofangshuichi"> //消防水池
-<m-icon type="iconxinfengji"> //新风机
-<m-icon type="iconwendu1"> //温度
-<m-icon type="iconzhiti"> //直梯
-<m-icon type="iconsantongfamen"> //三通阀门
-<m-icon type="iconxiaofangshuibeng"> //消防水泵
-<m-icon type="iconshoudongbaojingqi"> //手动报警器
-<m-icon type="iconzhinengxiaofangshuan"> //智能消防栓
-<m-icon type="iconkaohedan"> //考核单
-<m-icon type="iconquxiaoyinyong"> //取消引用
-<m-icon type="iconhuifu1"> //恢复
-<m-icon type="iconxiafajihua"> //下发计划
-<m-icon type="iconjiaoji"> //交集
-<m-icon type="iconzuofei"> //作废
-<m-icon type="iconcaozuojilu"> //操作记录
-<m-icon type="iconxiafaxiangmuguanli"> //下发项目管理
-<m-icon type="iconbianji1"> //bianji1
-<m-icon type="iconxiayi1"> //xiayi1
-<m-icon type="iconshangyi1"> //shangyi1
-<m-icon type="icongongzuotai"> //工作台
-<m-icon type="icongongzuotai"> //工作台
-<m-icon type="icongongzuotai"> //工作台
-<m-icon type="iconkuaituix"> //快退
-<m-icon type="iconfenpei"> //分配
-<m-icon type="iconjia"> //加
-<m-icon type="iconjihua"> //计划
-<m-icon type="iconjian"> //减
-<m-icon type="iconfuzhi"> //复制
-<m-icon type="iconjilu"> //记录
-<m-icon type="iconjiankong"> //监控
-<m-icon type="iconhuanrejifang"> //换热机房
-<m-icon type="iconhuanbi"> //环比
-<m-icon type="iconguanbi"> //关闭
-<m-icon type="iconjiesuo"> //解锁
-<m-icon type="iconjiaofei"> //缴费
-<m-icon type="iconjiangxu"> //降序
-<m-icon type="iconkaishi"> //开始
-<m-icon type="iconjingyin"> //静音
-<m-icon type="iconjiance"> //监测
-<m-icon type="iconkongzhi"> //控制
-<m-icon type="iconjuxing"> //矩形
-<m-icon type="iconduibi"> //对比
-<m-icon type="iconkuaijin"> //快进
-<m-icon type="iconfenxiang"> //分项
-<m-icon type="iconlengquejifang"> //冷却机房
-<m-icon type="iconrili"> //日历
-<m-icon type="iconlengdongzhan"> //冷冻站
-<m-icon type="iconrizhi"> //日志
-<m-icon type="iconsaoma"> //扫码
-<m-icon type="iconshaixuan"> //筛选
-<m-icon type="iconpingjiazhihangren"> //评价执行人
-<m-icon type="iconshangyi"> //上移
-<m-icon type="iconshangchuan"> //上传
-<m-icon type="iconshenji"> //审计
-<m-icon type="iconqueren"> //确认
-<m-icon type="iconshezhi"> //设置
-<m-icon type="iconshanchu"> //删除
-<m-icon type="iconshengyin"> //声音
-<m-icon type="iconshengxu"> //升序
-<m-icon type="iconshenghuoshuibengfang"> //生活水泵房
-<m-icon type="iconshijianbiao"> //时间表
-<m-icon type="iconshenqing"> //申请
-<m-icon type="iconshoucang"> //收藏
-<m-icon type="iconshoucangjia"> //收藏夹
-<m-icon type="iconshuju"> //数据
-<m-icon type="iconsousuo"> //搜索
-<m-icon type="iconsuoding"> //锁定
-<m-icon type="iconshuaxin"> //刷新
-<m-icon type="icontishi"> //提示
-<m-icon type="icontongji"> //统计
-<m-icon type="icontongbi"> //同比
-<m-icon type="icontousu"> //投诉
-<m-icon type="icontingzhi"> //停止
-<m-icon type="icontuichu"> //退出
-<m-icon type="icontianjiashoucang"> //添加收藏
-<m-icon type="iconwancheng"> //完成
-<m-icon type="iconwendu"> //温度
-<m-icon type="iconweixiu"> //维修
-<m-icon type="iconxiayi"> //下移
-<m-icon type="iconxiazai"> //下载
-<m-icon type="iconwenyabengfang"> //稳压泵房
-<m-icon type="iconxiangqing"> //详情
-<m-icon type="iconxiaofangbengfang"> //消防泵房
-<m-icon type="iconxunjian"> //巡检
-<m-icon type="iconyincang"> //隐藏
-<m-icon type="iconyulan"> //预览
-<m-icon type="iconzanting"> //暂停
-<m-icon type="iconyunhang"> //运行
-<m-icon type="iconzhankai"> //展开
-<m-icon type="iconzhidi"> //置底
-<m-icon type="iconzhibiao"> //指标
-<m-icon type="iconzhuangongdan"> //转工单
-<m-icon type="iconzhiding"> //置顶
-<m-icon type="iconzhipai"> //指派
-<m-icon type="iconzonglan"> //总览
-<m-icon type="iconzhuanjiao"> //转交
-<m-icon type="iconzhongshuibengfang"> //中水泵房
-<m-icon type="iconzhuanrenwu"> //转任务
-<m-icon type="iconshouqi"> //收起
-<m-icon type="iconweizhi"> //位置
-<m-icon type="iconyujing"> //预警
-<m-icon type="iconweibao"> //维保
-<m-icon type="icontianqi"> //天气
-<m-icon type="iconfenxiang"> //分项
-<m-icon type="iconbaocun"> //保存
-<m-icon type="iconbaobiao"> //报表
-<m-icon type="iconcaidan"> //菜单
-<m-icon type="iconchexiao"> //撤销
-<m-icon type="iconchulizhong"> //处理中
-<m-icon type="iconbianji"> //编辑
-<m-icon type="iconbaojing"> //报警
-<m-icon type="icontiaozhengshijianfanwei"> //调整时间范围
-<m-icon type="icondaochu"> //导出
-<m-icon type="iconfeiyong"> //费用
-<m-icon type="icondaichuli"> //待处理
-<m-icon type="iconfenxi"> //分析
-<m-icon type="icongengduo"> //更多
-<m-icon type="iconfabu"> //发布
-<m-icon type="iconcelve"> //策略
-<m-icon type="iconfanhui"> //返回
-<m-icon type="icondianti"> //电梯
-<m-icon type="iconguanli"> //管理
-<m-icon type="iconhuifu"> //回复
-<m-icon type="icondayin"> //打印
-<m-icon type="icongerendingyue"> //个人订阅
-<m-icon type="iconguanlian"> //关联
-<m-icon type="icongongzuoliuxitong"> //工作流系统
-<m-icon type="iconanquanfengxianguanli"> //安全风险管理
-<m-icon type="icongongyinglianxitong"> //供应链系统
-<m-icon type="iconjituanchengjiechayan"> //集团承接查验
-<m-icon type="iconjituanjiashicang"> //集团驾驶舱
-<m-icon type="icongongchengzichanguanli"> //工程资产管理
-<m-icon type="iconhuanjingjiancexitong"> //环境监测系统
-<m-icon type="iconnenghaoyusuanguanli"> //能耗预算管理
-<m-icon type="icondanxiangmuyusuan"> //单项目预算
-<m-icon type="iconrenliziyuan"> //人力资源
-<m-icon type="iconjihuashijianxitong"> //计划事件系统
-<m-icon type="iconzongheguanli"> //综合管理
-<m-icon type="iconzhongxinbanyunsuanguanli"> //中心版运算管理
-<m-icon type="iconshebeiyunhangzhenduanxitong"> //设备运行诊断系统
-<m-icon type="iconBIfenxixitong"> //BI分析系统
+<m-icon type="icon-IconTransfer"></m-icon>
+<m-icon type="icon-IconEdit"></m-icon>
+<m-icon type="icon-IconAnalysis1"></m-icon>
+<m-icon type="icon-IconMonitor2"></m-icon>
+<m-icon type="icon-IconStrategy"></m-icon>
+<m-icon type="icon-IconYearerlier"></m-icon>
+<m-icon type="icon-IconReply"></m-icon>
+<m-icon type="icon-IconRelation"></m-icon>
+<m-icon type="icon-IconSubitem"></m-icon>
+<m-icon type="icon-IconWarningPolice"></m-icon>
+<m-icon type="icon-IconAudit"></m-icon>
+<m-icon type="icon-IconWeather"></m-icon>
+<m-icon type="icon-IconFastforward"></m-icon>
+<m-icon type="icon-IconTimetable"></m-icon>
+<m-icon type="icon-IconOverview"></m-icon>
+<m-icon type="icon-IconPolice"></m-icon>
+<m-icon type="icon-IconStart"></m-icon>
+<m-icon type="icon-IconUnlock"></m-icon>
+<m-icon type="icon-IconTopping"></m-icon>
+<m-icon type="icon-IconTick"></m-icon>
+<m-icon type="icon-IconUpload"></m-icon>
+<m-icon type="icon-IconPreservation"></m-icon>
+<m-icon type="icon-IconTips"></m-icon>
+<m-icon type="icon-IconPosition"></m-icon>
+<m-icon type="icon-IconReturn"></m-icon>
+<m-icon type="icon-IconScreen"></m-icon>
+<m-icon type="icon-IconVoice"></m-icon>
+<m-icon type="icon-IconRevoke"></m-icon>
+<m-icon type="icon-IconStop"></m-icon>
+<m-icon type="icon-IconCalendar"></m-icon>
+<m-icon type="icon-IconAssign"></m-icon>
+<m-icon type="icon-IconComplaint"></m-icon>
+<m-icon type="icon-IconApply"></m-icon>
+<m-icon type="icon-IconAdministration"></m-icon>
+<m-icon type="icon-IconDistribution"></m-icon>
+<m-icon type="icon-IconEvaluationExecutor"></m-icon>
+<m-icon type="icon-IconElevator"></m-icon>
+<m-icon type="icon-IconCost"></m-icon>
+<m-icon type="icon-IconFunction"></m-icon>
+<m-icon type="icon-IconIndex"></m-icon>
+<m-icon type="icon-IconInspection"></m-icon>
+<m-icon type="icon-IconJournal"></m-icon>
+<m-icon type="icon-IconProcessing"></m-icon>
+<m-icon type="icon-IconMonthErlier"></m-icon>
+<m-icon type="icon-IconStatistics"></m-icon>
+<m-icon type="icon-IconTime"></m-icon>
+<m-icon type="icon-IconSearch"></m-icon>
+<m-icon type="icon-IconPay"></m-icon>
+<m-icon type="icon-IconTemperature"></m-icon>
+<m-icon type="icon-IconMaintenance"></m-icon>
+<m-icon type="icon-IconPlan"></m-icon>
+<m-icon type="icon-IconPending"></m-icon>
+<m-icon type="icon-IconData"></m-icon>
+<m-icon type="icon-IconPrint"></m-icon>
+<m-icon type="icon-IconReportForm"></m-icon>
+<m-icon type="icon-IconRepair"></m-icon>
+<m-icon type="icon-IconQualityManagement"></m-icon>
+<m-icon type="icon-IconBasicPlus"></m-icon>
+<m-icon type="icon-IconClose"></m-icon>
+<m-icon type="icon-IconBasicMinus"></m-icon>
+<m-icon type="icon-IconAscending"></m-icon>
+<m-icon type="icon-IconBackoff"></m-icon>
+<m-icon type="icon-IconDelete"></m-icon>
+<m-icon type="icon-IconDescending"></m-icon>
+<m-icon type="icon-IconDetails"></m-icon>
+<m-icon type="icon-IconExport"></m-icon>
+<m-icon type="icon-IconCopy"></m-icon>
+<m-icon type="icon-IconDownload"></m-icon>
+<m-icon type="icon-IconLocking"></m-icon>
+<m-icon type="icon-IconCollection"></m-icon>
+<m-icon type="icon-IconOpen"></m-icon>
+<m-icon type="icon-IconControl"></m-icon>
+<m-icon type="icon-IconLoad"></m-icon>
+<m-icon type="icon-IconMovedown"></m-icon>
+<m-icon type="icon-IconFromMinus"></m-icon>
+<m-icon type="icon-IconMore"></m-icon>
+<m-icon type="icon-IconMoveup"></m-icon>
+<m-icon type="icon-IconNextrnLevel"></m-icon>
+<m-icon type="icon-IconRelease"></m-icon>
+<m-icon type="icon-IconBottom"></m-icon>
+<m-icon type="icon-IconLiftingSequence"></m-icon>
+<m-icon type="icon-IconMenu"></m-icon>
+<m-icon type="icon-IconSet"></m-icon>
+<m-icon type="icon-IconRefresh"></m-icon>
+<m-icon type="icon-IconSuspend"></m-icon>
+<m-icon type="icon-IconTreeOpen"></m-icon>
+<m-icon type="icon-IconMute"></m-icon>
+<m-icon type="icon-IconFromPlus"></m-icon>
+<m-icon type="icon-IconSignout"></m-icon>
+<m-icon type="icon-IconContrast"></m-icon>
+<m-icon type="icon-IconPreview"></m-icon>
+<m-icon type="icon-IconHide"></m-icon>
+<m-icon type="icon-IconUpperLevel"></m-icon>
+<m-icon type="icon-IconAssessmentSystem"></m-icon>
+<m-icon type="icon-IconBI"></m-icon>
+<m-icon type="icon-IconBasicData"></m-icon>
+<m-icon type="icon-IconComprehensive"></m-icon>
+<m-icon type="icon-IconDeviceManagement"></m-icon>
+<m-icon type="icon-IconCostSystem"></m-icon>
+<m-icon type="icon-IconCentralBudget"></m-icon>
+<m-icon type="icon-IconEngineering"></m-icon>
+<m-icon type="icon-IconEnvironment"></m-icon>
+<m-icon type="icon-IconContractManagement"></m-icon>
+<m-icon type="icon-IconEngineeringDataManagement"></m-icon>
+<m-icon type="icon-IconcustomerService"></m-icon>
+<m-icon type="icon-IconEquipmentSpace"></m-icon>
+<m-icon type="icon-IconFMConfiguration"></m-icon>
+<m-icon type="icon-IconEnergyManagement"></m-icon>
+<m-icon type="icon-IconGroupEvents"></m-icon>
+<m-icon type="icon-IconEventManagement"></m-icon>
+<m-icon type="icon-IconGroupAnnouncement"></m-icon>
+<m-icon type="icon-IconGroupTask"></m-icon>
+<m-icon type="icon-IconFileManagement"></m-icon>
+<m-icon type="icon-IconGroupReport"></m-icon>
+<m-icon type="icon-IconGroupPlan"></m-icon>
+<m-icon type="icon-IconHumanResources"></m-icon>
+<m-icon type="icon-IconIntegratedManagement"></m-icon>
+<m-icon type="icon-IconOperationalIndicators"></m-icon>
+<m-icon type="icon-IconMaintenancePlan"></m-icon>
+<m-icon type="icon-IconLease"></m-icon>
+<m-icon type="icon-IconOperationManagement"></m-icon>
+<m-icon type="icon-IconProjectUndertakeInspection"></m-icon>
+<m-icon type="icon-IconProjectDocument"></m-icon>
+<m-icon type="icon-IconOrder"></m-icon>
+<m-icon type="icon-IconGroupPage"></m-icon>
+<m-icon type="icon-IconPersonnelManagement"></m-icon>
+<m-icon type="icon-IconOrganizationalStructure"></m-icon>
+<m-icon type="icon-IconPromotionDepartment"></m-icon>
+<m-icon type="icon-IconProjectReport"></m-icon>
+<m-icon type="icon-IconSingleOperationManagement"></m-icon>
+<m-icon type="icon-IconSecurityManagement"></m-icon>
+<m-icon type="icon-IconPlanManagement"></m-icon>
+<m-icon type="icon-IconSolidSuccess"></m-icon>
+<m-icon type="icon-IconProjectWork"></m-icon>
+<m-icon type="icon-IconSolidTips"></m-icon>
+<m-icon type="icon-IconSolidWarning"></m-icon>
+<m-icon type="icon-IconSingleBudget"></m-icon>
+<m-icon type="icon-IconHumanRD"></m-icon>
+<m-icon type="icon-IconSupplier"></m-icon>
+<m-icon type="icon-IconSop"></m-icon>
+<m-icon type="icon-IconSOPManagement"></m-icon>
+<m-icon type="icon-IconTenant"></m-icon>
+<m-icon type="icon-IconWorkbench"></m-icon>
+<m-icon type="icon-IconUndertakeInspection"></m-icon>
+<m-icon type="icon-IconTaskManagement"></m-icon>
+<m-icon type="icon-IconSpaceManagement"></m-icon>
+<m-icon type="icon-IconWorkManagement"></m-icon>
+<m-icon type="icon-IconWorkforceManagement"></m-icon>
+<m-icon type="icon-IconSolidFail"></m-icon>
+<m-icon type="icon-IconSupplierManagement"></m-icon>
+<m-icon type="icon-IconDomesticWaterPump"></m-icon>
+<m-icon type="icon-IconCoolingMachineRoom"></m-icon>
+<m-icon type="icon-IconHeatExchangerRoom"></m-icon>
+<m-icon type="icon-IconFirePumpRoom"></m-icon>
+<m-icon type="icon-IconReclaimedWaterPump"></m-icon>
+<m-icon type="icon-IconStabilizedPressurePump"></m-icon>
+<m-icon type="icon-IconRefrigerationStation"></m-icon>
 </template>
  ```
 
@@ -539,3 +351,4 @@ sidebarDepth: 2
 | 名称 | 类型   | 可选值     | 默认值     | 说明        |
 | :--- | :----- | :--------- | :--------- | :---------- |
 | type | String | 如图上所示 | iconcreate | Icon 的类型 |
+| rotate | Boolean | Boolean | false | 是否旋转 |
