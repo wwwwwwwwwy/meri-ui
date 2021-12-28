@@ -25,6 +25,8 @@ export default defineComponent({
       )
     }
 
+    console.log(show.value)
+
     return () => (
       <div>
         {/* <ul>
@@ -49,7 +51,8 @@ export default defineComponent({
         </ul> */}
         <ul>
           <li>
-            <m-dropdown type="primary" v-model={[show.value,'open']}>primary</m-dropdown>
+            123
+            <m-dropdown type="primary">primary</m-dropdown>
           </li>
           {/* <li>
             <m-dropdown type="default">default</m-dropdown>

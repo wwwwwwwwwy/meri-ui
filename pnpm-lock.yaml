@@ -10,6 +10,7 @@ specifiers:
   '@types/lodash': ^4.14.177
   '@vitejs/plugin-vue': ^1.9.4
   '@vitejs/plugin-vue-jsx': ^1.2.0
+  '@vueuse/core': ^7.4.0
   autoprefixer: ^10.3.7
   fast-glob: ^3.2.7
   gulp: ^4.0.2
@@ -43,6 +44,7 @@ devDependencies:
   '@types/lodash': registry.npmmirror.com/@types/lodash/4.14.177
   '@vitejs/plugin-vue': 1.9.4_vite@2.6.14
   '@vitejs/plugin-vue-jsx': 1.2.0
+  '@vueuse/core': registry.npmmirror.com/@vueuse/core/7.4.0_vue@3.2.22
   autoprefixer: 10.4.0_postcss@8.3.11
   fast-glob: registry.nlark.com/fast-glob/3.2.7
   gulp: 4.0.2
@@ -4606,6 +4608,43 @@ packages:
       '@types/node': registry.npmmirror.com/@types/node/16.11.9
     dev: true
 
+  registry.npmmirror.com/@vueuse/core/7.4.0_vue@3.2.22:
+    resolution: {integrity: sha512-CgYouxjXOE63gMn3l9cOsgzPTEAk3yoncsSmJUxXAi/to25rCPVWB/39jXTPhWZboR43EDDMWoEhHaSoMzaldg==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@vueuse/core/download/@vueuse/core-7.4.0.tgz}
+    id: registry.npmmirror.com/@vueuse/core/7.4.0
+    name: '@vueuse/core'
+    version: 7.4.0
+    peerDependencies:
+      '@vue/composition-api': ^1.1.0
+      vue: ^2.6.0 || ^3.2.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+      vue:
+        optional: true
+    dependencies:
+      '@vueuse/shared': registry.npmmirror.com/@vueuse/shared/7.4.0_vue@3.2.22
+      vue: 3.2.22
+      vue-demi: registry.npmmirror.com/vue-demi/0.12.1_vue@3.2.22
+    dev: true
+
+  registry.npmmirror.com/@vueuse/shared/7.4.0_vue@3.2.22:
+    resolution: {integrity: sha512-x5Jn6jUB8gS1mGnVCoNWFEpAoDkm2QwtacZTUgKMn0Ow8tlUBKIfGVOt4vn9qZB10froED/ARHEj79WKLXRieA==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@vueuse/shared/download/@vueuse/shared-7.4.0.tgz}
+    id: registry.npmmirror.com/@vueuse/shared/7.4.0
+    name: '@vueuse/shared'
+    version: 7.4.0
+    peerDependencies:
+      '@vue/composition-api': ^1.1.0
+      vue: ^2.6.0 || ^3.2.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+      vue:
+        optional: true
+    dependencies:
+      vue: 3.2.22
+      vue-demi: registry.npmmirror.com/vue-demi/0.12.1_vue@3.2.22
+    dev: true
+
   registry.npmmirror.com/ansi-gray/0.1.1:
     resolution: {integrity: sha1-KWLPVOyXksSFEKPetSRDaGHvclE=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/ansi-gray/download/ansi-gray-0.1.1.tgz}
     name: ansi-gray
@@ -4978,6 +5017,24 @@ packages:
     version: 0.2.1
     dependencies:
       source-map: registry.nlark.com/source-map/0.5.7
+    dev: true
+
+  registry.npmmirror.com/vue-demi/0.12.1_vue@3.2.22:
+    resolution: {integrity: sha1-9+GO++z/0RqwadFHLXoG4xm0F0w=, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/vue-demi/download/vue-demi-0.12.1.tgz}
+    id: registry.npmmirror.com/vue-demi/0.12.1
+    name: vue-demi
+    version: 0.12.1
+    engines: {node: '>=12'}
+    hasBin: true
+    requiresBuild: true
+    peerDependencies:
+      '@vue/composition-api': ^1.0.0-rc.1
+      vue: ^3.0.0-0 || ^2.6.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+    dependencies:
+      vue: 3.2.22
     dev: true
 
   registry.npmmirror.com/yaml/1.10.2:
