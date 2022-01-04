@@ -23,7 +23,7 @@ const Popup = defineComponent({
         const style = computed<CSSProperties>(() => {
             const { x, y } = position(props.target as Rect, props.flow, props.width, props!.height);
             return {
-                position: 'absolute',
+                position: 'fixed',
                 left: `${x}px`,
                 top: `${y}px`,
                 width: `${props.width}px`,

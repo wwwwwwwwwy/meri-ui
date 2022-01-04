@@ -42,8 +42,9 @@ export type Rect = {
     y: Ref<number>;
 }
 
-
+// 单个对象
 export type Item = {
     id: string;
     name: string;
+    disabled?: boolean;
 }

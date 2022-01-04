@@ -21,13 +21,35 @@
 
     // 背景颜色
     &.bg-blue {
+        &.loading {
+            background-color: var(--blue-200);
+        }
+
         .default(background-color, var(--blue-500));
         .hover(background-color, var(--blue-400));
         .active(background-color, var(--blue-600));
         .disabled(background-color, var(--gray-200));
     }
 
+    .opacity-0 {
+        opacity: 0;
+    }
+
+    &.loading {
+        cursor: not-allowed;
+        pointer-events: none;
+
+        .m-icon {
+            position: absolute;
+            transform: translate(-50%);
+        }
+    }
+
     &.bg-red {
+        &.loading {
+            background-color: var(--red-200);
+        }
+
         .default(background-color, var(--red-500));
         .hover(background-color, var(--red-400));
         .active(background-color, var(--red-600));

@@ -41,12 +41,9 @@ const Dropdown = defineComponent({
             // 判断鼠标位置是否在组件内部
             if (isOutComponent.value) hide();
         }
-
-        // 获取当前触发的元素
-        const target = useElementBounding(self);
-
         // 改变Open状态
         const updateOpen = (show: boolean) => {
+            if (props.disabled) return;
             hasOpenProp ? emit("update:open", show) : _open.value = show;
         }
         // 显示弹窗
@@ -111,6 +108,10 @@ const Dropdown = defineComponent({
             } else if (props.type === DropdownType.text) {
                 classNames.push("font-gray")
             }
+
+            // 获取当前触发的元素
+            const target = useElementBounding(self);
+
             const componentAttrs: HTMLAttributes = {
                 ...attrs,
                 class: classNames,
@@ -120,7 +121,7 @@ const Dropdown = defineComponent({
             const { width, height, flow } = props;
             const popupAttrs = { width, height, flow, target } as HTMLAttributes;
             // 弹窗部分
-            const pop = open.value ? <Popup {...popupAttrs} target={target}>
+            const pop = (open.value) ? <Popup {...popupAttrs} target={target}>
                 <div class="m-dropdown panel" ref="popup">
                     {
                         slots.content ?

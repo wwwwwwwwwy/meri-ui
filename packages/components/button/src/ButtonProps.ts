@@ -1,3 +1,6 @@
+import { PropType } from "vue";
+import { Disabled, Size } from '../../utils/types';
+
 // 类型
 export enum ButtonType {
     // 默认
@@ -20,3 +23,35 @@ export enum ButtonShape {
     // 椭圆
     round = "round"
 }
+
+const buttonProps = {
+    // 尺寸
+    size: {
+        type: String as PropType<Size>,
+        default: Size.medium
+    },
+    // 类型
+    type: {
+        type: String as PropType<ButtonType>,
+        default: ButtonType.default
+    },
+    // 圆角
+    shape: {
+        type: String as PropType<ButtonShape>
+    },
+    // 禁用
+    disabled: {
+        type: Boolean as PropType<Disabled>,
+        default: false
+    },
+    icon: {
+        type: String as PropType<String>,
+        default: false
+    },
+    loading: {
+        type: Boolean as PropType<boolean>,
+        default: false
+    }
+} as const;
+
+export default buttonProps;

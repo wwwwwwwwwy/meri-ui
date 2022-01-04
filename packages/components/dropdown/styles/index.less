@@ -18,6 +18,22 @@
     cursor: pointer;
     border-radius: var(--big-radius);
 
+    &.disabled {
+        .disabled-global(background-color, var(--gray-200));
+        .active-global(background-color, var(--gray-200));
+        .hover-global(background-color, var(--gray-200));
+
+        .disabled-global(color, var(--gray-400));
+        .active-global(color, var(--gray-400));
+        .hover-global(color, var(--gray-400));
+
+        .disabled-global(border-color, var(--gray-400));
+        .active-global(border-color, var(--gray-400));
+        .hover-global(border-color, var(--gray-400));
+    }
+
+
+
     &.bg-blue {
         .default(background-color, var(--blue-500));
         .hover(background-color, var(--blue-400));
@@ -76,7 +92,7 @@
 
     &.medium {
         line-height: 32px;
-        font-size: 16px;
+        font-size: 14px;
 
         .line {
             margin: 0 0 0 4px;
@@ -152,8 +168,8 @@
         flex-flow: column nowrap;
         justify-content: flex-start;
         align-items: stretch;
-        overflow: hidden;
         width: 100%;
+        height: 100%;
 
         .item {
             line-height: 38px;

@@ -33,7 +33,6 @@ const Checkbox = defineComponent({
                     return;
                 }
                 emit('click', props.modelValue === State.checked ? State.uncheck : State.checked, event);
-                emit('input', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('change', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
             };
@@ -49,7 +48,7 @@ const Checkbox = defineComponent({
                 onClick,
                 class: classNames,
             };
-            if(props.disabled)CheckboxProps['disabled']=true;
+            if (props.disabled) classNames.push('disabled');
 
             // 添加checkbox 的状态和类型
             const checkboxClass = ['checkbox', props.modelValue];

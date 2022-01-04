@@ -13,6 +13,13 @@
     }
 }
 
+.global(@selector, @attr) {
+    [class^=m-]@{selector} & {
+        @{attr}: @disabled;
+    }
+}
+
+
 // 单个选择器的函数
 .selector(@selector, @attr, @disabled) {
     &@{selector} {
@@ -52,6 +59,7 @@
 // disable 状态下的颜色
 .disabled-global(@attr, @disabled) {
     .selector-global(~"[disabled]:not([disabled=false])", @attr, @disabled, not-allowed);
+    .selector-global(~".disabled", @attr, @disabled, not-allowed);
 }
 
 // active 状态
@@ -63,3 +71,8 @@
 .hover-global(@attr, @disabled) {
     .selector-global(~':hover', @attr, @disabled);
 }
+
+
+
+
+// 封装好的颜色变量（鼠标对整体组件生效）
