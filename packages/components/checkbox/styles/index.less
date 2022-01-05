@@ -6,30 +6,50 @@
     vertical-align: center;
     line-height: 16px;
     cursor: pointer;
-    .default(color, var(--gray-900));
-    .disabled(color, var(--gray-200));
+    color: var(--gray-900);
+    .g-disabled-text();
 
     .bg-blue {
-        .default(background-color, var(--blue-500));
-        .hover-global(background-color, var(--blue-400));
-        .active-global(background-color, var(--blue-600));
-        .disabled-global(background-color, var(--gray-200));
+        background-color: var(--blue-500);
+
+        .g-hover( {
+                background-color:var(--blue-400);
+            }
+
+        );
+
+        .g-active( {
+                background-color: var(--blue-600);
+            }
+
+        );
+
+        .g-disabled-bg();
     }
 
     .bg-white {
         background-color: var(--gray-50);
+        .g-disabled-bg();
     }
 
     .border-gray {
-        .default(border-color, var(--gray-200));
-        .hover-global(border-color, var(--blue-400));
-        .active-global(border-color, var(--blue-600));
-        .disabled-global(border-color, var(--gray-400));
+        border-color: var(--gray-200);
+
+        .g-hover( {
+                border-color:var(--blue-400);
+            }
+
+        );
+
+        .g-active( {
+                border-color:var(--blue-600);
+            }
+
+        );
+        .g-disabled-border();
         border-width: 1px;
         border-style: solid;
     }
-
-    ;
 
     .checkbox {
         display: inline-block;
@@ -51,8 +71,8 @@
                 position: absolute;
                 top: 3px;
                 left: 6px;
-                border-right: 2px solid var(--gray-50);
-                border-bottom: 2px solid var(--gray-50);
+                border-right: 2px solid var(--gray-0);
+                border-bottom: 2px solid var(--gray-0);
                 width: 4px;
                 height: 8px;
                 transform: rotate(45deg) scale(1);
@@ -69,7 +89,7 @@
                 position: absolute;
                 top: 7px;
                 left: 4px;
-                background-color: var(--gray-50);
+                background-color: var(--gray-0);
                 width: 8px;
                 height: 2px;
                 transform: scale(1);

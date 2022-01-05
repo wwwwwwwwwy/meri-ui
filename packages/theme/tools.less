@@ -1,78 +1,97 @@
-// 单个选择器的函数
-.selector-global(@selector, @attr, @disabled) {
-    [class^=m-]@{selector}& {
-        @{attr}: @disabled;
-    }
-}
-
-// 单个选择器的函数
-.selector-global(@selector, @attr, @disabled, @cursor) {
-    [class^=m-]@{selector}& {
-        @{attr}: @disabled;
-        cursor: @cursor;
-    }
-}
-
 .global(@selector, @attr) {
     [class^=m-]@{selector} & {
         @{attr}: @disabled;
     }
 }
 
-
 // 单个选择器的函数
-.selector(@selector, @attr, @disabled) {
+.selector(@selector, @attr) {
     &@{selector} {
-        @{attr}: @disabled;
+        @attr();
     }
 }
 
-// 单个选择器的函数
-.selector(@selector, @attr, @disabled, @cursor) {
-    &@{selector} {
-        @{attr}: @disabled;
-        cursor: @cursor;
-    }
-}
-
-// 默认显示颜色
-.default(@attr, @default) {
-    .selector(~'', @attr, @default);
-}
-
-// disable 状态下的颜色
-.disabled(@attr, @disabled) {
-    .selector(~"[disabled]:not([disabled=false])", @attr, @disabled, not-allowed);
-}
-
-// active 状态
-.active(@attr, @disabled) {
-    .selector(~':active', @attr, @disabled);
+// hover 状态
+.hover(@attr) {
+    .selector(~':hover', @attr);
 }
 
 // hover 状态
-.hover(@attr, @disabled) {
-    .selector(~':hover', @attr, @disabled);
+.active(@attr) {
+    .selector(~':active', @attr);
 }
-
-// 全局触发的函数
-// disable 状态下的颜色
-.disabled-global(@attr, @disabled) {
-    .selector-global(~"[disabled]:not([disabled=false])", @attr, @disabled, not-allowed);
-    .selector-global(~".disabled", @attr, @disabled, not-allowed);
-}
-
-// active 状态
-.active-global(@attr, @disabled) {
-    .selector-global(~':active', @attr, @disabled);
-}
-
-// hover 状态
-.hover-global(@attr, @disabled) {
-    .selector-global(~':hover', @attr, @disabled);
-}
-
 
 
 
 // 封装好的颜色变量（鼠标对整体组件生效）
+.g-global(@selector, @attr) {
+    [class^=m-]@{selector}& {
+        @attr();
+    }
+}
+
+.g-hover(@attr) {
+    .g-global(~':hover', {
+            @attr();
+            cursor: pointer;
+        }
+
+    );
+}
+
+.g-active(@attr) {
+    .g-global(~':active', @attr);
+}
+
+.g-disabled(@attr) {
+    .g-global(~'.disabled', {
+            @attr();
+            cursor: not-allowed;
+        }
+
+    );
+
+    .g-global(~'[disabled]:not([disabled=false])', {
+            @attr();
+            cursor: not-allowed;
+        }
+
+    );
+}
+
+.g-loading(@attr) {
+    .g-global(~'.loading', {
+            @attr();
+            pointer-events: none;
+        }
+
+    );
+}
+
+.g-active(@attr) {
+    .g-global(':active', @attr);
+}
+
+// 具体属性封装
+
+.g-disabled-bg() {
+    .g-disabled( {
+            background: var(--gray-200);
+        }
+    )
+}
+
+.g-disabled-border() {
+    .g-disabled( {
+            border-color: var(--gray-400);
+        }
+    )
+}
+
+.g-disabled-text() {
+    .g-disabled( {
+            color: var(--gray-400);
+        }
+
+    )
+}

@@ -10,15 +10,35 @@ import { Item } from "../../utils/types";
 
 export default defineComponent({
   setup() {
-    const items = ref<Item[]>(
-      range(3).map((i) => ({
-        id: i.toString(),
-        name: `选项${i}`,
-        disabled: i === 2,
-      }))
-    );
+    const items = ref<Item[]>([
+      {
+        id: "1",
+        name: `单选按钮`,
+        disabled: false,
+      },
+      {
+        id: "2",
+        name: `单选按钮`,
+        disabled: false,
+      },
+      {
+        id: "3",
+        name: `单选按钮`,
+        disabled: false,
+      },
+      {
+        id: "4",
+        name: `单选按钮`,
+        disabled: false,
+      },
+      {
+        id: "5",
+        name: `单选按钮`,
+        disabled: true,
+      },
+    ]);
 
-    const on = ref("0");
+    const on = ref("2");
 
     return { items, on };
   },

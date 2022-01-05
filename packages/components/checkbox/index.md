@@ -15,9 +15,9 @@ sidebarDepth: 2
 <demo src="./test/state.vue" langue="vue"  title="状态演示" desc="通过 `modelValue` 等于checked、uncheck、notNull 来控制Checkbox的状态。">
 </demo>
 
-### Disable 类型
+### Disabled 类型
 
-<demo src="./test/disable.vue" langue="vue"  title="状态演示" desc="通过 `Disable` 控制Checkbox的状态。">
+<demo src="./test/disable.vue" langue="vue"  title="状态演示" desc="通过 `Disabled` 控制Checkbox的状态。">
 </demo>
 
 ### v-model 类型

@@ -71,12 +71,11 @@ const Button = defineComponent({
                 class: classNames,
             };
 
-            const loading = props.loading ? <MIcon type="icon-IconLoad" rotate={true} /> : "";
+            const loading = props.loading ? <MIcon type="icon-IconLoad" rotate={true} /> : null;
             const textClass = props.loading ? ["opacity-0"] : [];
             return (
                 <button  {...buttonProps}>
-                    {loading}
-                    <span class={textClass}>{slots.default?.()}</span>
+                    {loading}<span class={textClass}>{slots.default?.()}</span>
                 </button>
             )
         }
