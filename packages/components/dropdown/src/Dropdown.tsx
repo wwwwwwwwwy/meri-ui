@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, PropType, computed, HTMLAttributes, toRefs, watch } from 'vue';
+import { defineComponent, h, ref, PropType, computed, HTMLAttributes, toRefs, watch, CSSProperties } from 'vue';
 import { Disabled, Flow, Item, Size } from '../../utils/types';
 import { DropdownType } from "./DropdownProps"
 import Popup from '../../popup/src/Popup';
@@ -121,15 +121,31 @@ const Dropdown = defineComponent({
             const { width, height, flow } = props;
             const popupAttrs = { width, height, flow, target } as HTMLAttributes;
             // 弹窗部分
+            const padding: CSSProperties = {};
+            const space = "4px";
+            if (props.flow === Flow.bottomLeft || props.flow === Flow.bottomRight) {
+                padding.paddingTop = space;
+            }
+            if (props.flow === Flow.topLeft || props.flow === Flow.topRight) {
+                padding.paddingBottom = space;
+            }
+            if (props.flow === Flow.leftBottom || props.flow === Flow.leftTop) {
+                padding.paddingRight = space;
+            }
+            if (props.flow === Flow.rightBottom || props.flow === Flow.rightTop) {
+                padding.paddingLeft = space;
+            }
             const pop = (open.value) ? <Popup {...popupAttrs} target={target}>
                 <div class="m-dropdown panel" ref="popup">
-                    {
-                        slots.content ?
-                            slots.content?.() :
-                            props.items.map(item => (<div class="item" title={item.name} onClick={clickItem.bind(this, item)}>
-                                {item.name}
-                            </div>))
-                    }
+                    <div style={padding}>
+                        {
+                            slots.content ?
+                                slots.content?.() :
+                                props.items.map(item => (<div class="item" title={item.name} onClick={clickItem.bind(this, item)}>
+                                    {item.name}
+                                </div>))
+                        }
+                    </div>
                 </div>
             </Popup> : "";
 
