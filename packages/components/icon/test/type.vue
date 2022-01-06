@@ -1,607 +1,1164 @@
 <template>
-  <span class="item"
-    ><m-icon type="icon-IconTransfer"></m-icon
-    ><span class="name">转移</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEdit"></m-icon><span class="name">编辑</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconAnalysis1"></m-icon
-    ><span class="name">Analysis1</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMonitor2"></m-icon
-    ><span class="name">Monitor2</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconStrategy"></m-icon
-    ><span class="name">策略</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconYearerlier"></m-icon
-    ><span class="name">Yearerlier</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconReply"></m-icon><span class="name">回复</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconRelation"></m-icon
-    ><span class="name">关系</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSubitem"></m-icon
-    ><span class="name">子项</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconWarningPolice"></m-icon
-    ><span class="name">WarningPolice</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconAudit"></m-icon><span class="name">审计</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconWeather"></m-icon
-    ><span class="name">天气</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFastforward"></m-icon
-    ><span class="name">fastforwar</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTimetable"></m-icon
-    ><span class="name">时间表</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconOverview"></m-icon
-    ><span class="name">概述</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPolice"></m-icon
-    ><span class="name">警察</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconStart"></m-icon><span class="name">开始</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconUnlock"></m-icon
-    ><span class="name">解锁</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTopping"></m-icon
-    ><span class="name">一流的</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTick"></m-icon><span class="name">蜱虫</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconUpload"></m-icon
-    ><span class="name">上传</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPreservation"></m-icon
-    ><span class="name">保存</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTips"></m-icon><span class="name">提示</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPosition"></m-icon
-    ><span class="name">位置</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconReturn"></m-icon
-    ><span class="name">返回</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconScreen"></m-icon
-    ><span class="name">屏幕</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconVoice"></m-icon
-    ><span class="name">的声音</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconRevoke"></m-icon
-    ><span class="name">撤销</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconStop"></m-icon><span class="name">停止</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCalendar"></m-icon
-    ><span class="name">日历</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconAssign"></m-icon
-    ><span class="name">分配</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconComplaint"></m-icon
-    ><span class="name">投诉</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconApply"></m-icon><span class="name">应用</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconAdministration"></m-icon
-    ><span class="name">政府</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDistribution"></m-icon
-    ><span class="name">分布</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEvaluationExecutor"></m-icon
-    ><span class="name">EvaluationExecutor</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconElevator"></m-icon
-    ><span class="name">电梯</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCost"></m-icon><span class="name">成本</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFunction"></m-icon
-    ><span class="name">函数</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconIndex"></m-icon><span class="name">指数</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconInspection"></m-icon
-    ><span class="name">检查</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconJournal"></m-icon
-    ><span class="name">杂志</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconProcessing"></m-icon
-    ><span class="name">处理</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMonthErlier"></m-icon
-    ><span class="name">MonthErlier</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconStatistics"></m-icon
-    ><span class="name">统计数据</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTime"></m-icon><span class="name">时间</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSearch"></m-icon
-    ><span class="name">搜索</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPay"></m-icon><span class="name">支付</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTemperature"></m-icon
-    ><span class="name">温度</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMaintenance"></m-icon
-    ><span class="name">维护</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPlan"></m-icon><span class="name">计划</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPending"></m-icon
-    ><span class="name">等待</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconData"></m-icon><span class="name">数据</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPrint"></m-icon><span class="name">打印</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconReportForm"></m-icon
-    ><span class="name">ReportForm</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconRepair"></m-icon
-    ><span class="name">修复</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconQualityManagement"></m-icon
-    ><span class="name">质量管理</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconBasicPlus"></m-icon
-    ><span class="name">BasicPlus</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconClose"></m-icon><span class="name">关闭</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconBasicMinus"></m-icon
-    ><span class="name">BasicMinus</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconAscending"></m-icon
-    ><span class="name">提升</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconBackoff"></m-icon
-    ><span class="name">倒扣</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDelete"></m-icon
-    ><span class="name">删除</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDescending"></m-icon
-    ><span class="name">下行</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDetails"></m-icon
-    ><span class="name">细节</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconExport"></m-icon
-    ><span class="name">出口</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCopy"></m-icon><span class="name">复制</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDownload"></m-icon
-    ><span class="name">下载</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconLocking"></m-icon
-    ><span class="name">锁定</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCollection"></m-icon
-    ><span class="name">集合</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconOpen"></m-icon><span class="name">开放</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconControl"></m-icon
-    ><span class="name">控制</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconLoad" :rotate="true"></m-icon>
-    <span class="name">加载</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMovedown"></m-icon
-    ><span class="name">Movedown</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFromMinus"></m-icon
-    ><span class="name">FromMinus</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMore"></m-icon
-    ><span class="name">更多的</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMoveup"></m-icon
-    ><span class="name">Moveup</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconNextrnLevel"></m-icon
-    ><span class="name">NextrnLevel</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconRelease"></m-icon
-    ><span class="name">释放</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconBottom"></m-icon><span class="name">底</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconLiftingSequence"></m-icon
-    ><span class="name">LiftingSequence</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMenu"></m-icon><span class="name">菜单</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSet"></m-icon><span class="name">集</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconRefresh"></m-icon
-    ><span class="name">刷新</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSuspend"></m-icon
-    ><span class="name">暂停</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTreeOpen"></m-icon
-    ><span class="name">TreeOpen</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMute"></m-icon
-    ><span class="name">沉默的</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFromPlus"></m-icon
-    ><span class="name">FromPlus</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSignout"></m-icon
-    ><span class="name">Signout</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconContrast"></m-icon
-    ><span class="name">对比</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPreview"></m-icon
-    ><span class="name">预览</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconHide"></m-icon><span class="name">隐藏</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconUpperLevel"></m-icon
-    ><span class="name">UpperLevel</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconAssessmentSystem"></m-icon
-    ><span class="name">AssessmentSystem</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconBI"></m-icon><span class="name">BI</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconBasicData"></m-icon
-    ><span class="name">BasicData</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconComprehensive"></m-icon
-    ><span class="name">全面的</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDeviceManagement"></m-icon
-    ><span class="name">DeviceManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCostSystem"></m-icon
-    ><span class="name">CostSystem</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCentralBudget"></m-icon
-    ><span class="name">CentralBudget</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEngineering"></m-icon
-    ><span class="name">工程</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEnvironment"></m-icon
-    ><span class="name">环境</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconContractManagement"></m-icon
-    ><span class="name">ContractManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEngineeringDataManagement"></m-icon
-    ><span class="name">EngineeringDataManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconcustomerService"></m-icon
-    ><span class="name">客户服务</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEquipmentSpace"></m-icon
-    ><span class="name">EquipmentSpace</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFMConfiguration"></m-icon
-    ><span class="name">FMConfiguration</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEnergyManagement"></m-icon
-    ><span class="name">精力管理</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconGroupEvents"></m-icon
-    ><span class="name">GroupEvents</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconEventManagement"></m-icon
-    ><span class="name">EventManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconGroupAnnouncement"></m-icon
-    ><span class="name">GroupAnnouncement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconGroupTask"></m-icon
-    ><span class="name">GroupTask</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFileManagement"></m-icon
-    ><span class="name">FileManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconGroupReport"></m-icon
-    ><span class="name">GroupReport</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconGroupPlan"></m-icon
-    ><span class="name">GroupPlan</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconHumanResources"></m-icon
-    ><span class="name">人力资源</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconIntegratedManagement"></m-icon
-    ><span class="name">IntegratedManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconOperationalIndicators"></m-icon
-    ><span class="name">OperationalIndicators</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconMaintenancePlan"></m-icon
-    ><span class="name">MaintenancePlan</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconLease"></m-icon><span class="name">租赁</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconOperationManagement"></m-icon
-    ><span class="name">OperationManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconProjectUndertakeInspection"></m-icon
-    ><span class="name">ProjectUndertakeInspection</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconProjectDocument"></m-icon
-    ><span class="name">ProjectDocument</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconOrder"></m-icon><span class="name">订单</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconGroupPage"></m-icon
-    ><span class="name">GroupPage</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPersonnelManagement"></m-icon
-    ><span class="name">PersonnelManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconOrganizationalStructure"></m-icon
-    ><span class="name">OrganizationalStructure</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPromotionDepartment"></m-icon
-    ><span class="name">PromotionDepartment</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconProjectReport"></m-icon
-    ><span class="name">ProjectReport</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSingleOperationManagement"></m-icon
-    ><span class="name">SingleOperationManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSecurityManagement"></m-icon
-    ><span class="name">SecurityManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconPlanManagement"></m-icon
-    ><span class="name">PlanManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSolidSuccess"></m-icon
-    ><span class="name">SolidSuccess</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconProjectWork"></m-icon
-    ><span class="name">ProjectWork</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSolidTips"></m-icon
-    ><span class="name">SolidTips</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSolidWarning"></m-icon
-    ><span class="name">SolidWarning</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSingleBudget"></m-icon
-    ><span class="name">SingleBudget</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconHumanRD"></m-icon
-    ><span class="name">HumanRD</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSupplier"></m-icon
-    ><span class="name">供应商</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSop"></m-icon><span class="name">Sop</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSOPManagement"></m-icon
-    ><span class="name">SOPManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTenant"></m-icon
-    ><span class="name">租户</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconWorkbench"></m-icon
-    ><span class="name">工作台</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconUndertakeInspection"></m-icon
-    ><span class="name">UndertakeInspection</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconTaskManagement"></m-icon
-    ><span class="name">TaskManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSpaceManagement"></m-icon
-    ><span class="name">SpaceManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconWorkManagement"></m-icon
-    ><span class="name">WorkManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconWorkforceManagement"></m-icon
-    ><span class="name">WorkforceManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSolidFail"></m-icon
-    ><span class="name">SolidFail</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconSupplierManagement"></m-icon
-    ><span class="name">SupplierManagement</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconDomesticWaterPump"></m-icon
-    ><span class="name">DomesticWaterPump</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconCoolingMachineRoom"></m-icon
-    ><span class="name">CoolingMachineRoom</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconHeatExchangerRoom"></m-icon
-    ><span class="name">HeatExchangerRoom</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconFirePumpRoom"></m-icon
-    ><span class="name">FirePumpRoom</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconReclaimedWaterPump"></m-icon
-    ><span class="name">ReclaimedWaterPump</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconStabilizedPressurePump"></m-icon
-    ><span class="name">StabilizedPressurePump</span></span
-  >
-  <span class="item"
-    ><m-icon type="icon-IconRefrigerationStation"></m-icon
-    ><span class="name">RefrigerationStation</span></span
-  >
+  <span class="item" v-for="item in icons" :key="item.icon_id"
+    ><m-icon :type="item.font_class"></m-icon>
+    <span class="name" v-text="item.name"></span>
+  </span>
 </template>
+
+<script lang="ts">
+import { defineComponent } from "vue";
+
+export default defineComponent({
+  setup() {
+    const icons = [
+    {
+      "icon_id": "26993124",
+      "name": "IconUp",
+      "font_class": "IconUp",
+      "unicode": "e6f1",
+      "unicode_decimal": 59121
+    },
+    {
+      "icon_id": "26464950",
+      "name": "IconTransfer",
+      "font_class": "IconTransfer",
+      "unicode": "e6e9",
+      "unicode_decimal": 59113
+    },
+    {
+      "icon_id": "26464665",
+      "name": "IconEdit",
+      "font_class": "IconEdit",
+      "unicode": "e6e1",
+      "unicode_decimal": 59105
+    },
+    {
+      "icon_id": "26459778",
+      "name": "IconAnalysis",
+      "font_class": "IconAnalysis1",
+      "unicode": "e71b",
+      "unicode_decimal": 59163
+    },
+    {
+      "icon_id": "26459779",
+      "name": "IconMonitor",
+      "font_class": "IconMonitor2",
+      "unicode": "e71c",
+      "unicode_decimal": 59164
+    },
+    {
+      "icon_id": "26459504",
+      "name": "IconStrategy",
+      "font_class": "IconStrategy",
+      "unicode": "e70f",
+      "unicode_decimal": 59151
+    },
+    {
+      "icon_id": "26459505",
+      "name": "IconYearerlier",
+      "font_class": "IconYearerlier",
+      "unicode": "e710",
+      "unicode_decimal": 59152
+    },
+    {
+      "icon_id": "26459506",
+      "name": "IconReply",
+      "font_class": "IconReply1",
+      "unicode": "e711",
+      "unicode_decimal": 59153
+    },
+    {
+      "icon_id": "26459507",
+      "name": "IconRelation",
+      "font_class": "IconRelation",
+      "unicode": "e712",
+      "unicode_decimal": 59154
+    },
+    {
+      "icon_id": "26459508",
+      "name": "IconSubitem",
+      "font_class": "IconSubitem",
+      "unicode": "e713",
+      "unicode_decimal": 59155
+    },
+    {
+      "icon_id": "26459509",
+      "name": "IconWarningPolice",
+      "font_class": "IconWarningPolice",
+      "unicode": "e714",
+      "unicode_decimal": 59156
+    },
+    {
+      "icon_id": "26459510",
+      "name": "IconAudit",
+      "font_class": "IconAudit",
+      "unicode": "e715",
+      "unicode_decimal": 59157
+    },
+    {
+      "icon_id": "26459511",
+      "name": "IconWeather",
+      "font_class": "IconWeather",
+      "unicode": "e716",
+      "unicode_decimal": 59158
+    },
+    {
+      "icon_id": "26459512",
+      "name": "IconFastforward",
+      "font_class": "IconFastforward1",
+      "unicode": "e717",
+      "unicode_decimal": 59159
+    },
+    {
+      "icon_id": "26459513",
+      "name": "IconTimetable",
+      "font_class": "IconTimetable",
+      "unicode": "e718",
+      "unicode_decimal": 59160
+    },
+    {
+      "icon_id": "26459514",
+      "name": "IconOverview",
+      "font_class": "IconOverview",
+      "unicode": "e719",
+      "unicode_decimal": 59161
+    },
+    {
+      "icon_id": "26459515",
+      "name": "IconPolice",
+      "font_class": "IconPolice",
+      "unicode": "e71a",
+      "unicode_decimal": 59162
+    },
+    {
+      "icon_id": "26459266",
+      "name": "IconStart",
+      "font_class": "IconStart",
+      "unicode": "e6e2",
+      "unicode_decimal": 59106
+    },
+    {
+      "icon_id": "26459267",
+      "name": "IconUnlock",
+      "font_class": "IconUnlock",
+      "unicode": "e6e3",
+      "unicode_decimal": 59107
+    },
+    {
+      "icon_id": "26459268",
+      "name": "IconTopping",
+      "font_class": "IconTopping",
+      "unicode": "e6e4",
+      "unicode_decimal": 59108
+    },
+    {
+      "icon_id": "26459269",
+      "name": "IconTick",
+      "font_class": "IconTick",
+      "unicode": "e6e5",
+      "unicode_decimal": 59109
+    },
+    {
+      "icon_id": "26459270",
+      "name": "IconUpload",
+      "font_class": "IconUpload",
+      "unicode": "e6e6",
+      "unicode_decimal": 59110
+    },
+    {
+      "icon_id": "26459271",
+      "name": "IconReply",
+      "font_class": "IconReply",
+      "unicode": "e6e7",
+      "unicode_decimal": 59111
+    },
+    {
+      "icon_id": "26459272",
+      "name": "IconPreservation",
+      "font_class": "IconPreservation",
+      "unicode": "e6e8",
+      "unicode_decimal": 59112
+    },
+    {
+      "icon_id": "26459274",
+      "name": "IconTips",
+      "font_class": "IconTips",
+      "unicode": "e6ea",
+      "unicode_decimal": 59114
+    },
+    {
+      "icon_id": "26459275",
+      "name": "IconPosition",
+      "font_class": "IconPosition",
+      "unicode": "e6eb",
+      "unicode_decimal": 59115
+    },
+    {
+      "icon_id": "26459276",
+      "name": "IconReturn",
+      "font_class": "IconReturn",
+      "unicode": "e6ec",
+      "unicode_decimal": 59116
+    },
+    {
+      "icon_id": "26459277",
+      "name": "IconScreen",
+      "font_class": "IconScreen",
+      "unicode": "e6ed",
+      "unicode_decimal": 59117
+    },
+    {
+      "icon_id": "26459278",
+      "name": "IconVoice",
+      "font_class": "IconVoice",
+      "unicode": "e6ee",
+      "unicode_decimal": 59118
+    },
+    {
+      "icon_id": "26459279",
+      "name": "IconRevoke",
+      "font_class": "IconRevoke",
+      "unicode": "e6ef",
+      "unicode_decimal": 59119
+    },
+    {
+      "icon_id": "26459280",
+      "name": "IconStop",
+      "font_class": "IconStop",
+      "unicode": "e6f0",
+      "unicode_decimal": 59120
+    },
+    {
+      "icon_id": "26459475",
+      "name": "IconCalendar",
+      "font_class": "IconCalendar",
+      "unicode": "e6f2",
+      "unicode_decimal": 59122
+    },
+    {
+      "icon_id": "26459476",
+      "name": "IconAssign",
+      "font_class": "IconAssign",
+      "unicode": "e6f3",
+      "unicode_decimal": 59123
+    },
+    {
+      "icon_id": "26459477",
+      "name": "IconComplaint",
+      "font_class": "IconComplaint",
+      "unicode": "e6f4",
+      "unicode_decimal": 59124
+    },
+    {
+      "icon_id": "26459478",
+      "name": "IconApply",
+      "font_class": "IconApply",
+      "unicode": "e6f5",
+      "unicode_decimal": 59125
+    },
+    {
+      "icon_id": "26459479",
+      "name": "IconAdministration",
+      "font_class": "IconAdministration",
+      "unicode": "e6f6",
+      "unicode_decimal": 59126
+    },
+    {
+      "icon_id": "26459480",
+      "name": "IconDistribution",
+      "font_class": "IconDistribution",
+      "unicode": "e6f7",
+      "unicode_decimal": 59127
+    },
+    {
+      "icon_id": "26459481",
+      "name": "IconEvaluationExecutor",
+      "font_class": "IconEvaluationExecutor",
+      "unicode": "e6f8",
+      "unicode_decimal": 59128
+    },
+    {
+      "icon_id": "26459482",
+      "name": "IconElevator",
+      "font_class": "IconElevator",
+      "unicode": "e6f9",
+      "unicode_decimal": 59129
+    },
+    {
+      "icon_id": "26459483",
+      "name": "IconCost",
+      "font_class": "IconCost",
+      "unicode": "e6fa",
+      "unicode_decimal": 59130
+    },
+    {
+      "icon_id": "26459484",
+      "name": "IconFunction",
+      "font_class": "IconFunction",
+      "unicode": "e6fb",
+      "unicode_decimal": 59131
+    },
+    {
+      "icon_id": "26459485",
+      "name": "IconMonitor",
+      "font_class": "IconMonitor1",
+      "unicode": "e6fc",
+      "unicode_decimal": 59132
+    },
+    {
+      "icon_id": "26459486",
+      "name": "IconIndex",
+      "font_class": "IconIndex",
+      "unicode": "e6fd",
+      "unicode_decimal": 59133
+    },
+    {
+      "icon_id": "26459487",
+      "name": "IconInspection",
+      "font_class": "IconInspection",
+      "unicode": "e6fe",
+      "unicode_decimal": 59134
+    },
+    {
+      "icon_id": "26459488",
+      "name": "IconJournal",
+      "font_class": "IconJournal",
+      "unicode": "e6ff",
+      "unicode_decimal": 59135
+    },
+    {
+      "icon_id": "26459489",
+      "name": "IconProcessing",
+      "font_class": "IconProcessing",
+      "unicode": "e700",
+      "unicode_decimal": 59136
+    },
+    {
+      "icon_id": "26459490",
+      "name": "IconMonthErlier",
+      "font_class": "IconMonthErlier",
+      "unicode": "e701",
+      "unicode_decimal": 59137
+    },
+    {
+      "icon_id": "26459491",
+      "name": "IconStatistics",
+      "font_class": "IconStatistics",
+      "unicode": "e702",
+      "unicode_decimal": 59138
+    },
+    {
+      "icon_id": "26459492",
+      "name": "IconTime",
+      "font_class": "IconTime",
+      "unicode": "e703",
+      "unicode_decimal": 59139
+    },
+    {
+      "icon_id": "26459493",
+      "name": "IconSearch",
+      "font_class": "IconSearch",
+      "unicode": "e704",
+      "unicode_decimal": 59140
+    },
+    {
+      "icon_id": "26459494",
+      "name": "IconPay",
+      "font_class": "IconPay",
+      "unicode": "e705",
+      "unicode_decimal": 59141
+    },
+    {
+      "icon_id": "26459495",
+      "name": "IconTemperature",
+      "font_class": "IconTemperature",
+      "unicode": "e706",
+      "unicode_decimal": 59142
+    },
+    {
+      "icon_id": "26459496",
+      "name": "IconMaintenance",
+      "font_class": "IconMaintenance",
+      "unicode": "e707",
+      "unicode_decimal": 59143
+    },
+    {
+      "icon_id": "26459497",
+      "name": "IconPlan",
+      "font_class": "IconPlan",
+      "unicode": "e708",
+      "unicode_decimal": 59144
+    },
+    {
+      "icon_id": "26459498",
+      "name": "IconPending",
+      "font_class": "IconPending",
+      "unicode": "e709",
+      "unicode_decimal": 59145
+    },
+    {
+      "icon_id": "26459499",
+      "name": "IconData",
+      "font_class": "IconData",
+      "unicode": "e70a",
+      "unicode_decimal": 59146
+    },
+    {
+      "icon_id": "26459500",
+      "name": "IconPrint",
+      "font_class": "IconPrint",
+      "unicode": "e70b",
+      "unicode_decimal": 59147
+    },
+    {
+      "icon_id": "26459502",
+      "name": "IconReportForm",
+      "font_class": "IconReportForm",
+      "unicode": "e70d",
+      "unicode_decimal": 59149
+    },
+    {
+      "icon_id": "26459503",
+      "name": "IconRepair",
+      "font_class": "IconRepair",
+      "unicode": "e70e",
+      "unicode_decimal": 59150
+    },
+    {
+      "icon_id": "26459159",
+      "name": "IconQualityManagement",
+      "font_class": "IconQualityManagement",
+      "unicode": "e679",
+      "unicode_decimal": 59001
+    },
+    {
+      "icon_id": "26459228",
+      "name": "IconBasicPlus",
+      "font_class": "IconBasicPlus",
+      "unicode": "e67a",
+      "unicode_decimal": 59002
+    },
+    {
+      "icon_id": "26459229",
+      "name": "IconClose",
+      "font_class": "IconClose",
+      "unicode": "e67b",
+      "unicode_decimal": 59003
+    },
+    {
+      "icon_id": "26459230",
+      "name": "IconBasicMinus",
+      "font_class": "IconBasicMinus",
+      "unicode": "e67c",
+      "unicode_decimal": 59004
+    },
+    {
+      "icon_id": "26459231",
+      "name": "IconAscending",
+      "font_class": "IconAscending",
+      "unicode": "e67d",
+      "unicode_decimal": 59005
+    },
+    {
+      "icon_id": "26459232",
+      "name": "IconBackoff",
+      "font_class": "IconBackoff",
+      "unicode": "e67e",
+      "unicode_decimal": 59006
+    },
+    {
+      "icon_id": "26459233",
+      "name": "IconDelete",
+      "font_class": "IconDelete",
+      "unicode": "e67f",
+      "unicode_decimal": 59007
+    },
+    {
+      "icon_id": "26459234",
+      "name": "IconDescending",
+      "font_class": "IconDescending",
+      "unicode": "e680",
+      "unicode_decimal": 59008
+    },
+    {
+      "icon_id": "26459235",
+      "name": "IconDetails",
+      "font_class": "IconDetails",
+      "unicode": "e681",
+      "unicode_decimal": 59009
+    },
+    {
+      "icon_id": "26459236",
+      "name": "IconFastforward",
+      "font_class": "IconFastforward",
+      "unicode": "e682",
+      "unicode_decimal": 59010
+    },
+    {
+      "icon_id": "26459237",
+      "name": "IconExport",
+      "font_class": "IconExport",
+      "unicode": "e683",
+      "unicode_decimal": 59011
+    },
+    {
+      "icon_id": "26459238",
+      "name": "IconCopy",
+      "font_class": "IconCopy",
+      "unicode": "e684",
+      "unicode_decimal": 59012
+    },
+    {
+      "icon_id": "26459239",
+      "name": "IconDownload",
+      "font_class": "IconDownload",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
+      "icon_id": "26459240",
+      "name": "IconLocking",
+      "font_class": "IconLocking",
+      "unicode": "e686",
+      "unicode_decimal": 59014
+    },
+    {
+      "icon_id": "26459241",
+      "name": "IconCollection",
+      "font_class": "IconCollection",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "26459242",
+      "name": "IconOpen",
+      "font_class": "IconOpen",
+      "unicode": "e688",
+      "unicode_decimal": 59016
+    },
+    {
+      "icon_id": "26459243",
+      "name": "IconControl",
+      "font_class": "IconControl",
+      "unicode": "e689",
+      "unicode_decimal": 59017
+    },
+    {
+      "icon_id": "26459244",
+      "name": "IconLoad",
+      "font_class": "IconLoad",
+      "unicode": "e68a",
+      "unicode_decimal": 59018
+    },
+    {
+      "icon_id": "26459245",
+      "name": "IconMovedown",
+      "font_class": "IconMovedown",
+      "unicode": "e68b",
+      "unicode_decimal": 59019
+    },
+    {
+      "icon_id": "26459246",
+      "name": "IconFromMinus",
+      "font_class": "IconFromMinus",
+      "unicode": "e68c",
+      "unicode_decimal": 59020
+    },
+    {
+      "icon_id": "26459247",
+      "name": "IconMore",
+      "font_class": "IconMore",
+      "unicode": "e68d",
+      "unicode_decimal": 59021
+    },
+    {
+      "icon_id": "26459248",
+      "name": "IconMoveup",
+      "font_class": "IconMoveup",
+      "unicode": "e68e",
+      "unicode_decimal": 59022
+    },
+    {
+      "icon_id": "26459249",
+      "name": "IconNextrnLevel",
+      "font_class": "IconNextrnLevel",
+      "unicode": "e68f",
+      "unicode_decimal": 59023
+    },
+    {
+      "icon_id": "26459250",
+      "name": "IconRelease",
+      "font_class": "IconRelease",
+      "unicode": "e690",
+      "unicode_decimal": 59024
+    },
+    {
+      "icon_id": "26459251",
+      "name": "IconBottom",
+      "font_class": "IconBottom",
+      "unicode": "e691",
+      "unicode_decimal": 59025
+    },
+    {
+      "icon_id": "26459252",
+      "name": "IconLiftingSequence",
+      "font_class": "IconLiftingSequence",
+      "unicode": "e692",
+      "unicode_decimal": 59026
+    },
+    {
+      "icon_id": "26459253",
+      "name": "IconMenu",
+      "font_class": "IconMenu",
+      "unicode": "e693",
+      "unicode_decimal": 59027
+    },
+    {
+      "icon_id": "26459254",
+      "name": "IconSet",
+      "font_class": "IconSet",
+      "unicode": "e694",
+      "unicode_decimal": 59028
+    },
+    {
+      "icon_id": "26459255",
+      "name": "IconRefresh",
+      "font_class": "IconRefresh",
+      "unicode": "e695",
+      "unicode_decimal": 59029
+    },
+    {
+      "icon_id": "26459256",
+      "name": "IconSuspend",
+      "font_class": "IconSuspend",
+      "unicode": "e696",
+      "unicode_decimal": 59030
+    },
+    {
+      "icon_id": "26459257",
+      "name": "IconTreeOpen",
+      "font_class": "IconTreeOpen",
+      "unicode": "e697",
+      "unicode_decimal": 59031
+    },
+    {
+      "icon_id": "26459258",
+      "name": "IconMute",
+      "font_class": "IconMute",
+      "unicode": "e698",
+      "unicode_decimal": 59032
+    },
+    {
+      "icon_id": "26459259",
+      "name": "IconFromPlus",
+      "font_class": "IconFromPlus",
+      "unicode": "e699",
+      "unicode_decimal": 59033
+    },
+    {
+      "icon_id": "26459260",
+      "name": "IconSignout",
+      "font_class": "IconSignout",
+      "unicode": "e69a",
+      "unicode_decimal": 59034
+    },
+    {
+      "icon_id": "26459261",
+      "name": "IconContrast",
+      "font_class": "IconContrast",
+      "unicode": "e69b",
+      "unicode_decimal": 59035
+    },
+    {
+      "icon_id": "26459262",
+      "name": "IconPreview",
+      "font_class": "IconPreview",
+      "unicode": "e69c",
+      "unicode_decimal": 59036
+    },
+    {
+      "icon_id": "26459263",
+      "name": "IconHide",
+      "font_class": "IconHide",
+      "unicode": "e69d",
+      "unicode_decimal": 59037
+    },
+    {
+      "icon_id": "26459264",
+      "name": "IconUpperLevel",
+      "font_class": "IconUpperLevel",
+      "unicode": "e69e",
+      "unicode_decimal": 59038
+    },
+    {
+      "icon_id": "26459288",
+      "name": "IconAssessmentSystem",
+      "font_class": "IconAssessmentSystem",
+      "unicode": "e69f",
+      "unicode_decimal": 59039
+    },
+    {
+      "icon_id": "26459289",
+      "name": "IconBI",
+      "font_class": "IconBI",
+      "unicode": "e6a0",
+      "unicode_decimal": 59040
+    },
+    {
+      "icon_id": "26459290",
+      "name": "IconBasicData",
+      "font_class": "IconBasicData",
+      "unicode": "e6a1",
+      "unicode_decimal": 59041
+    },
+    {
+      "icon_id": "26459291",
+      "name": "IconComprehensive",
+      "font_class": "IconComprehensive",
+      "unicode": "e6a2",
+      "unicode_decimal": 59042
+    },
+    {
+      "icon_id": "26459292",
+      "name": "IconDeviceManagement",
+      "font_class": "IconDeviceManagement",
+      "unicode": "e6a3",
+      "unicode_decimal": 59043
+    },
+    {
+      "icon_id": "26459293",
+      "name": "IconCostSystem",
+      "font_class": "IconCostSystem",
+      "unicode": "e6a4",
+      "unicode_decimal": 59044
+    },
+    {
+      "icon_id": "26459294",
+      "name": "IconCentralBudget",
+      "font_class": "IconCentralBudget",
+      "unicode": "e6a5",
+      "unicode_decimal": 59045
+    },
+    {
+      "icon_id": "26459295",
+      "name": "IconEngineering",
+      "font_class": "IconEngineering",
+      "unicode": "e6a6",
+      "unicode_decimal": 59046
+    },
+    {
+      "icon_id": "26459296",
+      "name": "IconEnvironment",
+      "font_class": "IconEnvironment",
+      "unicode": "e6a7",
+      "unicode_decimal": 59047
+    },
+    {
+      "icon_id": "26459297",
+      "name": "IconContractManagement",
+      "font_class": "IconContractManagement",
+      "unicode": "e6a8",
+      "unicode_decimal": 59048
+    },
+    {
+      "icon_id": "26459298",
+      "name": "IconEngineeringDataManagement",
+      "font_class": "IconEngineeringDataManagement",
+      "unicode": "e6a9",
+      "unicode_decimal": 59049
+    },
+    {
+      "icon_id": "26459299",
+      "name": "IconcustomerService",
+      "font_class": "IconcustomerService",
+      "unicode": "e6aa",
+      "unicode_decimal": 59050
+    },
+    {
+      "icon_id": "26459300",
+      "name": "IconEquipmentSpace",
+      "font_class": "IconEquipmentSpace",
+      "unicode": "e6ab",
+      "unicode_decimal": 59051
+    },
+    {
+      "icon_id": "26459301",
+      "name": "IconFMConfiguration",
+      "font_class": "IconFMConfiguration",
+      "unicode": "e6ac",
+      "unicode_decimal": 59052
+    },
+    {
+      "icon_id": "26459302",
+      "name": "IconEnergyManagement",
+      "font_class": "IconEnergyManagement",
+      "unicode": "e6ad",
+      "unicode_decimal": 59053
+    },
+    {
+      "icon_id": "26459303",
+      "name": "IconGroupEvents",
+      "font_class": "IconGroupEvents",
+      "unicode": "e6ae",
+      "unicode_decimal": 59054
+    },
+    {
+      "icon_id": "26459304",
+      "name": "IconEventManagement",
+      "font_class": "IconEventManagement",
+      "unicode": "e6af",
+      "unicode_decimal": 59055
+    },
+    {
+      "icon_id": "26459305",
+      "name": "IconGroupAnnouncement",
+      "font_class": "IconGroupAnnouncement",
+      "unicode": "e6b0",
+      "unicode_decimal": 59056
+    },
+    {
+      "icon_id": "26459306",
+      "name": "IconGroupTask",
+      "font_class": "IconGroupTask",
+      "unicode": "e6b1",
+      "unicode_decimal": 59057
+    },
+    {
+      "icon_id": "26459307",
+      "name": "IconFileManagement",
+      "font_class": "IconFileManagement",
+      "unicode": "e6b2",
+      "unicode_decimal": 59058
+    },
+    {
+      "icon_id": "26459308",
+      "name": "IconGroupReport",
+      "font_class": "IconGroupReport",
+      "unicode": "e6b3",
+      "unicode_decimal": 59059
+    },
+    {
+      "icon_id": "26459309",
+      "name": "IconGroupPlan",
+      "font_class": "IconGroupPlan",
+      "unicode": "e6b4",
+      "unicode_decimal": 59060
+    },
+    {
+      "icon_id": "26459310",
+      "name": "IconHumanResources",
+      "font_class": "IconHumanResources",
+      "unicode": "e6b5",
+      "unicode_decimal": 59061
+    },
+    {
+      "icon_id": "26459311",
+      "name": "IconIntegratedManagement",
+      "font_class": "IconIntegratedManagement",
+      "unicode": "e6b6",
+      "unicode_decimal": 59062
+    },
+    {
+      "icon_id": "26459312",
+      "name": "IconOperationalIndicators",
+      "font_class": "IconOperationalIndicators",
+      "unicode": "e6b7",
+      "unicode_decimal": 59063
+    },
+    {
+      "icon_id": "26459313",
+      "name": "IconMaintenancePlan",
+      "font_class": "IconMaintenancePlan",
+      "unicode": "e6b8",
+      "unicode_decimal": 59064
+    },
+    {
+      "icon_id": "26459314",
+      "name": "IconLease",
+      "font_class": "IconLease",
+      "unicode": "e6b9",
+      "unicode_decimal": 59065
+    },
+    {
+      "icon_id": "26459315",
+      "name": "IconOperationManagement",
+      "font_class": "IconOperationManagement",
+      "unicode": "e6ba",
+      "unicode_decimal": 59066
+    },
+    {
+      "icon_id": "26459316",
+      "name": "IconProjectUndertakeInspection",
+      "font_class": "IconProjectUndertakeInspection",
+      "unicode": "e6bb",
+      "unicode_decimal": 59067
+    },
+    {
+      "icon_id": "26459317",
+      "name": "IconProjectDocument",
+      "font_class": "IconProjectDocument",
+      "unicode": "e6bc",
+      "unicode_decimal": 59068
+    },
+    {
+      "icon_id": "26459318",
+      "name": "IconOrder",
+      "font_class": "IconOrder",
+      "unicode": "e6bd",
+      "unicode_decimal": 59069
+    },
+    {
+      "icon_id": "26459319",
+      "name": "IconGroupPage",
+      "font_class": "IconGroupPage",
+      "unicode": "e6be",
+      "unicode_decimal": 59070
+    },
+    {
+      "icon_id": "26459320",
+      "name": "IconPersonnelManagement",
+      "font_class": "IconPersonnelManagement",
+      "unicode": "e6bf",
+      "unicode_decimal": 59071
+    },
+    {
+      "icon_id": "26459321",
+      "name": "IconOrganizationalStructure",
+      "font_class": "IconOrganizationalStructure",
+      "unicode": "e6c0",
+      "unicode_decimal": 59072
+    },
+    {
+      "icon_id": "26459322",
+      "name": "IconPromotionDepartment",
+      "font_class": "IconPromotionDepartment",
+      "unicode": "e6c1",
+      "unicode_decimal": 59073
+    },
+    {
+      "icon_id": "26459323",
+      "name": "IconProjectReport",
+      "font_class": "IconProjectReport",
+      "unicode": "e6c2",
+      "unicode_decimal": 59074
+    },
+    {
+      "icon_id": "26459324",
+      "name": "IconSingleOperationManagement",
+      "font_class": "IconSingleOperationManagement",
+      "unicode": "e6c3",
+      "unicode_decimal": 59075
+    },
+    {
+      "icon_id": "26459325",
+      "name": "IconSecurityManagement",
+      "font_class": "IconSecurityManagement",
+      "unicode": "e6c4",
+      "unicode_decimal": 59076
+    },
+    {
+      "icon_id": "26459326",
+      "name": "IconPlanManagement",
+      "font_class": "IconPlanManagement",
+      "unicode": "e6c5",
+      "unicode_decimal": 59077
+    },
+    {
+      "icon_id": "26459327",
+      "name": "IconQualityManagement",
+      "font_class": "IconQualityManagement1",
+      "unicode": "e6c6",
+      "unicode_decimal": 59078
+    },
+    {
+      "icon_id": "26459328",
+      "name": "IconSolidSuccess",
+      "font_class": "IconSolidSuccess",
+      "unicode": "e6c7",
+      "unicode_decimal": 59079
+    },
+    {
+      "icon_id": "26459329",
+      "name": "IconProjectWork",
+      "font_class": "IconProjectWork",
+      "unicode": "e6c8",
+      "unicode_decimal": 59080
+    },
+    {
+      "icon_id": "26459330",
+      "name": "IconSolidTips",
+      "font_class": "IconSolidTips",
+      "unicode": "e6c9",
+      "unicode_decimal": 59081
+    },
+    {
+      "icon_id": "26459331",
+      "name": "IconSolidWarning",
+      "font_class": "IconSolidWarning",
+      "unicode": "e6ca",
+      "unicode_decimal": 59082
+    },
+    {
+      "icon_id": "26459332",
+      "name": "IconSingleBudget",
+      "font_class": "IconSingleBudget",
+      "unicode": "e6cb",
+      "unicode_decimal": 59083
+    },
+    {
+      "icon_id": "26459333",
+      "name": "IconHumanRD",
+      "font_class": "IconHumanRD",
+      "unicode": "e6cc",
+      "unicode_decimal": 59084
+    },
+    {
+      "icon_id": "26459334",
+      "name": "IconSupplier",
+      "font_class": "IconSupplier",
+      "unicode": "e6cd",
+      "unicode_decimal": 59085
+    },
+    {
+      "icon_id": "26459335",
+      "name": "IconSop",
+      "font_class": "IconSop",
+      "unicode": "e6ce",
+      "unicode_decimal": 59086
+    },
+    {
+      "icon_id": "26459336",
+      "name": "IconSOPManagement",
+      "font_class": "IconSOPManagement",
+      "unicode": "e6cf",
+      "unicode_decimal": 59087
+    },
+    {
+      "icon_id": "26459337",
+      "name": "IconTenant",
+      "font_class": "IconTenant",
+      "unicode": "e6d0",
+      "unicode_decimal": 59088
+    },
+    {
+      "icon_id": "26459338",
+      "name": "IconWorkbench",
+      "font_class": "IconWorkbench",
+      "unicode": "e6d1",
+      "unicode_decimal": 59089
+    },
+    {
+      "icon_id": "26459339",
+      "name": "IconUndertakeInspection",
+      "font_class": "IconUndertakeInspection",
+      "unicode": "e6d2",
+      "unicode_decimal": 59090
+    },
+    {
+      "icon_id": "26459340",
+      "name": "IconTaskManagement",
+      "font_class": "IconTaskManagement",
+      "unicode": "e6d3",
+      "unicode_decimal": 59091
+    },
+    {
+      "icon_id": "26459341",
+      "name": "IconSpaceManagement",
+      "font_class": "IconSpaceManagement",
+      "unicode": "e6d4",
+      "unicode_decimal": 59092
+    },
+    {
+      "icon_id": "26459342",
+      "name": "IconWorkManagement",
+      "font_class": "IconWorkManagement",
+      "unicode": "e6d5",
+      "unicode_decimal": 59093
+    },
+    {
+      "icon_id": "26459343",
+      "name": "IconWorkforceManagement",
+      "font_class": "IconWorkforceManagement",
+      "unicode": "e6d6",
+      "unicode_decimal": 59094
+    },
+    {
+      "icon_id": "26459344",
+      "name": "IconSolidFail",
+      "font_class": "IconSolidFail",
+      "unicode": "e6d7",
+      "unicode_decimal": 59095
+    },
+    {
+      "icon_id": "26459345",
+      "name": "IconSupplierManagement",
+      "font_class": "IconSupplierManagement",
+      "unicode": "e6d8",
+      "unicode_decimal": 59096
+    },
+    {
+      "icon_id": "26459351",
+      "name": "IconDomesticWaterPump",
+      "font_class": "IconDomesticWaterPump",
+      "unicode": "e6d9",
+      "unicode_decimal": 59097
+    },
+    {
+      "icon_id": "26459352",
+      "name": "IconCoolingMachineRoom",
+      "font_class": "IconCoolingMachineRoom",
+      "unicode": "e6da",
+      "unicode_decimal": 59098
+    },
+    {
+      "icon_id": "26459353",
+      "name": "IconHeatExchangerRoom",
+      "font_class": "IconHeatExchangerRoom",
+      "unicode": "e6db",
+      "unicode_decimal": 59099
+    },
+    {
+      "icon_id": "26459354",
+      "name": "IconFirePumpRoom",
+      "font_class": "IconFirePumpRoom",
+      "unicode": "e6dc",
+      "unicode_decimal": 59100
+    },
+    {
+      "icon_id": "26459355",
+      "name": "IconBasicPlus",
+      "font_class": "IconBasicPlus1",
+      "unicode": "e6dd",
+      "unicode_decimal": 59101
+    },
+    {
+      "icon_id": "26459356",
+      "name": "IconReclaimedWaterPump",
+      "font_class": "IconReclaimedWaterPump",
+      "unicode": "e6de",
+      "unicode_decimal": 59102
+    },
+    {
+      "icon_id": "26459357",
+      "name": "IconStabilizedPressurePump",
+      "font_class": "IconStabilizedPressurePump",
+      "unicode": "e6df",
+      "unicode_decimal": 59103
+    },
+    {
+      "icon_id": "26459358",
+      "name": "IconRefrigerationStation",
+      "font_class": "IconRefrigerationStation",
+      "unicode": "e6e0",
+      "unicode_decimal": 59104
+    }
+  ];
+
+    return { icons };
+  },
+});
+</script>
+
 
 
 <style lang="less" scoped>

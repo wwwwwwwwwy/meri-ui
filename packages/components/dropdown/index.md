@@ -1,6 +1,6 @@
 ---
 index: 0
-text: Dropdown
+text: 下拉菜单Dropdown
 sidebarDepth: 2
 ---
 

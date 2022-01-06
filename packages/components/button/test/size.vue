@@ -8,13 +8,13 @@
   <m-button size="small">默认按钮</m-button>
 
   <m-button type="text" size="large">
-    <m-icon type="icon-IconDownload"></m-icon>下载报告
+    <m-icon type="IconDownload"></m-icon>下载报告
   </m-button>
   <m-button type="text" size="medium">
-    <m-icon type="icon-IconDownload"></m-icon>下载报告
+    <m-icon type="IconDownload"></m-icon>下载报告
   </m-button>
   <m-button type="text" size="small">
-    <m-icon type="icon-IconDownload"></m-icon>下载报告
+    <m-icon type="IconDownload"></m-icon>下载报告
   </m-button>
 
   <m-button type="link" size="large">默认按钮</m-button>
@@ -22,12 +22,12 @@
   <m-button type="link" size="small">默认按钮</m-button>
 
   <m-button type="text" size="large">
-    <m-icon type="icon-IconEdit"></m-icon
+    <m-icon type="IconEdit"></m-icon
   ></m-button>
   <m-button type="text" size="medium">
-    <m-icon type="icon-IconEdit"></m-icon
+    <m-icon type="IconEdit"></m-icon
   ></m-button>
   <m-button type="text" size="small">
-    <m-icon type="icon-IconEdit"></m-icon
+    <m-icon type="IconEdit"></m-icon
   ></m-button>
 </template>

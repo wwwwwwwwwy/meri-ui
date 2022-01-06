@@ -34,10 +34,10 @@ export default defineComponent({
           <li><m-button type="default" >默认按钮</m-button></li>
           <li><m-button type="primary" disabled >置灰按钮</m-button></li>
           <li><m-button type="error" >删除按钮</m-button></li>
-          <li><m-button type="text" ><m-icon type="icon-IconDownload"></m-icon>图标文字按钮</m-button></li>
+          <li><m-button type="text" ><m-icon type="IconDownload"></m-icon>图标文字按钮</m-button></li>
           <li><m-button type="link">文字按钮</m-button></li>
-          <li><m-button type="text" ><m-icon type="icon-IconEdit"></m-icon></m-button></li>
-          <li><m-button type="text" ><m-icon type="icon-IconDelete"></m-icon></m-button></li>
+          <li><m-button type="text" ><m-icon type="IconEdit"></m-icon></m-button></li>
+          <li><m-button type="text" ><m-icon type="IconDelete"></m-icon></m-button></li>
         </ul>
         <ul>
           <li><m-checkbox modelValue='checked'>选中</m-checkbox></li>

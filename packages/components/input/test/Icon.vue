@@ -1,14 +1,14 @@
 <template>
   <m-input v-model="value">
     <template #prefixIcon>
-      <m-icon type="icon-IconSearch"></m-icon>
+      <m-icon type="IconSearch"></m-icon>
     </template>
   </m-input>
 
   <m-input v-model="value">
     <template #suffixIcon>
       <span class="icon">
-        <m-icon type="icon-IconPreview"></m-icon>
+        <m-icon type="IconPreview"></m-icon>
       </span>
     </template>
   </m-input>

@@ -136,8 +136,9 @@ const Dropdown = defineComponent({
                 padding.paddingLeft = space;
             }
             const pop = (open.value) ? <Popup {...popupAttrs} target={target}>
-                <div class="m-dropdown panel" ref="popup">
-                    <div style={padding}>
+                <div style={padding} ref="popup">
+                    <div class="m-dropdown panel">
+
                         {
                             slots.content ?
                                 slots.content?.() :
