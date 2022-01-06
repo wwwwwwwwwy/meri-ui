@@ -10,3 +10,4 @@ export * from './popup'
 
 export * from './tabs'
 export * from './input'
+export * from './inputNumber'
