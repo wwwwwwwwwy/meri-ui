@@ -13,6 +13,11 @@ const Input = defineComponent({
 
         // 绑定对应得事件回调
         useEventListener(input, 'input', (e: Event) => {
+
+            if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
+                input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
+            }
+
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value)
             emit("input", e)
         })
@@ -21,9 +26,17 @@ const Input = defineComponent({
 
 
         return () => {
-            const disabled = props.disabled;
+
             // 获取按钮是Icon 合适对应得Button
-            const classNames = ['m-input', 'error'];
+            const classNames = ['m-input'];
+
+            const disabled = attrs.disabled;
+            if (disabled) classNames.push("disabled");
+
+            // 有错误信息是添加错误信息
+            if (props.errorText) classNames.push("error");
+
+
             // 前图标
             let prefixIcon;
             // 后图标
@@ -65,6 +78,9 @@ const Input = defineComponent({
             if (!slots.prefix && !slots.dropdown) inputClassNames.push("border-radius-left")
             if (!slots.suffix) inputClassNames.push("border-radius-right")
 
+            // 报错信息
+            const message = props.errorText ? <span class="message">{props.errorText}</span> : null;
+
 
 
             const DomProps = {
@@ -81,15 +97,35 @@ const Input = defineComponent({
                 "update:modelValue": (e: any) => console.log(e)
             }
 
+            // 输入框
+            let input = null;
+            let total = null;
+            if (props.type === "input") {
+                input = <input ref="input" {...inputAttrs} value={props.modelValue} />;
+            } else {
+                input = <textarea auto-height="true" ref="input" {...inputAttrs} value={props.modelValue} />;
+                if (props.maxlength) {
+                    const totalClassList = ["total"];
+                    if (props.modelValue && props.modelValue?.length > props.maxlength) {
+                        totalClassList.push("over-color");
+                    }
+                    total = <span class={totalClassList}>{
+                        props.modelValue?.length ? <span class="init-color">{props.modelValue?.length}</span> : props.modelValue?.length
+                    }/{props.maxlength}</span>;
+                }
+            }
+
             return (
                 <div class={classNames}>
                     {prefixText}
                     <div class="inner-input">
                         {prefixIcon}
-                        <input ref="input" {...inputAttrs} value={props.modelValue} />
+                        {input}
+                        {total}
                         {suffixIcon}
                     </div>
                     {suffixText}
+                    {message}
                 </div>
             )
         }

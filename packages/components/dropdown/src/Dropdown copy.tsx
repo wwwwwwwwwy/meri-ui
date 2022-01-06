@@ -81,7 +81,7 @@ const Dropdown = defineComponent({
             const popupAttrs = { width, height, flow, eventType, open: open.value, "onUpdate:open": updateOpen } as HTMLAttributes;
             // Icon上的属性
             const iconAttrs = {
-                class: open.value ? "font icon-IconTreeOpen rotate" : "font icon-IconTreeOpen"
+                class: open.value ? "font IconTreeOpen rotate" : "font IconTreeOpen"
             } as HTMLAttributes;
 
             // 触发弹窗的DOM

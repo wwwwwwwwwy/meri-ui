@@ -8,18 +8,31 @@
     .inner-input {
         position: relative;
 
-        // 普通文本框
-        .input {
-            line-height: 30px;
-            border: 1px solid var(--gray-400);
-            // border-radius: 4px;
+        input,
+        textarea {
             outline: none;
             box-shadow: none;
-            flex: 1;
+            border: 1px solid var(--gray-400);
 
             &:focus {
+                border-color: var(--blue-500);
+            }
+
+            &:hover {
                 border-color: var(--blue-400);
             }
+
+
+            .g-disabled-border();
+            .g-disabled-text();
+            .g-disabled-bg();
+        }
+
+        // 普通文本框
+        input {
+            line-height: 30px;
+            flex: 1;
+
 
             // 前图标文本框
             &.prefix {
@@ -31,6 +44,45 @@
                 padding-right: 32px;
             }
 
+        }
+
+        textarea {
+            position: relative;
+            display: block;
+            font-size: 14px;
+            line-height: 22px;
+            height: 100%;
+            padding: 4px 12px 22px;
+
+
+        }
+
+        .total {
+            position: absolute;
+            text-align: right;
+            bottom: 1px;
+            left: 12px;
+            right: 12px;
+            font-size: 14px;
+            line-height: 22px;
+            background: var(--gray-0);
+            color: var(--gray-400);
+            .g-disabled-bg();
+
+            &.over-color {
+                color: var(--red-500);
+                .g-disabled-text();
+
+                .init-color {
+                    color: var(--red-500);
+                    .g-disabled-text();
+                }
+            }
+
+            .init-color {
+                color: var(--gray-500);
+                .g-disabled-text();
+            }
         }
 
         // 前图标定位 
@@ -114,43 +166,29 @@
     }
 
     &.error {
+        position: relative;
+
         .inner-input {
 
             // 普通文本框
             .input {
-                border-top-color: var(--red-500);
-                border-bottom-color: var(--red-500);
+                border-color: var(--red-500);
             }
         }
 
-        .dropdown {
-            border-top-color: var(--red-500);
-            border-bottom-color: var(--red-500);
+        .message {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            color: var(--red-500);
+            font-size: 12px;
+            line-height: 18px;
         }
 
-        .prefix-text {
-            border-top-color: var(--red-500);
-            border-bottom-color: var(--red-500);
-        }
-
-        .suffix-text {
-            border-top-color: var(--red-500);
-            border-bottom-color: var(--red-500);
-        }
-
-        &>div:first-child {
-            border-left-color: var(--red-500);
-            .input {
-                border-left-color: var(--red-500);
-            }
-        }
-
-        &>div:last-child {
-            border-right-color: var(--red-500);
-
-            .input {
-                border-right-color: var(--red-500);
-            }
+        .total {
+            color: var(--red-500);
         }
     }
+
+
 }

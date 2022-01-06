@@ -166,7 +166,7 @@ const Dropdown = defineComponent({
 
 
             // Icon的属性
-            const iconClass = ["font", "icon-IconTreeOpen"];
+            const iconClass = ["font", "IconTreeOpen"];
             if (props.splitButton) {
                 // 根据组件类型渲染不同的颜色
                 if (props.type === DropdownType.default) {
@@ -182,7 +182,7 @@ const Dropdown = defineComponent({
                 iconClass.push("rotate")
             }
             const iconAttrs = {
-                // class: open.value ? "font icon-IconTreeOpen rotate" : "font icon-IconTreeOpen",
+                // class: open.value ? "font IconTreeOpen rotate" : "font IconTreeOpen",
                 class: iconClass
             } as HTMLAttributes;
             const icon = <span class="icon" ref="icon">

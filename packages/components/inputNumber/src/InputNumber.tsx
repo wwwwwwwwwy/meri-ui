@@ -67,11 +67,11 @@ const InputNumber = defineComponent({
         handelValue();
         return () => (
             <div class={classVars.value as any} style={styleVars.value as any}>
-                {controls !== 'normal' ? (<span class={leftControlsClass.value as any} onClick={() => opreateValue("-")}><MIcon type={controls === 'operator' ? "icon-IconBasicMinus" : "icon-IconTreeOpen"}></MIcon></span>) : ''}
+                {controls !== 'normal' ? (<span class={leftControlsClass.value as any} onClick={() => opreateValue("-")}><MIcon type={controls === 'operator' ? "IconBasicMinus" : "IconTreeOpen"}></MIcon></span>) : ''}
                 {prefix ? (<span class="m-input-number-prefix">{prefix}</span>) : ''}
                 <input type='number' min={min} max={max} value={currentValue.value} autofocus readonly={disabled} placeholder={placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput}></input>
                 {suffix ? (<span class="m-input-number-suffix">{suffix}</span>) : ''}
-                {controls !== 'normal' ? (<span class={rightControlsClass.value as any} onClick={() => opreateValue('+')}><MIcon type={controls === 'operator' ? "icon-IconBasicPlus" : "icon-IconUp"}></MIcon></span>) : ''}
+                {controls !== 'normal' ? (<span class={rightControlsClass.value as any} onClick={() => opreateValue('+')}><MIcon type={controls === 'operator' ? "IconBasicPlus" : "IconUp"}></MIcon></span>) : ''}
             </div>
         )
     }

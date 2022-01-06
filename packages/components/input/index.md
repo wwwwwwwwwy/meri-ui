@@ -23,3 +23,13 @@ sidebarDepth: 2
 
 <demo src="./test/drop.vue" langue="vue"  title="图标演示" desc="采用插槽的方式传入图标，为了外部更好获取icon的事件和样式的处理">
 </demo>
+
+# 报错提示文案
+
+<demo src="./test/message.vue" langue="vue"  title="图标演示" desc="采用插槽的方式传入图标，为了外部更好获取icon的事件和样式的处理">
+</demo>
+
+# 多行输入框
+
+<demo src="./test/textarea.vue" langue="vue"  title="图标演示" desc="采用插槽的方式传入图标，为了外部更好获取icon的事件和样式的处理">
+</demo>
