@@ -2,6 +2,7 @@
  * @Description: 开关组件
  */
 import {defineComponent, h, PropType} from 'vue';
+// @ts-ignore
 import {isPromise} from '@vue/shared'
 import {SwitchState, SwitchSize} from "./SwitchProps";
 import MIcon from "../../icon";
@@ -53,7 +54,7 @@ const Switch = defineComponent({
                 }
 
                 // 返回值必须为promise或bool值
-                const handleBeforeChange = beforeChange();
+                let handleBeforeChange = beforeChange();
                 // 是否是bool类型
                 const isBool = (val: unknown): val is boolean => typeof val === 'boolean';
                 // 是否是promise或bool类型
@@ -61,14 +62,16 @@ const Switch = defineComponent({
                 if (!isLegalType) throw Error('beforeChange must return type `Promise<boolean>` or `boolean`');
 
                 if (isPromise(handleBeforeChange)) {
+                    // 类型断言为promise
+                    handleBeforeChange = handleBeforeChange as Promise<true>;
                     handleBeforeChange
-                        .then((result) => {
+                        .then((result:any) => {
                             // 返回成功后执行切换
                             if (result) {
                                 handleValueChange(event)
                             }
                         })
-                        .catch((e) => {
+                        .catch((e:any) => {
                             // 切换失败 - 异步操作reject
                             console.warn(Error(`some error occurred: ${e}`));
                         })
