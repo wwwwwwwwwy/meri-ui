@@ -32,7 +32,7 @@ const BreadcrumbItem = defineComponent({
                         parent && parent.separator ? (
                             <span class='separator'>{parent.separator}</span>) : (
                             <MIcon
-                                type='iconyou2x'
+                                type='IconNextrnLevel'
                                 class='separator'
                             />
                         )

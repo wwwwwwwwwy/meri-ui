@@ -9,73 +9,26 @@ sidebarDepth: 2
 
 绑定 `v-model`到一个`string`类型的变量（`checked`或`uncheck`）
 
-<demo>
-<template #source>
-  <m-switch></m-switch>
-  <m-switch loading></m-switch>
-  <m-switch size="small"></m-switch>
-  <m-switch size="small" loading></m-switch>
-</template>
-
-```tsx
-setup() {
-// 关
-const valueSwitch1 = ref("uncheck");
-// 开
-const valueSwitch2 = ref("checked");
-
-// loading - 切换成功
-const status1 = reactive({
-value: 'uncheck',
-loading: false,
-})
-    
-const beforeChange1 = () => {
-status1.loading = true;
-return new Promise((resolve) => {
-setTimeout(() => {
-status1.loading = false
-console.log("切换成功");
-return resolve(true)
-}, 2000)
-})
-}
-
-// loading - 切换失败
-const status2 = reactive({
-    value: 'uncheck',
-    loading: false,
-})
-const beforeChange2 = () => {
-status2.loading = true;
-return new Promise((_,reject) => {
-setTimeout(() => {
-status2.loading = false
-console.log("切换失败");
-return reject(new Error('Error'))
-}, 2000)
-})
-}
-
-return () => (
-<div>
-<div>
-  <m-switch v-model={valueSwitch1.value}></m-switch>
-  <m-switch v-model={valueSwitch2.value}></m-switch>
-  <m-switch
-      v-model={status1.value}
-      loading={status1.loading}
-      before-change={beforeChange1}
-  ></m-switch>
-  <m-switch
-      v-model={status2.value}
-      loading={status2.loading}
-      before-change={beforeChange2}
-  ></m-switch>
-</div>
-</div>
-)
-}
-```
-
+<demo src="./test/size.vue" langue="vue"  title="大小演示" desc=" 可以通过size来设置switch大小">
 </demo>
+
+<demo src="./test/disable.vue" langue="vue"  title="禁用演示" desc=" 可以通过disabled来设置switch激活状态">
+</demo>
+
+<demo src="./test/loading.vue" langue="vue"  title="加载中演示" desc="可以通过loading来设置switch加载中状态">
+</demo>
+
+<demo src="./test/switch.vue" langue="vue"  title="切换演示" desc="可以通过beforeChange来设置switch加载中的回调">
+</demo>
+
+## API
+
+### 属性
+
+| 名称     | 类型    | 可选值        | 默认值    | 说明
+| :------- | :----- | :------------| :-------- | :-------- |
+| v-model(modelValue)| String | checked / uncheck|  uncheck | 绑定的值
+| size     | String | default / small|  default | 大小
+| loading  | Boolean | true / false|  false | 加载中
+| disabled  | Boolean | true / false|  false | 禁用
+| beforeChange | function | 无 | 无 | 返回值为promise对象或Boolean值

@@ -71,6 +71,7 @@
     "vue-router": "^3.5.3"
   },
   "dependencies": {
+    "@vue/shared": "^3.2.26",
     "less": "^4.1.2"
   }
 }

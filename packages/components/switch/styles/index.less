@@ -23,13 +23,13 @@
 
       .loading {
         position: absolute;
-        left: 2px;
-        top: 2px;
-        width: 12px;
-        height: 12px;
-        animation: loadingCircle 1s linear infinite;
+        left: -3px;
+        top: -1px;
         color: var(--disable-title);
         opacity: 0.45;
+        height: 15px;
+        line-height: 15px;
+        font-size:12px;
       }
     }
   }
@@ -69,11 +69,5 @@
     &.is-checked .m-switch__content_circle {
       margin-left: -15px;
     }
-  }
-}
-
-@keyframes loadingCircle {
-  100% {
-    transform: rotate(360deg);
   }
 }

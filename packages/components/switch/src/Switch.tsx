@@ -93,7 +93,7 @@ const Switch = defineComponent({
                 >
                     <div class="m-switch__content">
                         <div class="m-switch__content_circle">
-                            {props.loading ? (<MIcon class='loading' type='iconzujianneijiazai'/>) : ''}
+                            {props.loading ? (<MIcon class='loading' type='IconLoad' rotate/>) : ''}
                         </div>
                     </div>
                 </div>

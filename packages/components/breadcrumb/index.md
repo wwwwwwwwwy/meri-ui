@@ -10,61 +10,25 @@ sidebarDepth: 2
 
 ### 基础用法
 
-在 `m-breadcrumb` 中使用 `m-breadcrumb-item` 标签表示从首页开始的每一级。 该组件接受一个 `String` 类型的参数 `separator`来作为分隔符。 默认值为图标 >
+在 `m-breadcrumb` 中使用 `m-breadcrumb-item` 标签表示从首页开始的每一级。
 
-<demo>
-<template #source>
-  <m-breadcrumb>
-    <m-breadcrumb-item to='/'>首页</m-breadcrumb-item>
-    <m-breadcrumb-item to='/'>报警管理</m-breadcrumb-item>
-    <m-breadcrumb-item>报警详情</m-breadcrumb-item>
-  </m-breadcrumb>
-</template>
-
-```vue
-<template>
-  <m-breadcrumb>
-    <m-breadcrumb-item to='/'>首页</m-breadcrumb-item>
-    <m-breadcrumb-item to='/'>报警管理</m-breadcrumb-item>
-    <m-breadcrumb-item>报警详情</m-breadcrumb-item>
-  </m-breadcrumb>
-</template>
-```
-
+<demo src="./test/default.vue" langue="vue"  title="" desc="">
 </demo>
 
 ### 自定义分隔符
 
-<demo>
-<template #source>
- <m-breadcrumb separator='/'>
-       <m-breadcrumb-item to='/'>首页</m-breadcrumb-item>
-       <m-breadcrumb-item to='/'>报警管理</m-breadcrumb-item>
-       <m-breadcrumb-item>报警详情</m-breadcrumb-item>
-   </m-breadcrumb>
-</template>
-
-```vue
-<template>
-   <m-breadcrumb separator='/'>
-       <m-breadcrumb-item to='/'>首页</m-breadcrumb-item>
-       <m-breadcrumb-item to='/'>报警管理</m-breadcrumb-item>
-       <m-breadcrumb-item>报警详情</m-breadcrumb-item>
-   </m-breadcrumb>
- </template>
-```
-
+<demo src="./test/separator.vue" langue="vue"  title="自定义分隔符" desc="该组件接受一个 String 类型的参数 separator来作为分隔符。">
 </demo>
 
 ## API
 
-### breadcrumb
+### separator
 
 | 名称     | 类型   | 默认值    | 说明
 | :------- | :----- | :----------------------------------------- | :-------- |
 | separator     | String                      |       无             |分隔符
 
-### breadcrumb-item
+### to
 
 |名称 | 类型 | 默认值  | 说明
 | :--- | :--- | :--- | :--- |
