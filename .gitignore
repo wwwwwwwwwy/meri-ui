@@ -15,4 +15,8 @@ dist
 *.sln
 *.sw?
 *.zip
+<<<<<<< HEAD
+>>>>>>> master
+=======
+.vitepress/meri-plus
 >>>>>>> master

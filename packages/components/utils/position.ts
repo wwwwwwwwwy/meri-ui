@@ -1,9 +1,16 @@
-import { Flow } from "./types"
+import { Flow, Rect } from "./types"
+import { useElementBounding } from '@vueuse/core'
+import { ref, Ref } from "vue";
 
 export type Size = {
     width: number;
     height: number;
 }
+
+export type Location = Ref<{
+    x: number;
+    y: number;
+}>
 
 
 /**
@@ -12,55 +19,58 @@ export type Size = {
  * flow 弹窗弹出的反向
  * Size: 弹窗的大小
  */
-export default (parent: HTMLElement, flow: Flow = Flow.bottomLeft, { width: childWidth, height: childHeight }: Size) => {
-
+export default (target: Rect, flow: Flow = Flow.bottomLeft, childWidth: number, childHeight: number) => {
+  
     // 获取父级的盒子信息
-    const { width, height, left, top } = parent.getBoundingClientRect();
+    const { width, height, x: left, y: top } = target;
 
-    // 返回的点
-    let x = 0;
-    let y = 0;
+    const layout = {
+        value: {
+            x: 0,
+            y: 0
+        }
+    }
 
 
     switch (flow) {
         case Flow.leftTop:
-            x = left - childWidth;
-            y = top;
+            layout.value.x = left.value - childWidth;
+            layout.value.y = top.value;
             break;
         case Flow.leftBottom:
-            x = left - childWidth
-            y = top + height - childHeight;
+            layout.value.x = left.value - childWidth
+            layout.value.y = top.value + height.value - childHeight;
             break;
         case Flow.rightTop:
-            x = left + width;
-            y = top;
+            layout.value.x = left.value + width.value;
+            layout.value.y = top.value;
             break;
         case Flow.rightBottom:
-            x = left + width;
-            y = top + height - childHeight;
+            layout.value.x = left.value + width.value;
+            layout.value.y = top.value + height.value - childHeight;
             break;
         case Flow.topLeft:
-            y = top - childHeight;
-            x = left;
+            layout.value.y = top.value - childHeight;
+            layout.value.x = left.value;
             break;
         case Flow.topRight:
-            y = top - childHeight;
-            x = left + width - childWidth
+            layout.value.y = top.value - childHeight;
+            layout.value.x = left.value + width.value - childWidth
             break;
         case Flow.bottomLeft:
-            y = top + height;
-            x = left;
+            layout.value.y = top.value + height.value;
+            layout.value.x = left.value;
             break;
         case Flow.bottomRight:
-            y = top + height;
-            x = left + width - childWidth
+            layout.value.y = top.value + height.value;
+            layout.value.x = left.value + width.value - childWidth
             break;
         default:
             break;
     }
 
     return {
-        x,
-        y
+        x: layout.value.x,
+        y: layout.value.y,
     }
 };

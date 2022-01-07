@@ -1,3 +1,5 @@
+import { Ref } from "vue";
+
 // 尺寸
 export enum Size {
     // 大
@@ -26,4 +28,24 @@ export enum Flow {
     topRight = "topRight",
     bottomLeft = "bottomLeft",
     bottomRight = "bottomRight",
+}
+
+
+// 矩形的信息
+export type Rect = {
+    height: Ref<number>;
+    bottom: Ref<number>;
+    left: Ref<number>;
+    right: Ref<number>;
+    top: Ref<number>;
+    width: Ref<number>;
+    x: Ref<number>;
+    y: Ref<number>;
+}
+
+// 单个对象
+export type Item = {
+    id: string;
+    name: string;
+    disabled?: boolean;
 }

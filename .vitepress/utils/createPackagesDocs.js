@@ -19,7 +19,7 @@ let packagesSidebar = [
         children: []
     }
 ];
-let components = ''; // 需要导出的组件库字符串
+// let components = ''; // 需要导出的组件库字符串
 // 遍历处理函数
 packagesDocs.forEach(docs => {
     const docPath = path.join(packagesPath, docs, 'index.md');
@@ -31,7 +31,7 @@ packagesDocs.forEach(docs => {
             link: `/packages/components/${docs}/`
         });
         // 导出所有的组件
-        components += `export * from './${docs}'\n`
+        // components += `export * from './${docs}'\n`
     }
 });
 
@@ -45,7 +45,7 @@ packagesNoDocs.forEach(packages => {
 });
 
 // 把需要导出的组件库，写入指定文件
-fs.writeFileSync(packagesPath + '/components.ts', components)
+// fs.writeFileSync(packagesPath + '/components.ts', components)
 
 
 exports.packagesNav = packagesNav;

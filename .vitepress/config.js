@@ -5,10 +5,11 @@ module.exports = {
   title: 'Meri UI',
   lang: 'zh-CN',
   description: '下一代前端开发与构建工具',
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+  base: '/meri-plus/',
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: './logo.svg' }]],
   themeConfig: {
     repo: pkg.repository,
-    logo: '/logo.svg',
+    logo: './logo.svg',
     docsBranch: 'main',
     // 上次更新时间
     lastUpdated: '最近更新于',

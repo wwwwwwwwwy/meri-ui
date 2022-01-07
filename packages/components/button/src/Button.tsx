@@ -5,35 +5,11 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 头像组件
  */
-import { defineComponent, h, ref, PropType, computed } from 'vue';
-import { Disabled, Size } from '../../utils/types';
-import { ButtonType, ButtonShape } from "./ButtonProps"
+import { defineComponent, h } from 'vue';
+import { ButtonType } from "./ButtonProps"
+import MIcon from "../../icon/index";
 
-const buttonProps = {
-    // 尺寸
-    size: {
-        type: String as PropType<Size>,
-        default: Size.medium
-    },
-    // 类型
-    type: {
-        type: String as PropType<ButtonType>,
-        default: ButtonType.default
-    },
-    // 圆角
-    shape: {
-        type: String as PropType<ButtonShape>
-    },
-    // 禁用
-    disabled: {
-        type: Boolean as PropType<Disabled>,
-        default: false
-    },
-    icon: {
-        type: String as PropType<String>,
-        default: false
-    }
-} as const;
+import buttonProps from "./ButtonProps"
 
 const Button = defineComponent({
     name: "Button",
@@ -84,6 +60,10 @@ const Button = defineComponent({
                 classNames.push("font-gray")
             }
 
+            if (props.loading === true) {
+                classNames.push("loading")
+            }
+
             const buttonProps = {
                 ...attrs,
                 disabled,
@@ -91,9 +71,11 @@ const Button = defineComponent({
                 class: classNames,
             };
 
+            const loading = props.loading ? <MIcon type="IconLoad" rotate={true} /> : null;
+            const textClass = props.loading ? ["opacity-0"] : [];
             return (
                 <button  {...buttonProps}>
-                    {slots.default?.()}
+                    {loading}<span class={textClass}>{slots.default?.()}</span>
                 </button>
             )
         }
