@@ -1,12 +1,8 @@
 .DS_Store
 node_modules
 .vitepress/dist
-<<<<<<< HEAD
-dist
 .idea/
-=======
 dist
-.DS_Store
 .idea
 .vscode
 *.suo
@@ -15,8 +11,5 @@ dist
 *.sln
 *.sw?
 *.zip
-<<<<<<< HEAD
->>>>>>> master
-=======
 .vitepress/meri-plus
->>>>>>> master
+
