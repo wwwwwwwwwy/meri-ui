@@ -10,3 +10,4 @@ dist
 *.sln
 *.sw?
 *.zip
+.vitepress/meri-plus

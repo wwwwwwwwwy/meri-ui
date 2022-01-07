@@ -2,6 +2,7 @@ import { PropType } from "vue";
 import { Disabled } from "../../utils/types";
 
 const inputProps = {
+
     // 当前输入框的值
     modelValue: {
         type: String as PropType<string>,

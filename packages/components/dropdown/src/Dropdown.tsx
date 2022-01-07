@@ -68,7 +68,7 @@ const Dropdown = defineComponent({
         const clickItem = ((item: Item, e: MouseEvent) => {
             e.stopPropagation();
             hide();
-            emit("itemClick", item);
+            emit("itemClick", item, e);
         })
 
 

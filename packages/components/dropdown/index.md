@@ -54,3 +54,25 @@ sidebarDepth: 2
 </demo>
 
 
+### Attributes
+
+| 名称        | 类型    | 可选值                                                                          | 默认值     | 说明                 |
+| :---------- | :------ | :------------------------------------------------------------------------------ | :--------- | :------------------- |
+| type        | String  | default / primary / link/text                                                   | default    | 菜单的状态           |
+| size        | String  | large / medium / small                                                          | medium     | 尺寸                 |
+| disabled    | Boolean | true/ false                                                                     | false      | 是否禁用             |
+| splitButton | Boolean | true/ false                                                                     | false      | 是否是分割按钮       |
+| items       | Any[]   | Item[]                                                                          | default    | 下拉菜单数组         |
+| eventType   | String  | click/ hover                                                                    | hover      | 触发下拉的方式       |
+| open        | Boolean | true/ false                                                                     | default    | 外部控制展开收齐菜单 |
+| width       | Number  | Number                                                                          | 200        | 弹窗的宽度           |
+| height      | Number  | Number                                                                          | 100        | 弹窗的高度           |
+| flow        | String  | leftTop/leftBottom/rightTop/rightBottom/topLeft/topRight/bottomLeft/bottomRight | bottomLeft | 弹窗弹出的方向       |
+
+### Events
+
+| 名称        | 参数              | 说明               |
+| :---------- | :---------------- | :----------------- |
+| click       | (e: Event)        | 按钮点击回调       |
+| itemClick   | (s:Item,e: Event) | 点击下拉时的回调   |
+| update:open | (show:Boolean)    | 展开收齐下拉的回调 |

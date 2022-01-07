@@ -31,13 +31,21 @@ sidebarDepth: 2
 
 ### 属性
 
-| 名称 | 类型   | 可选值                                   | 默认值  | 说明     |
-| :--- | :----- | :--------------------------------------- | :------ | :------- |
-| size | String | large / medium / small                   | medium  | 按钮大小 |
-| type | String | default / primary / error / link /  text | default | 按钮类型 |
+| 名称     | 类型    | 可选值                                   | 默认值  | 说明           |
+| :------- | :------ | :--------------------------------------- | :------ | :------------- |
+| size     | String  | large / medium / small                   | medium  | 按钮大小       |
+| type     | String  | default / primary / error / link /  text | default | 按钮类型       |
+| disabled | Boolean | true /  false                            | false   | 是否禁用       |
+| loading  | Boolean | true /  false                            | false   | 是否正在加载中 |
 
 ### 事件
 
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
 | onClick | (e: Event) | 按钮点击回调 |
+
+### Slot
+
+| 名称    | 说明             |
+| :------ | :--------------- |
+| default | 按钮中显示的内容 |

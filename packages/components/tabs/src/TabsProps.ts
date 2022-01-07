@@ -3,11 +3,7 @@ import { Disabled, Item } from "../../utils/types";
 
 
 const tabsProps = {
-    // 禁用
-    disabled: {
-        type: Boolean as PropType<Disabled>,
-        default: false
-    },
+
     // 当前的选项
     items: {
         type: Array as PropType<Item[]>,

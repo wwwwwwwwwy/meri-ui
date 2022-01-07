@@ -12,20 +12,14 @@ sidebarDepth: 2
 
 ### 大小
 
-<demo>
-  <m-avatar  size="small" src="/avatar-default.png"></m-avatar>
-  <m-avatar  size="medium" src="/avatar-default.png"></m-avatar>
-  <m-avatar  size="large" src="/avatar-default.png"></m-avatar>
-  <m-avatar  :size="56" src="/avatar-default.png"></m-avatar>
+<demo src="./test/size.vue" langue="vue"  title="Demo演示" desc="可以通过size控制大小。
+">
 </demo>
 
 ### 圆角
 
-<demo>
-  <m-avatar  radius="2px" size="small" src="/avatar-default.png"></m-avatar>
-  <m-avatar  radius="4px" size="medium" src="/avatar-default.png"></m-avatar>
-  <m-avatar  radius="10%" size="large" src="/avatar-default.png"></m-avatar>
-  <m-avatar  radius="15%" :size="56" src="/avatar-default.png"></m-avatar>
+<demo src="./test/radius.vue" langue="vue"  title="Demo演示" desc="可以通过radius控制大小。
+">
 </demo>
 
 ### 展示文字
@@ -35,10 +29,9 @@ sidebarDepth: 2
 </demo>
 
 
-### 展示文字和图标
+### 图标
 
-<demo src="./test/icon.vue" langue="vue"  title="Demo演示" desc=" 可以通过默认的插槽展示任何自定义内容，如果是文本，可以通过 color 控制颜色， bgColor 控制背景色， fontSize 控制字体大小。
-">
+<demo src="./test/icon.vue" langue="vue"  title="Demo演示" desc=" 可以通过默认的插槽展示任何自定义内容。也可以通过直接通过src引入图片">
 </demo>
 
 ## API

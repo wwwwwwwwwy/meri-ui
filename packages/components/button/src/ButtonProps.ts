@@ -35,19 +35,12 @@ const buttonProps = {
         type: String as PropType<ButtonType>,
         default: ButtonType.default
     },
-    // 圆角
-    shape: {
-        type: String as PropType<ButtonShape>
-    },
     // 禁用
     disabled: {
         type: Boolean as PropType<Disabled>,
         default: false
     },
-    icon: {
-        type: String as PropType<String>,
-        default: false
-    },
+    // 是否正在加载中
     loading: {
         type: Boolean as PropType<boolean>,
         default: false

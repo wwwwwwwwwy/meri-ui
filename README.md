@@ -97,7 +97,7 @@ pnpm run push // 推送组件库到npn 仓库
 │   └── vite.config.ts
 ├── public
 │   ├── avatar-default.png
-│   └── logo.svg
+│   └── ./logo.svg
 ├── readme.md
 ├── storage
 ├── tsconfig.json
@@ -226,7 +226,7 @@ packages/theme/index.less
 <demo  
   language="vue"
   title="Demo演示"
-  desc="这是一个Demo渲染示例">  <m-avatar  size="small" src="/avatar-default.png"></m-avatar></demo>
+  desc="这是一个Demo渲染示例">  <m-avatar  size="small" src="/meri-plus/avatar-default.png"></m-avatar></demo>
 ```
 
  - 源文件展示

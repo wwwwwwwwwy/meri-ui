@@ -18,7 +18,7 @@ export default defineComponent({
             </m-avatar>
             <m-avatar size="large"/><br/>
             <m-avatar size="large" radius="0" />
-            <m-avatar onError={onError} size={80} src="public/avatar-default.png"/>
+            <m-avatar onError={onError} size={80} src="public/meri-plus/avatar-default.png"/>
         </div>
     )
   }

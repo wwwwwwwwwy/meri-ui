@@ -1,6 +1,6 @@
 ---
 home: true
-heroImage: /logo.svg
+heroImage: ./logo.svg
 heroText: Meri UI
 tagline: 一套基于「梅里雪山」设计系统的 Vue3 组件库
 actionText: 开始
