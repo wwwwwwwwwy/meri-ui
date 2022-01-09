@@ -27,8 +27,8 @@ sidebarDepth: 2
 
 | 名称     | 类型    | 可选值        | 默认值    | 说明
 | :------- | :----- | :------------| :-------- | :-------- |
-| v-model(modelValue)| String | checked / uncheck|  uncheck | 绑定的值
+| v-model(modelValue)  | String | checked / uncheck|  uncheck | 绑定的值
 | size     | String | default / small|  default | 大小
 | loading  | Boolean | true / false|  false | 加载中
 | disabled  | Boolean | true / false|  false | 禁用
-| beforeChange | function | 无 | 无 | 返回值为promise对象或Boolean值
+| beforeChange | function | 无 | 无 | switch状态改变前的钩子， 返回false或者返回Promise 且被reject则停止切换
