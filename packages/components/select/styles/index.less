@@ -11,12 +11,62 @@
     outline: none;
     border-radius: 0;
     background-color: transparent;
-    line-height: inherit;
     width: max-content;
+    line-height: 30px;
     border: none;
     cursor: pointer;
-    border-radius: var(--big-radius);
     box-sizing: border-box;
+    position: relative;
+
+    .icon {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 30px;
+        width: 30px;
+        font-family: icon;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform .2s;
+        color: var(--gray-500);
+
+        &.rotate {
+            transform: rotate(180deg);
+        }
+    }
+
+    .innert_select {
+        height: 100%;
+        width: 100%;
+        border: 1px solid var(--gray-400);
+        border-radius: var(--big-radius);
+        min-width: 160px;
+        padding: 0 24px 0 12px;
+        min-height: 30px;
+        outline: none;
+
+
+        .g-hover( {
+                border: 1px solid var(--blue-400);
+            }
+
+        );
+
+        .g-active( {
+                border: 1px solid var(--blue-600);
+            }
+
+        )
+    }
+
+    // * {
+    //     pointer-events: none;
+    // }
+
+    // .test {
+    //     cursor: pointer;
+    // }
 
 
     &:after {

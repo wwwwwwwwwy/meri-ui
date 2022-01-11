@@ -15,11 +15,8 @@ const Tabs = defineComponent({
 
 
         return () => {
-            const disabled = props.disabled;
             // 获取按钮是Icon 合适对应得Button
             const classNames = ['m-tabs'];
-
-            if (disabled) classNames.push("disabled")
 
             const DomProps = {
                 ...attrs,

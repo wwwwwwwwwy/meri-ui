@@ -47,6 +47,10 @@
     .g-global(~'.disabled', {
             @attr();
             cursor: not-allowed;
+
+            * {
+                pointer-events: none;
+            }
         }
 
     );
@@ -54,6 +58,10 @@
     .g-global(~'[disabled]:not([disabled=false])', {
             @attr();
             cursor: not-allowed;
+
+            * {
+                pointer-events: none;
+            }
         }
 
     );
@@ -78,6 +86,7 @@
     .g-disabled( {
             background: var(--gray-200);
         }
+
     )
 }
 
@@ -85,6 +94,7 @@
     .g-disabled( {
             border-color: var(--gray-400);
         }
+
     )
 }
 
