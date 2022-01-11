@@ -1,51 +1,34 @@
-/*
- * @Author: wangyongcun
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-19 14:40:20
- * @Description: 头像组件
- */
-import { defineComponent, h, ref, PropType, computed } from 'vue';
-import { Disabled, Flow } from '../../utils/types';
-import { SelectType, SelectShape } from "./SelectProps"
+import { defineComponent, h, ref, computed, CSSProperties } from 'vue';
+import { Flow } from '../../utils/types';
 import Popup from '../../popup/src/Popup';
-import _ from "lodash"
+import _, { divide, flow } from "lodash"
+import { selectProps, selectEmits, selectSlots } from "./SelectProps";
+import { templateRef, useElementBounding } from '@vueuse/core';
+import { popupParentVarsStyle } from "../../utils/popup";
 
-const buttonProps = {
-    // 是否展开下拉菜单
-    open: {
-        type: Boolean as PropType<boolean>,
-        default: void 0
-    },
-    // 类型
-    type: {
-        type: String as PropType<SelectType>,
-        default: SelectType.default
-    },
-    // 圆角
-    shape: {
-        type: String as PropType<SelectShape>
-    },
-    // 禁用
-    disabled: {
-        type: Boolean as PropType<Disabled>,
-        default: false
-    },
-    icon: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    }
-} as const;
 
 const Select = defineComponent({
     components: {
         Popup
     },
     name: "Select",
-    props: buttonProps,
-    emits: ['click'],
-    slots: ['header'],
+    props: selectProps,
+    emits: selectEmits,
+    slots: selectSlots,
     setup(props, { slots, attrs, emit }) {
+
+
+        // 当前组件
+        const refTarget = templateRef<HTMLElement>('target', null);
+        // 当前图标
+        const refIcon = templateRef<HTMLElement>('icon', null);
+        // 当前输入框
+        const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null);
+        // 当前弹窗的对象
+        const redWindow = templateRef<HTMLElement>('window', null);
+        // 当前显示的弹窗
+        const refPopup = templateRef<HTMLElement>('popup', null);
+
 
         // 私有的展开收齐状态
         const selfOpen = ref(true);
@@ -64,42 +47,39 @@ const Select = defineComponent({
 
         return () => {
 
-
-            const disabled = props.disabled;
-
             // 获取按钮是Icon 合适对应得Select
-            const classNames = ['m-button'];
+            const classNames = ['m-select'];
+            const disabled = props.disabled;
+            if (disabled) classNames.push("disabled");
 
-            // 添加边框
 
-
-            // 普通按钮
-            // 添加背景演示
-            classNames.push(props.type)
-
-            // 
-            if (props.icon) classNames.push("icon");
-            // 添加形状
-            if (props.shape) classNames.push(props.shape)
-
-            const buttonProps = {
+            const selectProps = {
                 ...attrs,
                 disabled,
                 onClick,
                 class: classNames,
             };
 
+            // 当前显示选中的内容
+            const input = props.showSearch ? <input class="innert_select" type="text" value={props.moduleValue} /> : <div class="innert_select">{props.moduleValue}</div>;
+            // 下拉图标
+            const icon = <span class="icon IconUp"></span>;
+            // 下拉弹窗
+            const windowStyle: CSSProperties = popupParentVarsStyle(refTarget)
+            const window = open.value || true ? (
+                <teleport to="body">
+                    <div style={windowStyle}>
+                        123
+                    </div>
+                </teleport>
+            ) : null;
+
             // 弹窗的内容
-            const popup = <Popup witdh={200} height={60} open={props.open} flow={Flow.bottomLeft}>
-                {slots.default?.()}
-            </Popup>;
-
-            console.log(open)
-
             return (
-                <div  {...buttonProps}>
-                    {slots.header?.()}
-                    {open.value ? popup : ''}
+                <div  {...selectProps} ref="refTarget">
+                    {input}
+                    {icon}
+                    {window}
                 </div>
             )
         }
