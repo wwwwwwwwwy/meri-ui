@@ -1,7 +1,8 @@
+.DS_Store
 node_modules
 .vitepress/dist
+.idea/
 dist
-.DS_Store
 .idea
 .vscode
 *.suo
@@ -11,3 +12,4 @@ dist
 *.sw?
 *.zip
 .vitepress/meri-plus
+

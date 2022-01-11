@@ -1,35 +1,23 @@
 /*
- * @Author: wangyongcun
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-19 14:40:20
- * @Description: 头像组件
+ * @Description: 面包屑组件
  */
-import { defineComponent, h, ref, PropType, computed } from 'vue';
-import { Disabled } from '../../utils/types';
-import { } from "./BreadcrumbProps"
+import {defineComponent, h, provide} from 'vue';
+import {BreadcrumbProps} from "./BreadcrumbProps";
+import {mBreadcrumbKey} from '../tokens'
 
-const BreadcrumbProps = {
-    // 禁用
-    disabled: {
-        type: Boolean as PropType<Disabled>,
-        default: false
-    },
-} as const;
-
-const Button = defineComponent({
+const Breadcrumb = defineComponent({
     name: "Breadcrumb",
     props: BreadcrumbProps,
-    emits: ['click'],
-    setup(props, { slots, attrs, emit }) {
-
-
+    setup(props, {slots, attrs, emit}) {
+        // 将Breadcrumb注入到子组件中
+        provide(mBreadcrumbKey, props);
         return () => {
-
             return (
-                <h2 class="m-breadcrumb">Hello World</h2>
+                <div class="m-breadcrumb">
+                    {slots.default?.()}
+                </div>
             )
         }
     }
 })
-export default Button;
+export default Breadcrumb;
