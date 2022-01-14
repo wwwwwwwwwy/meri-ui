@@ -31,12 +31,12 @@ sidebarDepth: 2
 
 ### 属性
 
-| 名称     | 类型    | 可选值                                   | 默认值  | 说明           |
-| :------- | :------ | :--------------------------------------- | :------ | :------------- |
-| size     | String  | large / medium / small                   | medium  | 按钮大小       |
-| type     | String  | default / primary / error / link /  text | default | 按钮类型       |
-| disabled | Boolean | true /  false                            | false   | 是否禁用       |
-| loading  | Boolean | true /  false                            | false   | 是否正在加载中 |
+| 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
+| :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
+| size     | String  | large / medium / small                   | medium  | 按钮大小,图标通过插槽传入图标， 需要通过图标的属性设置大小 |
+| type     | String  | default / primary / error / link /  text | default | 按钮类型                                                   |
+| disabled | Boolean | true /  false                            | false   | 是否禁用                                                   |
+| loading  | Boolean | true /  false                            | false   | 是否正在加载中                                             |
 
 ### 事件
 

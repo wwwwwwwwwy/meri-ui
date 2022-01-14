@@ -21,13 +21,13 @@
   <m-button type="link" size="medium">默认按钮</m-button>
   <m-button type="link" size="small">默认按钮</m-button>
 
-  <m-button type="text" size="large">
-    <m-icon type="IconEdit"></m-icon
+  <m-button type="text">
+    <m-icon type="IconEdit" size="large"></m-icon
   ></m-button>
-  <m-button type="text" size="medium">
-    <m-icon type="IconEdit"></m-icon
+  <m-button type="text">
+    <m-icon type="IconEdit" size="medium"></m-icon
   ></m-button>
-  <m-button type="text" size="small">
-    <m-icon type="IconEdit"></m-icon
+  <m-button type="text">
+    <m-icon type="IconEdit" size="small"></m-icon
   ></m-button>
 </template>
