@@ -7,7 +7,7 @@
  */
 import { h, computed, defineComponent, PropType } from 'vue';
 import '../styles/index.less';
-import avatarDefault from '../../../static/img/avatar_default.png'
+import avatarDefault from '../../../static/img/avatar_humen_default.png'
 import MIcon from "../../icon"
 import { isNumber } from "lodash";
 const avatarProps = {
@@ -70,7 +70,9 @@ const Avatar = defineComponent({
             }
         });
 
-        const { src, onError, type, iconName } = props;
+        let { src, onError, type, iconName } = props;
+
+        src = src || avatarDefault;
         let content: JSX.Element;
         if (type === "image") {
             content = <img src={src} onError={onError}></img>;
