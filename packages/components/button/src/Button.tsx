@@ -28,12 +28,13 @@ const Button = defineComponent({
                 emit('click', event);
             };
 
-            const disabled = props.disabled;
-
             // 获取按钮是Icon 合适对应得Button
             const classNames = ['m-button'];
             // 添加大小
             classNames.push(props.size)
+            if (props.disabled) {
+                classNames.push("disabled")
+            }
 
             // 普通按钮
             // 添加背景演示
@@ -66,7 +67,6 @@ const Button = defineComponent({
 
             const buttonProps = {
                 ...attrs,
-                disabled,
                 onClick,
                 class: classNames,
             };

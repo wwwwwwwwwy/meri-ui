@@ -10,12 +10,12 @@ import '../styles/index.less';
 import avatarDefault from '../../../static/img/avatar_default.png'
 import MIcon from "../../icon"
 const avatarProps = {
-    type:{
+    type: {
         type: String as PropType<'image' | 'logo' | 'text'>,
         default: 'image'
     },
-    iconName:String,
-    src:{
+    iconName: String,
+    src: {
         type: String,
         default: avatarDefault
     },
@@ -64,16 +64,23 @@ const Avatar = defineComponent({
                 '--fontSize': fontSize,
             }
         });
-        const { src, onError,type, iconName} = props;
+
+        const { src, onError, type, iconName } = props;
+        let content: JSX.Element;
+        if (type === "image") {
+            content = <img src={src} onError={onError}></img>;
+        } else if (type === 'logo') {
+            content = <MIcon type={iconName} />;
+        } else if (slots.default) {
+            content = <span class="text" style={{ '--size': styleVars.value["--size"] } as any} >{slots.default()}</span>
+        } else {
+            content = <div>示例</div>
+        }
+    
         return () => (
             <span class={classVars} style={styleVars.value as any}>
-                {
-                    type === 'image' ? (<img src={src} onError={onError}></img>)
-                        : type === 'logo' ? (<MIcon type={iconName} />)
-                        : slots.default ? slots.default()
-                            : (<div>示例</div>)
-                }
-            </span>
+                {content}
+            </span >
         )
     }
 })
