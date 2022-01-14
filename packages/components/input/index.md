@@ -9,6 +9,10 @@ sidebarDepth: 2
 <demo src="./test/input.vue" langue="vue"  title="类型演示" desc="基础input组件，支持所有的原生属性">
 </demo>
 
+# 提示
+
+<demo src="./test/placeholder.vue" langue="vue"  title="提示" desc="基础input组件，支持所有的原生属性">
+</demo>
 # 图标
 
 <demo src="./test/icon.vue" langue="vue"  title="图标演示" desc="采用插槽的方式传入图标，为了外部更好获取icon的事件和样式的处理">
@@ -42,6 +46,7 @@ sidebarDepth: 2
 | :---------------------- | :----------------- | :------------- | :----- | :-------------- |
 | model-value / v-model   | number / undefined | —              | —      | 选中项绑定值    |
 | type                    | string             | input/textarea | input  | 输入框的类型    |
+| placeholder             | string             | input/textarea | input  | 输入框提示文字  |
 | errorText               | string             | —              | null   | 错误信息提示    |
 | 支持所有原生的Input属性 |                    | —              | -      | 原生的Input属性 |
 

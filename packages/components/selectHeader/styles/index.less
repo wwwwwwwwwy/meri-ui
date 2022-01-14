@@ -1,0 +1,97 @@
+@import '../../../theme/tools.less';
+
+@import "../../icon/styles/index.less";
+
+// 素有按钮的标签
+.m-select-header {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    // 清理按钮样式
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border-radius: 0;
+    background-color: transparent;
+    width: max-content;
+    line-height: 30px;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    position: relative;
+    // height: 100%;
+    // width: 100%;
+    border: 1px solid var(--gray-400);
+    border-radius: var(--big-radius);
+    min-width: 160px;
+    padding: 0 24px 0 12px;
+    min-height: 30px;
+
+    &:hover {
+        border: 1px solid var(--blue-400);
+    }
+
+    &:active {
+        border: 1px solid var(--blue-600);
+    }
+
+    &.focus {
+        border: 1px solid var(--blue-500);
+    }
+
+    .icon {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 30px;
+        width: 30px;
+        font-family: icon;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform .2s;
+        color: var(--gray-500);
+
+        &.rotate {
+            transform: rotate(180deg);
+        }
+    }
+
+    .innert_select {
+        outline: none;
+        border: none;
+    }
+
+    &.error {
+        border: 1px solid var(--red-500);
+
+        .message {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            color: var(--red-500);
+        }
+    }
+
+    .message {
+        display: none;
+    }
+
+
+    // * {
+    //     pointer-events: none;
+    // }
+
+    // .test {
+    //     cursor: pointer;
+    // }
+
+
+    &:after {
+        border: none;
+    }
+
+}

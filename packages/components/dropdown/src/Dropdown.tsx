@@ -129,12 +129,7 @@ const Dropdown = defineComponent({
             if (props.flow === Flow.topLeft || props.flow === Flow.topRight) {
                 padding.paddingBottom = space;
             }
-            if (props.flow === Flow.leftBottom || props.flow === Flow.leftTop) {
-                padding.paddingRight = space;
-            }
-            if (props.flow === Flow.rightBottom || props.flow === Flow.rightTop) {
-                padding.paddingLeft = space;
-            }
+
             const pop = (open.value) ? <Popup {...popupAttrs} target={target}>
                 <div style={padding} ref="popup">
                     <div class="m-dropdown panel">

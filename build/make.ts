@@ -5,7 +5,7 @@ import path from "path";
 import fs from "fs/promises"
 
 // 全部驼峰命名
-const componentName = "Logo";
+const componentName = "SelectHeader";
 const dir = Array.from(componentName).map((word, index) => index == 0 ? word.toLowerCase() : word).join('');
 const className = `m${componentName}`.replace(/[A-Z]/g, (str) => `-${str.toLowerCase()}`)
 
