@@ -9,6 +9,7 @@ import { h, computed, defineComponent, PropType } from 'vue';
 import '../styles/index.less';
 import avatarDefault from '../../../static/img/avatar_default.png'
 import MIcon from "../../icon"
+import { isNumber } from "lodash";
 const avatarProps = {
     type: {
         type: String as PropType<'image' | 'logo' | 'text'>,
@@ -49,7 +50,11 @@ const Avatar = defineComponent({
     setup(props, { slots }) {
         const classVars = 'm-avatar';
         const styleVars = computed(() => {
-            const { size, radius, color, bgColor, fontSize } = props;
+            let { size, radius, color, bgColor, fontSize } = props;
+            // 只取4的倍数
+            if (isNumber(size)) {
+                size = size - (size % 4);
+            }
             let height: string
             if (typeof size === 'number') {
                 height = `${size}`
@@ -76,7 +81,7 @@ const Avatar = defineComponent({
         } else {
             content = <div>示例</div>
         }
-    
+
         return () => (
             <span class={classVars} style={styleVars.value as any}>
                 {content}
