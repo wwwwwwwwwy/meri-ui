@@ -10,3 +10,12 @@ sidebarDepth: 2
 
 <demo src="./test/text.vue" langue="vue"  title="Demo演示" desc="可以通过count控制显示的数量，大于99 自动转换为100+">
 </demo>
+
+## API
+
+### Attributes
+
+| 名称  | 类型    | 可选值     | 默认值 | 说明                                              |
+| :---- | :------ | :--------- | :----- | :------------------------------------------------ |
+| count | Number  |            | 0      | 当前消息数量，如果为0时，不显示当前红点           |
+| show  | Boolean | true/false | false  | 当为true时，且count 不传或者传0的时候显示最小红点 |

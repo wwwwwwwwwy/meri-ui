@@ -8,6 +8,10 @@ const logoProps = {
         type: Number as PropType<number>,
         default: 0
     },
+    show: {
+        type: Boolean as PropType<boolean>,
+        default: false
+    }
 } as const;
 
 const Logo = defineComponent({
@@ -18,18 +22,20 @@ const Logo = defineComponent({
 
         const el = templateRef("el", null);
         const logo = templateRef("logo", null);
-        const { width, height } = useElementSize(el)
-        const { width: logoWidth, height: logoHeight } = useElementSize(logo)
+        const { width, } = useElementSize(el)
+        const { width: logoWidth } = useElementSize(logo)
 
         return () => {
+            // 大圆的半径
             const R = width.value / 2;
-            const r = logoHeight.value / 2;
+            // 小圆的半径
+            const r = logoWidth.value / 2;
 
-            const skip = Math.sin(45) * R;
-            const len = Math.floor(skip - r);
+            const skip = Math.cos(Math.PI / 180 * 45) * R - r;
 
             const stlyeVars = {
-                transform: `translate(${len}px,-${len}px)`
+                bottom: `calc(50% + ${skip}px)`,
+                left: `calc(50% + ${skip}px)`,
             }
 
             const countStr = props.count ? (props.count > 99 ? "99+" : props.count) : "";
@@ -39,9 +45,11 @@ const Logo = defineComponent({
                 classList.push("has");
             }
 
+            const logo = (countStr || props.show) ? <div ref="logo" style={stlyeVars} class={classList}>{countStr}</div> : null;
+
             return (
                 <div class="m-logo" ref="el">
-                    <div ref="logo" style={stlyeVars} class={classList}>{countStr}</div>
+                    {logo}
                     {slots.default?.()}
                 </div>
             )

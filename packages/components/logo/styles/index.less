@@ -14,13 +14,17 @@
         transform: translate(var(--radius), var(--radius));
         min-width: 8px;
         min-height: 8px;
-        line-height: 18px;
+        // line-height: 18px;
         font-size: 12px;
         text-align: center;
 
         &.has {
             min-width: 18px;
             min-height: 18px;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: center;
+            align-items: center;
         }
     }
 }
