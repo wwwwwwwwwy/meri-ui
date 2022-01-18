@@ -33,7 +33,7 @@
             line-height: 30px;
             flex: 1;
             padding: 0 12px;
-
+            width: 160px;
 
             // 前图标文本框
             &.prefix {
@@ -44,6 +44,16 @@
             &.suffix {
                 padding-right: 32px;
                 flex-flow: row wrap;
+            }
+
+            &.clear {
+                padding-right: 32px;
+                flex-flow: row wrap;
+                cursor: pointer;
+            }
+
+            &.clear.suffix {
+                padding-right: 60px;
             }
 
         }
@@ -98,6 +108,13 @@
             align-items: center;
             min-width: 32px;
             min-height: 32px;
+
+            .clear {
+                cursor: pointer;
+                &+*{
+                    margin-left: -8px;
+                }
+            }
         }
 
         // 前图标定位 

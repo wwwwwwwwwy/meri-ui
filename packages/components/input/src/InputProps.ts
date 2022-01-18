@@ -17,6 +17,9 @@ const inputProps = {
     },
     maxlength: {
         type: Number as PropType<number>,
+    },
+    clear: {
+        type: Boolean as PropType<boolean>,
     }
 } as const;
 

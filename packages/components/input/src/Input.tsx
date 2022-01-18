@@ -47,6 +47,8 @@ const Input = defineComponent({
             let suffixText;
             // 输入框的class
             let inputClassNames = ["input"];
+            // 清理按钮
+            let clear;
 
             // 前图标
             if (slots.prefixIcon) {
@@ -55,10 +57,21 @@ const Input = defineComponent({
             }
 
             // 后图标
-            if (slots.suffixIcon) {
-                inputClassNames.push("suffix")
-                suffixIcon = <div class="suffix-icon">{slots.suffixIcon()}</div>
+            const hasClear = props.clear && props.type === "input" && props.modelValue?.length;
+            if (slots.suffixIcon || hasClear) {
+                debugger;
+                if(slots.suffixIcon)inputClassNames.push("suffix");
+                if(props.clear && props.type === "input" && props.modelValue?.length)inputClassNames.push("clear");
+
+                suffixIcon = <div class="suffix-icon">{hasClear?<MIcon class="clear" onClick={() => emit("update:modelValue", "")} type="IconSolidFail"></MIcon>:null}{slots.suffixIcon?slots.suffixIcon():null}</div>
             }
+
+            // // 清理按钮
+            // if (props.clear && props.type === "input" && props.modelValue?.length) {
+            //     inputClassNames.push("clear")
+            //     clear = <div class="clear"><MIcon onClick={() => emit("update:modelValue", "")} type="IconSolidFail"></MIcon></div>
+            // }
+
 
             // 前内容
             if (slots.prefix) {

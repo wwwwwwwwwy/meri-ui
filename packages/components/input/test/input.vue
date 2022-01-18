@@ -1,5 +1,5 @@
 <template>
-  <m-input :prefix-icon="'loadding'" :suffixIcon="'delete'" v-model="value"> </m-input>
+  <m-input :prefix-icon="'loadding'" :suffixIcon="'delete'" :clear="true" v-model="value"> </m-input>
   value:{{ value }}
 </template>
 

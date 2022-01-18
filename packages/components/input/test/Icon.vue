@@ -5,7 +5,7 @@
     </template>
   </m-input>
 
-  <m-input v-model="value">
+  <m-input v-model="value" :clear="true">
     <template #suffixIcon>
       <span class="icon">
         <m-icon type="IconPreview"></m-icon>

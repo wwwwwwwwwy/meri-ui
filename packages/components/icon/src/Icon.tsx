@@ -48,8 +48,9 @@ const Icon = defineComponent({
                 title,
                 class: classNames,
             };
+            debugger;
             return (
-                <span  {...IconProps}>
+                <span  {...IconProps} onClick={e => emit("click", e)}>
                     {slots.default?.()}
                 </span>
             )
