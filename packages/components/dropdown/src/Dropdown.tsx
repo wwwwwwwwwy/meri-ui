@@ -168,8 +168,14 @@ const Dropdown = defineComponent({
                     iconClass.push("gray")
                 } else if (props.type === DropdownType.primary) {
                     iconClass.push("white")
-                } else if (props.type === DropdownType.text) {
+                } else if (props.type === DropdownType.text || props.type === DropdownType.link) {
                     iconClass.push("gray")
+                }
+            } else {
+                if (props.type === DropdownType.primary) {
+                    iconClass.push("g-white")
+                } else {
+                    iconClass.push("g-gray")
                 }
             }
 

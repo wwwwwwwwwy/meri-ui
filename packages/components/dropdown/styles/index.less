@@ -206,6 +206,7 @@
             display: inline-block;
             transition: transform .2s;
 
+
             &.rotate {
                 transform: rotate(-180deg);
             }
@@ -214,20 +215,35 @@
         .gray {
             color: var(--gray-500);
 
-            .g-hover( {
-                    color:var(--blue-400);
-                }
+            &:hover {
+                color: var(--blue-400);
+            }
 
-            );
+            &:active {
+                color: var(--blue-600);
+            }
 
-            .g-active( {
-                    color:var(--blue-600);
-                }
-
-            );
         }
 
         .white {
+            color: var(--gray-0);
+        }
+
+
+        .g-gray {
+            color: var(--gray-500);
+
+            .g-hover( {
+                    color: var(--blue-400);
+                }
+            );
+            .g-active( {
+                    color: var(--blue-600);
+                }
+            );
+        }
+
+        .g-white {
             color: var(--gray-0);
         }
     }
