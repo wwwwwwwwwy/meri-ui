@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2022-01-05 19:44:13
+ * @LastEditTime: 2022-01-18 17:40:38
  * @Description: 数字输入框 InputNumber
  */
 import { h, computed, defineComponent, ref } from 'vue';
@@ -13,53 +13,80 @@ const InputNumber = defineComponent({
     props,
     emits: ["change", "blur", "focus", "update:modelValue"],
     setup(props, { emit }) {
-        const { width, defaultValue, modelValue, autofocus, step, min, max, disabled, placeholder, textAlign, precision, controls, prefix, suffix } = props;
-        const actived = ref(autofocus);
-        const currentValue: any = ref(defaultValue || modelValue);
-        const classVars = computed(() => ['m-input-number', controls, actived.value && 'actived', disabled && 'disabled'])
+        const actived = ref(props.autofocus);
+        const currentValue: any = ref(props.modelValue || props.defaultValue);
+        const classVars = computed(() => ['m-input-number', props.controls, actived.value && 'actived', props.disabled && 'disabled', props.errorText.trim() !== '' && 'error'])
         const styleVars = computed(() => {
-            let textAlignVar = textAlign;
-            if (!textAlign && controls === 'operator') textAlignVar = 'center';
+            let textAlignVar = props.textAlign;
+            if (!props.textAlign && props.controls === 'operator') textAlignVar = 'center';
             return {
-                '--width': width,
+                '--width': props.width,
                 '--text-align': textAlignVar
             }
         });
-        const leftControlsClass = computed(() => ["m-input-number-icon m-input-number-icon-left", (disabled || typeof currentValue.value === 'number' && currentValue.value <= min) && 'disabled']);
-        const rightControlsClass = computed(() => ["m-input-number-icon m-input-number-icon-right", (disabled || typeof currentValue.value === 'number' && currentValue.value >= max) && 'disabled']);
+        const leftControlsClass = computed(() => ["m-input-number-icon m-input-number-icon-left", (props.disabled || typeof currentValue.value === 'number' && currentValue.value <= props.min) && 'disabled']);
+        const rightControlsClass = computed(() => ["m-input-number-icon m-input-number-icon-right", (props.disabled || typeof currentValue.value === 'number' && currentValue.value >= props.max) && 'disabled']);
+        // 输入框焦点变化
         const onFocuChange = () => {
             actived.value = !actived.value;
         }
+        // 失焦
         const onBlur = (event: Event) => {
+            // 如果输入的非数字（--,++等）
+            if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
+                (event.target as HTMLInputElement).value = '';
+            }
+            // 处理精度
+            if (props.precision) {
+                currentValue.value = currentValue.value.toFixed(props.precision);
+                handelValue();
+            }
             emit('blur', event);
         }
+        // 获取焦点
         const onFocus = (event: Event) => {
             emit('focus', event);
         }
+        // 输入事件
         const onInput = (event: Event) => {
             const value = (event.target as HTMLInputElement)?.value;
             currentValue.value = value ? Number(value) : null;
             handelValue();
         }
+        // 操作-- 鼠标按下
+        let mouseTime: any;
+        const onMousedown = (opreate: string) => {
+            opreateValue(opreate);
+            mouseTime = setTimeout(() => {
+                mouseTime = setInterval(() => {
+                    opreateValue(opreate);
+                }, 200)
+            }, 500)
+        }
+        // 操作-- 鼠标抬起
+        const onMouseup = () => {
+            clearInterval(mouseTime);   //清除setInterval的时间
+        }
         // 操作数据
         const opreateValue = (opreate: string) => {
-            if (disabled) return;
+            if (props.disabled) return;
             if (typeof currentValue.value !== 'number') currentValue.value = Number(currentValue.value);
             if (!currentValue.value && currentValue.value !== 0) {
-                currentValue.value = step;
+                currentValue.value = props.step;
             } else if (opreate === '+') {
-                currentValue.value += step;
+                currentValue.value = currentValue.value + props.step;
             } else if (opreate === '-') {
-                currentValue.value -= step;
+                currentValue.value = currentValue.value - props.step;
             }
+            // 解决计算精度问题
+            currentValue.value = parseFloat(currentValue.value.toFixed(12));
             handelValue();
         }
         // 处理值
         const handelValue = () => {
             if (typeof currentValue.value === 'number') {
-                currentValue.value > max ? currentValue.value = max : null;
-                currentValue.value < min ? currentValue.value = min : null;
-                if (precision) currentValue.value = currentValue.value.toFixed(precision);
+                currentValue.value > props.max ? currentValue.value = props.max : null;
+                currentValue.value < props.min ? currentValue.value = props.min : null;
             }
             emit('update:modelValue', currentValue.value);
             emit('change', currentValue.value);
@@ -67,12 +94,14 @@ const InputNumber = defineComponent({
         handelValue();
         return () => (
             <div class={classVars.value as any} style={styleVars.value as any}>
-                {controls !== 'normal' ? (<span class={leftControlsClass.value as any} onClick={() => opreateValue("-")}><MIcon type={controls === 'operator' ? "IconBasicMinus" : "IconTreeOpen"}></MIcon></span>) : ''}
-                {prefix ? (<span class="m-input-number-prefix">{prefix}</span>) : ''}
-                <input type='number' min={min} max={max} value={currentValue.value} autofocus readonly={disabled} placeholder={placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput}></input>
-                {suffix ? (<span class="m-input-number-suffix">{suffix}</span>) : ''}
-                {controls !== 'normal' ? (<span class={rightControlsClass.value as any} onClick={() => opreateValue('+')}><MIcon type={controls === 'operator' ? "IconBasicPlus" : "IconUp"}></MIcon></span>) : ''}
-            </div>
+                {props.controls !== 'normal' ? (<span class={leftControlsClass.value as any} onMousedown={() => onMousedown("-")} onMouseup={onMouseup}><MIcon type={props.controls === 'operator' ? "IconBasicMinus" : "IconTreeOpen"}></MIcon></span>) : ''
+                }
+                {props.prefix ? (<span class="m-input-number-prefix">{props.prefix}</span>) : ''}
+                < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                {props.suffix ? (<span class="m-input-number-suffix">{props.suffix}</span>) : ''}
+                {props.controls !== 'normal' ? (<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup}><MIcon type={props.controls === 'operator' ? "IconBasicPlus" : "IconUp"}></MIcon></span>) : ''}
+                {props.errorText.trim() !== '' ? (<span class="m-input-tips">{props.errorText}</span>) : ''}
+            </div >
         )
     }
 })

@@ -34,6 +34,23 @@
         border-color: var(--disable-color);
     }
 
+    &.error {
+        border-color: var(--red-500);
+
+        .m-input-tips {
+            max-width: 100%;
+            font-size: 12px;
+            position: absolute;
+            left: 0;
+            bottom: -18px;
+            color: var(--red-500);
+            word-break: keep-all;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
     &-icon {
         display: flex;
         align-items: center;
@@ -46,9 +63,11 @@
         --icon-border-color: var(--border-color);
         --icon-active-color: #E0F2FF;
         cursor: var(--icon-cursor);
+
         .m-icon {
             font-size: 12px;
         }
+
         &:hover {
             --border-color: var(--icon-hover-color);
             border-color: var(--icon-border-color);

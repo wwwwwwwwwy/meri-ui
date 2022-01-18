@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-12-02 10:16:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2022-01-05 18:24:02
+ * @LastEditTime: 2022-01-18 17:17:34
  * @Description: InputNumberProps
  */
 import { PropType } from 'vue';
@@ -75,5 +75,10 @@ export default {
     suffix: {
         type: String,
         default: ''
-    }
+    },
+    // 错误文案
+    errorText: {
+        type: String,
+        default: ''
+    },
 }

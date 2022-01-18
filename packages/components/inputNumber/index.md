@@ -37,6 +37,11 @@ sidebarDepth: 2
 <demo src="./test/textAlign.vue" langue="vue"  title="Demo演示" desc="通过textAlign调整数字的显示位置">
 </demo>
 
+### 错误提示
+
+<demo src="./test/errorText.vue" langue="vue"  title="Demo演示" desc="通过errorText属性控制错误提示">
+</demo>
+
 ## API
 
 ### Attributes
@@ -55,6 +60,7 @@ sidebarDepth: 2
 | suffix | string   | — |  —  |输入框后缀		|
 | placeholder | string   | — |  —  |输入框默认 placeholder		|
 | textAlign | string   | left/center/right |  —  |数字的显示位置	|
+| errorText | string   | — |  —  |错误提示文字	|
 
 ### Events
 
