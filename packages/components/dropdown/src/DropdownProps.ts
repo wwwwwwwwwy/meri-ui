@@ -48,5 +48,7 @@ export default {
         type: Boolean as PropType<boolean>,
         default: void 0
     },
-    ...popupProps
+    flow: {
+        type: String as PropType<Flow>,
+    },
 } as const;

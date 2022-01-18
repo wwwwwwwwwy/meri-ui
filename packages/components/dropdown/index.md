@@ -54,20 +54,25 @@ sidebarDepth: 2
 </demo>
 
 
+### flow 外部控制弹窗状态
+
+<demo src="./test/flow.vue" langue="vue"  title="类型演示" desc="根据属性控制弹窗的状态，组件内部触发时会通过回调事件修改属性">
+</demo>
+
 ### Attributes
 
-| 名称        | 类型    | 可选值                                                                          | 默认值     | 说明                 |
-| :---------- | :------ | :------------------------------------------------------------------------------ | :--------- | :------------------- |
-| type        | String  | default / primary / link/text                                                   | default    | 菜单的状态           |
-| size        | String  | large / medium / small                                                          | medium     | 尺寸                 |
-| disabled    | Boolean | true/ false                                                                     | false      | 是否禁用             |
-| splitButton | Boolean | true/ false                                                                     | false      | 是否是分割按钮       |
-| items       | Any[]   | Item[]                                                                          | default    | 下拉菜单数组         |
-| eventType   | String  | click/ hover                                                                    | hover      | 触发下拉的方式       |
-| open        | Boolean | true/ false                                                                     | default    | 外部控制展开收齐菜单 |
-| width       | Number  | Number                                                                          | 200        | 弹窗的宽度           |
-| height      | Number  | Number                                                                          | 100        | 弹窗的高度           |
-| flow        | String  | leftTop/leftBottom/rightTop/rightBottom/topLeft/topRight/bottomLeft/bottomRight | bottomLeft | 弹窗弹出的方向       |
+| 名称        | 类型    | 可选值                                  | 默认值     | 说明                           |
+| :---------- | :------ | :-------------------------------------- | :--------- | :----------------------------- |
+| type        | String  | default / primary / link/text           | default    | 菜单的状态                     |
+| size        | String  | large / medium / small                  | medium     | 尺寸                           |
+| disabled    | Boolean | true/ false                             | false      | 是否禁用                       |
+| splitButton | Boolean | true/ false                             | false      | 是否是分割按钮                 |
+| items       | Any[]   | Item[]                                  | default    | 下拉菜单数组                   |
+| eventType   | String  | click/ hover                            | hover      | 触发下拉的方式                 |
+| open        | Boolean | true/ false                             | default    | 外部控制展开收齐菜单           |
+| width       | Number  | Number                                  | 200        | 弹窗的宽度                     |
+| height      | Number  | Number                                  | 100        | 弹窗的高度                     |
+| flow        | String  | topLeft/topRight/bottomLeft/bottomRight | bottomLeft | 可制定弹窗位置，不传时自动计算 |
 
 ### Events
 

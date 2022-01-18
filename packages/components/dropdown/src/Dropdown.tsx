@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, PropType, computed, HTMLAttributes, toRefs, watch, CSSProperties } from 'vue';
+import { defineComponent, h, ref, PropType, computed, HTMLAttributes, toRefs, watch, CSSProperties, Teleport } from 'vue';
 import { Disabled, Flow, Item, Size } from '../../utils/types';
 import { DropdownType } from "./DropdownProps"
 import Popup from '../../popup/src/Popup';
@@ -6,6 +6,7 @@ import { EventType } from '../../popup/src/PopupProps';
 import dropdownProps from "./DropdownProps";
 import { onClickOutside, templateRef, useElementBounding, useEventListener, useMouseInElement } from '@vueuse/core'
 import _ from "lodash"
+import {  popupParentVarsStyleByElementBounding } from '../../utils/popup';
 
 const Dropdown = defineComponent({
     name: "Dropdown",
@@ -14,7 +15,9 @@ const Dropdown = defineComponent({
     setup(props, { slots, attrs, emit, expose }) {
 
         // 当前组件
-        const self = templateRef<HTMLElement | null>('component', null)
+        const self = templateRef<HTMLElement>('component', null);
+        // 当前组件的属性
+        const selfElementBounding = useElementBounding(self);
         // 弹窗组件
         const popup = templateRef<HTMLElement | null>('popup', null)
         // 图标组件
@@ -116,24 +119,12 @@ const Dropdown = defineComponent({
                 ...attrs,
                 class: classNames,
             };
-
-            // 弹窗的属性
-            const { width, height, flow } = props;
-            const popupAttrs = { width, height, flow, target } as HTMLAttributes;
-            // 弹窗部分
-            const padding: CSSProperties = {};
-            const space = "4px";
-            if (props.flow === Flow.bottomLeft || props.flow === Flow.bottomRight) {
-                padding.paddingTop = space;
-            }
-            if (props.flow === Flow.topLeft || props.flow === Flow.topRight) {
-                padding.paddingBottom = space;
-            }
-
-            const pop = (open.value) ? <Popup {...popupAttrs} target={target}>
-                <div style={padding} ref="popup">
+       
+            // 获取边框定位
+            const windowStyle: CSSProperties = popupParentVarsStyleByElementBounding(selfElementBounding, props.flow);
+            const pop = (open.value) ? (<teleport to="body">
+                <div style={windowStyle} ref="popup">
                     <div class="m-dropdown panel">
-
                         {
                             slots.content ?
                                 slots.content?.() :
@@ -143,7 +134,7 @@ const Dropdown = defineComponent({
                         }
                     </div>
                 </div>
-            </Popup> : "";
+            </teleport>) : null;
 
             // 分割线部分
             const lineClass = ["line"];
