@@ -105,7 +105,7 @@ export const popupParentVarsStyleByElementBounding = (target: {
     x: Ref<number>;
     y: Ref<number>;
 }, align: undefined | Flow = undefined, padding = 4) => {
-    debugger;
+    
 
     // 获取当前对象的宽高
     const { width, height, left, right, top, bottom, x, y } = unref(target);

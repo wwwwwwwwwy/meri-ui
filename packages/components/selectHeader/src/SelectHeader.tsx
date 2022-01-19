@@ -15,7 +15,7 @@ const SelectHeader = defineComponent({
         console.log("setup");
         // 获取按钮是Icon 合适对应得Select
         const classNames = ref(new Set(['m-select-header']));
-        debugger;
+        
         if (props.disabled) classNames.value.add("disabled");
         if (props.errorMessage) classNames.value.add("error");
 
