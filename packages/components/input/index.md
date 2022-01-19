@@ -49,6 +49,10 @@ sidebarDepth: 2
 | placeholder             | string             | input/textarea | input  | 输入框提示文字  |
 | errorText               | string             | —              | null   | 错误信息提示    |
 | 支持所有原生的Input属性 |                    | —              | -      | 原生的Input属性 |
+| prefixIcon              | slot               |                |        | 前图标          |
+| suffixIcon              | slot               |                |        | 后图标          |
+| prefix                  | slot               |                |        | 前缀文字        |
+| suffix                  | slot               |                |        | 后缀文字        |
 
 ### Events
 
