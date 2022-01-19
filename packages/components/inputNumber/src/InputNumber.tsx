@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2022-01-18 17:40:38
+ * @LastEditTime: 2022-01-19 15:01:54
  * @Description: 数字输入框 InputNumber
  */
 import { h, computed, defineComponent, ref } from 'vue';
@@ -33,6 +33,7 @@ const InputNumber = defineComponent({
         // 失焦
         const onBlur = (event: Event) => {
             // 如果输入的非数字（--,++等）
+            currentValue.value = currentValue.value ? Number(currentValue.value) : null;
             if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
                 (event.target as HTMLInputElement).value = '';
             }
@@ -50,7 +51,7 @@ const InputNumber = defineComponent({
         // 输入事件
         const onInput = (event: Event) => {
             const value = (event.target as HTMLInputElement)?.value;
-            currentValue.value = value ? Number(value) : null;
+            currentValue.value = value;
             handelValue();
         }
         // 操作-- 鼠标按下
