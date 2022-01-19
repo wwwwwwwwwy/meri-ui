@@ -1,5 +1,5 @@
 import { PropType } from "vue";
-import { Flow } from "../../../../dist/es/utils/types";
+import { Flow } from "../../utils/types";
 import { Disabled, Item } from "../../utils/types";
 
 
