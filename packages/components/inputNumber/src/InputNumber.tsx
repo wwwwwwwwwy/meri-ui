@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: wangyongcun
- * @LastEditTime: 2022-01-19 15:01:54
+ * @LastEditTime: 2022-01-19 17:21:29
  * @Description: 数字输入框 InputNumber
  */
 import { h, computed, defineComponent, ref } from 'vue';
@@ -95,12 +95,12 @@ const InputNumber = defineComponent({
         handelValue();
         return () => (
             <div class={classVars.value as any} style={styleVars.value as any}>
-                {props.controls !== 'normal' ? (<span class={leftControlsClass.value as any} onMousedown={() => onMousedown("-")} onMouseup={onMouseup}><MIcon type={props.controls === 'operator' ? "IconBasicMinus" : "IconTreeOpen"}></MIcon></span>) : ''
+                {props.controls !== 'normal' ? (<span class={leftControlsClass.value as any} onMousedown={() => onMousedown("-")} onMouseup={onMouseup} onMousemove={onMouseup}><MIcon type={props.controls === 'operator' ? "IconBasicMinus" : "IconTreeOpen"}></MIcon></span>) : ''
                 }
                 {props.prefix ? (<span class="m-input-number-prefix">{props.prefix}</span>) : ''}
                 < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
                 {props.suffix ? (<span class="m-input-number-suffix">{props.suffix}</span>) : ''}
-                {props.controls !== 'normal' ? (<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup}><MIcon type={props.controls === 'operator' ? "IconBasicPlus" : "IconUp"}></MIcon></span>) : ''}
+                {props.controls !== 'normal' ? (<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}><MIcon type={props.controls === 'operator' ? "IconBasicPlus" : "IconUp"}></MIcon></span>) : ''}
                 {props.errorText.trim() !== '' ? (<span class="m-input-tips">{props.errorText}</span>) : ''}
             </div >
         )

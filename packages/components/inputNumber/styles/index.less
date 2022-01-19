@@ -2,9 +2,6 @@
     --text-align: left;
     --cursor: inherit;
     --width: 180px;
-    --background-color: #fff;
-    --placeholder-color: #C3C6CB;
-    --disable-color: #C3C7CB;
     height: 32px;
     width: var(--width);
     color: var(--color);
@@ -22,18 +19,18 @@
     user-select: none;
 
     &:hover {
-        border-color: var(--primary-color);
+        border-color: var(--blue-500);
     }
 
     &.actived {
-        border-color: var(--primary-color);
+        border-color: var(--blue-500);
     }
 
     &.disabled {
         --cursor: not-allowed;
         cursor: var(--cursor);
-        background-color: var(--divider-color);
-        border-color: var(--disable-color);
+        background-color: var(--gray-200);
+        border-color: var(--gray-400);
     }
 
     &.error {
@@ -61,8 +58,8 @@
         padding: 0 10px;
         overflow: hidden;
         --icon-cursor: pointer;
-        --icon-color: var(--primary-color);
-        --icon-hover-color: var(--primary-color);
+        --icon-color: var(--blue-500);
+        --icon-hover-color: var(--blue-500);
         --icon-border-color: var(--border-color);
         --icon-active-color: #E0F2FF;
         cursor: var(--icon-cursor);
@@ -85,11 +82,11 @@
         &.disabled {
             --icon-cursor: not-allowed;
             --icon-color: var(--info-color);
-            --icon-hover-color: var(--divider-color);
-            --icon-border-color: var(--disable-color);
-            --icon-active-color: var(--divider-color);
-            background-color: var(--divider-color);
-            border-color: var(--disable-color);
+            --icon-hover-color: var(--gray-200);
+            --icon-border-color: var(--gray-400);
+            --icon-active-color: var(--gray-200);
+            background-color: var(--gray-200);
+            border-color: var(--gray-400);
         }
 
         &-left {
@@ -172,10 +169,11 @@
         background-color: inherit;
         text-align: var(--text-align);
         font-size: 14px;
+        color: inherit;
         cursor: var(--cursor);
 
         &::-webkit-input-placeholder {
-            color: var(--placeholder-color)
+            color: #C3C6CB;
         }
 
         &::-webkit-outer-spin-button,
