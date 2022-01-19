@@ -13,7 +13,7 @@ const Input = defineComponent({
 
         // 绑定对应得事件回调
         useEventListener(input, 'input', (e: Event) => {
-
+    
             if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
                 input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
             }
@@ -59,7 +59,6 @@ const Input = defineComponent({
             // 后图标
             const hasClear = props.clear && props.type === "input" && props.modelValue?.length;
             if (slots.suffixIcon || hasClear) {
-                debugger;
                 if(slots.suffixIcon)inputClassNames.push("suffix");
                 if(props.clear && props.type === "input" && props.modelValue?.length)inputClassNames.push("clear");
 

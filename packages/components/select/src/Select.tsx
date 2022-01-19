@@ -40,7 +40,7 @@ const Select = defineComponent({
                 event.preventDefault();
                 return;
             }
-            // debugger;
+    
             // showPop.value = true
             emit('click', event);
         };
