@@ -5,7 +5,7 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 头像组件
  */
-import { defineComponent, h, ref, PropType } from 'vue';
+import { defineComponent, h, ref, PropType, StyleValue } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
 
@@ -17,6 +17,10 @@ const CheckboxProps = {
     modelValue: {
         type: String as PropType<State>,
         default: State.uncheck
+    },
+    size: {
+        type: Number as PropType<number>,
+        default: 16,
     }
 } as const;
 
@@ -39,14 +43,18 @@ const Checkbox = defineComponent({
 
             // 获取最上级的Class
             const classNames = ['m-checkbox'];
-
             classNames.push('text')
+
+            const style: StyleValue & any = {
+                "--size": `${props.size}px`,
+            }
 
             // 添加边框
             const CheckboxProps = {
                 ...attrs,
                 onClick,
                 class: classNames,
+                style
             };
             if (props.disabled) classNames.push('disabled');
 

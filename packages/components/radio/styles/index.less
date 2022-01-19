@@ -4,7 +4,8 @@
 .m-radio {
     display: inline-flex;
     vertical-align: center;
-    line-height: 16px;
+    line-height: var(--size);
+    font-size: var(--size);
     cursor: pointer;
 
     .bg-blue {
@@ -55,8 +56,8 @@
     .radio {
         display: inline-block;
         box-sizing: border-box;
-        height: 16px;
-        width: 16px;
+        height: var(--size);
+        width: calc(var(--size));
         border-radius: 50%;
         margin-right: 8px;
         display: inline-flex;
@@ -77,8 +78,8 @@
             .icon {
                 display: block;
                 background: var(--blue-500);
-                width: 8px;
-                height: 8px;
+                width: calc(var(--size) - 8px);
+                height: calc(var(--size) - 8px);
                 border-radius: 50%;
             }
         }

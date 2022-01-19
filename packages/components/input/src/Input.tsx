@@ -10,10 +10,14 @@ const Input = defineComponent({
     setup(props, { slots, attrs, emit }) {
 
         const input = templateRef<HTMLElement>('input')
+        const classNames = ref(new Set(['m-input']));
+        if (props.disabled) classNames.value.add("disabled");
+        // 有错误信息是添加错误信息
+        if (props.errorText) classNames.value.add("error");
 
         // 绑定对应得事件回调
         useEventListener(input, 'input', (e: Event) => {
-    
+
             if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
                 input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
             }
@@ -21,21 +25,23 @@ const Input = defineComponent({
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value)
             emit("input", e)
         })
-        useEventListener(input, 'focus', (e) => emit("focus", e))
-        useEventListener(input, 'blur', (e) => emit("blur", e))
+        // 获取焦点事件
+        useEventListener(input, 'focus', (e) => {
+            classNames.value.add("focus");
+            emit("focus", e)
+        })
+        // 失去焦点事件
+        useEventListener(input, 'blur', (e) => {
+            classNames.value.delete("focus");
+            emit("blur", e)
+        })
+        // active
+        useEventListener(input, 'active', (e) => {
+            classNames.value.delete("active");
+        })
 
 
         return () => {
-
-            // 获取按钮是Icon 合适对应得Button
-            const classNames = ['m-input'];
-
-            const disabled = attrs.disabled;
-            if (disabled) classNames.push("disabled");
-
-            // 有错误信息是添加错误信息
-            if (props.errorText) classNames.push("error");
-
 
             // 前图标
             let prefixIcon;
@@ -52,24 +58,14 @@ const Input = defineComponent({
 
             // 前图标
             if (slots.prefixIcon) {
-                inputClassNames.push("prefix");
                 prefixIcon = <div class="prefix-icon">{slots.prefixIcon()}</div>
             }
 
             // 后图标
             const hasClear = props.clear && props.type === "input" && props.modelValue?.length;
             if (slots.suffixIcon || hasClear) {
-                if(slots.suffixIcon)inputClassNames.push("suffix");
-                if(props.clear && props.type === "input" && props.modelValue?.length)inputClassNames.push("clear");
-
-                suffixIcon = <div class="suffix-icon">{hasClear?<MIcon class="clear" onClick={() => emit("update:modelValue", "")} type="IconSolidFail"></MIcon>:null}{slots.suffixIcon?slots.suffixIcon():null}</div>
+                suffixIcon = <div class="suffix-icon">{hasClear ? <MIcon class="clear" onClick={() => emit("update:modelValue", "")} type="IconSolidFail"></MIcon> : null}{slots.suffixIcon ? slots.suffixIcon() : null}</div>
             }
-
-            // // 清理按钮
-            // if (props.clear && props.type === "input" && props.modelValue?.length) {
-            //     inputClassNames.push("clear")
-            //     clear = <div class="clear"><MIcon onClick={() => emit("update:modelValue", "")} type="IconSolidFail"></MIcon></div>
-            // }
 
 
             // 前内容
@@ -86,19 +82,20 @@ const Input = defineComponent({
                 suffixText = <div class="suffix-text">{slots.suffix()}</div>
             }
 
-            // 计算输入框的样式
-            if (!slots.prefix && !slots.dropdown) inputClassNames.push("border-radius-left")
-            if (!slots.suffix) inputClassNames.push("border-radius-right")
-
             // 报错信息
             const message = props.errorText ? <span class="message">{props.errorText}</span> : null;
+
+            if (props.errorText) {
+                classNames.value.add("error");
+            } else {
+                classNames.value.delete("error");
+            }
 
 
 
             const DomProps = {
                 ...attrs,
-                disabled,
-                class: classNames,
+                class: classNames.value,
             };
 
             // 输入框所有的属性
@@ -128,9 +125,10 @@ const Input = defineComponent({
             }
 
             return (
-                <div class={classNames}>
+                <div class={Array.from(classNames.value)}>
                     {prefixText}
                     <div class="inner-input">
+
                         {prefixIcon}
                         {input}
                         {total}

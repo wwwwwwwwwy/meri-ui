@@ -5,7 +5,7 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 头像组件
  */
-import { defineComponent, h, PropType } from 'vue';
+import { defineComponent, h, PropType, StyleValue } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './RadioProps';
 
@@ -18,6 +18,10 @@ const CheckboxProps = {
     modelValue: {
         type: String as PropType<State>,
         default: State.uncheck
+    },
+    size: {
+        type: Number as PropType<number>,
+        default: 16
     }
 } as const;
 
@@ -28,6 +32,11 @@ const Radio = defineComponent({
     setup(props, { slots, attrs, emit }) {
 
         return () => {
+
+            const style: StyleValue & any = {
+                "--size": `${props.size}px`,
+            }
+
             const onClick = (event: Event) => {
                 if (props.disabled) {
                     event.preventDefault();
@@ -48,6 +57,7 @@ const Radio = defineComponent({
             const CheckboxProps = {
                 ...attrs,
                 onClick,
+                style: style,
                 class: classNames,
             };
 
