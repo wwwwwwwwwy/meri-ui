@@ -18,6 +18,8 @@
     box-sizing: border-box;
     border-radius: 4px;
     position: relative;
+    -webkit-appearance: none;
+    user-select: none;
 
     &:hover {
         border-color: var(--primary-color);
@@ -57,6 +59,7 @@
         height: 100%;
         color: var(--info-color);
         padding: 0 10px;
+        overflow: hidden;
         --icon-cursor: pointer;
         --icon-color: var(--primary-color);
         --icon-hover-color: var(--primary-color);
@@ -66,6 +69,7 @@
 
         .m-icon {
             font-size: 12px;
+            height: 100%;
         }
 
         &:hover {
