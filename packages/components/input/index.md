@@ -53,6 +53,7 @@ sidebarDepth: 2
 | suffixIcon              | slot               |                |        | 后图标          |
 | prefix                  | slot               |                |        | 前缀文字        |
 | suffix                  | slot               |                |        | 后缀文字        |
+| dropdown                | slot               |                |        | 下拉插槽        |
 
 ### Events
 
