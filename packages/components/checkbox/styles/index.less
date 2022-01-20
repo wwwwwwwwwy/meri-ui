@@ -4,7 +4,8 @@
 .m-checkbox {
     display: inline-flex;
     vertical-align: center;
-    line-height: 16px;
+    line-height: 1.2em;
+    font-size: var(--size);
     cursor: pointer;
     color: var(--gray-900);
     .g-disabled-text();
@@ -54,8 +55,8 @@
     .checkbox {
         display: inline-block;
         box-sizing: border-box;
-        height: 16px;
-        width: 16px;
+        height: var(--size);
+        width: var(--size);
         border-radius: var(--big-radius);
         margin-right: 8px;
 
@@ -69,13 +70,15 @@
 
             &:after {
                 position: absolute;
-                top: 3px;
-                left: 6px;
+                top: 50%;
+                left: 50%;
                 border-right: 2px solid var(--gray-0);
                 border-bottom: 2px solid var(--gray-0);
-                width: 4px;
-                height: 8px;
-                transform: rotate(45deg) scale(1);
+                // background: var(--gray-0);
+                width: calc(var(--size) / 4);
+                height: calc(var(--size) / 2);
+                transform-origin: center;
+                transform: translate(calc(-50%), -50%) rotate(45deg);
                 content: " ";
                 box-sizing: border-box;
             }
@@ -87,12 +90,12 @@
 
             &:after {
                 position: absolute;
-                top: 7px;
-                left: 4px;
+                top: 50%;
+                left: 50%;
                 background-color: var(--gray-0);
-                width: 8px;
+                width: calc(var(--size) / 2);
                 height: 2px;
-                transform: scale(1);
+                transform: translate(-50%, -50%);
                 content: " ";
                 box-sizing: border-box;
             }

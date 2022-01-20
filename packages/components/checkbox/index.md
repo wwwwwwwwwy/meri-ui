@@ -25,14 +25,20 @@ sidebarDepth: 2
 <demo src="./test/model.vue" langue="vue"  title="状态演示" desc="通过 `v-model` 控制组件的状态。">
 </demo>
 
+### size 尺寸
+
+<demo src="./test/size.vue" langue="vue"  title="状态演示" desc="通过 `v-model` 控制组件的状态。">
+</demo>
+
 
 ## API
 
 ### Attributes
 
-| 名称       | 类型   | 可选值                      | 默认值  | 说明     |
-| :--------- | :----- | :-------------------------- | :------ | :------- |
-| modelValue | String | checked / uncheck / notNull | uncheck | 选中状态 |
+| 名称       | 类型   | 可选值                      | 默认值  | 说明           |
+| :--------- | :----- | :-------------------------- | :------ | :------------- |
+| modelValue | String | checked / uncheck / notNull | uncheck | 选中状态       |
+| size       | number | 1-999                       | 16      | 当前组件的大小 |
 
 ### Events
 

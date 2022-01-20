@@ -20,6 +20,9 @@ const inputProps = {
     },
     clear: {
         type: Boolean as PropType<boolean>,
+    },
+    disabled: {
+        type: Boolean as PropType<boolean>,
     }
 } as const;
 
