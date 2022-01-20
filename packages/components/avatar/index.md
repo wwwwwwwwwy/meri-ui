@@ -28,10 +28,14 @@ sidebarDepth: 2
 ">
 </demo>
 
-
 ### 图标
 
 <demo src="./test/icon.vue" langue="vue"  title="Demo演示" desc=" 可以通过默认的插槽展示任何自定义内容。也可以通过直接通过src引入图片">
+</demo>
+
+### 图片适应容器
+
+<demo src="./test/fit.vue" langue="vue"  title="Demo演示" desc="当使用图片作为用户头像时，设置该图片如何在容器中展示。与object-fit属性一致">
 </demo>
 
 ## API
