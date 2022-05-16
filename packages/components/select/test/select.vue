@@ -1,6 +1,6 @@
 <template>
   <m-select></m-select>
-  <m-select showSearch="true"></m-select>
+  <m-select showSearch></m-select>
 </template>
 
 

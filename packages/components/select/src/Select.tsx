@@ -1,10 +1,10 @@
-import { defineComponent, h, ref, computed, CSSProperties } from 'vue';
-import { Flow } from '../../utils/types';
+import {defineComponent, h, ref, computed, CSSProperties} from 'vue';
+import {Flow} from '../../utils/types';
 import Popup from '../../popup/src/Popup';
-import _, { divide, flow } from "lodash"
-import { selectProps, selectEmits, selectSlots } from "./SelectProps";
-import { templateRef, useElementBounding } from '@vueuse/core';
-import { popupParentVarsStyle } from "../../utils/popup";
+import _, {divide, flow} from "lodash"
+import {selectProps, selectEmits, selectSlots} from "./SelectProps";
+import {templateRef, useElementBounding} from '@vueuse/core';
+import {popupParentVarsStyle} from "../../utils/popup";
 
 
 const Select = defineComponent({
@@ -15,7 +15,7 @@ const Select = defineComponent({
     props: selectProps,
     emits: selectEmits,
     slots: selectSlots,
-    setup(props, { slots, attrs, emit }) {
+    setup(props, {slots, attrs, emit}) {
 
 
         // 当前组件
@@ -40,7 +40,7 @@ const Select = defineComponent({
                 event.preventDefault();
                 return;
             }
-    
+
             // showPop.value = true
             emit('click', event);
         };
@@ -60,8 +60,12 @@ const Select = defineComponent({
                 class: classNames,
             };
 
+            const inputProps = {
+                readonly: props.showSearch,
+            }
+
             // 当前显示选中的内容
-            const input = props.showSearch ? <input class="innert_select" type="text" value={props.moduleValue} /> : <div class="innert_select">{props.moduleValue}</div>;
+            const input = <input class="innert_select" {...inputProps} type="text" value={props.moduleValue}/>;
             // 下拉图标
             const icon = <span class="icon IconUp"></span>;
             // 下拉弹窗
