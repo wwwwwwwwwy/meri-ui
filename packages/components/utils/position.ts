@@ -33,22 +33,22 @@ export default (target: Rect, flow: Flow = Flow.bottomLeft, childWidth: number, 
 
 
     switch (flow) {
-        case Flow.leftTop:
-            layout.value.x = left.value - childWidth;
-            layout.value.y = top.value;
-            break;
-        case Flow.leftBottom:
-            layout.value.x = left.value - childWidth
-            layout.value.y = top.value + height.value - childHeight;
-            break;
-        case Flow.rightTop:
-            layout.value.x = left.value + width.value;
-            layout.value.y = top.value;
-            break;
-        case Flow.rightBottom:
-            layout.value.x = left.value + width.value;
-            layout.value.y = top.value + height.value - childHeight;
-            break;
+        // case Flow.leftTop:
+        //     layout.value.x = left.value - childWidth;
+        //     layout.value.y = top.value;
+        //     break;
+        // case Flow.leftBottom:
+        //     layout.value.x = left.value - childWidth
+        //     layout.value.y = top.value + height.value - childHeight;
+        //     break;
+        // case Flow.rightTop:
+        //     layout.value.x = left.value + width.value;
+        //     layout.value.y = top.value;
+        //     break;
+        // case Flow.rightBottom:
+        //     layout.value.x = left.value + width.value;
+        //     layout.value.y = top.value + height.value - childHeight;
+        //     break;
         case Flow.topLeft:
             layout.value.y = top.value - childHeight;
             layout.value.x = left.value;
