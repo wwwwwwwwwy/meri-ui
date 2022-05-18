@@ -1,8 +1,8 @@
 {
-  "name": "meri-ui",
-  "version": "1.1.20",
+  "name": "meri-plus",
+  "version": "0.0.25",
   "description": "A Vue 3 Component Library",
-  "author": "wangyongcun",
+  "author": "wangying",
   "license": "MIT",
   "main": "lib/index.js",
   "module": "es/index.js",
@@ -11,6 +11,7 @@
     "es",
     "lib",
     "styles",
+    "static",
     "theme",
     "README.md"
   ],
