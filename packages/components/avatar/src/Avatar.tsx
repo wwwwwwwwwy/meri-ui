@@ -6,7 +6,6 @@
  * @Description: 头像 Avatar
  */
 import { h, computed, defineComponent, PropType } from "vue";
-import "../styles/index.less";
 import avatarDefault from "../../../static/img/avatar_humen_default.png";
 import MIcon from "../../icon";
 import { isNumber } from "lodash";
