@@ -24,8 +24,6 @@ const Select = defineComponent({
         // 私有的展开收齐状态
         const popupOpen = ref(true);
 
-        const open = computed(() => props.open === void 0 ? popupOpen : props.open)
-
 
         const selectAttrs = {
             class: ['m-select']
@@ -35,7 +33,14 @@ const Select = defineComponent({
             disabled: false,
             placeholder: props.placeholder,
             readonly: true,
+            value: props.moduleValue,
+            onClick: () => {
+                popupOpen.value = true;
+            }
         }
+
+
+        console.log(props.moduleValue);
 
 
         //禁用
@@ -49,8 +54,6 @@ const Select = defineComponent({
         if (props.showSearch) {
             inputAttrs.readonly = false;
             selectAttrs.class.push('m-select-search');
-            console.log(props.showSearch);
-
         }
 
 
@@ -67,15 +70,20 @@ const Select = defineComponent({
             popupStyle.zIndex = 100;
             popupStyle.transform = 'translate(-100%, 6px)';
 
-            const popup = open.value || true ? (
+
+            const itemClick = (item: any, index: number) => {
+                popupOpen.value = false;
+                // emit("update:modelValue", item.name)
+                inputAttrs.value = item.name
+            }
+
+
+            const popup = popupOpen.value && props.options.length > 0 ? (
                 <teleport to="body">
                     <div style={popupStyle} class="m-select-popup">
-                        <ul>
-                            <li>1</li>
-                            <li>2</li>
-                            <li>3</li>
-                            <li>4</li>
-                        </ul>
+                        {props.options.map((item: any, index: number) => <section
+                            onClick={itemClick.bind(this, item, index)}
+                            class="m-select-popup--item">{item.name}</section>)}
                     </div>
                 </teleport>
             ) : null;
