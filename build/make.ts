@@ -1,4 +1,4 @@
-import { series, parallel } from "gulp"
+import { series, parallel, TaskFunction } from "gulp"
 import { withTaskName, run } from "./utils"
 import { RootSrc, templateSrc } from "./utils/paths";
 import path from "path";
@@ -19,7 +19,7 @@ const replace = (text: string, name: string) => {
     return text;
 }
 
-export default series(
+const task: TaskFunction = series(
     withTaskName("创建一个新的组件", async (...argu) => {
         console.log(argu)
     }),
@@ -59,3 +59,5 @@ export default series(
         },
     )),
 )
+
+export default task;

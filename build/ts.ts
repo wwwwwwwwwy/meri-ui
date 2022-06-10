@@ -17,4 +17,5 @@ const tasks = Object.entries(configs).map(([name, { module, target }]) => {
     })
 })
 const task: TaskFunction = parallel(...tasks)
+
 export default task;
