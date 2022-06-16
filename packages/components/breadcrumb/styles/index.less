@@ -1,0 +1,58 @@
+.m- {
+  &breadcrumb {
+    font-size: 14px;
+    line-height: 22px;
+
+    &__item {
+      display: inline-flex;
+      align-items: center;
+
+      &:last-child {
+        margin-right: 0;
+      }
+
+      .m-icon {
+        font-size: 12px;
+        width: 16px;
+        height: 16px;
+        color: #8D9399;
+      }
+
+      .is-link {
+        color: #1F2429;
+
+        &:hover {
+          color: var(--primary-color);
+          cursor: pointer;
+        }
+      }
+
+      &:last-child {
+        .m-breadcrumb__separator {
+          display: none;
+        }
+      }
+    }
+
+    &__inner {
+      display: inline-block;
+      max-width: 112px;
+      color: #8D9399;
+    }
+
+    &__separator {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      margin-left: 4px;
+      margin-right: 7.74px;
+      align-items: center;
+      justify-content: center;
+      color: #8D9399;
+    }
+
+
+  }
+
+
+}
