@@ -134,7 +134,7 @@ touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 1. 组件内容
 
 packages/components/breadcrumb/src/Breadcrumb.tsx
-   
+
 ```vue
 import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled } from '../../utils/types';
@@ -293,3 +293,20 @@ packages/theme/index.less
 ### 状态管理
 1. 组件中禁止对传入的参数进行深拷贝
 2. 视图的所有显示状态必须通过数据进行驱动
+
+### z-index管理
+
+特殊组件z-index需要固定
+
+其他：根据组件类型声明基准zIndex，不同类型组件之间的基准值相差至少10，同时组件内部基于基准值维护各自的zIndex
+
+例如：
+
+| 组件    | 初始值 |
+| ------- | ------ |
+| modal   | 1000   |
+| message | 1010   |
+| popover | 1020   |
+| tooltip | 1030   |
+| select  | 1040   |
+
