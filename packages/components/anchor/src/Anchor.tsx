@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-16 14:59:37
+ * @LastEditTime: 2022-06-16 20:00:23
  */
 import {
   computed,
@@ -14,6 +14,7 @@ import {
   nextTick,
   ref,
   h,
+  CSSProperties,
 } from "vue";
 import props from "./props";
 import lodash from "lodash";
@@ -23,7 +24,7 @@ export default defineComponent({
   inheritAttrs: false,
   props,
   setup(props, { emit }) {
-    const state = reactive<any>({
+    const state: any = reactive({
       active: "",
       markerID: lodash.uniqueId("anchor_"),
       scrollDom: null,
@@ -31,10 +32,10 @@ export default defineComponent({
       markerShow: false,
       fixeStyle: {},
       offsetTop: 0,
-      isHashWeb: useRouter().options.history.base !== "",
+      isHashWeb: false,
     });
-    const CcAnchor = ref();
-    const activeLink = (data: any, $event: any) => {
+    const MAnchor = ref();
+    const activeLink = (data: any, $event: MouseEvent | { target: any }) => {
       state.markerShow = true;
       emit("click", data);
       if (state.isHashWeb) {
@@ -52,9 +53,11 @@ export default defineComponent({
 
           if (props.showRail) {
             const marker: any = document.querySelector(
-              `#${state.markerID}.cc-anchor-marker`
+              `#${state.markerID}.m-anchor-marker`
             );
-            marker.style.top = $event.target.offsetTop + "px";
+
+            marker.style.top =
+              $event.target.offsetTop + (props.size === "small" ? 5 : 8) + "px";
           }
         }
       });
@@ -76,17 +79,18 @@ export default defineComponent({
         state.markerShow = true;
 
         nextTick(() => {
-          let activeDomCss = `.cc-anchor-item-label[href="#${currentID}"]`;
+          let activeDomCss = `.m-anchor-item-label[href="#${currentID}"]`;
           if (state.isHashWeb) {
-            activeDomCss = `.cc-anchor-item-label[hash-href="#${currentID}"]`;
+            activeDomCss = `.m-anchor-item-label[hash-href="#${currentID}"]`;
           }
           const activeDom: any = document.querySelector(activeDomCss);
 
           if (props.showRail) {
             const marker: any = document.querySelector(
-              `#${state.markerID}.cc-anchor-marker`
+              `#${state.markerID}.m-anchor-marker`
             );
-            marker.style.top = activeDom.offsetTop + "px";
+            marker.style.top =
+              activeDom.offsetTop + (props.size === "small" ? 5 : 8) + "px";
           }
         });
       } else {
@@ -129,7 +133,7 @@ export default defineComponent({
     const setFixe = (type: any = false) => {
       if (type) {
         state.fixeStyle[props.position] = props.offset + "px";
-        state.fixeStyle.position = "fixed";
+        (state.fixeStyle as any).position = "fixed";
         state.fixeStyle["z-index"] = props.zIndex;
       } else {
         state.fixeStyle = {};
@@ -141,7 +145,7 @@ export default defineComponent({
       props.duration
     );
     onMounted(() => {
-      state.offsetTop = CcAnchor.value.offsetTop;
+      state.offsetTop = MAnchor.value.offsetTop;
       state.scrollDom = document.querySelector(props.target);
       props.sections.forEach((item: any) => {
         const dom = state.scrollDom.querySelector(
@@ -156,7 +160,6 @@ export default defineComponent({
             if (domC) state.anchorIDs.push(domC);
           });
         }
-        // console.log(dom.id);
       });
 
       state.scrollDom.addEventListener("scroll", debouncedPageScrollHandler);
@@ -176,22 +179,84 @@ export default defineComponent({
           : { href: linkHref.value(node) };
       };
     });
+    const cssVarsRef = computed(() => {
+      return {
+        "--m-anchor-text-size": props.size === "small" ? "12px" : "14px",
+        "--m-anchor-height": props.size === "small" ? "26px" : "34px",
+        "--m-anchor-text-color": "#646B73",
+        "--m-anchor-margin-left": "8px",
+        "--m-anchor-margin-top": "5px",
+        "--m-anchor-children-padding-left": "16px",
+        "--m-anchor-bg-color": "rgba(0, 145, 255,0.2)",
+      };
+    });
     return {
       ...toRefs(state),
       activeLink,
       linkHref,
       isHashWebFun,
       scrollTo,
-      CcAnchor,
+      MAnchor,
+      cssVars: cssVarsRef,
     };
   },
   render() {
-    let { showBackground, markerShow, width, fixeStyle } = this;
+    let {
+      showBackground,
+      markerShow,
+      width,
+      fixeStyle,
+      markerID,
+      active,
+      showRail,
+      sections,
+      linkHref,
+      cssVars,
+    } = this as any;
     const classes = [
       "m-anchor",
-      showBackground && this.markerShow ? "showBackground" : "",
+      showBackground && markerShow ? "showBackground" : "",
     ];
-    const style = { width, ...fixeStyle };
-    return <div></div>;
+    const style = { width, ...fixeStyle, ...cssVars };
+
+    const createNode = (node: any, index: number) => {
+      return (
+        <div class="m-anchor-item" key={node.label}>
+          <a
+            class={{
+              "m-anchor-item-label": true,
+              active: active === linkHref(node) && markerShow,
+            }}
+            onClick={(e) => this.activeLink(node, e)}
+            {...this.isHashWebFun(node)}
+            style={{ "--m-anchor-padding-left": 12 + index * 14 + "px" }}
+            v-ellipsis={{ time: 500, title: node.label }}
+          >
+            {node.label}
+          </a>
+          {node.children
+            ? node.children.map((item: any) => {
+                return createNode(item, index + 1);
+              })
+            : null}
+        </div>
+      );
+    };
+    return (
+      <div class={classes} style={style} ref="MAnchor">
+        {sections.map((node: any) => {
+          return createNode(node, 0);
+        })}
+        {showRail ? (
+          <div class="m-anchor-line">
+            <div
+              class="m-anchor-marker"
+              style={{ display: markerShow ? "block" : "none" }}
+              id={markerID}
+            ></div>
+          </div>
+        ) : null}
+      </div>
+    );
   },
 });
