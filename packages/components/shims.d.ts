@@ -1,5 +1,5 @@
 /*
- * @LastEditors: wangyongcun
+ * @LastEditors: Devin
  */
 declare module '*.vue' {
   import { DefineComponent } from 'vue'
@@ -14,3 +14,4 @@ declare module '*.svg';
 declare module '*.jpg';
 declare module '*.jpeg';
 declare module '*.gif';
+declare module 'aim-vue-icon';

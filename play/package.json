@@ -13,6 +13,7 @@
     "vue": "^3.2.33"
   },
   "dependencies": {
+    "aim-vue-icon": "^0.8.7",
     "vue-router": "^4.0.4"
   }
 }
