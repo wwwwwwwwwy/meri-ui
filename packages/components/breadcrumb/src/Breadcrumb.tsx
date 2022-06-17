@@ -7,7 +7,6 @@
 
 import {defineComponent, h, onMounted, provide, ref, renderSlot, toRef} from 'vue';
 
-
 const breadcrumbProps = {
     separator: {
         type: String,
@@ -26,11 +25,21 @@ export default defineComponent({
     render() {
         return (
             <nav class="m-breadcrumb" aria-labm="Breadcrumb">
-                 <ul onClick={this.change}>
-                    {this.$slots ? this.$slots : null}
-                    {/*{this.$slots.default ? this.$slots.default()[0] : null}*/}
-                    {/*<BreadcrumbItem  class="m-breadcrumb-item--trigger">...</BreadcrumbItem>*/}
-                    {/*{this.$slots.default ? this.$slots.default()[this.itemNum] : null}*/}
+                <ul>
+                    <li {...this.itemProps}>
+                         <span
+                             class="m-breadcrumb-item-link">首页</span>
+                        <span class="m-breadcrumb-item__separator"
+                              aria-hidden="true">{this.$props.separator}
+                    </span>
+                    </li>
+                    <li {...this.itemProps}>
+                         <span
+                             class="m-breadcrumb-item-link">首页</span>
+                        <span class="m-breadcrumb-item__separator"
+                              aria-hidden="true">{this.$props.separator}
+                    </span>
+                    </li>
                 </ul>
             </nav>
         )
@@ -58,6 +67,10 @@ export default defineComponent({
         // const contentDoc = ;
         // console.log(slots);
 
+        const itemProps: any = {
+            class: ["m-breadcrumb-item", props.url ? 'm-breadcrumb-item--clickable' : ''],
+        }
+
 
         provide('breadcrumbInjectionKey', {
             separatorRef: toRef(props, 'separator')
@@ -67,6 +80,7 @@ export default defineComponent({
         return {
             change,
             itemNum,
+            itemProps
         }
     },
 
