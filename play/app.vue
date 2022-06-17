@@ -2,45 +2,48 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-16 20:07:22
+ * @LastEditTime: 2022-06-17 10:11:05
 -->
 <template>
   <div class="ssssss">
     <div class="left">
-      <div id="base"></div>
-      <div id="取消背景"></div>
-      <div id="取消侧面的轨道"></div>
-      <div id="固定位置"></div>
-      <div id="滚动到"></div>
-      <div id="滚动到"></div>
-      <div id="anchor"></div>
-      <div id="anchorFun"></div>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <div style="height:500px"></div>
+      <div id="base">base</div>
+      <div id="取消背景">取消背景</div>
+      <div id="取消侧面的轨道">取消侧面的轨道</div>
+      <div id="固定位置">固定位置</div>
+      <div id="滚动到">滚动到</div>
+      <div id="滚动到">
+        滚动到
+        <div class="aaa" v-ellipsis>滚动到滚动到滚动到滚动到滚动到滚动到</div>
+      </div>
+      <div id="anchor">anchor</div>
+      <div id="anchorFun">anchorFun</div>
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <div style="height: 500px"></div>
     </div>
     <div class="right">
       <m-anchor :sections="sections" target=".left" width="200px"> </m-anchor>
@@ -53,10 +56,9 @@ import { defineComponent, reactive, toRefs } from "vue";
 
 export default defineComponent({
   setup() {
-    window.scroll = () =>{
+    window.scroll = () => {
       console.log(123);
-      
-    }
+    };
     const state = reactive({
       sections: [
         {
@@ -67,7 +69,10 @@ export default defineComponent({
 
         { label: "固定位置" },
         { label: "滚动到" },
-        { id: "anchor", label: "Anchor 属性Anchor 属性Anchor 属性Anchor 属性Anchor 属性" },
+        {
+          id: "anchor",
+          label: "Anchor 属性Anchor 属性Anchor 属性Anchor 属性Anchor 属性",
+        },
         { id: "anchorFun", label: "Anchor 方法" },
       ],
     });
@@ -77,28 +82,33 @@ export default defineComponent({
 </script>
 <style>
 html,
-body,#app {
+body,
+#app {
   height: 100%;
   width: 100%;
   margin: 0;
 }
-*{
+* {
   box-sizing: border-box;
+}
+.aaa {
+  width: 200px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 .ssssss {
   height: 100%;
   width: 100%;
   display: flex;
-  
 }
 .left {
   flex: 1;
   overflow: auto;
   margin-right: 20px;
 }
-.left div {
+.left > div {
   height: 200px;
-  
 }
 .left div:nth-of-type(even) {
   background-color: bisque;
