@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-17 11:02:18
+ * @LastEditTime: 2022-06-17 11:52:24
  */
 import { Directive } from "vue";
 import lodash from "lodash";
@@ -10,6 +10,7 @@ import { getMouseCoordinate } from "./tools";
 
 let EllipsisID: string = "EllipsisID";
 let isRemoveElement = true;
+let scrollNode: HTMLElement[] = [];
 export const vEllipsis: Directive = {
   mounted(el, binding) {
     if (el.scrollWidth > el.offsetWidth) {
@@ -21,8 +22,10 @@ export const vEllipsis: Directive = {
         Ellipsis.classList.add("ellipsis-title");
         Ellipsis.id = EllipsisID;
         const EllipsisWidth = el.scrollWidth > 500 ? 500 : el.scrollWidth;
+        // 设置元素位置
         setEllipsisPosX(e, EllipsisWidth, Ellipsis);
         setEllipsisPosY(e, EllipsisWidth, Ellipsis);
+        // 设置元素内容
         Ellipsis.innerHTML = binding.value?.title || el.innerHTML;
         if (binding.value?.enterable == undefined || binding.value?.enterable) {
           Ellipsis.addEventListener("mouseover", () => {
@@ -32,6 +35,9 @@ export const vEllipsis: Directive = {
             Ellipsis.remove();
           });
         }
+        scrollNode = [];
+        // 滚动时清除元素
+        bindScrollEvent(el);
         document.querySelector("body")?.append(Ellipsis);
       };
       const EllipsisOutFun = (e: MouseEvent) => {
@@ -45,7 +51,28 @@ export const vEllipsis: Directive = {
     }
   },
 };
-
+// 当滚动事件触发后移除元素
+function onScrollEvent() {
+  let box = document.querySelector("#" + EllipsisID);
+  box?.remove();
+  unbindScrollEvent();
+}
+// 获取绑定元素的父级元素的滚动事件
+function bindScrollEvent(e: HTMLElement) {
+  if (scrollNode.length) return;
+  let node = e;
+  while (node.parentElement) {
+    node = node.parentElement;
+    node.addEventListener("scroll", onScrollEvent);
+    scrollNode.push(node);
+  }
+}
+function unbindScrollEvent() {
+  for (const node of scrollNode) {
+    node.removeEventListener("scroll", onScrollEvent);
+  }
+  scrollNode = [];
+}
 function setEllipsisPosX(
   e: MouseEvent,
   EllipsisWidth: number,
