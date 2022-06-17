@@ -5,23 +5,71 @@
  * @fileName: Breadcrumb
  */
 
-import {defineComponent, h, ref, PropType, computed, inject, provide} from 'vue';
-import {BreadcrumbProps, BreadcrumbAttrs} from "./BreadcrumbProps"
+import {defineComponent, h, onMounted, provide, ref, renderSlot, toRef} from 'vue';
+
+
+const breadcrumbProps = {
+    separator: {
+        type: String,
+        default: '>'
+    },
+    numberEllipsis: {
+        type: Number,
+        default: 5
+    }
+};
 
 export default defineComponent({
     name: "Breadcrumb",
-    props: BreadcrumbProps,
-    emits: ['click'],
-    setup(props, {slots, attrs, emit}) {
-        provide('breadcrumbProps', props)
-        return () => {
-            return (
-                <div class="m-breadcrumb" aria-labm="Breadcrumb" role="navigation">
-                    {slots.default ? slots.default() : null}
-                </div>
-            )
+    props: breadcrumbProps,
+    emits: ['change'],
+    render() {
+        return (
+            <nav class="m-breadcrumb" aria-labm="Breadcrumb">
+                 <ul onClick={this.change}>
+                    {this.$slots ? this.$slots : null}
+                    {/*{this.$slots.default ? this.$slots.default()[0] : null}*/}
+                    {/*<BreadcrumbItem  class="m-breadcrumb-item--trigger">...</BreadcrumbItem>*/}
+                    {/*{this.$slots.default ? this.$slots.default()[this.itemNum] : null}*/}
+                </ul>
+            </nav>
+        )
+    },
+    setup(props: any, ctx: any) {
+
+
+        const itemNum = 6;
+
+        console.log(ctx);
+
+
+        const change = (e: any) => {
+
+            const vn = e?.target?.parentElement;
+
+            const url = vn?.getAttribute('url');
+
+            if (vn && url) {
+                ctx.emit('change', url);
+            }
         }
-    }
+
+
+        // const contentDoc = ;
+        // console.log(slots);
+
+
+        provide('breadcrumbInjectionKey', {
+            separatorRef: toRef(props, 'separator')
+        });
+
+
+        return {
+            change,
+            itemNum,
+        }
+    },
+
 })
 
 

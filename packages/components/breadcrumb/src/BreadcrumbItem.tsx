@@ -6,45 +6,44 @@
  */
 
 import {defineComponent, h, ref, PropType, computed, inject} from 'vue';
-import {BreadcrumbProps, BreadcrumbAttrs, BreadcrumbItemProps} from "./BreadcrumbProps"
-import router from "vue-router";
 import Icon from "../../icon";
+
+const breadcrumbItemProps = {
+    url: {
+        type: String,
+        default: ''
+    },
+};
+
 
 export default defineComponent({
     name: "BreadcrumbItem",
     emits: ['click'],
-    props: BreadcrumbItemProps,
-    setup(props, {slots, attrs, emit}) {
-        const breadcrumbProps = inject<any>('breadcrumbProps');
+    props: breadcrumbItemProps,
+    setup(props: any) {
 
-        console.log(breadcrumbProps.separator);
+        const breadcrumbInjectionKey = inject<any>('breadcrumbInjectionKey');
 
-        const itemProps = {
-            class: ["m-breadcrumb__item"],
-            onclick: () => {
-                if (!props.to) return;
-                console.log(props.to);
-            },
+        const itemProps: any = {
+            class: ["m-breadcrumb-item", props.url ? 'm-breadcrumb-item--clickable' : ''],
         }
 
-        const innerProps = {
-            class: ["m-breadcrumb__inner", props.to ? "is-link" : "",],
-            role: "link",
-        };
+        if (props.url) itemProps.url = props.url;
 
-
-        return () => {
-            return (
-                <div {...itemProps}>
-                        <span {...innerProps} >
-                            {slots.default ? slots.default() : null}
-                        </span>
-                    <span class="m-breadcrumb__separator">
-                        {breadcrumbProps.separator ? breadcrumbProps.separator : <Icon type={breadcrumbProps.separatorIcon}/>}
+        return {
+            itemProps,
+            breadcrumbInjectionKey
+        }
+    },
+    render() {
+        return (
+            <li {...this.itemProps}>
+                <span class="m-breadcrumb-item-link">{this.$slots.default ? this.$slots.default() : null}</span>
+                <span class="m-breadcrumb-item__separator"
+                      aria-hidden="true">{this.breadcrumbInjectionKey.separatorRef.value}
                     </span>
-                </div>
-            )
-        }
+            </li>
+        )
     }
 })
 
