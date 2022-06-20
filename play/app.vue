@@ -2,12 +2,15 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-17 10:11:05
+ * @LastEditTime: 2022-06-20 11:00:03
 -->
 <template>
   <div class="ssssss">
     <div class="left">
-      <div id="base">base</div>
+      <div id="base">
+        base
+        <m-popover>123123</m-popover>
+      </div>
       <div id="取消背景">取消背景</div>
       <div id="取消侧面的轨道">取消侧面的轨道</div>
       <div id="固定位置">固定位置</div>

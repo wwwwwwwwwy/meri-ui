@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-17 14:27:28
+ * @LastEditTime: 2022-06-20 09:48:47
  */
 import { Directive } from "vue";
 import lodash from "lodash";
@@ -15,6 +15,7 @@ export const vEllipsis: Directive = {
   mounted(el, binding) {
     if (el.scrollWidth > el.offsetWidth) {
       const EllipsisOverFun = (e: MouseEvent) => {
+        isRemoveElement = true;
         if (document.querySelector("#" + EllipsisID)) {
           document.querySelector("#" + EllipsisID)?.remove();
         }
@@ -42,6 +43,7 @@ export const vEllipsis: Directive = {
       };
       const EllipsisOutFun = (e: MouseEvent) => {
         let box = document.querySelector("#" + EllipsisID);
+        
         if (isRemoveElement) {
           box?.remove();
         }
