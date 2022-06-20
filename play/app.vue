@@ -2,14 +2,17 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-20 11:00:03
+ * @LastEditTime: 2022-06-20 11:33:32
 -->
 <template>
   <div class="ssssss">
     <div class="left">
       <div id="base">
         base
-        <m-popover>123123</m-popover>
+        <m-popover>
+          
+          <template #trigger>12312</template>
+        </m-popover>
       </div>
       <div id="取消背景">取消背景</div>
       <div id="取消侧面的轨道">取消侧面的轨道</div>
@@ -113,7 +116,7 @@ body,
 .left > div {
   height: 200px;
 }
-.left div:nth-of-type(even) {
+.left > div:nth-of-type(even) {
   background-color: bisque;
 }
 .right {
