@@ -1,20 +1,31 @@
 <template>
-  <m-breadcrumb separator=">" @change="change">
-<!--    <m-breadcrumb-item url="/a">四川省</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item url="/b">成都市</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item url="/c">高新区</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item url="/d">太平洋</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item url="/f">太平洋</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item url="/f">太平洋</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item url="/f">太平洋</m-breadcrumb-item>-->
-<!--    <m-breadcrumb-item>太平洋</m-breadcrumb-item>-->
-  </m-breadcrumb>
+  <m-breadcrumb @change="change" :data="data"/>
 </template>
 
 <script lang="ts" setup>
+import {reactive} from "vue";
 
-const change = (url: string) => {
-  console.log(url, 1);
+const data = reactive([
+  {
+    name: "全部",
+    url: "/"
+  },
+  {
+    name: "强电专业",
+    url: "/"
+  },
+  {
+    name: "变配电系统",
+    url: "/"
+  },
+  {
+    name: "配电箱",
+  }
+]);
+
+
+const change = (item: object, i: number) => {
+  console.log(item, i);
 }
 
 </script>
