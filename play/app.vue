@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-20 11:33:32
+ * @LastEditTime: 2022-06-20 18:11:55
 -->
 <template>
   <div class="ssssss">
@@ -11,7 +11,7 @@
         base
         <m-popover>
           
-          <template #trigger>12312</template>
+          <template #trigger><m-tag color="#078372"> 自动计算背景色 </m-tag></template>
         </m-popover>
       </div>
       <div id="取消背景">取消背景</div>

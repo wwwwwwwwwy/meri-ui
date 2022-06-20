@@ -8,4 +8,5 @@ export const commonProps = {
     type: String as PropType<"hover" | "click" | "manual">,
     default: "hover",
   },
+  disabled: Boolean,
 };
