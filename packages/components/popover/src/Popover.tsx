@@ -1,10 +1,22 @@
 /*
  * @Author: Devin
+ * @Date: 2022-06-20 17:58:43
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-06-22 14:18:57
+ */
+/*
+ * @Author: Devin
  * @Date: 2022-06-20 11:20:15
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-20 18:18:47
+ * @LastEditTime: 2022-06-22 14:13:51
  */
-import { defineComponent, h, onMounted, Ref, ref } from "vue";
+import { useEventListener } from "@vueuse/core";
+import {
+  defineComponent,
+  h,
+  onMounted,
+  ref,
+} from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import { commonProps } from "./props";
 
@@ -19,19 +31,35 @@ export default defineComponent({
       if (props.disabled) return true;
       return false;
     };
+
     const getPopoverShow = (): boolean => {
       if (getPopoverDisabled()) return false;
       return popoverShow.value;
     };
+    
     onMounted(() => {
-      console.log(TriggerRef.value.children);
-
-      if (props.trigger === "click" && !getPopoverDisabled()) {
+      const trigger = TriggerRef.value.children[0];
+      if (!getPopoverDisabled()) {
+        if (props.trigger === "click") {
+          useEventListener(trigger, "click", handleClick);
+        } else if (props.trigger === "hover") {
+          useEventListener(trigger, "mouseenter", handleMouseEnter);
+          useEventListener(trigger, "mouseleave", handleMouseLeave);
+        }
       }
     });
+    function handleMouseEnter(e: MouseEvent) {
+      console.log('handleMouseEnter');
+    }
+    function handleMouseLeave(e: MouseEvent) {
+      console.log('handleMouseLeave');
+    }
+    const handleClick = (e: MouseEvent) => {
+      console.log(e);
+    };
     return {
       TriggerRef,
-      popoverShow
+      popoverShow,
     };
   },
   render() {

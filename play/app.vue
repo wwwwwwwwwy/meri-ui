@@ -2,21 +2,26 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-20 18:11:55
+ * @LastEditTime: 2022-06-22 11:33:57
 -->
 <template>
   <div class="ssssss">
     <div class="left">
       <div id="base">
         base
-        <m-popover>
-          
-          <template #trigger><m-tag color="#078372"> 自动计算背景色 </m-tag></template>
-        </m-popover>
+        
       </div>
       <div id="取消背景">取消背景</div>
       <div id="取消侧面的轨道">取消侧面的轨道</div>
-      <div id="固定位置">固定位置</div>
+      <div id="固定位置" style="padding-left: 200px;">固定位置
+        <m-popover trigger="click">
+          <template #trigger><m-tag color="#078372" @click="handleClick"> 自动计算背景色 </m-tag></template>
+        </m-popover>
+        <br>
+        <m-popover>
+          <template #trigger><m-tag color="#000000" @click="handleClick"> 自动计算背景色 </m-tag></template>
+        </m-popover>
+      </div>
       <div id="滚动到">滚动到</div>
       <div id="滚动到">
         滚动到
@@ -82,7 +87,11 @@ export default defineComponent({
         { id: "anchorFun", label: "Anchor 方法" },
       ],
     });
-    return { ...toRefs(state) };
+    const handleClick = () =>{
+      console.log(123);
+      
+    }
+    return { ...toRefs(state) ,handleClick};
   },
 });
 </script>
