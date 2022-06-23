@@ -6,7 +6,7 @@
 	display: inline-flex;
 	justify-content: center;
 	align-items: center;
-
+	user-select: none;
 	// 清理按钮样式
 	margin: 0;
 	padding: 0;
@@ -19,7 +19,10 @@
 	cursor: pointer;
 	box-sizing: border-box;
 	position: relative;
-
+	&[disabled~='true'] {
+		background-color: #eff0f1;
+		cursor: not-allowed;
+	}
 	.icon {
 		position: absolute;
 		top: 0;
@@ -32,6 +35,9 @@
 		align-items: center;
 		transition: transform 0.2s;
 		color: var(--gray-500);
+	}
+	.placeholder {
+		color: #c3c7cb;
 	}
 	.rotate {
 		transform: rotate(-180deg);
@@ -48,36 +54,26 @@
 		min-height: 30px;
 		outline: none;
 
-		.g-hover( {
-                border: 1px solid var(--blue-400);
-            }
-
-        );
-
-		.g-active( {
-                border: 1px solid var(--blue-600);
-            }
-
-        );
-	}
-
-	.inner-select-small {
-		& .m-select-menu {
+		&:hover {
+			border: 1px solid var(--blue-400);
+		}
+		&-prefix {
+			font-size: 14px;
+			font-weight: 400;
+			color: #646c73;
+			// padding-right: 5px;
+		}
+		&[size='small'] {
 			width: 96px;
 		}
-	}
-	.inner-select-large {
-		& .m-select-menu {
+		&[size='large'] {
 			width: 680px;
 		}
+		&[active='true'] {
+			border: 1px solid var(--blue-600);
+		}
 	}
-	// * {
-	//     pointer-events: none;
-	// }
 
-	// .test {
-	//     cursor: pointer;
-	// }
 	&-menu {
 		box-sizing: border-box;
 		padding: 8px 0;
@@ -86,6 +82,12 @@
 		background-color: #fff;
 		box-shadow: 0px 2px 10px rgba(31, 36, 41, 0.1);
 		border-radius: 4px;
+		&[size='small'] {
+			width: 96px;
+		}
+		&[size='large'] {
+			width: 680px;
+		}
 		&-item {
 			box-sizing: border-box;
 			display: flex;
@@ -98,8 +100,9 @@
 				background: #f8f9fa;
 				cursor: pointer;
 			}
-			.active {
+			&[checked='true'] {
 				background: #e0f2ff;
+				color: #0091ff;
 			}
 		}
 	}
@@ -107,4 +110,26 @@
 	&:after {
 		border: none;
 	}
+}
+
+.zoom-in-top-enter-active,
+.zoom-in-top-leave-active {
+	transition-property: transform, opacity;
+	transition-timing-function: cubic-bezier(0, 0, 0.25, 1);
+	transition-duration: 0.2s;
+}
+.zoom-in-top-leave-active {
+	transition-timing-function: cubic-bezier(0.5, 0, 1, 1);
+}
+.zoom-in-top-enter-to,
+.zoom-in-top-leave-from {
+	opacity: 1;
+	transform: scaleY(1);
+	transform-origin: center top;
+}
+.zoom-in-top-enter-from,
+.zoom-in-top-leave-to {
+	opacity: 0;
+	transform: scaleY(0);
+	transform-origin: center top;
 }

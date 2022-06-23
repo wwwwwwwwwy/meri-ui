@@ -4,6 +4,11 @@ import { Disabled, Item } from '../../utils/types'
 
 // 下拉框的属性
 export const selectProps = {
+	// 当前下拉框的值
+	modelValue: {
+		type: [String, Array] as PropType<string | string[]>,
+		default: ''
+	},
 	// 禁用
 	disabled: {
 		type: Boolean as PropType<Disabled>,
@@ -14,6 +19,12 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	// 支持清楚
+	size: {
+		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
+		default: 'medium'
+	},
+
 	// 是否在选中项后清空搜索框，只在 mode 为 multiple 或 tags 时有效。
 	autoClearSearchValue: {
 		type: Boolean as PropType<boolean>,
@@ -34,11 +45,13 @@ export const selectProps = {
 	},
 	// 	设置 Select 的模式为多选或标签
 	mode: {
-		type: String as PropType<'default' | 'multiple' | 'tags' | 'combobox'>
+		type: String as PropType<'default' | 'multiple' | 'tags' | 'combobox'>,
+		default: 'default'
 	},
 	// placeholder
 	placeholder: {
-		type: String as PropType<string>
+		type: String as PropType<string>,
+		default: '请选择'
 	},
 	// 可搜索
 	showSearch: {
@@ -50,11 +63,7 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
-	// 当前下拉框的值
-	moduleValue: {
-		type: Object as PropType<string[] | string>,
-		default: ''
-	},
+
 	// 下拉选项值
 	options: {
 		type: Array as PropType<Item[]>,
@@ -77,6 +86,8 @@ export const selectProps = {
 
 // 下拉框的插槽
 export const selectSlots = [
+	// 自定义前置标题
+	'prefix',
 	// 自定义下拉框内容
 	'dropdownRender',
 	// 当下拉列表为空时显示的内容
@@ -91,6 +102,7 @@ export const selectSlots = [
 
 // 下拉框触发的事件
 export const selectEmits = [
+	'update:modelValue',
 	'blur', //	失去焦点的时回调
 	'change', //	选中 option，或 input 的 value 变化（combobox 模式下）时，调用此函数	function (value, option: Option/ Array<Option>)
 	'deselect', //	取消选中时调用，参数为选中项的 value(或 key) 值，仅在 multiple 或 tags 模式下生效	function (value，option: Option)

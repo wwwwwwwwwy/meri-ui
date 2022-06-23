@@ -8,9 +8,9 @@ import { Flow } from './types'
  * @param flow 当前的弹窗朝向
  * @param padding 当前弹窗的边距
  */
-export const popupParentVarsStyle = (target: Ref<HTMLElement>) => {
+export const popupParentVarsStyle = (target: Ref<HTMLElement>, topOffset: number = 0) => {
 	console.log('tareget===>', target)
-	return popupParentVarsStyleByElementBounding(useElementBounding(target.value))
+	return popupParentVarsStyleByElementBounding(useElementBounding(target.value), undefined, undefined, topOffset)
 }
 
 export const popupParentVarsStyleByElement = (target: HTMLElement, padding = 4) => {
@@ -105,7 +105,8 @@ export const popupParentVarsStyleByElementBounding = (
 		y: Ref<number>
 	},
 	align: undefined | Flow = undefined,
-	padding = 4
+	padding = 4,
+	topOffset = 0
 ) => {
 	// 获取当前对象的宽高
 	const { width, height, left, right, top, bottom, x, y } = target
@@ -136,25 +137,25 @@ export const popupParentVarsStyleByElementBounding = (
 		// 获取其对应的定位和边距
 		switch (align || flow) {
 			case Flow.topLeft:
-				cssStyleVars.top = `${y.value}px`
+				cssStyleVars.top = `${y.value + topOffset}px`
 				cssStyleVars.left = `${right.value}px`
 				cssStyleVars.transform = 'translate(-100%,-100%)'
 				cssStyleVars.paddingBottom = `${padding}px`
 				break
 			case Flow.topRight:
-				cssStyleVars.top = `${y.value}px`
+				cssStyleVars.top = `${y.value + topOffset}px`
 				cssStyleVars.left = `${left.value}px`
 				cssStyleVars.transform = 'translate(0,-100%)'
 				cssStyleVars.paddingBottom = `${padding}px`
 				break
 			case Flow.bottomLeft:
-				cssStyleVars.top = `${height.value + y.value}px`
+				cssStyleVars.top = `${height.value + y.value + topOffset}px`
 				cssStyleVars.left = `${right.value}px`
 				cssStyleVars.transform = 'translate(-100%,0)'
 				cssStyleVars.paddingTop = `${padding}px`
 				break
 			case Flow.bottomRight:
-				cssStyleVars.top = `${height.value + y.value}px`
+				cssStyleVars.top = `${height.value + y.value + topOffset}px`
 				cssStyleVars.left = `${left.value}px`
 				cssStyleVars.paddingTop = `${padding}px`
 			default:

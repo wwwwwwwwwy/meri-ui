@@ -8,14 +8,19 @@ import {
 	StyleValue,
 	Teleport,
 	watchEffect,
-	reactive
+	reactive,
+	Transition,
+	toRaw,
+	nextTick
 } from 'vue'
 import { Flow, Item } from '../../utils/types'
 import Popup from '../../popup/src/Popup'
 import _, { divide, flow } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
-import { templateRef, useElementBounding } from '@vueuse/core'
-import { popupParentVarsStyle } from '../../utils/popup'
+import { templateRef, onClickOutside } from '@vueuse/core'
+import { usePopupStyle } from './usePopupStyle'
+import modelVue from '../../checkbox/test/model.vue'
+import iconClear from '../assets/clear.svg'
 
 const Select = defineComponent({
 	components: {
@@ -39,32 +44,54 @@ const Select = defineComponent({
 
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
+		const selfValue = ref('')
+		const isActive = ref(false)
 
 		console.log('props.', props.open)
 
 		const open = computed(() => (props.open === void 0 ? selfOpen.value : props.open))
-
-		const windowStyle = reactive<CSSProperties>({})
 
 		const onClick = (event: Event) => {
 			if (props.disabled) {
 				event.preventDefault()
 				return
 			}
+			isActive.value = true
 			// windowStyle.value = popupParentVarsStyle(target)
 			selfOpen.value = !selfOpen.value
-			console.log('click', selfOpen.value, open.value)
+			// console.log('click', selfOpen.value, open.value)
 			// showPop.value = true
 			// emit('click', event)
 		}
 
-		const getIsCurrentItem = (el: Item): boolean => {
-			return props.moduleValue === el.id
+		const getIsCheck = (el: Item): boolean => {
+			if (typeof props.modelValue === 'string') {
+				return props.modelValue === el.id
+			}
+			if (Array.isArray(props.modelValue)) {
+				return props.modelValue.includes(el.id)
+			}
+			return false
 		}
 
-		onMounted(() => {
-			Object.assign(windowStyle, popupParentVarsStyle(target))
+		const handleClickItem = (el: Item): void => {
+			if (props.mode === 'default') {
+				selfOpen.value = false
+			}
+			selfValue.value = el.name
+			emit('update:modelValue', el.id)
+		}
+
+		const handleClear = (event: MouseEvent) => {
+			event.stopPropagation()
+			selfValue.value = ''
+		}
+
+		onClickOutside(target, event => {
+			selfOpen.value = false
+			isActive.value = false
 		})
+		const { windowStyle } = usePopupStyle(target, 20)
 
 		return () => {
 			// 获取按钮是Icon 合适对应得Select
@@ -81,29 +108,51 @@ const Select = defineComponent({
 
 			// 当前显示选中的内容
 			const input = props.showSearch ? (
-				<input class="inner-select" type="text" value={props.moduleValue} />
+				<input
+					class="inner-select"
+					size={props.size}
+					active={isActive.value}
+					type="text"
+					value={selfValue.value}
+				/>
 			) : (
-				<div class="inner-select">{props.moduleValue}</div>
+				<div class="inner-select" size={props.size} active={isActive.value}>
+					{slots.prefix ? <span class="inner-select-prefix">{slots.prefix?.()}</span> : null}
+					{selfValue.value ? selfValue.value : <span class="placeholder">{props.placeholder}</span>}
+				</div>
 			)
 			// 下拉图标
 			const icon = <span class={['icon', 'IconUp', open.value ? 'rotate' : '']}></span>
+			const clearIcon = (
+				<span
+					class="icon"
+					onClick={(e: MouseEvent) => {
+						handleClear(e)
+					}}
+				>
+					<img src={iconClear}></img>
+				</span>
+			)
 			// 下拉弹窗
-
-			// const windowStyle = popupParentVarsStyle(refTarget)
-			// const windowStyle: CSSProperties = {
-			// 	position: 'fixed',
-			// 	'z-index': 1,
-			// 	top: '10px',
-			// 	left: '10px',
-			// 	paddingTop: '10px'
-			// }
 			const window = (
 				<Teleport to="body">
-					<div class="m-select-menu" style={windowStyle}>
-						{props.options.map(el => (
-							<span class={['m-select-menu-item', getIsCurrentItem(el)]}>{el.name}</span>
-						))}
-					</div>
+					<Transition name="zoom-in-top">
+						{open.value ? (
+							<div class="m-select-menu" size={props.size} style={toRaw(windowStyle.value)}>
+								{props.options.map(el => (
+									<span
+										class={['m-select-menu-item']}
+										checked={getIsCheck(el)}
+										onClick={() => {
+											handleClickItem(el)
+										}}
+									>
+										{el.name}
+									</span>
+								))}
+							</div>
+						) : null}
+					</Transition>
 				</Teleport>
 			)
 
@@ -111,8 +160,8 @@ const Select = defineComponent({
 			return (
 				<div {...selectProps} ref="target">
 					{input}
-					{icon}
-					{open.value ? window : null}
+					{selfValue.value && props.allowClear ? clearIcon : icon}
+					{window}
 				</div>
 			)
 		}
