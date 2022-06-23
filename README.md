@@ -126,14 +126,14 @@ mkdir packages/components/breadcrumb/src
 touch packages/components/breadcrumb/index.ts
 touch packages/components/breadcrumb/styles/index.less
 touch packages/components/breadcrumb/index.md
-touch packages/components/breadcrumb/src/Breadcrumb.tsx
+touch packages/components/breadcrumb/src/Notification.tsx
 touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 ```
 
 
 1. 组件内容
 
-packages/components/breadcrumb/src/Breadcrumb.tsx
+packages/components/breadcrumb/src/Notification.tsx
    
 ```vue
 import { defineComponent, h, ref, PropType, computed } from 'vue';
