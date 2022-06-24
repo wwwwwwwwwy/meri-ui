@@ -8,14 +8,8 @@ import {reactive} from "vue";
 
 
 const an = (item: object, i: number) => {
-  notification.info({
-    title: "信息",
-    message: "信息提示",
-    duration: 0,
-    onClose: () => {
-      console.log(1);
-    }
-  })
+
+  notification.info()
 }
 
 </script>
