@@ -10,16 +10,14 @@ import {defineComponent, h, ref} from 'vue';
 const notificationProps = {};
 
 
-export default defineComponent({
+const defNotification = defineComponent({
     name: "Notification",
     props: notificationProps,
     render() {
         return (
-            <teleport to="body">
-                <div class="m-notification" role="alert">
+            <div class="m-notification" role="alert">
 
-                </div>
-            </teleport>
+            </div>
         )
     },
     setup(props: any, {emit}) {
@@ -29,3 +27,28 @@ export default defineComponent({
 })
 
 
+interface NotificationInterface {
+    success(title: string): void;
+
+    info(title: string): void;
+
+    error(title: string): void;
+}
+
+
+class Notification implements NotificationInterface {
+    error(title: string): void {
+    }
+
+    success(title: string): void {
+    }
+
+    info(title: string): void {
+        console.log(11);
+    }
+}
+
+
+export const $Notification = new Notification();
+
+export default $Notification;

@@ -1,32 +1,21 @@
 <template>
-  <m-notification/>
-  <m-button> 信息</m-button>
+  <m-button @click="an"> 信息</m-button>
 </template>
 
 <script lang="ts" setup>
+import notification from "../index";
 import {reactive} from "vue";
 
-const data = reactive([
-  {
-    name: "全部",
-    url: "/"
-  },
-  {
-    name: "强电专业",
-    url: "/"
-  },
-  {
-    name: "变配电系统",
-    url: "/"
-  },
-  {
-    name: "配电箱",
-  }
-]);
 
-
-const change = (item: object, i: number) => {
-  console.log(item, i);
+const an = (item: object, i: number) => {
+  notification.info({
+    title: "信息",
+    message: "信息提示",
+    duration: 0,
+    onClose: () => {
+      console.log(1);
+    }
+  })
 }
 
 </script>
