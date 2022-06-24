@@ -2,10 +2,11 @@
  * @Author: Devin
  * @Date: 2022-06-20 11:20:15
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-24 11:36:07
+ * @LastEditTime: 2022-06-24 18:20:47
  */
 import { useEventListener } from "@vueuse/core";
 import {
+  computed,
   defineComponent,
   h,
   onMounted,
@@ -30,9 +31,12 @@ export default defineComponent({
       if (getPopoverDisabled()) return false;
       return popoverShow.value;
     };
+    slots.trigger?.()?.[0]
+    // 获取trigger插槽元素的宽度
     
     onMounted(() => {
       const trigger = TriggerRef.value.children[0];
+      console.log(TriggerRef.value.children);
       if (!getPopoverDisabled()) {
         if (props.trigger === "click") {
           useEventListener(trigger, "click", handleClick);
@@ -51,6 +55,11 @@ export default defineComponent({
     const handleClick = (e: MouseEvent) => {
       console.log(e);
     };
+    const cssVars = computed(()=>{
+      return {
+        
+      }
+    })
     return {
       TriggerRef,
       popoverShow,
@@ -58,7 +67,8 @@ export default defineComponent({
   },
   render() {
     return (
-      <div>
+      // <section class="m-popover" style={{}}>
+      <template>
         <div class="m-popover-content">
           {resolveWrappedSlot(this.$slots.content, (children) => children) ||
             this.$props.content}
@@ -66,7 +76,8 @@ export default defineComponent({
         <div class="m-popover-trigger" ref="TriggerRef">
           {resolveWrappedSlot(this.$slots.trigger, (children) => children)}
         </div>
-      </div>
+      </template>
+      // </section>
     );
   },
 });

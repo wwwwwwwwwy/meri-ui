@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-22 11:33:57
+ * @LastEditTime: 2022-06-24 17:28:38
 -->
 <template>
   <div class="ssssss">
@@ -15,11 +15,17 @@
       <div id="取消侧面的轨道">取消侧面的轨道</div>
       <div id="固定位置" style="padding-left: 200px;">固定位置
         <m-popover trigger="click">
+          <template #content>123123</template>
           <template #trigger><m-tag color="#078372" @click="handleClick"> 自动计算背景色 </m-tag></template>
         </m-popover>
         <br>
         <m-popover>
+          <template #content>123123</template>
           <template #trigger><m-tag color="#000000" @click="handleClick"> 自动计算背景色 </m-tag></template>
+        </m-popover>
+        <m-popover>
+          <template #content>123123</template>
+          <template #trigger>222222</template>
         </m-popover>
       </div>
       <div id="滚动到">滚动到</div>
