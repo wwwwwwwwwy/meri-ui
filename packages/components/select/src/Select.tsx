@@ -8,9 +8,9 @@ import {
 	StyleValue,
 	Teleport,
 	watchEffect,
-	reactive,
 	Transition,
 	toRaw,
+	reactive,
 	nextTick
 } from 'vue'
 import { Flow, Item } from '../../utils/types'
@@ -91,7 +91,8 @@ const Select = defineComponent({
 			selfOpen.value = false
 			isActive.value = false
 		})
-		const { windowStyle } = usePopupStyle(target, 20)
+
+		const { windowStyle } = usePopupStyle(target, 10)
 
 		return () => {
 			// 获取按钮是Icon 合适对应得Select

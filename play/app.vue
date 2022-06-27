@@ -21,9 +21,10 @@
     <m-dropdown type="text" splitButton="true" :width="200" :items="list" @itemClick="clickItem"
       >text + splitButton
     </m-dropdown> -->
+		<m-button @click="toggleShow">切换</m-button>
+		<div v-if="isShow" style="width: 100px; height: 100px; background: #000"></div>
 		<m-select
 			v-model="selectValue"
-			size="small"
 			:options="list"
 			style="margin-top: 200px; margin-left: 50px"
 			allowClear
@@ -53,11 +54,20 @@ export default defineComponent({
 			}
 		])
 		const selectValue = ref()
+		const isShow = ref(false)
 		const clickItem = (...argu: any) => console.log(argu)
 
-		return { list, clickItem, selectValue }
+		const toggleShow = () => {
+			isShow.value = !isShow.value
+		}
+
+		return { list, clickItem, selectValue, toggleShow, isShow }
 	}
 })
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+.appmain {
+	padding: 50px 100px;
+}
+</style>
