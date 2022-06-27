@@ -1,3 +1,9 @@
+/*
+ * @Author: Devin
+ * @Date: 2022-06-20 17:58:43
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-06-27 20:44:12
+ */
 import { PropType } from "vue";
 
 export const commonProps = {
@@ -9,4 +15,13 @@ export const commonProps = {
     default: "hover",
   },
   disabled: Boolean,
+  showArrow: {
+    type: Boolean,
+    default: true,
+  },
+  placement: {
+    type: String,
+    default: "top",
+  },
+  width: String,
 };
