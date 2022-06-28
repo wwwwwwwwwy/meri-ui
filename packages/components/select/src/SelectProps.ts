@@ -9,6 +9,11 @@ export const selectProps = {
 		type: [String, Array] as PropType<string | string[]>,
 		default: ''
 	},
+	// 下拉选项值
+	options: {
+		type: Array as PropType<Item[]>,
+		default: []
+	},
 	// 禁用
 	disabled: {
 		type: Boolean as PropType<Disabled>,
@@ -19,7 +24,18 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
-	// 支持清楚
+	// 是否多选
+	multiple: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	// 	多选时候的显示模式
+	mode: {
+		type: String as PropType<'multiple' | 'tags'>,
+		default: 'multiple'
+	},
+
+	// 尺寸选择
 	size: {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
 		default: 'medium'
@@ -43,11 +59,7 @@ export const selectProps = {
 	maxTagTextLength: {
 		type: Number as PropType<number>
 	},
-	// 	设置 Select 的模式为多选或标签
-	mode: {
-		type: String as PropType<'default' | 'multiple' | 'tags' | 'combobox'>,
-		default: 'default'
-	},
+
 	// placeholder
 	placeholder: {
 		type: String as PropType<string>,
@@ -64,11 +76,6 @@ export const selectProps = {
 		default: false
 	},
 
-	// 下拉选项值
-	options: {
-		type: Array as PropType<Item[]>,
-		default: []
-	},
 	// 是否默认展开下拉菜单
 	defaultOpen: {
 		type: Boolean as PropType<boolean>

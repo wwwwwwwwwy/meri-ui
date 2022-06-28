@@ -25,6 +25,8 @@
 		<div v-if="isShow" style="width: 100px; height: 100px; background: #000"></div>
 		<m-select
 			v-model="selectValue"
+			multiple
+			mode="tags"
 			:options="list"
 			style="margin-top: 200px; margin-left: 50px"
 			allowClear
@@ -46,11 +48,24 @@ export default defineComponent({
 			},
 			{
 				id: '22222',
-				name: '选项2'
+				name: '选项2',
+				disabled: true
 			},
 			{
 				id: '33333',
 				name: '选项3'
+			},
+			{
+				id: '444',
+				name: '选项3卡机了水电费拉卡士大夫阿萨德交付斯蒂芬库里就啊'
+			},
+			{
+				id: '555',
+				name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰拉屎的看法'
+			},
+			{
+				id: '666',
+				name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
 			}
 		])
 		const selectValue = ref()
