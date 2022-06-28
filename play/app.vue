@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-27 20:45:36
+ * @LastEditTime: 2022-06-28 20:10:30
 -->
 <template>
   <div class="ssssss">
@@ -14,7 +14,7 @@
         固定位置
         <br />
         <br />
-        <m-popover trigger="click" width="286px">
+        <m-popover trigger="click">
           <template #content>
             <m-tag color="#078372" @click="handleClick">
               自动计算背景色12123123123123123 </m-tag
@@ -28,22 +28,40 @@
         </m-popover>
         <br />
         <br />
-        <m-popover>
-          <template #content>123123</template>
+        <m-popover trigger="click" placement="bottom">
+          <template #content>
+            <m-tag color="#078372" @click="handleClick">
+              自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372" @click="handleClick"> 自动计 </m-tag>
+          </template>
           <template #trigger
-            ><m-tag color="#000000" @click="handleClick">
-              自动计算背景色
+            ><m-tag color="#078372" @click="handleClick">
+              自动计算背景色12123123123123123
             </m-tag></template
           >
         </m-popover>
         <br />
         <br />
-        <m-popover>
-          <template #content>123123</template>
-          <template #trigger><div style="height: 30px">222222</div></template>
+        <m-popover trigger="click">
+          <template #content>
+            <m-tag color="#078372" @click="handleClick">
+              自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372" @click="handleClick"> 自动计 </m-tag>
+          </template>
+          <template #trigger
+            ><m-tag color="#078372" @click="handleClick">
+              自动计算背景色12123123123123123
+            </m-tag></template
+          >
         </m-popover>
       </div>
-      <div id="滚动到">滚动到</div>
+      <div id="滚动到" style="padding-left: 200px">
+        <m-dropdown2>
+          <m-tag color="#078372" @click="handleClick">
+            自动计算背景色12123123123123123
+          </m-tag>
+        </m-dropdown2>
+      </div>
       <div id="滚动到">
         滚动到
         <div class="aaa" v-ellipsis>滚动到滚动到滚动到滚动到滚动到滚动到</div>
@@ -109,7 +127,7 @@ export default defineComponent({
       ],
     });
     const handleClick = () => {
-      console.log(123);
+      console.log("asdasdasd");
     };
     return { ...toRefs(state), handleClick };
   },
