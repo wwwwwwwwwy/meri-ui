@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-28 15:21:11
+ * @LastEditTime: 2022-06-29 18:30:58
  */
 import { Directive } from "vue";
 import lodash from "lodash";
@@ -48,10 +48,15 @@ export const vEllipsis: Directive = {
           box?.remove();
         }
       };
-      el.addEventListener("mouseover", lodash.debounce(EllipsisOverFun, 300));
-      el.addEventListener("mouseout", lodash.debounce(EllipsisOutFun, 300));
+      el.addEventListener("mouseover", lodash.debounce(EllipsisOverFun, binding.value?.time || 300));
+      el.addEventListener("mouseout", lodash.debounce(EllipsisOutFun, binding.value?.time || 300));
+      
     }
   },
+  updated(){
+    console.log('updated');
+    
+  }
 };
 // 当滚动事件触发后移除元素
 function onScrollEvent() {

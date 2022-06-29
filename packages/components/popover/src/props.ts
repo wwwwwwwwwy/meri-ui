@@ -2,9 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-27 20:44:12
+ * @LastEditTime: 2022-06-29 18:34:03
  */
-import { PropType } from "vue";
+import { ExtractPropTypes, PropType } from "vue";
 
 export const commonProps = {
   content: {
@@ -24,4 +24,30 @@ export const commonProps = {
     default: "top",
   },
   width: String,
+  visible: {
+    type: Boolean,
+    default: null,
+  },
+  padding: {
+    type: String,
+    default: "8px 12px",
+  },
+  spaceArrow: {
+    type: Number,
+    default: 10,
+  },
+  radius: {
+    type: String,
+    default: "8px",
+  },
+  isAlignment: {
+    type: Boolean,
+    default: false,
+  },
+  displayDirective: {
+    type: String as PropType<"if" | "show">,
+    default: "show",
+  },
 };
+
+export type PopoverType = ExtractPropTypes<typeof commonProps>;

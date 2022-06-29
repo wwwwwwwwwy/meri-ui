@@ -1,10 +1,27 @@
-.m-dropdown2 {
-  button.m-dropdown2-content {
+.m-dropdown {
+  button.m-dropdown-content {
     border:none;
     cursor: pointer;
     background-color: inherit;
     &:hover{
       color: var(--blue-500);
+    }
+  }
+}
+
+.m-dropdown-menu {
+  padding: 8px 0;
+  .m-dropdown-item {
+    height: 40px;
+    width: 100%;
+    padding: 9px 12px;
+    cursor: pointer;
+    &:hover{
+      background-color: var(--gray-200);
+    }
+    &.is-active {
+      color: var(--blue-500);
+      background-color: rgba(0, 145, 255,0.2);
     }
   }
 }

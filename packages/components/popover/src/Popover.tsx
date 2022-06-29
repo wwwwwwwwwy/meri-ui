@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-28 20:06:08
+ * @LastEditTime: 2022-06-29 18:35:30
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, uniqueId } from "lodash";
@@ -17,6 +17,8 @@ import {
   CSSProperties,
   watch,
   Teleport,
+  ComputedRef,
+  nextTick,
 } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import { getRelativePosition } from "../../utils/tools";
@@ -26,8 +28,8 @@ import { PopPositionType, PosiType } from "./type";
 export default defineComponent({
   name: "Popover",
   props: commonProps,
-  setup(props, { slots }) {
-    console.log(slots.trigger?.());
+  emits: ["update:visible"],
+  setup(props, { slots, emit }) {
     // 获取trigger里面插槽的元素
     const TriggerRef = ref<any>();
     const wrapperRef = ref<any>();
@@ -63,14 +65,14 @@ export default defineComponent({
       // 获取trigger插槽元素的宽度
       triggerAttribute.value.width = trigger.value?.offsetWidth;
       triggerAttribute.value.height = trigger.value?.offsetHeight;
-
+      const triggterType = props.visible !== null ? "manual" : props.trigger;
       if (!getPopoverDisabled()) {
-        if (props.trigger === "click") {
+        if (triggterType === "click") {
           useEventListener(trigger.value, "click", handleClick);
           document.addEventListener("click", (e: any) => {
             popoverShow.value = false;
           });
-        } else if (props.trigger === "hover") {
+        } else if (triggterType === "hover") {
           trigger.value?.addEventListener(
             "mouseenter",
             debounce(handleMouseEnter, 300)
@@ -79,13 +81,19 @@ export default defineComponent({
             "mouseleave",
             debounce(handleMouseLeave, 300)
           );
+        } else if (triggterType === "manual") {
+          // document.addEventListener("click", (e: any) => {
+          //   emit("update:visible", false);
+          // });
         }
       }
     });
     function handleMouseEnter(e: MouseEvent) {
       if (!getPopoverShow()) {
-        update();
         popoverShow.value = true;
+        nextTick(() => {
+          update();
+        });
       }
     }
     function handleMouseLeave(e: MouseEvent) {
@@ -93,17 +101,23 @@ export default defineComponent({
         popoverShow.value = false;
       }
     }
-    const handleClick = (event: MouseEvent) => {
-      event.stopPropagation();
-      // if (!getPopoverShow()) {
-      update();
+    const handleClick = (event?: MouseEvent) => {
+      event?.stopPropagation();
+
       popoverShow.value = !popoverShow.value;
-      wrapperRef.value.addEventListener("click", (e: MouseEvent) => {
-        e.stopPropagation();
-      });
-      // }
+      if (popoverShow.value) {
+        nextTick(() => {
+          update();
+          wrapperRef.value.addEventListener("click", (e: MouseEvent) => {
+            e.stopPropagation();
+          });
+        });
+      }
     };
     const getPopoverPosition = () => {
+      if (props.isAlignment) {
+        style.value["min-width"] = triggerAttribute.value.width + "px";
+      }
       if (props.width) {
         style.value.width = props.width;
       } else {
@@ -125,11 +139,13 @@ export default defineComponent({
     const setTopPosition = ({ x, y }: PosiType) => {
       style.value["margin-bottom"] = "var(--m-space-arrow)";
       arrowStyle.value = {
-        transform:`translateX(${contentAttribute.value.width / 2 - 5}px) rotate(45deg)`,
+        transform: `translateX(${
+          contentAttribute.value.width / 2 - 5
+        }px) rotate(45deg)`,
         top: "-5px",
       };
       popoverPosition.value.top =
-        y - (contentAttribute.value.height + 10) + "px";
+        y - (contentAttribute.value.height + getArrowPx()) + "px";
       popoverPosition.value.left =
         x +
         (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) +
@@ -139,7 +155,9 @@ export default defineComponent({
     const setBottomPosition = ({ x, y }: PosiType) => {
       style.value["margin-top"] = "var(--m-space-arrow)";
       arrowStyle.value = {
-        transform:`translate(${contentAttribute.value.width / 2 - 5}px, -${contentAttribute.value.height + 10 - 7}px) rotate(45deg)`,
+        transform: `translate(${contentAttribute.value.width / 2 - 5}px, -${
+          contentAttribute.value.height + getArrowPx() - 7
+        }px) rotate(45deg)`,
         // top: `-${contentAttribute.value.height + 3}px`,
       };
       popoverPosition.value.left =
@@ -172,12 +190,23 @@ export default defineComponent({
     const update = () => {
       const content = wrapperRef.value;
       const display = content?.style.display;
-      content.style.display = "inline-block";
-      contentAttribute.value = {
-        width: content?.offsetWidth,
-        height: content?.offsetHeight,
-      };
-
+      content.style.display = "block";
+      if (props.isAlignment) {
+        contentAttribute.value = {
+          width:
+            content?.offsetWidth > triggerAttribute.value.width
+              ? content?.offsetWidth
+              : triggerAttribute.value.width < 92
+              ? 92
+              : triggerAttribute.value.width,
+          height: content?.offsetHeight,
+        };
+      } else {
+        contentAttribute.value = {
+          width: content?.offsetWidth,
+          height: content?.offsetHeight,
+        };
+      }
       content.style.display = display;
       getPopoverPosition();
       bindScrollEvent(trigger.value);
@@ -188,19 +217,29 @@ export default defineComponent({
         handleMouseLeave(e);
       }
     };
-    const cssVars = computed(() => {
+    const getArrowPx = () => {
+      return props.showArrow ? props.spaceArrow : 3;
+    };
+    const cssVars: any = computed(() => {
       const display = popoverShow.value ? "block" : "none";
       return {
         display,
         position: "fixed",
         "z-index": "2006",
-        "--m-padding": "8px 12px",
-        "--m-space-arrow": "10px",
-        "--m-radius": "8px",
+        "--m-padding": props.padding,
+        "--m-space-arrow": getArrowPx() + "px",
+        "--m-radius": props.radius,
+        "--m-popover-max-width": (props.isAlignment ? 320 : 420) + "px",
         ...style.value,
         ...popoverPosition.value,
       };
     });
+    watch(
+      () => props.visible,
+      () => {
+        handleClick();
+      }
+    );
     return {
       TriggerRef,
       cssVars,
@@ -217,8 +256,8 @@ export default defineComponent({
     };
   },
   render() {
-    return (
-      <div class="m-popover" data-id={this.markerID}>
+    const showWrapper = () => {
+      return (
         <Teleport to="body">
           <div
             class="m-popover-wrapper"
@@ -238,18 +277,29 @@ export default defineComponent({
                 (children) => children
               ) || this.$props.content}
             </div>
-            <div
-              class="m-popover-arrow-wrapper"
-              style={{ width: this.contentAttribute.width + "px" }}
-              data-id={this.markerID}
-            >
+            {this.showArrow ? (
               <div
-                class="m-popover-arrow"
-                style={this.arrowStyle as CSSProperties}
-              ></div>
-            </div>
+                class="m-popover-arrow-wrapper"
+                style={{ width: this.contentAttribute.width + "px" }}
+                data-id={this.markerID}
+              >
+                <div
+                  class="m-popover-arrow"
+                  style={this.arrowStyle as CSSProperties}
+                ></div>
+              </div>
+            ) : null}
           </div>
         </Teleport>
+      );
+    };
+    return (
+      <div class="m-popover" data-id={this.markerID}>
+        {this.displayDirective === "if"
+          ? this.popoverShow
+            ? showWrapper()
+            : null
+          : showWrapper()}
         <div class="m-popover-trigger" ref="TriggerRef" data-id={this.markerID}>
           {resolveWrappedSlot(this.$slots.trigger, (children) => children)}
         </div>

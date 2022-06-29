@@ -2,26 +2,25 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-28 20:10:30
+ * @LastEditTime: 2022-06-29 18:24:32
 -->
 <template>
   <div class="ssssss">
     <div class="left">
-      <div id="base">base</div>
+      <div id="base"><button @click="handleClick">11111</button></div>
       <div id="取消背景">取消背景</div>
       <div id="取消侧面的轨道">取消侧面的轨道</div>
       <div id="固定位置" style="padding-left: 200px">
         固定位置
         <br />
         <br />
-        <m-popover trigger="click">
+        <m-popover :show-arrow="false">
           <template #content>
-            <m-tag color="#078372" @click="handleClick">
-              自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372" @click="handleClick"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372"> 自动计 </m-tag>
           </template>
           <template #trigger
-            ><m-tag color="#078372" @click="handleClick">
+            ><m-tag color="#078372">
               自动计算背景色12123123123123123
             </m-tag></template
           >
@@ -30,36 +29,30 @@
         <br />
         <m-popover trigger="click" placement="bottom">
           <template #content>
-            <m-tag color="#078372" @click="handleClick">
-              自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372" @click="handleClick"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372"> 自动计 </m-tag>
           </template>
           <template #trigger
-            ><m-tag color="#078372" @click="handleClick">
+            ><m-tag color="#078372">
               自动计算背景色12123123123123123
             </m-tag></template
           >
         </m-popover>
         <br />
         <br />
-        <m-popover trigger="click">
+        <m-popover trigger="click" v-model:visible="visible">
           <template #content>
-            <m-tag color="#078372" @click="handleClick">
-              自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372" @click="handleClick"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372"> 自动计 </m-tag>
           </template>
           <template #trigger
-            ><m-tag color="#078372" @click="handleClick">
-              自动计算背景色12123123123123123
-            </m-tag></template
+            ><m-tag color="#078372"> 噢！我要自己手动！ </m-tag></template
           >
         </m-popover>
       </div>
       <div id="滚动到" style="padding-left: 200px">
-        <m-dropdown2>
-          <m-tag color="#078372" @click="handleClick">
-            自动计算背景色12123123123123123
-          </m-tag>
+        <m-dropdown2 :options="options" @select="select">
+          <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
         </m-dropdown2>
       </div>
       <div id="滚动到">
@@ -103,6 +96,7 @@
 
 <script lang="ts">
 import { defineComponent, reactive, toRefs } from "vue";
+import { DropdownOption } from "../packages/components/dropdown-2/src/type";
 
 export default defineComponent({
   setup() {
@@ -125,11 +119,40 @@ export default defineComponent({
         },
         { id: "anchorFun", label: "Anchor 方法" },
       ],
+      visible: false,
+      options: [
+        {
+          label: "滨海湾金沙，新加坡",
+          key: "marina bay sands",
+          disabled: true,
+        },
+        {
+          label: "布朗酒店，伦敦",
+          key: "brown's hotel, london",
+        },
+        {
+          label: "亚特兰蒂斯巴哈马，拿骚",
+          key: "atlantis nahamas, nassau",
+        },
+        {
+          label: "比佛利山庄酒店，洛杉矶",
+          key: "the beverly hills hotel, los angeles",
+        },
+      ],
     });
     const handleClick = () => {
-      console.log("asdasdasd");
+
+      state.visible = !state.visible;
     };
-    return { ...toRefs(state), handleClick };
+
+    return {
+      ...toRefs(state),
+      handleClick,
+      select: (data: string, obj: DropdownOption) => {
+        console.log(data);
+        console.log(obj);
+      },
+    };
   },
 });
 </script>
