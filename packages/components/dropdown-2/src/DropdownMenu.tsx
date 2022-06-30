@@ -10,6 +10,7 @@ export default defineComponent({
     onSelect: {
       type: Function,
     },
+    showDropdown: Boolean,
   },
   emits: ["select"],
   setup(props, { emit }) {
@@ -39,6 +40,7 @@ export default defineComponent({
               class={classItem}
               v-model:active={this.active}
               onSelect={this.onSelect}
+              showDropdown={this.showDropdown}
             ></DropdownItem>
           );
         })}

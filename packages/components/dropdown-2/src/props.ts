@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-28 18:14:56
+ * @LastEditTime: 2022-06-30 10:30:14
  */
 import { PropType } from "vue";
 
@@ -18,5 +18,9 @@ export default {
   },
   onSelect:{
     type:Function
-  }
+  },
+  beforeShow: Function,
+  show: Function,
+  beforeClose: Function,
+  close: Function,
 };

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-29 18:35:30
+ * @LastEditTime: 2022-06-30 17:52:39
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, uniqueId } from "lodash";
@@ -28,7 +28,7 @@ import { PopPositionType, PosiType } from "./type";
 export default defineComponent({
   name: "Popover",
   props: commonProps,
-  emits: ["update:visible"],
+  emits: ["update:visible", "show", "close"],
   setup(props, { slots, emit }) {
     // 获取trigger里面插槽的元素
     const TriggerRef = ref<any>();
@@ -88,26 +88,51 @@ export default defineComponent({
         }
       }
     });
+    function showPopover() {
+      update();
+      if (props.beforeShow) {
+        popoverShow.value = props.beforeShow();
+      } else {
+        popoverShow.value = true;
+      }
+      if (popoverShow.value) {
+        emit("show", popoverPosition.value);
+      }
+    }
+    function closePopover() {
+      if (props.beforeClose) {
+        popoverShow.value = !props.beforeClose();
+      } else {
+        popoverShow.value = false;
+      }
+      if (!popoverShow.value) {
+        emit("close");
+      }
+    }
     function handleMouseEnter(e: MouseEvent) {
       if (!getPopoverShow()) {
-        popoverShow.value = true;
+        showPopover();
         nextTick(() => {
-          update();
+          
         });
       }
     }
     function handleMouseLeave(e: MouseEvent) {
       if (getPopoverShow() && isRemoveElement.value) {
-        popoverShow.value = false;
+        closePopover();
       }
     }
     const handleClick = (event?: MouseEvent) => {
       event?.stopPropagation();
 
-      popoverShow.value = !popoverShow.value;
-      if (popoverShow.value) {
+      if (getPopoverShow()) {
+        closePopover();
+      } else {
+        showPopover();
+      }
+      if (getPopoverShow()) {
         nextTick(() => {
-          update();
+          
           wrapperRef.value.addEventListener("click", (e: MouseEvent) => {
             e.stopPropagation();
           });
@@ -120,6 +145,7 @@ export default defineComponent({
       }
       if (props.width) {
         style.value.width = props.width;
+        style.value["min-width"] = '';
       } else {
         style.value.width = "";
       }
@@ -168,7 +194,7 @@ export default defineComponent({
     };
     // 当滚动事件触发后移除元素
     function onScrollEvent() {
-      popoverShow.value = false;
+      closePopover();
       unbindScrollEvent();
     }
     // 获取绑定元素的父级元素的滚动事件

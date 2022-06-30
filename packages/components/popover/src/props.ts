@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-29 18:34:03
+ * @LastEditTime: 2022-06-30 10:23:27
  */
 import { ExtractPropTypes, PropType } from "vue";
 
@@ -48,6 +48,10 @@ export const commonProps = {
     type: String as PropType<"if" | "show">,
     default: "show",
   },
+  beforeShow: Function,
+  show: Function,
+  beforeClose: Function,
+  close: Function,
 };
 
 export type PopoverType = ExtractPropTypes<typeof commonProps>;

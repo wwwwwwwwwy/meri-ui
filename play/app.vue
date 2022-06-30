@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-29 18:24:32
+ * @LastEditTime: 2022-06-30 10:32:24
 -->
 <template>
   <div class="ssssss">
@@ -27,7 +27,12 @@
         </m-popover>
         <br />
         <br />
-        <m-popover trigger="click" placement="bottom">
+        <m-popover
+          trigger="click"
+          placement="bottom"
+          :beforeShow="beforeShow"
+          @show="show"
+        >
           <template #content>
             <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
             ><m-tag color="#078372"> 自动计 </m-tag>
@@ -141,7 +146,6 @@ export default defineComponent({
       ],
     });
     const handleClick = () => {
-
       state.visible = !state.visible;
     };
 
@@ -151,6 +155,12 @@ export default defineComponent({
       select: (data: string, obj: DropdownOption) => {
         console.log(data);
         console.log(obj);
+      },
+      beforeShow: () => {
+        return true;
+      },
+      show: (data: { x: number; y: number }) => {
+        console.log(data);
       },
     };
   },

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:38
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-29 18:17:46
+ * @LastEditTime: 2022-06-30 17:58:49
  */
 import { defineComponent, h, HTMLAttributes, PropType, ref } from "vue";
 import { DropdownOption } from "./type";
@@ -22,12 +22,12 @@ export default defineComponent({
     },
     active: String,
     value: String,
+    showDropdown: Boolean,
   },
   emits: ["update:active", "select"],
   setup(props, { emit }) {
     const handleClick = () => {
       emit("update:active", props.value);
-      emit("select", props.value);
     };
     return {
       handleClick,
@@ -38,7 +38,7 @@ export default defineComponent({
       <div
         class="m-dropdown-item m-ellipsis"
         onClick={this.handleClick}
-        v-ellipsis={{ time: 500 }}
+        v-ellipsis={{ time: 500, showDropdown: this.showDropdown }}
       >
         {this.label}
       </div>

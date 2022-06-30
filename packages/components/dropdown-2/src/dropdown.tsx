@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-29 18:26:15
+ * @LastEditTime: 2022-06-30 17:56:11
  */
 import { computed, defineComponent, h, ref } from "vue";
 import Popover from "../../popover";
@@ -14,13 +14,23 @@ export default defineComponent({
   name: "Dropdown2",
   props,
   inheritAttrs: false,
-  setup(props) {
+  emits: ["show", "close"],
+  setup(props, { emit }) {
     const menuProps = computed(() => {
       return {
         options: props.options,
         onSelect: props.onSelect,
       };
     });
+    const showDropdown = ref<boolean>(false);
+    const showDropdownHandle = () => {
+      showDropdown.value = true;
+      emit("show");
+    };
+    const closeDropdownHandle = () => {
+      showDropdown.value = false;
+      emit("close");
+    };
     const popoverAttr = ref({
       trigger: "click",
       padding: "0px",
@@ -28,18 +38,30 @@ export default defineComponent({
       showArrow: false,
       class: "m-dropdown",
       isAlignment: true,
+      onShow: showDropdownHandle,
+      onClose: closeDropdownHandle,
+      beforeShow: props.beforeShow,
+      beforeClose: props.beforeClose,
     });
+
     return {
       menuProps,
       popoverAttr,
+      showDropdown,
     };
   },
   render() {
     return (
-      <Popover {...(this.popoverAttr as unknown as PopoverType)}>
+      <Popover
+        {...(this.popoverAttr as unknown as PopoverType)}
+        width={"120px"}
+      >
         {{
           content: () => (
-            <DropdownMenu {...(this.menuProps as any)}></DropdownMenu>
+            <DropdownMenu
+              {...(this.menuProps as any)}
+              showDropdown={this.showDropdown}
+            ></DropdownMenu>
           ),
           trigger: () =>
             resolveWrappedSlot(this.$slots.default, (children) => children),

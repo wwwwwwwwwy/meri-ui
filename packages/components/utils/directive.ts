@@ -2,9 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-29 18:30:58
+ * @LastEditTime: 2022-06-30 18:05:14
  */
-import { Directive } from "vue";
+import { Directive, ref, watch } from "vue";
 import lodash from "lodash";
 import { getMouseCoordinate } from "./tools";
 
@@ -13,6 +13,10 @@ let isRemoveElement = true;
 let scrollNode: HTMLElement[] = [];
 export const vEllipsis: Directive = {
   mounted(el, binding) {
+    const aa = ref(binding.value?.showDropdown);
+    watch(aa, () => {
+      console.log(333333333);
+    });
     if (el.scrollWidth > el.offsetWidth) {
       const EllipsisOverFun = (e: MouseEvent) => {
         isRemoveElement = true;
@@ -43,20 +47,25 @@ export const vEllipsis: Directive = {
       };
       const EllipsisOutFun = (e: MouseEvent) => {
         let box = document.querySelector("#" + EllipsisID);
-        
+
         if (isRemoveElement) {
           box?.remove();
         }
       };
-      el.addEventListener("mouseover", lodash.debounce(EllipsisOverFun, binding.value?.time || 300));
-      el.addEventListener("mouseout", lodash.debounce(EllipsisOutFun, binding.value?.time || 300));
-      
+      el.addEventListener(
+        "mouseover",
+        lodash.debounce(EllipsisOverFun, binding.value?.time || 300)
+      );
+      el.addEventListener(
+        "mouseout",
+        lodash.debounce(EllipsisOutFun, binding.value?.time || 300)
+      );
     }
   },
-  updated(){
-    console.log('updated');
+  updated() {
     
-  }
+    console.log('updated');
+  },
 };
 // 当滚动事件触发后移除元素
 function onScrollEvent() {
