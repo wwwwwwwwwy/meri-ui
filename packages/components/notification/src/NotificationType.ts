@@ -17,59 +17,57 @@ export const notificationTypes = [
 ] as const
 
 export const notificationProps = {
-    customClass: {
-        type: String,
-        default: '',
-    },
+    //是否
     dangerouslyUseHTMLString: {
         type: Boolean,
         default: false,
     },
+    //关闭时长
     duration: {
         type: Number,
         default: 4500,
     },
+    //图标
     icon: {
         type: definePropType<string | Comment>([String, Object]),
         default: '',
     },
-    id: {
-        type: String,
-        default: '',
-    },
+    //消息
     message: {
         type: definePropType<string | VNode>([String, Object]),
         default: '',
     },
+    //偏移
     offset: {
         type: Number,
         default: 0,
     },
+    //点击
     onClick: {
         type: definePropType<() => void>(Function),
         default: () => undefined,
     },
+    //关闭回调
     onClose: {
         type: definePropType<() => void>(Function),
     },
+    //位置
     position: {
         type: String,
-        values: ['top-right', 'top-left', 'bottom-right', 'bottom-left'],
-        default: 'top-right',
+        values: ['right-top', 'left-top', 'bottom-right', 'bottom-left', 'top', 'bottom'],
+        default: 'right-top',
     },
+    // 是否显示关闭按钮
     showClose: {
         type: Boolean,
         default: true,
     },
+    // 表格
     title: {
         type: String,
         default: '',
     },
-    type: {
-        type: String,
-        values: [...notificationTypes, ''],
-        default: '',
-    },
+    // 层级
     zIndex: {
         type: Number,
         default: 0,
@@ -87,4 +85,8 @@ export interface NotificationInterface {
     info(): void;
 
     error(title: string): void;
+
+    warning(title: string): void;
+
+    create(props: NotificationProps): void;
 }

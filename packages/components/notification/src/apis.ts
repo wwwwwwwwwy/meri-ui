@@ -1,19 +1,21 @@
 import {createVNode, render} from "vue";
-import {NotificationInterface} from "./NotificationType";
+import {NotificationInterface, NotificationProps} from "./NotificationType";
 import NotificationComponent from "./Notification";
 
 class Notification implements NotificationInterface {
-    error(title: string): void {
+    info(NotificationProps: NotificationProps): void {
+        this.create(NotificationProps)
     }
 
-    success(title: string): void {
-    }
-
-    info(): void {
-        const container = document.createElement('div');
-        const vm = createVNode(NotificationComponent);
-        render(vm, container);
-        document.body.appendChild(container.firstElementChild!);
+    private create(NotificationProps: NotificationProps): void {
+        const {position} = NotificationProps
+        const container = document.querySelector(`.m-notification-container--${position || 'right-top'}`);
+        const div = document.createElement('div');
+        const vm = createVNode(NotificationComponent, NotificationProps);
+        render(vm, div);
+        if (!container) {
+            document.body.appendChild(div.firstElementChild!);
+        }
     }
 }
 
