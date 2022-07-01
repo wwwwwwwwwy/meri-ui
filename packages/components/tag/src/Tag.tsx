@@ -18,6 +18,7 @@ const Tag = defineComponent({
 			emit('click', event)
 		}
 		const handleClose = (event: MouseEvent): void => {
+			event.stopPropagation()
 			emit('close', event)
 		}
 		return () => {
@@ -30,7 +31,7 @@ const Tag = defineComponent({
 			return (
 				<span class="m-tag" onClick={handleClick}>
 					<span class="m-tag-content">{props.content ? props.content : slots.default?.()}</span>
-					{clearIcon}
+					{props.closable ? clearIcon : null}
 				</span>
 			)
 		}

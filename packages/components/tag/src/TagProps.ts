@@ -1,8 +1,14 @@
 // 下拉框的属性
+import { PropType } from 'vue'
+
 export const tagProps = {
 	// 当前下拉框的值
 	content: {
-		type: String,
+		type: String as PropType<string>,
+		default: ''
+	},
+	closable: {
+		type: Boolean as PropType<boolean>,
 		default: ''
 	}
 } as const

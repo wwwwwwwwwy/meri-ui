@@ -19,8 +19,13 @@ export const selectProps = {
 		type: Boolean as PropType<Disabled>,
 		default: false
 	},
-	// 支持清楚
-	allowClear: {
+	// 是否可以清空选项
+	clearable: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	// 可搜索
+	searchable: {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
@@ -34,12 +39,27 @@ export const selectProps = {
 		type: String as PropType<'multiple' | 'tags'>,
 		default: 'multiple'
 	},
+	// placeholder
+	placeholder: {
+		type: String as PropType<string>,
+		default: '请选择'
+	},
 
 	// 尺寸选择
 	size: {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
 		default: 'medium'
 	},
+	// 最多显示多少个 tag 剩余的显示+n
+	maxTagCount: {
+		type: Number as PropType<number>
+	},
+	// 最大显示的 tag 文本长度
+	maxTagTextLength: {
+		type: Number as PropType<number>
+	},
+
+	// TODO: 将要实现的属性↓
 
 	// 是否在选中项后清空搜索框，只在 mode 为 multiple 或 tags 时有效。
 	autoClearSearchValue: {
@@ -51,25 +71,7 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
-	// 最多显示多少个 tag
-	maxTagCount: {
-		type: Number as PropType<number>
-	},
-	// 最大显示的 tag 文本长度
-	maxTagTextLength: {
-		type: Number as PropType<number>
-	},
 
-	// placeholder
-	placeholder: {
-		type: String as PropType<string>,
-		default: '请选择'
-	},
-	// 可搜索
-	showSearch: {
-		type: Boolean as PropType<boolean>,
-		default: false
-	},
 	// 是否显示下拉小箭头
 	showArrow: {
 		type: Boolean as PropType<boolean>,
@@ -95,10 +97,14 @@ export const selectProps = {
 export const selectSlots = [
 	// 自定义前置标题
 	'prefix',
+	// 自定义触发器
+	'trigger',
+	// 当下拉列表为空时显示的内容
+	'empty',
+	// TODO:  未实现↓
 	// 自定义下拉框内容
 	'dropdownRender',
-	// 当下拉列表为空时显示的内容
-	'notFoundContent',
+
 	// 自定义的选择框后缀图标
 	'suffixIcon',
 	// 自定义的多选框清除图标
@@ -110,6 +116,8 @@ export const selectSlots = [
 // 下拉框触发的事件
 export const selectEmits = [
 	'update:modelValue',
+	'search', //	文本框值变化时回调	function (value: string)
+	// TODO:  未实现
 	'blur', //	失去焦点的时回调
 	'change', //	选中 option，或 input 的 value 变化（combobox 模式下）时，调用此函数	function (value, option: Option/ Array<Option>)
 	'deselect', //	取消选中时调用，参数为选中项的 value(或 key) 值，仅在 multiple 或 tags 模式下生效	function (value，option: Option)
@@ -118,7 +126,6 @@ export const selectEmits = [
 	'mouseenter', //	鼠标移入时回调	function
 	'mouseleave', //	鼠标移出时回调	function
 	'popupScroll', //	下拉列表滚动时的回调	function
-	'search', //	文本框值变化时回调	function (value: string)
 	'select', //	被选中时调用，参数为选中项的 value(或 key) 值	function (value, option: Option)
 	'dropdownVisibleChange' //	展开下拉菜单的回调
 ]

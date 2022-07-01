@@ -1,4 +1,4 @@
-import { useElementBounding, useWindowSize } from '@vueuse/core'
+import { useElementBounding, useWindowSize, reactiveComputed } from '@vueuse/core'
 import { CSSProperties, Ref, reactive, onUpdated, computed } from 'vue'
 import { Flow } from '../../utils/types'
 
@@ -20,7 +20,7 @@ export const usePopupStyle = (
 		rect.update()
 	})
 
-	const cssStyleVars = computed(() => {
+	const cssStyleVars = reactiveComputed(() => {
 		const { width, height, left, right, top, bottom, x, y } = rect
 		const { width: widthScreen, height: heightScreen } = windowsize as any
 		// 获取当前对象的宽高

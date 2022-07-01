@@ -25,13 +25,17 @@
 		<div v-if="isShow" style="width: 100px; height: 100px; background: #000"></div>
 		<m-select
 			v-model="selectValue"
+			searchable
 			multiple
 			mode="tags"
+			:maxTagCount="2"
+			:maxTagTextLength="5"
 			:options="list"
+			clearable
 			style="margin-top: 200px; margin-left: 50px"
-			allowClear
 		>
 			<template v-slot:prefix>标签：</template>
+			<!-- <template v-slot:trigger>这里是自定义的触发器</template> -->
 		</m-select>
 	</div>
 </template>
@@ -66,6 +70,22 @@ export default defineComponent({
 			{
 				id: '666',
 				name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
+			},
+			{
+				id: '777',
+				name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
+			},
+			{
+				id: '888',
+				name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
+			},
+			{
+				id: '999',
+				name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
+			},
+			{
+				id: '10000',
+				name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
 			}
 		])
 		const selectValue = ref()
@@ -75,7 +95,7 @@ export default defineComponent({
 		const toggleShow = () => {
 			isShow.value = !isShow.value
 		}
-
+		console.log([1, 2, 3].at(-1))
 		return { list, clickItem, selectValue, toggleShow, isShow }
 	}
 })
