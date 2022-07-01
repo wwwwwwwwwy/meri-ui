@@ -5,8 +5,8 @@
  * @fileName: notification
  */
 
-import {defineComponent, h, createVNode, render, reactive, Transition, TransitionGroup} from 'vue';
-import {notificationProps} from "./NotificationType";
+import {defineComponent, h, createVNode, render, reactive, Transition, TransitionGroup, onMounted} from 'vue';
+import {notificationProps, PositionEnum} from "./NotificationType";
 import SuccessIcon from "./icons/SuccessIcon";
 import CloseIcon from "./icons/CloseIcon";
 
@@ -18,14 +18,9 @@ const iconRenderMap = {
     // default: () => null
 }
 
-let notificationList = reactive({
-    'right-top': [],
-    'left-top': [],
-    'bottom-right': [],
-    'bottom-left': [],
-    'top': [],
-    'bottom': []
-});
+
+let notificationList: any = reactive([]);
+let notificationId: string = "";
 
 export default defineComponent({
     name: "Notification",
@@ -33,7 +28,7 @@ export default defineComponent({
     components: {},
     render() {
         const {del, position} = this;
-        let Vm = notificationList[position].map((item: any, index: number) => {
+        let Vm = notificationList.map((item: any, index: number) => {
             return (
                 <div class="m-notification-wrapper" key={item.id}>
                     <div class="m-notification-main">
@@ -42,12 +37,14 @@ export default defineComponent({
                             <CloseIcon/>
                         </div>
                         <div class="m-notification__content">
-                            <div class="m-notification__content__header">{item.message + item.id}</div>
+                            <div class="m-notification__content__header">{item.title}</div>
                             <div
                                 class="m-notification__content__text">2022.02.13所提交的启用策略申请已审批通过，所申请策略已流转到“已启用策略”中。
                             </div>
                         </div>
-                        <div class="m-notification__link">查看启用策略</div>
+                        <div class="m-notification__link">
+                            查看启用策略
+                        </div>
                     </div>
                 </div>
             )
@@ -65,29 +62,30 @@ export default defineComponent({
     },
     setup(props: any, {emit}) {
 
+        // 清空所有通知
+        if (notificationId && props.position !== notificationId) {
+            notificationList = reactive([]);
+        }
 
-        notificationList[props.position].push({
-            message: props.message,
-            id: Math.random() * 1000000,
-        });
+        // 添加通知
+        notificationList.push({
+                id: Math.random() * 1000000,
+                ...props,
+            }
+        );
 
-        //
-        // if (props.message) topLeft.push({
-        //     message: props.message,
-        //     id: Math.random() * 1000000,
-        // });
+        //记录id
+        notificationId = props.position;
 
-        function del(index, el) {
-            notificationList[props.position].splice(index, 1);
+        // 删除通知
+        function del(index: number, el: any) {
+            notificationList.splice(index, 1);
         }
 
         return {
-            // topLeft,
             del,
         }
-
     },
-
 })
 
 
