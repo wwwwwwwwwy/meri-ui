@@ -1,6 +1,12 @@
-import { CSSProperties, defineComponent, h, PropType, ref, watch } from "vue";
+/*
+ * @Author: Devin
+ * @Date: 2022-06-28 17:53:11
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-01 17:15:20
+ */
+import { defineComponent, h, ref, watch } from "vue";
+import DropdownDivider from "./DropdownDivider";
 import DropdownItem from "./DropdownItem";
-import { DropdownOption } from "./type";
 export default defineComponent({
   props: {
     options: {
@@ -11,10 +17,11 @@ export default defineComponent({
       type: Function,
     },
     showDropdown: Boolean,
+    activeItem: String,
   },
-  emits: ["select"],
+  emits: ["select", "active"],
   setup(props, { emit }) {
-    const active = ref<string>("");
+    const active = ref<string | undefined>(props.activeItem);
     watch(active, () => {
       emit(
         "select",
@@ -23,6 +30,7 @@ export default defineComponent({
           return item.key === active.value;
         })
       );
+      emit("active", active.value);
     });
     return { active };
   },
@@ -33,16 +41,20 @@ export default defineComponent({
           const classItem = {
             "is-active": this.active === dropdownitem.key,
           };
-          return (
-            <DropdownItem
-              {...dropdownitem}
-              value={dropdownitem.key}
-              class={classItem}
-              v-model:active={this.active}
-              onSelect={this.onSelect}
-              showDropdown={this.showDropdown}
-            ></DropdownItem>
-          );
+          if (dropdownitem.type === "divider") {
+            return <DropdownDivider {...dropdownitem}></DropdownDivider>;
+          } else {
+            return (
+              <DropdownItem
+                {...dropdownitem}
+                value={dropdownitem.key}
+                class={classItem}
+                v-model:active={this.active}
+                onSelect={this.onSelect}
+                showDropdown={this.showDropdown}
+              ></DropdownItem>
+            );
+          }
         })}
       </div>
     );

@@ -2,9 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-30 17:56:11
+ * @LastEditTime: 2022-07-01 17:03:39
  */
-import { computed, defineComponent, h, ref } from "vue";
+import { computed, defineComponent, Fragment, h, ref } from "vue";
 import Popover from "../../popover";
 import { PopoverType } from "../../popover/src/props";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
@@ -14,12 +14,13 @@ export default defineComponent({
   name: "Dropdown2",
   props,
   inheritAttrs: false,
-  emits: ["show", "close"],
+  emits: ["show", "close", "btnClick"],
   setup(props, { emit }) {
     const menuProps = computed(() => {
       return {
         options: props.options,
         onSelect: props.onSelect,
+        onActive: onActive,
       };
     });
     const showDropdown = ref<boolean>(false);
@@ -31,40 +32,85 @@ export default defineComponent({
       showDropdown.value = false;
       emit("close");
     };
+    const activeItem = ref("");
+    const Popover = ref<any>(null);
+    const onActive = (data: string) => {
+      activeItem.value = data;
+      Popover.value?.closePopover();
+    };
     const popoverAttr = ref({
       trigger: "click",
       padding: "0px",
       radius: "4px",
       showArrow: false,
-      class: "m-dropdown",
+      displayDirective: "if",
       isAlignment: true,
       onShow: showDropdownHandle,
       onClose: closeDropdownHandle,
       beforeShow: props.beforeShow,
       beforeClose: props.beforeClose,
     });
-
+    const btnClick = (event: MouseEvent) => {
+      event?.stopPropagation();
+      emit("btnClick");
+    };
     return {
       menuProps,
       popoverAttr,
       showDropdown,
+      activeItem,
+      Popover,
+      btnClick,
     };
   },
   render() {
+    const arrow = () => {
+      return (
+        <div class="m-dropdown-arrow iconfont cc-arrow-down-filling"></div>
+      );
+    };
+    const text = () => {
+      return (
+        <Fragment>
+          <div class="m-dropdown-text">{this.text}</div>
+          {arrow()}
+        </Fragment>
+      );
+    };
+    const button = () => {
+      return (
+        <Fragment>
+          <button class="m-dropdown-button m-button" onClick={this.btnClick}>
+            {this.text}
+          </button>
+          
+          <button class="m-dropdown-button m-button">{arrow()}</button>
+        </Fragment>
+      );
+    };
+    const content = this.type === "text" ? text() : button();
     return (
       <Popover
         {...(this.popoverAttr as unknown as PopoverType)}
-        width={"120px"}
+        ref="Popover"
+        class={["m-dropdown", this.showDropdown ? "open" : ""]}
       >
         {{
           content: () => (
             <DropdownMenu
               {...(this.menuProps as any)}
               showDropdown={this.showDropdown}
+              activeItem={this.activeItem}
             ></DropdownMenu>
           ),
-          trigger: () =>
-            resolveWrappedSlot(this.$slots.default, (children) => children),
+          trigger: () => {
+            return (
+              resolveWrappedSlot(
+                this.$slots.default,
+                (children) => children
+              ) || <div class="m-dropdown-content">{content}</div>
+            );
+          },
         }}
       </Popover>
     );

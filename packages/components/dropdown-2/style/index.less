@@ -1,27 +1,118 @@
 .m-dropdown {
-  button.m-dropdown-content {
-    border:none;
+  color: var(--gray-900);
+
+  .m-dropdown-content {
     cursor: pointer;
-    background-color: inherit;
-    &:hover{
+    display: flex;
+    align-items: center;
+
+    .m-dropdown-text {
+      margin-right: 7px;
+
+      &:hover {
+        color: var(--blue-500)
+      }
+    }
+
+    .m-dropdown-button {
+      cursor: pointer;
+      height: 28px;
+      background: white;
+      border: 1px solid var(--gray-400);
+      border-radius: 4px;
+      padding: 0 8px;
+
+      &:first-child {
+        border-right: none;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        position: relative;
+
+        &::before {
+          content: '';
+          display: block;
+          height: 14px;
+          width: 1px;
+          position: absolute;
+          top: 50%;
+          right: 0;
+          transform: translateY(-50%);
+          background-color: var(--gray-400);
+        }
+      }
+
+      &:last-child {
+        border-left: none;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
+
+    .m-dropdown-arrow {
+      transition: 0.5s;
+      color: var(--gray-500);
+    }
+  }
+}
+
+.m-dropdown.open {
+  .m-dropdown-content {
+    .m-dropdown-text {
       color: var(--blue-500);
+    }
+
+    .m-dropdown-arrow {
+      color: var(--blue-500);
+      transform: rotate(-180deg);
     }
   }
 }
 
 .m-dropdown-menu {
   padding: 8px 0;
+
   .m-dropdown-item {
     height: 40px;
     width: 100%;
     padding: 9px 12px;
     cursor: pointer;
-    &:hover{
+
+    &:hover {
       background-color: var(--gray-200);
     }
+
     &.is-active {
       color: var(--blue-500);
-      background-color: rgba(0, 145, 255,0.2);
+      background-color: rgba(0, 145, 255, 0.2);
     }
+  }
+
+  .m-dropdown-item.disabled {
+    cursor: not-allowed;
+    background-color: var(--gray-200);
+    color: var(--gray-400);
+
+  }
+
+  .m-dropdown-divider {
+    height: 16px;
+    display: flex;
+    align-items: center;
+
+    &-left,
+    &-right {
+      flex: 1;
+      height: 1px;
+      background-color: var(--gray-300);
+    }
+
+    &-text {
+      flex: 1;
+      color: var(--gray-500);
+      font-size: 12px;
+      text-align: center;
+      cursor: default;
+    }
+
   }
 }

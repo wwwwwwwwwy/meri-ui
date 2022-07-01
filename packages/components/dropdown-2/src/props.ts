@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-30 10:30:14
+ * @LastEditTime: 2022-07-01 18:05:18
  */
 import { PropType } from "vue";
 
@@ -16,11 +16,16 @@ export default {
     type: Array as PropType<any[]>,
     default: () => [],
   },
-  onSelect:{
-    type:Function
+  onSelect: {
+    type: Function,
   },
   beforeShow: Function,
   show: Function,
   beforeClose: Function,
   close: Function,
+  type: {
+    type: String as PropType<"text" | "button">,
+    default: "text",
+  },
+  text: String,
 };

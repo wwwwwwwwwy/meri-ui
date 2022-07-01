@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:38
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-30 17:58:49
+ * @LastEditTime: 2022-07-01 17:34:01
  */
 import { defineComponent, h, HTMLAttributes, PropType, ref } from "vue";
 import { DropdownOption } from "./type";
@@ -27,7 +27,7 @@ export default defineComponent({
   emits: ["update:active", "select"],
   setup(props, { emit }) {
     const handleClick = () => {
-      emit("update:active", props.value);
+      !props.disabled && emit("update:active", props.value);
     };
     return {
       handleClick,
@@ -36,7 +36,7 @@ export default defineComponent({
   render() {
     return (
       <div
-        class="m-dropdown-item m-ellipsis"
+        class={["m-dropdown-item m-ellipsis", this.disabled ? "disabled" : ""]}
         onClick={this.handleClick}
         v-ellipsis={{ time: 500, showDropdown: this.showDropdown }}
       >

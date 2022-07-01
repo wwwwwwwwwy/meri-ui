@@ -2,75 +2,93 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-30 18:05:14
+ * @LastEditTime: 2022-07-01 15:01:34
  */
 import { Directive, ref, watch } from "vue";
-import lodash from "lodash";
 import { getMouseCoordinate } from "./tools";
 
 let EllipsisID: string = "EllipsisID";
 let isRemoveElement = true;
 let scrollNode: HTMLElement[] = [];
-export const vEllipsis: Directive = {
-  mounted(el, binding) {
-    const aa = ref(binding.value?.showDropdown);
-    watch(aa, () => {
-      console.log(333333333);
-    });
-    if (el.scrollWidth > el.offsetWidth) {
-      const EllipsisOverFun = (e: MouseEvent) => {
-        isRemoveElement = true;
-        if (document.querySelector("#" + EllipsisID)) {
-          document.querySelector("#" + EllipsisID)?.remove();
-        }
-        const Ellipsis: HTMLDivElement = document.createElement("div");
-        Ellipsis.classList.add("ellipsis-title");
-        Ellipsis.id = EllipsisID;
-        const EllipsisWidth = el.scrollWidth > 500 ? 500 : el.scrollWidth;
-        // 设置元素位置
-        setEllipsisPosX(e, EllipsisWidth, Ellipsis);
-        setEllipsisPosY(e, EllipsisWidth, Ellipsis);
-        // 设置元素内容
-        Ellipsis.innerHTML = binding.value?.title || el.innerHTML;
-        if (binding.value?.enterable == undefined || binding.value?.enterable) {
-          Ellipsis.addEventListener("mouseover", () => {
-            isRemoveElement = false;
-          });
-          Ellipsis.addEventListener("mouseout", () => {
-            Ellipsis.remove();
-          });
-        }
-        scrollNode = [];
-        // 滚动时清除元素
-        bindScrollEvent(el);
-        document.querySelector("body")?.append(Ellipsis);
-      };
-      const EllipsisOutFun = (e: MouseEvent) => {
-        let box = document.querySelector("#" + EllipsisID);
-
-        if (isRemoveElement) {
-          box?.remove();
-        }
-      };
-      el.addEventListener(
-        "mouseover",
-        lodash.debounce(EllipsisOverFun, binding.value?.time || 300)
-      );
-      el.addEventListener(
-        "mouseout",
-        lodash.debounce(EllipsisOutFun, binding.value?.time || 300)
-      );
+let isOut = false; // 是否再延迟时间内移出元素
+let overTime = 0;
+let outTime = 0;
+let overTimer: string | number | NodeJS.Timeout | undefined = undefined;
+let outTimer: string | number | NodeJS.Timeout | undefined = undefined;
+function clearTime() {
+  outTime = 0;
+  overTime = 0;
+  clearTimeout(overTimer);
+  clearTimeout(outTimer);
+}
+function clearEllipsis() {
+  let box = document.querySelector("#" + EllipsisID);
+  box?.remove();
+}
+const EllipsisOverFun: (...arg: any) => any = (
+  e: MouseEvent,
+  el: HTMLElement,
+  binding: any
+) => {
+  isOut = false;
+  clearEllipsis();
+  clearTime();
+  isRemoveElement = true;
+  // 获取鼠标进入元素的时间
+  overTime = new Date().getTime();
+  overTimer = setTimeout(() => {
+    // 如果鼠标未离开，或者
+    if (isOut) {
+      return;
     }
-  },
-  updated() {
-    
-    console.log('updated');
-  },
+    if (document.querySelector("#" + EllipsisID)) {
+      document.querySelector("#" + EllipsisID)?.remove();
+    }
+    const Ellipsis: HTMLDivElement = document.createElement("div");
+    Ellipsis.classList.add("ellipsis-title");
+    Ellipsis.id = EllipsisID;
+    const EllipsisWidth = el.scrollWidth > 500 ? 500 : el.scrollWidth;
+    if (EllipsisWidth === 0) {
+      return;
+    }
+    // 设置元素位置
+    setEllipsisPosX(e, EllipsisWidth, Ellipsis);
+    setEllipsisPosY(e, EllipsisWidth, Ellipsis);
+    // 设置元素内容
+
+    Ellipsis.innerHTML = binding.value?.title || el.innerHTML;
+    if (binding.value?.enterable == undefined || binding.value?.enterable) {
+      Ellipsis.addEventListener("mouseover", () => {
+        isRemoveElement = false;
+      });
+      Ellipsis.addEventListener("mouseout", () => {
+        Ellipsis.remove();
+      });
+    }
+    scrollNode = [];
+    // 滚动时清除元素
+    bindScrollEvent(el);
+    document.querySelector("body")?.append(Ellipsis);
+    clearTime();
+  }, binding.value?.time || 300);
+};
+const EllipsisOutFun: (...arg: any) => any = (e: MouseEvent, binding) => {
+  // 获取离开元素的时间
+  outTime = new Date().getTime();
+  if (outTime - overTime < 300) {
+    clearTime();
+  } else {
+    outTimer = setTimeout(() => {
+      if (isRemoveElement) {
+        clearEllipsis();
+        clearTime();
+      }
+    }, binding.value?.time || 300);
+  }
 };
 // 当滚动事件触发后移除元素
 function onScrollEvent() {
-  let box = document.querySelector("#" + EllipsisID);
-  box?.remove();
+  clearEllipsis();
   unbindScrollEvent();
 }
 // 获取绑定元素的父级元素的滚动事件
@@ -125,9 +143,29 @@ function setEllipsisPosY(
   }
   if (mousePos.y * 2 >= winHeight) {
     Ellipsis.style.top = mousePos.y + "px";
-    // Ellipsis.style.marginBottom =  40 + "px";
   } else {
     Ellipsis.style.top = mousePos.y + 10 + "px";
-    // Ellipsis.style.marginTop =  10 + "px";
   }
 }
+export const vEllipsis: Directive = {
+  mounted(el, binding) {
+    if (el.scrollWidth > el.offsetWidth) {
+      el.addEventListener("mouseover", (e: MouseEvent) => {
+        EllipsisOverFun(e, el, binding);
+      });
+      el.addEventListener("mouseout", (e: MouseEvent) => {
+        EllipsisOutFun(e, binding);
+      });
+    }
+  },
+  // updated(el, binding) {
+  //   if (el.scrollWidth > el.offsetWidth) {
+  //     el.addEventListener("mouseover", (e: MouseEvent) => {
+  //       EllipsisOverFun(e, el, binding);
+  //     });
+  //     el.addEventListener("mouseout", (e: MouseEvent) => {
+  //       EllipsisOutFun(e, binding);
+  //     });
+  //   }
+  // },
+};

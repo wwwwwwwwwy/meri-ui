@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-30 17:52:39
+ * @LastEditTime: 2022-07-01 18:29:13
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, uniqueId } from "lodash";
@@ -19,6 +19,7 @@ import {
   Teleport,
   ComputedRef,
   nextTick,
+  Fragment,
 } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import { getRelativePosition } from "../../utils/tools";
@@ -61,7 +62,9 @@ export default defineComponent({
     slots.trigger?.()?.[0];
 
     onMounted(() => {
-      trigger.value = TriggerRef.value?.children?.[0];
+      
+      trigger.value = TriggerRef.value?.nextElementSibling;
+      console.log(trigger.value);
       // 获取trigger插槽元素的宽度
       triggerAttribute.value.width = trigger.value?.offsetWidth;
       triggerAttribute.value.height = trigger.value?.offsetHeight;
@@ -70,7 +73,21 @@ export default defineComponent({
         if (triggterType === "click") {
           useEventListener(trigger.value, "click", handleClick);
           document.addEventListener("click", (e: any) => {
-            popoverShow.value = false;
+            return
+            let offsetElement = e.target;
+            const nodeName = ["#document"];
+            let DataIds = [];
+            while (offsetElement) {
+              let dataId = "";
+              if (nodeName.indexOf(offsetElement.nodeName) === -1) {
+                dataId = offsetElement.getAttribute("data-id");
+                DataIds.push(dataId);
+              }
+              offsetElement = offsetElement?.parentNode;
+            }
+            if (DataIds.indexOf(markerID.value) === -1) {
+              closePopover();
+            }
           });
         } else if (triggterType === "hover") {
           trigger.value?.addEventListener(
@@ -89,7 +106,6 @@ export default defineComponent({
       }
     });
     function showPopover() {
-      update();
       if (props.beforeShow) {
         popoverShow.value = props.beforeShow();
       } else {
@@ -98,6 +114,9 @@ export default defineComponent({
       if (popoverShow.value) {
         emit("show", popoverPosition.value);
       }
+      nextTick(() => {
+        update();
+      });
     }
     function closePopover() {
       if (props.beforeClose) {
@@ -112,9 +131,6 @@ export default defineComponent({
     function handleMouseEnter(e: MouseEvent) {
       if (!getPopoverShow()) {
         showPopover();
-        nextTick(() => {
-          
-        });
       }
     }
     function handleMouseLeave(e: MouseEvent) {
@@ -123,8 +139,7 @@ export default defineComponent({
       }
     }
     const handleClick = (event?: MouseEvent) => {
-      event?.stopPropagation();
-
+      // event?.stopPropagation();
       if (getPopoverShow()) {
         closePopover();
       } else {
@@ -132,7 +147,6 @@ export default defineComponent({
       }
       if (getPopoverShow()) {
         nextTick(() => {
-          
           wrapperRef.value.addEventListener("click", (e: MouseEvent) => {
             e.stopPropagation();
           });
@@ -140,12 +154,11 @@ export default defineComponent({
       }
     };
     const getPopoverPosition = () => {
-      if (props.isAlignment) {
+      if (props.isAlignment && !props.width) {
         style.value["min-width"] = triggerAttribute.value.width + "px";
       }
       if (props.width) {
         style.value.width = props.width;
-        style.value["min-width"] = '';
       } else {
         style.value.width = "";
       }
@@ -217,21 +230,21 @@ export default defineComponent({
       const content = wrapperRef.value;
       const display = content?.style.display;
       content.style.display = "block";
-      if (props.isAlignment) {
-        contentAttribute.value = {
-          width:
-            content?.offsetWidth > triggerAttribute.value.width
-              ? content?.offsetWidth
-              : triggerAttribute.value.width < 92
-              ? 92
-              : triggerAttribute.value.width,
-          height: content?.offsetHeight,
-        };
+      let width = 0;
+      let height = 0;
+      if (props.isAlignment && !props.width) {
+        width =
+          content?.offsetWidth > triggerAttribute.value.width
+            ? content?.offsetWidth
+            : triggerAttribute.value.width < 92
+            ? 92
+            : triggerAttribute.value.width;
+        height = content?.offsetHeight;
+        contentAttribute.value = { width, height };
       } else {
-        contentAttribute.value = {
-          width: content?.offsetWidth,
-          height: content?.offsetHeight,
-        };
+        width = props.width?.split("px")[0] || content?.offsetWidth;
+        height = content?.offsetHeight;
+        contentAttribute.value = { width, height };
       }
       content.style.display = display;
       getPopoverPosition();
@@ -279,6 +292,8 @@ export default defineComponent({
       triggerAttribute,
       arrowStyle,
       style,
+      closePopover,
+      showPopover,
     };
   },
   render() {
@@ -320,16 +335,16 @@ export default defineComponent({
       );
     };
     return (
-      <div class="m-popover" data-id={this.markerID}>
+      <Fragment data-id={this.markerID}>
         {this.displayDirective === "if"
           ? this.popoverShow
             ? showWrapper()
             : null
           : showWrapper()}
-        <div class="m-popover-trigger" ref="TriggerRef" data-id={this.markerID}>
+        <Fragment ref="TriggerRef" data-id={this.markerID}>
           {resolveWrappedSlot(this.$slots.trigger, (children) => children)}
-        </div>
-      </div>
+        </Fragment>
+      </Fragment>
     );
   },
 });
