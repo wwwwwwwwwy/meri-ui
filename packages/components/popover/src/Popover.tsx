@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-03 22:56:36
+ * @LastEditTime: 2022-07-03 23:20:03
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, uniqueId } from "lodash";
@@ -50,6 +50,8 @@ export default defineComponent({
     const style = ref<any>({});
     const arrowStyle = ref<any>({});
     const scrollNode = ref<HTMLElement[]>([]);
+    const selfElement = ref<any>(null);
+    const BodyElement = ref<HTMLElement | null>(null);
     const getPopoverDisabled = (): boolean => {
       if (props.disabled) return true;
       return false;
@@ -62,9 +64,7 @@ export default defineComponent({
     slots.trigger?.()?.[0];
 
     onMounted(() => {
-      
       trigger.value = TriggerRef.value?.nextElementSibling;
-      console.log(trigger.value);
       // 获取trigger插槽元素的宽度
       triggerAttribute.value.width = trigger.value?.offsetWidth;
       triggerAttribute.value.height = trigger.value?.offsetHeight;
@@ -72,22 +72,7 @@ export default defineComponent({
       if (!getPopoverDisabled()) {
         if (triggterType === "click") {
           useEventListener(trigger.value, "click", handleClick);
-          document.addEventListener("click", (e: any) => {
-            let offsetElement = e.target;
-            const nodeName = ["#document"];
-            let DataIds = [];
-            while (offsetElement) {
-              let dataId = "";
-              if (nodeName.indexOf(offsetElement.nodeName) === -1) {
-                dataId = offsetElement.getAttribute("data-id");
-                DataIds.push(dataId);
-              }
-              offsetElement = offsetElement?.parentNode;
-            }
-            if (DataIds.indexOf(markerID.value) === -1) {
-              closePopover();
-            }
-          });
+          BodyElement.value = document.querySelector("body");
         } else if (triggterType === "hover") {
           trigger.value?.addEventListener(
             "mouseenter",
@@ -126,6 +111,7 @@ export default defineComponent({
       if (!popoverShow.value) {
         emit("close");
       }
+      selfElement.value = null;
     }
     function handleMouseEnter(e: MouseEvent) {
       if (!getPopoverShow()) {
@@ -138,7 +124,9 @@ export default defineComponent({
       }
     }
     const handleClick = (event?: MouseEvent) => {
-      event?.stopPropagation();
+      if (event) {
+        selfElement.value = event;
+      }
       if (getPopoverShow()) {
         closePopover();
       } else {
@@ -146,6 +134,28 @@ export default defineComponent({
       }
       if (getPopoverShow()) {
         nextTick(() => {
+          document
+            .querySelector("body")
+            ?.addEventListener("click", (e: any) => {
+              if (e !== selfElement.value) {
+                closePopover();
+              }
+              return;
+              let offsetElement = e.target;
+              const nodeName = ["#document"];
+              let DataIds = [];
+              while (offsetElement) {
+                let dataId = "";
+                if (nodeName.indexOf(offsetElement.nodeName) === -1) {
+                  dataId = offsetElement.getAttribute("data-id");
+                  DataIds.push(dataId);
+                }
+                offsetElement = offsetElement?.parentNode;
+              }
+              if (DataIds.indexOf(markerID.value) === -1) {
+                closePopover();
+              }
+            });
           wrapperRef.value.addEventListener("click", (e: MouseEvent) => {
             e.stopPropagation();
           });
@@ -334,13 +344,13 @@ export default defineComponent({
       );
     };
     return (
-      <Fragment data-id={this.markerID}>
+      <Fragment>
         {this.displayDirective === "if"
           ? this.popoverShow
             ? showWrapper()
             : null
           : showWrapper()}
-        <Fragment ref="TriggerRef" data-id={this.markerID}>
+        <Fragment ref="TriggerRef">
           {resolveWrappedSlot(this.$slots.trigger, (children) => children)}
         </Fragment>
       </Fragment>
