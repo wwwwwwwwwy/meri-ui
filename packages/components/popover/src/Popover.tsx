@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 18:29:13
+ * @LastEditTime: 2022-07-03 22:56:36
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, uniqueId } from "lodash";
@@ -73,7 +73,6 @@ export default defineComponent({
         if (triggterType === "click") {
           useEventListener(trigger.value, "click", handleClick);
           document.addEventListener("click", (e: any) => {
-            return
             let offsetElement = e.target;
             const nodeName = ["#document"];
             let DataIds = [];
@@ -139,7 +138,7 @@ export default defineComponent({
       }
     }
     const handleClick = (event?: MouseEvent) => {
-      // event?.stopPropagation();
+      event?.stopPropagation();
       if (getPopoverShow()) {
         closePopover();
       } else {
@@ -301,7 +300,7 @@ export default defineComponent({
       return (
         <Teleport to="body">
           <div
-            class="m-popover-wrapper"
+            class="m-popover m-popover-wrapper"
             ref="wrapperRef"
             data-id={this.markerID}
             id={this.markerID}

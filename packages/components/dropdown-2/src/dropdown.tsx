@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 17:03:39
+ * @LastEditTime: 2022-07-01 21:44:59
  */
 import { computed, defineComponent, Fragment, h, ref } from "vue";
 import Popover from "../../popover";
@@ -83,7 +83,7 @@ export default defineComponent({
           <button class="m-dropdown-button m-button" onClick={this.btnClick}>
             {this.text}
           </button>
-          
+
           <button class="m-dropdown-button m-button">{arrow()}</button>
         </Fragment>
       );
@@ -93,7 +93,6 @@ export default defineComponent({
       <Popover
         {...(this.popoverAttr as unknown as PopoverType)}
         ref="Popover"
-        class={["m-dropdown", this.showDropdown ? "open" : ""]}
       >
         {{
           content: () => (
@@ -105,10 +104,12 @@ export default defineComponent({
           ),
           trigger: () => {
             return (
-              resolveWrappedSlot(
-                this.$slots.default,
-                (children) => children
-              ) || <div class="m-dropdown-content">{content}</div>
+              <div class={["m-dropdown", this.showDropdown ? "open" : ""]}>
+                {resolveWrappedSlot(
+                  this.$slots.default,
+                  (children) => children
+                ) || content}
+              </div>
             );
           },
         }}
