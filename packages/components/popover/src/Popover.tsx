@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-03 23:20:03
+ * @LastEditTime: 2022-07-03 23:25:29
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, uniqueId } from "lodash";
@@ -12,12 +12,9 @@ import {
   h,
   onMounted,
   ref,
-  reactive,
-  toRefs,
   CSSProperties,
   watch,
   Teleport,
-  ComputedRef,
   nextTick,
   Fragment,
 } from "vue";
@@ -50,8 +47,8 @@ export default defineComponent({
     const style = ref<any>({});
     const arrowStyle = ref<any>({});
     const scrollNode = ref<HTMLElement[]>([]);
-    const selfElement = ref<any>(null);
-    const BodyElement = ref<HTMLElement | null>(null);
+
+
     const getPopoverDisabled = (): boolean => {
       if (props.disabled) return true;
       return false;
@@ -89,6 +86,7 @@ export default defineComponent({
         }
       }
     });
+    // 显示弹框
     function showPopover() {
       if (props.beforeShow) {
         popoverShow.value = props.beforeShow();
@@ -102,6 +100,7 @@ export default defineComponent({
         update();
       });
     }
+    // 关闭弹框
     function closePopover() {
       if (props.beforeClose) {
         popoverShow.value = !props.beforeClose();
@@ -112,6 +111,7 @@ export default defineComponent({
         emit("close");
       }
       selfElement.value = null;
+      BodyElement.value?.removeEventListener("click", bodyClick);
     }
     function handleMouseEnter(e: MouseEvent) {
       if (!getPopoverShow()) {
@@ -123,6 +123,14 @@ export default defineComponent({
         closePopover();
       }
     }
+    // 点击出现弹框的方法 ===========================================
+    const selfElement = ref<any>(null);
+    const BodyElement = ref<HTMLElement | null>(null);
+    const bodyClick = (e: any) => {
+      if (e !== selfElement.value) {
+        closePopover();
+      }
+    };
     const handleClick = (event?: MouseEvent) => {
       if (event) {
         selfElement.value = event;
@@ -134,34 +142,14 @@ export default defineComponent({
       }
       if (getPopoverShow()) {
         nextTick(() => {
-          document
-            .querySelector("body")
-            ?.addEventListener("click", (e: any) => {
-              if (e !== selfElement.value) {
-                closePopover();
-              }
-              return;
-              let offsetElement = e.target;
-              const nodeName = ["#document"];
-              let DataIds = [];
-              while (offsetElement) {
-                let dataId = "";
-                if (nodeName.indexOf(offsetElement.nodeName) === -1) {
-                  dataId = offsetElement.getAttribute("data-id");
-                  DataIds.push(dataId);
-                }
-                offsetElement = offsetElement?.parentNode;
-              }
-              if (DataIds.indexOf(markerID.value) === -1) {
-                closePopover();
-              }
-            });
+          BodyElement.value?.addEventListener("click", bodyClick);
           wrapperRef.value.addEventListener("click", (e: MouseEvent) => {
             e.stopPropagation();
           });
         });
       }
     };
+    // -===========================================================
     const getPopoverPosition = () => {
       if (props.isAlignment && !props.width) {
         style.value["min-width"] = triggerAttribute.value.width + "px";
