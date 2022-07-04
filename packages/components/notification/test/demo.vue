@@ -9,35 +9,22 @@ import {reactive} from "vue";
 
 const data = reactive([
   {
-    title: "默认",
-    position: "right-top",
+    position: "topLeft",
+    title: "上左",
   },
   {
-    position: "left-top",
-    title: "左上",
+    title: "上右",
+    position: "topRight",
   },
   {
-    position: "left-bottom",
-    title: "左下",
+    position: "bottomLeft",
+    title: "下左",
 
   },
   {
-    position: "right-top",
-    title: "右上",
+    position: "bottomRight",
+    title: "上右",
 
-  },
-  {
-    position: "right-bottom",
-    title: "右下",
-
-  },
-  {
-    position: "top",
-    title: "上",
-  },
-  {
-    position: "bottom",
-    title: "下",
   },
   {
     title: "无",
@@ -46,12 +33,18 @@ const data = reactive([
 
 
 const info = (item: any) => {
-  notify.info(item);
+  notify.info({
+    ...item,
+    onClose: (e: any, index: number) => {
+      console.log("close");
+    },
+
+  });
   // notify.info({
   // });
 }
 const destroyAll = (item: any) => {
-  // notify.destroyAll();
+  notify.destroyAll();
   // notify.info({
   // });
 }

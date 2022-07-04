@@ -5,10 +5,25 @@
  * @fileName: notification
  */
 
-import {defineComponent, h, createVNode, render, reactive, Transition, TransitionGroup, onMounted} from 'vue';
-import {notificationProps, PositionEnum} from "./NotificationType";
+import {
+    defineComponent,
+    h,
+    reactive,
+    TransitionGroup,
+    ref
+} from 'vue';
 import SuccessIcon from "./icons/SuccessIcon";
 import CloseIcon from "./icons/CloseIcon";
+
+let seed = 0;
+const now = Date.now();
+
+function getUuid() {
+    const id = seed;
+    seed += 1;
+    return `rcNotification_${now}_${id}`;
+}
+
 
 const iconRenderMap = {
     // info: () => <InfoIcon />,
@@ -17,27 +32,30 @@ const iconRenderMap = {
     // error: () => <ErrorIcon />,
     // default: () => null
 }
+export type NotificationPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 
-
-let notificationList: any = reactive([]);
-let notificationId: string = "";
+export type IconType = 'success' | 'info' | 'error' | 'warning';
 
 export default defineComponent({
     name: "Notification",
-    props: notificationProps,
+    inheritAttrs: false,
     components: {},
     render() {
-        const {del, position} = this;
-        let Vm = notificationList.map((item: any, index: number) => {
+        const {position, notices, close} = this;
+        let Vm = notices.map((item: any, index: number) => {
+            if (!item.visible) return null;
             return (
                 <div class="m-notification-wrapper" key={item.id}>
                     <div class="m-notification-main">
                         <div class="m-notification__icon">{iconRenderMap.success()}</div>
-                        <div class="m-notification__close" onClick={del.bind(this, index)}>
+                        <div class="m-notification__close" onClick={(e) => {
+                            close(index);
+                            item.onClose && item.onClose(e, index);
+                        }}>
                             <CloseIcon/>
                         </div>
                         <div class="m-notification__content">
-                            <div class="m-notification__content__header">{item.title}</div>
+                            <div class="m-notification__content__header">{item.id}</div>
                             <div
                                 class="m-notification__content__text">2022.02.13所提交的启用策略申请已审批通过，所申请策略已流转到“已启用策略”中。
                             </div>
@@ -52,7 +70,7 @@ export default defineComponent({
 
         return (
             <div class={"m-notification-container  m-notification-container--" + position}>
-                <TransitionGroup name="m-notification-fade" appear>
+                <TransitionGroup name="m-notification-fade">
                     {{
                         default: () => Vm
                     }}
@@ -60,30 +78,44 @@ export default defineComponent({
             </div>
         )
     },
-    setup(props: any, {emit}) {
-
-        // 清空所有通知
-        if (notificationId && props.position !== notificationId) {
-            notificationList = reactive([]);
-        }
+    setup() {
+        let notices: any = ref([]); // 存放所有的通知
+        let maxCount = 3; // 最大通知数量
+        let position = ref(null); // 通知的位置
 
         // 添加通知
-        notificationList.push({
-                id: Math.random() * 1000000,
-                ...props,
+        const add = (options: any) => {
+            position.value = options.position || 'topRight';
+
+            // 限制最多三个
+            if (notices.value.length > maxCount) {
+                notices.value.shift();
             }
-        );
 
-        //记录id
-        notificationId = props.position;
 
-        // 删除通知
-        function del(index: number, el: any) {
-            notificationList.splice(index, 1);
+            notices.value.push({
+                ...options,
+                id: getUuid(),
+                visible: true,
+            });
+
+        }
+        // 关闭通知
+        const close = (index: number) => {
+            notices.value.splice(index, 1)
+        }
+
+        // 清空通知
+        const destroyAll = () => {
+            notices.value = []
         }
 
         return {
-            del,
+            notices,
+            position,
+            add,
+            close,
+            destroyAll
         }
     },
 })
