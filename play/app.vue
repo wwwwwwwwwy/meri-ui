@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 17:16:51
+ * @LastEditTime: 2022-07-04 18:00:33
 -->
 <template>
   <div class="ssssss">
@@ -63,6 +63,28 @@
       <div id="滚动到">
         滚动到
         <div class="aaa" v-ellipsis>滚动到滚动到滚动到滚动到滚动到滚动到</div>
+        <m-popover placement="top-start">
+          <template #content>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372"> 自动计 </m-tag>
+          </template>
+          <template #trigger
+            ><m-tag color="#078372">
+              自动计算背景色12123123123123123
+            </m-tag></template
+          >
+        </m-popover>
+        <m-popover placement="top-end">
+          <template #content>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
+            ><m-tag color="#078372"> 自动计 </m-tag>
+          </template>
+          <template #trigger
+            ><m-tag color="#078372">
+              自动计算背景色12123123123123123
+            </m-tag></template
+          >
+        </m-popover>
       </div>
       <div id="anchor" style="padding-left: 200px">
         <m-dropdown2

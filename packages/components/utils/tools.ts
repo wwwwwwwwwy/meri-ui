@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-28 16:12:09
+ * @LastEditTime: 2022-07-04 11:06:45
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -35,4 +35,19 @@ export function getRelativePosition(element: HTMLElement) {
     x: acturalLeft - scrollLeft,
     y: acturalTop - scrollTop,
   };
+}
+// 获取浏览器窗口的宽和高
+export function getViewArea(){
+  if(document.compatMode == 'BackCompat'){
+    // 怪异模式
+    return {
+      width: document.body.clientWidth,
+      height: document.body.clientHeight,
+    }
+  }else{
+    return {
+      width: document.documentElement.clientWidth,
+      height: document.documentElement.clientHeight,
+    }
+  }
 }

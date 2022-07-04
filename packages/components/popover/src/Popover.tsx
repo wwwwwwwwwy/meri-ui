@@ -2,10 +2,10 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-03 23:25:29
+ * @LastEditTime: 2022-07-04 18:08:17
  */
 import { templateRef, useEventListener } from "@vueuse/core";
-import { debounce, uniqueId } from "lodash";
+import { debounce, isString, uniqueId } from "lodash";
 import {
   computed,
   defineComponent,
@@ -19,9 +19,9 @@ import {
   Fragment,
 } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
-import { getRelativePosition } from "../../utils/tools";
+import { getRelativePosition, getViewArea } from "../../utils/tools";
 import { commonProps } from "./props";
-import { PopPositionType, PosiType } from "./type";
+import { PopPositionType, PositionEnum, PositionType, PosiType } from "./type";
 
 export default defineComponent({
   name: "Popover",
@@ -47,7 +47,6 @@ export default defineComponent({
     const style = ref<any>({});
     const arrowStyle = ref<any>({});
     const scrollNode = ref<HTMLElement[]>([]);
-
 
     const getPopoverDisabled = (): boolean => {
       if (props.disabled) return true;
@@ -151,56 +150,127 @@ export default defineComponent({
     };
     // -===========================================================
     const getPopoverPosition = () => {
-      if (props.isAlignment && !props.width) {
-        style.value["min-width"] = triggerAttribute.value.width + "px";
-      }
-      if (props.width) {
-        style.value.width = props.width;
-      } else {
-        style.value.width = "";
-      }
+      // 获取trigger位置
       const { x, y } = getRelativePosition(trigger.value);
-      switch (props.placement) {
-        case "top":
-          setTopPosition({ x, y });
+      let placement: PositionType = props.placement;
+      // 计算是否超出屏幕
+      placement = OutOfRange(placement, { x, y });
+      switch (placement) {
+        case PositionEnum.top:
+          getTopPosition({ x, y });
           break;
-        case "bottom":
-          setBottomPosition({ x, y });
+        case PositionEnum.topStart:
+          getTopStartPosition({ x, y });
+          break;
+        case PositionEnum.topEnd:
+          getTopEndPosition({ x, y });
+          break;
+        case PositionEnum.bottom:
+          getBottomPosition({ x, y });
           break;
         default:
           break;
       }
     };
-    // 设置top居中位置
-    const setTopPosition = ({ x, y }: PosiType) => {
+    const OutOfRange = (
+      placement: PositionType,
+      position: PosiType
+    ): PositionType => {
+      // 获取屏幕的实际宽高
+      const ViewArea = getViewArea();
+      let returnPlacement: PositionType = placement;
+      
+      if (placement.indexOf(PositionEnum.bottom) !== -1) {
+        if (position.y + contentAttribute.value.height > ViewArea.height) {
+          returnPlacement = PositionEnum.top;
+        }
+        // 判断左右是否超出
+        if (placement.indexOf(PositionEnum.left) !== -1) {
+
+        }
+      }
+      if (placement.indexOf(PositionEnum.top) !== -1) {
+        if (position.y - contentAttribute.value.height < 0) {
+          returnPlacement = PositionEnum.bottom;
+        }
+      }
+      return returnPlacement;
+    };
+    // 设置top的margin
+    const setTopMargin = ({ x, y }: PosiType, width: number | string) => {
       style.value["margin-bottom"] = "var(--m-space-arrow)";
-      arrowStyle.value = {
-        transform: `translateX(${
-          contentAttribute.value.width / 2 - 5
-        }px) rotate(45deg)`,
-        top: "-5px",
+
+      return {
+        arrow: {
+          transform: ` rotate(45deg)`,
+          top: "-5px",
+          left: isString(width) ? width : width + "px",
+        },
+        popover: {
+          top: y - (contentAttribute.value.height + getArrowPx()) + "px",
+        },
       };
-      popoverPosition.value.top =
-        y - (contentAttribute.value.height + getArrowPx()) + "px";
-      popoverPosition.value.left =
-        x +
-        (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) +
-        "px";
+    };
+    // 设置top居中位置
+    const getTopPosition = ({ x, y }: PosiType) => {
+      const getMargin = setTopMargin(
+        { x, y },
+        contentAttribute.value.width / 2 - 5
+      );
+      const arrowStyleObj = getMargin.arrow;
+      const popoverPositionObj = {
+        top: getMargin.popover.top,
+        left:
+          x +
+          (triggerAttribute.value.width / 2 -
+            contentAttribute.value.width / 2) +
+          "px",
+      };
+      setPosition(arrowStyleObj, popoverPositionObj);
+    };
+    // 设置topStart位置
+    const getTopStartPosition = ({ x, y }: PosiType) => {
+      const getMargin = setTopMargin({ x, y }, "10%");
+      const arrowStyleObj = getMargin.arrow;
+      const popoverPositionObj = {
+        top: getMargin.popover.top,
+        left: x + "px",
+      };
+      setPosition(arrowStyleObj, popoverPositionObj);
+    };
+    // 设置topEnd位置
+    const getTopEndPosition = ({ x, y }: PosiType) => {
+      const getMargin = setTopMargin({ x, y }, "80%");
+      const arrowStyleObj = getMargin.arrow;
+      const ViewArea = getViewArea();
+      const popoverPositionObj = {
+        top: getMargin.popover.top,
+        right: ViewArea.width - (x + triggerAttribute.value.width) + "px",
+      };
+      setPosition(arrowStyleObj, popoverPositionObj);
     };
     // 设置bottom居中位置
-    const setBottomPosition = ({ x, y }: PosiType) => {
+    const getBottomPosition = ({ x, y }: PosiType) => {
       style.value["margin-top"] = "var(--m-space-arrow)";
-      arrowStyle.value = {
+      const arrowStyleObj = {
         transform: `translate(${contentAttribute.value.width / 2 - 5}px, -${
           contentAttribute.value.height + getArrowPx() - 7
         }px) rotate(45deg)`,
-        // top: `-${contentAttribute.value.height + 3}px`,
       };
-      popoverPosition.value.left =
-        x +
-        (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) +
-        "px";
-      popoverPosition.value.top = y + triggerAttribute.value.height + "px";
+      const popoverPositionObj = {
+        top: y + triggerAttribute.value.height + "px",
+        left:
+          x +
+          (triggerAttribute.value.width / 2 -
+            contentAttribute.value.width / 2) +
+          "px",
+      };
+      setPosition(arrowStyleObj, popoverPositionObj);
+    };
+    // 设置弹出框样式
+    const setPosition = (arrowStyleObj: any, popoverPositionObj: any) => {
+      arrowStyle.value = arrowStyleObj;
+      popoverPosition.value = popoverPositionObj;
     };
     // 当滚动事件触发后移除元素
     function onScrollEvent() {
@@ -244,6 +314,14 @@ export default defineComponent({
         contentAttribute.value = { width, height };
       }
       content.style.display = display;
+      if (props.isAlignment && !props.width) {
+        style.value["min-width"] = triggerAttribute.value.width + "px";
+      }
+      if (props.width) {
+        style.value.width = props.width;
+      } else {
+        style.value.width = "";
+      }
       getPopoverPosition();
       bindScrollEvent(trigger.value);
     };
@@ -291,6 +369,7 @@ export default defineComponent({
       style,
       closePopover,
       showPopover,
+      popoverPosition,
     };
   },
   render() {

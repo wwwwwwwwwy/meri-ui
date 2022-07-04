@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 21:44:59
+ * @LastEditTime: 2022-07-04 09:41:28
  */
 import { computed, defineComponent, Fragment, h, ref } from "vue";
 import Popover from "../../popover";
@@ -44,6 +44,7 @@ export default defineComponent({
       radius: "4px",
       showArrow: false,
       displayDirective: "if",
+      placement:"bottom",
       isAlignment: true,
       onShow: showDropdownHandle,
       onClose: closeDropdownHandle,

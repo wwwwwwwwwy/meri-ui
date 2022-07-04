@@ -2,9 +2,10 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-30 10:23:27
+ * @LastEditTime: 2022-07-04 11:17:39
  */
-import { ExtractPropTypes, PropType } from "vue";
+import { ExtractPropTypes, Prop, PropType } from "vue";
+import { PositionEnum, PositionType } from "./type";
 
 export const commonProps = {
   content: {
@@ -20,8 +21,8 @@ export const commonProps = {
     default: true,
   },
   placement: {
-    type: String,
-    default: "top",
+    type: String as PropType<PositionType>,
+    default: PositionEnum.top,
   },
   width: String,
   visible: {
