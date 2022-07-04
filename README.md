@@ -126,7 +126,7 @@ mkdir packages/components/breadcrumb/src
 touch packages/components/breadcrumb/index.ts
 touch packages/components/breadcrumb/styles/index.less
 touch packages/components/breadcrumb/index.md
-touch packages/components/breadcrumb/src/Breadcrumb.tsx
+touch packages/components/breadcrumb/src/Notification.tsx
 touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 ```
 
@@ -312,4 +312,3 @@ packages/theme/index.less
 | 全局菜单  | 5000~5499   |
 | 顶栏  | 4000~4499   |
 | 侧边栏  | 3000~3499   |
-

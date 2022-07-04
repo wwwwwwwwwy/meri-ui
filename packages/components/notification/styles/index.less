@@ -1,0 +1,167 @@
+.m-notification {
+  &-container {
+    z-index: 4000;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    height: fit-content;
+    max-height: 100vh;
+
+    &::-webkit-scrollbar {
+      width: 5px !important;
+      height: 5px !important;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: transparent !important;
+    }
+
+
+    &--topLeft {
+      left: 0;
+      top: 0;
+    }
+
+    &--topRight {
+      right: 0;
+      top: 0;
+    }
+
+    &--bottomLeft {
+      left: 0;
+      bottom: 0;
+    }
+
+    &--bottomRight {
+      right: 0;
+      bottom: 0;
+    }
+
+
+  }
+
+  &-wrapper {
+    margin-bottom: 20px;
+    padding: 0 20px;
+    transition: transform 0.3s, opacity 0.3s;
+
+    &:first-child {
+      margin-top: 20px;
+    }
+  }
+
+  &-main {
+    font-family: inherit;
+    background-color: #FFFFFF;
+    width: 386px;
+    min-height: 108px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    opacity: 1;
+    border-radius: 4px;
+    border-left: 4px solid #3FBE72;
+    box-shadow: 0 12px 32px rgba(31, 36, 41, 0.1);
+    padding-bottom: 16px;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 21px 17px;
+    cursor: pointer;
+  }
+
+  &__content {
+    padding-left: 52px;
+    padding-top: 18px;
+    padding-right: 42px;
+
+    &__header {
+      color: #1F2429;
+      font-family: inherit;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    &__text {
+      font-family: inherit;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      color: #646C73;
+      margin-top: 10px;
+    }
+
+  }
+
+  &__link {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: right;
+    color: #215DD9;
+    margin-top: 18px;
+    padding-right: 16px;
+    cursor: pointer;
+  }
+
+
+  @keyframes NotificationFadeOut {
+    0% {
+      max-height: 150px;
+      margin-bottom: 16px;
+      opacity: 1
+    }
+
+    to {
+      max-height: 0;
+      margin-bottom: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      opacity: 0
+    }
+  }
+
+
+  &-fade-move,
+  &-fade-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  &-fade-enter-from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  &-fade-leave-to, &-fade-leave-active {
+    animation: NotificationFadeOut 0.3s ease-in-out;
+  }
+
+
+}
+
+
