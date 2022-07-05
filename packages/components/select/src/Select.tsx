@@ -1,20 +1,36 @@
-import { defineComponent, h, ref, Ref, computed, Teleport, watch, watchEffect, Transition } from 'vue'
+import {
+	defineComponent,
+	h,
+	ref,
+	Ref,
+	computed,
+	Teleport,
+	watch,
+	watchEffect,
+	Transition,
+	nextTick,
+	provide,
+	reactive,
+	Fragment
+} from 'vue'
+import { templateRef, onClickOutside, useFocus, useTemplateRefsList, useElementHover } from '@vueuse/core'
 import { Flow, Item } from '../../utils/types'
 import Popup from '../../popup/src/Popup'
-import _, { divide, flow, escapeRegExp } from 'lodash'
+import _, { divide, flow, escapeRegExp, isEqual } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
-import { templateRef, onClickOutside, useFocus } from '@vueuse/core'
 import { usePopupStyle } from './usePopupStyle'
 import iconClear from '../assets/clear.svg'
 import Tag from '../../tag/src/Tag'
-import Checkbox from '../../checkbox/src/Checkbox'
-import { State } from '../../checkbox/src/CheckboxProps'
+import Option from './Option'
+import { selectKey } from './token'
+import type { SelectContext } from './token'
 
 type ItemType = Item & { html?: string }
 
 const Select = defineComponent({
 	components: {
-		Popup
+		Popup,
+		Option
 	},
 	name: 'Select',
 	props: selectProps,
@@ -37,14 +53,36 @@ const Select = defineComponent({
 
 		const isActive = ref(false)
 		const { focused } = useFocus(refInput)
+		const isHovered = useElementHover(target)
+
+		const refs = useTemplateRefsList<HTMLDivElement>()
+
 		watch(selfOpen, () => {
 			focused.value = selfOpen.value
+			if (selfOpen.value) {
+				scrollToChecked()
+			}
 		})
 
+		const scrollToChecked = () => {
+			console.log('refs', refs)
+			const el = refs.value.find(
+				el =>
+					(el as any).$el.getAttribute('checked') === 'checked' ||
+					(el as any).$el.getAttribute('selected') === 'true'
+			) as any
+			nextTick(() => {
+				const top = el?.$el.offsetTop || 0
+				refPopup.value.scrollTop = top
+			})
+		}
+
 		const searchVal = ref('')
+
 		watchEffect(() => {
 			emit('search', searchVal.value)
 		})
+
 		const getSearchOptions = computed((): ItemType[] => {
 			const keyword = searchVal.value.trim()
 			if (keyword === '') {
@@ -59,7 +97,7 @@ const Select = defineComponent({
 			})
 		})
 		const getIsEmpty = computed(() => {
-			return getSearchOptions.value.length ? false : true
+			return getSearchOptions.value.length === 0
 		})
 		const selectItems: Ref<Item[]> = ref([])
 		const getSelectNames = computed(() => {
@@ -73,36 +111,22 @@ const Select = defineComponent({
 			emit('update:modelValue', getSelectIds)
 		})
 
+		watch(
+			() => props.modelValue,
+			newVal => {
+				if (isEqual(newVal, getSelectIds.value)) return
+				let newIds = newVal
+				if (typeof newVal === 'string') {
+					newIds = [newVal]
+				}
+				const newSelectItems = props.options.filter(el => newIds.includes(el.id))
+				selectItems.value = newSelectItems
+			}
+		)
+
 		const isShowValue = computed(() => {
 			return selectItems.value && selectItems.value.length > 0
 		})
-
-		const open = computed(() => (props.open === void 0 ? selfOpen.value : props.open))
-
-		const handleClickTrigger = (event: Event) => {
-			if (props.disabled) {
-				event.preventDefault()
-				return
-			}
-			isActive.value = true
-			focused.value = true
-			selfOpen.value = !selfOpen.value
-		}
-
-		const getIsSelect = (el: Item): boolean => {
-			if (props.multiple || searchVal.value) return false
-			if (Array.isArray(getSelectIds.value)) {
-				return getSelectIds.value.includes(el.id)
-			}
-			return getSelectIds.value === el.id
-		}
-
-		const getIsCheck = (el: Item): State => {
-			if (Array.isArray(getSelectIds.value)) {
-				return getSelectIds.value.includes(el.id) ? State.checked : State.uncheck
-			}
-			return State.uncheck
-		}
 
 		const getTagText = (text: string): string => {
 			if (props.maxTagTextLength && text.length > props.maxTagTextLength) {
@@ -114,7 +138,17 @@ const Select = defineComponent({
 			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
 		})
 
-		const handleClickItem = (el: Item, event: MouseEvent): void => {
+		const handleClickTrigger = (event: Event) => {
+			if (props.disabled) {
+				event.preventDefault()
+				return
+			}
+			isActive.value = true
+			focused.value = true
+			selfOpen.value = !selfOpen.value
+		}
+
+		const handleClickItem = (event: MouseEvent, el: Item): void => {
 			focused.value = true
 			if (el.disabled) {
 				event.stopPropagation()
@@ -127,6 +161,7 @@ const Select = defineComponent({
 				return
 			}
 			if (!getSelectIds.value.includes(el.id)) {
+				if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
 				selectItems.value.push(el)
 			} else {
 				const index = selectItems.value.findIndex(item => item.id === el.id)
@@ -146,7 +181,7 @@ const Select = defineComponent({
 
 		const handleCheckBoxClick = (event: MouseEvent, el: Item) => {
 			event.stopPropagation()
-			handleClickItem(el, event)
+			handleClickItem(event, el)
 		}
 
 		onClickOutside(
@@ -158,7 +193,19 @@ const Select = defineComponent({
 			{ ignore: [refPopup] }
 		)
 
-		const { windowStyle } = usePopupStyle(target, 10)
+		const { windowStyle } = usePopupStyle(target, 10, undefined, props.flow)
+
+		// 依赖注入
+		provide(
+			selectKey,
+			reactive({
+				props,
+				searchVal,
+				getSelectIds,
+				handleClickItem,
+				handleCheckBoxClick
+			}) as unknown as SelectContext
+		)
 
 		return () => {
 			// 获取按钮是Icon 合适对应得Select
@@ -234,7 +281,7 @@ const Select = defineComponent({
 				</div>
 			)
 			// 下拉图标和清空图标
-			const icon = <span class={['icon', 'IconUp', open.value ? 'rotate' : '']}></span>
+			const icon = <span class={['icon', 'IconUp', selfOpen.value ? 'rotate' : '']}></span>
 			const clearIcon = (
 				<span
 					class="icon"
@@ -249,38 +296,32 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
-						{open.value ? (
-							<div ref="popup" class="m-select-menu" size={props.size} style={windowStyle}>
-								{getSearchOptions.value.map((el: ItemType) => (
-									<span
-										class={['m-select-menu-item']}
-										checked={getIsSelect(el)}
-										disabled={el.disabled || false}
-										onClick={event => {
-											handleClickItem(el, event)
-										}}
-									>
-										{props.multiple ? (
-											<Checkbox
-												modelValue={getIsCheck(el)}
-												disabled={el.disabled}
-												onClick={(value, event) => {
-													handleCheckBoxClick(event, el)
-												}}
-											></Checkbox>
-										) : null}
-										<span v-html={el.html || el.name} class="m-select-menu-item-name"></span>
-									</span>
-								))}
-								{getIsEmpty ? (
-									slots.empty ? (
-										slots.empty?.()
-									) : (
-										<div class="m-select-menu-empty">{'暂无内容'}</div>
-									)
-								) : null}
+						{
+							<div
+								ref="popup"
+								v-show={selfOpen.value}
+								class="m-select-menu"
+								size={props.size}
+								style={windowStyle}
+							>
+								{slots.panelHeader?.()}
+								{slots.panelContent?.() ||
+									slots.default?.() ||
+									getSearchOptions.value.map((el: ItemType) => (
+										<Option
+											ref={refs.value.set}
+											value={el.id}
+											label={el.name}
+											disabled={el.disabled || false}
+										></Option>
+									))}
+								{}
+								{slots.panelFooter?.()}
+								{getIsEmpty.value
+									? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
+									: null}
 							</div>
-						) : null}
+						}
 					</Transition>
 				</Teleport>
 			)
@@ -288,8 +329,8 @@ const Select = defineComponent({
 			// 弹窗的内容
 			return (
 				<div {...selectProps} ref="target">
-					{slots.trigger ? slots.trigger?.() : input}
-					{isShowValue.value && props.clearable ? clearIcon : icon}
+					{slots.trigger?.() || input}
+					{isShowValue.value && props.clearable && isHovered.value ? clearIcon : icon}
 					{window}
 				</div>
 			)
