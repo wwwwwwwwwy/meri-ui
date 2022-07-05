@@ -1,50 +1,40 @@
-import { defineComponent, h } from 'vue';
-import { Item } from '../../utils/types';
-import tabsProps from "./TabsProps"
+/**
+ * @Description:
+ * @author: 邓红军
+ * @date: 2022/7/4
+ * @fileName: Tabs
+ */
+import {defineComponent, h, PropType} from 'vue';
+import {Item, Size} from '../../utils/types';
+
+
+export const tabsProps = {
+    type: {
+        default: "line",
+        type: String as PropType<'line' | 'segment' | 'border'>,
+    },
+    tip: {
+        default: false,
+        type: Boolean as PropType<boolean>,
+    },
+    size: {
+        default: "medium",
+        type: String as PropType<Size>,
+    }
+};
 
 const Tabs = defineComponent({
     name: "Tabs",
     props: tabsProps,
     emits: ["update:modelValue"],
-    setup(props, { slots, attrs, emit }) {
-
-        const click = (item: Item, e: Event) => {
-            if (item.disabled) return;
-            emit("update:modelValue", item.id);
-        }
-
-
+    setup(props, {slots, attrs, emit}) {
         return () => {
-            // 获取按钮是Icon 合适对应得Button
-            const classNames = ['m-tabs'];
-
-            const DomProps = {
-                ...attrs,
-                class: classNames,
-            };
-
-            // 获取当前对象是否是选中的对象
-            const hasOn = (item: Item) => {
-                return props.modelValue === item.id;
-            }
-
-            // 获取当前的样式
-            const getStyle = (item: Item) => {
-                const classNames = ["item"];
-                if (hasOn(item)) classNames.push("on");
-                if (item.disabled) classNames.push("disabled");
-                return classNames;
-            }
-
             return (
-                <div {...DomProps}>
-                    {
-                        props.items.map((item) => {
-                            return <div class={getStyle(item)} onClick={(e) => click(item, e)}>
-                                {item.name}
-                            </div>
-                        })
-                    }
+                <div class="m-tabs m-tabs--line m-tabs--line-medium">
+                    <div class="m-tab m-tab__active">页签一哈哈哈哈</div>
+                    <div class="m-tab">页签二</div>
+                    <div class="m-tab">页签三</div>
+                    <div class="m-tab">页签四</div>
                 </div>
             )
         }
