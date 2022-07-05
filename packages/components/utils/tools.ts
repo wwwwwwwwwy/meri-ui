@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-04 11:06:45
+ * @LastEditTime: 2022-07-05 16:17:09
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -37,17 +37,32 @@ export function getRelativePosition(element: HTMLElement) {
   };
 }
 // 获取浏览器窗口的宽和高
-export function getViewArea(){
-  if(document.compatMode == 'BackCompat'){
+export function getViewArea() {
+  if (document.compatMode == "BackCompat") {
     // 怪异模式
     return {
       width: document.body.clientWidth,
       height: document.body.clientHeight,
-    }
-  }else{
+    };
+  } else {
     return {
       width: document.documentElement.clientWidth,
       height: document.documentElement.clientHeight,
-    }
+    };
   }
 }
+
+/**
+ * 判断是否为偶数
+ * @param {*} num
+ */
+export const isEvnetNum = (num: number) => Number(num) % 2 === 0;
+
+/**
+ * 警告提示处理
+ * @param {String} module
+ * @param {*} info
+ */
+export const warn = (module: string, info: string) => {
+  console.warn(`[ A warning of birdpaper-ui ] - ${module}: ` + info);
+};
