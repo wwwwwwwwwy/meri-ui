@@ -1,13 +1,69 @@
-@import '../../../theme/tools.less';
+.m-tabs--border {
+  background-color: #FFFFFF;
+  border-radius: 4px;
 
-.m-tabs {
-  display: flex;
-  align-items: center;
-  padding: 2px;
-  font-family: initial;
+  .m-tab {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--gray-900);
+    font-size: 14px;
+    font-weight: 400;
+    border: 1px solid var(--gray-400);
+
+    &:not(:last-child) {
+      border-right: none;
+    }
 
 
+    &:first-child {
+      border-radius: 4px 0 0 4px;
+    }
 
+    &:last-child {
+      border-radius: 0 4px 4px 0;
+    }
+
+
+    &__name {
+      text-align: center;
+    }
+
+
+    &__active {
+      color: var(--blue-500);
+      background-color: var(--blue-100);
+      font-weight: 700;
+      border: 1px solid var(--blue-500) !important;
+
+      & + div {
+        border-left: none;
+      }
+    }
+
+    &__disabled {
+      color: var(--gray-400);
+    }
+
+
+  }
+
+  &-large .m-tab {
+    min-width: 102px;
+    padding: 9px 16px;
+  }
+
+  &-medium .m-tab {
+    min-width: 80px;
+    padding: 5px 12px;
+  }
+
+  &-small .m-tab {
+    min-width: 72px;
+    padding: 3px 8px;
+  }
 
 }
+
 

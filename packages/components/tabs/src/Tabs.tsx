@@ -5,36 +5,102 @@
  * @fileName: Tabs
  */
 import {defineComponent, h, PropType} from 'vue';
-import {Item, Size} from '../../utils/types';
-
+import {Size} from '../../utils/types';
 
 export const tabsProps = {
+    // 类型
     type: {
         default: "line",
         type: String as PropType<'line' | 'segment' | 'border'>,
     },
-    tip: {
-        default: false,
-        type: Boolean as PropType<boolean>,
-    },
+    //大小
     size: {
         default: "medium",
         type: String as PropType<Size>,
+    },
+    // 选中的值
+    modelValue: {
+        type: String as PropType<string>,
+        default: null
+    },
+    // 当前的选项
+    items: {
+        type: Array as PropType<any>,
+        default: () => []
+    },
+    // 回调函数
+    change: {
+        type: Function as PropType<(value: string) => void>,
     }
 };
 
 const Tabs = defineComponent({
     name: "Tabs",
     props: tabsProps,
-    emits: ["update:modelValue"],
+    emits: ["update:modelValue", "change"],
     setup(props, {slots, attrs, emit}) {
+
+        console.log(props);
+
+        // props
+        const tabsProps = {
+            class: [
+                `m-tabs`,
+                `m-tabs--${props.type}`,
+                `m-tabs--${props.type}-${props.size}`
+            ],
+        }
+
+        // 获取item style
+        function getStyle(item: any) {
+            const classNames = ["m-tab"];
+
+            // 如果是选中的
+            if (props.modelValue === item.id) {
+                classNames.push("m-tab__active");
+            }
+
+            // 如果是禁用的
+            if (item.disabled) {
+                classNames.push("m-tab__disabled");
+            }
+
+            return classNames
+        }
+
+        function click(item: any, e: Event) {
+            if (item.disabled) return;
+            emit("update:modelValue", item.id);
+            emit("change", item);
+
+        }
+
         return () => {
             return (
-                <div class="m-tabs m-tabs--line m-tabs--line-medium">
-                    <div class="m-tab m-tab__active">页签一哈哈哈哈</div>
-                    <div class="m-tab">页签二</div>
-                    <div class="m-tab">页签三</div>
-                    <div class="m-tab">页签四</div>
+                <div {...tabsProps}>
+
+                    {
+                        props.items.map((item: any, index: number) => {
+                            return (
+                                <div class={getStyle(item)} onClick={(e) => click(item, e)}>
+                                    <span class="m-tab__name ">页签一</span>
+
+                                    {/*显示tip小红点*/}
+                                    {(item?.tip && props.type === "line") && <span class="m-tab__tip">4</span>}
+                                </div>
+                            )
+                        })
+                    }
+                    {/*<div class="m-tab  ">*/}
+                    {/*    <span class="m-tab__name">页签二</span>*/}
+                    {/*    <span class="m-tab__tip">4</span>*/}
+                    {/*</div>*/}
+                    {/*<div class="m-tab ">*/}
+                    {/*    <span class="m-tab__name">页签二</span>*/}
+                    {/*</div>*/}
+                    {/*<div class="m-tab m-tab__disabled">*/}
+                    {/*    <span class="m-tab__name">页签三</span>*/}
+                    {/*</div>*/}
                 </div>
             )
         }

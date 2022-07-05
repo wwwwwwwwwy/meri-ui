@@ -1,29 +1,53 @@
-@import '../../../theme/tools.less';
-
-.m-tabs {
-  display: flex;
-  align-items: center;
+.m-tabs--segment {
   padding: 2px;
-  font-family: initial;
+  background-color: var(--gray-200);
+  border-radius: 4px;
 
-  &--line {
+  .m-tab {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--gray-900);
+    font-size: 14px;
+    font-weight: 400;
+
+    &__name {
+      text-align: center;
+    }
 
 
-    &-large {
+    &__active {
+      color: var(--blue-500);
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      font-weight: 700;
 
     }
 
-    &-medium {
-      .m-tab {
-        min-width: 96px;
-        padding: 0 16px;
-      }
-    }
-
-    &-small {
+    &__disabled {
+      color: var(--gray-400);
 
     }
+
+
+  }
+
+  &-large .m-tab {
+    min-width: 102px;
+    padding: 9px 16px;
+  }
+
+  &-medium .m-tab {
+    min-width: 80px;
+    padding: 5px 12px;
+  }
+
+  &-small .m-tab{
+    min-width: 72px;
+    padding: 3px 8px;
   }
 
 }
+
 

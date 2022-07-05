@@ -4,13 +4,13 @@
 
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-import { range } from "lodash";
-import { Item } from "../../utils/types";
+import {defineComponent, ref} from "vue";
+import {range} from "lodash";
+import {Item} from "../../utils/types";
 
 export default defineComponent({
   setup() {
-    const items = ref<Item[]>([
+    const items = ref<any[]>([
       {
         id: "1",
         name: `单选按钮`,
@@ -30,6 +30,7 @@ export default defineComponent({
         id: "4",
         name: `单选按钮`,
         disabled: false,
+        tip: 4,
       },
       {
         id: "5",
@@ -40,7 +41,7 @@ export default defineComponent({
 
     const on = ref("2");
 
-    return { items, on };
+    return {items, on};
   },
 });
 </script>
