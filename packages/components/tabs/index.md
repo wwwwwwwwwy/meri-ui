@@ -19,14 +19,21 @@ sidebarDepth: 2
 
 ## API
 
-| 名称                    | 类型                                       | 可选值                           | 默认值    | 说明                               |
-|:----------------------|:-----------------------------------------|:------------------------------|:-------|:---------------------------------|
-| model-value / v-model | String                                   | -                             | -      | 选中的对象ID                          |
-| items                 | [ ]                                      | -                             | [ ]    | 选项集合                             |
-| type                  | string                                   | `line` - `segment` - `border` | line   | 类型                               |
-| size                  | string                                   | `large` - `medium` - `small`  | medium | 大小，line模式下只有`large` - `medium`可选 |
-| change                | 	function(id: string, event: MouseEvent) | -                             | -      | 点击回调事件                           |
+### Attributes
 
+| 名称                    | 类型                                      | 可选值                           | 默认值    | 说明                               |
+|:----------------------|:----------------------------------------|:------------------------------|:-------|:---------------------------------|
+| model-value / v-model | String                                  | -                             | -      | 选中的对象ID                          |
+| items                 | [ ]                                     | -                             | [ ]    | 选项集合                             |
+| type                  | string                                  | `line` - `segment` - `border` | line   | 类型                               |
+| size                  | string                                  | `large` - `medium` - `small`  | medium | 大小，line模式下只有`large` - `medium`可选 |
+| change                | function(id: string, event: MouseEvent) | -                             | -      | 点击回调事件                           |
+
+### Events
+
+| 名称     | 类型                                      | 可选值 | 默认值 | 说明     |
+|:-------|:----------------------------------------|:----|:----|:-------|
+| change | function(id: string, event: MouseEvent) | -   | -   | 点击回调事件 |
 
 ```
 // 单个对象
