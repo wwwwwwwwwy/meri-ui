@@ -4,8 +4,9 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType} from 'vue';
+import {defineComponent, h, PropType, ref, watch, onMounted, nextTick, watchEffect} from 'vue';
 import {Size} from '../../utils/types';
+import {templateRef} from "@vueuse/core";
 
 export const tabsProps = {
     // 类型
@@ -41,6 +42,51 @@ const Tabs = defineComponent({
     setup(props, {slots, attrs, emit}) {
 
         console.log(props);
+        // 当前组件
+        const refTabs = templateRef<HTMLElement>('refTabs', null);
+
+        //线性模式////////////////
+
+        //bar 位置样式
+        const inkBarStyle = ref({left: "0"});
+
+        if (props.type === "line") {
+            // 初始化bar left
+            onMounted(() => {
+                updateInkBarStyle()
+            })
+
+            watch(() => props.modelValue, (cb) => {
+                void nextTick(() => {
+                    updateInkBarStyle()
+                })
+            })
+
+
+            //线性的选中bar长度
+            const lineInkBar = props.size === "large" ? 96 : 40;
+
+
+            // line bar 位置
+            function updateInkBarStyle() {
+                const e: any = refTabs.value?.querySelector(".m-tab__active");
+                let offsetLeft = e?.offsetLeft;
+                let offsetWidth = e?.offsetWidth;
+                if (offsetWidth > lineInkBar) {
+                    offsetLeft = (offsetLeft + (offsetWidth / 2)) - (lineInkBar / 2);
+                }
+                inkBarStyle.value.left = `${offsetLeft}px`;
+            }
+
+        }
+
+        function getTip(item: any) {
+            if (item?.tip && props.type === "line") return (<span class="m-tab__tip">{item.tip}</span>)
+            return null
+        }
+
+        ///线性模式结束///////////////////////
+
 
         // props
         const tabsProps = {
@@ -68,39 +114,29 @@ const Tabs = defineComponent({
             return classNames
         }
 
-        function click(item: any, e: Event) {
+        // 点击事件
+        function click(item: any, e: any) {
             if (item.disabled) return;
             emit("update:modelValue", item.id);
-            emit("change", item);
-
+            emit("change", item, e);
         }
+
 
         return () => {
             return (
-                <div {...tabsProps}>
-
+                <div ref="refTabs" {...tabsProps}>
                     {
                         props.items.map((item: any, index: number) => {
                             return (
-                                <div class={getStyle(item)} onClick={(e) => click(item, e)}>
-                                    <span class="m-tab__name ">页签一</span>
-
+                                <div class={getStyle(item)} onClick={(e) => click(item, e?.target)}>
+                                    {item.name}
                                     {/*显示tip小红点*/}
-                                    {(item?.tip && props.type === "line") && <span class="m-tab__tip">4</span>}
+                                    {getTip(item)}
                                 </div>
                             )
                         })
                     }
-                    {/*<div class="m-tab  ">*/}
-                    {/*    <span class="m-tab__name">页签二</span>*/}
-                    {/*    <span class="m-tab__tip">4</span>*/}
-                    {/*</div>*/}
-                    {/*<div class="m-tab ">*/}
-                    {/*    <span class="m-tab__name">页签二</span>*/}
-                    {/*</div>*/}
-                    {/*<div class="m-tab m-tab__disabled">*/}
-                    {/*    <span class="m-tab__name">页签三</span>*/}
-                    {/*</div>*/}
+                    {props.type == "line" && <div class="m-tabs-inkBar" style={inkBarStyle.value}></div>}
                 </div>
             )
         }

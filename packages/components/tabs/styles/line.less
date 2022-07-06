@@ -1,113 +1,113 @@
-.m-tabs--line {
-  .m-tab {
-    min-width: 96px;
-    padding: 0 16px;
-    text-align: center;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    font-style: normal;
-    position: relative;
+.m-tabs {
 
-
-    &__tip {
-      display: inline-flex;
-      align-items: center;
-      color: #fff;
-      background-color: var(--red-500);
-      margin-left: 4px;
-      padding: 5px 6px;
-      border-radius: 50%;
-      font-size: 12px;
-      width: 18px;
-      height: 18px;
-
-    }
-
-    &:hover {
-      background-color: var(--gray-200);
-      border-radius: 4px;
-    }
-
-    &__name {
-      min-height: 48px;
+  &--line {
+    .m-tab {
+      min-width: 96px;
+      padding: 0 16px;
+      text-align: center;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-height: 48px;
+      font-style: normal;
+      position: relative;
+
+
+      &__tip {
+        display: inline-flex;
+        align-items: center;
+        color: #fff;
+        background-color: var(--red-500);
+        margin-left: 4px;
+        padding: 5px 6px;
+        border-radius: 50%;
+        font-size: 12px;
+        width: 18px;
+        height: 18px;
+
+      }
+
+      &:hover {
+        background-color: var(--gray-200);
+        border-radius: 4px;
+      }
+
+
+      &__active {
+        color: var(--blue-500);
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+
+      &__disabled {
+        color: var(--gray-400);
+
+        &:hover {
+          background-color: transparent;
+          border-radius: 0;
+          cursor: not-allowed;
+        }
+      }
+
     }
 
 
-    &__active {
-      color: var(--blue-500);
-      transition: all 0.15s ease-in;
+    &-large {
+      font-size: 16px;
 
-      &::after {
-        content: ' ';
-        position: absolute;
-        bottom: 0;
-        left: 0;
+      .m-tabs-inkBar {
         width: 96px;
-        height: 2px;
-        background-color: var(--blue-500);
-        margin: auto;
-        right: 0;
       }
 
-      &:hover {
-        background-color: transparent;
-      }
-    }
+      .m-tab {
+        font-weight: 400;
 
-    &__disabled {
-      color: var(--gray-400);
-
-      &:hover {
-        background-color: transparent;
-        border-radius: 0;
-        cursor: not-allowed;
-      }
-    }
-
-  }
-
-
-  &-large {
-    font-size: 16px;
-
-    .m-tab {
-      font-weight: 400;
-
-      &__active {
-        font-weight: 700;
-      }
-    }
-  }
-
-  &-medium {
-    font-size: 14px;
-
-    .m-tab {
-      font-weight: 400;
-
-      &__name {
-      }
-
-      &__active {
-        font-weight: 700;
-
-        &::after {
-          width: 40px;
+        &__active {
+          //font-weight: 700;
         }
       }
     }
 
+    &-medium {
+      font-size: 14px;
+
+
+      .m-tabs-inkBar {
+        width: 40px;
+      }
+
+      .m-tab {
+        font-weight: 400;
+
+
+        &__active {
+          //font-weight: 700;
+
+          //&::after {
+          //  width: 40px;
+          //}
+        }
+      }
+
+    }
+
+    &-small {
+
+    }
   }
 
-  &-small {
-
+  &-inkBar {
+    width: 96px;
+    transition: width .3s, left .3s, right .3s;
+    height: 2px;
+    position: absolute;
+    background-color: var(--blue-500);
+    pointer-events: none;
+    left: 0;
+    bottom: 0;
   }
-
 }
 
