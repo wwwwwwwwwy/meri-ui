@@ -2,10 +2,10 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:13:37
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-05 16:21:21
+ * @LastEditTime: 2022-07-06 10:24:48
  */
 import { ExtractPropTypes, PropType } from "vue";
-import { usePaginationValidator } from "./pagination";
+import { usePaginationValidator } from "./pagination-tool";
 const { pagerCountValidator, layoutValidator } = usePaginationValidator();
 const props = {
   total: { type: [Number, String] as PropType<string | number>, default: 0 }, // 总数 The total number of

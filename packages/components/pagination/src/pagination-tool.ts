@@ -200,7 +200,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
     const { layout, simple } = props;
     const layout_list = simple ? ["prev", "simple", "next"] : layout.split(","); // 可自定义的分页布局配置
 
-    const components: { name: string; component: Component }[] = [];
+    const components: any = [];
 
     // 各组件的属性以及事件配置
     const component_map = {
@@ -210,7 +210,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
       pager: pagerComponents.value,
       next: nextComponents.value,
       jumper: jumperComponents.value,
-      sizes: sizesComponents.value,
+      // sizes: sizesComponents.value,
       simple: simpleComponents.value,
     };
 

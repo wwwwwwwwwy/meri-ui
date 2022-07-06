@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-28 19:53:00
+ * @LastEditTime: 2022-07-06 10:26:19
  */
 export * from './avatar'
 export * from './button'
@@ -25,3 +25,4 @@ export * from './anchor'
 export * from './popover'
 export * from './breadcrumb'
 export * from './dropdown-2'
+export * from './pagination'

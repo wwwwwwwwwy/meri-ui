@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-04 18:00:33
+ * @LastEditTime: 2022-07-06 10:51:44
 -->
 <template>
   <div class="ssssss">
@@ -117,7 +117,15 @@
         >
         </m-dropdown2>
       </div>
-      <div id="anchorFun">anchorFun</div>
+      <div id="anchorFun">
+        <m-pagination
+          background
+          :page-num="pageNum"
+          :total="200"
+          layout="prev,pager,next,total"
+        ></m-pagination>
+      </div>
+
       <br />
       <br />
       <br />
@@ -152,7 +160,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, toRefs } from "vue";
+import { defineComponent, reactive, ref, toRefs } from "vue";
 import { DropdownOption } from "../packages/components/dropdown-2/src/type";
 
 export default defineComponent({
@@ -244,6 +252,7 @@ export default defineComponent({
       btnClick: () => {
         console.log(111111);
       },
+      pageNum: ref(1),
     };
   },
 });

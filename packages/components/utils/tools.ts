@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-05 16:17:09
+ * @LastEditTime: 2022-07-06 10:26:01
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -65,4 +65,14 @@ export const isEvnetNum = (num: number) => Number(num) % 2 === 0;
  */
 export const warn = (module: string, info: string) => {
   console.warn(`[ A warning of birdpaper-ui ] - ${module}: ` + info);
+};
+
+/**
+ * 将数值限制为整数
+ * @param {*} v
+ * @returns
+ */
+export const beInteger = (v: any) => {
+  let val = v + "";
+  return val.replace(/\D/g, "");
 };
