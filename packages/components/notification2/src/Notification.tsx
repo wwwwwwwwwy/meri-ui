@@ -35,11 +35,14 @@ const Notification = defineComponent({
         const varsStlye = {
             class: classNames
         }
-       
+        const handleClick = ((index: number) => {
+            // console.log(index)
+            console.log(this.notificationTopRight)
+        })
         return () => {
             props.notificationList.forEach(item => {
                 
-                console.log(item.handle)
+                // console.log(item.showClose)
             });
             return (
                 <ul  class={classNames}>
@@ -53,14 +56,20 @@ const Notification = defineComponent({
                                                     <MIcon type={item.type} width="22"></MIcon>
                                                     <div className="title-name">{item.title}{index}</div>
                                                 </div>
-                                               <div className="title-right">
-                                                    <MIcon type="close"></MIcon>
-                                               </div>
+                                                <div v-show={item.showClose} className="title-right" onClick={handleClick.bind(this,index)}>
+                                                    <MIcon type={'close'} width='22'></MIcon>
+                                                </div>
+                                               
                                         </div>
                                         <div className="message-box">{item.message}</div>
                                         <slot>
                                             <div v-show={item.handle} className="handle-box">
-                                                <MButton>{item.handle}</MButton>
+                                            {item.handle.map((handleItem, i: any) => {
+                                                return (
+                                                    <MButton type={handleItem.type} onClick={handleClick.bind(this,index)}>{handleItem.text}</MButton>
+                                                );
+                                            })}
+                                                
                                             </div>
                                             
                                         </slot>
@@ -91,7 +100,10 @@ const instanceBottomRight = ref<VNode>();
 // 处理数据
 function handleData(obj: object): void {
     // 数据添加
-    if( obj.position.trim() === 'top-right' || !obj.position  ) {
+    if( !obj.position ) {
+        obj.position = 'top-right';
+    }
+    if( obj.position.trim() === 'top-right' ) {
         notificationTopRight.push(obj);
         // 数据删除
         setTimeout(() => {
@@ -195,7 +207,21 @@ function handleData(obj: object): void {
 
     
 }
-
+// 清除数据
+function clearData(): void {
+    debugger
+    if (instanceTopRight) {
+        instanceTopRight?.component?.proxy?.destroyAll();
+    }
+    // instanceTopRight.value = [];
+    // instanceTopLeft.value = [];
+    // instanceBottomLeft.value = [];
+    // instanceBottomRight.value = [];
+}
+function handleType(obj: object,type: string): void {
+    obj.type = type;
+    handleData(obj)
+}
 interface NotificationImplements {
     open(fu: object): void
 }
@@ -209,8 +235,21 @@ class NotificationClass implements NotificationImplements {
     // error(title: string): void {
     //     handleData('error', title);
     // }
-    open(obj: object): void {
-        handleData(obj);
+    success(obj: object): void {
+        handleType(obj,'success');
+    }
+    error(obj: object): void {
+        handleType(obj,'error');
+    }
+    info(obj: object): void {
+        handleType(obj,'info');
+    }
+    warning(obj: object): void {
+        handleType(obj,'warning');
+    }
+    destroyAll(): void {
+        console.log('destroyAll---------')
+        clearData();
     }
 }
 

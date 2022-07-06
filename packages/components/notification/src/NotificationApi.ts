@@ -3,21 +3,27 @@ import Notification, {IconType, NotificationPosition} from "./Notification";
 
 
 let notificationVM: any = null;
-
+const NotificationVMObj = {
+    topRight: '',
+    topLeft: '',
+    bottomLeft: '',
+    bottomRight: ''
+}
 const open = (options: any): void => {
     //获取实例
-    const container = document.querySelector(".m-notification-container");
+    const container = document.querySelector(".m-notification-container--"+options.position);
+    
     //创建实例
     const div = document.createElement('div');
 
-    if (notificationVM) {
-        notificationVM?.component?.proxy?.add(options);
+    if (NotificationVMObj[options.position]) {
+       NotificationVMObj[options.position]?.component?.proxy?.add(options);
         return;
     }
 
     const vm = createVNode(Notification, options);
 
-    notificationVM = vm;
+    NotificationVMObj[options.position] = vm;
 
     render(vm, div);
 
@@ -25,23 +31,14 @@ const open = (options: any): void => {
     if (!container) {
         document.body.appendChild(div.firstElementChild!);
     }
-
-    notificationVM?.component?.proxy?.add(options);
+    NotificationVMObj[options.position]?.component?.proxy?.add(options);
 }
 
 const destroyAll = (): void => {
-    // const container: any = document.querySelector(".m-notification-container");
-    // const div = document.createElement('div');
-    if (notificationVM) {
-        //     console.log(notificationVM);
-        //     console.log(notificationVM?.component?.proxy);
-        notificationVM?.component?.proxy?.destroyAll();
-        //
-        //     //     notificationVM?.component?.ctx.notifications.forEach((f: any, i: any) => {
-        //     //         console.log(f);
-        //     //         f?.onClose();
-        //     //     })
-        //     // }
+    for (const key in NotificationVMObj) {
+        if(  NotificationVMObj[key] ) {
+            NotificationVMObj[key]?.component?.proxy?.destroyAll();
+        }
     }
 }
 
@@ -54,10 +51,12 @@ export interface Options {
     content?: string | VNodeChild;
     icon?: string;
     onClick?: () => void;
-    closable?: boolean;
+    showClose?: boolean;
+    dangerouslyUseHTMLString?: boolean;
     action?: string | VNodeChild;
     maxCount?: number;
-    footer?: string | VNodeChild;
+    footer?: any | VNodeChild;
+    appendTo: VNodeChild;
 }
 
 

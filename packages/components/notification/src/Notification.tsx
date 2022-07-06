@@ -10,9 +10,14 @@ import {
     h,
     reactive,
     TransitionGroup,
-    ref
+    ref,
+    onMounted,
+    handleError
 } from 'vue';
 import SuccessIcon from "./icons/SuccessIcon";
+import ErrorIcon from "./icons/ErrorIcon";
+import InfoIcon from "./icons/InfoIcon";
+import WarningIcon from "./icons/WarningIcon";
 import CloseIcon from "./icons/CloseIcon";
 
 let seed = 0;
@@ -26,10 +31,10 @@ function getUuid() {
 
 
 const iconRenderMap = {
-    // info: () => <InfoIcon />,
+    info: () => <InfoIcon />,
     success: () => <SuccessIcon/>,
-    // warning: () => <WarningIcon />,
-    // error: () => <ErrorIcon />,
+    warning: () => <WarningIcon />,
+    error: () => <ErrorIcon />,
     // default: () => null
 }
 export type NotificationPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
@@ -41,14 +46,20 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close} = this;
+        const {position, notices, close, mouseEnter, mouseLeave, loaded} = this;
         let Vm = notices.map((item: any, index: number) => {
             if (!item.visible) return null;
             return (
-                <div class="m-notification-wrapper" key={item.id}>
-                    <div class="m-notification-main">
-                        <div class="m-notification__icon">{iconRenderMap.success()}</div>
-                        <div class="m-notification__close" onClick={(e) => {
+                <div 
+                    class="m-notification-wrapper" 
+                    key={item.id} 
+                    onMouseenter={(e) => {mouseEnter(item)}}
+                    onMouseleave={(e) => {mouseLeave(item)}}
+                    onload={(e) => {loaded(item,index)}}
+                >
+                    <div class={"m-notification-main m-notification-main--"+item.type}>
+                        <div class="m-notification__icon">{iconRenderMap[item.type]()}</div>
+                        <div v-show={item.showClose != false} class="m-notification__close" onClick={(e) => {
                             close(index);
                             item.onClose && item.onClose(e, index);
                         }}>
@@ -56,13 +67,16 @@ export default defineComponent({
                         </div>
                         <div class="m-notification__content">
                             <div class="m-notification__content__header">{item.id}</div>
-                            <div
-                                class="m-notification__content__text">2022.02.13所提交的启用策略申请已审批通过，所申请策略已流转到“已启用策略”中。
-                            </div>
+                            {
+                                item.dangerouslyUseHTMLString ? 
+                                <div class="m-notification__content__text" v-html={item.content}></div> :
+                                <div class="m-notification__content__text">{item.content}</div>
+                            }
+                            
                         </div>
-                        <div class="m-notification__link">
+                        {/* <div class="m-notification__link">
                             查看启用策略
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             )
@@ -82,23 +96,35 @@ export default defineComponent({
         let notices: any = ref([]); // 存放所有的通知
         let maxCount = 3; // 最大通知数量
         let position = ref(null); // 通知的位置
-
+        let duration = ref<number>(5000);//通知时长
+        let timer = ref(null);
         // 添加通知
         const add = (options: any) => {
             position.value = options.position || 'topRight';
-
+            if( !options.duration && options.duration != 0 ) {
+                options.duration = duration.value;
+            }
             // 限制最多三个
             if (notices.value.length > maxCount) {
                 notices.value.shift();
             }
-
-
+            
             notices.value.push({
                 ...options,
                 id: getUuid(),
                 visible: true,
             });
-
+            handletimer(notices.value[notices.value.length-1])
+        }
+        const handletimer = (item: object) => {
+            if( item.duration > 0 ) {
+                timer.value = setTimeout(() => {
+                    console.log(item.id)
+                    item.visible = false;
+                    timer.value = null;
+                }, item.duration);
+            }
+            
         }
         // 关闭通知
         const close = (index: number) => {
@@ -109,13 +135,29 @@ export default defineComponent({
         const destroyAll = () => {
             notices.value = []
         }
-
+        //鼠标悬浮
+        const mouseEnter = (item: object) => {
+            item.visible = true;
+            clearTimeout(timer.value)
+            timer.value = null
+        }
+        //鼠标移开
+        const mouseLeave = (item: object) => {
+            handletimer(item);
+        }
+        const loaded = (item: object, index: number) => {
+            debugger
+        }
         return {
             notices,
             position,
             add,
             close,
-            destroyAll
+            destroyAll,
+            mouseEnter,
+            mouseLeave,
+            duration,
+            loaded
         }
     },
 })

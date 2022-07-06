@@ -1,34 +1,46 @@
 import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled } from '../../utils/types';
 import ikonProps from "./IllustrationProps"
-import nocontent from '../static/normal/no-content.svg'
-import noaccess from '../static/normal/no-access.svg'
-import nomessage from '../static/normal/no-message.svg'
-import networkdisconnected from '../static/normal/network-disconnected.svg'
-import nodata from '../static/normal/no-data.svg'
-import nosearchresult from '../static/normal/no-search-result.svg'
-import pageloadfailure from '../static/normal/page-load-failure.svg'
-import success from '../static/normal/success.svg'
+
+import NocontentIcon from './icons/NoContentIcon'
+import NoAccessIcon from './icons/NoAccessIcon'
+import NoMessageIcon from './icons/NoMessageIcon'
+import NetworkDisconnectedIcon from './icons/NetworkDisconnectedIcon'
+import NoSearchResultIcon from './icons/NoSearchResultIcon'
+import NoDataIcon from './icons/NoDataIcon'
+import PageLoadFailureIcon from './icons/PageLoadFailureIcon'
+import SuccessIcon from './icons/SuccessIcon'
+
+const iconRenderMap = {
+    noContent: (size) => <NocontentIcon size={size}/>,
+    noAccess: (size) => <NoAccessIcon size={size}/>,
+    noMessage: (size) => <NoMessageIcon />,
+    networkDisconnected: (size) => <NetworkDisconnectedIcon size={size}/>,
+    noSearchResult: (size) => <NoSearchResultIcon size={size}/>,
+    noData: (size) => <NoDataIcon />,
+    pageLoadFailure: (size) => <PageLoadFailureIcon size={size}/>,
+    success: (size) => <SuccessIcon size={size} />
+}
 const Illustration = defineComponent({
     name: "Illustration",
     props: ikonProps,
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
-        console.log(props.size)
-        
         return () => {
+            if( !props.type) {
+                return ''
+            }
             const size = props.size == 'small' ? 'small' : 'normal';
             let img;
             let title ;
-            let description;
-            let handle;
+            let content;
+            let footer;
             
             if( slots.img ) {
                 img = <div className='img-box'>{slots.img()}</div>
-                
             }else if( props.type ) {
                 img = <div className='img-box'>
-                        <img src={nomessage} alt="" />
+                        {iconRenderMap[props.type](size)}
                     </div>
                 
             }
@@ -38,20 +50,20 @@ const Illustration = defineComponent({
             }else if( props.title ) {
                 title = <div className='title-box'>{props.title}</div>
             }
-            if( slots.description ) {
-                description = <div className='description-box'>{slots.description()}</div>
-            }else if( props.description ) {
-                description = <div className='description-box'>{props.description}</div>
+            if( slots.content ) {
+                content = <div className='description-box'>{slots.content()}</div>
+            }else if( props.content ) {
+                content = <div className='description-box'>{props.content}</div>
             }
-            if( slots.handle ) {
-                handle = <div className='description-box'>{slots.handle()}</div>
+            if( slots.footer ) {
+                footer = <div className='footer-box'>{slots.footer()}</div>
             }
             return (
                 <div className='illustration-box' v-show={title}>
                     {img ? img : ''}
                     {title ? title : ''}
-                    {description ? description : ''}
-                    {handle ? handle : ''}
+                    {content ? content : ''}
+                    {footer ? footer : ''}
                 </div>
             )
         }

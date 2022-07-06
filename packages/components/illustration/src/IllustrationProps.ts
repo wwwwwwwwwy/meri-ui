@@ -1,19 +1,21 @@
-import { PropType } from "vue";
+import { PropType, VNodeChild } from "vue";
+type IllustrationType = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
+type SizeType = 'small | normal'
 const illustration = {
     size: {//大小norma'/small
-        type: String as PropType<string>,
+        type: String as PropType<SizeType>,
         default: 'normal',
     },
     type: {//类型
-        type: String as PropType<string>,
-        default: "no-content"
-    },
-    title: {//标题 必填项
-        type: String as PropType<string>,
+        type: String as PropType<IllustrationType>,
         default: ""
     },
-    description: {//描述
-        type: String as PropType<string>,
+    title: {//标题 必填项
+        type: String as PropType<string | VNodeChild>,
+        default: ""
+    },
+    content: {//描述
+        type: String as PropType<string | VNodeChild>,
         default: ""
     },
 } as const;
