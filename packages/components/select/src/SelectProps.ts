@@ -56,11 +56,13 @@ export const selectProps = {
 	},
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {
-		type: Number as PropType<number>
+		type: Number as PropType<number>,
+		default: 0
 	},
 	// 最大显示的 tag 文本长度
 	maxTagTextLength: {
-		type: Number as PropType<number>
+		type: Number as PropType<number>,
+		default: 0
 	},
 	// 下拉框弹出方向
 	flow: {

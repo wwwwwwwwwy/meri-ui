@@ -25,20 +25,14 @@
 		<div v-if="isShow" style="width: 100px; height: 100px; background: #000"></div>
 		<m-select
 			v-model="selectValue"
-			searchable
-			:multipleLimit="3"
-			mode="tags"
-			:maxTagCount="2"
-			:maxTagTextLength="5"
 			:options="list"
+			:maxTagCount="10"
+			:maxTagTextLength="5"
 			clearable
+			size="medium"
 			style="margin-top: 200px; margin-left: 50px"
 		>
 			<template v-slot:prefix>标签：</template>
-			<m-option>啦啦啦</m-option>
-			<m-option>花蛤</m-option>
-			<m-option>画画</m-option>
-			<m-option>凉快凉快</m-option>
 			<!-- <template v-slot:trigger>这里是自定义的触发器</template> -->
 		</m-select>
 	</div>

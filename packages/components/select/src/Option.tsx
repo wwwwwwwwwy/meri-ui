@@ -2,10 +2,10 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-05 18:08:04
+ * @LastEditTime: 2022-07-06 15:17:49
  * @Description: option组件
  */
-import { h, computed, defineComponent, PropType, inject, toRefs } from 'vue'
+import { h, computed, defineComponent, PropType, inject, toRefs, onBeforeMount } from 'vue'
 import { selectKey } from './token'
 import { isNil } from 'lodash'
 import type { SelectContext } from './token'
@@ -20,6 +20,15 @@ const Option = defineComponent({
 	emits: optionEmits,
 	setup(props, { slots }) {
 		const select = inject(selectKey) as SelectContext
+
+		const itemData = computed(() => {
+			return {
+				id: props.value,
+				name: props.label || props.value,
+				disabled: props.disabled,
+				html: props.html
+			}
+		})
 
 		const getIsSelect = computed((): boolean => {
 			const id = props.value
@@ -40,12 +49,16 @@ const Option = defineComponent({
 		})
 
 		const handleClickOption = (event: MouseEvent): void => {
-			select.handleClickItem(event, { id: props.value, name: props.label, disabled: props.disabled })
+			select.handleClickItem(event, itemData.value)
 		}
 
 		const handleCheckBoxClick = (event: MouseEvent): void => {
-			select.handleCheckBoxClick(event, { id: props.value, name: props.label, disabled: props.disabled })
+			select.handleCheckBoxClick(event, itemData.value)
 		}
+
+		onBeforeMount(() => {
+			select.setCacheOptions(itemData.value)
+		})
 
 		return () => (
 			<span
@@ -57,8 +70,7 @@ const Option = defineComponent({
 					handleClickOption(event)
 				}}
 			>
-				{slots.default?.()}
-				{!slots.default && select.props.multiple ? (
+				{select.props.multiple ? (
 					<Checkbox
 						modelValue={getIsCheck.value}
 						disabled={props.disabled}
@@ -67,6 +79,7 @@ const Option = defineComponent({
 						}}
 					></Checkbox>
 				) : null}
+				{slots.default?.()}
 				{!slots.default ? (
 					<span v-html={props.html || props.label || props.value} class="m-select-menu-item-name"></span>
 				) : null}

@@ -39,12 +39,10 @@ const Select = defineComponent({
 	setup(props, { slots, attrs, emit }) {
 		// 当前组件
 		const target = templateRef<HTMLElement>('target', null)
-		// 当前图标
-		const refIcon = templateRef<HTMLElement>('icon', null)
+
 		// 当前输入框
 		const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null)
-		// 当前弹窗的对象
-		const redWindow = templateRef<HTMLElement>('window', null)
+
 		// 当前显示的弹窗
 		const refPopup = templateRef<HTMLElement>('popup', null)
 
@@ -54,6 +52,20 @@ const Select = defineComponent({
 		const isActive = ref(false)
 		const { focused } = useFocus(refInput)
 		const isHovered = useElementHover(target)
+
+		const cachedOptions: Ref<Item[]> = ref([])
+
+		const setCacheOptions = (el: Item) => {
+			const { id, name } = el
+			const isHas = cachedOptions.value.map(e => e.id).includes(id)
+			if (!isHas) {
+				cachedOptions.value.push(el)
+			}
+		}
+
+		const optionsArray = computed(() => {
+			return props.options?.length ? props.options : cachedOptions.value
+		})
 
 		const refs = useTemplateRefsList<HTMLDivElement>()
 
@@ -86,10 +98,10 @@ const Select = defineComponent({
 		const getSearchOptions = computed((): ItemType[] => {
 			const keyword = searchVal.value.trim()
 			if (keyword === '') {
-				return props.options
+				return optionsArray.value
 			}
 			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-			const searchArr = props.options.filter(el => el.name.search(Reg) !== -1)
+			const searchArr = optionsArray.value.filter(el => el.name.search(Reg) !== -1)
 			return searchArr.map(el => {
 				const newEl = { ...el, ...{ html: '' } }
 				newEl.html = el.name.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
@@ -107,6 +119,33 @@ const Select = defineComponent({
 			return props.multiple ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
 		})
 
+		const getSize = computed(() => {
+			let size = 208
+			switch (props.size) {
+				case 'small':
+					size = 96
+					break
+				case 'medium':
+					size = 240
+					break
+				case 'large':
+					size = 408
+					break
+				default:
+					size = props.size
+					break
+			}
+			return size
+		})
+
+		const getTriggerSize = computed(() => {
+			return props.mode === 'tags' ? { minWidth: `${getSize.value}px` } : { width: `${getSize.value}px` }
+		})
+
+		const getMenuSize = computed(() => {
+			return { width: `${getSize.value}px` }
+		})
+
 		watchEffect(() => {
 			emit('update:modelValue', getSelectIds)
 		})
@@ -119,7 +158,7 @@ const Select = defineComponent({
 				if (typeof newVal === 'string') {
 					newIds = [newVal]
 				}
-				const newSelectItems = props.options.filter(el => newIds.includes(el.id))
+				const newSelectItems = optionsArray.value.filter(el => newIds.includes(el.id))
 				selectItems.value = newSelectItems
 			}
 		)
@@ -202,8 +241,10 @@ const Select = defineComponent({
 				props,
 				searchVal,
 				getSelectIds,
+				optionsArray,
 				handleClickItem,
-				handleCheckBoxClick
+				handleCheckBoxClick,
+				setCacheOptions
 			}) as unknown as SelectContext
 		)
 
@@ -244,7 +285,7 @@ const Select = defineComponent({
 							</Tag>
 						)
 						return (
-							<span>
+							<span class="inner-select-tags">
 								{tags}
 								{endTag}
 							</span>
@@ -256,11 +297,11 @@ const Select = defineComponent({
 							</span>
 						)
 					default:
-						return getSelectNames.value
+						return <span class="m-select-value">{getSelectNames.value}</span>
 				}
 			}
 			const input = (
-				<div class="inner-select" size={props.size} active={isActive.value}>
+				<div class="inner-select" style={getTriggerSize.value} size={props.size} active={isActive.value}>
 					{slots.prefix ? <span class="inner-select-prefix">{slots.prefix?.()}</span> : null}
 					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
 					{props.searchable ? (
@@ -302,7 +343,7 @@ const Select = defineComponent({
 								v-show={selfOpen.value}
 								class="m-select-menu"
 								size={props.size}
-								style={windowStyle}
+								style={{ ...windowStyle, ...getMenuSize.value }}
 							>
 								{slots.panelHeader?.()}
 								{slots.panelContent?.() ||
