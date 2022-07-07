@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 14:43:24
+ * @LastEditTime: 2022-07-07 18:11:34
 -->
 <template>
   <div class="ssssss">
@@ -124,6 +124,7 @@
           :page-num="pageNum"
           :total="200"
           layout="total,prev,pager,next"
+          @page-change="changepag"
         ></m-pagination>
         <br />
         <br />
@@ -276,7 +277,11 @@ export default defineComponent({
       btnClick: () => {
         console.log(111111);
       },
-      pageNum: ref(1),
+      pageNum: ref(2),
+      changepag:(pageNum:number)=>{
+        console.log('app'+pageNum);
+        
+      }
     };
   },
 });

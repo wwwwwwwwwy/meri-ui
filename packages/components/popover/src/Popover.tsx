@@ -2,11 +2,11 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 17:48:19
+ * @LastEditTime: 2022-07-07 18:01:36
  */
-import { templateRef, useEventListener } from "@vueuse/core";
+import { useEventListener } from "@vueuse/core";
 import { debounce, isString, uniqueId } from "lodash";
-import { computed, defineComponent, h, onMounted, ref, CSSProperties, watch, Teleport, nextTick, Fragment } from "vue";
+import { computed, defineComponent, h, onMounted, ref, CSSProperties, watch, Teleport, nextTick, Fragment, ComputedRef } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import { getRelativePosition, getViewArea } from "../../utils/tools";
 import { commonProps } from "./props";
@@ -302,7 +302,7 @@ export default defineComponent({
     const getArrowPx = () => {
       return props.showArrow ? props.spaceArrow : 3;
     };
-    const cssVars: any = computed(() => {
+    const cssVars: ComputedRef<any> = computed(() => {
       const display = popoverShow.value ? "block" : "none";
       return {
         display,

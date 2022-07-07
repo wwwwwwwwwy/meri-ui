@@ -12,8 +12,10 @@ export default defineComponent({
   setup(props, { emit }) {
     const pageList = ref<{ index: number; type: string }[]>([]);
 
-    function onClick(pageNum: number) {
-      if (props.disabled || !pageNum) return;
+    function onClick(pageNum: number | string = "") {
+      // 重复点击不触发改变
+      if (props.currentPage === pageNum) return;
+      if (props.disabled || pageNum === "") return;
       emit("click", "page", pageNum);
     }
 

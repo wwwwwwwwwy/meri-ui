@@ -69,7 +69,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
     // 限制页码的边界值，最小为 1，最大不超过总页数
     currentPage.value =
       num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num;
-    if (currentPage.value != props.pageNum && isEmit) {
+    if (isEmit) {
       emit("page-change", currentPage.value);
     }
   };
