@@ -10,25 +10,25 @@
 
 
 
-.bp-large-height {
+.m-large-height {
   height: 38px;
   min-height: 38px;
   font-size: 16px;
 }
 
-.bp-normal-height {
+.m-normal-height {
   height: 34px;
   min-height: 34px;
   font-size: 13px;
 }
 
-.bp-small-height {
+.m-small-height {
   height: 30px;
   min-height: 30px;
   font-size: 12px;
 }
 
-.bp-mini-height {
+.m-mini-height {
   height: 22px;
   height: 22px;
   min-height: 22px;
@@ -36,7 +36,7 @@
 }
 
 
-.bp-pagination-size {
+.m-pagination-size {
   width: var(--pagination-size);
   height: var(--pagination-size);
   min-width: var(--pagination-size);
@@ -45,7 +45,7 @@
 }
 
 
-.bp-pagination {
+.m-pagination {
   position: relative;
   display: flex;
   ul{
@@ -55,15 +55,15 @@
     list-style: none;
   }
 
-  .bp-page-container.disabled {
+  .m-page-container.disabled {
     cursor: not-allowed;
 
-    .bp-page-item {
+    .m-page-item {
       pointer-events: none;
     }
   }
 
-  .bp-page-layout {
+  .m-page-layout {
     display: flex;
     align-content: center;
     justify-content: center;
@@ -71,13 +71,13 @@
   }
 
   // 分页容器
-  .bp-page-container {
+  .m-page-container {
     display: flex;
-    .bp-small-height; // 单个分页按钮
+    .m-small-height; // 单个分页按钮
 
-    .bp-page-item {
-      .bp-pagination-size;
-      .bp-page-layout;
+    .m-page-item {
+      .m-pagination-size;
+      .m-page-layout;
       list-style: none;
       float: left;
       box-sizing: border-box;
@@ -111,8 +111,8 @@
     }
 
     .ri-more-fill {
-      .bp-pagination-size;
-      .bp-page-layout;
+      .m-pagination-size;
+      .m-page-layout;
       list-style: none;
       float: left;
       font-weight: normalF;
@@ -159,9 +159,9 @@
     }
 
     // 总数
-    .bp-page-total,
-    .bp-page-totalPages {
-      .bp-small-height;
+    .m-page-total,
+    .m-page-totalPages {
+      .m-small-height;
       padding: 0 10px;
       display: flex;
       align-items: center;
@@ -174,7 +174,7 @@
     }
 
     // 跳转组件
-    .bp-page-jumper {
+    .m-page-jumper {
       display: flex;
       align-items: center;
 
@@ -183,7 +183,7 @@
         color: #8c8c8c;
       }
 
-      .bp-input {
+      .m-input {
         width: 60px;
 
         input {
@@ -195,7 +195,7 @@
 
   // 带背景
   .container-background {
-    .bp-page-item {
+    .m-page-item {
       border: 1px solid var(--pagination-border-color);
 
       &:hover {
@@ -248,16 +248,16 @@
     }
   }
 
-  .bp-page-sizes {
+  .m-page-sizes {
     margin: 0 8px;
   }
 
   // 简洁分页
   .container-simple {
-    .bp-page-layout;
+    .m-page-layout;
 
-    .bp-page-item {
-      .bp-mini-height;
+    .m-page-item {
+      .m-mini-height;
       width: 22px;
       min-width: 22px;
 
@@ -267,11 +267,11 @@
       }
     }
 
-    .bp-page-simple {
-      .bp-page-layout;
+    .m-page-simple {
+      .m-page-layout;
 
-      .bp-page-item {
-        .bp-mini-height;
+      .m-page-item {
+        .m-mini-height;
         width: 22px;
         min-width: 22px;
       }
@@ -282,10 +282,10 @@
         text-align: center;
       }
 
-      .bp-input {
+      .m-input {
         width: 30px;
 
-        .bp-input-inner {
+        .m-input-inner {
           padding: 0;
         }
       }

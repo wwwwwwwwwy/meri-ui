@@ -14,7 +14,7 @@ import { defineComponent, reactive, ref, watchEffect } from "vue";
 import { beInteger } from "../../../utils/tools";
 
 export default defineComponent({
-  name: "bp-pagination-jumper",
+  name: "m-pagination-jumper",
   props: {
     currentPage: { type: [Number, String], default: 1 },
     pages: { type: [Number, String], default: 0 },
@@ -50,7 +50,7 @@ export default defineComponent({
       jumperValue.value = props.currentPage;
     });
     return () => (
-      <div class="bp-page-jumper">
+      <div class="m-page-jumper">
         {jumperText.prefix && <span class="page-text">{jumperText.prefix}</span>}
         <input v-model={jumperValue} size={props.size} disabled={props.disabled} onBlur={handleJumperBlur} />
         {jumperText.suffix && <span class="page-text">{jumperText.suffix}</span>}

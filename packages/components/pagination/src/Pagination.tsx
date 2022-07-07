@@ -17,7 +17,7 @@ export default defineComponent({
     const { componentsList, hidePagination } = usePagination(props, emit);
     const className = computed(() => {
       const name = [
-        "bp-page-container",
+        "m-page-container",
         { disabled: props.disabled },
         { "container-background": props.background && !props.simple },
         { "container-simple": props.simple },
@@ -48,7 +48,7 @@ export default defineComponent({
     }
     return (
       <div
-        class="bp-pagination"
+        class="m-pagination"
         style={{
           display: this.hidePagination ? "none" : "flex",
           ...this.cssVars,

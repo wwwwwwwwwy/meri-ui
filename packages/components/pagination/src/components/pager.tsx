@@ -1,7 +1,7 @@
 import { watchEffect, ref, defineComponent, computed, Fragment, h, PropType } from "vue";
 import More from "./more";
 export default defineComponent({
-  name: "bp-pagination-pager",
+  name: "m-pagination-pager",
   props: {
     currentPage: { type: [Number, String] as PropType<number>, default: 1 },
     pages: { type: [Number, String] as PropType<number>, default: 0 },
@@ -99,7 +99,7 @@ export default defineComponent({
           <li
             key={`page-item-${index}`}
             class={[
-              { "bp-page-item": true },
+              { "m-page-item": true },
               { "page-item-active": item.index === this.currentPage },
               { "page-item-disabled": this.disabled },
             ]}

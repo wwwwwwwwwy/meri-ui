@@ -1,7 +1,7 @@
 import { defineComponent } from "vue";
 import Jumper from "./jumper";
 export default defineComponent({
-  name: "bp-paginoation-simple",
+  name: "m-paginoation-simple",
   props: {
     currentPage: { type: [Number, String], default: 1 },
     pages: { type: [Number, String], default: 0 },
@@ -13,7 +13,7 @@ export default defineComponent({
       emit("change", type, Number(val));
     };
     return () => (
-      <div class="bp-page-simple">
+      <div class="m-page-simple">
         <Jumper
           size="mini"
           pages={props.pages}
@@ -22,8 +22,8 @@ export default defineComponent({
           tmpString="{jumper}"
           onChange={change}
         ></Jumper>
-        <li class="bp-page-item simple-separator">/</li>
-        <li class="bp-page-item">{props.pages}</li>
+        <li class="m-page-item simple-separator">/</li>
+        <li class="m-page-item">{props.pages}</li>
       </div>
     );
   },

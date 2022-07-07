@@ -6,12 +6,12 @@
  */
 import { defineComponent, computed } from "vue";
 export default defineComponent({
-  name: "bp-pagination-next",
+  name: "m-pagination-next",
   props: { text: { type: String, default: "" }, disabled: { type: Boolean, default: false } },
   emits: ["click"],
   setup(props, { emit }) {
     const className = computed(() => {
-      let name = ["bp-page-item", "bp-next-page", { "page-item-disabled": props.disabled }];
+      let name = ["m-page-item", "m-next-page", { "page-item-disabled": props.disabled }];
       return name;
     });
 

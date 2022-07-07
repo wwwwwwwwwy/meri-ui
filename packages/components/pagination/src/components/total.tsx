@@ -1,6 +1,6 @@
 import { defineComponent, PropType, ref, watchEffect } from "vue";
 export default defineComponent({
-  name: "bp-pagination-total",
+  name: "m-pagination-total",
   props: {
     value: { type: [Number, String] as PropType<string>, default: 0 },
     tmpString: { type: String, default: "" },
@@ -13,7 +13,7 @@ export default defineComponent({
       text.value = props.tmpString.replace(paramsStr, props.value);
     });
     return () => (
-      <div class="bp-page-total">
+      <div class="m-page-total">
         <p class="page-text">{text.value}</p>
       </div>
     );

@@ -10,11 +10,11 @@ export default defineComponent({
     text: { type: String, default: "" },
     disabled: { type: Boolean, default: false },
   },
-  name: "bp-pagination-prev",
+  name: "m-pagination-prev",
   emits: ["click"],
   setup(props, { emit }) {
     const className = computed(() => {
-      let name = ["bp-page-item", "bp-prev-page", { "page-item-disabled": props.disabled }];
+      let name = ["m-page-item", "m-prev-page", { "page-item-disabled": props.disabled }];
       return name;
     });
 
