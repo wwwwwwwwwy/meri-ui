@@ -73,6 +73,6 @@ export const warn = (module: string, info: string) => {
  * @returns
  */
 export const beInteger = (v: any) => {
-  let val = v + "";
+  let val = v;
   return val.replace(/\D/g, "");
 };

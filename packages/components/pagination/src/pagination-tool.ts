@@ -5,14 +5,13 @@
  * @LastModifiedTime: 2022-03-04 06:31:44
  */
 import { ref, computed, watchEffect, Component } from "vue";
-import total from "./components/total.vue";
-import totalPages from "./components/totalPages.vue";
-import prev from "./components/prev.vue";
-import pager from "./components/pager.vue";
-import next from "./components/next.vue";
-import jumper from "./components/jumper.vue";
-import sizes from "./components/sizes.vue";
-import simple from "./components/simple.vue";
+import total from "./components/total";
+import totalPages from "./components/totalPages";
+import prev from "./components/prev";
+import pager from "./components/pager";
+import next from "./components/next";
+import jumper from "./components/jumper";
+import simple from "./components/simple";
 import { PaginationType } from "./Props";
 import { isEvnetNum, warn } from "../../utils/tools";
 
@@ -29,7 +28,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
     pager,
     next,
     jumper,
-    sizes,
     simple,
   };
 
@@ -210,7 +208,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
       pager: pagerComponents.value,
       next: nextComponents.value,
       jumper: jumperComponents.value,
-      // sizes: sizesComponents.value,
       simple: simpleComponents.value,
     };
 
@@ -221,7 +218,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
         ...component_map[name],
       });
     });
-
     return components;
   });
 

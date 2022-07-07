@@ -8,12 +8,7 @@
   user-select: none;
 }
 
-.transition-all-2-ease {
-  transition: all .2s ease;
-  -o-transition: all .2s ease;
-  -moz-transition: all .2s ease;
-  -webkit-transition: all .2s ease;
-}
+
 
 .bp-large-height {
   height: 38px;
@@ -40,56 +35,34 @@
   font-size: 12px;
 }
 
-.bp-btn-padding-large {
-  padding: 0 20px;
+
+.bp-pagination-size {
+  width: var(--pagination-size);
+  height: var(--pagination-size);
+  min-width: var(--pagination-size);
+  min-height: var(--pagination-size);
+  font-size: var(--pagination-text-size);
 }
 
-.bp-btn-padding-normal {
-  padding: 0 18px;
-}
-
-.bp-btn-padding-small {
-  padding: 0 14px;
-}
-
-.bp-btn-padding-mini {
-  padding: 0 10px;
-}
-
-.bp-icon-right {
-  margin-left: 4px;
-}
-
-.for(@i, @n) {
-  .-each(@i)
-}
-
-.for(@n) when (isnumber(@n)) {
-  .for(1, @n)
-}
-
-.for(@i, @n) when not (@i =@n) {
-  .for((@i + (@n - @i) / abs(@n - @i)), @n);
-}
-
-.for(@array) when (default()) {
-  .for-impl_(length(@array))
-}
-
-.for-impl_(@i) when (@i > 1) {
-  .for-impl_((@i - 1))
-}
-
-.for-impl_(@i) when (@i > 0) {
-  .-each(extract(@array, @i))
-}
 
 .bp-pagination {
   position: relative;
   display: flex;
-  li{
+  ul{
+    margin: 0;
+  }
+  li {
     list-style: none;
   }
+
+  .bp-page-container.disabled {
+    cursor: not-allowed;
+
+    .bp-page-item {
+      pointer-events: none;
+    }
+  }
+
   .bp-page-layout {
     display: flex;
     align-content: center;
@@ -103,39 +76,29 @@
     .bp-small-height; // 单个分页按钮
 
     .bp-page-item {
-      .bp-small-height;
+      .bp-pagination-size;
       .bp-page-layout;
       list-style: none;
       float: left;
-      width: 30px;
-      min-width: 30px;
       box-sizing: border-box;
       text-align: center;
       margin: 0 4px;
       border-radius: 4px;
-      font-size: 14px;
       cursor: pointer;
       .no-select;
 
-      .page-icon,
-      .page-text {
-        color: #595959;
-      }
-
       .page-icon {
         font-size: 16px;
+        color: var(--pagination-icon-color);
       }
 
       .page-text {
         padding: 0 8px;
+        color: var(--pagination-text-color);
       }
 
       &:hover {
-
-        .page-text,
-        .page-icon {
-          color: #449efb;
-        }
+        background-color: var(--pagination-nobg-color-hover);
       }
 
       &:first-child {
@@ -148,38 +111,51 @@
     }
 
     .ri-more-fill {
-      .bp-small-height;
+      .bp-pagination-size;
       .bp-page-layout;
       list-style: none;
       float: left;
-      width: 30px;
-      font-size: 14px;
       font-weight: normalF;
       cursor: pointer;
       color: #8c8c8c;
       .no-select;
 
       &:hover {
-        color: #449efb;
-        font-weight: bold;
+        color: var(--pagination-active);
+
       }
     }
 
     // 激活状态
     .page-item-active {
+      background-color: var(--pagination-bg-active);
+
+      &:hover {
+        background-color: var(--pagination-bg-active);
+      }
 
       .page-text,
       .page-icon {
-        color: #449efb;
-        font-weight: bold;
+        color: var(--pagination-active);
       }
     }
 
     // 禁用状态
     .page-item-disabled {
       cursor: not-allowed;
-      // pointer-events: none;
-      opacity: .5;
+
+      .page-icon {
+        color: var(--pagination-disabled-icon-color);
+      }
+
+      &:hover {
+        background: none;
+
+        .page-icon {
+          color: var(--pagination-disabled-icon-color);
+        }
+
+      }
     }
 
     // 总数
@@ -220,31 +196,33 @@
   // 带背景
   .container-background {
     .bp-page-item {
-      border: 1px solid #d9d9d9;
-      background-color: #ffffff;
+      border: 1px solid var(--pagination-border-color);
 
       &:hover {
-        border: 1px solid #449efb;
+        background-color: #ffffff;
+        border: 1px solid var(--pagination-active);
+        .page-text,.page-icon{
+          color: var(--pagination-active);
+        }
       }
     }
 
     // 激活状态
     .page-item-active {
-      background-color: #449efb;
-      border: 1px solid #449efb;
+      background-color: var(--pagination-bg-active);
+      border: 1px solid var(--pagination-border-active);
 
       .page-text,
       .page-icon {
-        color: #ffffff;
-        font-weight: bold;
+        color: var(--pagination-active);
       }
 
       &:hover {
+        background-color: var(--pagination-bg-active);
 
         .page-text,
         .page-icon {
-          color: #ffffff;
-          font-weight: bold;
+          color: var(--pagination-active);
         }
       }
     }
@@ -252,14 +230,19 @@
     // 禁用状态
     .page-item-disabled {
       cursor: not-allowed;
-      opacity: .5;
+      background-color: var(--pagination-disabled-bg-color);
+
+      .page-icon {
+        color: var(--pagination-disabled-bg-icon-color);
+      }
 
       &:hover {
-        border: 1px solid #d9d9d9;
+        background-color: var(--pagination-disabled-bg-color);
+        border: 1px solid var(--pagination-border-color);
 
         .page-text,
         .page-icon {
-          color: #595959;
+          color: var(--pagination-disabled-bg-icon-color);
         }
       }
     }

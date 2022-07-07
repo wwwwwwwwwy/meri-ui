@@ -2,22 +2,11 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-04 18:08:17
+ * @LastEditTime: 2022-07-07 17:48:19
  */
 import { templateRef, useEventListener } from "@vueuse/core";
 import { debounce, isString, uniqueId } from "lodash";
-import {
-  computed,
-  defineComponent,
-  h,
-  onMounted,
-  ref,
-  CSSProperties,
-  watch,
-  Teleport,
-  nextTick,
-  Fragment,
-} from "vue";
+import { computed, defineComponent, h, onMounted, ref, CSSProperties, watch, Teleport, nextTick, Fragment } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import { getRelativePosition, getViewArea } from "../../utils/tools";
 import { commonProps } from "./props";
@@ -70,14 +59,8 @@ export default defineComponent({
           useEventListener(trigger.value, "click", handleClick);
           BodyElement.value = document.querySelector("body");
         } else if (triggterType === "hover") {
-          trigger.value?.addEventListener(
-            "mouseenter",
-            debounce(handleMouseEnter, 300)
-          );
-          trigger.value?.addEventListener(
-            "mouseleave",
-            debounce(handleMouseLeave, 300)
-          );
+          trigger.value?.addEventListener("mouseenter", debounce(handleMouseEnter, 300));
+          trigger.value?.addEventListener("mouseleave", debounce(handleMouseLeave, 300));
         } else if (triggterType === "manual") {
           // document.addEventListener("click", (e: any) => {
           //   emit("update:visible", false);
@@ -172,21 +155,17 @@ export default defineComponent({
           break;
       }
     };
-    const OutOfRange = (
-      placement: PositionType,
-      position: PosiType
-    ): PositionType => {
+    const OutOfRange = (placement: PositionType, position: PosiType): PositionType => {
       // 获取屏幕的实际宽高
       const ViewArea = getViewArea();
       let returnPlacement: PositionType = placement;
-      
+
       if (placement.indexOf(PositionEnum.bottom) !== -1) {
         if (position.y + contentAttribute.value.height > ViewArea.height) {
           returnPlacement = PositionEnum.top;
         }
         // 判断左右是否超出
         if (placement.indexOf(PositionEnum.left) !== -1) {
-
         }
       }
       if (placement.indexOf(PositionEnum.top) !== -1) {
@@ -213,18 +192,11 @@ export default defineComponent({
     };
     // 设置top居中位置
     const getTopPosition = ({ x, y }: PosiType) => {
-      const getMargin = setTopMargin(
-        { x, y },
-        contentAttribute.value.width / 2 - 5
-      );
+      const getMargin = setTopMargin({ x, y }, contentAttribute.value.width / 2 - 5);
       const arrowStyleObj = getMargin.arrow;
       const popoverPositionObj = {
         top: getMargin.popover.top,
-        left:
-          x +
-          (triggerAttribute.value.width / 2 -
-            contentAttribute.value.width / 2) +
-          "px",
+        left: x + (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) + "px",
       };
       setPosition(arrowStyleObj, popoverPositionObj);
     };
@@ -259,11 +231,7 @@ export default defineComponent({
       };
       const popoverPositionObj = {
         top: y + triggerAttribute.value.height + "px",
-        left:
-          x +
-          (triggerAttribute.value.width / 2 -
-            contentAttribute.value.width / 2) +
-          "px",
+        left: x + (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) + "px",
       };
       setPosition(arrowStyleObj, popoverPositionObj);
     };
@@ -389,10 +357,7 @@ export default defineComponent({
             data-popper-placement={this.placement}
           >
             <div class="m-popover-wrapper-content" data-id={this.markerID}>
-              {resolveWrappedSlot(
-                this.$slots.content,
-                (children) => children
-              ) || this.$props.content}
+              {resolveWrappedSlot(this.$slots.content, (children) => children) || this.$props.content}
             </div>
             {this.showArrow ? (
               <div
@@ -400,10 +365,7 @@ export default defineComponent({
                 style={{ width: this.contentAttribute.width + "px" }}
                 data-id={this.markerID}
               >
-                <div
-                  class="m-popover-arrow"
-                  style={this.arrowStyle as CSSProperties}
-                ></div>
+                <div class="m-popover-arrow" style={this.arrowStyle as CSSProperties}></div>
               </div>
             ) : null}
           </div>
@@ -412,14 +374,8 @@ export default defineComponent({
     };
     return (
       <Fragment>
-        {this.displayDirective === "if"
-          ? this.popoverShow
-            ? showWrapper()
-            : null
-          : showWrapper()}
-        <Fragment ref="TriggerRef">
-          {resolveWrappedSlot(this.$slots.trigger, (children) => children)}
-        </Fragment>
+        {this.displayDirective === "if" ? (this.popoverShow ? showWrapper() : null) : showWrapper()}
+        <Fragment ref="TriggerRef">{resolveWrappedSlot(this.$slots.trigger, (children) => children)}</Fragment>
       </Fragment>
     );
   },

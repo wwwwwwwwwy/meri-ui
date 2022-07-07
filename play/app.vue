@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-06 10:51:44
+ * @LastEditTime: 2022-07-07 14:43:24
 -->
 <template>
   <div class="ssssss">
@@ -117,15 +117,39 @@
         >
         </m-dropdown2>
       </div>
-      <div id="anchorFun">
+      <div id="anchorFun"></div>
+      <div>
         <m-pagination
           background
           :page-num="pageNum"
           :total="200"
-          layout="prev,pager,next,total"
+          layout="total,prev,pager,next"
+        ></m-pagination>
+        <br />
+        <br />
+        <m-pagination
+          :page-num="pageNum"
+          :total="200"
+          layout="total,prev,pager,next"
+        ></m-pagination>
+        <br />
+        <br />
+        <m-pagination
+          disabled
+          background
+          :page-num="pageNum"
+          :total="200"
+          layout="total,prev,pager,next"
+        ></m-pagination>
+         <br />
+        <br />
+        <m-pagination
+          disabled
+          :page-num="pageNum"
+          :total="200"
+          layout="total,prev,pager,next"
         ></m-pagination>
       </div>
-
       <br />
       <br />
       <br />

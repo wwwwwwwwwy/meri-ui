@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-06 11:26:51
+ * @LastEditTime: 2022-07-07 17:37:33
  */
 import { upperFirst } from "lodash";
 import { computed, defineComponent, h, Component, resolveComponent } from "vue";
@@ -18,12 +18,30 @@ export default defineComponent({
     const className = computed(() => {
       const name = [
         "bp-page-container",
+        { disabled: props.disabled },
         { "container-background": props.background && !props.simple },
         { "container-simple": props.simple },
       ];
       return name;
     });
-    return { componentsList, hidePagination, className };
+    const cssVars = computed(() => {
+      const activeColor = props.disabled ? "var(--gray-600)" : "var(--primary-color)";
+      return {
+        "--pagination-size": "28px",
+        "--pagination-text-size": "14px",
+        "--pagination-active": activeColor,
+        "--pagination-border-active": activeColor,
+        "--pagination-bg-active": props.disabled ? "var(--gray-200)": "var(--blue-100)",
+        "--pagination-text-color": "var(--gray-600)",
+        "--pagination-icon-color": "var(--gray-500)",
+        "--pagination-border-color": "var(--border-color)",
+        "--pagination-disabled-icon-color": "var(--gray-200)",
+        "--pagination-disabled-bg-icon-color": "var(--gray-400)",
+        "--pagination-disabled-bg-color": "var(--gray-200)",
+        "--pagination-nobg-color-hover": "var(--gray-100)",
+      };
+    });
+    return { componentsList, hidePagination, className, cssVars };
   },
   render() {
     if (this.hidePagination) {
@@ -31,7 +49,10 @@ export default defineComponent({
     return (
       <div
         class="bp-pagination"
-        style={{ display: this.hidePagination ? "none" : "flex" }}
+        style={{
+          display: this.hidePagination ? "none" : "flex",
+          ...this.cssVars,
+        }}
       >
         <ul class={this.className}>
           {this.componentsList.map((item: any) => {

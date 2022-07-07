@@ -1,61 +1,21 @@
-<!--
- * @Author: Devin
- * @Date: 2022-07-06 10:09:28
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-06 11:45:22
--->
-<!--
- * @Author: Devin
- * @Date: 2022-07-06 10:09:28
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-06 11:44:55
--->
-<template>
-  <li
-    v-for="(item, index) in pageList"
-    :key="`page-item-${index}`"
-    :class="[
-      { 'bp-page-item': true },
-      { 'page-item-active': item.index === currentPage },
-      { 'page-item-disabled': disabled },
-    ]"
-    @click="onClick(item.index)"
-  >
-    <span class="page-text" v-if="item.type === 'number'">{{
-      item.index
-    }}</span>
-    
-    <i
-      @mouseenter="mouseenterHandler"
-      @mouseleave="mouseleaveHandler"
-      :class="[
-        'ri-more-fill',
-        'iconfont',
-        isHover ? 'cc-youshuangjiantou' : 'cc-elipsis',
-      ]"
-      v-else
-    ></i>
-  </li>
-</template>
-
-<script>
-import { watchEffect, ref, defineComponent } from "vue";
+import { watchEffect, ref, defineComponent, computed, Fragment, h, PropType } from "vue";
+import More from "./more";
 export default defineComponent({
   name: "bp-pagination-pager",
   props: {
-    currentPage: { type: [Number, String], default: 1 },
-    pages: { type: [Number, String], default: 0 },
+    currentPage: { type: [Number, String] as PropType<number>, default: 1 },
+    pages: { type: [Number, String] as PropType<number>, default: 0 },
     pagerCount: { type: Number, default: 0 },
     disabled: { type: Boolean, default: false },
   },
   emits: ["click"],
   setup(props, { emit }) {
-    const pageList = ref([]);
+    const pageList = ref<{ index: number; type: string }[]>([]);
 
-    const onClick = (pageNum = "") => {
-      if (props.disabled || pageNum === "") return;
+    function onClick(pageNum: number) {
+      if (props.disabled || !pageNum) return;
       emit("click", "page", pageNum);
-    };
+    }
 
     watchEffect(() => {
       const { pages, currentPage, pagerCount } = props;
@@ -98,13 +58,10 @@ export default defineComponent({
         });
 
       // 动态变化的页码，根据折叠状态从而确定开始的页码
-      let start_index;
+      let start_index = 0;
       !is_front_omit && (start_index = 2);
 
-      is_front_omit &&
-        is_end_omit &&
-        (start_index =
-          currentPage - Number((middle_page_count / 2).toFixed()) + 1);
+      is_front_omit && is_end_omit && (start_index = currentPage - Number((middle_page_count / 2).toFixed()) + 1);
 
       !is_end_omit && (start_index = pages - middle_page_count);
 
@@ -117,23 +74,46 @@ export default defineComponent({
           index: currentPage + middle_page_count,
           type: "ellipsis",
         });
-
       pageList.value.push({ index: pages, type: "number" });
     });
-    const isHover = ref(false);
-    const mouseenterHandler = () => {
-      isHover.value = true;
-    };
-    const mouseleaveHandler = () => {
-      isHover.value = false;
-    };
+    const moreType = computed(() => {
+      return (index: number) => {
+        if (index === 1) {
+          return 0;
+        } else {
+          return 1;
+        }
+      };
+    });
     return {
       onClick,
-      mouseenterHandler,
-      mouseleaveHandler,
-      isHover,
       pageList,
+      moreType,
     };
   },
+  render() {
+    return (
+      // <Fragment>
+      this.pageList.map((item, index: number) => {
+        return (
+          <li
+            key={`page-item-${index}`}
+            class={[
+              { "bp-page-item": true },
+              { "page-item-active": item.index === this.currentPage },
+              { "page-item-disabled": this.disabled },
+            ]}
+            onClick={() => this.onClick(item.index)}
+          >
+            {item.type === "number" ? (
+              <span class="page-text">{item.index}</span>
+            ) : (
+              <More type={this.moreType(index)}></More>
+            )}
+          </li>
+        );
+      })
+      // </Fragment>
+    );
+  },
 });
-</script>
