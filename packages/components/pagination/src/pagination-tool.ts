@@ -49,26 +49,19 @@ export const usePagination = (props: PaginationType, emit: any) => {
   /**
    * 隐藏分页组件，在开启`hideOnSinglePage`并只有一页时触发
    */
-  const hidePagination = computed(
-    () => props.hideOnSinglePage && totalPagesNum.value === 1
-  );
+  const hidePagination = computed(() => props.hideOnSinglePage && totalPagesNum.value === 1);
 
   /**
    * 设置当前激活的页码
    * @param {Stirng} type 'prev', 'next', 'page'
    * @param {Number} pageNum
    */
-  const setCurrentPage = (
-    type: string,
-    pageNum: number = 1,
-    isEmit: boolean = true
-  ) => {
+  const setCurrentPage = (type: string, pageNum: number = 1, isEmit: boolean = true) => {
     let num = currentPage.value;
     type === "prev" ? num-- : type === "next" ? num++ : (num = Number(pageNum));
 
     // 限制页码的边界值，最小为 1，最大不超过总页数
-    currentPage.value =
-      num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num;
+    currentPage.value = num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num;
     if (isEmit) {
       emit("page-change", currentPage.value);
     }
@@ -85,9 +78,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 
   watchEffect(() => {
     // 根据传入的 total 计算总页数
-    totalPagesNum.value = Math.ceil(
-      (props.total as number) / currentPageSize.value
-    );
+    totalPagesNum.value = Math.ceil((props.total as number) / currentPageSize.value);
 
     // 相应的，在每页条数和总页数有变化时，需要重新设定当前激活页，以防止溢出边界值的情况
     if (totalPagesNum.value) {
@@ -134,6 +125,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
         pages: totalPagesNum.value,
         pagerCount: Number(props.pagerCount),
         currentPage: currentPage.value,
+        repeatClick: Boolean(props.repeatClick),
       },
       event: "click",
       eventName: setCurrentPage,

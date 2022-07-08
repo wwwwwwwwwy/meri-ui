@@ -2,13 +2,26 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 18:01:36
+ * @LastEditTime: 2022-07-08 17:17:29
  */
 import { useEventListener } from "@vueuse/core";
 import { debounce, isString, uniqueId } from "lodash";
-import { computed, defineComponent, h, onMounted, ref, CSSProperties, watch, Teleport, nextTick, Fragment, ComputedRef } from "vue";
+import {
+  computed,
+  defineComponent,
+  h,
+  onMounted,
+  ref,
+  CSSProperties,
+  watch,
+  Teleport,
+  nextTick,
+  Fragment,
+  ComputedRef,
+} from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import { getRelativePosition, getViewArea } from "../../utils/tools";
+import { useZIndex } from "../../utils/z-index";
 import { commonProps } from "./props";
 import { PopPositionType, PositionEnum, PositionType, PosiType } from "./type";
 
@@ -36,6 +49,8 @@ export default defineComponent({
     const style = ref<any>({});
     const arrowStyle = ref<any>({});
     const scrollNode = ref<HTMLElement[]>([]);
+
+    const zIndex = ref<number>(props.zIndex || useZIndex().nextZIndex());
 
     const getPopoverDisabled = (): boolean => {
       if (props.disabled) return true;
@@ -78,6 +93,7 @@ export default defineComponent({
       if (popoverShow.value) {
         emit("show", popoverPosition.value);
       }
+      zIndex.value = useZIndex().nextZIndex();
       nextTick(() => {
         update();
       });
@@ -307,7 +323,7 @@ export default defineComponent({
       return {
         display,
         position: "fixed",
-        "z-index": "2006",
+        "z-index": zIndex.value,
         "--m-padding": props.padding,
         "--m-space-arrow": getArrowPx() + "px",
         "--m-radius": props.radius,

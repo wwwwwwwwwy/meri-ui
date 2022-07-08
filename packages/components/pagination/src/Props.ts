@@ -2,14 +2,14 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:13:37
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 18:06:08
+ * @LastEditTime: 2022-07-08 11:11:01
  */
 import { ExtractPropTypes, PropType } from "vue";
 import { usePaginationValidator } from "./pagination-tool";
 const { pagerCountValidator, layoutValidator } = usePaginationValidator();
 const props = {
   total: { type: [Number, String] as PropType<string | number>, default: 0 }, // 总数
-  pageNum: { type: [Number, String], default: 1}, // 当前页数
+  pageNum: { type: [Number, String], default: 1 }, // 当前页数
   pageSize: { type: [Number, String], default: () => 10 }, // 每页显示条数
   sizesList: { type: Array, default: () => [10, 20, 50, 100] }, // 每页显示条数的选项设置
   pagerCount: {
@@ -32,6 +32,7 @@ const props = {
   background: { type: Boolean, default: false }, // 是否添加背景色
   simple: { type: Boolean, default: false }, // 是否渲染成简洁分页
   hideOnSinglePage: { type: Boolean, default: false }, // 只有一页时隐藏
+  repeatClick: { type: Boolean, default: false }, // 是否能重复点击
 };
 export type PaginationType = ExtractPropTypes<typeof props>;
 export default props;

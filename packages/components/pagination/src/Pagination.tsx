@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 17:37:33
+ * @LastEditTime: 2022-07-08 11:15:54
  */
 import { upperFirst } from "lodash";
 import { computed, defineComponent, h, Component, resolveComponent } from "vue";
@@ -31,7 +31,7 @@ export default defineComponent({
         "--pagination-text-size": "14px",
         "--pagination-active": activeColor,
         "--pagination-border-active": activeColor,
-        "--pagination-bg-active": props.disabled ? "var(--gray-200)": "var(--blue-100)",
+        "--pagination-bg-active": props.disabled ? "var(--gray-200)" : "var(--blue-100)",
         "--pagination-text-color": "var(--gray-600)",
         "--pagination-icon-color": "var(--gray-500)",
         "--pagination-border-color": "var(--border-color)",
@@ -62,7 +62,6 @@ export default defineComponent({
                 ["on" + upperFirst(item.event)]: item.eventName,
               };
             }
-
             return h(item.component, {
               disabled: this.disabled,
               ...item.bind,

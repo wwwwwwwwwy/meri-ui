@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-04 11:17:39
+ * @LastEditTime: 2022-07-08 17:04:38
  */
 import { ExtractPropTypes, Prop, PropType } from "vue";
 import { PositionEnum, PositionType } from "./type";
@@ -53,6 +53,7 @@ export const commonProps = {
   show: Function,
   beforeClose: Function,
   close: Function,
+  zIndex: Number,
 };
 
 export type PopoverType = ExtractPropTypes<typeof commonProps>;

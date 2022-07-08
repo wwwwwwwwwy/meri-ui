@@ -7,6 +7,7 @@ export default defineComponent({
     pages: { type: [Number, String] as PropType<number>, default: 0 },
     pagerCount: { type: Number, default: 0 },
     disabled: { type: Boolean, default: false },
+    repeatClick: { type: Boolean, default: false },
   },
   emits: ["click"],
   setup(props, { emit }) {
@@ -14,7 +15,7 @@ export default defineComponent({
 
     function onClick(pageNum: number | string = "") {
       // 重复点击不触发改变
-      if (props.currentPage === pageNum) return;
+      if (props.currentPage === pageNum && !props.repeatClick) return;
       if (props.disabled || pageNum === "") return;
       emit("click", "page", pageNum);
     }
