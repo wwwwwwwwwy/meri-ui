@@ -11,6 +11,7 @@
     font-size: 14px;
     font-weight: 400;
     border: 1px solid var(--gray-400);
+    transition: border .2s;
 
     &:not(:last-child) {
       border-right: none;
@@ -35,10 +36,10 @@
       color: var(--blue-500);
       background-color: var(--blue-100);
       //font-weight: 700;
-      border: 1px solid var(--blue-500) !important;
+      border-color: var(--blue-500);
 
       & + div {
-        border-left: none;
+        border-left-color: var(--blue-500);
       }
     }
 

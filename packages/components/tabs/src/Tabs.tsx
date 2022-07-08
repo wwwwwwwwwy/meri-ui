@@ -41,7 +41,6 @@ const Tabs = defineComponent({
     emits: ["update:modelValue", "change"],
     setup(props, {slots, attrs, emit}) {
 
-        console.log(props);
         // 当前组件
         const refTabs = templateRef<HTMLElement>('refTabs', null);
 
@@ -56,10 +55,9 @@ const Tabs = defineComponent({
                 updateInkBarStyle()
             })
 
-            watch(() => props.modelValue, (cb) => {
-                void nextTick(() => {
-                    updateInkBarStyle()
-                })
+            watch(() => props.modelValue, async (cb) => {
+                await nextTick()
+                updateInkBarStyle();
             })
 
 
