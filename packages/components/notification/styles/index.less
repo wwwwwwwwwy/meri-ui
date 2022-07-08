@@ -1,3 +1,4 @@
+@import '../../../theme/tools.less';
 .m-notification {
   &-container {
     z-index: 9200;
@@ -69,7 +70,7 @@
       border-left: 4px solid #3FBE72;
     }
     &--error{
-      border-left: 4px solid #F55047;
+      border-left: 4px solid var(--red-500);
     }
     &--info{
       border-left: 4px solid #215DD9;
@@ -130,17 +131,33 @@
 
   }
 
-  &__link {
-    font-family: inherit;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    text-align: right;
-    color: #215DD9;
-    margin-top: 18px;
-    padding-right: 16px;
-    cursor: pointer;
+  &__footer {
+    // font-family: inherit;
+    // font-style: normal;
+    // font-weight: 400;
+    // font-size: 16px;
+    // line-height: 24px;
+    // text-align: right;
+    // color: #215DD9;
+    // margin-top: 18px;
+    // padding-right: 16px;
+    // cursor: pointer;
+    padding: 0 16px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+    &__item {
+      margin-right: 10px;
+    }
+    &__name {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: right;
+      cursor: pointer;
+      color: #215DD9;
+    }
   }
 
 

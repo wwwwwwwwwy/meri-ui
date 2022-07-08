@@ -1,4 +1,4 @@
-import {createVNode, render, VNodeChild} from "vue";
+import {createVNode, render, VNodeChild, ComponentPublicInstance} from "vue";
 import Notification, {IconType, NotificationPosition} from "./Notification";
 
 
@@ -9,7 +9,7 @@ const NotificationVMObj = {
     bottomLeft: '',
     bottomRight: ''
 }
-const open = (options: any): void => {
+const open = (options: any) => {
     //获取实例
     const container = document.querySelector(".m-notification-container--"+options.position);
     
@@ -32,6 +32,13 @@ const open = (options: any): void => {
         document.body.appendChild(div.firstElementChild!);
     }
     NotificationVMObj[options.position]?.component?.proxy?.add(options);
+    // return {
+    //     close: () => {
+    //         ;(
+    //           vm.component!.proxy as ComponentPublicInstance<{ visible: boolean }>
+    //         ).visible = false
+    //       },
+    // }
 }
 
 const destroyAll = (): void => {
@@ -43,8 +50,8 @@ const destroyAll = (): void => {
 }
 
 export interface Options {
-    position?: NotificationPosition,
-    title?: string | VNodeChild,
+    position?: NotificationPosition;
+    title?: string | VNodeChild;
     onClose?: () => void;
     offset?: number;
     duration?: number;
@@ -55,8 +62,9 @@ export interface Options {
     dangerouslyUseHTMLString?: boolean;
     action?: string | VNodeChild;
     maxCount?: number;
-    footer?: any | VNodeChild;
+    footer?: string | Array<object>;
     appendTo: VNodeChild;
+    
 }
 
 
