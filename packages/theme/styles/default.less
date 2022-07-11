@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-13 14:45:08
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 16:12:04
+ * @LastEditTime: 2022-07-11 17:53:22
  * @Description: 默认主题 - 全局样式变量
  */
 
@@ -127,7 +127,7 @@
     --cyan-700: #683BD6;
     --cyan-800: #5124C4;
     --cyan-900: #4016B5;
-    
+
     /* 中性色 */
     --gray-0: #FFFFFF;
     --gray-50: #F7F9FA;
@@ -150,9 +150,12 @@
     /* 辅助色-警示 */
     --warning-color: var(--orange-500);
     /* 辅助色-禁用 */
-    --disable-color: var(--gray-200);
+    // --disable-color: var(--gray-200);
     /* 辅助色-禁用 */
-    --disable-title: var(--gray-400);
+    // --disable-title: var(--gray-400);
+    /* 组件 Placeholder 默认状态、组件 Disable 状态、文字按钮的 Disable 状态 */
+    --disable-bg-color: var(--gray-200);
+    --disable-text-color: var(--gray-400);
 
     /* 中性色-一级标题/二级标题/已输入文字 */
     --title-color: var(--gray-900);
@@ -164,12 +167,58 @@
     --title-white: var(--gray-0);
     /* 中性色-输入框提示文字/按钮边框/输入框边框*/
     --border-color: var(--gray-400);
-    /*  中性色-细分割线/表格描边线 */
+    /* 中性色-细分割线/表格描边线 */
     --stroke-color: var(--gray-300);
-    /*  中性色-页面分割线 */
+    /* 中性色-页面分割线 */
     --divider-color: var(--gray-200);
     /* 中性色-页面背景色 */
     --background-color: var(--gray-50);
+
+    /* --------------------------- 字体颜色 --------------------------- */
+    /* 不加粗的标题文本 正文文本 */
+    --text-color: var(--gray-900);
+    /* 标题加粗文本 */
+    --title-bold-text-color: var(--gray-800);
+    /* 解释性文本 */
+    --explain-text-color: var(--gray-500);
+    /* 辅助文本 */
+    --auxiliary-text-color: var(--gray-600);
+    /* 文字反色按钮文本 */
+    --button-text-color: var(--gray-0);
+    /* 主题色按钮 链接文本 */
+    --primary-button-text-color: var(--primary-color);
+
+    /* --------------------------- 图标颜色 --------------------------- */
+    /* 基本图标颜色 */
+    --icon-color: var(--gray-500);
+    /* 图标文字颜色 */
+    --text-icon-color: var(--gray-50);
+    /* 提示性图标 */
+    --tip-icon-color: var(--primary-color);
+    /* 警告性图标 */
+    --warning-icon-color: var(--warning-color);
+    /* 错误性图标 */
+    --error-icon-color: var(--danger-color);
+    /* 反色图标 */
+    --reverse-icon-color: var(--gray-0);
+
+    /* --------------------------- 界面、组件常用元素 --------------------------- */
+    /* 侧边栏背景 */
+    --sidebar-bg-color: var(--gray-50);
+    /* 表头底色 */
+    --table-head-bg-color: var(--gray-100);
+    /* 可交互操作、选项hover底色 如：按钮、下拉选项、表格行 */
+    --operation-hover-bg-color: var(--gray-200);
+    /* 输入框、选择器、tab选项、二级按钮 边框 滚动条 */
+    --border-color: var(--gray-400);
+    /* 模块分割线 表格内容分割线、边框线 */
+    --divider-bg-color: var(--gray-300);
+    /* Checkbox、Radio默认边框 */
+    --radio-border-color: var(--gray-500);
+    /* 弹窗Mask 投影原色 */
+    --modal-bg-color: var(--gray-600);
+
+
     /* 小圆角（主要用于复选框、标签） */
     --samll-radius: 2px;
     /* 大圆角（常用尺寸，主要用于按钮、输入框、卡片、弹窗）  */
@@ -215,14 +264,4 @@
     --padding-6: 24px;
     --padding-8: 32px;
     --padding-15: 60px;
-
-    /* z-index */
-    --m-message-z-index: 9000;
-    --m-loading-z-index: 8000;
-    --m-select-z-index: 7000;
-    --m-dialog-z-index: 6000;
-    --m-model-z-index: 5500;
-    --m-menu-z-index: 5000;
-    --m-nav-z-index: 4000;
-    --m-drawer-z-index: 3000;
 }
