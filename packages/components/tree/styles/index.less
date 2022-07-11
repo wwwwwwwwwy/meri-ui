@@ -1,0 +1,46 @@
+@import '../../../theme/tools.less';
+
+.m-tree {
+    &-node{
+        align-items: center;
+        height: 100%;
+        overflow-y: auto;
+        &__content{
+            display: flex;
+            align-items: center;
+            height: 30px;
+            position: relative;
+            .g-hover({
+                background-color:var(--gray-100);
+            });
+            .rowfix{
+                position: absolute;
+                right: 10px;
+            }
+        }
+        &__children{
+            transition: all 0.3s ease-in-out;
+        }
+        &.is-expanded{
+
+        }
+        &.is-current{
+            >.content{
+                background-color: var(--gray-100);
+                
+            }
+            .is-selected{
+                background-color: #D9EBFF;
+                color: #246FE5;
+            }
+        }
+        &.is-disabled{
+            &>.content{
+                color: var(--gray-400);
+                background-color: transparent;
+                cursor: no-drop;
+            }
+        }
+        
+    }
+}
