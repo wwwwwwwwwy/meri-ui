@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 18:11:34
+ * @LastEditTime: 2022-07-11 11:00:28
 -->
 <template>
   <div class="ssssss">
@@ -16,43 +16,25 @@
         <br />
         <m-popover :show-arrow="false">
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger
-            ><m-tag color="#078372">
-              自动计算背景色12123123123123123
-            </m-tag></template
-          >
+          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
         </m-popover>
         <br />
         <br />
-        <m-popover
-          trigger="click"
-          placement="bottom"
-          :beforeShow="beforeShow"
-          @show="show"
-        >
+        <m-popover trigger="click" placement="bottom" :beforeShow="beforeShow" @show="show">
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger
-            ><m-tag color="#078372">
-              自动计算背景色12123123123123123
-            </m-tag></template
-          >
+          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
         </m-popover>
         <br />
         <br />
         <m-popover trigger="click" v-model:visible="visible">
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger
-            ><m-tag color="#078372"> 噢！我要自己手动！ </m-tag></template
-          >
+          <template #trigger><m-tag color="#078372"> 噢！我要自己手动！ </m-tag></template>
         </m-popover>
       </div>
       <div id="滚动到" style="padding-left: 200px">
@@ -65,35 +47,19 @@
         <div class="aaa" v-ellipsis>滚动到滚动到滚动到滚动到滚动到滚动到</div>
         <m-popover placement="top-start">
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger
-            ><m-tag color="#078372">
-              自动计算背景色12123123123123123
-            </m-tag></template
-          >
+          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
         </m-popover>
         <m-popover placement="top-end">
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag
-            ><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger
-            ><m-tag color="#078372">
-              自动计算背景色12123123123123123
-            </m-tag></template
-          >
+          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
         </m-popover>
       </div>
       <div id="anchor" style="padding-left: 200px">
-        <m-dropdown2
-          :options="options"
-          @select="select"
-          @show="showDrop"
-          text="Dropdown List"
-        >
-        </m-dropdown2>
+        <m-dropdown2 :options="options" @select="select" @show="showDrop" text="Dropdown List"> </m-dropdown2>
         <br />
         <br />
         <m-dropdown2
@@ -128,11 +94,7 @@
         ></m-pagination>
         <br />
         <br />
-        <m-pagination
-          :page-num="pageNum"
-          :total="200"
-          layout="total,prev,pager,next"
-        ></m-pagination>
+        <m-pagination :page-num="pageNum" :total="200" layout="total,prev,pager,next"></m-pagination>
         <br />
         <br />
         <m-pagination
@@ -142,14 +104,9 @@
           :total="200"
           layout="total,prev,pager,next"
         ></m-pagination>
-         <br />
         <br />
-        <m-pagination
-          disabled
-          :page-num="pageNum"
-          :total="200"
-          layout="total,prev,pager,next"
-        ></m-pagination>
+        <br />
+        <m-pagination disabled :page-num="pageNum" :total="200" layout="total,prev,pager,next"></m-pagination>
       </div>
       <br />
       <br />
@@ -239,10 +196,17 @@ export default defineComponent({
           type: "divider",
           key: "d1",
           label: "分割线",
+          divider: true,
         },
         {
           label: "布朗",
           key: "brown's hotel, london",
+        },
+        {
+          type: "divider",
+          key: "d1",
+          label: "分割线无横线",
+          divider: false,
         },
         {
           label: "亚特兰蒂斯巴哈马，拿骚",
@@ -278,10 +242,9 @@ export default defineComponent({
         console.log(111111);
       },
       pageNum: ref(2),
-      changepag:(pageNum:number)=>{
-        console.log('app'+pageNum);
-        
-      }
+      changepag: (pageNum: number) => {
+        console.log("app" + pageNum);
+      },
     };
   },
 });

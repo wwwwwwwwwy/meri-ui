@@ -2,10 +2,10 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-08 11:15:54
+ * @LastEditTime: 2022-07-11 10:37:39
  */
 import { upperFirst } from "lodash";
-import { computed, defineComponent, h, Component, resolveComponent } from "vue";
+import { computed, defineComponent, h } from "vue";
 import { usePagination } from "./pagination-tool";
 import props from "./Props";
 
