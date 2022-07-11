@@ -248,21 +248,30 @@ const Select = defineComponent({
 		)
 
 		const { windowStyle } = usePopupStyle(target, 10, undefined, props.flow)
-		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(optionsArray.value, {
+		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(optionsArray, {
 			// Keep `itemHeight` in sync with the item's row.
-			itemHeight: 40
+			itemHeight: 40,
+			overscan: 10
 		})
+
 		const scrollToChecked = () => {
-			console.log('refs', refsOptions)
-			const index = refsOptions.value.findIndex(
-				el => el.$el.getAttribute('checked') === 'checked' || el.$el.getAttribute('selected') === 'true'
-			)
+			const filterOptions = optionsArray.value
+				.map((item, index) => ({ ...item, index }))
+				.filter(el => {
+					if (typeof getSelectIds.value === 'string') {
+						return el.id === getSelectIds.value
+					}
+					return getSelectIds.value.includes(el.id)
+				})
+			const index = filterOptions.at(0)?.index || 0
+
 			nextTick(() => {
-				const el = refsOptions.value.at(index)
 				if (props.virtual) {
-					scrollTo(index)
+					console.log('index', index)
+					scrollTo(index as number)
 					return
 				}
+				const el = refsOptions.value.at(index as number)
 				const top = el?.$el.offsetTop || 0
 				refPopup.value.scrollTop = top
 			})
@@ -376,7 +385,7 @@ const Select = defineComponent({
 			)
 			// 下拉弹窗
 			const option = props.virtual ? (
-				<div {...containerProps} style="height: 100%">
+				<div {...containerProps} style="height:300px">
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
@@ -410,6 +419,7 @@ const Select = defineComponent({
 								v-show={selfOpen.value}
 								class="m-select-menu"
 								size={props.size}
+								virtual={props.virtual}
 								style={{ ...windowStyle, ...getMenuSize.value }}
 							>
 								{slots.panelHeader?.()}

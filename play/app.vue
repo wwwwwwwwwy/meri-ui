@@ -38,15 +38,38 @@
 			<template v-slot:prefix>标签：</template>
 			<!-- <template v-slot:trigger>这里是自定义的触发器</template> -->
 		</m-select>
+		<!-- <button @click="scrolltoIndex">Toggle Even/Odd</button>
+		<div v-bind="containerProps" style="height: 300px">
+			<div v-bind="wrapperProps">
+				<div v-for="item in lists" :key="item.index" style="height: 22px">Row: {{ item.data }}</div>
+			</div>
+		</div> -->
 	</div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref, Transition } from 'vue'
 import Select from '../packages/components/select/src/Select'
+import { useVirtualList, useToggle } from '@vueuse/core'
+import { computed } from 'vue'
 
 export default defineComponent({
 	setup() {
+		const [isEven, toggle] = useToggle()
+		const allItems = Array.from(Array(99999).keys())
+		const filteredList = computed(() => allItems.filter(i => (isEven.value ? i % 2 === 0 : i % 2 === 1)))
+
+		const {
+			list: lists,
+			containerProps,
+			wrapperProps,
+			scrollTo
+		} = useVirtualList(filteredList, {
+			itemHeight: 22
+		})
+		const scrolltoIndex = () => {
+			scrollTo(20)
+		}
 		const list = ref([
 			{
 				id: '1111',
@@ -100,7 +123,19 @@ export default defineComponent({
 			// isShow.value = !isShow.value
 		}
 		console.log([1, 2, 3].at(-1))
-		return { list, clickItem, selectValue, toggleShow, isShow, select }
+		return {
+			list,
+			lists,
+			toggle,
+			wrapperProps,
+			scrolltoIndex,
+			containerProps,
+			clickItem,
+			selectValue,
+			toggleShow,
+			isShow,
+			select
+		}
 	}
 })
 </script>

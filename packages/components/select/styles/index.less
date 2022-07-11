@@ -110,6 +110,9 @@
 		box-shadow: var(--small-shadow);
 		border-radius: var(--big-radius);
 		user-select: none;
+		&[virtual='true'] {
+			max-height: 400px;
+		}
 		&-empty {
 			display: flex;
 			align-items: center;
