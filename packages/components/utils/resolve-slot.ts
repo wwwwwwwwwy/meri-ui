@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-10 15:01:06
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-15 14:45:18
+ * @LastEditTime: 2022-07-11 17:03:30
  */
 import {
   Fragment,
@@ -35,9 +35,6 @@ function ensureValidVNode(
     : null;
 }
 
-/**
- * We shouldn't use the following functions with slot flags `_: 1, 2, 3`
- */
 export function resolveSlot(
   slot: Slot | undefined,
   fallback: () => VNodeArrayChildren

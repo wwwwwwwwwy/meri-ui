@@ -2,9 +2,10 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 15:28:16
+ * @LastEditTime: 2022-07-11 17:13:48
  */
 import { computed, defineComponent, h, ref, watch } from "vue";
+import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import DropdownDivider from "./DropdownDivider";
 import DropdownItem from "./DropdownItem";
 export default defineComponent({
@@ -19,10 +20,12 @@ export default defineComponent({
     showDropdown: Boolean,
     activeItem: String,
     search: String,
+    emptyText: String,
   },
   emits: ["select", "active", "update:modelValue"],
-  setup(props, { emit }) {
-    const active:any = ref<string | undefined>(props.activeItem);
+  setup(props, { emit, slots }) {
+    console.log(slots);
+    const active: any = ref<string | undefined>(props.activeItem);
     const search = ref<string>("");
     watch(active, () => {
       emit(
@@ -54,33 +57,30 @@ export default defineComponent({
   render() {
     return (
       <div class="m-dropdown-menu">
-        <input
-          v-model={this.search}
-          onInput={() => {
-            console.log(this.search);
-          }}
-        ></input>
-        {this.optionList.length === 0
-          ? this.optionList.map((dropdownitem: any) => {
-              const classItem = {
-                "is-active": this.active === dropdownitem.key,
-              };
-              if (dropdownitem.type === "divider") {
-                return <DropdownDivider {...dropdownitem}></DropdownDivider>;
-              } else {
-                return (
-                  <DropdownItem
-                    {...dropdownitem}
-                    value={dropdownitem.key}
-                    class={classItem}
-                    v-model:active={this.active}
-                    onSelect={this.onSelect}
-                    showDropdown={this.showDropdown}
-                  ></DropdownItem>
-                );
-              }
-            })
-          : <div class=""></div>}
+        <input v-model={this.search}></input>
+        {this.optionList.length !== 0 ? (
+          this.optionList.map((dropdownitem: any) => {
+            const classItem = {
+              "is-active": this.active === dropdownitem.key,
+            };
+            if (dropdownitem.type === "divider") {
+              return <DropdownDivider {...dropdownitem}></DropdownDivider>;
+            } else {
+              return (
+                <DropdownItem
+                  {...dropdownitem}
+                  value={dropdownitem.key}
+                  class={classItem}
+                  v-model:active={this.active}
+                  onSelect={this.onSelect}
+                  showDropdown={this.showDropdown}
+                ></DropdownItem>
+              );
+            }
+          })
+        ) : (
+          <div class="m-dropdown-empty">{resolveWrappedSlot(this.$slots.empty, (e) => e) || this.emptyText}</div>
+        )}
       </div>
     );
   },

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-04 09:41:28
+ * @LastEditTime: 2022-07-11 17:04:17
  */
 import { computed, defineComponent, Fragment, h, ref } from "vue";
 import Popover from "../../popover";
@@ -15,7 +15,7 @@ export default defineComponent({
   props,
   inheritAttrs: false,
   emits: ["show", "close", "btnClick"],
-  setup(props, { emit }) {
+  setup(props, { emit, slots }) {
     const menuProps = computed(() => {
       return {
         options: props.options,
@@ -44,7 +44,7 @@ export default defineComponent({
       radius: "4px",
       showArrow: false,
       displayDirective: "if",
-      placement:"bottom",
+      placement: "bottom",
       isAlignment: true,
       onShow: showDropdownHandle,
       onClose: closeDropdownHandle,
@@ -65,10 +65,10 @@ export default defineComponent({
     };
   },
   render() {
+    console.log(resolveWrappedSlot(this.$slots.empty, (children) => children));
+
     const arrow = () => {
-      return (
-        <div class="m-dropdown-arrow iconfont cc-arrow-down-filling"></div>
-      );
+      return <div class="m-dropdown-arrow iconfont cc-arrow-down-filling"></div>;
     };
     const text = () => {
       return (
@@ -89,27 +89,24 @@ export default defineComponent({
         </Fragment>
       );
     };
+    const empty = () =>{
+      return 
+    }
     const content = this.type === "text" ? text() : button();
     return (
-      <Popover
-        {...(this.popoverAttr as unknown as PopoverType)}
-        ref="Popover"
-      >
+      <Popover {...(this.popoverAttr as unknown as PopoverType)} ref="Popover">
         {{
           content: () => (
-            <DropdownMenu
-              {...(this.menuProps as any)}
-              showDropdown={this.showDropdown}
-              activeItem={this.activeItem}
-            ></DropdownMenu>
+            <DropdownMenu {...(this.menuProps as any)} showDropdown={this.showDropdown} activeItem={this.activeItem}>
+              {{
+                ...this.$slots
+              }}
+            </DropdownMenu>
           ),
           trigger: () => {
             return (
               <div class={["m-dropdown", this.showDropdown ? "open" : ""]}>
-                {resolveWrappedSlot(
-                  this.$slots.default,
-                  (children) => children
-                ) || content}
+                {resolveWrappedSlot(this.$slots.default, (children) => children) || content}
               </div>
             );
           },

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 18:05:18
+ * @LastEditTime: 2022-07-11 17:14:38
  */
 import { PropType } from "vue";
 
@@ -28,4 +28,8 @@ export default {
     default: "text",
   },
   text: String,
+  emptyText: {
+    type: String,
+    default: "无数据",
+  },
 };
