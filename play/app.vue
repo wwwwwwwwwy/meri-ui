@@ -24,11 +24,14 @@
 		<m-button @click="toggleShow">切换</m-button>
 		<div v-if="isShow" style="width: 100px; height: 100px; background: #000"></div>
 		<m-select
+			ref="select"
 			v-model="selectValue"
 			:options="list"
 			:maxTagCount="10"
 			:maxTagTextLength="5"
 			clearable
+			searchable
+			virtual
 			size="medium"
 			style="margin-top: 200px; margin-left: 50px"
 		>
@@ -40,6 +43,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, Transition } from 'vue'
+import Select from '../packages/components/select/src/Select'
 
 export default defineComponent({
 	setup() {
@@ -90,11 +94,13 @@ export default defineComponent({
 		const isShow = ref(false)
 		const clickItem = (...argu: any) => console.log(argu)
 
+		const select = ref<InstanceType<typeof Select>>()
 		const toggleShow = () => {
-			isShow.value = !isShow.value
+			select.value!.focus()
+			// isShow.value = !isShow.value
 		}
 		console.log([1, 2, 3].at(-1))
-		return { list, clickItem, selectValue, toggleShow, isShow }
+		return { list, clickItem, selectValue, toggleShow, isShow, select }
 	}
 })
 </script>

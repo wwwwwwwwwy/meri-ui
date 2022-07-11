@@ -69,12 +69,10 @@ export const selectProps = {
 		type: String as PropType<Flow | undefined>,
 		default: undefined
 	},
-	// TODO: 将要实现的属性↓
-
-	// 下拉菜单和选择器同宽
-	dropdownMatchSelectWidth: {
+	// 是否开启虚拟滚动
+	virtual: {
 		type: Boolean as PropType<boolean>,
-		default: true
+		default: false
 	}
 } as const
 
@@ -95,7 +93,6 @@ export const selectSlots = [
 	// 下拉框的footer
 	'panelFooter',
 	// 自定义下拉框内容
-	'panelContent',
 	'default'
 ]
 
@@ -103,9 +100,9 @@ export const selectSlots = [
 export const selectEmits = [
 	'update:modelValue',
 	'search', //	文本框值变化时回调	function (value: string)
-	// TODO:  未实现
 	'change', //	选中 option，或 input 的 value 变化（combobox 模式下）时，调用此函数	function (value, option: Option/ Array<Option>)
-	'remove',
+	'remove', // 移除事件, 返回被移除的Item对象
+	'clear', // 清空事件
 	'blur', //	失去焦点的时回调
 	'focus' //	获得焦点时回调	function
 ]

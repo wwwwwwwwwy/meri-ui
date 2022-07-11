@@ -11,9 +11,17 @@ import {
 	nextTick,
 	provide,
 	reactive,
-	Fragment
+	Fragment,
+	Component
 } from 'vue'
-import { templateRef, onClickOutside, useFocus, useTemplateRefsList, useElementHover } from '@vueuse/core'
+import {
+	templateRef,
+	onClickOutside,
+	useFocus,
+	useTemplateRefsList,
+	useElementHover,
+	useVirtualList
+} from '@vueuse/core'
 import { Flow, Item } from '../../utils/types'
 import Popup from '../../popup/src/Popup'
 import _, { divide, flow, escapeRegExp, isEqual } from 'lodash'
@@ -36,7 +44,7 @@ const Select = defineComponent({
 	props: selectProps,
 	emits: selectEmits,
 	slots: selectSlots,
-	setup(props, { slots, attrs, emit }) {
+	setup(props, { slots, attrs, emit, expose }) {
 		// 当前组件
 		const target = templateRef<HTMLElement>('target', null)
 
@@ -46,8 +54,28 @@ const Select = defineComponent({
 		// 当前显示的弹窗
 		const refPopup = templateRef<HTMLElement>('popup', null)
 
+		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
+
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
+
+		watch(selfOpen, () => {
+			focused.value = selfOpen.value
+			if (selfOpen.value) {
+				scrollToChecked()
+				emit('focus')
+			} else {
+				emit('blur')
+			}
+		})
+
+		const focus = () => {
+			selfOpen.value = true
+		}
+
+		const blur = () => {
+			selfOpen.value = false
+		}
 
 		const isActive = ref(false)
 		const { focused } = useFocus(refInput)
@@ -64,36 +92,15 @@ const Select = defineComponent({
 		}
 
 		const optionsArray = computed(() => {
-			return props.options?.length ? props.options : cachedOptions.value
+			return cachedOptions.value?.length ? cachedOptions.value : props.options
 		})
 
-		const refs = useTemplateRefsList<HTMLDivElement>()
+		const searchVal = ref<string>('')
 
-		watch(selfOpen, () => {
-			focused.value = selfOpen.value
-			if (selfOpen.value) {
-				scrollToChecked()
-			}
-		})
-
-		const scrollToChecked = () => {
-			console.log('refs', refs)
-			const el = refs.value.find(
-				el =>
-					(el as any).$el.getAttribute('checked') === 'checked' ||
-					(el as any).$el.getAttribute('selected') === 'true'
-			) as any
-			nextTick(() => {
-				const top = el?.$el.offsetTop || 0
-				refPopup.value.scrollTop = top
-			})
-		}
-
-		const searchVal = ref('')
-
-		watchEffect(() => {
+		const onSearchChange = (event: InputEvent) => {
+			searchVal.value = (event.target as HTMLInputElement).value
 			emit('search', searchVal.value)
-		})
+		}
 
 		const getSearchOptions = computed((): ItemType[] => {
 			const keyword = searchVal.value.trim()
@@ -108,13 +115,17 @@ const Select = defineComponent({
 				return newEl
 			})
 		})
+
 		const getIsEmpty = computed(() => {
 			return getSearchOptions.value.length === 0
 		})
+
 		const selectItems: Ref<Item[]> = ref([])
+
 		const getSelectNames = computed(() => {
 			return props.multiple ? selectItems.value.map(el => el.name) : selectItems.value[0]?.name || ''
 		})
+
 		const getSelectIds = computed(() => {
 			return props.multiple ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
 		})
@@ -197,6 +208,7 @@ const Select = defineComponent({
 				selectItems.value = [el]
 				selfOpen.value = false
 				searchVal.value = ''
+				emit('change', getSelectIds.value)
 				return
 			}
 			if (!getSelectIds.value.includes(el.id)) {
@@ -206,16 +218,19 @@ const Select = defineComponent({
 				const index = selectItems.value.findIndex(item => item.id === el.id)
 				selectItems.value.splice(index, 1)
 			}
+			emit('change', getSelectIds.value)
 		}
 
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
 			selectItems.value = []
+			emit('clear')
 		}
 
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
-			selectItems.value.splice(index, 1)
+			const item = selectItems.value.splice(index, 1)
+			emit('remove', item)
 		}
 
 		const handleCheckBoxClick = (event: MouseEvent, el: Item) => {
@@ -233,7 +248,25 @@ const Select = defineComponent({
 		)
 
 		const { windowStyle } = usePopupStyle(target, 10, undefined, props.flow)
-
+		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(optionsArray.value, {
+			// Keep `itemHeight` in sync with the item's row.
+			itemHeight: 40
+		})
+		const scrollToChecked = () => {
+			console.log('refs', refsOptions)
+			const index = refsOptions.value.findIndex(
+				el => el.$el.getAttribute('checked') === 'checked' || el.$el.getAttribute('selected') === 'true'
+			)
+			nextTick(() => {
+				const el = refsOptions.value.at(index)
+				if (props.virtual) {
+					scrollTo(index)
+					return
+				}
+				const top = el?.$el.offsetTop || 0
+				refPopup.value.scrollTop = top
+			})
+		}
 		// 依赖注入
 		provide(
 			selectKey,
@@ -248,7 +281,12 @@ const Select = defineComponent({
 			}) as unknown as SelectContext
 		)
 
-		return () => {
+		expose({
+			blur,
+			focus
+		})
+
+		const selectRender = () => {
 			// 获取按钮是Icon 合适对应得Select
 			const classNames = ['m-select']
 			const disabled = props.disabled
@@ -308,11 +346,12 @@ const Select = defineComponent({
 						<input
 							ref="input"
 							v-show={!isShowValue.value || props.multiple}
-							v-model={searchVal.value}
+							value={searchVal.value}
 							class="inner-select-input"
 							active={isActive.value}
 							placeholder={isShowValue ? '' : props.placeholder}
 							type="text"
+							oninput={onSearchChange}
 						/>
 					) : (
 						<span v-show={!isShowValue.value} class="placeholder">
@@ -322,8 +361,10 @@ const Select = defineComponent({
 				</div>
 			)
 			// 下拉图标和清空图标
-			const icon = <span class={['icon', 'IconUp', selfOpen.value ? 'rotate' : '']}></span>
-			const clearIcon = (
+			const icon = slots.suffixIcon?.() || (
+				<span class={['icon', 'IconUp', selfOpen.value ? 'rotate' : '']}></span>
+			)
+			const clearIcon = slots.clearIcon?.() || (
 				<span
 					class="icon"
 					onClick={(e: MouseEvent) => {
@@ -334,6 +375,32 @@ const Select = defineComponent({
 				</span>
 			)
 			// 下拉弹窗
+			const option = props.virtual ? (
+				<div {...containerProps} style="height: 100%">
+					<div {...wrapperProps.value}>
+						{list.value.map(item => {
+							return (
+								<Option
+									ref={refsOptions.value.set}
+									key={item.index}
+									value={item.data.id}
+									label={item.data.name}
+									disabled={item.data.disabled || false}
+								></Option>
+							)
+						})}
+					</div>
+				</div>
+			) : (
+				getSearchOptions.value.map((el: ItemType) => (
+					<Option
+						ref={refsOptions.value.set}
+						value={el.id}
+						label={el.name}
+						disabled={el.disabled || false}
+					></Option>
+				))
+			)
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
@@ -346,17 +413,7 @@ const Select = defineComponent({
 								style={{ ...windowStyle, ...getMenuSize.value }}
 							>
 								{slots.panelHeader?.()}
-								{slots.panelContent?.() ||
-									slots.default?.() ||
-									getSearchOptions.value.map((el: ItemType) => (
-										<Option
-											ref={refs.value.set}
-											value={el.id}
-											label={el.name}
-											disabled={el.disabled || false}
-										></Option>
-									))}
-								{}
+								{slots.default?.() || option}
 								{slots.panelFooter?.()}
 								{getIsEmpty.value
 									? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
@@ -376,6 +433,10 @@ const Select = defineComponent({
 				</div>
 			)
 		}
+		return { blur, focus, selectRender }
+	},
+	render() {
+		return this.selectRender()
 	}
 })
 export default Select
