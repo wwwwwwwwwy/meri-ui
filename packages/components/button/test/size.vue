@@ -23,11 +23,11 @@
 
   <m-button type="text">
     <m-icon type="IconEdit" size="large"></m-icon
-  ></m-button>
+    ></m-button>
   <m-button type="text">
     <m-icon type="IconEdit" size="medium"></m-icon
-  ></m-button>
+    ></m-button>
   <m-button type="text">
     <m-icon type="IconEdit" size="small"></m-icon
-  ></m-button>
+    ></m-button>
 </template>
