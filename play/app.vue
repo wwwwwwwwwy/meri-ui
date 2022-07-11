@@ -29,9 +29,11 @@
 			:options="list"
 			:maxTagCount="10"
 			:maxTagTextLength="5"
+			multiple
 			clearable
 			searchable
 			virtual
+			placeholder="请选择"
 			size="medium"
 			style="margin-top: 200px; margin-left: 50px"
 		>

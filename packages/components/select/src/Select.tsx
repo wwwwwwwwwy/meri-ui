@@ -24,7 +24,7 @@ import {
 } from '@vueuse/core'
 import { Flow, Item } from '../../utils/types'
 import Popup from '../../popup/src/Popup'
-import _, { divide, flow, escapeRegExp, isEqual } from 'lodash'
+import _, { divide, flow, escapeRegExp, isEqual, isEmpty } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
 import iconClear from '../assets/clear.svg'
@@ -248,7 +248,7 @@ const Select = defineComponent({
 		)
 
 		const { windowStyle } = usePopupStyle(target, 10, undefined, props.flow)
-		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(optionsArray, {
+		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
 			overscan: 10
@@ -339,7 +339,7 @@ const Select = defineComponent({
 						)
 					case 'multiple':
 						return (
-							<span>
+							<span class="inner-select-tags">
 								已选择<span class="m-select-num">{selectItems.value.length}</span>项
 							</span>
 						)
@@ -347,6 +347,7 @@ const Select = defineComponent({
 						return <span class="m-select-value">{getSelectNames.value}</span>
 				}
 			}
+			// 输入框
 			const input = (
 				<div class="inner-select" style={getTriggerSize.value} size={props.size} active={isActive.value}>
 					{slots.prefix ? <span class="inner-select-prefix">{slots.prefix?.()}</span> : null}
@@ -355,10 +356,10 @@ const Select = defineComponent({
 						<input
 							ref="input"
 							v-show={!isShowValue.value || props.multiple}
-							value={searchVal.value}
+							value={searchVal.value || undefined}
 							class="inner-select-input"
 							active={isActive.value}
-							placeholder={isShowValue ? '' : props.placeholder}
+							placeholder={isShowValue.value ? '' : props.placeholder}
 							type="text"
 							oninput={onSearchChange}
 						/>
@@ -385,7 +386,7 @@ const Select = defineComponent({
 			)
 			// 下拉弹窗
 			const option = props.virtual ? (
-				<div {...containerProps} style="height:300px">
+				<div {...containerProps} style={{ height: getIsEmpty.value ? '0px' : '300px' }}>
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
