@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 17:58:08
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-12 15:52:47
+ * @LastEditTime: 2022-07-12 17:39:27
  * @Description: 
 -->
 <template>
@@ -26,12 +26,12 @@
             <m-icon :type='item.font_class'></m-icon>
             <span class='name' v-text='item.name'></span>
         </span>-->
-        <div style='width:250px;display:flex'>
+        <!-- <div style='width:250px;display:flex'>
             <m-timeline v-model='on3' :source='activities' :direction='"vertical"' :lineType='"dashed"' :sort='"default"' :size='"small"'></m-timeline>
             <m-timeline v-model='on4' :source='activities' :direction='"vertical"' :sort='"number"'></m-timeline>
             <m-timeline v-model='on5' :source='activities' :direction='"vertical"' :sort='"icon"' :defaultColor='false'></m-timeline>
-        </div>
-        <div>
+        </div>-->
+        <!-- <div>
             <m-timeline v-model='on' :current='1' :source='activities' :direction='"horizontal"' :lineType='"dashed"' :defaultColor='false'></m-timeline>
             <m-timeline
                 v-model='on1'
@@ -53,7 +53,7 @@
                 :lineType='"solid"'
             ></m-timeline>
             <m-timeline v-model='on2' :current='3' :source='activities' :direction='"horizontal"' :sort='"icon"' :size='"small"' :lineType='"solid"'></m-timeline>
-        </div>
+        </div>-->
     </div>
 </template>
 
