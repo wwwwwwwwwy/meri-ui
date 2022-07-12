@@ -3,6 +3,11 @@
 .m-tree {
     font-size: 14px;
     line-height: 1;
+    user-select:none;
+    -ms-user-select:none; // IE
+    -moz-user-select:none; // 火狐
+    -khtml-user-select:none; // 早期浏览器
+    -webkit-user-select:none;
     &-node{
         align-items: center;
         height: 100%;
@@ -32,13 +37,12 @@
                 align-items: center;
                 margin-right: 8px;
                 justify-content: center;
-                
                 svg{
                     transform: rotate(-90deg);
                     transition: transform 0.3s;
                     transform-origin: center;
                 }
-                &:hover{
+                &-arrow:hover{
                     background-color:var(--gray-300);
                     border-radius: var(--big-radius);
                 };
@@ -58,7 +62,7 @@
         &.is-current{
             >.content{
                 background-color: var(--gray-100);
-                
+
             }
             .is-selected{
                 background-color: #D9EBFF;
@@ -72,6 +76,6 @@
                 // cursor: no-drop;
             }
         }
-        
+
     }
 }

@@ -1,18 +1,19 @@
 <template>
 	<div style="height:400px">
 		<input type="text" v-model="input">
-		<m-tree 
-			:data="data" 
-			:props="{label:'name'}" 
-			@change="treeChange" 
-			:multiple="true" 
-			:defaultExpandAll="false" 
+		<m-tree
+			:data="data"
+			:props="{label:'name'}"
+			@change="treeChange"
+			:multiple="true"
+			:defaultExpandAll="false"
 			:indent="15"
 			:lastStage="false"
 			:virtual="false"
 			:filter-node-method="input"
 			:checkStrictly="false"
 			ref="tree"
+			@currentNode="currentNode"
 			>
 			<!-- <template v-slot:prefix="node">
 				<span>.</span>
@@ -39,7 +40,10 @@
 				console.log(selected)
 			}
 			const input = ref('')
-			return { data,treeChange,tree ,input};
+			const currentNode = (node:any)=>{
+				console.log(node,99999)
+			}
+			return { data,treeChange,tree ,input,currentNode};
 		},
 	});
 </script>

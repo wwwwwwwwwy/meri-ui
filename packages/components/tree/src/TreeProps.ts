@@ -96,6 +96,16 @@ const treeProps = {
     filterNodeMethod:{
         type:String as PropType<string>,
         default:''
+    },
+    // 节点事件类型
+    nodeClickType:{
+        type:Boolean as PropType<boolean>,
+        default:false
+    },
+    // 父子关联状态下是否忽略禁用项计算
+    ignoreDisabled:{
+        type:Boolean as PropType<boolean>,
+        default:true
     }
 
 } as const;

@@ -9,7 +9,7 @@ import _, { add, divide } from 'lodash'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
-    emits: ["focus", "blur", "update:modelValue","change"],
+    emits: ["focus", "blur", "update:modelValue","change","currentNode"],
     setup(props, { slots, attrs, emit,expose }) {
         const tree = templateRef<HTMLElement>('tree')
         const classNames = ref(new Set(['m-tree']));
@@ -70,7 +70,7 @@ const Tree = defineComponent({
         if ( props.defaultExpandAll && !props.lazy){
             treeChangeField(source,'open',true)
         }
-        
+
         //是否禁用树操作，禁用后只做展示
         if (props.disabled) classNames.value.add("disabled");
 
@@ -88,23 +88,32 @@ const Tree = defineComponent({
         useEventListener(tree, 'active', (e) => {
             classNames.value.delete("active");
         })
-        
+
         //触发change事件
         const emitChange = ()=>{
             let selected = Array.from(toRaw(selectNode.value))
             selected = props.checkStrictly?selected:props.returnParentNode?selected:selected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
             emit("change", selected)
         }
-        
+
 
         //节点点击事件
-        const handleClickItem = (e:Event,node:TreeNode,type:string)=>{
+        //更新当前节点信息
+        const updateCurrentNode = (node:TreeNode)=>{
+            currentNode.value = node
+            emit('currentNode',node)
+        }
+        //两套点击事件处理方式
+        const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
+            e.stopPropagation()
+            if(node.disabled && !node[nodeChildren]?.length)return
             switch (type) {
                 case 'content':
                     if(!props.multiple){
                         if(props.lastStage && node[nodeChildren]?.length){
                             node.open = !node.open
                         }else{
+                            if(node.disabled)return
                             selectNode.value.forEach((node:TreeNode)=>node.checked='uncheck')
                             selectNode.value.clear()
                             node.checked = 'checked'
@@ -112,8 +121,14 @@ const Tree = defineComponent({
                             emitChange()
                         }
                     }else{
-                        if(node[nodeChildren]?.length){
-                            node.open = !node.open
+                        if(props.lastStage){
+                            if(node[nodeChildren]?.length){
+                                node.open = !node.open
+                            }else{
+                                !node.disabled && clickCheckbox(e,node)
+                            }
+                        }else{
+                            !node.disabled && clickCheckbox(e,node)
                         }
                     }
                     break;
@@ -126,12 +141,48 @@ const Tree = defineComponent({
                 default:
                     break;
             }
-            currentNode.value = node
-            e.stopPropagation()
+            updateCurrentNode(node)
         }
+        const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
+            e.stopPropagation()
+            if(node.disabled && !node[nodeChildren]?.length)return
+            switch (type) {
+                case 'content':
+                    if(!props.multiple){
+                        if(props.lastStage && node[nodeChildren]?.length){
+                            node.open = !node.open
+                        }else{
+                            if(node.disabled)return
+                            selectNode.value.forEach((node:TreeNode)=>node.checked='uncheck')
+                            selectNode.value.clear()
+                            node.checked = 'checked'
+                            selectNode.value.add(node)
+                            emitChange()
+                        }
+                    }else{
+                        if(props.lastStage){
+                            if(node[nodeChildren]?.length){
+                                node.open = !node.open
+                            }
+                        }
+                    }
+                    break;
+                case 'icon':
+                    if(node[nodeChildren]?.length){
+                        node.open = !node.open
+                        treeChangeField(node[nodeChildren],'visible',node.open)
+                    }
+                    break;
+                default:
+                    break;
+            }
+            updateCurrentNode(node)
+        }
+        const handleClickItem = props.nodeClickType?clickTypeOne:clickTypeTwo
+
         //pre处理
         const pre = (str:string)=>{
-            return `m-tree-node__${str} ${str}` 
+            return `m-tree-node__${str} ${str}`
         };
 
         //节点class名处理
@@ -173,6 +224,7 @@ const Tree = defineComponent({
                             }else{
                                 item.checked = 'checked'
                             }
+
                             // return true
                         // }
                     }
@@ -187,7 +239,9 @@ const Tree = defineComponent({
             const changeSelected = (list:Array<TreeNode>)=>{
                 list.forEach((node:TreeNode)=>{
                     if(node.checked==='checked' || (node.checked==='notNull' && props.notNull)){
-                        selectNode.value.add(node)
+                        if(!(props.lastStage && node[nodeChildren]?.length) || !node.disabled){
+                            selectNode.value.add(node)
+                        }
                     }
                     if(node[nodeChildren] && node[nodeChildren].length){
                         changeSelected(node[nodeChildren])
@@ -217,7 +271,7 @@ const Tree = defineComponent({
             }else{
                 node.checked=node.checked==='checked'?'uncheck':'checked'
             }
-            
+            e.stopPropagation()
             updateSelected()
             emitChange()
         }
@@ -231,46 +285,46 @@ const Tree = defineComponent({
               overscan: 10,
             },
         )
-        
+
+        //虚拟列表数据处理
+        const searchItems = computed(()=>nodeList.filter((i)=>i.visible && !i.disabled && i[nodeLabel].includes(props.filterNodeMethod)))
+        const searchVirtualData = useVirtualList(
+            ref(searchItems),
+            {
+              itemHeight: props.itemHeight,
+              overscan: 30,
+            },
+        )
+        const searchListData = searchVirtualData.list
+        const searchContainer = searchVirtualData.containerProps
+        const searchWrapper = searchVirtualData.wrapperProps
+        const searchScrollTo = searchVirtualData.scrollTo
         const renderFn = () => {
 
             //icon 展开图标
             const icon = (node:TreeNode)=>(
-                <span class={['icon',node.open?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
+                node[nodeChildren]?.length?
+                <span class={['icon icon-arrow',node.open?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
                     <svg  width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M5.42599 6.11135C5.18606 6.40056 4.74237 6.40056 4.50244 6.11135L0.802128 1.65106C0.477718 1.26003 0.755818 0.667968 1.2639 0.667968L8.66453 0.667968C9.17261 0.667968 9.45071 1.26003 9.12631 1.65106L5.42599 6.11135Z" fill="#8B949E"/>
                     </svg>
                 </span>
-                    
+                :<span class="icon"></span>
             )
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点
-                props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={node.checked as State} disabled={node.disabled} onClick={(e)=>clickCheckbox(e,node)}></Checkbox>:''
+                props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(e,node)}></Checkbox>:''
             )
-            
+
             //节点样式处理
             const nodeStyle = (node:TreeNode,lv:number)=>{
-                let paddingLeft;
-                if(lv){
-                    if(props.multiple){
-                        if(node[nodeChildren]?.length){
-                            paddingLeft=lv*(props.indent+9)
-                        }else{
-                            paddingLeft=lv*(props.indent+9) + 24
-                        }
-                    }else{
-                        paddingLeft=lv*(props.indent+9)
-                    }
-                }else{
-                    paddingLeft = 0
-                }
                 let style ={
-                    'padding-left':paddingLeft+'px',
+                    'padding-left':lv*(props.indent+9)+'px',
                 }
                 return style
             }
-            
+
             // 前插槽
             const prefixSlot = (node:TreeNode)=>{
                 if (slots.prefix) {
@@ -296,7 +350,7 @@ const Tree = defineComponent({
                     return null
                 }
             }
-            
+
             //展开收起处理
             const on = {
                 onBeforeEnter(el:Element) {
@@ -304,13 +358,13 @@ const Tree = defineComponent({
                     if (!el.dataset) (el as any).dataset = {}
                     el.dataset.oldPaddingTop = el.style.paddingTop
                     el.dataset.oldPaddingBottom = el.style.paddingBottom
-                
+
                     el.style.maxHeight = '0'
                     el.style.paddingTop = '0'
                     el.style.paddingBottom = '0'
                   }
                 },
-              
+
                 onEnter(el:Element) {
                   if(el instanceof HTMLElement){
                     el.dataset.oldOverflow = el.style.overflow
@@ -325,30 +379,30 @@ const Tree = defineComponent({
                     }
                     el.style.overflow = 'hidden'
                   }
-                  
+
                 },
-              
+
                 onAfterEnter(el:Element) {
                     if(el instanceof HTMLElement){
                         el.style.maxHeight = ''
                         el.style.overflow = el.dataset.oldOverflow as string
                     }
-                  
+
                 },
-              
+
                 onBeforeLeave(el:Element) {
                     if(el instanceof HTMLElement){
                         if (!el.dataset) (el as any).dataset = {}
                         el.dataset.oldPaddingTop = el.style.paddingTop
                         el.dataset.oldPaddingBottom = el.style.paddingBottom
                         el.dataset.oldOverflow = el.style.overflow
-                    
+
                         el.style.maxHeight = `${el.scrollHeight}px`
                         el.style.overflow = 'hidden'
                     }
-                  
+
                 },
-              
+
                 onLeave(el:Element) {
                     if(el instanceof HTMLElement){
                         if (el.scrollHeight !== 0) {
@@ -357,9 +411,9 @@ const Tree = defineComponent({
                             el.style.paddingBottom = '0'
                           }
                     }
-                 
+
                 },
-              
+
                 onAfterLeave(el:Element) {
                     if(el instanceof HTMLElement){
                         el.style.maxHeight = ''
@@ -381,7 +435,7 @@ const Tree = defineComponent({
                         return (
                             <div class={nodeClass(node)} >
                                 <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
-                                    {open?icon(node):null}
+                                    {icon(node)}
                                     {checkbox(node)}
                                     {prefixSlot(node)}
                                     {label}
@@ -395,13 +449,13 @@ const Tree = defineComponent({
                                         </div>:null
                                     }
                                 </Transition>
-                            </div> 
-                            
+                            </div>
+
                         )
-                    })        
+                    })
                 )
             }
-            
+
             //虚拟列表
             const virtualList = ():VNode =>{
                 return <div {...containerProps} class="virtual-list-container" style="height: 100%">
@@ -420,16 +474,16 @@ const Tree = defineComponent({
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data)} style={nodeStyle(data,data.lv)}>
-                                            {open?icon(data.open as boolean):null}
+                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
+                                            {icon(data)}
                                             {checkbox(data)}
                                             {prefixSlot(data)}
                                             {label}
                                             {suffixSlot(data)}
                                             {rowfixSlot(data)}
                                         </div>
-                                    </div> 
-                                    
+                                    </div>
+
                                 )
                             })
                         }
@@ -447,16 +501,15 @@ const Tree = defineComponent({
                         current = current.parent
                     }
                 }
-                
                 return list.join('/')
             }
 
             //search列表
             const searchList = ():VNode =>{
-                return <div {...containerProps} class="virtual-list-container" style="height: 100%">
-                    <div class={Array.from(classNames.value)} {...wrapperProps.value}>
+                return <div {...searchContainer} class="virtual-list-container" style="height: 100%">
+                    <div class={Array.from(classNames.value)} {...searchWrapper.value}>
                         {
-                            list.value.filter(i=>!i.data.disabled && i.data[nodeLabel].includes(props.filterNodeMethod)).map((node:UseVirtualListItem<TreeNode>)=>{
+                            searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node
                                 const children = data[nodeChildren]
                                 const option = {
@@ -469,15 +522,15 @@ const Tree = defineComponent({
                                     props.lastStage && children?.length?
                                     null:
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data)}>
+                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data,'content')}>
                                             {checkbox(data)}
                                             {prefixSlot(data)}
                                             <span v-html={searchLabel(data,props.filterNodeMethod)}></span>
                                             {suffixSlot(data)}
                                             {rowfixSlot(data)}
                                         </div>
-                                    </div> 
-                                    
+                                    </div>
+
                                 )
                             })
                         }
