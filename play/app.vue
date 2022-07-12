@@ -1,14 +1,17 @@
 <template>
 	<div style="height:400px">
+		<input type="text" v-model="input">
 		<m-tree 
 			:data="data" 
 			:props="{label:'name'}" 
 			@change="treeChange" 
 			:multiple="true" 
-			:defaultExpandAll="true" 
-			:indent="40"
-			:lastStage="true"
+			:defaultExpandAll="false" 
+			:indent="15"
+			:lastStage="false"
 			:virtual="false"
+			:filter-node-method="input"
+			:checkStrictly="false"
 			ref="tree"
 			>
 			<!-- <template v-slot:prefix="node">
@@ -25,33 +28,18 @@
 </template>
 
 <script lang="ts">
-	import { defineComponent, ref,onMounted,Ref } from "vue";
+	import { defineComponent, ref,onMounted,Ref,watch } from "vue";
 	import mockData from './data.json'
 	import {MTree} from '../packages/components/tree/index'
 	export default defineComponent({
 		setup() {
 			const tree:Ref<typeof MTree> = ref(MTree)
-			const list = ref([
-				{
-					id: 1,
-					name: 11,
-				},
-				{
-					id: 1,
-					name: 22,
-				},
-				{
-					id: 1,
-					name: 33,
-				},
-			]);
-
-			const clickItem = (...argu: any) => console.log(argu);
 			const data = ref([mockData])
 			const treeChange = (selected:any)=>{
 				console.log(selected)
 			}
-			return { list, clickItem,data,treeChange,tree };
+			const input = ref('')
+			return { data,treeChange,tree ,input};
 		},
 	});
 </script>

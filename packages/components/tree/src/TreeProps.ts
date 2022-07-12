@@ -85,12 +85,17 @@ const treeProps = {
     // 节点高度，节点较多虚拟滚动时使用
     itemHeight:{
         type:Number as PropType<number>,
-        default:30
+        default:40
     },
     // 是否开始虚拟列表
     virtual:{
         type:Boolean as PropType<boolean>,
         default:true
+    },
+    // 树过滤方法
+    filterNodeMethod:{
+        type:String as PropType<string>,
+        default:''
     }
 
 } as const;

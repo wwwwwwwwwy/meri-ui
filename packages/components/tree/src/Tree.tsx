@@ -1,5 +1,5 @@
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,defineExpose} from 'vue';
+import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch} from 'vue';
 import { MIcon } from "../../components";
 import treeProps, {TreeNode} from "./TreeProps"
 import '../styles/index.less'
@@ -11,7 +11,6 @@ const Tree = defineComponent({
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change"],
     setup(props, { slots, attrs, emit,expose }) {
-        console.log(expose())
         const tree = templateRef<HTMLElement>('tree')
         const classNames = ref(new Set(['m-tree']));
         const source:Array<TreeNode> = _.clone(props.data)
@@ -38,7 +37,6 @@ const Tree = defineComponent({
             return arr
         }
         const nodeList = flatten(source,0,null)
-        console.log(nodeList)
 
 
         //当前高亮节点
@@ -100,31 +98,36 @@ const Tree = defineComponent({
         
 
         //节点点击事件
-        const handleClickItem = (e:Event,node:TreeNode)=>{
-            let classList = Array.from((e.target as HTMLElement).classList)
-            if(classList.includes('content')){
-                if(!props.multiple){
-                    if(props.lastStage && node[nodeChildren]?.length){
-                        node.open = !node.open
+        const handleClickItem = (e:Event,node:TreeNode,type:string)=>{
+            switch (type) {
+                case 'content':
+                    if(!props.multiple){
+                        if(props.lastStage && node[nodeChildren]?.length){
+                            node.open = !node.open
+                        }else{
+                            selectNode.value.forEach((node:TreeNode)=>node.checked='uncheck')
+                            selectNode.value.clear()
+                            node.checked = 'checked'
+                            selectNode.value.add(node)
+                            emitChange()
+                        }
                     }else{
-                        selectNode.value.forEach((node:TreeNode)=>node.checked='uncheck')
-                        selectNode.value.clear()
-                        node.checked = 'checked'
-                        selectNode.value.add(node)
-                        emitChange()
+                        if(node[nodeChildren]?.length){
+                            node.open = !node.open
+                        }
                     }
-                }else{
+                    break;
+                case 'icon':
                     if(node[nodeChildren]?.length){
                         node.open = !node.open
+                        treeChangeField(node[nodeChildren],'visible',node.open)
                     }
-                }
-            }else if(classList.includes('icon')){
-                if(node[nodeChildren]?.length){
-                    node.open = !node.open
-                    treeChangeField(node[nodeChildren],'visible',node.open)
-                }
+                    break;
+                default:
+                    break;
             }
             currentNode.value = node
+            e.stopPropagation()
         }
         //pre处理
         const pre = (str:string)=>{
@@ -228,14 +231,18 @@ const Tree = defineComponent({
               overscan: 10,
             },
         )
-
+        
         const renderFn = () => {
 
             //icon 展开图标
-            const icon = (status:boolean)=>(
-                <span class='icon'>&gt;</span>
+            const icon = (node:TreeNode)=>(
+                <span class={['icon',node.open?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
+                    <svg  width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M5.42599 6.11135C5.18606 6.40056 4.74237 6.40056 4.50244 6.11135L0.802128 1.65106C0.477718 1.26003 0.755818 0.667968 1.2639 0.667968L8.66453 0.667968C9.17261 0.667968 9.45071 1.26003 9.12631 1.65106L5.42599 6.11135Z" fill="#8B949E"/>
+                    </svg>
+                </span>
+                    
             )
-            
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点
@@ -244,8 +251,22 @@ const Tree = defineComponent({
             
             //节点样式处理
             const nodeStyle = (node:TreeNode,lv:number)=>{
+                let paddingLeft;
+                if(lv){
+                    if(props.multiple){
+                        if(node[nodeChildren]?.length){
+                            paddingLeft=lv*(props.indent+9)
+                        }else{
+                            paddingLeft=lv*(props.indent+9) + 24
+                        }
+                    }else{
+                        paddingLeft=lv*(props.indent+9)
+                    }
+                }else{
+                    paddingLeft = 0
+                }
                 let style ={
-                    'padding-left':lv*props.indent+'px',
+                    'padding-left':paddingLeft+'px',
                 }
                 return style
             }
@@ -359,8 +380,8 @@ const Tree = defineComponent({
                         const label= node[nodeLabel]
                         return (
                             <div class={nodeClass(node)} >
-                                <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,node)} style={nodeStyle(node,lv)}>
-                                    {open?icon(node.open as boolean):null}
+                                <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
+                                    {open?icon(node):null}
                                     {checkbox(node)}
                                     {prefixSlot(node)}
                                     {label}
@@ -415,12 +436,60 @@ const Tree = defineComponent({
                     </div>
                 </div>
             }
-            return (
-                <>
-                    {
-                        props.virtual?virtualList():deepDom(source,0)
+
+            //搜索状态获取显示label
+            const searchLabel = (node:TreeNode,keyword:string)=>{
+                let current = node
+                let list = [node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`)]
+                if(!props.checkStrictly){
+                    while(current.parent){
+                        list.unshift(current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`))
+                        current = current.parent
                     }
-                </>
+                }
+                
+                return list.join('/')
+            }
+
+            //search列表
+            const searchList = ():VNode =>{
+                return <div {...containerProps} class="virtual-list-container" style="height: 100%">
+                    <div class={Array.from(classNames.value)} {...wrapperProps.value}>
+                        {
+                            list.value.filter(i=>!i.data.disabled && i.data[nodeLabel].includes(props.filterNodeMethod)).map((node:UseVirtualListItem<TreeNode>)=>{
+                                let {data,index} = node
+                                const children = data[nodeChildren]
+                                const option = {
+                                    key:data.id,
+                                    style:{
+                                        height:`${props.itemHeight}px`
+                                    }
+                                }
+                                return (
+                                    props.lastStage && children?.length?
+                                    null:
+                                    <div class={nodeClass(data)} {...option}>
+                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data)}>
+                                            {checkbox(data)}
+                                            {prefixSlot(data)}
+                                            <span v-html={searchLabel(data,props.filterNodeMethod)}></span>
+                                            {suffixSlot(data)}
+                                            {rowfixSlot(data)}
+                                        </div>
+                                    </div> 
+                                    
+                                )
+                            })
+                        }
+                    </div>
+                </div>
+            }
+            return (
+                <div class="m-tree">
+                    {
+                        props.filterNodeMethod?searchList():props.virtual?virtualList():<div class={Array.from(classNames.value)}>{deepDom(source,0)}</div>
+                    }
+                </div>
             )
         }
         return {
