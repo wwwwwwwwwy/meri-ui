@@ -34,6 +34,11 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	// 当多选时, 是否需要确定取消按钮
+	hasConfirm: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 	// 是否多选 0 就是不限制
 	multipleLimit: {
 		type: Number as PropType<number>,
@@ -47,12 +52,17 @@ export const selectProps = {
 	// placeholder
 	placeholder: {
 		type: String as PropType<string>,
-		default: '请选择'
+		default: ''
 	},
 	// 尺寸选择
 	size: {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
 		default: 'medium'
+	},
+	// 尺寸选择
+	menuSize: {
+		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
+		default: 0
 	},
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {

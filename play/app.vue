@@ -32,10 +32,9 @@
 			multiple
 			clearable
 			searchable
-			virtual
-			placeholder="请选择"
+			hasConfirm
 			size="medium"
-			style="margin-top: 200px; margin-left: 50px"
+			style="margin-top: 50px; margin-left: 50px"
 		>
 			<template v-slot:prefix>标签：</template>
 			<!-- <template v-slot:trigger>这里是自定义的触发器</template> -->
@@ -145,5 +144,9 @@ export default defineComponent({
 <style lang="less" scoped>
 .appmain {
 	padding: 50px 100px;
+	// /deep/ .m-select .inner-select {
+	// 	border: none;
+	// 	background: var(--gray-400);
+	// }
 }
 </style>
