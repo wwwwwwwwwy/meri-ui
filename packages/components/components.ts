@@ -1,5 +1,6 @@
 export * from './avatar'
 export * from './button'
+export * from './banner'
 export * from './checkbox'
 export * from './dropdown'
 export * from './icon'

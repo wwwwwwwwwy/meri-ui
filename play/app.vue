@@ -1,6 +1,8 @@
 <template>
   <div>
-    <m-notification>hdhdhd </m-notification>
+    <m-banner message='警告提示文本警告提示文本警告提示文本警告提示文本,警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本' type='error' :closable='true' @close="success" v-model:isShow="isShow" >
+      <span style="backgroud:yellow">dddddd</span>
+    </m-banner>
   </div>
 </template>
 
@@ -9,24 +11,13 @@ import { defineComponent, ref } from "vue";
 
 export default defineComponent({
   setup() {
-    const list = ref([
-      {
-        id: 1,
-        name: 11,
-      },
-      {
-        id: 1,
-        name: 22,
-      },
-      {
-        id: 1,
-        name: 33,
-      },
-    ]);
-
+    const isShow = ref(true);
+    const success = () => {
+      console.log("nimamma");
+    };
     const clickItem = (...argu: any) => console.log(argu);
 
-    return { list, clickItem };
+    return { clickItem, success,isShow };
   },
 });
 </script>
