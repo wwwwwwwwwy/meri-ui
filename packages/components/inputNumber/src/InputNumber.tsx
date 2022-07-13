@@ -89,7 +89,7 @@ const InputNumber = defineComponent({
                 currentValue.value > props.max ? currentValue.value = props.max : null;
                 currentValue.value < props.min ? currentValue.value = props.min : null;
             }
-            emit('update:modelValue', currentValue.value);
+            emit('update:modelValue', currentValue.valeue);
             emit('change', currentValue.value);
         }
         handelValue();
