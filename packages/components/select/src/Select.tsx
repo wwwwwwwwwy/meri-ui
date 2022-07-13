@@ -151,7 +151,7 @@ const Select = defineComponent({
 			let width = 208
 			switch (size) {
 				case 'small':
-					width = 96
+					width = 185
 					break
 				case 'medium':
 					width = 240
@@ -175,11 +175,15 @@ const Select = defineComponent({
 		})
 
 		const getTriggerSizeProp = computed(() => {
-			return props.mode === 'tags' ? { minWidth: `${getSize.value}px` } : { width: `${getSize.value}px` }
+			return props.mode === 'tags' || props.size === 'auto'
+				? { minWidth: `${getSize.value}px` }
+				: { width: `${getSize.value}px` }
 		})
 
 		const getMenuSizeProp = computed(() => {
-			return { width: `${getMenuSize.value}px` }
+			return props.menuSize === 'auto'
+				? { minWidth: `${getMenuSize.value}px` }
+				: { width: `${getMenuSize.value}px` }
 		})
 
 		watchEffect(() => {

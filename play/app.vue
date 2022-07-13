@@ -32,7 +32,7 @@
 			clearable
 			searchable
 			hasConfirm
-			size="medium"
+			size="small"
 			style="margin-top: 50px; margin-left: 50px"
 		>
 			<template v-slot:prefix>标签：</template>
