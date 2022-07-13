@@ -60,12 +60,12 @@ export const selectProps = {
 	},
 	// 尺寸选择
 	size: {
-		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
+		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 'medium'
 	},
 	// 尺寸选择
 	menuSize: {
-		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
+		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 0
 	},
 	// 最多显示多少个 tag 剩余的显示+n
