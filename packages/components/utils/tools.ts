@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-06 10:26:01
+ * @LastEditTime: 2022-07-13 18:12:39
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -24,10 +24,8 @@ export function getRelativePosition(element: HTMLElement) {
   }
   while (nodeElement) {
     if (nodeName.indexOf(nodeElement.nodeName) === -1) {
-      scrollLeft =
-        scrollLeft + (nodeElement.scrollLeft ? nodeElement.scrollLeft : 0);
-      scrollTop =
-        scrollTop + (nodeElement.scrollTop ? nodeElement.scrollTop : 0);
+      scrollLeft = scrollLeft + (nodeElement.scrollLeft ? nodeElement.scrollLeft : 0);
+      scrollTop = scrollTop + (nodeElement.scrollTop ? nodeElement.scrollTop : 0);
     }
     nodeElement = nodeElement.parentNode;
   }
@@ -75,4 +73,21 @@ export const warn = (module: string, info: string) => {
 export const beInteger = (v: any) => {
   let val = v;
   return val.replace(/\D/g, "");
+};
+
+/**
+ * @description:
+ * @param {width | height} type
+ * @param {HTMLElement} target
+ * @return {boolean}
+ */
+export const widthOrHeightOutOfRange = (type: "width" | "height", target: HTMLElement): boolean => {
+  // 获取元素位置位置
+  const { x, y } = getRelativePosition(target);
+  // 获取元素的宽高
+  const windowSize = getViewArea();
+  if (type === "width") {
+    return x >= windowSize.width / 2;
+  }
+  return y >= windowSize.height / 2;
 };

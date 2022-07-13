@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 16:31:20
+ * @LastEditTime: 2022-07-13 18:15:29
 -->
 <template>
   <div class="ssssss">
@@ -45,13 +45,13 @@
       <div id="滚动到">
         滚动到
         <div class="aaa" v-ellipsis>滚动到滚动到滚动到滚动到滚动到滚动到</div>
-        <m-popover placement="top-start">
+        <m-popover placement="top-start"  trigger="click">
           <template #content>
             <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
           <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
         </m-popover>
-        <m-popover placement="top-end">
+        <m-popover placement="top-end"  trigger="click">
           <template #content>
             <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
           </template>
@@ -81,7 +81,7 @@
           text="Dropdown List"
           @btnClick="btnClick"
         >
-          <template #empty><span>123123213</span></template>
+          <template #empty><span>无数据</span></template>
         </m-dropdown2>
       </div>
       <div id="anchorFun"></div>

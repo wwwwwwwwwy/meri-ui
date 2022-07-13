@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-17 10:31:56
+ * @LastEditTime: 2022-07-13 11:28:15
  */
 import {
   computed,
@@ -14,11 +14,9 @@ import {
   nextTick,
   ref,
   h,
-  CSSProperties,
 } from "vue";
 import props from "./props";
 import lodash from "lodash";
-import { useRouter } from "vue-router";
 export default defineComponent({
   name: "Anchor",
   inheritAttrs: false,
@@ -230,7 +228,7 @@ export default defineComponent({
             onClick={(e) => this.activeLink(node, e)}
             {...this.isHashWebFun(node)}
             style={{ "--m-anchor-padding-left": 12 + index * 14 + "px" }}
-            v-ellipsis={{ time: 500, title: node.label }}
+            v-ellipsis={true}
           >
             {node.label}
           </a>

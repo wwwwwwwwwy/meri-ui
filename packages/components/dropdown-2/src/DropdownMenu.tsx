@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 17:13:48
+ * @LastEditTime: 2022-07-13 15:27:13
  */
 import { computed, defineComponent, h, ref, watch } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
@@ -79,7 +79,7 @@ export default defineComponent({
             }
           })
         ) : (
-          <div class="m-dropdown-empty">{resolveWrappedSlot(this.$slots.empty, (e) => e) || this.emptyText}</div>
+          <div class="m-dropdown-empty">{resolveWrappedSlot(this.$slots.empty, (empty) => empty) || this.emptyText}</div>
         )}
       </div>
     );

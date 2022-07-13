@@ -1,8 +1,14 @@
 /*
  * @Author: Devin
+ * @Date: 2022-07-13 09:49:03
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-13 18:45:11
+ */
+/*
+ * @Author: Devin
  * @Date: 2022-06-20 17:58:43
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-08 17:17:29
+ * @LastEditTime: 2022-07-13 16:45:42
  */
 import { useEventListener } from "@vueuse/core";
 import { debounce, isString, uniqueId } from "lodash";
@@ -20,9 +26,10 @@ import {
   ComputedRef,
 } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
-import { getRelativePosition, getViewArea } from "../../utils/tools";
+import { getRelativePosition, getViewArea, widthOrHeightOutOfRange } from "../../utils/tools";
 import { useZIndex } from "../../utils/z-index";
 import { commonProps } from "./props";
+import { placementBottom, placementBottomEnd, placementBottomStart, placementTop } from "./tools";
 import { PopPositionType, PositionEnum, PositionType, PosiType } from "./type";
 
 export default defineComponent({
@@ -49,9 +56,8 @@ export default defineComponent({
     const style = ref<any>({});
     const arrowStyle = ref<any>({});
     const scrollNode = ref<HTMLElement[]>([]);
-
+    const placementValue = ref<PositionType>(props.placement);
     const zIndex = ref<number>(props.zIndex || useZIndex().nextZIndex());
-
     const getPopoverDisabled = (): boolean => {
       if (props.disabled) return true;
       return false;
@@ -65,6 +71,7 @@ export default defineComponent({
 
     onMounted(() => {
       trigger.value = TriggerRef.value?.nextElementSibling;
+
       // 获取trigger插槽元素的宽度
       triggerAttribute.value.width = trigger.value?.offsetWidth;
       triggerAttribute.value.height = trigger.value?.offsetHeight;
@@ -154,6 +161,7 @@ export default defineComponent({
       let placement: PositionType = props.placement;
       // 计算是否超出屏幕
       placement = OutOfRange(placement, { x, y });
+      placementValue.value = placement;
       switch (placement) {
         case PositionEnum.top:
           getTopPosition({ x, y });
@@ -173,18 +181,27 @@ export default defineComponent({
     };
     const OutOfRange = (placement: PositionType, position: PosiType): PositionType => {
       // 获取屏幕的实际宽高
-      const ViewArea = getViewArea();
       let returnPlacement: PositionType = placement;
-
-      if (placement.indexOf(PositionEnum.bottom) !== -1) {
-        if (position.y + contentAttribute.value.height > ViewArea.height) {
-          returnPlacement = PositionEnum.top;
-        }
-        // 判断左右是否超出
-        if (placement.indexOf(PositionEnum.left) !== -1) {
-        }
+      if (placement === PositionEnum.bottom) {
+        returnPlacement = placementBottom(trigger.value, returnPlacement, position, contentAttribute.value);
+      }
+      if (placement === PositionEnum.bottomEnd) {
+        returnPlacement = placementBottomEnd(trigger.value, returnPlacement, position, contentAttribute.value);
+      }
+      if (placement === PositionEnum.bottomStart) {
+        returnPlacement = placementBottomStart(trigger.value, returnPlacement, position, contentAttribute.value, placement);
+      }
+      if (placement === PositionEnum.top) {
+        returnPlacement = placementTop(trigger.value, returnPlacement, position, contentAttribute.value, placement);
+      }
+      if (placement === PositionEnum.topEnd) {
+        returnPlacement = placementTop(trigger.value, returnPlacement, position, contentAttribute.value, placement);
+      }
+      if (placement === PositionEnum.topStart) {
+        returnPlacement = placementTop(trigger.value, returnPlacement, position, contentAttribute.value, placement);
       }
       if (placement.indexOf(PositionEnum.top) !== -1) {
+        if (widthOrHeightOutOfRange("height", trigger.value)) return returnPlacement;
         if (position.y - contentAttribute.value.height < 0) {
           returnPlacement = PositionEnum.bottom;
         }
@@ -354,6 +371,7 @@ export default defineComponent({
       closePopover,
       showPopover,
       popoverPosition,
+      placementValue,
     };
   },
   render() {
@@ -370,7 +388,7 @@ export default defineComponent({
               this.isRemoveElement = false;
             }}
             onMouseleave={this.onMouseleave}
-            data-popper-placement={this.placement}
+            data-popper-placement={this.placementValue}
           >
             <div class="m-popover-wrapper-content" data-id={this.markerID}>
               {resolveWrappedSlot(this.$slots.content, (children) => children) || this.$props.content}

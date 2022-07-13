@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 15:01:34
+ * @LastEditTime: 2022-07-13 15:16:23
  */
 import { Directive, ref, watch } from "vue";
 import { getMouseCoordinate } from "./tools";
@@ -25,11 +25,7 @@ function clearEllipsis() {
   let box = document.querySelector("#" + EllipsisID);
   box?.remove();
 }
-const EllipsisOverFun: (...arg: any) => any = (
-  e: MouseEvent,
-  el: HTMLElement,
-  binding: any
-) => {
+const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, binding: any) => {
   isOut = false;
   clearEllipsis();
   clearTime();
@@ -47,13 +43,27 @@ const EllipsisOverFun: (...arg: any) => any = (
     const Ellipsis: HTMLDivElement = document.createElement("div");
     Ellipsis.classList.add("ellipsis-title");
     Ellipsis.id = EllipsisID;
-    const EllipsisWidth = el.scrollWidth > 500 ? 500 : el.scrollWidth;
+    const maxWidth = 500;
+    const EllipsisWidth = el.scrollWidth > maxWidth ? maxWidth : el.scrollWidth;
     if (EllipsisWidth === 0) {
       return;
     }
+
     // 设置元素位置
-    setEllipsisPosX(e, EllipsisWidth, Ellipsis);
-    setEllipsisPosY(e, EllipsisWidth, Ellipsis);
+    // 根据鼠标移入位置判断浮层位于左侧还是右侧，避免遮挡
+    if (window.innerWidth - e.clientX < maxWidth) {
+      Ellipsis.style.right = `${window.innerWidth - e.clientX}px`;
+    } else {
+      Ellipsis.style.left = `${e.clientX + 20}px`;
+    }
+    // 根据鼠标移入位置判断浮层位于上方还是下方，避免遮挡
+    if (window.innerHeight - e.clientY < 600) {
+      Ellipsis.style.bottom = `${window.innerHeight - e.clientY}px`;
+    } else {
+      Ellipsis.style.top = `${e.clientY}px`;
+    }
+    // setEllipsisPosX(e, EllipsisWidth, Ellipsis);
+    // setEllipsisPosY(e, EllipsisWidth, Ellipsis);
     // 设置元素内容
 
     Ellipsis.innerHTML = binding.value?.title || el.innerHTML;
@@ -107,11 +117,7 @@ function unbindScrollEvent() {
   }
   scrollNode = [];
 }
-function setEllipsisPosX(
-  e: MouseEvent,
-  EllipsisWidth: number,
-  Ellipsis: HTMLDivElement
-) {
+function setEllipsisPosX(e: MouseEvent, EllipsisWidth: number, Ellipsis: HTMLDivElement) {
   Ellipsis.style.maxWidth = EllipsisWidth + "px";
   const mousePos = getMouseCoordinate(e);
   let winWidth: number = 0;
@@ -129,11 +135,7 @@ function setEllipsisPosX(
     Ellipsis.style.left = mousePos.x + "px";
   }
 }
-function setEllipsisPosY(
-  e: any,
-  EllipsisWidth: number,
-  Ellipsis: HTMLDivElement
-) {
+function setEllipsisPosY(e: any, EllipsisWidth: number, Ellipsis: HTMLDivElement) {
   const mousePos = getMouseCoordinate(e);
   let winHeight: number = 0;
   if (window.innerHeight) {
@@ -158,14 +160,4 @@ export const vEllipsis: Directive = {
       });
     }
   },
-  // updated(el, binding) {
-  //   if (el.scrollWidth > el.offsetWidth) {
-  //     el.addEventListener("mouseover", (e: MouseEvent) => {
-  //       EllipsisOverFun(e, el, binding);
-  //     });
-  //     el.addEventListener("mouseout", (e: MouseEvent) => {
-  //       EllipsisOutFun(e, binding);
-  //     });
-  //   }
-  // },
 };
