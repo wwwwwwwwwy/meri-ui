@@ -10,11 +10,16 @@ import {
     h,
     reactive,
     TransitionGroup,
-    ref
+    ref,
+    onMounted,
+    handleError
 } from 'vue';
 import SuccessIcon from "./icons/SuccessIcon";
+import ErrorIcon from "./icons/ErrorIcon";
+import InfoIcon from "./icons/InfoIcon";
+import WarningIcon from "./icons/WarningIcon";
 import CloseIcon from "./icons/CloseIcon";
-
+import MButton from "../../button";
 let seed = 0;
 const now = Date.now();
 
@@ -26,14 +31,21 @@ function getUuid() {
 
 
 const iconRenderMap = {
-    // info: () => <InfoIcon />,
+    info: () => <InfoIcon />,
     success: () => <SuccessIcon/>,
-    // warning: () => <WarningIcon />,
-    // error: () => <ErrorIcon />,
+    warning: () => <WarningIcon />,
+    error: () => <ErrorIcon />,
     // default: () => null
 }
-export type NotificationPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
-
+interface StyleAttr {
+    top?: string,
+    bottom?: string,
+    left?: string,
+    right?: string,
+    position: string,
+    marginTop?: string,
+    marginBottom?: string,
+}
 export type IconType = 'success' | 'info' | 'error' | 'warning';
 
 export default defineComponent({
@@ -41,27 +53,86 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close} = this;
+        const {position, notices, close, mouseEnter, mouseLeave, addEvent} = this;
         let Vm = notices.map((item: any, index: number) => {
-            if (!item.visible) return null;
+        const styleAttr = ref<StyleAttr>();
+        if( item.offset != undefined && item.position.startsWith('top')  ) {
+            
+            if( item.position.endsWith('Right') ) {
+                styleAttr.value = {
+                    top: item.offset+'px',
+                    position: "fixed",
+                    right: '0px',
+                    marginTop: "0px"
+                }
+            }else if( item.position.endsWith('Left') ) {
+                styleAttr.value = {
+                    top: item.offset+'px',
+                    position: "fixed",
+                    left: '0px',
+                    marginTop: "0px"
+                }
+            }
+        }else if( item.offset != undefined && item.position.startsWith('bottom')  ) {
+            if( item.position.endsWith('Right') ) {
+                styleAttr.value = {
+                    bottom: item.offset+'px',
+                    position: "fixed",
+                    right: '0px',
+                    marginBottom: "0px"
+                }
+            }else if( item.position.endsWith('Left') ) {
+                styleAttr.value = {
+                    bottom: item.offset+'px',
+                    position: "fixed",
+                    left: '0px',
+                    marginBottom: "0px"
+                }
+            }
+            
+        }
+        let style = {
+            style: styleAttr.value
+        }
+        
+        if (!item.visible) return null;
             return (
-                <div class="m-notification-wrapper" key={item.id}>
-                    <div class="m-notification-main">
-                        <div class="m-notification__icon">{iconRenderMap.success()}</div>
-                        <div class="m-notification__close" onClick={(e) => {
+                <div 
+                    className="m-notification-wrapper" 
+                    key={item.id} 
+                    id={item.id}
+                    onMouseenter={() => {mouseEnter(item)}}
+                    onMouseleave={() => {mouseLeave(item)}}
+                    before-Leave={item.oClose}
+                    { ...styleAttr.value ? {"style":{...styleAttr.value}} : '' }
+                    
+                >
+                    <div className={"m-notification-main m-notification-main--"+ item.type} onClick={item.onClick}>
+                        <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
+                        <div v-show={item.showClose != false} className="m-notification__close" onClick={(e) => {
                             close(index);
                             item.onClose && item.onClose(e, index);
                         }}>
                             <CloseIcon/>
                         </div>
-                        <div class="m-notification__content">
-                            <div class="m-notification__content__header">{item.id}</div>
-                            <div
-                                class="m-notification__content__text">2022.02.13所提交的启用策略申请已审批通过，所申请策略已流转到“已启用策略”中。
-                            </div>
+                        <div className="m-notification__content">
+                            <div className="m-notification__content__header">{item.id}</div>
+                            {
+                                item.dangerouslyUseHTMLString ? 
+                                <div className="m-notification__content__text" v-html={item.content}></div> :
+                                <div className="m-notification__content__text">{item.content}</div>
+                            }
+                            
                         </div>
-                        <div class="m-notification__link">
-                            查看启用策略
+                        <div className="m-notification__footer">
+                            {   
+                                item.footer.map((itemFooter: any) => {
+                                        return <div onClick={addEvent.bind(this,itemFooter,index)} className="m-notification__footer__item">
+                                            <MButton type={itemFooter.type ? itemFooter.type : 'link'} width={'120'}>{itemFooter.text}</MButton>
+                                        </div>
+                                })
+                                
+                            }
                         </div>
                     </div>
                 </div>
@@ -69,8 +140,9 @@ export default defineComponent({
         })
 
         return (
-            <div class={"m-notification-container  m-notification-container--" + position}>
-                <TransitionGroup name="m-notification-fade">
+            <div className={"m-notification-container  m-notification-container--" + position}>
+                <TransitionGroup 
+                name="m-notification-fade">
                     {{
                         default: () => Vm
                     }}
@@ -78,30 +150,47 @@ export default defineComponent({
             </div>
         )
     },
-    setup() {
+    emits: ['click'],
+    setup(props: any,{emit}) {
         let notices: any = ref([]); // 存放所有的通知
-        let maxCount = 3; // 最大通知数量
+        let maxCount = 4; // 最大通知数量
         let position = ref(null); // 通知的位置
-
+        let duration = ref<number>(5000);//通知时长
+        let timer:any = ref(null);
         // 添加通知
         const add = (options: any) => {
             position.value = options.position || 'topRight';
-
+            if( !options.duration && options.duration != 0 ) {
+                options.duration = duration.value;
+            }
             // 限制最多三个
-            if (notices.value.length > maxCount) {
+            if( options.maxCount ) {
+                maxCount = options.maxCount
+            }
+            if (notices.value.length > maxCount-1) {
                 notices.value.shift();
             }
-
-
+            
             notices.value.push({
                 ...options,
                 id: getUuid(),
                 visible: true,
             });
-
+            handletimer(notices.value[notices.value.length-1])
+        }
+        const handletimer = (item: any) => {
+            // console.log(item.duration)
+            if( item.duration > 0 ) {
+                timer.value = setTimeout(() => {
+                    item.visible = false;
+                    timer.value = null;
+                }, item.duration);
+            }
+            
         }
         // 关闭通知
         const close = (index: number) => {
+            // console.log(index)
             notices.value.splice(index, 1)
         }
 
@@ -109,13 +198,36 @@ export default defineComponent({
         const destroyAll = () => {
             notices.value = []
         }
+        //鼠标悬浮
+        const mouseEnter = (item: any) => {
+            item.visible = true;
+            clearTimeout(timer.value)
+            timer.value = null
+        }
+        //鼠标移开
+        const mouseLeave = (item: object) => {
+            handletimer(item);
+        }
+        const addEvent = (item: any, index: number,event:any) => {
+            item.action({
+                close: () => {
+                    close(index)
+                }
+            })
+            event.stopImmediatePropagation();
+            
+        }
 
         return {
             notices,
             position,
             add,
             close,
-            destroyAll
+            destroyAll,
+            mouseEnter,
+            mouseLeave,
+            duration,
+            addEvent,
         }
     },
 })

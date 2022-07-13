@@ -5,7 +5,7 @@ import cleanCss from "gulp-clean-css";
 import rename from "gulp-rename";
 import path from "path";
 import { themeSrc, outThemeSrc, componentsSrc, outStyleSrc } from "./utils/paths";
-import { src, dest, parallel } from "gulp";
+import { src, dest, parallel, TaskFunction } from "gulp";
 
 // 构建整体的CSS文件
 function lessTask() {
@@ -28,4 +28,6 @@ function every() {
         .pipe(dest(path.resolve(outStyleSrc)));
 }
 
-export default parallel(lessTask, every);
+const task: TaskFunction = parallel(lessTask, every);
+
+export default task;

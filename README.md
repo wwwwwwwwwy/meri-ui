@@ -133,8 +133,8 @@ touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 
 1. 组件内容
 
-packages/components/breadcrumb/src/Notification.tsx
-   
+packages/components/breadcrumb/src/Breadcrumb.tsx
+
 ```vue
 import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled } from '../../utils/types';
@@ -293,3 +293,17 @@ packages/theme/index.less
 ### 状态管理
 1. 组件中禁止对传入的参数进行深拷贝
 2. 视图的所有显示状态必须通过数据进行驱动
+
+### z-index管理
+
+特殊组件z-index需要固定
+
+其他：使用utils里面的z-index.ts，里面的useZIndex方法会导出一个对象，其中initialZIndex代表初始值，currentZIndex代表累加过后的值，nextZIndex()方法代表下一个值
+
+例如：
+
+```javascript
+import { useZIndex } from "utils/z-index";
+style.['z-index'] = useZIndex().nextZIndex();
+```
+
