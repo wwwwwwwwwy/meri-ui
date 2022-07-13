@@ -1,7 +1,7 @@
 import { PropType, VNodeChild } from "vue";
 type IllustrationType = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
 type SizeType = 'small | normal'
-const illustration = {
+const illustrationProps = {
     size: {//大小norma'/small
         type: String as PropType<SizeType>,
         default: 'normal',
@@ -21,4 +21,4 @@ const illustration = {
 } as const;
 
 
-export default illustration;
+export default illustrationProps;

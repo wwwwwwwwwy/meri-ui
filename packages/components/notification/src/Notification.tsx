@@ -37,8 +37,15 @@ const iconRenderMap = {
     error: () => <ErrorIcon />,
     // default: () => null
 }
-export type NotificationPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
-
+interface StyleAttr {
+    top?: string,
+    bottom?: string,
+    left?: string,
+    right?: string,
+    position: string,
+    marginTop?: string,
+    marginBottom?: string,
+}
 export type IconType = 'success' | 'info' | 'error' | 'warning';
 
 export default defineComponent({
@@ -46,18 +53,61 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close, mouseEnter, mouseLeave} = this;
+        const {position, notices, close, mouseEnter, mouseLeave, addEvent} = this;
         let Vm = notices.map((item: any, index: number) => {
-            if (!item.visible) return null;
+        const styleAttr = ref<StyleAttr>();
+        if( item.offset != undefined && item.position.startsWith('top')  ) {
+            
+            if( item.position.endsWith('Right') ) {
+                styleAttr.value = {
+                    top: item.offset+'px',
+                    position: "fixed",
+                    right: '0px',
+                    marginTop: "0px"
+                }
+            }else if( item.position.endsWith('Left') ) {
+                styleAttr.value = {
+                    top: item.offset+'px',
+                    position: "fixed",
+                    left: '0px',
+                    marginTop: "0px"
+                }
+            }
+        }else if( item.offset != undefined && item.position.startsWith('bottom')  ) {
+            if( item.position.endsWith('Right') ) {
+                styleAttr.value = {
+                    bottom: item.offset+'px',
+                    position: "fixed",
+                    right: '0px',
+                    marginBottom: "0px"
+                }
+            }else if( item.position.endsWith('Left') ) {
+                styleAttr.value = {
+                    bottom: item.offset+'px',
+                    position: "fixed",
+                    left: '0px',
+                    marginBottom: "0px"
+                }
+            }
+            
+        }
+        let style = {
+            style: styleAttr.value
+        }
+        
+        if (!item.visible) return null;
             return (
                 <div 
                     className="m-notification-wrapper" 
                     key={item.id} 
-                    onMouseenter={(e) => {mouseEnter(item)}}
-                    onMouseleave={(e) => {mouseLeave(item)}}
-                    onClick={onclick}
+                    id={item.id}
+                    onMouseenter={() => {mouseEnter(item)}}
+                    onMouseleave={() => {mouseLeave(item)}}
+                    before-Leave={item.oClose}
+                    { ...styleAttr.value ? {"style":{...styleAttr.value}} : '' }
+                    
                 >
-                    <div className={"m-notification-main m-notification-main--"+item.type}>
+                    <div className={"m-notification-main m-notification-main--"+ item.type} onClick={item.onClick}>
                         <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
                         <div v-show={item.showClose != false} className="m-notification__close" onClick={(e) => {
                             close(index);
@@ -76,23 +126,11 @@ export default defineComponent({
                         </div>
                         <div className="m-notification__footer">
                             {   
-                                // isString('12') ? 
-                                // <div className="m-notification__footer__name">{item.footer}</div>
-                                // :
                                 item.footer.map((itemFooter: any) => {
-                                    return <div onClick={itemFooter.action} className="m-notification__footer__item">
-                                            
-                                                {
-                                                itemFooter.type === 'custom' ?
-                                                <div v-html={itemFooter.text}></div>
-                                                
-                                                :
-                                                <MButton type={itemFooter.type} width={'120'}>{itemFooter.text}</MButton>
-                                                }
+                                        return <div onClick={addEvent.bind(this,itemFooter,index)} className="m-notification__footer__item">
+                                            <MButton type={itemFooter.type ? itemFooter.type : 'link'} width={'120'}>{itemFooter.text}</MButton>
                                         </div>
                                 })
-                                
-                                
                                 
                             }
                         </div>
@@ -103,7 +141,8 @@ export default defineComponent({
 
         return (
             <div className={"m-notification-container  m-notification-container--" + position}>
-                <TransitionGroup name="m-notification-fade">
+                <TransitionGroup 
+                name="m-notification-fade">
                     {{
                         default: () => Vm
                     }}
@@ -111,12 +150,13 @@ export default defineComponent({
             </div>
         )
     },
-    setup() {
+    emits: ['click'],
+    setup(props: any,{emit}) {
         let notices: any = ref([]); // 存放所有的通知
-        let maxCount = 3; // 最大通知数量
+        let maxCount = 4; // 最大通知数量
         let position = ref(null); // 通知的位置
         let duration = ref<number>(5000);//通知时长
-        let timer = ref(null);
+        let timer:any = ref(null);
         // 添加通知
         const add = (options: any) => {
             position.value = options.position || 'topRight';
@@ -124,7 +164,10 @@ export default defineComponent({
                 options.duration = duration.value;
             }
             // 限制最多三个
-            if (notices.value.length > maxCount) {
+            if( options.maxCount ) {
+                maxCount = options.maxCount
+            }
+            if (notices.value.length > maxCount-1) {
                 notices.value.shift();
             }
             
@@ -135,7 +178,8 @@ export default defineComponent({
             });
             handletimer(notices.value[notices.value.length-1])
         }
-        const handletimer = (item: object) => {
+        const handletimer = (item: any) => {
+            // console.log(item.duration)
             if( item.duration > 0 ) {
                 timer.value = setTimeout(() => {
                     item.visible = false;
@@ -146,6 +190,7 @@ export default defineComponent({
         }
         // 关闭通知
         const close = (index: number) => {
+            // console.log(index)
             notices.value.splice(index, 1)
         }
 
@@ -154,7 +199,7 @@ export default defineComponent({
             notices.value = []
         }
         //鼠标悬浮
-        const mouseEnter = (item: object) => {
+        const mouseEnter = (item: any) => {
             item.visible = true;
             clearTimeout(timer.value)
             timer.value = null
@@ -163,13 +208,16 @@ export default defineComponent({
         const mouseLeave = (item: object) => {
             handletimer(item);
         }
-        const isString = (val: any) => {
-            if( val.typeof == 'string' ) {
-                return true
-            }else {
-                return false
-            }
+        const addEvent = (item: any, index: number,event:any) => {
+            item.action({
+                close: () => {
+                    close(index)
+                }
+            })
+            event.stopImmediatePropagation();
+            
         }
+
         return {
             notices,
             position,
@@ -179,7 +227,7 @@ export default defineComponent({
             mouseEnter,
             mouseLeave,
             duration,
-            isString
+            addEvent,
         }
     },
 })

@@ -1,6 +1,6 @@
 import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled } from '../../utils/types';
-import ikonProps from "./IllustrationProps"
+import illustrationProps from "./IllustrationProps"
 
 import NocontentIcon from './icons/NoContentIcon'
 import NoAccessIcon from './icons/NoAccessIcon'
@@ -12,18 +12,18 @@ import PageLoadFailureIcon from './icons/PageLoadFailureIcon'
 import SuccessIcon from './icons/SuccessIcon'
 
 const iconRenderMap = {
-    noContent: (size) => <NocontentIcon size={size}/>,
-    noAccess: (size) => <NoAccessIcon size={size}/>,
-    noMessage: (size) => <NoMessageIcon />,
-    networkDisconnected: (size) => <NetworkDisconnectedIcon size={size}/>,
-    noSearchResult: (size) => <NoSearchResultIcon size={size}/>,
-    noData: (size) => <NoDataIcon />,
-    pageLoadFailure: (size) => <PageLoadFailureIcon size={size}/>,
-    success: (size) => <SuccessIcon size={size} />
+    noContent: (size:any) => <NocontentIcon size={size}/>,
+    noAccess: (size:any) => <NoAccessIcon size={size}/>,
+    noMessage: (size:any) => <NoMessageIcon />,
+    networkDisconnected: (size:any) => <NetworkDisconnectedIcon size={size}/>,
+    noSearchResult: (size:any) => <NoSearchResultIcon size={size}/>,
+    noData: (size:any) => <NoDataIcon />,
+    pageLoadFailure: (size:any) => <PageLoadFailureIcon size={size}/>,
+    success: (size:any) => <SuccessIcon size={size} />
 }
 const Illustration = defineComponent({
     name: "Illustration",
-    props: ikonProps,
+    props: illustrationProps,
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
         return () => {
