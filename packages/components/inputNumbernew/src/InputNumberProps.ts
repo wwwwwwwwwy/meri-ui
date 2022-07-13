@@ -1,0 +1,85 @@
+/*
+ * @Author: wangyongcun
+ * @Date: 2021-12-02 10:16:12
+ * @LastEditors: wangyongcun
+ * @LastEditTime: 2022-01-18 17:17:34
+ * @Description: InputNumberProps
+ */
+import { PropType } from 'vue';
+export default {
+    // 宽度
+    width: {
+        type: String,
+        default: '180px'
+    },
+    // 初始值
+    defaultValue: {
+        type: Number,
+        default: null
+    },
+    // 双向绑定值
+    modelValue: {
+        type: Number,
+        default: null
+    },
+    // 自动获取焦点
+    autofocus: {
+        type: Boolean,
+        default: false
+    },
+    //设置计数器允许的最小值
+    min: {
+        type: Number,
+        default: -Infinity
+    },
+    //设置计数器允许的最大值
+    max: {
+        type: Number,
+        default: Infinity
+    },
+    // 计数器步长
+    step: {
+        type: Number,
+        default: 1
+    },
+    // 数值精度
+    precision: {
+        type: Number,
+        default: 0
+    },
+    // 是否禁用		
+    disabled: {
+        type: Boolean,
+        default: false
+    },
+    // 输入框默认 placeholder
+    placeholder: {
+        type: String,
+        default: '请输入'
+    },
+    // 文字显示位置
+    textAlign: {
+        type: String
+    },
+    // 快捷操作按钮 
+    //normal 是正常无按钮的状态   operator 是两侧有button的按钮 operatorIcon两侧只有图标的类型  arrow 是上下按钮的状态 rightButton 是右侧带单位输入框
+    controls: {
+        type: String as PropType<'normal' | 'operator' |'operatorIcon'| 'arrow'| 'rightButton'>,
+        default: 'normal'
+    },
+    // 输入框头部内容
+    prefix: {
+        type: String,
+        default: ''
+    },
+    // 输入框尾部内容
+    suffix: {
+        type: String,
+        default: ''
+    },
+    // 错误文案
+    errorText: {
+        type: String,
+        default: ''
+    },
+}
