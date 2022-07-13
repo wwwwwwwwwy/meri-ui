@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 17:58:08
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-07 14:31:42
+ * @LastEditTime: 2022-07-13 19:50:44
  * @Description: 
 -->
 <template>
@@ -23,14 +23,33 @@
 
         <m-dropdown type='text' splitButton='true' :width='200' :items='list' @itemClick='clickItem'>text + splitButton</m-dropdown>
         <div style='width:250px;display:flex'>
-            <m-timeline :source='activities' :direction='"vertical"' :lineType='"dashed"' :sort='"default"' :size='"small"'></m-timeline>
-            <m-timeline :source='activities' :direction='"vertical"' :sort='"number"'></m-timeline>
-            <m-timeline :source='activities' :direction='"vertical"' :sort='"icon"' :defaultColor="false"></m-timeline>
+            <m-timeline v-model='on3' :source='activities' :direction='"vertical"' :lineType='"dashed"' :sort='"default"' :size='"small"'></m-timeline>
+            <m-timeline v-model='on4' :source='activities' :direction='"vertical"' :sort='"number"'></m-timeline>
+            <m-timeline v-model='on5' :source='activities' :direction='"vertical"' :sort='"icon"' :defaultColor='false'></m-timeline>
         </div>
         <div>
-            <m-timeline :source='activities' :direction='"horizontal"' :lineType='"dashed"' :defaultColor="false"></m-timeline>
-            <m-timeline :source='activities' :direction='"horizontal"' :sort='"number"' :size='"small"' :lineType='"solid"'></m-timeline>
-            <m-timeline :source='activities' :direction='"horizontal"' :sort='"icon"' :size='"small"' :lineType='"solid"'></m-timeline>
+            <m-timeline v-model='on' :current='1' :source='activities' :direction='"horizontal"' :lineType='"dashed"' :defaultColor='false'></m-timeline>
+            <m-timeline
+                @Change='onCurChanged'
+                v-model='on1'
+                :current='2'
+                :source='activities'
+                :direction='"horizontal"'
+                :sort='"number"'
+                :size='"small"'
+                :lineType='"solid"'
+            ></m-timeline>
+            <m-timeline
+                v-model='on'
+                :current='2'
+                :source='activities'
+                :direction='"horizontal"'
+                :sort='"number"'
+                :size='"small"'
+                readonly
+                :lineType='"solid"'
+            ></m-timeline>
+            <m-timeline v-model='on2' :current='3' :source='activities' :direction='"horizontal"' :sort='"icon"' :size='"small"' :lineType='"solid"'></m-timeline>
         </div>
     </div>
 </template>
@@ -54,35 +73,62 @@ export default defineComponent({
                 name: 33,
             },
         ])
+        const on = ref('1wwww')
+        const on1 = ref('1wwww')
+        const on2 = ref('1wwww')
+        const on3 = ref('1wwww')
+        const on4 = ref('1wwww')
+        const on5 = ref('1wwww')
+
         const activities = ref([
             {
+                type: 'success',
+                id: '1wwww',
                 content: '支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标',
                 timestamp: '2018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:46',
-                icon: 'el-icon-more',
+                icon: 'IconTick',
                 status: 'finish',
             },
             {
+                id: 'ssssd',
                 content: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
                 timestamp: '2018-04-03 20:46',
                 status: 'error',
-                color:'#F1E05A',
+                color: '#F1E05A',
+                icon: 'IconTick',
             },
             {
+                id: 'weedd',
                 content: '支持自定义尺寸',
                 timestamp: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
                 color: '#0bbd00',
                 status: 'error',
+                icon: 'IconTick',
             },
             {
+                id: '4222',
                 content: 'hdsjssks',
                 timestamp: '2018-04-03 20:46',
                 status: 'success',
+                icon: 'IconTick',
             },
         ])
-
         const clickItem = (...argu: any) => console.log(argu)
+        const onCurChanged = (cur: any, e: any) => {
+            console.log(cur.id)
+            console.log(e)
+        }
 
-        return { list, clickItem, activities }
+        return { list, clickItem, activities, on, on1, on2, on3, on4, on5, onCurChanged }
     },
 })
 </script>
+<style>
+.item {
+    width: 150px;
+    height: 80px;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+</style>

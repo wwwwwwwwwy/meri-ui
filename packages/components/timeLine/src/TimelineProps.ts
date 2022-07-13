@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-12 15:20:39
+ * @LastEditTime: 2022-07-13 15:59:36
  * @Description:
  */
 import { PropType } from "vue"
@@ -25,6 +25,10 @@ export const timelineProps = {
         type: String as PropType<string>,
         default: "vertical",
     },
+    readonly: {
+        type: Boolean as PropType<boolean>,
+        default: false,
+    },
     size: {
         type: String as PropType<string>,
         default: "medium",
@@ -33,16 +37,12 @@ export const timelineProps = {
         type: String as PropType<string>,
         default: "solid",
     },
-    readonly: {
-        type: Boolean as PropType<boolean>,
-        default: false,
-    },
     defaultColor: {
         type: Boolean as PropType<boolean>,
         default: true,
     },
-    change: {
-        type: Function as PropType<(value: string) => void>,
+    onChange: {
+        type: Function as PropType<(current: any, context?: { e?: MouseEvent }) => void>,
     },
 } as const
 export default timelineProps
