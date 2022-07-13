@@ -1,13 +1,13 @@
 /*
- * @Author: wangyongcun
- * @Date: 2021-08-15 23:56:12
+ * @Descripttion: option组件
+ * @Author: yuanxiongfeng
+ * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-06 15:17:49
- * @Description: option组件
+ * @LastEditTime: 2022-07-13 17:33:36
  */
-import { h, computed, defineComponent, PropType, inject, toRefs, onBeforeMount } from 'vue'
+
+import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
 import { selectKey } from './token'
-import { isNil } from 'lodash'
 import type { SelectContext } from './token'
 import Checkbox from '../../checkbox/src/Checkbox'
 import { State } from '../../checkbox/src/CheckboxProps'
@@ -48,6 +48,18 @@ const Option = defineComponent({
 			return State.uncheck
 		})
 
+		const getIsShow = computed((): boolean => {
+			if (props.notRequiredFilter) return true
+			const index = select.getSearchOptions.findIndex(el => el.id === props.value)
+			return index !== -1
+		})
+
+		const getHtml = computed((): string => {
+			if (props.notRequiredFilter) return props.html
+			const item = select.getSearchOptions.find(el => el.id === props.value)
+			return item?.html || ''
+		})
+
 		const handleClickOption = (event: MouseEvent): void => {
 			select.handleClickItem(event, itemData.value)
 		}
@@ -57,34 +69,41 @@ const Option = defineComponent({
 		}
 
 		onBeforeMount(() => {
+			if (props.notRequiredFilter) return
 			select.setCacheOptions(itemData.value)
 		})
 
-		return () => (
-			<span
-				class="m-select-menu-item"
-				checked={getIsCheck.value}
-				selected={getIsSelect.value}
-				disabled={props.disabled || false}
-				onClick={event => {
-					handleClickOption(event)
-				}}
-			>
-				{select.props.multiple ? (
-					<Checkbox
-						modelValue={getIsCheck.value}
-						disabled={props.disabled}
-						onClick={(value, event) => {
-							handleCheckBoxClick(event)
-						}}
-					></Checkbox>
-				) : null}
-				{slots.default?.()}
-				{!slots.default ? (
-					<span v-html={props.html || props.label || props.value} class="m-select-menu-item-name"></span>
-				) : null}
-			</span>
-		)
+		return () => {
+			const item = (
+				<span
+					class="m-select-menu-item"
+					checked={getIsCheck.value}
+					selected={getIsSelect.value}
+					disabled={props.disabled || false}
+					onClick={event => {
+						handleClickOption(event)
+					}}
+				>
+					{select.props.multiple ? (
+						<Checkbox
+							modelValue={getIsCheck.value}
+							disabled={props.disabled}
+							onClick={(value, event) => {
+								handleCheckBoxClick(event)
+							}}
+						></Checkbox>
+					) : null}
+					{slots.default?.()}
+					{!slots.default ? (
+						<span
+							v-html={getHtml.value || props.label || props.value}
+							class="m-select-menu-item-name"
+						></span>
+					) : null}
+				</span>
+			)
+			return getIsShow.value ? item : null
+		}
 	}
 })
 
