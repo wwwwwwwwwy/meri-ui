@@ -1,15 +1,52 @@
 <template>
-  <m-button type="primary">主要按钮</m-button>
-  <m-button type="default">默认按钮</m-button>
-  <m-button type="primary" :disabled="true">置灰按钮</m-button>
-  <m-button type="primary" :loading="true">主要按钮</m-button>
-  <m-button type="error">删除按钮</m-button>
-  <m-button type="text">
-    <m-icon type="IconDownload"></m-icon>图标文字按钮
-  </m-button>
-  <m-button type="link">文字按钮</m-button>
-  <m-button type="text"> <m-icon type="IconEdit"></m-icon></m-button>
-  <m-button type="text">
-    <m-icon type="IconDelete"></m-icon>
-  </m-button>
+  <m-button type="primary" size="large" loading @click="clickItem">主要按钮</m-button>
+  <m-button type="primary" size="large" disabled>主要按钮</m-button>
+  <m-button type="primary" size="large" @click="clickItem">主要按钮</m-button>
+  <m-button type="primary" size="medium">主要按钮</m-button>
+  <m-button type="primary" size="small">主要按钮</m-button>
+  <br />
+  <br />
+  <m-button type="default" size="large" loading>默认按钮</m-button>
+  <m-button type="default" size="large" disabled>默认按钮</m-button>
+  <m-button type="default" size="large">默认按钮</m-button>
+  <m-button type="default" size="medium">默认按钮</m-button>
+  <m-button type="default" size="small">默认按钮</m-button>
+  <br />
+  <br />
+  <m-button type="danger" size="large" loading>警示按钮</m-button>
+  <m-button type="danger" size="large" disabled>警示按钮</m-button>
+  <m-button type="danger" size="large">警示按钮</m-button>
+  <m-button type="danger" size="medium">警示按钮</m-button>
+  <m-button type="danger" size="small">警示按钮</m-button>
+  <br />
+  <br />
+  <m-button type="text" size="large" disabled >文字按钮</m-button>
+  <m-button type="text" size="large"  >文字按钮</m-button>
+  <m-button type="text" size="medium">文字按钮</m-button>
+  <m-button type="text" size="small">文字按钮</m-button>
+  <br />
+  <br />
+  <m-button type="link" size="large" disabled>链接按钮</m-button>
+  <m-button type="link" size="large" >链接按钮</m-button>
+  <m-button type="link" size="medium" >链接按钮</m-button>
+  <m-button type="link" size="small" >链接按钮</m-button>
+  <br />
+  <br />
+  <m-button type="icon" icon="IconDelete" disabled size="large">图标按钮</m-button>
+  <m-button type="icon" icon="IconDelete" size="large">图标按钮</m-button>
+  <m-button type="icon" icon="IconDelete" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon="IconDelete" size="small">图标按钮</m-button>
+  <br />
+  <br />
+  <m-button type="icon" icon-bg icon="IconDelete" disabled size="large">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconDelete" size="large">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconDelete" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconDelete" size="small">图标按钮</m-button>
+  <br />
+  <br />
+  <m-button type="text" disabled><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
+  <m-button type="text" ><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
+  <m-button type="text"><m-icon type="IconDelete" size="medium"></m-icon>图标按钮</m-button>
+  <m-button type="text">图标按钮<m-icon type="IconDelete" size="medium"></m-icon></m-button>
+  <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
 </template>
