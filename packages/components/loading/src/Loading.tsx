@@ -7,6 +7,7 @@
 import {defineComponent, Teleport, h, PropType, ref, watch, onMounted, nextTick, watchEffect} from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import plane from "../image/plane.gif";
+import _ from "lodash";
 
 const loadingProps = {
     target: {
@@ -40,7 +41,7 @@ export default defineComponent({
         //秒数
         const seed = ref(100);
 
-        let randomNum = (Math.floor(Math.random() * 5) * 10) || 20;
+        let randomNum = _.random(1, 80);
 
         const style = {
             zIndex: nextZIndex(),
@@ -59,7 +60,6 @@ export default defineComponent({
         }
 
         setProgress(randomNum);
-
 
         return {
             style,
