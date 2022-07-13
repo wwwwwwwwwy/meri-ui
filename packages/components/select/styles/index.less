@@ -149,6 +149,24 @@
 			font-weight: 400;
 			color: var(--describe-color);
 		}
+		&-group {
+			font-size: var(--font-m);
+			font-weight: 400;
+			color: var(--describe-color);
+			padding: 0 12px;
+			height: 30px;
+			display: flex;
+			align-items: center;
+		}
+		&-divider {
+			width: calc(100% - 20px);
+			height: 1px;
+			background: var(--divider-color);
+			margin: 10px auto;
+			&:last-of-type {
+				display: none;
+			}
+		}
 		&-item {
 			box-sizing: border-box;
 			display: flex;

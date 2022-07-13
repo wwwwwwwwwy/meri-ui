@@ -29,6 +29,10 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	autoClearSearch: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
 	// 是否多选
 	multiple: {
 		type: Boolean as PropType<boolean>,

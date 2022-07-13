@@ -11,8 +11,7 @@ import {
 	nextTick,
 	provide,
 	reactive,
-	Fragment,
-	Component
+	Fragment
 } from 'vue'
 import {
 	templateRef,
@@ -22,20 +21,19 @@ import {
 	useElementHover,
 	useVirtualList
 } from '@vueuse/core'
-import { Flow, Item, Size } from '../../utils/types'
-import Popup from '../../popup/src/Popup'
-import _, { divide, flow, escapeRegExp, isEqual, isEmpty } from 'lodash'
+import { Item, Size } from '../../utils/types'
+import _, { escapeRegExp, isEqual } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
 import iconClear from '../assets/clear.svg'
-import Tag from '../../tag/src/Tag'
-import Option from './Option'
 import { selectKey } from './token'
-import type { SelectContext } from './token'
-import Button from '../../button/src/Button'
+import type { SelectContext, ItemType } from './token'
 import { ButtonType } from '../../button/src/ButtonProps'
 
-type ItemType = Item & { html?: string }
+import Option from './Option'
+import Popup from '../../popup/src/Popup'
+import Tag from '../../tag/src/Tag'
+import Button from '../../button/src/Button'
 
 const Select = defineComponent({
 	components: {
@@ -80,6 +78,9 @@ const Select = defineComponent({
 
 		const blur = () => {
 			selfOpen.value = false
+			if (props.autoClearSearch) {
+				searchVal.value = ''
+			}
 		}
 
 		const isActive = ref(false)
@@ -202,6 +203,10 @@ const Select = defineComponent({
 			return getSelectItems.value && getSelectItems.value.length > 0
 		})
 
+		const getIsShowClear = computed(() => {
+			return isShowValue.value && props.clearable && isHovered.value
+		})
+
 		const getTagText = (text: string): string => {
 			if (props.maxTagTextLength && text.length > props.maxTagTextLength) {
 				return `${text.slice(0, props.maxTagTextLength)}...`
@@ -240,8 +245,7 @@ const Select = defineComponent({
 			}
 			if (!props.multiple) {
 				selectItems.value = [el]
-				selfOpen.value = false
-				searchVal.value = ''
+				blur()
 				emit('change', getSelectIds.value)
 				return
 			}
@@ -258,6 +262,7 @@ const Select = defineComponent({
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
 			selectItems.value = []
+			cacheSelectItems.value = []
 			emit('clear')
 		}
 
@@ -275,8 +280,7 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				selfOpen.value = false
-				isActive.value = false
+				blur()
 			},
 			{ ignore: [refPopup] }
 		)
@@ -305,8 +309,8 @@ const Select = defineComponent({
 					scrollTo(index as number)
 					return
 				}
-				const el = refsOptions.value.at(index as number)
-				const top = el?.$el.offsetTop || 0
+				const el = refPopup.value.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
+				const top = el?.offsetTop || 0
 				refPopupContent.value.scrollTop = top
 			})
 		}
@@ -320,14 +324,10 @@ const Select = defineComponent({
 				optionsArray,
 				handleClickItem,
 				handleCheckBoxClick,
-				setCacheOptions
+				setCacheOptions,
+				getSearchOptions
 			}) as unknown as SelectContext
 		)
-
-		expose({
-			blur,
-			focus
-		})
 
 		const selectRender = () => {
 			// 获取按钮是Icon 合适对应得Select
@@ -427,6 +427,7 @@ const Select = defineComponent({
 							return (
 								<Option
 									ref={refsOptions.value.set}
+									notRequiredFilter
 									key={item.index}
 									value={item.data.id}
 									label={item.data.name}
@@ -441,6 +442,7 @@ const Select = defineComponent({
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							ref={refsOptions.value.set}
+							notRequiredFilter
 							value={el.id}
 							label={el.name}
 							disabled={el.disabled || false}
@@ -479,7 +481,13 @@ const Select = defineComponent({
 								style={{ ...windowStyle, ...getMenuSizeProp.value }}
 							>
 								{slots.panelHeader?.()}
-								{slots.default?.() || option}
+								{slots.default ? (
+									<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+										{slots.default?.()}
+									</section>
+								) : (
+									option
+								)}
 								{getIsEmpty.value
 									? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
 									: null}
@@ -492,14 +500,14 @@ const Select = defineComponent({
 
 			// 弹窗的内容
 			return (
-				<div {...selectProps} ref="target">
+				<div ref="target" {...selectProps}>
 					{slots.trigger?.() || input}
-					{isShowValue.value && props.clearable && isHovered.value ? clearIcon : icon}
+					{getIsShowClear.value ? clearIcon : icon}
 					{window}
 				</div>
 			)
 		}
-		return { blur, focus, selectRender }
+		return { blur, focus, selectRender, optionsArray }
 	},
 	render() {
 		return this.selectRender()

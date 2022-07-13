@@ -4,6 +4,7 @@ import type { InjectionKey, Ref } from 'vue'
 interface SelectGroupContext {
 	disabled: boolean
 }
+export type ItemType = Item & { html?: string }
 
 export interface SelectContext {
 	props: {
@@ -14,6 +15,7 @@ export interface SelectContext {
 	searchVal: string
 	getSelectIds: string | string[]
 	optionsArray: Item[]
+	getSearchOptions: ItemType[]
 	handleClickItem(event: MouseEvent, el: Item): void
 	handleCheckBoxClick(event: MouseEvent, el: Item): void
 	setCacheOptions(el: Item): void
