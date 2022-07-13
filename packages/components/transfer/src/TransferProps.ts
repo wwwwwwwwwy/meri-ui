@@ -9,16 +9,19 @@ type Item = {
 }
 
 export default {
-    disabled: {
-        type: Boolean as PropType<Disabled>,
-        default: false
-    },
+    // tree数据
     data: {
         type: Array as PropType<Item[]>,
         default: () => []
     },
-    modelValue: {
+    // 当前选中数据，默认选中数据
+    selectedIds: {
         type: Array as PropType<Item[]>,
         default: () => []
+    },
+    // 占位符
+    placeholder: {
+        type: String,
+        default: '请选择'
     }
 }

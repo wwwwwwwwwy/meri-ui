@@ -1,5 +1,4 @@
-import { defineComponent, h, ref, PropType, computed } from 'vue';
-import itemsVue from '../../dropdown/test/items.vue';
+import { defineComponent, h, ref, PropType, computed, reactive } from 'vue';
 import TransferProps from "./TransferProps"
 
 const Transfer = defineComponent({
@@ -8,42 +7,71 @@ const Transfer = defineComponent({
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
         console.log(props)
-
-        props.modelValue[0] = { id: 1, name: '测试', checked: 'checked' }
         const classNames = ['m-transfer']
+        const inputValue = ref('')
 
         const componentAttrs = {
             class: classNames
         }
 
+        const data = reactive({selectedData: []})
+        for (let i = 0; i < 30; i++) {
+            data.selectedData.push({ id: 1, name: '测试', checked: 'checked' })
+        }
+        console.log(data.selectedData)
+        /**
+         * 移除选中项
+         * @param i 索引
+         * @param id id
+         */
+        const removeItem = (i: number, id: number | string) => {
+            data.selectedData.splice(i, 1);
+            // treeData = removeChecked(id, this.treeData);
+            // // 取消搜索的数据被选中
+            // const sd = searchData;
+            // if (sd && sd.length) {
+            //     if (this.flat === 'mt') {
+            //         searchData = this.removeSearchDataChecked(id, 'lId', sd);
+            //     } else {
+            //         searchData = this.removeSearchDataChecked(id, 'id', sd);
+            //     }
+            // }
+        }
+
+        const handleEmpty = () => {
+            data.selectedData.splice(0)
+        }
+ 
         return () => {
             // <m-checkbox v-model={item.checked} disabled={item.disabled}></m-checkbox>
-            const transferSelectedList = props.modelValue.map((item) => {
-                return <li class={'m-transfer-list-item'}>
-                    <span>{item.name}</span>
-
-                    <span class={'m-transfer-list-item-clear'}>删除</span>
+            const transferSelectedList = data.selectedData.map((item, index) => {
+                const { name, id } = item;
+                return <li class={'m-transfer-selected-item'}>
+                    <span>{name}</span>
+                    <span class={'m-transfer-selected-item-clear'} onClick={removeItem.bind(this, index, id)}>删除</span>
                 </li>
             })
 
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'p-transfer-left-input'}>
-                    <m-input placeholder="请搜索"></m-input>
+                    <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
                 <section></section>
             </div>
 
+            // 右侧头部区域
             const transferRightHead = <section class={'m-transfer-right-header'}>
                 <article class={'p-transfer-right-header-text'}>
                     已选
-                    <span class={'p-transfer-right-header-text-number'}>{props.modelValue.length}</span>
+                    <span class={'p-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
-                <article class={['p-transfer-right-clear', 'p-transfer-right-clear-active']}>清空</article>
+                <article class={['p-transfer-right-clear', 'p-transfer-right-clear-active']} onClick={handleEmpty.bind(this)}>清空</article>
             </section>
 
-            const transferSelectedListBody = <div class={'m-transfer-list-body'}>
-                <ul class={'m-transfer-list-content'}>
+            // 右侧选中内容
+            const transferSelectedListBody = <div class={'m-transfer-selected-body'}>
+                <ul class={'m-transfer-selected-list'}>
                     {transferSelectedList}
                 </ul>
             </div>
@@ -54,15 +82,12 @@ const Transfer = defineComponent({
                 {transferSelectedListBody}
             </div>
 
-            // 穿梭框主体
-            const transferMain = <div class={'m-transfer-main'}>
-                {transferLeft}
-                {transferRight}
-            </div>
-
             return (
                 <div class={'m-transfer'}>
-                    {transferMain}
+                    <div class={'m-transfer-main'}>
+                        {transferLeft}
+                        {transferRight}
+                    </div>
                 </div>
             )
         }
