@@ -12,15 +12,17 @@
     bottom: 0;
     left: 0;
     transition: opacity .3s;
+
+    &.is-fullscreen {
+      position: fixed;
+    }
   }
 
-  &.is-fullscreen {
-    position: fixed;
-  }
+
 
   &-spinner {
-    top: 50%;
-    margin-top: calc((0px - 200px) / 2);
+    //top: 50%;
+    //margin-top: calc((0px - 200px) / 2);
     width: 100%;
     text-align: center;
     position: absolute;
@@ -29,6 +31,11 @@
     align-items: center;
     flex-direction: column;
     user-select: none;
+    margin: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
 
   }
 

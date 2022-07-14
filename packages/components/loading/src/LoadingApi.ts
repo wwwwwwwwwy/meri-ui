@@ -6,7 +6,7 @@
  */
 
 import Loading from './Loading';
-import {createApp, createVNode, ref, render, VNodeChild} from "vue"
+import {createApp, createVNode, render, VNodeChild} from "vue"
 
 export interface Options {
     target?: string | HTMLElement;
@@ -14,51 +14,48 @@ export interface Options {
     background?: string;
     customClass?: string;
     content?: string | VNodeChild;
+    error?: string | VNodeChild;
+    progressStrip?: boolean;
+    time?: number;
+    lock?: boolean;
+    reload?: () => void;
+}
+
+export interface LoadingReturn {
+    close: () => void;
+    cVm: any;
 }
 
 // 实例
-let loadingVm: any = null;
+let cVm: any = null;
 //div
 const div = document.createElement('div');
 
-const loading = (options?: Options): object => {
+const loading = (options?: Options): LoadingReturn => {
 
-    loadingVm = createVNode(Loading, options as any);
+    cVm = createApp(Loading, options as any);
 
-    render(loadingVm, div);
+    // render(cVm, div);
 
-
-    console.log(loadingVm.component.proxy);
-
-    setTimeout(() => {
-        // close();
-        loadingVm.component.proxy.setProgress(100);
-    }, 5000);
-
-    // loadingVm.component.proxy.setProgress(30)
-
-    // document.getElementById('app').appendChild(vm.value.$el)
-
-    // render(vm, div);
-    //
-    // vm.value.mount(document.body);
-    //
-    // setTimeout(() => {
-    //
-    //     vm.unmount();
-    //
-    // }, 3000)
-
+    const loadingInstance = cVm.mount(document.createElement('div'));
     return {
         close,
+        cVm
     }
 };
 
+const close = (options?: Options) => {
+    cVm.component.proxy.loading("success", 100, () => {
+        setTimeout(() => {
+            render(null, div);
+            cVm = null;
+        }, 200);
+    })
+}
 
-const close = () => {
-    render(null, div);
-    loadingVm = null;
-};
+const destroySelf = () => {
+
+}
 
 export default loading;
 
