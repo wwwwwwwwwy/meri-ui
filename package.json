@@ -72,8 +72,8 @@
   "dependencies": {
     "@types/lodash": "^4.14.177",
     "@vue/shared": "^3.2.26",
-    "@vueuse/core": "^7.4.0",
-    "lodash": "^4.17.21",
-    "less": "^4.1.2"
+    "@vueuse/core": "^8.7.5",
+    "less": "^4.1.2",
+    "lodash": "^4.17.21"
   }
 }

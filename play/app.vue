@@ -32,3 +32,9 @@ export default defineComponent({
   }
 });
 </script>
+
+<style lang="less" scoped>
+.appmain {
+	padding: 50px 100px;
+}
+</style>
