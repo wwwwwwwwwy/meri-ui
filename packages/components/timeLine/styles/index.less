@@ -55,7 +55,7 @@
 
 }
 
-.m-timeline-item-position(@left, @top) {
+.item-position(@left, @top) {
     left: @left;
     top: @top;
 }
@@ -83,35 +83,35 @@
 .m-timeline-vertical {
     flex-direction: column;
 
-    .m-timeline-item-vertical {
+    .item-vertical {
         position: relative;
         padding-bottom: var(--padding-6);
 
-        .m-timeline-item-tail {
+        .item-tail {
             position: absolute;
             height: 100%;
         }
 
-        .m-timeline-item-tail-default {
-            .m-timeline-item-position(6px, 4px)
+        .item-tail-default {
+            .item-position(6px, 4px)
         }
 
-        .m-timeline-item-tail-number,
-        .m-timeline-item-tail-icon {
-            .m-timeline-item-position(10px, 4px)
+        .item-tail-number,
+        .item-tail-icon {
+            .item-position(10px, 4px)
         }
 
-        .m-timeline-item-tail-dashed {
+        .item-tail-dashed {
             border-left: 1px dashed;
             border-color: var(--gray-500);
         }
 
-        .m-timeline-item-tail-solid {
+        .item-tail-solid {
             border-left: 1px solid;
             border-color: var(--gray-400);
         }
 
-        .m-timeline-item-node {
+        .item-node {
             position: absolute;
             left: 0px;
             top: 4px;
@@ -119,42 +119,46 @@
             border-radius: 90px;
         }
 
-        .m-timeline-item-node-default {
+        .item-node-default {
             .node-status(12px, 12px);
             background-color: var(--gray-0);
         }
 
-        .m-timeline-item-node-number,
-        .m-timeline-item-node-icon Ï {
+        .item-node-number,
+        .item-node-icon Ï {
             .node-status(20px, 20px);
             background-color: var(--gray-0);
         }
 
-        .m-timeline-item-node-default-content {
+        .item-node-default-content {
             width: 8px;
             height: 8px;
             border-radius: 90px;
         }
 
-        .m-timeline-item-node-number-content,
-        .m-timeline-item-node-icon-content {
+        .m-bg-default {
+            background-color: var(--gray-400);
+        }
+
+        .item-node-number-content,
+        .item-node-icon-content {
             .node-status(14px, 14px);
             border: 1px solid;
             border-color: var(--gray-500);
         }
 
-        .m-timeline-item-wrapper {
+        .item-wrapper {
             position: relative;
             max-width: 160px;
             top: -4px;
             padding: 4px 8px;
             border-radius: 4px;
 
-            .m-timeline-item-content {
+            .item-content {
                 .item-content()
             }
 
-            .m-timeline-item-prompt {
+            .item-prompt {
                 line-height: 18px;
                 font-family: 'Arial';
                 font-size: 12px;
@@ -168,36 +172,36 @@
 
 .m-timeline-horizontal {
 
-    .m-timeline-item-horizontal {
+    .item-horizontal {
 
         position: relative;
         padding: 0 30px;
 
-        .m-timeline-item-tail {
+        .item-tail {
             position: absolute;
             width: 100%;
         }
 
-        .m-timeline-item-tail-default {
-            .m-timeline-item-position(calc(50% - 18px), 9px)
+        .item-tail-default {
+            .item-position(calc(50% - 18px), 9px)
         }
 
-        .m-timeline-item-tail-number,
-        .m-timeline-item-tail-icon {
-            .m-timeline-item-position(calc(50% - 22px), 11px)
+        .item-tail-number,
+        .item-tail-icon {
+            .item-position(calc(50% - 22px), 11px)
         }
 
-        .m-timeline-item-tail-dashed {
+        .item-tail-dashed {
             border-top: 1px dashed;
             border-color: var(--gray-500);
         }
 
-        .m-timeline-item-tail-solid {
+        .item-tail-solid {
             border-top: 1px solid;
             border-color: var(--gray-400);
         }
 
-        .m-timeline-item-node {
+        .item-node {
             position: absolute;
             top: 0;
             left: 0;
@@ -205,41 +209,46 @@
             border-radius: 90px;
         }
 
-        .m-timeline-item-node-default {
+        .item-node-default {
             .node-status(18px, 18px);
             background-color: var(--gray-0);
         }
 
-        .m-timeline-item-node-number,
-        .m-timeline-item-node-icon {
+        .item-node-number,
+        .item-node-icon {
             .node-status(22px, 22px);
             background-color: var(--gray-0);
         }
 
-        .m-timeline-item-node-horizontal-default {
+        .item-node-horizontal-default {
             left: calc(50% - 18px);
         }
 
-        .m-timeline-item-node-horizontal-number,
-        .m-timeline-item-node-horizontal-icon {
+        .item-node-horizontal-number,
+        .item-node-horizontal-icon {
             left: calc(50% - 22px);
         }
 
-        .m-timeline-item-node-default-content {
+        .item-node-default-content {
             width: 8px;
             height: 8px;
             border-radius: 90px;
+
         }
 
-        .m-timeline-item-node-number-content,
-        .m-timeline-item-node-icon-content {
+        .m-bg-default {
+            background-color: var(--gray-400);
+        }
+
+        .item-node-number-content,
+        .item-node-icon-content {
             .node-status(16px, 16px);
             border: 1px solid;
             border-color: var(--gray-500);
         }
 
-        .m-timeline-item-node-number-content-active,
-        .m-timeline-item-node-icon-content-active {
+        .item-node-number-content-active,
+        .item-node-icon-content-active {
 
             border-color: var(--blue-500);
             background-color: var(--blue-500);
@@ -250,8 +259,8 @@
             }
         }
 
-        .m-timeline-item-node-number-content-success,
-        .m-timeline-item-node-icon-content-success {
+        .item-node-number-content-success,
+        .item-node-icon-content-success {
 
             border-color: var(--blue-500);
 
@@ -261,17 +270,17 @@
             }
         }
 
-        .m-timeline-item-wrapper {
+        .item-wrapper {
             position: relative;
             max-width: 160px;
             padding: 4px 8px;
             border-radius: 4px;
 
-            .m-timeline-item-content {
+            .item-content {
                 .item-content()
             }
 
-            .m-timeline-item-prompt {
+            .item-prompt {
                 line-height: 18px;
                 font-family: 'Arial';
                 font-size: 12px;
@@ -285,5 +294,7 @@
                 background-color: var(--gray-200);
             }
         }
+
+
     }
 }

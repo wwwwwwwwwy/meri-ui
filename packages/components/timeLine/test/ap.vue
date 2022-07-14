@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 17:58:08
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-13 19:50:44
+ * @LastEditTime: 2022-07-14 11:43:39
  * @Description: 
 -->
 <template>
@@ -23,6 +23,15 @@
 
         <m-dropdown type='text' splitButton='true' :width='200' :items='list' @itemClick='clickItem'>text + splitButton</m-dropdown>
         <div style='width:250px;display:flex'>
+            <m-timeline
+                v-model='on3'
+                :source='activities'
+                :direction='"vertical"'
+                :lineType='"dashed"'
+                :sort='"default"'
+                :size='"small"'
+                :defaultColor='false'
+            ></m-timeline>
             <m-timeline v-model='on3' :source='activities' :direction='"vertical"' :lineType='"dashed"' :sort='"default"' :size='"small"'></m-timeline>
             <m-timeline v-model='on4' :source='activities' :direction='"vertical"' :sort='"number"'></m-timeline>
             <m-timeline v-model='on5' :source='activities' :direction='"vertical"' :sort='"icon"' :defaultColor='false'></m-timeline>
@@ -51,6 +60,13 @@
             ></m-timeline>
             <m-timeline v-model='on2' :current='3' :source='activities' :direction='"horizontal"' :sort='"icon"' :size='"small"' :lineType='"solid"'></m-timeline>
         </div>
+        <div>---------------------------------------------------------------------------------------------</div>
+        <div style='display:flex'>
+            <m-timeline :source='activities1' :direction='"vertical"'></m-timeline>
+            <m-timeline :source='activities1' :direction='"horizontal"'></m-timeline>
+        </div>
+
+        <div></div>
     </div>
 </template>
 
@@ -84,33 +100,54 @@ export default defineComponent({
             {
                 type: 'success',
                 id: '1wwww',
-                content: '支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标',
-                timestamp: '2018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:46',
-                icon: 'IconTick',
-                status: 'finish',
+                tips: '支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标',
+                name: '2018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:46',
+                icon: 'IconMeriActionAdd',
             },
             {
                 id: 'ssssd',
-                content: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
-                timestamp: '2018-04-03 20:46',
+                tips: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
+                name: '2018-04-03 20:46',
                 status: 'error',
                 color: '#F1E05A',
-                icon: 'IconTick',
+                icon: 'IconMeriActionMinus',
             },
             {
                 id: 'weedd',
-                content: '支持自定义尺寸',
-                timestamp: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
+                tips: '支持自定义尺寸',
+                name: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
                 color: '#0bbd00',
                 status: 'error',
-                icon: 'IconTick',
+                icon: 'IconMeriActionDone',
             },
             {
                 id: '4222',
-                content: 'hdsjssks',
-                timestamp: '2018-04-03 20:46',
+                tips: 'hdsjssks',
+                name: '2018-04-03 20:46',
                 status: 'success',
-                icon: 'IconTick',
+                icon: 'IconMeriActionClose',
+            },
+        ])
+        const activities1 = ref([
+            {
+                id: '1wwww',
+                tips: '支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标支持使用图标',
+                name: '2018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:462018-04-12 20:46',
+            },
+            {
+                id: 'ssssd',
+                tips: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
+                name: '2018-04-03 20:46',
+            },
+            {
+                id: 'weedd',
+                tips: '支持自定义尺寸',
+                name: '111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasdddddddddddddddd',
+            },
+            {
+                id: '4222',
+                tips: 'hdsjssks',
+                name: '2018-04-03 20:46',
             },
         ])
         const clickItem = (...argu: any) => console.log(argu)
@@ -119,7 +156,7 @@ export default defineComponent({
             console.log(e)
         }
 
-        return { list, clickItem, activities, on, on1, on2, on3, on4, on5, onCurChanged }
+        return { list, clickItem, activities, on, on1, on2, on3, on4, on5, onCurChanged, activities1 }
     },
 })
 </script>

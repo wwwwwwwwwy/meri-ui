@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-13 15:59:36
+ * @LastEditTime: 2022-07-14 09:31:40
  * @Description:
  */
 import { PropType } from "vue"
@@ -41,6 +41,11 @@ export const timelineProps = {
         type: Boolean as PropType<boolean>,
         default: true,
     },
+    reverse: {
+        type: Boolean as PropType<boolean>,
+        default: true,
+    },
+    //
     onChange: {
         type: Function as PropType<(current: any, context?: { e?: MouseEvent }) => void>,
     },
