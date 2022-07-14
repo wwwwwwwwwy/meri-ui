@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-13 15:27:13
+ * @LastEditTime: 2022-07-14 14:29:05
  */
 import { computed, defineComponent, h, ref, watch } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
@@ -48,7 +48,7 @@ export default defineComponent({
     });
     const optionList = computed(() => {
       let list = props.options.filter((item: any) => {
-        return searchFun.value(item.label);
+        return searchFun.value(item.label) && !item.type;
       });
       return list;
     });
@@ -57,30 +57,38 @@ export default defineComponent({
   render() {
     return (
       <div class="m-dropdown-menu">
-        <input v-model={this.search}></input>
-        {this.optionList.length !== 0 ? (
-          this.optionList.map((dropdownitem: any) => {
-            const classItem = {
-              "is-active": this.active === dropdownitem.key,
-            };
-            if (dropdownitem.type === "divider") {
-              return <DropdownDivider {...dropdownitem}></DropdownDivider>;
-            } else {
-              return (
-                <DropdownItem
-                  {...dropdownitem}
-                  value={dropdownitem.key}
-                  class={classItem}
-                  v-model:active={this.active}
-                  onSelect={this.onSelect}
-                  showDropdown={this.showDropdown}
-                ></DropdownItem>
-              );
-            }
-          })
-        ) : (
-          <div class="m-dropdown-empty">{resolveWrappedSlot(this.$slots.empty, (empty) => empty) || this.emptyText}</div>
-        )}
+        <div class="m-dropdown-item m-dropdown-input">
+          <input v-model={this.search}></input>
+        </div>
+        {this.optionList.length !== 0
+          ? this.options.map((dropdownitem: any) => {
+              const classItem = {
+                "is-active": this.active === dropdownitem.key,
+              };
+              if (dropdownitem.type === "divider") {
+                return (
+                  <DropdownDivider
+                    {...dropdownitem}
+                    style={{ display: this.search ? "none" : "flex" }}
+                  ></DropdownDivider>
+                );
+              } else {
+                return (
+                  <DropdownItem
+                    style={{ display: this.searchFun(dropdownitem.label) ? "flex" : "none" }}
+                    {...dropdownitem}
+                    value={dropdownitem.key}
+                    class={classItem}
+                    v-model:active={this.active}
+                    onSelect={this.onSelect}
+                    showDropdown={this.showDropdown}
+                  ></DropdownItem>
+                );
+              }
+            })
+          : resolveWrappedSlot(this.$slots.empty, (empty) => empty) || (
+              <div class="m-dropdown-empty">{this.emptyText}</div>
+            )}
       </div>
     );
   },

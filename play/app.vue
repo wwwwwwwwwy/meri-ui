@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-13 18:15:29
+ * @LastEditTime: 2022-07-14 14:54:34
 -->
 <template>
   <div class="ssssss">
@@ -81,7 +81,6 @@
           text="Dropdown List"
           @btnClick="btnClick"
         >
-          <template #empty><span>无数据</span></template>
         </m-dropdown2>
       </div>
       <div id="anchorFun"></div>

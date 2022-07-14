@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-13 09:49:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-13 18:45:11
+ * @LastEditTime: 2022-07-14 15:05:07
  */
 /*
  * @Author: Devin
@@ -225,6 +225,7 @@ export default defineComponent({
     };
     // 设置top居中位置
     const getTopPosition = ({ x, y }: PosiType) => {
+      style.value["margin-top"] = "0";
       const getMargin = setTopMargin({ x, y }, contentAttribute.value.width / 2 - 5);
       const arrowStyleObj = getMargin.arrow;
       const popoverPositionObj = {
@@ -257,6 +258,7 @@ export default defineComponent({
     // 设置bottom居中位置
     const getBottomPosition = ({ x, y }: PosiType) => {
       style.value["margin-top"] = "var(--m-space-arrow)";
+      style.value["margin-bottom"] = "0";
       const arrowStyleObj = {
         transform: `translate(${contentAttribute.value.width / 2 - 5}px, -${
           contentAttribute.value.height + getArrowPx() - 7
@@ -407,10 +409,10 @@ export default defineComponent({
       );
     };
     return (
-      <Fragment>
+      <>
         {this.displayDirective === "if" ? (this.popoverShow ? showWrapper() : null) : showWrapper()}
         <Fragment ref="TriggerRef">{resolveWrappedSlot(this.$slots.trigger, (children) => children)}</Fragment>
-      </Fragment>
+      </>
     );
   },
 });

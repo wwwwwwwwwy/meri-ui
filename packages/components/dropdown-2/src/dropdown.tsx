@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 17:04:17
+ * @LastEditTime: 2022-07-14 15:19:29
  */
 import { computed, defineComponent, Fragment, h, ref } from "vue";
 import Popover from "../../popover";
@@ -10,6 +10,7 @@ import { PopoverType } from "../../popover/src/props";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import DropdownMenu from "./DropdownMenu";
 import props from "./props";
+import { IconMeriComponentArrowDown } from "meri-icon";
 export default defineComponent({
   name: "Dropdown2",
   props,
@@ -18,6 +19,7 @@ export default defineComponent({
   setup(props, { emit, slots }) {
     const menuProps = computed(() => {
       return {
+        ...props,
         options: props.options,
         onSelect: props.onSelect,
         onActive: onActive,
@@ -65,33 +67,34 @@ export default defineComponent({
     };
   },
   render() {
-    console.log(resolveWrappedSlot(this.$slots.empty, (children) => children));
-
     const arrow = () => {
-      return <div class="m-dropdown-arrow iconfont cc-arrow-down-filling"></div>;
+      return (
+        <div class="m-dropdown-arrow">
+          <IconMeriComponentArrowDown
+            color={this.showDropdown ? "var(--primary-color)" : "var(--gray-600)"}
+          ></IconMeriComponentArrowDown>
+        </div>
+      );
     };
     const text = () => {
       return (
-        <Fragment>
+        <>
           <div class="m-dropdown-text">{this.text}</div>
           {arrow()}
-        </Fragment>
+        </>
       );
     };
     const button = () => {
       return (
-        <Fragment>
+        <>
           <button class="m-dropdown-button m-button" onClick={this.btnClick}>
             {this.text}
           </button>
 
           <button class="m-dropdown-button m-button">{arrow()}</button>
-        </Fragment>
+        </>
       );
     };
-    const empty = () =>{
-      return 
-    }
     const content = this.type === "text" ? text() : button();
     return (
       <Popover {...(this.popoverAttr as unknown as PopoverType)} ref="Popover">
@@ -99,7 +102,7 @@ export default defineComponent({
           content: () => (
             <DropdownMenu {...(this.menuProps as any)} showDropdown={this.showDropdown} activeItem={this.activeItem}>
               {{
-                ...this.$slots
+                ...this.$slots,
               }}
             </DropdownMenu>
           ),
