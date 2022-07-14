@@ -19,14 +19,13 @@
     border-radius: var(--big-radius);
 
     .m-button-span {
-        .m-icon {
-            width: unset;
-        }
+        display: flex;
+        align-items: center;
     }
 
     // 背景颜色
     &.bg-blue {
-        background: var(--blue-500);
+        background: var(--blue-600);
 
 
         .g-hover({
@@ -42,7 +41,7 @@
         .g-disabled-bg();
 
         .g-loading({
-            background: var(--blue-400);
+            background: var(--blue-600);
         }
         )
     }
@@ -63,7 +62,7 @@
         .g-disabled-bg();
 
         .g-loading({
-            background: var(--red-200);
+            background: var(--red-500);
         }
         )
     }
@@ -143,12 +142,12 @@
     }
 
 
-    &.loading {
+    &.loading  {
         cursor: not-allowed;
         pointer-events: none;
-
         .m-icon {
             position: absolute;
+            left: 50%;
             transform: translate(-50%);
         }
     }
@@ -184,6 +183,7 @@
 
     //    文字 和 单纯图标 hover 和 pressed 的背景颜色
     &.text-icon-status {
+        padding: 7px 8px;
         .g-hover({
             background: var(--gray-200);
         }
@@ -196,6 +196,7 @@
     }
 
     &.icon-bg {
+        padding: 7px 8px;
         background: var(--gray-100);
         .g-disabled-bg();
     }
@@ -204,6 +205,11 @@
         color: var(--gray-400);
         cursor: not-allowed;
         border-color: var(--gray-200) !important;
+
+        svg .fill_color{
+            fill: var(--gray-400) !important;
+        }
+
     }
 
 }
