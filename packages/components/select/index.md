@@ -12,8 +12,10 @@ sidebarDepth: 2
 
 适用广泛的基础单选 v-model 的值为当前被选中的 m-option 的 value 属性值
 
-<demo src="./test/select.vue" langue="vue"  title="默认下拉" desc="默认下拉">
-</demo>
+<ClientOnly>
+  <demo src="./test/select.vue" langue="vue"  title="默认下拉" desc="默认下拉">
+  </demo>
+</ClientOnly>
 
 ## API
 

@@ -1,5 +1,7 @@
 <template>
 	<div class="select">
+		单选选择器
+
 		<m-select
 			ref="select"
 			v-model="selectValue"

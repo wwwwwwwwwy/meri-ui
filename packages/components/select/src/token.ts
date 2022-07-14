@@ -4,7 +4,7 @@ import type { InjectionKey, Ref } from 'vue'
 interface SelectGroupContext {
 	disabled: boolean
 }
-export type ItemType = Item & { html?: string }
+export type ItemType = Item & { html?: string; showName?: string }
 
 export interface SelectContext {
 	props: {

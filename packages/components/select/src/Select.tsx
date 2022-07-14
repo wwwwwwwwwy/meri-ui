@@ -87,9 +87,9 @@ const Select = defineComponent({
 		const { focused } = useFocus(refInput)
 		const isHovered = useElementHover(target)
 
-		const cachedOptions: Ref<Item[]> = ref([])
+		const cachedOptions: Ref<ItemType[]> = ref([])
 
-		const setCacheOptions = (el: Item) => {
+		const setCacheOptions = (el: ItemType) => {
 			const { id, name } = el
 			const isHas = cachedOptions.value.map(e => e.id).includes(id)
 			if (!isHas) {
@@ -131,16 +131,17 @@ const Select = defineComponent({
 			return props.searchable ? '搜索或选择内容' : '请选择'
 		})
 
-		const selectItems: Ref<Item[]> = ref([])
+		const selectItems: Ref<ItemType[]> = ref([])
 
-		const cacheSelectItems: Ref<Item[]> = ref([])
+		const cacheSelectItems: Ref<ItemType[]> = ref([])
 
 		const getSelectItems = computed(() => {
 			return props.hasConfirm ? cacheSelectItems.value : selectItems.value
 		})
 
 		const getSelectNames = computed(() => {
-			return props.multiple ? getSelectItems.value.map(el => el.name) : getSelectItems.value[0]?.name || ''
+			const names = getSelectItems.value.map(el => el.showName || el.name)
+			return props.multiple ? names : names[0] || ''
 		})
 
 		const getSelectIds = computed(() => {
@@ -241,7 +242,7 @@ const Select = defineComponent({
 			selfOpen.value = !selfOpen.value
 		}
 
-		const handleClickItem = (event: MouseEvent, el: Item): void => {
+		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
 			focused.value = true
 			if (el.disabled) {
 				event.stopPropagation()
@@ -276,7 +277,7 @@ const Select = defineComponent({
 			emit('remove', item)
 		}
 
-		const handleCheckBoxClick = (event: MouseEvent, el: Item) => {
+		const handleCheckBoxClick = (event: MouseEvent, el: ItemType) => {
 			event.stopPropagation()
 			handleClickItem(event, el)
 		}
@@ -435,6 +436,7 @@ const Select = defineComponent({
 									key={item.index}
 									value={item.data.id}
 									label={item.data.name}
+									html={item.data.html}
 									disabled={item.data.disabled || false}
 								></Option>
 							)
@@ -449,6 +451,7 @@ const Select = defineComponent({
 							notRequiredFilter
 							value={el.id}
 							label={el.name}
+							html={el.html}
 							disabled={el.disabled || false}
 						></Option>
 					))}
