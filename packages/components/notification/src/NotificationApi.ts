@@ -25,6 +25,9 @@ const getUuid = () => {
   return `rcNotification_${now}_${id}`;
 }
 const notification = (options: any) => {
+    if(!options.position) {
+      options.position = 'topRight'
+    }
     //添加id
     options.id = getUuid()
     //获取实例
@@ -93,6 +96,7 @@ export interface Options {
     offset?: number;//距上或下的偏移量
     duration?: number;//关闭前的时长，0不关闭
     content: string | VNodeChild;//描述内容
+    dangerouslyUseHTMLString?: boolean;//是否将 message 属性作为 HTML 片段处理
     customClass?: string,//自定义类名
     onClick?: () => void;//点击消息通知的回调
     showClose?: boolean;//是否展示

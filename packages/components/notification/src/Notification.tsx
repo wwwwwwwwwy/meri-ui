@@ -120,17 +120,22 @@ export default defineComponent({
                             <CloseIcon/>
                         </div>
                         <div className="m-notification__content">
-                            <div className="m-notification__content__header">{item.id}</div>
-                            <div className="m-notification__content__text" v-html={item.content}></div> 
+                            <div className="m-notification__content__header">{item.title}</div>
+                            {
+                                item.dangerouslyUseHTMLString ? 
+                                <div className="m-notification__content__text" v-html={item.content}></div> 
+                                :
+                                <div className="m-notification__content__text">{item.content}</div> 
+                            }
                             
                         </div>
-                        <div className="m-notification__footer">
+                        <div v-show={item.footer} className="m-notification__footer">
                             {   
-                                item.footer.map((itemFooter: any) => {
+                              item.footer?.map((itemFooter: any) => {
                                         return <div onClick={addEvent.bind(this,itemFooter,index)} className="m-notification__footer__item">
                                             <MButton type={itemFooter.type ? itemFooter.type : 'link'} width={'120'}>{itemFooter.text}</MButton>
                                         </div>
-                                })
+                                }) 
                                 
                             }
                         </div>
