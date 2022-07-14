@@ -1,7 +1,7 @@
 import { useElementBounding, useWindowSize, reactiveComputed } from '@vueuse/core'
 import { CSSProperties, Ref, reactive, onUpdated, computed } from 'vue'
 import { Flow } from '../../utils/types'
-
+import { useZIndex } from '../../utils/z-index'
 /**
  * 计算弹窗的最外层样式
  * @param size 当前参照物DOM
@@ -23,10 +23,11 @@ export const usePopupStyle = (
 	const cssStyleVars = reactiveComputed(() => {
 		const { width, height, left, right, top, bottom, x, y } = rect
 		const { width: widthScreen, height: heightScreen } = windowsize as any
+		const { nextZIndex } = useZIndex()
 		// 获取当前对象的宽高
 		const cssStyleVars: CSSProperties = reactive({
 			position: 'fixed',
-			'z-index': 1
+			'z-index': nextZIndex as unknown as number
 		})
 		// 获取组件的中心点
 		const centerY = top + height / 2
