@@ -15,13 +15,13 @@ sidebarDepth: 2
 
 
 ### 正常尺寸
-<demo src="./test/normal.vue"  title="正常尺寸" desc="标题为必填项"></demo>
+<demo src="./test/normal.vue"  title="基本用法" desc="正常尺寸"></demo>
 
 ### 小尺寸
-<demo src="./test/small.vue"  title="小尺寸" desc=""></demo>
+<demo src="./test/small.vue"  title="基本用法" desc="小尺寸"></demo>
 
 ### 使用插槽
-<demo src="./test/slot.vue"  title="小尺寸" desc="插画，标题，描述，操作均提供插槽"></demo>
+<demo src="./test/slot.vue"  title="基本用法" desc="插画，标题，描述，操作均提供插槽"></demo>
 ## API
 
 ### 属性
