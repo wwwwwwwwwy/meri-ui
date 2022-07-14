@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:38
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-01 17:34:01
+ * @LastEditTime: 2022-07-14 19:02:06
  */
 import { defineComponent, h, HTMLAttributes, PropType, ref } from "vue";
 import { DropdownOption } from "./type";
@@ -24,10 +24,10 @@ export default defineComponent({
     value: String,
     showDropdown: Boolean,
   },
-  emits: ["update:active", "select"],
+  emits: ["select"],
   setup(props, { emit }) {
     const handleClick = () => {
-      !props.disabled && emit("update:active", props.value);
+      !props.disabled && emit("select", props.value);
     };
     return {
       handleClick,

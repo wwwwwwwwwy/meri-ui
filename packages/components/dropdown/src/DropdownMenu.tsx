@@ -2,12 +2,13 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 14:29:05
+ * @LastEditTime: 2022-07-14 19:01:51
  */
 import { computed, defineComponent, h, ref, watch } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import DropdownDivider from "./DropdownDivider";
 import DropdownItem from "./DropdownItem";
+import MInput from "../../input";
 export default defineComponent({
   props: {
     options: {
@@ -21,10 +22,11 @@ export default defineComponent({
     activeItem: String,
     search: String,
     emptyText: String,
+    showSearch: Boolean,
   },
-  emits: ["select", "active", "update:modelValue"],
+  emits: ["select", "active"],
+  components: { MInput },
   setup(props, { emit, slots }) {
-    console.log(slots);
     const active: any = ref<string | undefined>(props.activeItem);
     const search = ref<string>("");
     watch(active, () => {
@@ -57,9 +59,11 @@ export default defineComponent({
   render() {
     return (
       <div class="m-dropdown-menu">
-        <div class="m-dropdown-item m-dropdown-input">
-          <input v-model={this.search}></input>
-        </div>
+        {this.showSearch ? (
+          <div class="m-dropdown-item m-dropdown-input">
+            <input v-model={this.search}></input>
+          </div>
+        ) : null}
         {this.optionList.length !== 0
           ? this.options.map((dropdownitem: any) => {
               const classItem = {
@@ -79,8 +83,7 @@ export default defineComponent({
                     {...dropdownitem}
                     value={dropdownitem.key}
                     class={classItem}
-                    v-model:active={this.active}
-                    onSelect={this.onSelect}
+                    onSelect={(active) => (this.active = active)}
                     showDropdown={this.showDropdown}
                   ></DropdownItem>
                 );

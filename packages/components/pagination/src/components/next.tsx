@@ -4,7 +4,7 @@
  * @LastEditors: Devin
  * @LastEditTime: 2022-07-07 16:30:28
  */
-import { defineComponent, computed } from "vue";
+import { defineComponent, computed,h } from "vue";
 export default defineComponent({
   name: "m-pagination-next",
   props: { text: { type: String, default: "" }, disabled: { type: Boolean, default: false } },

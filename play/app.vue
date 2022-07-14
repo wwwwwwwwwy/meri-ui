@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 14:54:34
+ * @LastEditTime: 2022-07-14 18:05:21
 -->
 <template>
   <div class="ssssss">
@@ -38,9 +38,9 @@
         </m-popover>
       </div>
       <div id="滚动到" style="padding-left: 200px">
-        <m-dropdown2 :options="options" @select="select" @show="showDrop">
+        <m-dropdown :options="options" @select="select" @show="showDrop">
           <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
-        </m-dropdown2>
+        </m-dropdown>
       </div>
       <div id="滚动到">
         滚动到
@@ -59,10 +59,10 @@
         </m-popover>
       </div>
       <div id="anchor" style="padding-left: 200px">
-        <m-dropdown2 :options="options" @select="select" @show="showDrop" text="Dropdown List"> </m-dropdown2>
+        <m-dropdown :options="options" @select="select" @show="showDrop" text="Dropdown List"> </m-dropdown>
         <br />
         <br />
-        <m-dropdown2
+        <m-dropdown
           :options="options"
           @select="select"
           @show="showDrop"
@@ -70,10 +70,10 @@
           text="Dropdown List"
           @btnClick="btnClick"
         >
-        </m-dropdown2>
+        </m-dropdown>
         <br />
         <br />
-        <m-dropdown2
+        <m-dropdown
           :options="options1"
           @select="select"
           @show="showDrop"
@@ -81,7 +81,7 @@
           text="Dropdown List"
           @btnClick="btnClick"
         >
-        </m-dropdown2>
+        </m-dropdown>
       </div>
       <div id="anchorFun"></div>
       <div>
@@ -143,7 +143,7 @@
 
 <script lang="ts">
 import { defineComponent, reactive, ref, toRefs } from "vue";
-import { DropdownOption } from "../packages/components/dropdown-2/src/type";
+import { DropdownOption } from "../packages/components/dropdown/src/type";
 
 export default defineComponent({
   setup() {

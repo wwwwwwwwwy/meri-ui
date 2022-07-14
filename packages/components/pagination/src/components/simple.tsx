@@ -1,4 +1,4 @@
-import { defineComponent } from "vue";
+import { defineComponent,h } from "vue";
 import Jumper from "./jumper";
 export default defineComponent({
   name: "m-paginoation-simple",

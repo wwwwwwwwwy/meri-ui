@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 16:50:25
+ * @LastEditTime: 2022-07-14 20:12:39
  */
 import { computed, defineComponent, Fragment, h, ref } from "vue";
 import Popover from "../../popover";
@@ -11,8 +11,9 @@ import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import DropdownMenu from "./DropdownMenu";
 import props from "./props";
 import { IconMeriComponentArrowDown } from "meri-icon";
+
 export default defineComponent({
-  name: "Dropdown2",
+  name: "Dropdown",
   props,
   inheritAttrs: false,
   emits: ["show", "close", "btnClick"],
@@ -41,10 +42,10 @@ export default defineComponent({
       Popover.value?.closePopover();
     };
     const popoverAttr = ref({
-      trigger: "click",
+      trigger: props.trigger,
       padding: "0px",
       radius: "4px",
-      showArrow: false,
+      showArrow: props.showArrow,
       displayDirective: "if",
       placement: "bottom",
       isAlignment: true,
@@ -96,12 +97,21 @@ export default defineComponent({
           <button class="m-dropdown-button m-button" onClick={this.btnClick}>
             {this.text}
           </button>
-
           <button class="m-dropdown-button m-button">{arrow()}</button>
         </>
       );
     };
     const content = this.type === "text" ? text() : button();
+    const tirggerAttrs = {
+      ...this.$attrs,
+      class: ["m-dropdown", this.showDropdown ? "open" : ""],
+      onMouseenter: () => {
+        this.isHover = true;
+      },
+      onMouseleave: () => {
+        this.isHover = false;
+      },
+    };
     return (
       <Popover {...(this.popoverAttr as unknown as PopoverType)} ref="Popover">
         {{
@@ -114,17 +124,7 @@ export default defineComponent({
           ),
           trigger: () => {
             return (
-              <div
-                class={["m-dropdown", this.showDropdown ? "open" : ""]}
-                onMouseenter={() => {
-                  this.isHover = true;
-                }}
-                onMouseleave={() => {
-                  this.isHover = false;
-                }}
-              >
-                {resolveWrappedSlot(this.$slots.default, (children) => children) || content}
-              </div>
+              <div {...tirggerAttrs}>{resolveWrappedSlot(this.$slots.default, (children) => children) || content}</div>
             );
           },
         }}

@@ -30,7 +30,8 @@ export default defineComponent({
         }
         return;
       }
-
+      
+      
       /* 当总页数超过限定的最大页数时，需要单独处理分页显示逻辑 */
       /**
        * 指定触发折叠的数值，规则为最大页码数的一半+1，四舍五入取整数
@@ -67,7 +68,6 @@ export default defineComponent({
       is_front_omit && is_end_omit && (start_index = currentPage - Number((middle_page_count / 2).toFixed()) + 1);
 
       !is_end_omit && (start_index = pages - middle_page_count);
-
       for (let i = start_index; i < middle_page_count + start_index; i++) {
         pageList.value.push({ index: i, type: "number" });
       }

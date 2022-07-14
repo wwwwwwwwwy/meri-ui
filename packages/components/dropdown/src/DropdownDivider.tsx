@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-29 16:07:58
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 11:06:29
+ * @LastEditTime: 2022-07-14 18:54:50
  */
 import { h, defineComponent, Fragment } from "vue";
 
@@ -14,7 +14,9 @@ export default defineComponent({
     };
     const text = () => {
       return (
-        <span class={["m-dropdown-divider-text", this.$attrs.divider ? "divider-center" : "divider-left"]}>{this.$attrs.label}</span>
+        <span class={["m-dropdown-divider-text", this.$attrs.divider ? "divider-center" : "divider-left"]}>
+          {this.$attrs.label}
+        </span>
       );
     };
     const right = () => {
@@ -22,11 +24,11 @@ export default defineComponent({
     };
     const content = () => {
       return this.$attrs.label ? (
-        <Fragment>
+        <>
           {left()}
           {text()}
           {right()}
-        </Fragment>
+        </>
       ) : (
         <div class="m-dropdown-divider-line"></div>
       );

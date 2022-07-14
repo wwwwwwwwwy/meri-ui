@@ -1,4 +1,4 @@
-import { defineComponent, PropType, ref, watchEffect } from "vue";
+import { defineComponent, PropType, ref, watchEffect,h } from "vue";
 export default defineComponent({
   name: "m-pagination-total",
   props: {

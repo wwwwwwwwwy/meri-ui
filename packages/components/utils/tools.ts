@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-13 18:12:39
+ * @LastEditTime: 2022-07-14 20:41:50
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -23,10 +23,13 @@ export function getRelativePosition(element: HTMLElement) {
     offsetElement = offsetElement.offsetParent;
   }
   while (nodeElement) {
-    if (nodeName.indexOf(nodeElement.nodeName) === -1) {
-      scrollLeft = scrollLeft + (nodeElement.scrollLeft ? nodeElement.scrollLeft : 0);
-      scrollTop = scrollTop + (nodeElement.scrollTop ? nodeElement.scrollTop : 0);
-    }
+    // if (nodeName.indexOf(nodeElement.nodeName) === -1) {
+
+    scrollLeft = scrollLeft + (nodeElement.scrollLeft ? nodeElement.scrollLeft : 0);
+    scrollTop = scrollTop + (nodeElement.scrollTop ? nodeElement.scrollTop : 0);
+    // }else{
+
+    // }
     nodeElement = nodeElement.parentNode;
   }
   return {
@@ -71,8 +74,8 @@ export const warn = (module: string, info: string) => {
  * @returns
  */
 export const beInteger = (v: any) => {
-  let val = v;
-  return val.replace(/\D/g, "");
+  let val = v + "";
+  return (val.replace(/\D/g, "") as any) * 1;
 };
 
 /**

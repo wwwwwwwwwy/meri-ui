@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-13 09:49:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 15:05:07
+ * @LastEditTime: 2022-07-14 19:51:40
  */
 /*
  * @Author: Devin
@@ -117,6 +117,7 @@ export default defineComponent({
       }
       selfElement.value = null;
       BodyElement.value?.removeEventListener("click", bodyClick);
+      document.removeEventListener("scroll", closePopover);
     }
     function handleMouseEnter(e: MouseEvent) {
       if (!getPopoverShow()) {
@@ -189,7 +190,13 @@ export default defineComponent({
         returnPlacement = placementBottomEnd(trigger.value, returnPlacement, position, contentAttribute.value);
       }
       if (placement === PositionEnum.bottomStart) {
-        returnPlacement = placementBottomStart(trigger.value, returnPlacement, position, contentAttribute.value, placement);
+        returnPlacement = placementBottomStart(
+          trigger.value,
+          returnPlacement,
+          position,
+          contentAttribute.value,
+          placement
+        );
       }
       if (placement === PositionEnum.top) {
         returnPlacement = placementTop(trigger.value, returnPlacement, position, contentAttribute.value, placement);
@@ -211,7 +218,6 @@ export default defineComponent({
     // 设置top的margin
     const setTopMargin = ({ x, y }: PosiType, width: number | string) => {
       style.value["margin-bottom"] = "var(--m-space-arrow)";
-
       return {
         arrow: {
           transform: ` rotate(45deg)`,
@@ -327,6 +333,7 @@ export default defineComponent({
       }
       getPopoverPosition();
       bindScrollEvent(trigger.value);
+      document.addEventListener("scroll", closePopover);
     };
     const onMouseleave = (e: MouseEvent) => {
       if (props.trigger === "hover") {

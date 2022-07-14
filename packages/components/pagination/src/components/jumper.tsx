@@ -2,15 +2,9 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 17:29:42
+ * @LastEditTime: 2022-07-14 20:48:42
  */
-/*
- * @Author: Devin
- * @Date: 2022-07-06 10:09:28
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-07 16:30:34
- */
-import { defineComponent, reactive, ref, watchEffect } from "vue";
+import { defineComponent, reactive, ref, watchEffect, h } from "vue";
 import { beInteger } from "../../../utils/tools";
 
 export default defineComponent({
@@ -23,19 +17,19 @@ export default defineComponent({
     size: { type: String, default: "small" },
   },
   emits: ["change"],
-  setup(props,{emit}) {
+  setup(props, { emit }) {
     const paramsStr = "{jumper}";
     const jumperValue = ref<number | string>("");
     const jumperText = reactive({ prefix: "", suffix: "" });
 
     const handleJumperBlur = () => {
-      if (props.disabled) return;
+      if (props.disabled || jumperValue.value === "") return;
 
       let val: number = beInteger(jumperValue.value);
       val < 1 && (jumperValue.value = 1);
       val > props.pages && (jumperValue.value = props.pages);
-
       emit("change", "page", jumperValue.value);
+      jumperValue.value = "";
     };
 
     watchEffect(() => {
@@ -47,12 +41,23 @@ export default defineComponent({
     });
 
     watchEffect(() => {
-      jumperValue.value = props.currentPage;
+      // jumperValue.value = props.currentPage;
     });
     return () => (
       <div class="m-page-jumper">
         {jumperText.prefix && <span class="page-text">{jumperText.prefix}</span>}
-        <input v-model={jumperValue} size={props.size} disabled={props.disabled} onBlur={handleJumperBlur} />
+        <input
+          style={{ width: "30px" }}
+          value={jumperValue.value}
+          size={props.size}
+          disabled={props.disabled}
+          onInput={(e: any) => {
+            jumperValue.value = e.target.value;
+          }}
+          onBlur={() => {
+            handleJumperBlur();
+          }}
+        />
         {jumperText.suffix && <span class="page-text">{jumperText.suffix}</span>}
       </div>
     );
