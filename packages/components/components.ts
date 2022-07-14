@@ -2,12 +2,11 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-06 10:26:19
+ * @LastEditTime: 2022-07-14 17:59:33
  */
 export * from './avatar'
 export * from './button'
 export * from './checkbox'
-export * from './dropdown'
 export * from './icon'
 export * from './message'
 export * from './radio'
@@ -24,5 +23,5 @@ export * from './tags'
 export * from './anchor'
 export * from './popover'
 export * from './breadcrumb'
-export * from './dropdown-2'
+export * from './dropdown'
 export * from './pagination'
