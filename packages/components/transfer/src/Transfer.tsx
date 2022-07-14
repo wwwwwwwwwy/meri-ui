@@ -6,7 +6,6 @@ const Transfer = defineComponent({
     props: TransferProps,
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
-        console.log(props)
         const classNames = ['m-transfer']
         const inputValue = ref('')
 
@@ -14,11 +13,10 @@ const Transfer = defineComponent({
             class: classNames
         }
 
-        const data = reactive({selectedData: []})
+        const data = reactive({ selectedData: [] })
         for (let i = 0; i < 30; i++) {
             data.selectedData.push({ id: 1, name: '测试', checked: 'checked' })
         }
-        console.log(props.data)
         /**
          * 移除选中项
          * @param i 索引
@@ -41,7 +39,7 @@ const Transfer = defineComponent({
         const handleEmpty = () => {
             data.selectedData.splice(0)
         }
- 
+
         return () => {
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const { name, id } = item;
@@ -56,8 +54,8 @@ const Transfer = defineComponent({
                 <section class={'m-transfer-left-input'}>
                     <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
-                <section>
-                    <m-tree data={props.data}></m-tree>
+                <section class={['m-transfer-left-content']}>
+                    <m-tree data={props.data} multiple={true} ></m-tree>
                 </section>
             </div>
 
@@ -67,7 +65,7 @@ const Transfer = defineComponent({
                     已选
                     <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
-                <article class={['m-transfer-right-clear','disabled', 'm-transfer-right-clear-active']} onClick={handleEmpty.bind(this)}>清空</article>
+                <article class={['m-transfer-right-clear', 'disabled', 'm-transfer-right-clear-active']} onClick={handleEmpty.bind(this)}>清空</article>
             </section>
 
             // 右侧选中内容

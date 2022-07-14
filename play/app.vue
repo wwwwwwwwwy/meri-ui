@@ -1,7 +1,5 @@
 <template>
-  <div>
-    <m-transfer :data="transferData.treeData"></m-transfer>
-  </div>
+  <m-transfer :data="transferData.treeData"></m-transfer>
 </template>
 
 <script lang="ts">
@@ -50,7 +48,6 @@ export default defineComponent({
         }
       ]
     })
-
     return { transferData };
   }
 });
