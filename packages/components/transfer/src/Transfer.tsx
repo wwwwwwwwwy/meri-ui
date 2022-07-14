@@ -18,7 +18,7 @@ const Transfer = defineComponent({
         for (let i = 0; i < 30; i++) {
             data.selectedData.push({ id: 1, name: '测试', checked: 'checked' })
         }
-        console.log(data.selectedData)
+        console.log(props.data)
         /**
          * 移除选中项
          * @param i 索引
@@ -43,7 +43,6 @@ const Transfer = defineComponent({
         }
  
         return () => {
-            // <m-checkbox v-model={item.checked} disabled={item.disabled}></m-checkbox>
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const { name, id } = item;
                 return <li class={'m-transfer-selected-item'}>
@@ -58,7 +57,7 @@ const Transfer = defineComponent({
                     <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
                 <section>
-
+                    <m-tree data={props.data}></m-tree>
                 </section>
             </div>
 

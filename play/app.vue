@@ -1,40 +1,63 @@
 <template>
   <div>
-    <m-transfer></m-transfer>
+    <m-transfer :data="transferData.treeData"></m-transfer>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, reactive, ref } from 'vue';
 
 export default defineComponent({
   setup() {
-    const list = ref([
-      {
-        id: 1,
-        name: 11
-      },
-      {
-        id: 1,
-        name: 22
-      },
-      {
-        id: 1,
-        name: 33
-      }
-    ]);
+    const transferData = reactive({
+      treeData: [
+        {
+          id: '0', name: '顶级', open: true, checked: 'uncheck',
+          children: [
+            {
+              id: '1', name: '一级1', open: true, checked: 'uncheck',
+              children: [
+                { id: '12', name: '一二级2', checked: 'uncheck' },
+                { id: '121', name: '一二级3', checked: 'uncheck' },
+                { id: '122', name: '一二级4', checked: 'uncheck' },
+                {
+                  id: '1321', name: '二级1', open: true, checked: 'uncheck',
+                  children: [
+                    { id: '13', name: '二三级2', checked: 'uncheck' },
+                    { id: '131', name: '二三级3', checked: 'uncheck' },
+                    { id: '132', name: '二三级4', checked: 'uncheck' },
+                  ]
+                }
+              ]
+            },
+            {
+              id: '2', name: '一级2', open: true, checked: 'uncheck',
+              children: [
+                { id: '222', name: '二二级2', checked: 'uncheck' },
+                { id: '2221', name: '二二级1', checked: 'uncheck' },
+                { id: '2222', name: '二二级3', checked: 'uncheck' }
+              ]
+            },
+            {
+              id: '3', name: '一级3', open: true, checked: 'uncheck',
+              children: [
+                { id: '3220', name: '三二级0', checked: 'uncheck' },
+                { id: '3221', name: '三二级1', checked: 'uncheck' },
+                { id: '322', name: '三二级2', checked: 'uncheck' }
+              ]
+            }
+          ]
+        }
+      ]
+    })
 
-    const value = ref(true)
-
-    const clickItem = (value: any) => console.log(value);
-
-    return { list, clickItem, value };
+    return { transferData };
   }
 });
 </script>
 
 <style lang="less" scoped>
 .appmain {
-	padding: 50px 100px;
+  padding: 50px 100px;
 }
 </style>

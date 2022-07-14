@@ -8,15 +8,26 @@ type Item = {
     disabled?: boolean;
 }
 
+export type TreeNode = {
+    id?:string|number,
+    name?:string|number,
+    open?:boolean,
+    disabled?:boolean,
+    checked?:string,
+    visible?:boolean,
+    children?:Array<TreeNode>,
+    [key:string]:any
+}
+
 export default {
     // tree数据
     data: {
-        type: Array as PropType<Item[]>,
+        type: Array as PropType<Array<TreeNode>>,
         default: () => []
     },
     // 当前选中数据，默认选中数据
     selectedIds: {
-        type: Array as PropType<Item[]>,
+        type: Array as PropType<Array<Item>>,
         default: () => []
     },
     // 占位符
