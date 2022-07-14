@@ -87,6 +87,10 @@ export const selectProps = {
 	virtual: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	isShowEmpty: {
+		type: Boolean as PropType<boolean | undefined>,
+		default: undefined
 	}
 } as const
 

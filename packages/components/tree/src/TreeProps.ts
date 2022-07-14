@@ -16,10 +16,7 @@ export type NodeProps = {
     class?:string,
     children?:string,
 }
-export type selectItem = {
-    id:string|number,
-    label:string
-}
+export type selectIds = string|number
 
 const treeProps = {
 

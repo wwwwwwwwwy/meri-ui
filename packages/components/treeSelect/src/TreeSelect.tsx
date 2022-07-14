@@ -1,6 +1,6 @@
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList  } from '@vueuse/core';
 import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive, ComponentPublicInstance} from 'vue';
-import treeProps, {TreeNode,selectItem} from "../../tree/src/TreeProps"
+import treeProps, {TreeNode,selectIds} from "../../tree/src/TreeProps"
 import '../styles/index.less'
 import _ from 'lodash'
 import Tree from '../../tree/src/Tree'
@@ -17,7 +17,7 @@ const TreeSelect = defineComponent({
         const nodeLabel = props.props.label || 'name'
         const nodeChildren = props.props.children || 'children'
 
-        let selected: Ref<selectItem[]> = ref([])
+        const selected = ref([])
        
         //将树数据转成一维数组给select组件回显使用
         const options = computed(()=>{
@@ -28,6 +28,8 @@ const TreeSelect = defineComponent({
         const flatten = (list:Array<TreeNode>)=>{
             let arr:Array<TreeNode> = []
             list.forEach((node)=>{
+                //添加select回显文本
+                node.showName = Tree.searchLabel(node)
                 arr.push(node)
                 if(node[nodeChildren]&&node[nodeChildren].length){
                     arr = [...arr,...flatten(node[nodeChildren])]

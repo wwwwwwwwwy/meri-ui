@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-13 17:33:36
+ * @LastEditTime: 2022-07-14 11:26:25
  */
 
 import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
@@ -55,7 +55,7 @@ const Option = defineComponent({
 		})
 
 		const getHtml = computed((): string => {
-			if (props.notRequiredFilter) return props.html
+			if (props.notRequiredFilter) return props.html || ''
 			const item = select.getSearchOptions.find(el => el.id === props.value)
 			return item?.html || ''
 		})
@@ -80,7 +80,7 @@ const Option = defineComponent({
 					checked={getIsCheck.value}
 					selected={getIsSelect.value}
 					disabled={props.disabled || false}
-					onClick={event => {
+					onClick={(event: MouseEvent) => {
 						handleClickOption(event)
 					}}
 				>
@@ -95,10 +95,9 @@ const Option = defineComponent({
 					) : null}
 					{slots.default?.()}
 					{!slots.default ? (
-						<span
-							v-html={getHtml.value || props.label || props.value}
-							class="m-select-menu-item-name"
-						></span>
+						<span v-html={getHtml.value || props.label || props.value} class="m-select-menu-item-name">
+							{props.label || props.value}
+						</span>
 					) : null}
 				</span>
 			)

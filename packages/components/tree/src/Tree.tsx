@@ -116,12 +116,7 @@ const Tree = defineComponent({
             let selected = Array.from(toRaw(selectNode.value))
             selected = props.checkStrictly?selected:props.returnParentNode?selected:selected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
             emit("change", selected)
-            emit("update:modelValue",selected.map((node)=>{
-                return {
-                    id:node[props.nodeKey],
-                    label:searchLabel(node)
-                }
-            }))
+            emit("update:modelValue",selected.map((node)=>node[props.nodeKey]))
         }
 
         //节点点击事件
@@ -614,7 +609,8 @@ const Tree = defineComponent({
         }
         return {
             renderFn,
-            scrollToSelected
+            scrollToSelected,
+            searchLabel
         }
     },
     render(){
