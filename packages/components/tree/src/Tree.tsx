@@ -52,9 +52,19 @@ const Tree = defineComponent({
         })
         watch(()=>props.modelValue,(newVal,oldVal)=>{
             if(!isEqual(newVal,oldVal)){
+                // let tempIds = []
+                // nodeList.forEach((node:TreeNode)=>{
+                //     node.checked='uncheck'
+                //     if(!props.checkStrictly && node[nodeChildren]?.length){
+                //         treeChangeField(node[nodeChildren],'checked','uncheck')
+                //     }
+                // })
+                let tempIds = []
                 props.modelValue.forEach((id)=>{
                     let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
-                    target&&(target.checked = 'checked')
+                    if(target){
+                        target.checked = 'checked'
+                    }
                 })
                 if(!props.checkStrictly){
                     updateTree()
@@ -147,10 +157,10 @@ const Tree = defineComponent({
                             if(node[nodeChildren]?.length){
                                 node.open = !node.open
                             }else{
-                                !node.disabled && clickCheckbox(e,node)
+                                !node.disabled && clickCheckbox(node,e)
                             }
                         }else{
-                            !node.disabled && clickCheckbox(e,node)
+                            !node.disabled && clickCheckbox(node,e)
                         }
                     }
                     break;
@@ -274,7 +284,7 @@ const Tree = defineComponent({
         }
 
         // 勾选当前节点
-        const clickCheckbox = (e:Event,node:TreeNode)=>{
+        const clickCheckbox = (node:TreeNode,e?:Event)=>{
             //判断是否需要关联父子状态
             if(!props.checkStrictly){
                 if(node.checked === 'checked') {
@@ -293,7 +303,7 @@ const Tree = defineComponent({
             }else{
                 node.checked=node.checked==='checked'?'uncheck':'checked'
             }
-            e.stopPropagation()
+            e?.stopPropagation()
             updateSelected()
             emitChange()
         }
@@ -356,6 +366,7 @@ const Tree = defineComponent({
         }
          //搜索状态获取显示label
          const searchLabel = (node:TreeNode,keyword?:string)=>{
+            console.log(99999)
             let current = node
             let hasKeyword = !keyword===undefined
             let list = [hasKeyword?node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`):node[nodeLabel]]
@@ -365,6 +376,7 @@ const Tree = defineComponent({
                     current = current.parent
                 }
             }
+            
             return list.join('/')
         }
         
@@ -384,7 +396,7 @@ const Tree = defineComponent({
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点
-                props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(e,node)}></Checkbox>:''
+                props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(node,e)}></Checkbox>:''
             )
 
             //节点样式处理
@@ -609,8 +621,8 @@ const Tree = defineComponent({
         }
         return {
             renderFn,
-            scrollToSelected,
-            searchLabel
+            scrollToSelected
+            
         }
     },
     render(){

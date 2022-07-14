@@ -36,7 +36,7 @@
 			:lastStage="false"
 			:virtual="true"
 			:filter-node-method="input"
-			:checkStrictly="true"
+			:checkStrictly="false"
 			ref="tree"
 			@currentNode="currentNode"
 			:height="308"
