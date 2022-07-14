@@ -7,7 +7,7 @@
  */
 import { defineComponent, h, ref, computed, toRef, } from 'vue';
 import { BannerType } from "./BannerProps"
-import MIcon from "../../icon/index";
+
 import InfoIcon from "./icon/InfoIcon";
 import WarnIcon from "./icon/WarnIcon";
 import ErrorIcon from "./icon/ErrorIcon";
@@ -53,10 +53,10 @@ const Banner = defineComponent({
 
             }
 
-            const bannerProps = {
+            // const bannerProps = {
 
-                class: classNames,
-            };
+            //     class: classNames,
+            // };
 
             const closable = props.closable ? <div class="m-banner-close" onClick={onClick}>{iconRenderMap.close()}</div> : null;
             // if (!isShow) return null;

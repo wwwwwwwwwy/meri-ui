@@ -1,8 +1,6 @@
 <template>
   <div>
-    <m-banner message='警告提示文本警告提示文本警告提示文本警告提示文本,警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本警告提示文本' type='error' :closable='true' @close="success" v-model:isShow="isShow" >
-      <span style="backgroud:yellow">dddddd</span>
-    </m-banner>
+    <m-imageUpload :limit='2' :multiple='true' host='http://120.53.206.130/api' action='http://120.53.206.130/api/upload/fms' accepts=".gjf,.jpeg,.jpe,.jpg,.png" ></m-imageUpload>
   </div>
 </template>
 
