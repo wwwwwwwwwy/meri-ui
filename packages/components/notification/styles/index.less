@@ -62,7 +62,6 @@
     flex-shrink: 0;
     opacity: 1;
     border-radius: var(--big-radius);
-    border-left: var(--padding-1) solid var(--green-500);
     box-shadow: 0 12px 32px rgba(31, 36, 41, 0.1);
     padding-bottom: 16px;
     box-sizing: border-box;
@@ -79,7 +78,9 @@
       border-left: var(--padding-1) solid var(--orange-600);
     }
   }
-
+  &--top{
+    display: flex;
+  }
   &__icon {
     position: absolute;
     top: 17px;
@@ -130,18 +131,10 @@
     }
 
   }
-
+  &__custom{
+    padding-left: 30px;
+  }
   &__footer {
-    // font-family: inherit;
-    // font-style: normal;
-    // font-weight: 400;
-    // font-size: var(--font-xl);
-    // line-height: 24px;
-    // text-align: right;
-    // color: var(--blue-600);
-    // margin-top: 18px;
-    // padding-right: 16px;
-    // cursor: pointer;
     padding: 0 16px;
     box-sizing: border-box;
     display: flex;

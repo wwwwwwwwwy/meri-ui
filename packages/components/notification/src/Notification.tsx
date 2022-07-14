@@ -56,10 +56,10 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close, mouseEnter, mouseLeave, addEvent} = this;
+        const {position, notices, close, mouseEnter, mouseLeave, addEvent,showhtml} = this;
         let Vm = notices.map((item: any, index: number) => {
         const styleAttr = ref<StyleAttr>();
-        if( item.offset != undefined && item.position.startsWith('top')  ) {
+        if( item.offset ) {
             
             if( item.position.endsWith('Right') ) {
                 styleAttr.value = {
@@ -76,29 +76,15 @@ export default defineComponent({
                     marginTop: "0px"
                 }
             }
-        }else if( item.offset != undefined && item.position.startsWith('bottom')  ) {
-            if( item.position.endsWith('Right') ) {
-                styleAttr.value = {
-                    bottom: item.offset+'px',
-                    position: "fixed",
-                    right: '0px',
-                    marginBottom: "0px"
-                }
-            }else if( item.position.endsWith('Left') ) {
-                styleAttr.value = {
-                    bottom: item.offset+'px',
-                    position: "fixed",
-                    left: '0px',
-                    marginBottom: "0px"
-                }
-            }
-            
         }
-        let style = {
-            style: styleAttr.value
-        }
-        
         if (!item.visible) return null;
+            let mainClasName = "m-notification-main";
+            let contentClasName = "m-notification__content";
+            if( item.type ) {
+                mainClasName += ' m-notification-main--'+item.type
+            }else {
+                contentClasName += " m-notification__custom"
+            }
             return (
                 <div 
                     className={"m-notification-wrapper " + item.customClass}
@@ -111,28 +97,43 @@ export default defineComponent({
                     
                 >
                     
-                    <div className={"m-notification-main m-notification-main--"+ item.type} onClick={item.onClick}>
-                        <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
-                        <div v-show={item.showClose != false} className="m-notification__close" onClick={(e) => {
-                            close(index);
-                            item.onClose && item.onClose(e, index);
-                        }}>
-                            <CloseIcon/>
-                        </div>
-                        <div className="m-notification__content">
+                    <div className={mainClasName} onClick={item.onClick}>
+                        {
+                            item.type ?
+                            <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
+                            :
+                            ''
+                        }
+                        
+                        {
+                            item.showClose != false ? 
+                            <div className="m-notification__close" onClick={(e) => {
+                                close(index);
+                                item.onClose && item.onClose(e, index);
+                            }}>
+                                <CloseIcon/>
+                            </div>
+                            :
+                            ''
+                        }
+                        
+                        <div className={contentClasName} >
                             <div className="m-notification__content__header">{item.title}</div>
-                            {
-                                item.dangerouslyUseHTMLString ? 
-                                <div className="m-notification__content__text" v-html={item.content}></div> 
-                                :
-                                <div className="m-notification__content__text">{item.content}</div> 
-                            }
+                            <slot>
+                                {
+                                    item.dangerouslyUseHTMLString ?
+                                    <div className="m-notification__content__text" v-html={item.content}></div> 
+                                    :
+                                    <div className="m-notification__content__text">{item.content}</div> 
+                                }
+                                
+                            </slot>
                             
                         </div>
                         <div v-show={item.footer} className="m-notification__footer">
                             {   
                               item.footer?.map((itemFooter: any) => {
-                                        return <div onClick={addEvent.bind(this,itemFooter,index)} className="m-notification__footer__item">
+                                        return <div onClick={addEvent.bind(this,itemFooter,index,item)} className="m-notification__footer__item">
                                             <MButton type={itemFooter.type ? itemFooter.type : 'link'} width={'120'}>{itemFooter.text}</MButton>
                                         </div>
                                 }) 
@@ -156,7 +157,7 @@ export default defineComponent({
         )
     },
     emits: ['click'],
-    setup(props: any,{emit}) {
+    setup() {
         let notices: any = ref([]); // 存放所有的通知
         let maxCount = 4; // 最大通知数量
         let position = ref(null); // 通知的位置
@@ -224,14 +225,18 @@ export default defineComponent({
         const mouseLeave = (item: object) => {
             handletimer(item);
         }
-        const addEvent = (item: any, index: number,event:any) => {
+        const addEvent = (item: any, index: number,data: any,event:any) => {
             item.action({
                 close: () => {
                     close(index)
-                }
+                },
+                data: data
             })
             event.stopImmediatePropagation();
             
+        }
+        const showhtml = (item: any) => {
+            return  <div dangerouslySetInnerHTML={item.content}></div>
         }
 
         return {
@@ -245,6 +250,7 @@ export default defineComponent({
             mouseLeave,
             duration,
             addEvent,
+            showhtml
         }
     },
 })

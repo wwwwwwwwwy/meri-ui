@@ -1,15 +1,15 @@
-import {createVNode, render, VNodeChild, ComponentPublicInstance} from "vue";
+import {createVNode, render, VNodeChild} from "vue";
 import {
     isString,
   } from '@vue/shared'
 import Notification, {IconType} from "./Notification";
-import { Flow } from '../../utils/types';
+import { property } from "lodash";
 //判断是否是页面内的元素
 const isElement = (e: unknown): e is Element => {
     if (typeof Element === 'undefined') return false
     return e instanceof Element
 }
-
+type NotificationPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 const NotificationVMObj = {
     topRight: '',
     topLeft: '',
@@ -24,7 +24,8 @@ const getUuid = () => {
   seed += 1;
   return `rcNotification_${now}_${id}`;
 }
-const notification = (options: any) => {
+let notification:any;
+notification = (options: any) => {
     if(!options.position) {
       options.position = 'topRight'
     }
@@ -72,7 +73,7 @@ const notification = (options: any) => {
     return options
 }
 // 全部销毁
-const destroyAll = (): void => {
+notification.destroyAll = (): void => {
     for (const key in NotificationVMObj) {
         if(  NotificationVMObj[key] ) {
             NotificationVMObj[key]?.component?.proxy?.destroyAll();
@@ -80,17 +81,18 @@ const destroyAll = (): void => {
     }
 }
 //关闭指定的消息通知
-const close = (options: any) => {
+notification.close = (options: any) => {
   NotificationVMObj[options?.position]?.component?.proxy?.remove(options?.id);
 }
 //footer 
 type FooterType = {
     type: string;//按钮类型与按钮组件保持一致
     text: string;//按钮的文本内容
-    action?: () => void;//按钮点击事件的回调
+    action?: (res: any) => void;//按钮点击事件的回调
 };
 export interface Options {
-    position?: Flow;//位置
+    type?: IconType;
+    position?: NotificationPosition;//位置
     title: string | VNodeChild;//标题
     onClose?: () => void;//关闭回调
     offset?: number;//距上或下的偏移量
@@ -104,32 +106,10 @@ export interface Options {
     footer?: Array<FooterType>;//底部操作按钮
     appendTo?: VNodeChild;//要插入的dom
 }
-// function close(): void {
-//   console.log('close----------------------------')
-  
-// }
 
-export interface NotificationInstance {
-    success(options: Options): void;
-
-    error(options: Options): void;
-
-    info(options: Options): void;
-
-    warning(options: Options): void;
-
-    destroyAll(): void;
-
-    close(vm: any): void;
-}
-
-const api: any = {
-    destroyAll,
-    close
-};
 const iconTypes: IconType[] = ['success', 'info', 'warning', 'error'];
 iconTypes.forEach(type => {
-    api[type] = (args: any) => {
+  notification[type] = (args: Options) => {
         return notification({
             ...args,
             type,
@@ -139,4 +119,4 @@ iconTypes.forEach(type => {
 
 
 
-export default api as NotificationInstance;
+export default  notification ;

@@ -37,10 +37,9 @@ export default defineComponent({
         notification.destroyAll();
         return;
       }
-      let notificationA = notification[type]({
+      let notificationA = notification({
         title: '标题',
-        content: '<strong>This is <i>HTML</i> string</strong>',
-        dangerouslyUseHTMLString: true,
+        content:  h('i', { style: 'color: teal' }, 'This is a reminder'),
         position: position,
         customClass: 'customNotification',
         duration: duration,
