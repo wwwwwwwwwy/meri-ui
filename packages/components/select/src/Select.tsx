@@ -22,7 +22,7 @@ import {
 	useVirtualList
 } from '@vueuse/core'
 import { Item, Size } from '../../utils/types'
-import _, { escapeRegExp, isEqual } from 'lodash'
+import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
 import iconClear from '../assets/clear.svg'
@@ -123,7 +123,7 @@ const Select = defineComponent({
 		})
 
 		const getIsEmpty = computed(() => {
-			return getSearchOptions.value.length === 0
+			return isNil(props.isShowEmpty) ? getSearchOptions.value.length === 0 : props.isShowEmpty
 		})
 
 		const getPlaceholder = computed(() => {
@@ -475,10 +475,9 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
-						{
+						{selfOpen.value ? (
 							<div
 								ref="popup"
-								v-show={selfOpen.value}
 								class="m-select-menu"
 								size={props.size}
 								virtual={props.virtual}
@@ -497,7 +496,7 @@ const Select = defineComponent({
 									: null}
 								{slots.panelFooter?.() || footer}
 							</div>
-						}
+						) : null}
 					</Transition>
 				</Teleport>
 			)
@@ -511,7 +510,7 @@ const Select = defineComponent({
 				</div>
 			)
 		}
-		return { blur, focus, selectRender, optionsArray }
+		return { blur, focus, selectRender, selfOpen, optionsArray }
 	},
 	render() {
 		return this.selectRender()
