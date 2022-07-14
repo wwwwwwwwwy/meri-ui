@@ -2,7 +2,8 @@ import { defineComponent, h } from 'vue'
 import {ButtonType} from "./ButtonProps";
 import buttonProps from "./ButtonProps"
 import MIcon from "../../icon/index";
-
+import * as components from "meri-icon";
+import "meri-icon/lib/style.css"
 const Button = defineComponent({
     name: 'Button',
     props: buttonProps,
@@ -44,7 +45,7 @@ const Button = defineComponent({
             }
             // 文字按钮
             if (props.type == ButtonType.text) {
-                classNames.push("font-gray");
+                // classNames.push("font-gray");
                 classNames.push("text-icon-status");
                 classNames.push("padding");
             }
@@ -73,14 +74,23 @@ const Button = defineComponent({
                 classNames.splice(classNames.indexOf('text-icon-status'),1)
 
             }
-            console.log(props);
+
             const buttonProps = {
                 ...attrs,
                 onClick,
                 class: classNames,
             };
-            const loading = props.loading ? <MIcon size={props.size} type="IconLoad" rotate={true} /> : null;
-            const icon = props.type=='icon' && attrs.icon ? <MIcon size={props.size}  type={attrs.icon} rotate={false} /> : null;
+            const iconSizeEum = {
+                large : 19,
+                medium : 16,
+                small: 12
+            }
+            let iconSize = props.iconSize?props.iconSize:iconSizeEum[props.size];
+            const loadingIcon =  components['IconMeriActionAdd']
+            const CurrenIcon = components[attrs.icon];
+
+            const loading = props.loading ?  <loadingIcon class='m-icon'  size={iconSize}></loadingIcon>: null;
+            const icon = props.type=='icon' && attrs.icon ?  <CurrenIcon size={iconSize} ></CurrenIcon> : null;
             const textClass = props.loading ? ["opacity-0"] : [];
             return (
                 <button  {...buttonProps}>

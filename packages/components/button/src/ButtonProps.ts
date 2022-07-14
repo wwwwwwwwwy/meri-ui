@@ -17,10 +17,14 @@ export enum ButtonType {
     icon = 'icon'
 }
 
+
 const buttonProps ={
     size: {
         type: String as PropType<Size>,
         default:Size.medium
+    },
+    iconSize: {
+        type: Number as PropType<Number>,
     },
     type:{
         type: String as PropType<ButtonType>,
