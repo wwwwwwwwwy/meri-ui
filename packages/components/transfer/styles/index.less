@@ -20,7 +20,7 @@
         .m-transfer-left {
             border-right: 1px solid var(--divider-bg-color);
 
-            .p-transfer-left-input {
+            .m-transfer-left-input {
                 padding: var(--padding-2) var(--padding-4);
                 border-bottom: 1px solid var(--divider-bg-color);
             }
@@ -37,29 +37,44 @@
                 font-size: var(--line-m);
             }
 
-            .p-transfer-right-header-text {
+            .m-transfer-right-header-text {
                 color: var(--explain-text-color);
 
-                .p-transfer-right-header-text-number {
+                .m-transfer-right-header-text-number {
                     margin-left: var(--padding-2);
                     color: var(--text-color);
                 }
             }
 
-            .p-transfer-right-clear-active {
+            .m-transfer-right-clear {
                 color: var(--primary-color);
                 cursor: pointer;
+                .g-disabled-bg();
+            }
+            
+            ::-webkit-scrollbar {
+                background: transparent !important;
+                width: 4px !important;
+                height: 8px !important;
+                border-radius: 2px !important;
             }
 
+            ::-webkit-scrollbar-thumb {
+                background: var(--gray-400) !important;
+                border-radius: 2px !important;
+                border: 2px solid transparent !important;
+                cursor: pointer !important;
+            }
             .m-transfer-selected-body {
                 margin-top: var(--padding-2);
                 overflow-y: auto;
                 height: calc(100% - 60px);
+
                 ul {
                     list-style: none;
                     margin: 0px;
                     padding: 0;
-                    
+
                 }
 
                 .m-transfer-selected-item {

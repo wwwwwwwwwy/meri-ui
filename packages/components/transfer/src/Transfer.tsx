@@ -54,19 +54,21 @@ const Transfer = defineComponent({
 
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
-                <section class={'p-transfer-left-input'}>
+                <section class={'m-transfer-left-input'}>
                     <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
-                <section></section>
+                <section>
+
+                </section>
             </div>
 
             // 右侧头部区域
-            const transferRightHead = <section class={'m-transfer-right-header'}>
-                <article class={'p-transfer-right-header-text'}>
+            const transferRightHead = <section class={['m-transfer-right-header', 'g-disabled-bg']}>
+                <article class={'m-transfer-right-header-text'}>
                     已选
-                    <span class={'p-transfer-right-header-text-number'}>{data.selectedData.length}</span>
+                    <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
-                <article class={['p-transfer-right-clear', 'p-transfer-right-clear-active']} onClick={handleEmpty.bind(this)}>清空</article>
+                <article class={['m-transfer-right-clear','disabled', 'm-transfer-right-clear-active']} onClick={handleEmpty.bind(this)}>清空</article>
             </section>
 
             // 右侧选中内容
