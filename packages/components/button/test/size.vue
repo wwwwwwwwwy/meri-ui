@@ -8,26 +8,21 @@
   <m-button size="small">默认按钮</m-button>
 
   <m-button type="text" size="large">
-    <m-icon type="IconDownload"></m-icon>下载报告
+    默认按钮
   </m-button>
   <m-button type="text" size="medium">
-    <m-icon type="IconDownload"></m-icon>下载报告
+    默认按钮
   </m-button>
   <m-button type="text" size="small">
-    <m-icon type="IconDownload"></m-icon>下载报告
+    默认按钮
   </m-button>
 
   <m-button type="link" size="large">默认按钮</m-button>
   <m-button type="link" size="medium">默认按钮</m-button>
   <m-button type="link" size="small">默认按钮</m-button>
 
-  <m-button type="text">
-    <m-icon type="IconEdit" size="large"></m-icon
-    ></m-button>
-  <m-button type="text">
-    <m-icon type="IconEdit" size="medium"></m-icon
-    ></m-button>
-  <m-button type="text">
-    <m-icon type="IconEdit" size="small"></m-icon
-    ></m-button>
+  <m-button type="icon" icon="IconMeriActionHelp" :icon-size="30" disabled size="large">图标按钮</m-button>
+  <m-button type="icon" icon="IconMeriActionHelp" size="large">图标按钮</m-button>
+  <m-button type="icon" icon="IconMeriActionHelp" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon="IconMeriActionHelp" size="small">图标按钮</m-button>
 </template>

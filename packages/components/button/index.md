@@ -38,6 +38,9 @@ sidebarDepth: 2
 | disabled | Boolean | true /  false                            | false   | 是否禁用                                                   |
 | loading  | Boolean | true /  false                            | false   | 是否正在加载中                                             |
 | icon-bg  | Boolean | true/  false                             | false   | icon按钮是否添加背景颜色，只针对type=icon生效
+| icon     | String  |                                          |         | 只针对type=icon生效
+| icon-size| Number  |                                          |         | 只针对type=icon生效
+
 ### 事件
 
 | 名称    | 参数       | 说明         |
