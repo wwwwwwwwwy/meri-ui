@@ -41,18 +41,26 @@ sidebarDepth: 2
 | 名称     | 类型    | 可选值                                   | 默认值  |  是否必填  |说明                                                       |
 | :------- | :------ | :---------------------------------------| :------ | :------ |:--------------------------------------------------------- |
 | title     | string  |      —            |  — | 是  |标题 |
-| type     | string  |      success/info/error/warning            |  — | 否  |标题 |
+| type     | string  |      success / info/ error / warning            |  — | 否  |标题 |
 | content     | string/Vue.VNode  |      —            |  — | 是  |通知栏正文内容 |
 | dangerouslyUseHTMLString     | boolean  |     true、false            |  false | 否  |是否将 message 属性作为 HTML 片段处理 |
 | customClass     | string  |      —            |  — | 否  |自定义类名 |
 | duration     | number  |      —            |   5000 | 否  |显示时间, 单位为毫秒。 值为 0 则不会自动关闭 |
-| position     | number  |     topLeft/topRight/bottomLeft/bottomRight         |   topRight | 否  |自定义弹出位置 |
-| showClose     | boolean  |     true、false            |  true | 否  |是否显示关闭按钮 |
+| position     | number  |     topLeft / topRight / bottomLeft / bottomRight         |   topRight | 否  |自定义弹出位置 |
+| showClose     | boolean  |     true / false            |  true | 否  |是否显示关闭按钮 |
 | onClick     | function  |     —            |  — | 否  |点击 Notification 时的回调函数 |
 | onClose     | function  |     —            |  — | 否  |关闭时的回调函数 |
 | offset     | number  |     —            |   — | 否  |相对屏幕顶部的偏移量 偏移的距离，在同一时刻，所有的 Notification 实例应当具有一个相同的偏移量 |
 | appendTo     | HTMLElement  |     —            |  document.body| 否  |设置通知栏在 DOM 中的父元素 |
+| footer     | array[footerParams]  |     —            |  —| 否  |设置底部操作按钮 |
 
+#### footerParams属性
+| 名称     | 类型    | 可选值                                   | 默认值  |  是否必填  |说明                                                       |
+| :------- | :------ | :---------------------------------------| :------ | :------ |:--------------------------------------------------------- |
+| text     | string  |      —            |  — | 是  |按钮文本 |
+| size     | string  |      —            |  — | 否  |按钮大小 |
+| type     | string  |      default / primary / error / link / text            |  link | 否  |按钮类型 |
+| action     | function  |      —            |  — | 否  |按钮点击后的回调close()可以关闭当前按钮 |
 ### Notification 方法
 
 | 方法名    | 参数       | 说明         |

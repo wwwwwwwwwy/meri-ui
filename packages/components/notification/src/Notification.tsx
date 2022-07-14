@@ -117,24 +117,25 @@ export default defineComponent({
                             ''
                         }
                         
-                        <div className={contentClasName} >
+                        <div className={contentClasName}>
                             <div className="m-notification__content__header">{item.title}</div>
-                            <slot>
-                                {
-                                    item.dangerouslyUseHTMLString ?
-                                    <div className="m-notification__content__text" v-html={item.content}></div> 
-                                    :
-                                    <div className="m-notification__content__text">{item.content}</div> 
-                                }
-                                
-                            </slot>
+                            {
+                                item.dangerouslyUseHTMLString ?
+                                <div className="m-notification__content__text" innerHtml={item.content}></div> 
+                                :
+                                <div className="m-notification__content__text">{item.content}</div> 
+                            }
                             
                         </div>
                         <div v-show={item.footer} className="m-notification__footer">
                             {   
                               item.footer?.map((itemFooter: any) => {
                                         return <div onClick={addEvent.bind(this,itemFooter,index,item)} className="m-notification__footer__item">
-                                            <MButton type={itemFooter.type ? itemFooter.type : 'link'} width={'120'}>{itemFooter.text}</MButton>
+                                            <MButton 
+                                            type={itemFooter.type ? itemFooter.type : 'link'} 
+                                            size={itemFooter.size ? itemFooter.size : 'small'}>
+                                                {itemFooter.text}
+                                            </MButton>
                                         </div>
                                 }) 
                                 

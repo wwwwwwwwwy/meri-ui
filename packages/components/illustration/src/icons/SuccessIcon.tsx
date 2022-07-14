@@ -1,4 +1,4 @@
-import {defineComponent, PropType} from "vue";
+import {defineComponent, PropType, h} from "vue";
 
 const IconProps = {
     size: {
@@ -10,7 +10,7 @@ const IconProps = {
 export default defineComponent({
     name: "SuccessIcon",
     props: IconProps,
-    setup(props, { slots, attrs, emit }) {
+    setup(props) {
         return () => {
             let svgDom = props.size === 'small' ?
             <svg width="90" height="76" viewBox="0 0 90 76" fill="none" xmlns="http://www.w3.org/2000/svg">

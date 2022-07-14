@@ -10,6 +10,7 @@ const isElement = (e: unknown): e is Element => {
     return e instanceof Element
 }
 type NotificationPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
+type ButtonType = 'default ' | 'primary ' | 'error ' | 'link ' | 'text';
 const NotificationVMObj = {
     topRight: '',
     topLeft: '',
@@ -86,7 +87,8 @@ notification.close = (options: any) => {
 }
 //footer 
 type FooterType = {
-    type: string;//按钮类型与按钮组件保持一致
+    type?: string;//按钮类型与按钮组件保持一致
+    size?: ButtonType;//按钮大小
     text: string;//按钮的文本内容
     action?: (res: any) => void;//按钮点击事件的回调
 };

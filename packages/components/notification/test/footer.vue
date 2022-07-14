@@ -12,6 +12,7 @@ export default defineComponent({
             Notification.info({
                 title: 'Offset',
                 content: "This is a success message",
+                duration: 0,
                 footer: [
                     {
                         type: 'link',

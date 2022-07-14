@@ -25,9 +25,9 @@ const Illustration = defineComponent({
     name: "Illustration",
     props: illustrationProps,
     emits: ['click'],
-    setup(props, { slots, attrs, emit }) {
+    setup(props, { slots, attrs }) {
         return () => {
-            if( !props.title) {
+            if( !props.title && !slots.title) {
                 return ''
             }
             const size = props.size == 'small' ? 'small' : 'normal';
