@@ -1,12 +1,13 @@
 <template>
 	<div style="height:400px">
-		<input type="text" v-model="input">
-		<m-tree
+		<!-- <input type="text" v-model="input">
+		<button @click="scrollToSelected">定位到selected</button> -->
+		<!-- <m-tree
 			:data="data"
 			:props="{label:'name'}"
 			@change="treeChange"
 			:multiple="true"
-			:defaultExpandAll="false"
+			:defaultExpandAll="true"
 			:indent="15"
 			:lastStage="false"
 			:virtual="false"
@@ -15,7 +16,7 @@
 			ref="tree"
 			@currentNode="currentNode"
 			>
-			<!-- <template v-slot:prefix="node">
+			<template v-slot:prefix="node">
 				<span>.</span>
 			</template>
 			<template v-slot:suffix="node">
@@ -23,8 +24,24 @@
 			</template>
 			<template v-slot:rowfix="node">
 				<span>+</span>
-			</template> -->
-		</m-tree>
+			</template>
+		</m-tree> -->
+		<m-tree-select
+			:data="data"
+			:props="{label:'name'}"
+			@change="treeChange"
+			:multiple="true"
+			:defaultExpandAll="false"
+			:indent="15"
+			:lastStage="false"
+			:virtual="true"
+			:filter-node-method="input"
+			:checkStrictly="true"
+			ref="tree"
+			@currentNode="currentNode"
+			:height="308"
+			>
+		</m-tree-select>
 	</div>
 </template>
 
@@ -41,9 +58,12 @@
 			}
 			const input = ref('')
 			const currentNode = (node:any)=>{
-				console.log(node,99999)
+
 			}
-			return { data,treeChange,tree ,input,currentNode};
+			const scrollToSelected = ()=>{
+				tree.value.scrollToSelected()
+			}
+			return { data,treeChange,tree ,input,currentNode,scrollToSelected};
 		},
 	});
 </script>

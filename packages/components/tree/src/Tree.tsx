@@ -1,19 +1,23 @@
-import { templateRef, useEventListener,useVirtualList,UseVirtualListItem } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch} from 'vue';
+import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList  } from '@vueuse/core';
+import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive, ComponentPublicInstance} from 'vue';
 import { MIcon } from "../../components";
 import treeProps, {TreeNode} from "./TreeProps"
 import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
-import _, { add, divide } from 'lodash'
+import _, { isEqual } from 'lodash'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentNode"],
     setup(props, { slots, attrs, emit,expose }) {
-        const tree = templateRef<HTMLElement>('tree')
+        
+        //获取容器高度赋值给虚拟列表
+        const mTree = templateRef<HTMLElement>('mTree', null)
+        const treeHeight = props.height || reactive(useElementSize(mTree)).height
         const classNames = ref(new Set(['m-tree']));
-        const source:Array<TreeNode> = _.clone(props.data)
+        let source:Array<TreeNode> = _.clone(props.data)
+
         //节点props字段处理
         const nodeLabel = props.props.label || 'name'
         const nodeChildren = props.props.children || 'children'
@@ -22,12 +26,18 @@ const Tree = defineComponent({
             nodeClassNames.value.add(props.props.class)
         }
 
+        //当前高亮节点
+        const currentNode:TreeNode = ref(null)
+
+        //当前选中节点
+        const selectNode:Ref<Set<TreeNode>> = ref(new Set())
+
         //将树扁平化转为一维数组，解决虚拟列表问题
         const flatten = (list:Array<TreeNode>,lv:number,parent:TreeNode|null)=>{
             let arr:Array<TreeNode> = []
             list.forEach((node)=>{
                 node.lv = lv
-                node.visible = true
+                node.visible = props.defaultExpandAll || lv===0
                 node.parent = parent
                 arr.push(node)
                 if(node[nodeChildren]&&node[nodeChildren].length){
@@ -36,24 +46,36 @@ const Tree = defineComponent({
             })
             return arr
         }
-        const nodeList = flatten(source,0,null)
-
-
-        //当前高亮节点
-        const currentNode:TreeNode = ref(null)
-
+        let nodeList = computed(()=>flatten(source,0,null)).value
+        watch(()=>props.data,()=>{
+            source = _.clone(props.data)
+        })
+        watch(()=>props.modelValue,(newVal,oldVal)=>{
+            if(!isEqual(newVal,oldVal)){
+                props.modelValue.forEach((id)=>{
+                    let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
+                    target&&(target.checked = 'checked')
+                })
+                if(!props.checkStrictly){
+                    updateTree()
+                }
+                updateSelected()
+                emitChange()
+            }
+        })
         //是否全部展开树,lazy时不可用
-        const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,ignoreDisabled:boolean = false) =>{
+        const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,ignoreDisabled:boolean = false,once:boolean=false) =>{
             list.forEach((node)=>{
                 //忽略禁用项
                 if(!(node.disabled && ignoreDisabled)){
                     node[field] = value
                 }
-                if(node[nodeChildren] && node[nodeChildren].length){
+                if(!once && node[nodeChildren] && node[nodeChildren].length){
                     treeChangeField(node[nodeChildren],field,value,ignoreDisabled)
                 }
             })
         }
+
         //判断当前节点下可选项是否全部选中
         const allChecked = (node:TreeNode)=>{
             return node[nodeChildren].every((item:TreeNode)=>{
@@ -67,6 +89,7 @@ const Tree = defineComponent({
             })
         }
 
+        //全部展开菜单
         if ( props.defaultExpandAll && !props.lazy){
             treeChangeField(source,'open',true)
         }
@@ -75,27 +98,31 @@ const Tree = defineComponent({
         if (props.disabled) classNames.value.add("disabled");
 
         // 获取焦点事件
-        useEventListener(tree, 'focus', (e) => {
+        useEventListener(mTree, 'focus', (e) => {
             classNames.value.add("focus");
             emit("focus", e)
         })
         // 失去焦点事件
-        useEventListener(tree, 'blur', (e) => {
+        useEventListener(mTree, 'blur', (e) => {
             classNames.value.delete("focus");
             emit("blur", e)
         })
         // active
-        useEventListener(tree, 'active', (e) => {
+        useEventListener(mTree, 'active', (e) => {
             classNames.value.delete("active");
         })
-
         //触发change事件
         const emitChange = ()=>{
             let selected = Array.from(toRaw(selectNode.value))
             selected = props.checkStrictly?selected:props.returnParentNode?selected:selected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
             emit("change", selected)
+            emit("update:modelValue",selected.map((node)=>{
+                return {
+                    id:node[props.nodeKey],
+                    label:searchLabel(node)
+                }
+            }))
         }
-
 
         //节点点击事件
         //更新当前节点信息
@@ -135,7 +162,7 @@ const Tree = defineComponent({
                 case 'icon':
                     if(node[nodeChildren]?.length){
                         node.open = !node.open
-                        treeChangeField(node[nodeChildren],'visible',node.open)
+                        
                     }
                     break;
                 default:
@@ -170,7 +197,12 @@ const Tree = defineComponent({
                 case 'icon':
                     if(node[nodeChildren]?.length){
                         node.open = !node.open
-                        treeChangeField(node[nodeChildren],'visible',node.open)
+                        if(node.open){
+                            treeChangeField(node[nodeChildren],'visible',true,false,true)
+                        }else{
+                            treeChangeField(node[nodeChildren],'visible',false,false,false)
+                            treeChangeField(node[nodeChildren],'open',false,false,false)
+                        }
                     }
                     break;
                 default:
@@ -194,39 +226,34 @@ const Tree = defineComponent({
             return Array.from(iClassNames)
         }
 
-        //当前选中节点
-        const selectNode:Ref<Set<TreeNode>> = ref(new Set())
+        
 
         // 处理父级勾选状态
-        const updateTree = (target:TreeNode)=>{
+        const updateTree = ()=>{
             const findTarget = (list:Array<TreeNode>)=>{
                 for(let i = 0;i<list.length;i++){
                     let item = list[i]
-                    // if(item===target){
-                    //     return true
-                    // }
-                    if(item[nodeChildren] && item[nodeChildren].length){
-                        // let hasTarget = findTarget(item[nodeChildren])
-                        findTarget(item[nodeChildren])
-                        // if(hasTarget){
-                            let num = 0
-                            item[nodeChildren].some((i:TreeNode)=>{
-                                if(i.checked ==='notNull'){
-                                    num=-1
-                                    return true
-                                }
-                                if(i.checked === 'checked')num++
-                            })
-                            if(num===0){
-                                item.checked = 'uncheck'
-                            }else if(num<0 || num!==item[nodeChildren].length){
-                                item.checked = 'notNull'
-                            }else{
-                                item.checked = 'checked'
+                    let children:Array<TreeNode> = item[nodeChildren]
+                    if(children && children.length){
+                        findTarget(children)
+                        let num = 0
+                        children.some((i:TreeNode)=>{
+                            //正常节点判断勾选状态
+                            if(i.checked ==='notNull' || (i.disabled && i.childrenCheck==='notNull')){
+                                num=-1
+                                return true
+                            }else if(i.checked === 'checked' ||(i.disabled && i.childrenCheck==='checked')){
+                                num++
                             }
-
-                            // return true
-                        // }
+                        })
+                        let list = props.ignoreDisabled?children.filter(k=>!k.disabled || (k.disabled && k.childrenCheck)):children
+                        if(num===0){
+                            item.disabled?item.childrenCheck='uncheck':item.checked = 'uncheck'
+                        }else if(num<0 || num!==list.length){
+                            item.disabled?item.childrenCheck='notNull':item.checked = 'notNull'
+                        }else{
+                            item.disabled?item.childrenCheck='checked':item.checked = 'checked'
+                        }
                     }
                 }
             }
@@ -267,7 +294,7 @@ const Tree = defineComponent({
                     treeChangeField([node],'checked','checked',true)
                 }
                 //关联父子关系时更新状态
-                updateTree(node)
+                updateTree()
             }else{
                 node.checked=node.checked==='checked'?'uncheck':'checked'
             }
@@ -286,7 +313,7 @@ const Tree = defineComponent({
             },
         )
 
-        //虚拟列表数据处理
+        //search列表数据处理
         const searchItems = computed(()=>nodeList.filter((i)=>i.visible && !i.disabled && i[nodeLabel].includes(props.filterNodeMethod)))
         const searchVirtualData = useVirtualList(
             ref(searchItems),
@@ -299,8 +326,56 @@ const Tree = defineComponent({
         const searchContainer = searchVirtualData.containerProps
         const searchWrapper = searchVirtualData.wrapperProps
         const searchScrollTo = searchVirtualData.scrollTo
-        const renderFn = () => {
 
+
+
+        //节点定位滚动
+        let itemRefs = ref({})
+        const setItemRef = (el:HTMLElement,key:string|number) => {
+            if (el) {
+                itemRefs.value[key] = el
+            }
+        }
+        const scrollToSelected = (node:TreeNode)=>{
+            let firstNode = Array.from(selectNode.value).find(i=>!i[nodeChildren]?.length)
+            let current = node || firstNode
+            let tempList:Array<TreeNode> = []
+            while (current?.parent) {
+                current.parent.open = true
+                tempList = [...tempList,...current.parent[nodeChildren]]
+                current = current.parent
+            }
+            if(props.virtual){
+                tempList.forEach((i)=>i.visible = true)
+                nextTick(()=>{
+                    let index = (list.value.find(k=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
+                    scrollTo(index)
+                })
+            }else{
+                nextTick(()=>{
+                    let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]].offsetTop
+                    mTree.value.scrollTop = top
+                })
+            }
+            
+        }
+         //搜索状态获取显示label
+         const searchLabel = (node:TreeNode,keyword?:string)=>{
+            let current = node
+            let hasKeyword = !keyword===undefined
+            let list = [hasKeyword?node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`):node[nodeLabel]]
+            if(!props.checkStrictly){
+                while(current.parent){
+                    list.unshift(hasKeyword?current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`):current.parent[nodeLabel])
+                    current = current.parent
+                }
+            }
+            return list.join('/')
+        }
+        
+        
+        const renderFn = () => {
+            
             //icon 展开图标
             const icon = (node:TreeNode)=>(
                 node[nodeChildren]?.length?
@@ -426,6 +501,8 @@ const Tree = defineComponent({
 
 
             //tree节点渲染
+            
+            
             const deepDom = (nodeList:Array<TreeNode>,lv:number) =>{
                 return (
                     nodeList.map((node:TreeNode)=>{
@@ -433,7 +510,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         const label= node[nodeLabel]
                         return (
-                            <div class={nodeClass(node)} >
+                            <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])}>
                                 <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
                                     {icon(node)}
                                     {checkbox(node)}
@@ -456,9 +533,10 @@ const Tree = defineComponent({
                 )
             }
 
+            
             //虚拟列表
             const virtualList = ():VNode =>{
-                return <div {...containerProps} class="virtual-list-container" style="height: 100%">
+                return <div {...containerProps} class="virtual-list-container" style={{height:`${treeHeight}px`}}>
                     <div class={Array.from(classNames.value)} {...wrapperProps.value}>
                         {
                             list.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -491,22 +569,11 @@ const Tree = defineComponent({
                 </div>
             }
 
-            //搜索状态获取显示label
-            const searchLabel = (node:TreeNode,keyword:string)=>{
-                let current = node
-                let list = [node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`)]
-                if(!props.checkStrictly){
-                    while(current.parent){
-                        list.unshift(current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`))
-                        current = current.parent
-                    }
-                }
-                return list.join('/')
-            }
+           
 
             //search列表
             const searchList = ():VNode =>{
-                return <div {...searchContainer} class="virtual-list-container" style="height: 100%">
+                return <div {...searchContainer} style={{height:`${treeHeight}px`}}>
                     <div class={Array.from(classNames.value)} {...searchWrapper.value}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -538,15 +605,16 @@ const Tree = defineComponent({
                 </div>
             }
             return (
-                <div class="m-tree">
+                <div class="m-tree" ref="mTree">
                     {
-                        props.filterNodeMethod?searchList():props.virtual?virtualList():<div class={Array.from(classNames.value)}>{deepDom(source,0)}</div>
+                        props.filterNodeMethod?searchList():props.virtual?virtualList():deepDom(source,0)
                     }
                 </div>
             )
         }
         return {
-            renderFn
+            renderFn,
+            scrollToSelected
         }
     },
     render(){

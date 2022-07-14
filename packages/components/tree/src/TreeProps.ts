@@ -16,6 +16,11 @@ export type NodeProps = {
     class?:string,
     children?:string,
 }
+export type selectItem = {
+    id:string|number,
+    label:string
+}
+
 const treeProps = {
 
     // 树形数据
@@ -105,7 +110,15 @@ const treeProps = {
     // 父子关联状态下是否忽略禁用项计算
     ignoreDisabled:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
+    },
+    height:{
+        type:Number as PropType<number>,
+        default:308
+    },
+    modelValue:{
+        type:Array as PropType<selectIds[]>,
+        default:[]
     }
 
 } as const;
