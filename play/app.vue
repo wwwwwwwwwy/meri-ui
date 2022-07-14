@@ -33,7 +33,7 @@
 			:multiple="true"
 			:defaultExpandAll="false"
 			:indent="15"
-			:lastStage="false"
+			:lastStage="true"
 			:virtual="true"
 			:filter-node-method="input"
 			:checkStrictly="false"

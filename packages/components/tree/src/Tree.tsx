@@ -195,6 +195,12 @@ const Tree = defineComponent({
                         if(props.lastStage){
                             if(node[nodeChildren]?.length){
                                 node.open = !node.open
+                                if(node.open){
+                                    treeChangeField(node[nodeChildren],'visible',true,false,true)
+                                }else{
+                                    treeChangeField(node[nodeChildren],'visible',false,false,false)
+                                    treeChangeField(node[nodeChildren],'open',false,false,false)
+                                }
                             }
                         }
                     }
