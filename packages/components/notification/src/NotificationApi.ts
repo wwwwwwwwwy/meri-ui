@@ -16,7 +16,17 @@ const NotificationVMObj = {
     bottomLeft: '',
     bottomRight: ''
 }
-const open = (options: any) => {
+//获取id
+let seed = 0;
+const now = Date.now();
+const getUuid = () => {
+  const id = seed;
+  seed += 1;
+  return `rcNotification_${now}_${id}`;
+}
+const notification = (options: any) => {
+    //添加id
+    options.id = getUuid()
     //获取实例
     const container = document.querySelector(".m-notification-container--"+options.position);
     
@@ -24,8 +34,8 @@ const open = (options: any) => {
     const div = document.createElement('div');
 
     if (NotificationVMObj[options.position]) {
-       NotificationVMObj[options.position]?.component?.proxy?.add(options);
-        return;
+      NotificationVMObj[options.position]?.component?.proxy?.add(options);
+      return options;
     }
     //处理 appendTo
     let appendTo: HTMLElement | null = document.body
@@ -54,16 +64,9 @@ const open = (options: any) => {
         appendTo.appendChild(div.firstElementChild!);
     }
     NotificationVMObj[options.position]?.component?.proxy?.add(options);
-    return {
-        // instead of calling the onClose function directly, setting this value so that we can have the full lifecycle
-        // for out component, so that all closing steps will not be skipped.
-        close: () => {
-          
-          ;(
-            vm.component!.proxy as ComponentPublicInstance<{ visible: boolean }>
-          ).visible = false
-        },
-      }
+    // console.log(vm)
+    // return NotificationVMObj[options.position]?.component?.proxy
+    return options
 }
 // 全部销毁
 const destroyAll = (): void => {
@@ -73,30 +76,29 @@ const destroyAll = (): void => {
         }
     }
 }
-// 关闭单个
-const close = (): void => {
-  console.log('close 单个')
+//关闭指定的消息通知
+const close = (options: any) => {
+  NotificationVMObj[options?.position]?.component?.proxy?.remove(options?.id);
 }
 //footer 
 type FooterType = {
-    type: string;
-    text: string;
-    action?: () => void;
+    type: string;//按钮类型与按钮组件保持一致
+    text: string;//按钮的文本内容
+    action?: () => void;//按钮点击事件的回调
 };
 export interface Options {
-    position?: Flow;
-    title?: string | VNodeChild;
-    onClose?: () => void;
-    offset?: number;
-    duration?: number;
-    content?: string | VNodeChild;
-    icon?: string;
-    onClick?: () => void;
-    showClose?: boolean;
-    dangerouslyUseHTMLString?: boolean;
-    maxCount?: number;
-    footer?: Array<FooterType>;
-    appendTo: VNodeChild;
+    position?: Flow;//位置
+    title: string | VNodeChild;//标题
+    onClose?: () => void;//关闭回调
+    offset?: number;//距上或下的偏移量
+    duration?: number;//关闭前的时长，0不关闭
+    content: string | VNodeChild;//描述内容
+    customClass?: string,//自定义类名
+    onClick?: () => void;//点击消息通知的回调
+    showClose?: boolean;//是否展示
+    maxCount?: number;//单个类型最大展示数量
+    footer?: Array<FooterType>;//底部操作按钮
+    appendTo?: VNodeChild;//要插入的dom
 }
 // function close(): void {
 //   console.log('close----------------------------')
@@ -114,7 +116,7 @@ export interface NotificationInstance {
 
     destroyAll(): void;
 
-    close(): void;
+    close(vm: any): void;
 }
 
 const api: any = {
@@ -124,7 +126,7 @@ const api: any = {
 const iconTypes: IconType[] = ['success', 'info', 'warning', 'error'];
 iconTypes.forEach(type => {
     api[type] = (args: any) => {
-        open({
+        return notification({
             ...args,
             type,
         });

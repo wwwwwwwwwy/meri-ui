@@ -18,12 +18,18 @@
     <br/>
     <m-button @click="handleOpen('success','topRight',8000)">topRight</m-button>
     <m-button @click="handleOpen('clear','bottomRight',0)">destroyAll</m-button>
+    <m-button @click="close()">close</m-button>
+  </div>
+  <div class="box" ref="boxDom" id="box">
+    box-------
   </div>
 </template>
 
 <script lang="ts">
-import {defineComponent, ref,h} from "vue";
+import {defineComponent, ref,h, onMounted} from "vue";
 import notification from "../packages/components/notification";
+const boxDom = ref<HTMLElement|null>();
+const notifications = ref<any>();
 export default defineComponent({
   setup() {
     const handleOpen = (type: string,position: string,duration: number) => {
@@ -31,61 +37,65 @@ export default defineComponent({
         notification.destroyAll();
         return;
       }
-      notification[type]({
+      let notificationA = notification[type]({
         title: '标题',
-        // content: '2022.02.13所提交的启用策略申请已审批通过，所申请策略已流转到“已启用策略”中。',
         content: '<strong>This is <i>HTML</i> string</strong>',
         dangerouslyUseHTMLString: true,
         position: position,
+        customClass: 'customNotification',
         duration: duration,
+        // maxCount: 4,
+        // offset: 20,
         // showClose: false,
-        
+        // appendTo: document.getElementById('box'),
         footer: [
               {
                 type: 'default',
                 text: 'close',
                 action: () => {
-                  console.log(11111111111)
+                  console.log('close')
                 }
               },
               {
                 type: 'primary',
                 text: 'btn',
                 action: () => {
-                  console.log(222)
+                  console.log('btn')
                 }
               },
               {
                 type: 'link',
                 text: '查看详情',
                 action: () => {
-                  console.log('查看详情')
+                  console.log('查看详情1')
                 }
               },
-              // {
-              //   type: 'custom',
-              //   text: h('span', null, '查看详情'),
-              //   action: () => {
-              //     console.log('查看详情')
-              //   }
-              // },
               {
-                type: 'custom',
-                text: "<span style='color: red'>查看</span>",
-                action: () => {
-                  console.log('查看详情')
+                type: '',
+                text: "关闭",
+                action: (res: any) => {
+                  // console.log(res)
+                  res.close()
                 }
               }
         ],
-        // footer: 'str',
         onClick: function() {
-          console.log(111111)
+          console.log('点击')
+        },
+        onClose: function() {
+          console.log('关闭')
         }
       })
+      
+      notifications.value = notificationA;
+      
     }
-    
-    return {handleOpen};
+    const close = () => {
+      notification.close(notifications.value)
+    }
+    return {handleOpen,close};
   },
+  
 
 });
 </script>

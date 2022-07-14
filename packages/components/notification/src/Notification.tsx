@@ -20,6 +20,9 @@ import InfoIcon from "./icons/InfoIcon";
 import WarningIcon from "./icons/WarningIcon";
 import CloseIcon from "./icons/CloseIcon";
 import MButton from "../../button";
+
+import { IconHome } from 'meri-icon';
+
 let seed = 0;
 const now = Date.now();
 
@@ -98,7 +101,7 @@ export default defineComponent({
         if (!item.visible) return null;
             return (
                 <div 
-                    className="m-notification-wrapper" 
+                    className={"m-notification-wrapper " + item.customClass}
                     key={item.id} 
                     id={item.id}
                     onMouseenter={() => {mouseEnter(item)}}
@@ -107,6 +110,7 @@ export default defineComponent({
                     { ...styleAttr.value ? {"style":{...styleAttr.value}} : '' }
                     
                 >
+                    
                     <div className={"m-notification-main m-notification-main--"+ item.type} onClick={item.onClick}>
                         <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
                         <div v-show={item.showClose != false} className="m-notification__close" onClick={(e) => {
@@ -117,11 +121,7 @@ export default defineComponent({
                         </div>
                         <div className="m-notification__content">
                             <div className="m-notification__content__header">{item.id}</div>
-                            {
-                                item.dangerouslyUseHTMLString ? 
-                                <div className="m-notification__content__text" v-html={item.content}></div> :
-                                <div className="m-notification__content__text">{item.content}</div>
-                            }
+                            <div className="m-notification__content__text" v-html={item.content}></div> 
                             
                         </div>
                         <div className="m-notification__footer">
@@ -173,7 +173,6 @@ export default defineComponent({
             
             notices.value.push({
                 ...options,
-                id: getUuid(),
                 visible: true,
             });
             handletimer(notices.value[notices.value.length-1])
@@ -188,7 +187,19 @@ export default defineComponent({
             }
             
         }
-        // 关闭通知
+        //移出某个通知
+        const remove = (id: number) => {
+            let deleteIndex = -1;
+            for (let index = 0; index < notices.value.length; index++) {
+                const item = notices.value[index];
+                if( item.id === id ) {
+                    deleteIndex = index;
+                    break;
+                }
+            }
+            notices.value.splice(deleteIndex, 1)
+        }
+        // 关闭当前通知
         const close = (index: number) => {
             // console.log(index)
             notices.value.splice(index, 1)
@@ -222,6 +233,7 @@ export default defineComponent({
             notices,
             position,
             add,
+            remove,
             close,
             destroyAll,
             mouseEnter,
