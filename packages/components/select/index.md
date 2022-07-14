@@ -1,28 +1,30 @@
 ---
 index: 0
-text: 下拉框 Select
+text: 选择器  Select
 sidebarDepth: 2
 ---
 
-# 按钮 Select
+# 选择器 Select
 
-常用的操作按钮
+当选项较多时，使用下拉菜单展示并选择内容。
 
-## 演示
+## 基础用法
 
-### Type 类型
+适用广泛的基础单选 v-model 的值为当前被选中的 m-option 的 value 属性值
 
-<demo src="./test/select.vue" langue="vue"  title="默认下拉" desc="默认下拉">
-</demo>
+<ClientOnly>
+  <demo src="./test/select.vue" langue="vue"  title="默认下拉" desc="默认下拉">
+  </demo>
+</ClientOnly>
 
 ## API
 
 ### Attributes
 
-| 名称 | 类型   | 可选值                                   | 默认值  | 说明     |
-| :--- | :----- | :--------------------------------------- | :------ | :------- |
-| size | String | large / medium / small                   | medium  | 按钮大小 |
-| type | String | default / primary / error / link /  text | default | 按钮类型 |
+| 名称 | 类型   | 可选值                                  | 默认值  | 说明     |
+| :--- | :----- | :-------------------------------------- | :------ | :------- |
+| size | String | large / medium / small                  | medium  | 按钮大小 |
+| type | String | default / primary / error / link / text | default | 按钮类型 |
 
 ### Events
 

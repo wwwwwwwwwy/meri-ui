@@ -11,8 +11,7 @@ import {
 	nextTick,
 	provide,
 	reactive,
-	Fragment,
-	Component
+	Fragment
 } from 'vue'
 import {
 	templateRef,
@@ -22,23 +21,25 @@ import {
 	useElementHover,
 	useVirtualList
 } from '@vueuse/core'
-import { Flow, Item } from '../../utils/types'
-import Popup from '../../popup/src/Popup'
-import _, { divide, flow, escapeRegExp, isEqual, isEmpty } from 'lodash'
+import { Item, Size } from '../../utils/types'
+import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
 import iconClear from '../assets/clear.svg'
-import Tag from '../../tag/src/Tag'
-import Option from './Option'
 import { selectKey } from './token'
-import type { SelectContext } from './token'
+import type { SelectContext, ItemType } from './token'
+import { ButtonType } from '../../button/src/ButtonProps'
 
-type ItemType = Item & { html?: string }
+import Option from './Option'
+import Popup from '../../popup/src/Popup'
+import Tag from '../../tag/src/Tag'
+import Button from '../../button/src/Button'
 
 const Select = defineComponent({
 	components: {
 		Popup,
-		Option
+		Option,
+		Button
 	},
 	name: 'Select',
 	props: selectProps,
@@ -53,6 +54,8 @@ const Select = defineComponent({
 
 		// 当前显示的弹窗
 		const refPopup = templateRef<HTMLElement>('popup', null)
+
+		const refPopupContent = templateRef<HTMLElement>('content', null)
 
 		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
 
@@ -75,15 +78,18 @@ const Select = defineComponent({
 
 		const blur = () => {
 			selfOpen.value = false
+			if (props.autoClearSearch) {
+				searchVal.value = ''
+			}
 		}
 
 		const isActive = ref(false)
 		const { focused } = useFocus(refInput)
 		const isHovered = useElementHover(target)
 
-		const cachedOptions: Ref<Item[]> = ref([])
+		const cachedOptions: Ref<ItemType[]> = ref([])
 
-		const setCacheOptions = (el: Item) => {
+		const setCacheOptions = (el: ItemType) => {
 			const { id, name } = el
 			const isHas = cachedOptions.value.map(e => e.id).includes(id)
 			if (!isHas) {
@@ -117,48 +123,72 @@ const Select = defineComponent({
 		})
 
 		const getIsEmpty = computed(() => {
-			return getSearchOptions.value.length === 0
+			return isNil(props.isShowEmpty) ? getSearchOptions.value.length === 0 : props.isShowEmpty
 		})
 
-		const selectItems: Ref<Item[]> = ref([])
+		const getPlaceholder = computed(() => {
+			if (props.placeholder) return props.placeholder
+			return props.searchable ? '搜索或选择内容' : '请选择'
+		})
+
+		const selectItems: Ref<ItemType[]> = ref([])
+
+		const cacheSelectItems: Ref<ItemType[]> = ref([])
+
+		const getSelectItems = computed(() => {
+			return props.hasConfirm ? cacheSelectItems.value : selectItems.value
+		})
 
 		const getSelectNames = computed(() => {
-			return props.multiple ? selectItems.value.map(el => el.name) : selectItems.value[0]?.name || ''
+			const names = getSelectItems.value.map(el => el.showName || el.name)
+			return props.multiple ? names : names[0] || ''
 		})
 
 		const getSelectIds = computed(() => {
 			return props.multiple ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
 		})
 
-		const getSize = computed(() => {
-			let size = 208
-			switch (props.size) {
+		const countSize = (size: string | number): number => {
+			let width = 208
+			switch (size) {
 				case 'small':
-					size = 96
+					width = 185
 					break
 				case 'medium':
-					size = 240
+					width = 240
 					break
 				case 'large':
-					size = 408
+					width = 408
 					break
 				default:
-					size = props.size
+					width = typeof size === 'number' ? size : 208
 					break
 			}
-			return size
-		})
+			return width
+		}
 
-		const getTriggerSize = computed(() => {
-			return props.mode === 'tags' ? { minWidth: `${getSize.value}px` } : { width: `${getSize.value}px` }
+		const getSize = computed(() => {
+			return countSize(props.size)
 		})
 
 		const getMenuSize = computed(() => {
-			return { width: `${getSize.value}px` }
+			return countSize(props.menuSize || props.size)
+		})
+
+		const getTriggerSizeProp = computed(() => {
+			return props.mode === 'tags' || props.size === 'auto'
+				? { minWidth: `${getSize.value}px` }
+				: { width: `${getSize.value}px` }
+		})
+
+		const getMenuSizeProp = computed(() => {
+			return props.menuSize === 'auto'
+				? { minWidth: `${getMenuSize.value}px` }
+				: { width: `${getMenuSize.value}px` }
 		})
 
 		watchEffect(() => {
-			emit('update:modelValue', getSelectIds)
+			emit('update:modelValue', getSelectIds.value)
 		})
 
 		watch(
@@ -175,7 +205,11 @@ const Select = defineComponent({
 		)
 
 		const isShowValue = computed(() => {
-			return selectItems.value && selectItems.value.length > 0
+			return getSelectItems.value && getSelectItems.value.length > 0
+		})
+
+		const getIsShowClear = computed(() => {
+			return isShowValue.value && props.clearable && isHovered.value
 		})
 
 		const getTagText = (text: string): string => {
@@ -188,6 +222,16 @@ const Select = defineComponent({
 			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
 		})
 
+		const handleConfirm = () => {
+			cacheSelectItems.value = [...selectItems.value]
+			blur()
+		}
+
+		const handleCancel = () => {
+			selectItems.value = [...cacheSelectItems.value]
+			blur()
+		}
+
 		const handleClickTrigger = (event: Event) => {
 			if (props.disabled) {
 				event.preventDefault()
@@ -198,7 +242,7 @@ const Select = defineComponent({
 			selfOpen.value = !selfOpen.value
 		}
 
-		const handleClickItem = (event: MouseEvent, el: Item): void => {
+		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
 			focused.value = true
 			if (el.disabled) {
 				event.stopPropagation()
@@ -206,8 +250,7 @@ const Select = defineComponent({
 			}
 			if (!props.multiple) {
 				selectItems.value = [el]
-				selfOpen.value = false
-				searchVal.value = ''
+				blur()
 				emit('change', getSelectIds.value)
 				return
 			}
@@ -224,6 +267,7 @@ const Select = defineComponent({
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
 			selectItems.value = []
+			cacheSelectItems.value = []
 			emit('clear')
 		}
 
@@ -233,7 +277,7 @@ const Select = defineComponent({
 			emit('remove', item)
 		}
 
-		const handleCheckBoxClick = (event: MouseEvent, el: Item) => {
+		const handleCheckBoxClick = (event: MouseEvent, el: ItemType) => {
 			event.stopPropagation()
 			handleClickItem(event, el)
 		}
@@ -241,8 +285,7 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				selfOpen.value = false
-				isActive.value = false
+				blur()
 			},
 			{ ignore: [refPopup] }
 		)
@@ -271,9 +314,9 @@ const Select = defineComponent({
 					scrollTo(index as number)
 					return
 				}
-				const el = refsOptions.value.at(index as number)
-				const top = el?.$el.offsetTop || 0
-				refPopup.value.scrollTop = top
+				const el = refPopup.value.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
+				const top = el?.offsetTop || 0
+				refPopupContent.value.scrollTop = top
 			})
 		}
 		// 依赖注入
@@ -286,14 +329,10 @@ const Select = defineComponent({
 				optionsArray,
 				handleClickItem,
 				handleCheckBoxClick,
-				setCacheOptions
+				setCacheOptions,
+				getSearchOptions
 			}) as unknown as SelectContext
 		)
-
-		expose({
-			blur,
-			focus
-		})
 
 		const selectRender = () => {
 			// 获取按钮是Icon 合适对应得Select
@@ -340,7 +379,8 @@ const Select = defineComponent({
 					case 'multiple':
 						return (
 							<span class="inner-select-tags">
-								已选择<span class="m-select-num">{selectItems.value.length}</span>项
+								已选择
+								<span class="m-select-num">{getSelectItems.value.length}</span>项
 							</span>
 						)
 					default:
@@ -349,7 +389,7 @@ const Select = defineComponent({
 			}
 			// 输入框
 			const input = (
-				<div class="inner-select" style={getTriggerSize.value} size={props.size} active={isActive.value}>
+				<div class="inner-select" style={getTriggerSizeProp.value} size={props.size} active={isActive.value}>
 					{slots.prefix ? <span class="inner-select-prefix">{slots.prefix?.()}</span> : null}
 					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
 					{props.searchable ? (
@@ -359,13 +399,13 @@ const Select = defineComponent({
 							value={searchVal.value || undefined}
 							class="inner-select-input"
 							active={isActive.value}
-							placeholder={isShowValue.value ? '' : props.placeholder}
+							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
 							oninput={onSearchChange}
 						/>
 					) : (
 						<span v-show={!isShowValue.value} class="placeholder">
-							{props.placeholder}
+							{getPlaceholder.value}
 						</span>
 					)}
 				</div>
@@ -392,9 +432,11 @@ const Select = defineComponent({
 							return (
 								<Option
 									ref={refsOptions.value.set}
+									notRequiredFilter
 									key={item.index}
 									value={item.data.id}
 									label={item.data.name}
+									html={item.data.html}
 									disabled={item.data.disabled || false}
 								></Option>
 							)
@@ -402,49 +444,76 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				getSearchOptions.value.map((el: ItemType) => (
-					<Option
-						ref={refsOptions.value.set}
-						value={el.id}
-						label={el.name}
-						disabled={el.disabled || false}
-					></Option>
-				))
+				<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+					{getSearchOptions.value.map((el: ItemType) => (
+						<Option
+							ref={refsOptions.value.set}
+							notRequiredFilter
+							value={el.id}
+							label={el.name}
+							html={el.html}
+							disabled={el.disabled || false}
+						></Option>
+					))}
+				</section>
 			)
+
+			// footer
+			const footer = props.hasConfirm ? (
+				<section v-show={!getIsEmpty.value} class="m-select-menu-footer">
+					<Button
+						type={ButtonType.default}
+						size={Size.small}
+						style="margin-right:16px"
+						onClick={handleCancel}
+					>
+						取消
+					</Button>
+					<Button type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
+						确定
+					</Button>
+				</section>
+			) : null
+			// window
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
-						{
+						{selfOpen.value ? (
 							<div
 								ref="popup"
-								v-show={selfOpen.value}
 								class="m-select-menu"
 								size={props.size}
 								virtual={props.virtual}
-								style={{ ...windowStyle, ...getMenuSize.value }}
+								style={{ ...windowStyle, ...getMenuSizeProp.value }}
 							>
 								{slots.panelHeader?.()}
-								{slots.default?.() || option}
-								{slots.panelFooter?.()}
+								{slots.default ? (
+									<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+										{slots.default?.()}
+									</section>
+								) : (
+									option
+								)}
 								{getIsEmpty.value
 									? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
 									: null}
+								{slots.panelFooter?.() || footer}
 							</div>
-						}
+						) : null}
 					</Transition>
 				</Teleport>
 			)
 
 			// 弹窗的内容
 			return (
-				<div {...selectProps} ref="target">
+				<div ref="target" {...selectProps}>
 					{slots.trigger?.() || input}
-					{isShowValue.value && props.clearable && isHovered.value ? clearIcon : icon}
+					{getIsShowClear.value ? clearIcon : icon}
 					{window}
 				</div>
 			)
 		}
-		return { blur, focus, selectRender }
+		return { blur, focus, selectRender, selfOpen, optionsArray }
 	},
 	render() {
 		return this.selectRender()

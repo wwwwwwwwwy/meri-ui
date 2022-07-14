@@ -29,8 +29,17 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	autoClearSearch: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
 	// 是否多选
 	multiple: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	// 当多选时, 是否需要确定取消按钮
+	hasConfirm: {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
@@ -47,12 +56,17 @@ export const selectProps = {
 	// placeholder
 	placeholder: {
 		type: String as PropType<string>,
-		default: '请选择'
+		default: ''
 	},
 	// 尺寸选择
 	size: {
-		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large'>,
+		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 'medium'
+	},
+	// 尺寸选择
+	menuSize: {
+		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
+		default: 0
 	},
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {
@@ -73,6 +87,10 @@ export const selectProps = {
 	virtual: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	isShowEmpty: {
+		type: Boolean as PropType<boolean | undefined>,
+		default: undefined
 	}
 } as const
 

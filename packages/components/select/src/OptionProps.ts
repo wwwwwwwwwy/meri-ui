@@ -2,6 +2,10 @@ import { PropType } from 'vue'
 
 // 属性
 export const optionProps = {
+	notRequiredFilter: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 	value: {
 		type: [String] as PropType<string>,
 		default: ''
