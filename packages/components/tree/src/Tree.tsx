@@ -1,7 +1,7 @@
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList  } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive, ComponentPublicInstance} from 'vue';
+import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive, ComponentPublicInstance,createApp, getCurrentInstance} from 'vue';
 import { MIcon } from "../../components";
-import treeProps, {TreeNode} from "./TreeProps"
+import treeProps, {selectIds, TreeNode} from "./TreeProps"
 import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
@@ -25,7 +25,6 @@ const Tree = defineComponent({
         if(props.props.class){
             nodeClassNames.value.add(props.props.class)
         }
-
         //当前高亮节点
         const currentNode:TreeNode = ref(null)
 
@@ -52,19 +51,17 @@ const Tree = defineComponent({
         })
         watch(()=>props.modelValue,(newVal,oldVal)=>{
             if(!isEqual(newVal,oldVal)){
-                // let tempIds = []
-                // nodeList.forEach((node:TreeNode)=>{
-                //     node.checked='uncheck'
-                //     if(!props.checkStrictly && node[nodeChildren]?.length){
-                //         treeChangeField(node[nodeChildren],'checked','uncheck')
-                //     }
-                // })
-                let tempIds = []
+                let tempIds:selectIds[] = []
+                nodeList.forEach((node:TreeNode)=>{
+                    node.checked='uncheck'
+                })
                 props.modelValue.forEach((id)=>{
+                    if(tempIds.includes(id))return
                     let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
-                    if(target){
-                        target.checked = 'checked'
-                    }
+                    target.checked = 'checked'
+                    // if(target){
+                    //     tempIds =  [...tempIds,...treeChangeField([target],'checked','checked')]
+                    // }
                 })
                 if(!props.checkStrictly){
                     updateTree()
@@ -73,17 +70,22 @@ const Tree = defineComponent({
                 emitChange()
             }
         })
+
+
         //是否全部展开树,lazy时不可用
         const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,ignoreDisabled:boolean = false,once:boolean=false) =>{
-            list.forEach((node)=>{
+            let ids:selectIds[] = []
+            list.map((node)=>{
                 //忽略禁用项
+                ids.push(node[props.nodeKey])
                 if(!(node.disabled && ignoreDisabled)){
                     node[field] = value
                 }
                 if(!once && node[nodeChildren] && node[nodeChildren].length){
-                    treeChangeField(node[nodeChildren],field,value,ignoreDisabled)
+                    ids = [...ids,...treeChangeField(node[nodeChildren],field,value,ignoreDisabled)] 
                 }
             })
+            return ids
         }
 
         //判断当前节点下可选项是否全部选中
