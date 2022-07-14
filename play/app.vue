@@ -20,14 +20,14 @@
 
 
   <m-button @click="createLoadingApi()">加载</m-button>
-  <div class="test" style=" margin: 0 auto; width: 500px;height: 500px;background-color: red;border: 1px solid red;position: relative"></div>
+  <div class="test" style=" margin: 0 auto; width: 500px;height: 500px;background-color: red;border: 1px solid red;"></div>
 
 </template>
 
 <script lang="ts">
 import {defineComponent, ref, h, nextTick} from "vue";
 import notification from "../packages/components/notification";
-import loading, {LoadingReturn} from "../packages/components/loading/src/LoadingApi";
+import loading, {} from "../packages/components/loading/src/service";
 
 export default defineComponent({
   setup() {
@@ -92,19 +92,15 @@ export default defineComponent({
 
     const createLoadingApi = () => {
 
-      const l: LoadingReturn = loading({
+      const l = loading({
         target: ".test",
         fullscreen: false,
-        progressStrip: false,
+        // progressBar: true,
         lock: true,
-        reload:()=>{
-          console.log(11);
-        }
-        // time:10
       });
 
       setTimeout(() => {
-        // l.close()
+        // l.destroy()
       }, 5000)
 
     };

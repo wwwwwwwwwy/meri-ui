@@ -10,6 +10,7 @@ import plane from "../image/plane.gif";
 import _ from "lodash";
 import illustration from '../../illustration'
 import button from "../../button";
+
 const loadingProps = {
     target: {
         type: String,
@@ -20,7 +21,7 @@ const loadingProps = {
         default: false
     },
     // 是否显示进度条
-    progressStrip: {
+    progressBar: {
         type: Boolean,
         default: false
     },
@@ -52,128 +53,81 @@ export default defineComponent({
         illustration,
         "m-button": button
     },
-    render() {
-        const {style, state, progress, $props: {target, fullscreen, progressStrip, customClass, reload}} = this;
+    setup(props, {slots, attrs, expose}) {
 
+        // 1 加载  0 加载失败
+        const state = ref(1);
 
-        //加载中的node
-        const ongoingNode = <div>
-            <img class="m-loading-plane" src={plane} alt="加载中"/>
-            {progressStrip ? <div class="m-loading-bar"></div> : null}
-        </div>
+        // 加载超时时间
+        let durationInterval = null;
 
-        // 加载失败时的 slot
-        const reloadSlots = {
-            footer: () =>
-                <m-button
-                    size="small"
-                    onClick={reload}
-                    type="primary">重新加载
-                </m-button>
-        };
-        // 加载失败时的提示
-        const failNode =
-            <illustration
-                v-slots={reloadSlots}
-                type="pageLoadFailure"
-                size="small"
-                title="页面加载失败">
-            </illustration>
-
-        return (
-            <Teleport to={target}>
-                <div class={["m-loading-mask", fullscreen ? "is-fullscreen" : null, customClass]}
-                     style={{...style, ...{"--m-progress-w": `${progress}%`}}}>
-                    <div class="m-loading-spinner">
-                        {state === "fail" ? failNode : ongoingNode}
-                    </div>
-                </div>
-            </Teleport>
-        );
-
-    },
-    setup(props, {slots, attrs, emit}) {
-
-        let limitSetInterval: any = null;  // 限制定时器
-        let progressSetInterval: any = null;  // 进度条定时器
-        let time: number = 0;  // 当前秒数
-        const state = ref("ongoing");  // 当前状态 ongoing 加载中  fail 加载失败
-        const progress = ref(0);  // 页面显示的进度
-        let randomProgress: number = 0;  // 指定进度
-
-
-        //加载
-        function loading(type: string, num: number, callback?: () => void) {
-
-            //  禁止滚动
-            if (props.lock) document.body.style.overflow = 'hidden';
-
-            // 如果加载成功清楚之前的定时器
-            if (type === 'success') {
-                clearInterval(limitSetInterval);
-                clearInterval(progressSetInterval);
-
-                //   没有进度条直接 callback
-                if (!props.progressStrip) {
-                    callback?.();
-                    if (props.lock) document.body.style.overflow = 'auto';
-                }
-            }
-
-            //显示进度条的情况
-            if (props.progressStrip) {
-                randomProgress = num;
-
-                const seed = type === "random" ? randomProgress : _.random(10, 20); //  秒
-                //  进度条定时器
-                progressSetInterval = setInterval(() => {
-                    progress.value++;
-
-                    if (progress.value >= randomProgress) {
-                        clearInterval(progressSetInterval); // 清除定时器
-                        callback?.();
-                    }
-
-                    //滚动条加载完成
-                    if (progress.value === 100) {
-                        if (props.lock) document.body.style.overflow = 'auto';
-                    }
-
-                }, seed);
-            }
-        }
-
-        // 加载失败 超时
-        function timeout() {
-            limitSetInterval = setInterval(() => {
-                time++;
-                // 如果秒数大于等于10，则清除定时器，加载失败
-                if (time === props.time) {
-                    clearInterval(limitSetInterval); // 清除定时器
-                    clearInterval(progressSetInterval); // 清除定时器
-                    state.value = "fail"; // 设置加载失败
-                }
-            }, 1000);
-        }
-
-        //  获取index
-        const {nextZIndex} = useZIndex();
+        //进度条
+        const progress = ref(0);
 
         // 样式
-        const style = {
-            zIndex: nextZIndex(),
+        const style = ref({
+            zIndex: useZIndex().nextZIndex(), //  获取index
             background: "rgba(255, 255, 255, 1)",
-        };
+            "--progress-bar": "0%",
+        });
 
-        //初始化
-        loading("random", _.random(5, 80));
-        timeout();
+        /**
+         *  设置状态
+         * @param value
+         */
+        function setState(value: number) {
+            state.value = value;
+        }
 
-        return {
-            style,
-            state,
-            progress,
-            loading
+        /**
+         * 设置进度
+         * @param value
+         */
+        function setProgress(value: number) {
+            style.value["--progress-bar"] = `${value}%`;
+        }
+
+        expose({
+            setState,
+            setProgress
+        })
+
+        return () => {
+
+            // 加载中的node
+            const loadNode = (
+                <img class="m-loading-plane" src={plane} alt="加载中"/>
+            );
+
+            // 加载失败时的提示
+            const failNode = (
+                <illustration
+                    v-slots={{
+                        footer: () =>
+                            <m-button
+                                size="small"
+                                onClick={props.reload}
+                                type="primary">重新加载
+                            </m-button>
+                    }}
+                    type="pageLoadFailure"
+                    size="small"
+                    title="页面加载失败">
+                </illustration>
+            );
+
+
+            return (
+                <div class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null]}
+                     style={style.value}>
+                    <div class="m-loading-spinner">
+                        {state.value === 1 ? loadNode : failNode}
+                        {state.value === 1 && props.progressBar ? <div class="m-loading-bar"></div> : null}
+                    </div>
+                </div>
+            )
         }
     }
 })
+
+
