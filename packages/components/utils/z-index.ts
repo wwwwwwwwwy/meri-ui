@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-11 10:18:52
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 10:05:34
+ * @LastEditTime: 2022-07-15 10:06:39
  */
 import { computed, ref } from "vue";
 const zIndex = ref(0);
@@ -29,8 +29,4 @@ export const useZIndex = () => {
     currentZIndex,
     nextZIndex,
   };
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> 01693786d075b7962dac10ca5a5644d91d7fedc6
