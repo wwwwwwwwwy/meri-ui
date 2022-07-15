@@ -23,16 +23,6 @@ import MButton from "../../button";
 
 import { IconHome } from 'meri-icon';
 
-let seed = 0;
-const now = Date.now();
-
-function getUuid() {
-    const id = seed;
-    seed += 1;
-    return `rcNotification_${now}_${id}`;
-}
-
-
 const iconRenderMap = {
     info: () => <InfoIcon />,
     success: () => <SuccessIcon/>,
@@ -121,7 +111,7 @@ export default defineComponent({
                             <div className="m-notification__content__header">{item.title}</div>
                             {
                                 item.dangerouslyUseHTMLString ?
-                                <div className="m-notification__content__text" innerHtml={item.content}></div> 
+                                <div className="m-notification__content__text" v-html={item.content}></div> 
                                 :
                                 <div className="m-notification__content__text">{item.content}</div> 
                             }

@@ -14,11 +14,11 @@ export default defineComponent({
         const notification:any = ref();
         const dataList:object[] = [
             {
-                title: "Duration",
+                title: "Default",
                 content: "策略内容已成功刷新，请查收"
             },
             {
-                title: "Top Right",
+                title: "Duration 0",
                 position: "topRight",
                 dangerouslyUseHTMLString: true,
                 content: "<strong>This is <i>HTML</i> string</strong>",

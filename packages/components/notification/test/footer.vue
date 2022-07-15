@@ -10,7 +10,7 @@ export default defineComponent({
     setup() {
         const open = (item: any) => {
             Notification.info({
-                title: 'Offset',
+                title: 'Title',
                 content: "This is a success message",
                 duration: 0,
                 footer: [
