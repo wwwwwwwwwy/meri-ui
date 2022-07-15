@@ -2,24 +2,13 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-13 11:28:15
+ * @LastEditTime: 2022-07-15 10:57:24
  */
-import {
-  computed,
-  defineComponent,
-  onBeforeUnmount,
-  onMounted,
-  reactive,
-  toRefs,
-  nextTick,
-  ref,
-  h,
-} from "vue";
+import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from "vue";
 import props from "./props";
 import lodash from "lodash";
 export default defineComponent({
   name: "Anchor",
-  inheritAttrs: false,
   props,
   setup(props, { emit }) {
     const state: any = reactive({
@@ -40,29 +29,23 @@ export default defineComponent({
         scrollTo(data.id || data.label);
       }
       nextTick(() => {
-        const canScrollHeight =
-          state.scrollDom.scrollHeight - state.scrollDom.offsetHeight;
-        const dom = state.scrollDom.querySelector(
-          "#" + (data.id || data.label)
-        );
+        const canScrollHeight = state.scrollDom.scrollHeight - state.scrollDom.offsetHeight;
+        const dom = state.scrollDom.querySelector("#" + (data.id || data.label));
         if (!dom) return;
         if (dom.offsetTop <= canScrollHeight) {
           state.active = "#" + (data.id || data.label);
 
           if (props.showRail) {
-            const marker: any = document.querySelector(
-              `#${state.markerID}.m-anchor-marker`
-            );
+            const marker: any = document.querySelector(`#${state.markerID}.m-anchor-marker`);
 
-            marker.style.top =
-              $event.target.offsetTop + (props.size === "small" ? 5 : 8) + "px";
+            marker.style.top = $event.target.offsetTop + (props.size === "small" ? 5 : 8) + "px";
           }
         }
       });
     };
     const handlePageScroll = (e: any) => {
       e.stopPropagation();
-      setFixe(props.offset && state.offsetTop <= e.target.scrollTop);
+      setFixe(props.offset && state.offsetTop <= (e.target.scrollTop || e.target.scrollingElement.scrollTop));
       let currentID = getCurrentID(e);
       if (currentID) {
         if (state.active !== "#" + currentID) {
@@ -84,11 +67,8 @@ export default defineComponent({
           const activeDom: any = document.querySelector(activeDomCss);
 
           if (props.showRail) {
-            const marker: any = document.querySelector(
-              `#${state.markerID}.m-anchor-marker`
-            );
-            marker.style.top =
-              activeDom.offsetTop + (props.size === "small" ? 5 : 8) + "px";
+            const marker: any = document.querySelector(`#${state.markerID}.m-anchor-marker`);
+            marker.style.top = activeDom.offsetTop + (props.size === "small" ? 5 : 8) + "px";
           }
         });
       } else {
@@ -97,16 +77,19 @@ export default defineComponent({
     };
     const getCurrentID = (e: any) => {
       // 当前表单的的scrollTop
-      const scrollTop = e.target.scrollTop + props.bound;
+      let scrollTop;
+      if (e.target.scrollTop) {
+        scrollTop = e.target.scrollTop + props.bound;
+      } else {
+        scrollTop = e.target.scrollingElement.scrollTop + props.bound;
+      }
       const length = state.anchorIDs.length;
       let currentID;
       // 滚动距离只要大于或等于当前节点位置加上自身高度及显示下一个
       for (let i = 0; i < length; i++) {
         if (
           scrollTop === state.anchorIDs[i].offsetTop ||
-          (i < length - 1 &&
-            scrollTop > state.anchorIDs[i].offsetTop &&
-            scrollTop < state.anchorIDs[i + 1].offsetTop)
+          (i < length - 1 && scrollTop > state.anchorIDs[i].offsetTop && scrollTop < state.anchorIDs[i + 1].offsetTop)
         ) {
           currentID = state.anchorIDs[i].id;
           break;
@@ -138,23 +121,16 @@ export default defineComponent({
       }
     };
     // 增加防抖函数
-    const debouncedPageScrollHandler = lodash.debounce(
-      handlePageScroll,
-      props.duration
-    );
+    const debouncedPageScrollHandler = lodash.debounce(handlePageScroll, props.duration);
     onMounted(() => {
       state.offsetTop = MAnchor.value.offsetTop;
-      state.scrollDom = document.querySelector(props.target);
+      state.scrollDom = props.target ? document.querySelector(props.target) : document;
       props.sections.forEach((item: any) => {
-        const dom = state.scrollDom.querySelector(
-          "#" + (item.id || item.label)
-        );
+        const dom = state.scrollDom.querySelector("#" + (item.id || item.label));
         if (dom) state.anchorIDs.push(dom);
         if (item.children && item.children.length > 0) {
           item.children.forEach((val: { id: any; label: any }) => {
-            const domC = state.scrollDom.querySelector(
-              "#" + (val.id || val.label)
-            );
+            const domC = state.scrollDom.querySelector("#" + (val.id || val.label));
             if (domC) state.anchorIDs.push(domC);
           });
         }
@@ -172,9 +148,7 @@ export default defineComponent({
     });
     const isHashWebFun = computed(() => {
       return (node: { id: any; label: string }) => {
-        return state.isHashWeb
-          ? { "hash-href": linkHref.value(node) }
-          : { href: linkHref.value(node) };
+        return state.isHashWeb ? { "hash-href": linkHref.value(node) } : { href: linkHref.value(node) };
       };
     });
     const cssVarsRef = computed(() => {
@@ -199,22 +173,9 @@ export default defineComponent({
     };
   },
   render() {
-    let {
-      showBackground,
-      markerShow,
-      width,
-      fixeStyle,
-      markerID,
-      active,
-      showRail,
-      sections,
-      linkHref,
-      cssVars,
-    } = this as any;
-    const classes = [
-      "m-anchor",
-      showBackground && markerShow ? "showBackground" : "",
-    ];
+    let { showBackground, markerShow, width, fixeStyle, markerID, active, showRail, sections, linkHref, cssVars } =
+      this as any;
+    const classes = ["m-anchor", showBackground && markerShow ? "showBackground" : ""];
     const style = { width, ...fixeStyle, ...cssVars };
 
     const createNode = (node: any, index: number) => {
@@ -247,11 +208,7 @@ export default defineComponent({
         })}
         {showRail ? (
           <div class="m-anchor-line">
-            <div
-              class="m-anchor-marker"
-              style={{ display: markerShow ? "block" : "none" }}
-              id={markerID}
-            ></div>
+            <div class="m-anchor-marker" style={{ display: markerShow ? "block" : "none" }} id={markerID}></div>
           </div>
         ) : null}
       </div>
