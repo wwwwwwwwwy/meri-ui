@@ -18,54 +18,52 @@
     cursor: pointer;
     border-radius: var(--big-radius);
 
+    .m-button-span {
+        display: flex;
+        align-items: center;
+    }
 
     // 背景颜色
     &.bg-blue {
-        background: var(--blue-500);
+        background: var(--blue-600);
 
 
-        .g-hover( {
-                background: var(--blue-400);
-            }
-
+        .g-hover({
+            background: var(--blue-400);
+        }
         );
 
-        .g-active( {
-                background: var(--blue-600);
-            }
-
+        .g-active({
+            background: var(--blue-700);
+        }
         );
 
         .g-disabled-bg();
 
-        .g-loading( {
-                background: var(--blue-200);
-            }
-
+        .g-loading({
+            background: var(--blue-600);
+        }
         )
     }
 
     &.bg-red {
         background: var(--red-500);
 
-        .g-hover( {
-                background: var(--red-400);
-            }
-
+        .g-hover({
+            background: var(--red-400);
+        }
         );
 
-        .g-active( {
-                background: var(--red-600);
-            }
-
+        .g-active({
+            background: var(--red-600);
+        }
         );
 
         .g-disabled-bg();
 
-        .g-loading( {
-                background: var(--red-200);
-            }
-
+        .g-loading({
+            background: var(--red-500);
+        }
         )
     }
 
@@ -86,16 +84,14 @@
     &.font-gray {
         color: var(--gray-900);
 
-        .g-hover( {
-                color:var(--blue-400);
-            }
-
+        .g-hover({
+            color: var(--blue-400);
+        }
         );
 
-        .g-active( {
-                color:var(--blue-600);
-            }
-
+        .g-active({
+            color: var(--blue-600);
+        }
         );
 
         .g-disabled-text()
@@ -104,16 +100,14 @@
     &.font-blue {
         color: var(--blue-500);
 
-        .g-hover( {
-                color:var(--blue-400);
-            }
-
+        .g-hover({
+            color: var(--blue-500);
+        }
         );
 
-        .g-active( {
-                color:var(--blue-600);
-            }
-
+        .g-active({
+            color: var(--blue-600);
+        }
         );
 
         .g-disabled-text()
@@ -121,18 +115,16 @@
 
     // 边框颜色
     &.border-gray {
-        border-color: var(--gray-200);
+        border-color: var(--gray-400);
 
-        .g-hover( {
-                border-color:var(--blue-400);
-            }
-
+        .g-hover({
+            border-color: var(--blue-500);
+        }
         );
 
-        .g-active( {
-                border-color:var(--blue-600);
-            }
-
+        .g-active({
+            border-color: var(--blue-600);
+        }
         );
 
         .g-disabled-border();
@@ -141,17 +133,21 @@
     }
 
 
-
     .opacity-0 {
         opacity: 0;
     }
 
-    &.loading {
+    .display-none {
+        display: none;
+    }
+
+
+    &.loading  {
         cursor: not-allowed;
         pointer-events: none;
-
         .m-icon {
             position: absolute;
+            left: 50%;
             transform: translate(-50%);
         }
     }
@@ -184,4 +180,36 @@
         line-height: 28px;
         font-size: 14px;
     }
+
+    //    文字 和 单纯图标 hover 和 pressed 的背景颜色
+    &.text-icon-status {
+        padding: 7px 8px;
+        .g-hover({
+            background: var(--gray-200);
+        }
+        );
+
+        .g-active({
+            background: var(--gray-200);
+        }
+        );
+    }
+
+    &.icon-bg {
+        padding: 7px 8px;
+        background: var(--gray-100);
+        .g-disabled-bg();
+    }
+
+    &.disabled {
+        color: var(--gray-400);
+        cursor: not-allowed;
+        border-color: var(--gray-200) !important;
+
+        svg .fill_color{
+            fill: var(--gray-400) !important;
+        }
+
+    }
+
 }

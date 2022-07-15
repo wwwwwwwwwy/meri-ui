@@ -2,11 +2,11 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 20:12:39
+ * @LastEditTime: 2022-07-15 10:05:07
  */
 import { computed, defineComponent, Fragment, h, ref } from "vue";
-import Popover from "../../popover";
-import { PopoverType } from "../../popover/src/props";
+import Popover from "../popover";
+import { PopoverType } from "../popover/src/props";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
 import DropdownMenu from "./DropdownMenu";
 import props from "./props";
