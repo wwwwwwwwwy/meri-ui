@@ -1,6 +1,6 @@
-import { PropType } from "vue";
-import { Flow } from "../../utils/types";
-import { Disabled, Item } from "../../utils/types";
+import {PropType} from "vue";
+import {Flow} from "../../utils/types";
+import {Disabled, Item} from "../../utils/types";
 
 
 // 下拉框的属性
@@ -40,6 +40,7 @@ export const selectProps = {
     // placeholder
     placeholder: {
         type: String as PropType<string>,
+        default: "请选择"
     },
     // 可搜索
     showSearch: {
@@ -61,7 +62,7 @@ export const selectProps = {
         type: Array as PropType<Item[]>,
         default: []
     },
-    // 是否默认展开下拉菜单	
+    // 是否默认展开下拉菜单
     defaultOpen: {
         type: Boolean as PropType<boolean>,
     },

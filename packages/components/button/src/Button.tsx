@@ -1,25 +1,15 @@
-/*
- * @Author: wangyongcun
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-19 14:40:20
- * @Description: 头像组件
- */
-import { defineComponent, h } from 'vue';
-import { ButtonType } from "./ButtonProps"
-import MIcon from "../../icon/index";
-
+import { defineComponent, h } from 'vue'
+import {ButtonType} from "./ButtonProps";
 import buttonProps from "./ButtonProps"
-
+import MIcon from "../../icon/index";
+import * as components from "meri-icon";
+import "meri-icon/lib/style.css"
 const Button = defineComponent({
-    name: "Button",
+    name: 'Button',
     props: buttonProps,
     emits: ['click'],
-    setup(props, { slots, attrs, emit }) {
-
-
-        return () => {
-
+    setup(props,{slots,attrs,emit}){
+        return ()=>{
             const onClick = (event: Event) => {
                 if (props.disabled) {
                     event.preventDefault();
@@ -30,39 +20,59 @@ const Button = defineComponent({
 
             // 获取按钮是Icon 合适对应得Button
             const classNames = ['m-button'];
+            let iconClass:any = [];
             // 添加大小
-            classNames.push(props.size)
-            if (props.disabled) {
-                classNames.push("disabled")
+            classNames.push(props.size);
+            classNames.push(props.type);
+            //主要按钮
+            if (props.type == ButtonType.primary) {
+                classNames.push("bg-blue");
+                classNames.push("font-white");
+                classNames.push("padding");
             }
-
-            // 普通按钮
-            // 添加背景演示
-            if (props.type === ButtonType.primary) {
-                classNames.push("bg-blue")
-                classNames.push("font-white")
-                classNames.push("padding")
+            // 默认按钮
+            if (props.type == ButtonType.default) {
+                classNames.push("bg-white");
+                classNames.push("border-gray");
+                classNames.push("font-gray");
+                classNames.push("padding");
             }
-            if (props.type === ButtonType.default) {
-                classNames.push("bg-white")
-                classNames.push("font-gray")
-                classNames.push("border-gray")
-                classNames.push("padding")
+            // 警示按钮
+            if (props.type == ButtonType.danger) {
+                classNames.push("bg-red");
+                classNames.push("font-white");
+                classNames.push("padding");
             }
-            if (props.type === ButtonType.error) {
-                classNames.push("bg-red")
-                classNames.push("font-white")
-                classNames.push("padding")
+            // 文字按钮
+            if (props.type == ButtonType.text) {
+                // classNames.push("font-gray");
+                classNames.push("text-icon-status");
+                classNames.push("padding");
             }
-            if (props.type === ButtonType.link) {
-                classNames.push("font-blue")
+            // 链接按钮
+            if (props.type == ButtonType.link) {
+                classNames.push("font-blue");
+                classNames.push("text-icon-status");
+                classNames.push("padding");
             }
-            if (props.type === ButtonType.text) {
-                classNames.push("font-gray")
+            // 图标按钮
+            if (props.type == ButtonType.icon) {
+                classNames.push("text-icon-status");
+                iconClass.push("display-none");
+                if(props.iconBg){
+                    classNames.push("icon-bg");
+                }
             }
-
+            //加载
             if (props.loading === true) {
-                classNames.push("loading")
+                classNames.push("loading");
+            }
+            //禁用
+            if (props.disabled) {
+                classNames.push("disabled");
+                classNames.push("border-white");
+                classNames.splice(classNames.indexOf('text-icon-status'),1)
+
             }
 
             const buttonProps = {
@@ -70,12 +80,21 @@ const Button = defineComponent({
                 onClick,
                 class: classNames,
             };
- 
-            const loading = props.loading ? <MIcon size={props.size} type="IconLoad" rotate={true} /> : null;
+            const iconSizeEum = {
+                large : 19,
+                medium : 16,
+                small: 12
+            }
+            let iconSize = props.iconSize?props.iconSize:iconSizeEum[props.size];
+            const loadingIcon =  components['IconMeriActionAdd']
+            const CurrenIcon = components[attrs.icon];
+
+            const loading = props.loading ?  <loadingIcon class='m-icon'  size={iconSize}></loadingIcon>: null;
+            const icon = props.type=='icon' && attrs.icon ?  <CurrenIcon size={iconSize} ></CurrenIcon> : null;
             const textClass = props.loading ? ["opacity-0"] : [];
             return (
                 <button  {...buttonProps}>
-                    {loading}<span class={textClass}>{slots.default?.()}</span>
+                    {loading} {icon}<span class={[textClass,iconClass,'m-button-span']}>{slots.default?.()}</span>
                 </button>
             )
         }

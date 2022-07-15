@@ -1,0 +1,249 @@
+/**
+ * @Description:  notification 组件
+ * @author: Xiao'Hong
+ * @date: 2022/6/15
+ * @fileName: notification
+ */
+
+import {
+    defineComponent,
+    h,
+    reactive,
+    TransitionGroup,
+    ref,
+    onMounted,
+    handleError
+} from 'vue';
+import SuccessIcon from "./icons/SuccessIcon";
+import ErrorIcon from "./icons/ErrorIcon";
+import InfoIcon from "./icons/InfoIcon";
+import WarningIcon from "./icons/WarningIcon";
+import CloseIcon from "./icons/CloseIcon";
+import MButton from "../../button";
+
+import { IconHome } from 'meri-icon';
+
+const iconRenderMap = {
+    info: () => <InfoIcon />,
+    success: () => <SuccessIcon/>,
+    warning: () => <WarningIcon />,
+    error: () => <ErrorIcon />,
+    // default: () => null
+}
+interface StyleAttr {
+    top?: string,
+    bottom?: string,
+    left?: string,
+    right?: string,
+    position: string,
+    marginTop?: string,
+    marginBottom?: string,
+}
+export type IconType = 'success' | 'info' | 'error' | 'warning';
+
+export default defineComponent({
+    name: "Notification",
+    inheritAttrs: false,
+    components: {},
+    render() {
+        const {position, notices, close, mouseEnter, mouseLeave, addEvent,showhtml} = this;
+        let Vm = notices.map((item: any, index: number) => {
+        const styleAttr = ref<StyleAttr>();
+        if( item.offset ) {
+            
+            if( item.position.endsWith('Right') ) {
+                styleAttr.value = {
+                    top: item.offset+'px',
+                    position: "fixed",
+                    right: '0px',
+                    marginTop: "0px"
+                }
+            }else if( item.position.endsWith('Left') ) {
+                styleAttr.value = {
+                    top: item.offset+'px',
+                    position: "fixed",
+                    left: '0px',
+                    marginTop: "0px"
+                }
+            }
+        }
+        if (!item.visible) return null;
+            let mainClasName = "m-notification-main";
+            let contentClasName = "m-notification__content";
+            if( item.type ) {
+                mainClasName += ' m-notification-main--'+item.type
+            }else {
+                contentClasName += " m-notification__custom"
+            }
+            return (
+                <div 
+                    className={"m-notification-wrapper " + item.customClass}
+                    key={item.id} 
+                    id={item.id}
+                    onMouseenter={() => {mouseEnter(item)}}
+                    onMouseleave={() => {mouseLeave(item)}}
+                    before-Leave={item.oClose}
+                    { ...styleAttr.value ? {"style":{...styleAttr.value}} : '' }
+                    
+                >
+                    
+                    <div className={mainClasName} onClick={item.onClick}>
+                        {
+                            item.type ?
+                            <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
+                            :
+                            ''
+                        }
+                        
+                        {
+                            item.showClose != false ? 
+                            <div className="m-notification__close" onClick={(e) => {
+                                close(index);
+                                item.onClose && item.onClose(e, index);
+                            }}>
+                                <CloseIcon/>
+                            </div>
+                            :
+                            ''
+                        }
+                        
+                        <div className={contentClasName}>
+                            <div className="m-notification__content__header">{item.title}</div>
+                            {
+                                item.dangerouslyUseHTMLString ?
+                                <div className="m-notification__content__text" v-html={item.content}></div> 
+                                :
+                                <div className="m-notification__content__text">{item.content}</div> 
+                            }
+                            
+                        </div>
+                        <div v-show={item.footer} className="m-notification__footer">
+                            {   
+                              item.footer?.map((itemFooter: any) => {
+                                        return <div onClick={addEvent.bind(this,itemFooter,index,item)} className="m-notification__footer__item">
+                                            <MButton 
+                                            type={itemFooter.type ? itemFooter.type : 'link'} 
+                                            size={itemFooter.size ? itemFooter.size : 'small'}>
+                                                {itemFooter.text}
+                                            </MButton>
+                                        </div>
+                                }) 
+                                
+                            }
+                        </div>
+                    </div>
+                </div>
+            )
+        })
+
+        return (
+            <div className={"m-notification-container  m-notification-container--" + position}>
+                <TransitionGroup 
+                name="m-notification-fade">
+                    {{
+                        default: () => Vm
+                    }}
+                </TransitionGroup>
+            </div>
+        )
+    },
+    emits: ['click'],
+    setup() {
+        let notices: any = ref([]); // 存放所有的通知
+        let maxCount = 4; // 最大通知数量
+        let position = ref(null); // 通知的位置
+        let duration = ref<number>(5000);//通知时长
+        let timer:any = ref(null);
+        // 添加通知
+        const add = (options: any) => {
+            position.value = options.position || 'topRight';
+            if( !options.duration && options.duration != 0 ) {
+                options.duration = duration.value;
+            }
+            // 限制最多三个
+            if( options.maxCount ) {
+                maxCount = options.maxCount
+            }
+            if (notices.value.length > maxCount-1) {
+                notices.value.shift();
+            }
+            
+            notices.value.push({
+                ...options,
+                visible: true,
+            });
+            handletimer(notices.value[notices.value.length-1])
+        }
+        const handletimer = (item: any) => {
+            // console.log(item.duration)
+            if( item.duration > 0 ) {
+                timer.value = setTimeout(() => {
+                    item.visible = false;
+                    timer.value = null;
+                }, item.duration);
+            }
+            
+        }
+        //移出某个通知
+        const remove = (id: number) => {
+            let deleteIndex = -1;
+            for (let index = 0; index < notices.value.length; index++) {
+                const item = notices.value[index];
+                if( item.id === id ) {
+                    deleteIndex = index;
+                    break;
+                }
+            }
+            notices.value.splice(deleteIndex, 1)
+        }
+        // 关闭当前通知
+        const close = (index: number) => {
+            // console.log(index)
+            notices.value.splice(index, 1)
+        }
+
+        // 清空通知
+        const destroyAll = () => {
+            notices.value = []
+        }
+        //鼠标悬浮
+        const mouseEnter = (item: any) => {
+            item.visible = true;
+            clearTimeout(timer.value)
+            timer.value = null
+        }
+        //鼠标移开
+        const mouseLeave = (item: object) => {
+            handletimer(item);
+        }
+        const addEvent = (item: any, index: number,data: any,event:any) => {
+            item.action({
+                close: () => {
+                    close(index)
+                },
+                data: data
+            })
+            event.stopImmediatePropagation();
+            
+        }
+        const showhtml = (item: any) => {
+            return  <div dangerouslySetInnerHTML={item.content}></div>
+        }
+
+        return {
+            notices,
+            position,
+            add,
+            remove,
+            close,
+            destroyAll,
+            mouseEnter,
+            mouseLeave,
+            duration,
+            addEvent,
+            showhtml
+        }
+    },
+})
+
+
