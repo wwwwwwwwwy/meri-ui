@@ -1,7 +1,12 @@
+/*
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-15 11:38:18
+ */
 export * from './avatar'
 export * from './button'
 export * from './checkbox'
-export * from './dropdown'
 export * from './icon'
 export * from './message'
 export * from './radio'
@@ -14,3 +19,11 @@ export * from './inputNumber'
 export * from './logo'
 export * from './switch'
 export * from './selectHeader'
+
+export * from './Steps'
+export * from './breadcrumb'
+export * from './illustration'
+export * from './dropdown'
+export * from './pagination'
+export * from './tags'
+export * from './anchor'
