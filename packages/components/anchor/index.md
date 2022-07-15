@@ -39,9 +39,21 @@ sidebarDepth: 2
 
 | **名称** | **类型** | **可选值**                                                   | **默认值**                    | **说明**     |
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
-| color    | string   | -                                                            | -                             | 设置字体颜色 |
-| bg-color | string   | -                                                            | 默认取字体颜色并设置透明为0.2 | 设置背景颜色 |
-| size     | string   | `small` | `large`                                            | `small`                       | 尺寸         |
-| type     | string   | `processing` | `canceled` | `completed` | `rejected` | `error` | -                             | 类型         |
-| dot      | boolean  | `true`| `false`                                              | `false`                       |              |
-| icon     | string   | -                                                            | -                             | 图标         |
+| sections | array   | -                                                            | []                           | 锚点传入的 sections |
+| target | string   | -                                                            | `document` | 监听滚动的对象 |
+| duration | number | - | `50`                                        | 滚动时触发的时间间隔       |
+| bound | number   | - | `12` | 元素开始触发 anchor 的偏移量 |
+| show-rail | boolean  | `true | false` | `true`                                          | 是否展示侧面的轨道              |
+| show-background | boolean | `true | false`                                              | `false`                     | 是否展示背景   |
+| offset | number | - | - | 固定位置 |
+| position | string | - | `top` | 元素出现的位置 |
+| zIndex | number | - | `100` | z-index |
+| width | string | - | `100%` | 元素宽度 |
+| size | string | - | `small` | 锚点大小 |
+
+### Anchor Methods
+
+| 名称     | 类型                 | 说明                   |
+| -------- | -------------------- | ---------------------- |
+| scrollTo | (id: string) => void | 手动触发到指定滚动位置 |
+
