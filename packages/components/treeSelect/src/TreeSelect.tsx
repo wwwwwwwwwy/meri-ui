@@ -1,28 +1,11 @@
 import {
-	templateRef,
-	useEventListener,
-	useVirtualList,
-	UseVirtualListItem,
-	useElementSize,
-	useTemplateRefsList
-} from '@vueuse/core'
-import {
 	defineComponent,
 	h,
 	ref,
-	Transition,
-	PropType,
-	toRaw,
-	Ref,
-	VNode,
 	computed,
-	Fragment,
-	watch,
-	nextTick,
-	reactive,
-	ComponentPublicInstance
 } from 'vue'
-import treeProps, { TreeNode, selectIds } from '../../tree/src/TreeProps'
+import { TreeNode } from '../../tree/src/TreeProps'
+import treeSelectProps from './TreeSelectProps'
 import '../styles/index.less'
 import _ from 'lodash'
 import Tree from '../../tree/src/Tree'
@@ -30,7 +13,7 @@ import Select from '../../select/src/Select'
 import { Item } from '../../utils/types'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
-	props: treeProps,
+	props: treeSelectProps,
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const tree = ref<InstanceType<typeof Tree>>()
@@ -73,10 +56,9 @@ const TreeSelect = defineComponent({
 			}
 			return list.join('/')
 		}
+        
 		const search = ref('')
-        watch(selected,()=>{
-            console.log(selected.value)
-        })
+
 		const renderFn = () => {
 			return (
 				<div class={Array.from(classNames.value)}>
@@ -87,8 +69,9 @@ const TreeSelect = defineComponent({
 						mode="tags"
 						onSearch={word => (search.value = word)}
 						searchable
+                        hasConfirm={props.hasConfirm}
 					>
-						<Tree {...props} v-model={selected.value} filterNodeMethod={search.value} />
+						<Tree {...props} v-model={selected.value} filterNodeMethod={search.value}  />
 					</Select>
 				</div>
 			)

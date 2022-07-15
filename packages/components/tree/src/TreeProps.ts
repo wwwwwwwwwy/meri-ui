@@ -9,6 +9,7 @@ export type TreeNode = {
     checked?:string,
     visible?:boolean,
     children?:Array<TreeNode>,
+    parent?:TreeNode| null
     [key:string]:any
 }
 export type NodeProps = {

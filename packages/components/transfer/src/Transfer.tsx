@@ -13,7 +13,67 @@ const Transfer = defineComponent({
             class: classNames
         }
 
-        const data = reactive({ selectedData: [] })
+        const data = reactive({ selectedData: [] as Array<TreeNode> })
+        /*
+         *   mt-多选树形结构
+         *   mn-多选一维结构
+         */
+        const flat = computed(() => {
+            const tree = props.data.some(item => item.children && item.children.length); // 判断数组是一维还是多维 返回true表示多维
+            if (tree) return 'mt';
+            return 'mn';
+        })
+
+        /** 
+         * 左侧tree勾选改变
+         * @param selected 全部选中的数据
+         * @param row 当前选中的数据
+         */
+        const treeChange = (selected: any, row: TreeNode) => {
+            if (props.linkage) {
+                // 联动
+                data.selectedData = setSelectedData([], props.data)
+            } else {
+                // 不联动
+                // lastStage为true表示只能选择末级，处理方式与不联动一样
+                if (row.checked === 'checked') {
+                    data.selectedData.push({ id: row.id, name: row.name });
+                } else {
+                    data.selectedData = data.selectedData.filter(d => d.id !== row.id);
+                }
+            }
+        }
+
+
+        // 清空选中的数据
+        const handleEmpty = () => {
+            if (flat.value === 'mt') {
+                setMulDataUncheck(props.data)
+            } else {
+                setMulDataUnSelected(props.data);
+            }
+            data.selectedData = []
+        }
+
+        // 设置树形结构全部取消选中
+        const setMulDataUncheck = (data: Array<TreeNode>) => {
+            data.forEach(d => {
+                d.checked = 'uncheck';
+                if (d.children && d.children.length) {
+                    setMulDataUncheck(d.children);
+                }
+                return d;
+            });
+        }
+
+        // 设置一维结构全部取消选中
+        const setMulDataUnSelected = (data: Array<TreeNode>) => {
+            data.forEach(d => {
+                d.checked = 'uncheck';
+                return d;
+            });
+        }
+
         /**
          * 移除选中项
          * @param i 索引
@@ -21,8 +81,7 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, id: number | string) => {
             data.selectedData.splice(i, 1);
-            console.log(props.data[0].checked = 'uncheck')
-            // props.data = removeChecked(id, props.data);
+            removeChecked(id, props.data);
             // 取消搜索的数据被选中
             // const sd = searchData;
             // if (sd && sd.length) {
@@ -40,14 +99,14 @@ const Transfer = defineComponent({
          * @param mulData 数据
          * @return {*}
          */
-        const removeChecked = (id, mulData) => {
-            if (this.flat === 'mt') {
-                if (this.linkage) {
+        const removeChecked = (id: number | string, mulData: Array<TreeNode>) => {
+            if (flat.value === 'mt') {
+                if (props.linkage) {
                     /* 上下级联动 */
-                    return this.linkageSetUpperAndLowerStatus(mulData, id, 'uncheck');
+                    return linkageSetUpperAndLowerStatus(mulData, id, 'uncheck');
                 }
                 // 上下级不联动
-                return mulData.map(d => {
+                mulData.forEach(d => {
                     if (d.id === id) {
                         d.checked = 'uncheck';
                     } else {
@@ -55,17 +114,43 @@ const Transfer = defineComponent({
                     }
                     return d;
                 });
+            } else {
+                mulData.forEach(d => {
+                    if (d.id === id) {
+                        d.checked = 'uncheck';
+                    }
+                    return d;
+                });
             }
-            return mulData.map(d => {
-                if (d.id === id) d.selected = false;
-                return d;
-            });
         }
 
-        // 清空选中的数据
-        const handleEmpty = () => {
-            data.selectedData.splice(0)
+        /**
+         * 联动-设置上下级状态
+         * @param mulData 需要遍历的数据
+         * @param id 当前被移除选中的id
+         * @param cStatus 需要设置的子集状态
+         */
+        const linkageSetUpperAndLowerStatus = (mulData, id, cStatus) => {
+            const tileData = TileTool([], JSON.parse(JSON.stringify(mulData)), '-1');
+            // 通过子级id查找父级数据
+            const parentIds = GetParentIdById([], id, tileData);
+
+            // 设置子项取消选中
+            const data = this.recursionMulData(mulData, id, cStatus);
+            // 接收父级数据
+            const pArr = this.getParentData([], data, parentIds);
+            // 设置父级checked状态
+            pArr.forEach(d => {
+                if (d.children && d.children.length) {
+                    d.checked = ChangeStatus(d.children);
+                }
+            });
+            // 设置选中的数据
+            this.selectedData = this.setSelectedData([], data);
+            return data;
         }
+
+
 
         /**
          * 联动-设置选中的数据
@@ -98,22 +183,8 @@ const Transfer = defineComponent({
 
             return data;
         }
-        
-        // 左侧tree勾选改变
-        const treeChange = (selected: any) => {
-            if (props.linkage) {
-                // 联动
-                data.selectedData = setSelectedData([], props.data)
-            } else {
-                // 不联动
-                // lastStage为true表示只能选择末级，处理方式与不联动一样
-                // if (checked === 'checked') {
-                //     data.selectedData.push({ id, name: name });
-                // } else {
-                //     data.selectedData = data.selectedData.filter(d => d.id !== id);
-                // }
-            }
-        }
+
+
 
         return () => {
             const transferSelectedList = data.selectedData.map((item, index) => {
