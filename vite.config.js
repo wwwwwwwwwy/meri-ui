@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-20 02:19:49
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 11:16:31
+ * @LastEditTime: 2022-07-15 11:50:53
  * @Description: vite 增量配置信息
  */
 import { defineConfig } from 'vite'
