@@ -1,5 +1,5 @@
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList  } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive, ComponentPublicInstance,createApp, getCurrentInstance} from 'vue';
+import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted } from 'vue';
 import { MIcon } from "../../components";
 import treeProps, {selectIds, TreeNode} from "./TreeProps"
 import '../styles/index.less'
@@ -9,8 +9,8 @@ import _, { isEqual } from 'lodash'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
-    emits: ["focus", "blur", "update:modelValue","change","currentNode"],
-    setup(props, { slots, attrs, emit,expose }) {
+    emits: ["focus", "blur", "update:modelValue","change","currentChange"],
+    setup(props, { slots, attrs, emit }) {
         
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
@@ -26,10 +26,11 @@ const Tree = defineComponent({
             nodeClassNames.value.add(props.props.class)
         }
         //当前高亮节点
-        const currentNode:TreeNode = ref(null)
+        const currentNode:Ref<TreeNode|null> = ref(null)
 
+        const selected:Ref<Set<TreeNode>> = ref(new Set())
         //当前选中节点
-        const selectNode:Ref<Set<TreeNode>> = ref(new Set())
+        const currentSelectNode:Ref<TreeNode|null> = ref(null)
 
         //将树扁平化转为一维数组，解决虚拟列表问题
         const flatten = (list:Array<TreeNode>,lv:number,parent:TreeNode|null)=>{
@@ -46,23 +47,26 @@ const Tree = defineComponent({
             return arr
         }
         let nodeList = computed(()=>flatten(source,0,null)).value
+        
+        //监听tree数据变化
         watch(()=>props.data,()=>{
             source = _.clone(props.data)
         })
         watch(()=>props.modelValue,(newVal,oldVal)=>{
-            if(!isEqual(newVal,oldVal)){
-                let tempIds:selectIds[] = []
+            if(!isEqual(newVal,Array.from(toRaw(selected.value)).map((node)=>node[props.nodeKey]))){
                 nodeList.forEach((node:TreeNode)=>{
                     node.checked='uncheck'
                 })
-                props.modelValue.forEach((id)=>{
-                    if(tempIds.includes(id))return
+                for(let i = 0;i<props.modelValue.length;i++){
+                    let id = props.modelValue[i]
                     let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
-                    target.checked = 'checked'
-                    // if(target){
-                    //     tempIds =  [...tempIds,...treeChangeField([target],'checked','checked')]
-                    // }
-                })
+                    //如果父子关联 删除父级 子级同步删除
+                    if(!props.checkStrictly && target.parent&& (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
+                        target.checked = 'uncheck'
+                    }else{
+                        target.checked = 'checked'
+                    }
+                }
                 if(!props.checkStrictly){
                     updateTree()
                 }
@@ -70,7 +74,10 @@ const Tree = defineComponent({
                 emitChange()
             }
         })
-
+        onMounted(()=>{
+            //挂载后  处理select情况下滚动定位情况
+            console.log(9999)
+        })
 
         //是否全部展开树,lazy时不可用
         const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,ignoreDisabled:boolean = false,once:boolean=false) =>{
@@ -110,10 +117,8 @@ const Tree = defineComponent({
         if (props.disabled) classNames.value.add("disabled");
 
         // 获取焦点事件
-        useEventListener(mTree, 'focus', (e) => {
-            classNames.value.add("focus");
-            emit("focus", e)
-        })
+        useEventListener(mTree.value, 'click', (evt) => { console.log(evt) })
+
         // 失去焦点事件
         useEventListener(mTree, 'blur', (e) => {
             classNames.value.delete("focus");
@@ -123,24 +128,27 @@ const Tree = defineComponent({
         useEventListener(mTree, 'active', (e) => {
             classNames.value.delete("active");
         })
+
         //触发change事件
-        const emitChange = ()=>{
-            let selected = Array.from(toRaw(selectNode.value))
-            selected = props.checkStrictly?selected:props.returnParentNode?selected:selected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
-            emit("change", selected)
-            emit("update:modelValue",selected.map((node)=>node[props.nodeKey]))
+        const emitChange = (node?:TreeNode)=>{
+            let allSelected = Array.from(toRaw(selected.value))
+            allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
+            currentSelectNode.value = node || null
+            emit("change", allSelected, node)
+            emit("update:modelValue",allSelected.map((node)=>node[props.nodeKey]))
         }
 
         //节点点击事件
         //更新当前节点信息
         const updateCurrentNode = (node:TreeNode)=>{
             currentNode.value = node
-            emit('currentNode',node)
+            emit('currentChange',node)
         }
         //两套点击事件处理方式
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
+            updateCurrentNode(node)
             switch (type) {
                 case 'content':
                     if(!props.multiple){
@@ -148,11 +156,11 @@ const Tree = defineComponent({
                             node.open = !node.open
                         }else{
                             if(node.disabled)return
-                            selectNode.value.forEach((node:TreeNode)=>node.checked='uncheck')
-                            selectNode.value.clear()
+                            selected.value.forEach((node:TreeNode)=>node.checked='uncheck')
+                            selected.value.clear()
                             node.checked = 'checked'
-                            selectNode.value.add(node)
-                            emitChange()
+                            selected.value.add(node)
+                            emitChange(node)
                         }
                     }else{
                         if(props.lastStage){
@@ -169,17 +177,29 @@ const Tree = defineComponent({
                 case 'icon':
                     if(node[nodeChildren]?.length){
                         node.open = !node.open
-                        
                     }
                     break;
                 default:
                     break;
             }
-            updateCurrentNode(node)
         }
         const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
+            updateCurrentNode(node)
+
+            //操作父级展开操作
+            const handleOpen = (node:TreeNode)=>{
+                if(node[nodeChildren]?.length){
+                    node.open = !node.open
+                    if(node.open){
+                        treeChangeField(node[nodeChildren],'visible',true,false,true)
+                    }else{
+                        treeChangeField(node[nodeChildren],'visible',false,false,false)
+                        treeChangeField(node[nodeChildren],'open',false,false,false)
+                    }
+                }
+            }
             switch (type) {
                 case 'content':
                     if(!props.multiple){
@@ -187,41 +207,24 @@ const Tree = defineComponent({
                             node.open = !node.open
                         }else{
                             if(node.disabled)return
-                            selectNode.value.forEach((node:TreeNode)=>node.checked='uncheck')
-                            selectNode.value.clear()
+                            selected.value.forEach((node:TreeNode)=>node.checked='uncheck')
+                            selected.value.clear()
                             node.checked = 'checked'
-                            selectNode.value.add(node)
-                            emitChange()
+                            selected.value.add(node)
+                            emitChange(node)
                         }
                     }else{
                         if(props.lastStage){
-                            if(node[nodeChildren]?.length){
-                                node.open = !node.open
-                                if(node.open){
-                                    treeChangeField(node[nodeChildren],'visible',true,false,true)
-                                }else{
-                                    treeChangeField(node[nodeChildren],'visible',false,false,false)
-                                    treeChangeField(node[nodeChildren],'open',false,false,false)
-                                }
-                            }
+                            handleOpen(node)
                         }
                     }
                     break;
                 case 'icon':
-                    if(node[nodeChildren]?.length){
-                        node.open = !node.open
-                        if(node.open){
-                            treeChangeField(node[nodeChildren],'visible',true,false,true)
-                        }else{
-                            treeChangeField(node[nodeChildren],'visible',false,false,false)
-                            treeChangeField(node[nodeChildren],'open',false,false,false)
-                        }
-                    }
+                    handleOpen(node)
                     break;
                 default:
                     break;
             }
-            updateCurrentNode(node)
         }
         const handleClickItem = props.nodeClickType?clickTypeOne:clickTypeTwo
 
@@ -275,12 +278,12 @@ const Tree = defineComponent({
 
         // 更新选中节点信息
         const updateSelected = ()=>{
-            selectNode.value.clear()
+            selected.value.clear()
             const changeSelected = (list:Array<TreeNode>)=>{
                 list.forEach((node:TreeNode)=>{
                     if(node.checked==='checked' || (node.checked==='notNull' && props.notNull)){
                         if(!(props.lastStage && node[nodeChildren]?.length) || !node.disabled){
-                            selectNode.value.add(node)
+                            selected.value.add(node)
                         }
                     }
                     if(node[nodeChildren] && node[nodeChildren].length){
@@ -313,7 +316,8 @@ const Tree = defineComponent({
             }
             e?.stopPropagation()
             updateSelected()
-            emitChange()
+            emitChange(node)
+            
         }
 
         //虚拟列表数据处理
@@ -327,7 +331,11 @@ const Tree = defineComponent({
         )
 
         //search列表数据处理
-        const searchItems = computed(()=>nodeList.filter((i)=>i.visible && !i.disabled && i[nodeLabel].includes(props.filterNodeMethod)))
+        const searchItems = computed(()=>nodeList.filter((i)=>!i.disabled && i[nodeLabel].includes(props.filterNodeMethod)))
+        watch(()=>props.filterNodeMethod,()=>{
+            console.log(props.filterNodeMethod)
+            console.log(searchItems,nodeList)
+        })
         const searchVirtualData = useVirtualList(
             ref(searchItems),
             {
@@ -350,7 +358,7 @@ const Tree = defineComponent({
             }
         }
         const scrollToSelected = (node:TreeNode)=>{
-            let firstNode = Array.from(selectNode.value).find(i=>!i[nodeChildren]?.length)
+            let firstNode = Array.from(selected.value).find(i=>!i[nodeChildren]?.length)
             let current = node || firstNode
             let tempList:Array<TreeNode> = []
             while (current?.parent) {
@@ -373,14 +381,12 @@ const Tree = defineComponent({
             
         }
          //搜索状态获取显示label
-         const searchLabel = (node:TreeNode,keyword?:string)=>{
-            console.log(99999)
+         const searchLabel = (node:TreeNode,keyword:string)=>{
             let current = node
-            let hasKeyword = !keyword===undefined
-            let list = [hasKeyword?node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`):node[nodeLabel]]
+            let list = [node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`)]
             if(!props.checkStrictly){
                 while(current.parent){
-                    list.unshift(hasKeyword?current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`):current.parent[nodeLabel])
+                    list.unshift(current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`))
                     current = current.parent
                 }
             }
@@ -525,7 +531,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         const label= node[nodeLabel]
                         return (
-                            <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])}>
+                            <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
                                 <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
                                     {icon(node)}
                                     {checkbox(node)}

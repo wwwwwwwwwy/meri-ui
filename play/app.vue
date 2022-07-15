@@ -34,12 +34,12 @@
 			:defaultExpandAll="false"
 			:indent="15"
 			:lastStage="false"
-			:virtual="true"
+			:virtual="false"
 			:filter-node-method="input"
 			:checkStrictly="false"
 			ref="tree"
-			@currentNode="currentNode"
-			:height="308"
+			@currentChange="currentNode"
+			:hasConfirm="true"
 			>
 		</m-tree-select>
 	</div>
@@ -49,21 +49,21 @@
 	import { defineComponent, ref,onMounted,Ref,watch } from "vue";
 	import mockData from './data.json'
 	import {MTree} from '../packages/components/tree/index'
+	import { TreeNode } from "../packages/components/treeSelect/src/TreeSelectProps";
 	export default defineComponent({
 		setup() {
 			const tree:Ref<typeof MTree> = ref(MTree)
 			const data = ref([mockData])
-			const treeChange = (selected:any)=>{
-				console.log(selected)
+			const treeChange = (selected:TreeNode[],node:TreeNode)=>{
+				console.log('已选中节点数组为：'+selected)
+				console.log('当前节点为:'+node)
 			}
 			const input = ref('')
 			const currentNode = (node:any)=>{
+				console.log('当前节点为:'+node)
+			}
 
-			}
-			const scrollToSelected = ()=>{
-				tree.value.scrollToSelected()
-			}
-			return { data,treeChange,tree ,input,currentNode,scrollToSelected};
+			return { data,treeChange,tree ,input,currentNode};
 		},
 	});
 </script>

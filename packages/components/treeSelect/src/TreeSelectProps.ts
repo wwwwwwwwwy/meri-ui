@@ -1,23 +1,11 @@
 import { PropType } from "vue";
-import { Disabled } from "../../utils/types";
-import { State } from '../../checkbox/src/CheckboxProps'
-export type TreeNode = {
-    id?:string|number,
-    name?:string|number,
-    open?:boolean,
-    disabled?:boolean,
-    checked?:string,
-    visible?:boolean,
-    children?:Array<TreeNode>,
-    [key:string]:any
-}
+import { TreeNode } from "../../tree/src/TreeProps";
 export type NodeProps = {
     label?:string,
     class?:string,
     children?:string,
 }
-const treeProps = {
-
+const treeSelectProps = {
     // 树形数据
     data: {
         type: Array as PropType<Array<TreeNode>>,
@@ -106,9 +94,14 @@ const treeProps = {
     ignoreDisabled:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    // 多选时是否出现确认按钮
+    hasConfirm:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 } as const;
 
 
-export default treeProps;
+export default treeSelectProps;
