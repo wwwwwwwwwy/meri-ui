@@ -3,10 +3,13 @@ import { defineComponent, h, ref, PropType, computed, TransitionGroup, createApp
 import { } from '../../utils/types';
 import { Type } from "./MessageProps"
 import { reactive } from 'vue';
+import { IconMeriComponentClose, IconMeriComponentMessageSuccess, IconMeriComponentMessageError } from 'meri-icon';
+import MButton from '../../button/index';
 
 interface MessageList {
-    type: string;
-    title: string;
+    type: string,
+    title: string,
+    button: string
 }
 
 
@@ -18,6 +21,7 @@ const messageProps = {
 } as const;
 
 const Message = defineComponent({
+    components: { IconMeriComponentClose, MButton, IconMeriComponentMessageSuccess, IconMeriComponentMessageError },
     name: "Message",
     props: messageProps,
     emits: ['click'],
@@ -36,10 +40,21 @@ const Message = defineComponent({
                 <ul class="m-message">
                     <TransitionGroup name="move">
                         {
-                            props.messageList.map(item => {
+                            props.messageList.map((item, index: any) => {
                                 return (
                                     <li class={`message-item ${item.type}`}>
-                                        {item.title}
+                                        <span>
+                                            {
+                                                item.type == 'success' ? <IconMeriComponentMessageSuccess size={20}/> : <IconMeriComponentMessageError size={20} color='#F55047'/>
+                                                // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
+                                                // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
+                                            }
+                                            {item.title}111
+                                        </span>
+                                        <span>
+                                            {item.button ? <m-button type="default" size="small">{item.button}</m-button>: ''}
+                                            <IconMeriComponentClose size={14} color='#FFFFFF' onClick={closeMessage.bind(index)} />
+                                        </span>
                                     </li>
                                 )
                             })
@@ -52,21 +67,43 @@ const Message = defineComponent({
 })
 
 
-const messageList = reactive<MessageList[]>([
+
+let messageList = reactive<MessageList[]>([
 
 ]);
+
+
+const closeMessage = (index:any)=>{
+    if(messageList.length){
+        messageList.splice(index, 1)
+    }
+    // 判断当前示例是否存在
+    if (!instance.value) {
+        const div = document.createElement('div');
+        const root = document.body;
+        root.appendChild(div);
+
+        const vm = createVNode(Message, {
+            messageList
+        });
+
+        // 挂在到容器
+        render(vm, div);
+
+        instance.value = vm;
+    }
+}
 // 消息显示时长
-const timer = ref<number>(2000);
+const timer = ref<number>(200000);
 
 // 创建的示例
 const instance = ref<VNode>();
 
 // 处理数据
-function handleData(type: string, title: string): void {
-
+function handleData(type: string, obj: Object): void {
     // 数据添加
-    messageList.push({ type, title });
-
+    console.log(type, obj)
+    messageList.push({ type, ...obj});
     // 数据删除
     setTimeout(() => {
         if (messageList.length > 0) {
@@ -98,12 +135,12 @@ interface MessageImplements {
 
 class MessageClass implements MessageImplements {
     // 普通提示
-    success(title: string): void {
-        handleData('success', title);
+    success(obj: object): void {
+        handleData('success', {...obj});
     }
     // 错误提示
-    error(title: string): void {
-        handleData('error', title);
+    error(obj: object): void {
+        handleData('error', {...obj});
     }
 }
 

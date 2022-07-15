@@ -5,16 +5,22 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import { $Message } from "../../components";
+import { $Message } from "../index";
 
 export default defineComponent({
   setup() {
     const success = () => {
-      $Message.success("success");
+      $Message.success({
+        title: '1234345',//提示信息
+        button: 'default'//按钮名称
+      });
     };
 
     const error = () => {
-      $Message.error("error");
+      $Message.error({
+        title: '1234345',//提示信息
+        button: 'default'//按钮名称
+      });
     };
 
     return { success, error };

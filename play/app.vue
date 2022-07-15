@@ -49,13 +49,15 @@
   <m-button type="text"><m-icon type="IconDelete" size="medium"></m-icon>图标按钮</m-button>
   <m-button type="text">图标按钮<m-icon type="IconDelete" size="medium"></m-icon></m-button>
   <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
-</template>
 
+
+  <m-button type="text" @click="openMessage">message按钮</m-button>
+</template>
 
 
 <script lang="ts">
 import { defineComponent, ref } from "vue";
-
+import { $Message } from "../packages/components";
 export default defineComponent({
   setup() {
     const list = ref([
@@ -72,10 +74,16 @@ export default defineComponent({
         name: 33,
       },
     ]);
-
+    
+    const openMessage= ()=>{
+      $Message.success({
+        title: '1234345',
+        button: 'default'
+      });
+    }
     const clickItem = (...argu: any) => console.log(argu);
 
-    return { list, clickItem };
+    return { list, clickItem, openMessage };
   },
 });
 </script>
