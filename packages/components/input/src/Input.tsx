@@ -1,19 +1,35 @@
 import { templateRef, useEventListener } from '@vueuse/core';
 import { defineComponent, h, ref } from 'vue';
-import { MIcon } from "../../components";
 import inputProps from "./InputProps"
+import { IconMeriComponentCancel, IconMeriActionLock} from 'meri-icon'
+import * as components from "meri-icon";
 
+import "meri-icon/lib/style.css"
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
-    emits: ["input", "focus", "blur", "update:modelValue"],
+    emits: ["input", "focus", "blur","change", "update:modelValue"],
     setup(props, { slots, attrs, emit }) {
 
-        const input = templateRef<HTMLElement>('input')
-        const classNames = ref(new Set(['m-input']));
+        const input = templateRef<HTMLElement>('input');
+        const showPsd = templateRef<HTMLElement>('showPsd');
+        const classNames = ref(new Set([]));
+        const classNamesInner = ref(new Set([]));
+        let show = ref(props.showPassword);
+
+        //除了类型为textarea外 添加 size尺寸
+        if (props.type!='textarea') {
+            classNames.value.add('m-input');
+            classNames.value.delete('m-input-textarea');
+            classNames.value.add('m-input-' + props.size)
+        }else{
+            classNames.value.delete('m-input');
+            classNames.value.add('m-input-textarea')
+        };
+
         if (props.disabled) classNames.value.add("disabled");
         // 有错误信息是添加错误信息
-        if (props.errorText) classNames.value.add("error");
+        if (props.errorText) classNamesInner.value.add("error");
 
         // 绑定对应得事件回调
         useEventListener(input, 'input', (e: Event) => {
@@ -22,22 +38,32 @@ const Input = defineComponent({
                 input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
             }
 
-            if (e.target) emit("update:modelValue", (e.target as unknown as any).value)
+            if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
             emit("input", e)
         })
         // 获取焦点事件
         useEventListener(input, 'focus', (e) => {
-            classNames.value.add("focus");
+            classNamesInner.value.add("focus");
             emit("focus", e)
         })
         // 失去焦点事件
         useEventListener(input, 'blur', (e) => {
-            classNames.value.delete("focus");
+            if((e.target as unknown as any).value.length==0){
+                show.value = false;
+            }
+            classNamesInner.value.delete("focus");
             emit("blur", e)
         })
         // active
         useEventListener(input, 'active', (e) => {
-            classNames.value.delete("active");
+            classNamesInner.value.delete("active");
+        })
+        useEventListener(input, 'change', (e) => {
+            emit("change", e)
+        })
+        // 密码输入框
+        useEventListener(showPsd, 'click', (e) => {
+           show.value = !show.value;
         })
 
 
@@ -46,49 +72,66 @@ const Input = defineComponent({
             // 前图标
             let prefixIcon;
             // 后图标
-            let suffixIcon;
+            let suffixIcon = null;
             // 前文字
             let prefixText;
             // 后文字
             let suffixText;
+            //验证码
+            let vericodeText = null;
             // 输入框的class
             let inputClassNames = ["input"];
-            // 清理按钮
-            let clear;
-
-            // 前图标
-            if (slots.prefixIcon) {
-                prefixIcon = <div class="prefix-icon">{slots.prefixIcon()}</div>
-            }
-
-            // 后图标
-            const hasClear = props.clear && props.type === "input" && props.modelValue?.length;
-            if (slots.suffixIcon || hasClear) {
-                suffixIcon = <div class="suffix-icon">{hasClear ? <MIcon class="clear" onClick={() => emit("update:modelValue", "")} type="IconSolidFail"></MIcon> : null}{slots.suffixIcon ? slots.suffixIcon() : null}</div>
-            }
-
 
             // 前内容
-            if (slots.prefix) {
-                prefixText = <div class="prefix-text">{slots.prefix()}</div>
+            if(props.type !== "textarea"){
+
+                // 前图标
+                if((props.prefixIcon || slots.prefix )){
+                    let  type = props.prefixIcon;
+                    const CurrenIcon = components[type];
+                    prefixIcon = <div class="prefix-icon">{slots.prefix?<div class='m-icon'>{slots.prefix()} </div>:null}  {props.prefixIcon?<div class='m-icon'><CurrenIcon  size={16}></CurrenIcon></div>:null} </div>
+                }
+
+                //清空图标 +  后图标
+                const hasClear = props.clearable  && props.modelValue?.length;
+                if(props.suffixIcon || slots.suffix || hasClear){
+                   let  type = props.suffixIcon;
+                    const CurrenIcon = components[type];
+                    suffixIcon = <div class="suffix-icon">{slots.suffix?<div class='m-icon'>{slots.suffix()}</div> :null} {props.suffixIcon? <div class='m-icon'><CurrenIcon  size={16}></CurrenIcon></div>:null} {hasClear ?<div class='m-icon clear' onClick={() => emit("update:modelValue", "")}> <IconMeriComponentCancel size={16}></IconMeriComponentCancel></div> : null}</div>
+                }
+
+                // 前内容
+                if (slots.prepend) {
+                    prefixText = <div class="prefix-text">{slots.prepend()}</div>
+                    classNamesInner.value.add("prefix-border");
+                }
+
+                if (slots.dropdown) {
+                    prefixText = <div class="dropdown">{slots.dropdown()}</div>
+                }
+
+                // 后内容
+                if (slots.append) {
+                    suffixText = <div class="suffix-text">{slots.append()}</div>
+                    classNamesInner.value.add("suffix-border");
+                }
+                // 验证码插槽
+                if (slots.vericode) {
+                    vericodeText = <div  class='verification-code'>
+                        <span>|</span>
+                        <div class='verification-text'>{slots.vericode()}</div>
+                    </div>
+                }
             }
 
-            if (slots.dropdown) {
-                prefixText = <div class="dropdown">{slots.dropdown()}</div>
-            }
-
-            // 后内容
-            if (slots.suffix) {
-                suffixText = <div class="suffix-text">{slots.suffix()}</div>
-            }
 
             // 报错信息
             const message = props.errorText ? <span class="message">{props.errorText}</span> : null;
 
             if (props.errorText) {
-                classNames.value.add("error");
+                classNamesInner.value.add("error");
             } else {
-                classNames.value.delete("error");
+                classNamesInner.value.delete("error");
             }
 
 
@@ -102,40 +145,53 @@ const Input = defineComponent({
             const inputAttrs = {
                 ...attrs,
                 class: inputClassNames,
-                modelValue: props.modelValue,
-                "update:modelValue": (e: any) => console.log(e)
+                // modelValue: props.modelValue,
+                // "update:modelValue": (e: any) => console.log(e)
             }
 
             // 输入框
             let input = null;
             let total = null;
-            if (props.type === "input") {
-                input = <input ref="input" {...inputAttrs} value={props.modelValue} />;
-            } else {
-                input = <textarea auto-height="true" ref="input" {...inputAttrs} value={props.modelValue} />;
-                if (props.maxlength) {
-                    const totalClassList = ["total"];
-                    if (props.modelValue && props.modelValue?.length > props.maxlength) {
-                        totalClassList.push("over-color");
-                    }
-                    total = <span class={totalClassList}>{
-                        props.modelValue?.length ? <span class="init-color">{props.modelValue?.length}</span> : props.modelValue?.length
-                    }/{props.maxlength}</span>;
-                }
-            }
+            let showPsdIcon = null;
+            const type = show.value?'IconMeriActionHide':'IconMeriActionPreview';
+            const CurrenIcon = components[type];
+          if(props.type === "password"){
+                showPsdIcon = props.modelValue?.length && props.showPassword? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={16}></CurrenIcon> </div>:null;
+                input = <input ref="input"  value={props.modelValue}   style={{height: props.height +'px'}} {...inputAttrs}  type={show.value?'password':'text'} placeholder={props.placeholder}  />;
+            } else if(props.type === "vericode"){
+                input = <input ref="input" value={props.modelValue}  style={{height: props.height +'px'}} {...inputAttrs} placeholder={props.placeholder} />;
+            } else  if (props.type === "textarea") {
+              console.log( attrs)
+              input = <textarea auto-height="true"  value={props.modelValue}  placeholder={props.placeholder}   rows={props.rows} {...inputAttrs}   style={{width: attrs.width +'px'}} ref="input"  />;
+              if (props.maxlength) {
+                  const totalClassList = ["total"];
+                  if (props.modelValue && props.modelValue?.length > props.maxlength) {
+                      totalClassList.push("over-color");
+                  }
+                  total = <span class={totalClassList}>{
+                      props.modelValue?.length ? <span class="init-color">{props.modelValue?.length}</span> : props.modelValue?.length
+                  }/{props.maxlength}</span>;
+              }
+          }else  {
+              input = <input ref="input"  value={props.modelValue}   type={props.type} style={{height: props.height +'px'}} {...inputAttrs} placeholder={props.placeholder}  />;
+
+          }
 
             return (
                 <div class={Array.from(classNames.value)}>
                     {prefixText}
-                    <div class="inner-input">
+                    <div class={["inner-input" ,Array.from(classNamesInner.value)]}>
 
                         {prefixIcon}
                         {input}
                         {total}
                         {suffixIcon}
+                        {showPsdIcon}
+                        {message}
+                        {vericodeText}
                     </div>
                     {suffixText}
-                    {message}
+
                 </div>
             )
         }
