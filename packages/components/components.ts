@@ -15,4 +15,4 @@ export * from './logo'
 export * from './switch'
 export * from './selectHeader'
 
-export * from './timeLine'
+export * from './Steps'

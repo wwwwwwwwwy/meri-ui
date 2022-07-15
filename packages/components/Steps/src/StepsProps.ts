@@ -2,26 +2,26 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-14 09:31:40
+ * @LastEditTime: 2022-07-14 22:56:38
  * @Description:
  */
 import { PropType } from "vue"
 
-export const timelineProps = {
-    // 当前选中的值
-    modelValue: {
-        type: Number as PropType<number>,
-        default: null,
-    },
-    sort: {
-        type: String as PropType<string>,
-        default: "default",
-    },
+export const stepsProps = {
     source: {
         type: Array as PropType<Array<[]>>,
         default: [],
     },
-    direction: {
+    // 当前选中的值
+    modelValue: {
+        type: String as PropType<string>,
+        default: null,
+    },
+    category: {
+        type: String as PropType<string>,
+        default: "default",
+    },
+    layout: {
         type: String as PropType<string>,
         default: "vertical",
     },
@@ -45,9 +45,8 @@ export const timelineProps = {
         type: Boolean as PropType<boolean>,
         default: true,
     },
-    //
-    onChange: {
+    change: {
         type: Function as PropType<(current: any, context?: { e?: MouseEvent }) => void>,
     },
 } as const
-export default timelineProps
+export default stepsProps
