@@ -12,22 +12,27 @@ import {
     TransitionGroup,
     ref,
     onMounted,
-    handleError
+    handleError,
+    HtmlHTMLAttributes
 } from 'vue';
-import SuccessIcon from "./icons/SuccessIcon";
-import ErrorIcon from "./icons/ErrorIcon";
-import InfoIcon from "./icons/InfoIcon";
-import WarningIcon from "./icons/WarningIcon";
-import CloseIcon from "./icons/CloseIcon";
 import MButton from "../../button";
 
-import { IconHome } from 'meri-icon';
+import { 
+    IconMeriComponentClose, 
+    IconMeriComponentNotificationSuccess,
+    IconMeriComponentNotificationError,
+    IconMeriComponentNotificationInfo,
+    IconMeriComponentNotificationWarning
+}  
+from 'meri-icon';
+import "meri-icon/lib/style.css"
+import { selectHeaderEmits } from '../../selectHeader/src/SelectHeaderProps';
 
 const iconRenderMap = {
-    info: () => <InfoIcon />,
-    success: () => <SuccessIcon/>,
-    warning: () => <WarningIcon />,
-    error: () => <ErrorIcon />,
+    info: () => <IconMeriComponentNotificationInfo size={24} />,
+    success: () => <IconMeriComponentNotificationSuccess size={24} />,
+    warning: () => <IconMeriComponentNotificationWarning size={24} />,
+    error: () => <IconMeriComponentNotificationError size={24} />,
     // default: () => null
 }
 interface StyleAttr {
@@ -46,7 +51,7 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close, mouseEnter, mouseLeave, addEvent,showhtml} = this;
+        const {position, notices, close, mouseEnter, mouseLeave, addEvent,click} = this;
         let Vm = notices.map((item: any, index: number) => {
         const styleAttr = ref<StyleAttr>();
         if( item.offset ) {
@@ -82,12 +87,12 @@ export default defineComponent({
                     id={item.id}
                     onMouseenter={() => {mouseEnter(item)}}
                     onMouseleave={() => {mouseLeave(item)}}
-                    before-Leave={item.oClose}
+                    before-Leave={item.onClose && item.onClose(item)}
                     { ...styleAttr.value ? {"style":{...styleAttr.value}} : '' }
                     
                 >
                     
-                    <div className={mainClasName} onClick={item.onClick}>
+                    <div className={mainClasName} onClick={() => {click(item)}}>
                         {
                             item.type ?
                             <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
@@ -99,22 +104,23 @@ export default defineComponent({
                             item.showClose != false ? 
                             <div className="m-notification__close" onClick={(e) => {
                                 close(index);
-                                item.onClose && item.onClose(e, index);
+                                item.onClose && item.onClose(item);
                             }}>
-                                <CloseIcon/>
+                                <IconMeriComponentClose color={'#8D9399'} size={20} />
                             </div>
                             :
                             ''
                         }
                         
                         <div className={contentClasName}>
-                            <div className="m-notification__content__header">{item.title}</div>
+                            <div className="m-notification__content__header">{item.id}</div>
                             {
                                 item.dangerouslyUseHTMLString ?
                                 <div className="m-notification__content__text" v-html={item.content}></div> 
                                 :
                                 <div className="m-notification__content__text">{item.content}</div> 
                             }
+
                             
                         </div>
                         <div v-show={item.footer} className="m-notification__footer">
@@ -185,7 +191,7 @@ export default defineComponent({
             
         }
         //移出某个通知
-        const remove = (id: number) => {
+        const remove = (id: string) => {
             let deleteIndex = -1;
             for (let index = 0; index < notices.value.length; index++) {
                 const item = notices.value[index];
@@ -200,6 +206,12 @@ export default defineComponent({
         const close = (index: number) => {
             // console.log(index)
             notices.value.splice(index, 1)
+        }
+        //点击当前通知框
+        const click = (item: any) => {
+            if(item.onClick) {
+                item.onClick(item)
+            }
         }
 
         // 清空通知
@@ -217,7 +229,7 @@ export default defineComponent({
             handletimer(item);
         }
         const addEvent = (item: any, index: number,data: any,event:any) => {
-            item.action({
+            item.action && item.action({
                 close: () => {
                     close(index)
                 },
@@ -225,9 +237,6 @@ export default defineComponent({
             })
             event.stopImmediatePropagation();
             
-        }
-        const showhtml = (item: any) => {
-            return  <div dangerouslySetInnerHTML={item.content}></div>
         }
 
         return {
@@ -241,7 +250,7 @@ export default defineComponent({
             mouseLeave,
             duration,
             addEvent,
-            showhtml
+            click
         }
     },
 })

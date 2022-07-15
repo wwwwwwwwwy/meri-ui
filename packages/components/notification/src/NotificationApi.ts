@@ -96,13 +96,13 @@ export interface Options {
     type?: IconType;
     position?: NotificationPosition;//位置
     title: string | VNodeChild;//标题
-    onClose?: () => void;//关闭回调
+    onClose?: (res:any) => void;//关闭回调
     offset?: number;//距上或下的偏移量
     duration?: number;//关闭前的时长，0不关闭
     content: string | VNodeChild;//描述内容
     dangerouslyUseHTMLString?: boolean;//是否将 message 属性作为 HTML 片段处理
     customClass?: string,//自定义类名
-    onClick?: () => void;//点击消息通知的回调
+    onClick?: (res:any) => void;//点击消息通知的回调
     showClose?: boolean;//是否展示
     maxCount?: number;//单个类型最大展示数量
     footer?: Array<FooterType>;//底部操作按钮

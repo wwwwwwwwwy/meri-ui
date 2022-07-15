@@ -33,11 +33,11 @@ export default defineComponent({
         const info = (item: any) => {
             Notification.info({
                 ...item,
-                onClose: () => {
-                    console.log("close");
+                onClose: (props:any) => {
+                    console.log(props);
                 },
-                onClick: () => {
-                    console.log("click");
+                onClick: (props:any) => {
+                    console.log(props);
                 },
             });
         }
@@ -46,7 +46,11 @@ export default defineComponent({
         }
         //关闭指定的通知框
         const closeDefault = () => {
-            Notification.close(notification.value)
+            if( notification.value ) {
+                Notification.close(notification.value)
+                notification.value = ""
+            }
+            
         }
         const open = () => {
             notification.value = Notification.info({
