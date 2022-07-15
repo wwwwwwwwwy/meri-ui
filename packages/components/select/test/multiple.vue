@@ -1,11 +1,15 @@
 <template>
 	<div class="select">
 		<section>
-			<div>基础多选</div>
-			<m-select v-model="selectValue" :options="list" multiple clearable searchable> </m-select>
+			<div>基础多选tempalte风格</div>
+			<m-select v-model="selectValue" :options="list" multiple clearable searchable>
+				<m-option v-for="item in list" :key="item.id" :value="item.id" :label="item.name">
+					{{ `自定义${item.name}` }}
+				</m-option>
+			</m-select>
 		</section>
 		<section>
-			<div>回显模式tag风格</div>
+			<div>回显tag模式</div>
 			<m-select
 				v-model="selectValue"
 				:options="list"
@@ -14,13 +18,12 @@
 				:maxTagTextLength="2"
 				multiple
 				clearable
-				hasConfirm
 			>
 			</m-select>
 		</section>
 		<section>
-			<div>前置标签</div>
-			<m-select ref="select" v-model="selectValue" multiple :options="list" prefix="标签:" clearable searchable>
+			<div>禁用状态</div>
+			<m-select ref="select" v-model="selectValue" multiple :options="list" prefix="标签:" clearable disabled>
 			</m-select>
 		</section>
 	</div>

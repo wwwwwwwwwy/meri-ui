@@ -211,7 +211,7 @@ const Select = defineComponent({
 		})
 
 		const getIsShowClear = computed(() => {
-			return isShowValue.value && props.clearable && isHovered.value
+			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
 		})
 
 		const getTagText = (text: string): string => {
@@ -320,7 +320,7 @@ const Select = defineComponent({
 					return
 				}
 				const el = refPopup.value.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
-				const top = el?.offsetTop || 0
+				const top = el?.offsetTop - 40 || 0
 				refPopupContent.value.scrollTop = top
 			})
 		}
@@ -398,7 +398,13 @@ const Select = defineComponent({
 
 			// 输入框
 			const input = (
-				<div class="m-select-inner" style={getTriggerSizeProp.value} size={props.size} active={isActive.value}>
+				<div
+					class="m-select-inner"
+					disabled={props.disabled}
+					style={getTriggerSizeProp.value}
+					size={props.size}
+					active={isActive.value}
+				>
 					{slots.prefix || props.prefix ? (
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
 					) : null}

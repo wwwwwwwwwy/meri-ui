@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-14 18:35:38
+ * @LastEditTime: 2022-07-15 17:23:17
  */
 
 import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
@@ -93,12 +93,9 @@ const Option = defineComponent({
 							}}
 						></Checkbox>
 					) : null}
-					{slots.default?.()}
-					{!slots.default ? (
-						<span v-html={getHtml.value || props.label || props.value} class="m-select-menu-item-name">
-							{props.label || props.value}
-						</span>
-					) : null}
+					<span v-html={getHtml.value || props.label || props.value} class="m-select-menu-item-name">
+						{slots.default?.() || props.label || props.value}
+					</span>
 				</span>
 			)
 			return getIsShow.value ? item : null

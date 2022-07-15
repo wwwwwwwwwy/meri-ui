@@ -18,6 +18,16 @@ sidebarDepth: 2
 <demo src="./test/multiple.vue" langue="vue"  title="多种回显风格" desc="设置multiple属性开启多选模式, 通过mode属性控制回显风格, v-model的值为已选项的id组成的数组, 如果是tempalte风格则为m-option的value组成的数组">
 </demo>
 
+## 带分组的选择器
+
+<demo src="./test/group.vue" langue="vue"  title="分组仅支持插槽形式" desc="可以通过m-option-group 组件的label插槽自定义分组标题">
+</demo>
+
+## 带确认的选择器
+
+<demo src="./test/confirm.vue" langue="vue"  title="带有确认取消按钮" desc="只有点击确定的时候, 数据才会回显, 点击取消会恢复上一次选择的状态">
+</demo>
+
 ## API
 
 ### Attributes
