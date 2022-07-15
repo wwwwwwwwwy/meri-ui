@@ -1,98 +1,60 @@
 <template>
-  <div>
-    <m-illustration :title="'暂无数据'"></m-illustration>
-    <m-illustration :title="'1212121'" size="small" type="success" content="121212121212">
-      <template #footer>
-        <m-button type="primary">topRight</m-button>
-      </template>
-    </m-illustration>
-    <m-illustration :title="'1212121'" type="noData">
-      <template #footer>
-        <m-button @click="handleOpen('success','topRight',0)">topRight</m-button>
-        <m-button @click="handleOpen('error','topLeft',2000)">topLeft</m-button>
-        <m-button @click="handleOpen('info','bottomLeft',6000)">bottomLeft</m-button>
-        <m-button @click="handleOpen('warning','bottomRight',8000)">bottonRight</m-button>
-        
-      </template>
-    </m-illustration>
-    <br/>
-    <m-button @click="handleOpen('success','topRight',8000)">topRight</m-button>
-    <m-button @click="handleOpen('clear','bottomRight',0)">destroyAll</m-button>
-    <m-button @click="close()">close</m-button>
-  </div>
-  <div class="box" ref="boxDom" id="box">
-    box-------
-  </div>
+  <m-button type="primary" size="large" loading @click="clickItem">主要按钮</m-button>
+  <m-button type="primary" size="large" disabled>主要按钮</m-button>
+  <m-button type="primary" size="large" @click="clickItem">主要按钮</m-button>
+  <m-button type="primary" size="medium">主要按钮</m-button>
+  <m-button type="primary" size="small">主要按钮</m-button>
+  <br />
+  <br />
+  <m-button type="default" size="large" loading>默认按钮</m-button>
+  <m-button type="default" size="large" disabled>默认按钮</m-button>
+  <m-button type="default" size="large">默认按钮</m-button>
+  <m-button type="default" size="medium">默认按钮</m-button>
+  <m-button type="default" size="small">默认按钮</m-button>
+  <br />
+  <br />
+  <m-button type="danger" size="large" loading>警示按钮</m-button>
+  <m-button type="danger" size="large" disabled>警示按钮</m-button>
+  <m-button type="danger" size="large">警示按钮</m-button>
+  <m-button type="danger" size="medium">警示按钮</m-button>
+  <m-button type="danger" size="small">警示按钮</m-button>
+  <br />
+  <br />
+  <m-button type="text" size="large" disabled >文字按钮</m-button>
+  <m-button type="text" size="large"  >文字按钮</m-button>
+  <m-button type="text" size="medium">文字按钮</m-button>
+  <m-button type="text" size="small">文字按钮</m-button>
+  <br />
+  <br />
+  <m-button type="link" size="large" disabled>链接按钮</m-button>
+  <m-button type="link" size="large" >链接按钮</m-button>
+  <m-button type="link" size="medium" >链接按钮</m-button>
+  <m-button type="link" size="small" >链接按钮</m-button>
+  <br />
+  <br />
+  <m-button type="icon" icon="IconDelete" disabled size="large">图标按钮</m-button>
+  <m-button type="icon" icon="IconDelete" size="large">图标按钮</m-button>
+  <m-button type="icon" icon="IconDelete" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon="IconDelete" size="small">图标按钮</m-button>
+  <br />
+  <br />
+  <m-button type="icon" icon-bg icon="IconDelete" disabled size="large">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconDelete" size="large">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconDelete" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconDelete" size="small">图标按钮</m-button>
+  <br />
+  <br />
+  <m-button type="text" disabled><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
+  <m-button type="text" ><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
+  <m-button type="text"><m-icon type="IconDelete" size="medium"></m-icon>图标按钮</m-button>
+  <m-button type="text">图标按钮<m-icon type="IconDelete" size="medium"></m-icon></m-button>
+  <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
 </template>
 
 <script lang="ts">
-import {defineComponent, ref,h, onMounted} from "vue";
-import notification from "../packages/components/notification";
-const boxDom = ref<HTMLElement|null>();
-const notifications = ref<any>();
+import {defineComponent} from "vue";
 export default defineComponent({
   setup() {
-    const handleOpen = (type: string,position: string,duration: number) => {
-      if( type == 'clear' ) {
-        notification.destroyAll();
-        return;
-      }
-      let notificationA = notification({
-        title: '标题',
-        content:  h('i', { style: 'color: teal' }, 'This is a reminder'),
-        position: position,
-        customClass: 'customNotification',
-        duration: duration,
-        // maxCount: 4,
-        // offset: 20,
-        // showClose: false,
-        // appendTo: document.getElementById('box'),
-        footer: [
-              {
-                type: 'default',
-                text: 'close',
-                action: () => {
-                  console.log('close')
-                }
-              },
-              {
-                type: 'primary',
-                text: 'btn',
-                action: () => {
-                  console.log('btn')
-                }
-              },
-              {
-                type: 'link',
-                text: '查看详情',
-                action: () => {
-                  console.log('查看详情1')
-                }
-              },
-              {
-                type: '',
-                text: "关闭",
-                action: (res: any) => {
-                  // console.log(res)
-                  res.close()
-                }
-              }
-        ],
-        onClick: function() {
-          console.log('点击')
-        },
-        onClose: function() {
-          console.log('关闭')
-        }
-      })
-      
-      notifications.value = notificationA;
-      
-    }
-    const close = () => {
-      notification.close(notifications.value)
-    }
-    return {handleOpen,close};
   },
   
 
