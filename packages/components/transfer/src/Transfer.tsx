@@ -1,5 +1,5 @@
 import { defineComponent, h, ref, PropType, computed, reactive } from 'vue';
-import TransferProps from "./TransferProps"
+import TransferProps, { TreeNode } from "./TransferProps"
 
 const Transfer = defineComponent({
     name: "Transfer",
@@ -14,9 +14,6 @@ const Transfer = defineComponent({
         }
 
         const data = reactive({ selectedData: [] })
-        for (let i = 0; i < 30; i++) {
-            data.selectedData.push({ id: 1, name: '测试', checked: 'checked' })
-        }
         /**
          * 移除选中项
          * @param i 索引
@@ -24,8 +21,9 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, id: number | string) => {
             data.selectedData.splice(i, 1);
-            // treeData = removeChecked(id, this.treeData);
-            // // 取消搜索的数据被选中
+            console.log(props.data[0].checked = 'uncheck')
+            // props.data = removeChecked(id, props.data);
+            // 取消搜索的数据被选中
             // const sd = searchData;
             // if (sd && sd.length) {
             //     if (this.flat === 'mt') {
@@ -36,8 +34,85 @@ const Transfer = defineComponent({
             // }
         }
 
+        /**
+         * 取消树形结构选中的项
+         * @param id 需要取消选中的id
+         * @param mulData 数据
+         * @return {*}
+         */
+        const removeChecked = (id, mulData) => {
+            if (this.flat === 'mt') {
+                if (this.linkage) {
+                    /* 上下级联动 */
+                    return this.linkageSetUpperAndLowerStatus(mulData, id, 'uncheck');
+                }
+                // 上下级不联动
+                return mulData.map(d => {
+                    if (d.id === id) {
+                        d.checked = 'uncheck';
+                    } else {
+                        if (d.children && d.children.length) removeChecked(id, d.children);
+                    }
+                    return d;
+                });
+            }
+            return mulData.map(d => {
+                if (d.id === id) d.selected = false;
+                return d;
+            });
+        }
+
+        // 清空选中的数据
         const handleEmpty = () => {
             data.selectedData.splice(0)
+        }
+
+        /**
+         * 联动-设置选中的数据
+         * @param data 接收的结果
+         * @param tree 遍历列表
+         */
+        const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>): any => {
+            tree.forEach(d => {
+                if (!d.disabled) {
+                    if (props.notNull && props.returnParentNode) {
+                        if (d.checked === 'checked' || d.checked === 'notNull') {
+                            data.push({
+                                id: d.id,
+                                name: d.name
+                            });
+                        }
+                    } else {
+                        if (!d.children) {
+                            if (d.checked === 'checked') {
+                                data.push({
+                                    id: d.id,
+                                    name: d.name
+                                });
+                            }
+                        }
+                    }
+                }
+                if (d.children && d.children.length) setSelectedData(data, d.children);
+            });
+
+            return data;
+        }
+        
+        // 左侧tree勾选改变
+        const treeChange = (selected: any) => {
+            if (props.linkage) {
+                // 联动
+                data.selectedData = setSelectedData([], props.data)
+            } else {
+                // 不联动
+                // lastStage为true表示只能选择末级，处理方式与不联动一样
+                // if (checked === 'checked') {
+                //     data.selectedData.push({ id, name: name });
+                // } else {
+                //     data.selectedData = data.selectedData.filter(d => d.id !== id);
+                // }
+            }
         }
 
         return () => {
@@ -55,7 +130,7 @@ const Transfer = defineComponent({
                     <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
-                    <m-tree data={props.data} multiple={true} ></m-tree>
+                    <m-tree data={props.data} multiple={true} onChange={treeChange}></m-tree>
                 </section>
             </div>
 

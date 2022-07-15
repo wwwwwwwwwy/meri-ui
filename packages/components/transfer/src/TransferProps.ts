@@ -1,22 +1,21 @@
 import { PropType } from 'vue';
-import { Disabled } from '../../utils/types';
 
-type Item = {
-    id: string | number;
-    name: string;
-    checked: boolean | string,
+export type Item = {
+    id?: string | number;
+    name?: string;
+    checked?: boolean | string,
     disabled?: boolean;
 }
 
 export type TreeNode = {
-    id?:string|number,
-    name?:string|number,
-    open?:boolean,
-    disabled?:boolean,
-    checked?:string,
-    visible?:boolean,
-    children?:Array<TreeNode>,
-    [key:string]:any
+    id?: string | number,
+    name?: string | number,
+    open?: boolean,
+    disabled?: boolean,
+    checked?: string,
+    visible?: boolean,
+    children?: Array<TreeNode>,
+    [key: string]: any
 }
 
 export default {
@@ -34,5 +33,20 @@ export default {
     placeholder: {
         type: String,
         default: '请选择'
+    },
+    // 是否返回半选状态父对象数据
+    returnParentNode: {
+        type: Boolean,
+        default: true
+    },
+    //  是否返回半选状态的id
+    notNull: {
+        type: Boolean,
+        default: false
+    },
+    // 上下级联动
+    linkage: {
+        type: Boolean,
+        default: true
     }
 }
