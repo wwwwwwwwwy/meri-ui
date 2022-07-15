@@ -10,14 +10,7 @@
 		</section>
 		<section>
 			<div>前置标签</div>
-			<m-select
-				ref="select"
-				v-model="selectValue"
-				:options="list"
-				prefix="标签啦啦啦啦啦啦:"
-				clearable
-				searchable
-			>
+			<m-select ref="select" v-model="selectValue" :options="list" prefix="标签:" clearable searchable>
 			</m-select>
 		</section>
 	</div>
@@ -90,8 +83,12 @@ export default defineComponent({
 .select {
 	display: flex;
 	justify-content: space-between;
+	font-size: var(--font-m);
 	& > section {
 		margin-right: 20px;
+		> div {
+			margin-bottom: 5px;
+		}
 	}
 }
 </style>

@@ -22,6 +22,10 @@
 	position: relative;
 	font-weight: 400;
 	height: 32px;
+	&[mode='tags'] {
+		height: auto;
+		min-height: 32px;
+	}
 	&[disabled~='true'] {
 		background-color: #eff0f1;
 		cursor: not-allowed;
@@ -59,10 +63,13 @@
 		display: flex;
 		background: var(--gray-0);
 		&-tags {
-			overflow: hidden;
-			white-space: nowrap;
-			flex-shrink: 0;
 			margin-right: 5px;
+			height: fit-content;
+		}
+		&-multiple {
+			overflow: hidden;
+			flex-shrink: 0;
+			white-space: nowrap;
 		}
 		&-num {
 			padding: 0 5px;
@@ -91,12 +98,16 @@
 			border: none;
 			outline: none;
 			flex-shrink: 1;
+			flex-basis: 100%;
 			min-width: 10%;
 			font-weight: 400;
 			font-size: var(--font-m);
 			color: var(--gray-900);
 			caret-color: var(--primary-color);
 			background: inherit;
+			display: flex;
+			justify-content: flex-start;
+			flex-wrap: wrap;
 			&:focus {
 				border: none;
 				outline: none;

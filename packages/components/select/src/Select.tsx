@@ -178,7 +178,7 @@ const Select = defineComponent({
 
 		const getTriggerSizeProp = computed(() => {
 			return props.mode === 'tags' || props.size === 'auto'
-				? { minWidth: `${getSize.value}px` }
+				? { width: `${getSize.value}px` }
 				: { width: `${getSize.value}px` }
 		})
 
@@ -276,6 +276,9 @@ const Select = defineComponent({
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
 			const item = selectItems.value.splice(index, 1)
+			if (props.hasConfirm) {
+				cacheSelectItems.value = selectItems.value
+			}
 			emit('remove', item)
 		}
 
@@ -328,11 +331,13 @@ const Select = defineComponent({
 				props,
 				searchVal,
 				getSelectIds,
+				getSelectNames,
 				optionsArray,
 				handleClickItem,
 				handleCheckBoxClick,
 				setCacheOptions,
-				getSearchOptions
+				getSearchOptions,
+				getHideNum
 			}) as unknown as SelectContext
 		)
 
@@ -345,6 +350,7 @@ const Select = defineComponent({
 			const selectProps = {
 				...attrs,
 				disabled,
+				mode: props.mode,
 				onClick: handleClickTrigger,
 				class: classNames
 			}
@@ -354,7 +360,7 @@ const Select = defineComponent({
 				switch (mode) {
 					case 'tags':
 						const tags = (getSelectNames.value as unknown as string[])
-							.slice(0, props.maxTagCount || -1)
+							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
 							.map((name, index) => {
 								return (
 									<Tag
@@ -367,11 +373,7 @@ const Select = defineComponent({
 									</Tag>
 								)
 							})
-						const endTag = (
-							<Tag v-show={getHideNum.value > 0} closable={false}>
-								+{getHideNum.value}
-							</Tag>
-						)
+						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
 						return (
 							<span class="m-select-inner-tags">
 								{tags}
@@ -380,7 +382,7 @@ const Select = defineComponent({
 						)
 					case 'multiple':
 						return (
-							<span class="m-select-inner-tags">
+							<span class="m-select-inner-multiple">
 								已选择
 								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
 							</span>

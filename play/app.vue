@@ -33,7 +33,6 @@
 			clearable
 			searchable
 			hasConfirm
-			size="small"
 			style="margin-top: 50px; margin-left: 50px"
 		>
 		</m-select>

@@ -10,12 +10,13 @@ sidebarDepth: 2
 
 ## 基础用法
 
-适用广泛的基础单选 v-model 的值为当前被选中的 m-option 的 value 属性值
+<demo src="./test/select.vue" langue="vue"  title="单选下拉" desc="适用广泛的基础单选 v-model 的值为当前被选中的 item 的 id 属性值, 如果使用template风格则选中值为m-option的value属性">
+</demo>
 
-<ClientOnly>
-  <demo src="./test/select.vue" langue="vue"  title="默认下拉" desc="默认下拉">
-  </demo>
-</ClientOnly>
+## 多选下拉
+
+<demo src="./test/multiple.vue" langue="vue"  title="多种回显风格" desc="设置multiple属性开启多选模式, 通过mode属性控制回显风格, v-model的值为已选项的id组成的数组, 如果是tempalte风格则为m-option的value组成的数组">
+</demo>
 
 ## API
 
