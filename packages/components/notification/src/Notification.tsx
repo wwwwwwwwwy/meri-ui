@@ -113,7 +113,7 @@ export default defineComponent({
                         }
                         
                         <div className={contentClasName}>
-                            <div className="m-notification__content__header">{item.id}</div>
+                            <div className="m-notification__content__header">{item.title}</div>
                             {
                                 item.dangerouslyUseHTMLString ?
                                 <div className="m-notification__content__text" v-html={item.content}></div> 
