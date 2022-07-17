@@ -3,6 +3,8 @@ import {
 	h,
 	ref,
 	computed,
+    watch,
+    watchEffect,
 } from 'vue'
 import { TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
@@ -58,7 +60,9 @@ const TreeSelect = defineComponent({
 		}
         
 		const search = ref('')
-
+        watchEffect(()=>{
+            console.log(selected.value)
+        })
 		const renderFn = () => {
 			return (
 				<div class={Array.from(classNames.value)}>

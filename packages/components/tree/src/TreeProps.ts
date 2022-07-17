@@ -1,6 +1,4 @@
 import { PropType } from "vue";
-import { Disabled } from "../../utils/types";
-import { State } from '../../checkbox/src/CheckboxProps'
 export type TreeNode = {
     id?:string|number,
     name?:string|number,
@@ -119,7 +117,7 @@ const treeProps = {
         default:[]
     }
 
-} as const;
+};
 
 
 export default treeProps;

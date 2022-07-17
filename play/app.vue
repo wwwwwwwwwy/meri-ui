@@ -49,7 +49,7 @@
 	import { defineComponent, ref,onMounted,Ref,watch } from "vue";
 	import mockData from './data.json'
 	import {MTree} from '../packages/components/tree/index'
-	import { TreeNode } from "../packages/components/treeSelect/src/TreeSelectProps";
+	import {TreeNode} from '../packages/components/tree/src/TreeProps'
 	export default defineComponent({
 		setup() {
 			const tree:Ref<typeof MTree> = ref(MTree)

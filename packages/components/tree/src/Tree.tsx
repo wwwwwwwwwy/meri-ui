@@ -48,15 +48,76 @@ const Tree = defineComponent({
         }
         let nodeList = computed(()=>flatten(source,0,null)).value
         
+         // 处理父级勾选状态
+         const updateTree = ()=>{
+            const findTarget = (list:Array<TreeNode>)=>{
+                for(let i = 0;i<list.length;i++){
+                    let item = list[i]
+                    let children:Array<TreeNode> = item[nodeChildren]
+                    if(children && children.length){
+                        findTarget(children)
+                        let num = 0
+                        children.some((i:TreeNode)=>{
+                            //正常节点判断勾选状态
+                            if(i.checked ==='notNull' || (i.disabled && i.childrenCheck==='notNull')){
+                                num=-1
+                                return true
+                            }else if(i.checked === 'checked' ||(i.disabled && i.childrenCheck==='checked')){
+                                num++
+                            }
+                        })
+                        let list = props.ignoreDisabled?children.filter(k=>!k.disabled || (k.disabled && k.childrenCheck)):children
+                        if(num===0){
+                            item.disabled?item.childrenCheck='uncheck':item.checked = 'uncheck'
+                        }else if(num<0 || num!==list.length){
+                            item.disabled?item.childrenCheck='notNull':item.checked = 'notNull'
+                        }else{
+                            item.disabled?item.childrenCheck='checked':item.checked = 'checked'
+                        }
+                    }
+                }
+            }
+            findTarget(source)
+        }
+
+        // 更新选中节点信息
+        const updateSelected = ()=>{
+            selected.value.clear()
+            const changeSelected = (list:Array<TreeNode>)=>{
+                list.forEach((node:TreeNode)=>{
+                    if(node.checked==='checked' || (node.checked==='notNull' && props.notNull)){
+                        if(!(props.lastStage && node[nodeChildren]?.length) || !node.disabled){
+                            selected.value.add(node)
+                        }
+                    }
+                    if(node[nodeChildren] && node[nodeChildren].length){
+                        changeSelected(node[nodeChildren])
+                    }
+                })
+            }
+            changeSelected(source)
+        }
+
+        //触发change事件
+        const emitChange = (node?:TreeNode)=>{
+            let allSelected = Array.from(toRaw(selected.value))
+            allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
+            currentSelectNode.value = node || null
+            emit("change", allSelected, node)
+            emit("update:modelValue",allSelected.map((node)=>node[props.nodeKey]))
+        }
+
         //监听tree数据变化
         watch(()=>props.data,()=>{
             source = _.clone(props.data)
-        })
+        },{immediate:true})
         watch(()=>props.modelValue,(newVal,oldVal)=>{
+            console.log(props.modelValue)
             if(!isEqual(newVal,Array.from(toRaw(selected.value)).map((node)=>node[props.nodeKey]))){
-                nodeList.forEach((node:TreeNode)=>{
-                    node.checked='uncheck'
-                })
+                // nodeList.forEach((node:TreeNode)=>{
+                //     node.checked='uncheck'
+                // })
+                treeChangeField(source,'checked','uncheck')
                 for(let i = 0;i<props.modelValue.length;i++){
                     let id = props.modelValue[i]
                     let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
@@ -73,10 +134,11 @@ const Tree = defineComponent({
                 updateSelected()
                 emitChange()
             }
-        })
+        },{immediate:true})
+
+        //挂载后
         onMounted(()=>{
-            //挂载后  处理select情况下滚动定位情况
-            console.log(9999)
+              //处理select情况下滚动定位情况
         })
 
         //是否全部展开树,lazy时不可用
@@ -129,15 +191,7 @@ const Tree = defineComponent({
             classNames.value.delete("active");
         })
 
-        //触发change事件
-        const emitChange = (node?:TreeNode)=>{
-            let allSelected = Array.from(toRaw(selected.value))
-            allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
-            currentSelectNode.value = node || null
-            emit("change", allSelected, node)
-            emit("update:modelValue",allSelected.map((node)=>node[props.nodeKey]))
-        }
-
+        
         //节点点击事件
         //更新当前节点信息
         const updateCurrentNode = (node:TreeNode)=>{
@@ -244,55 +298,8 @@ const Tree = defineComponent({
 
         
 
-        // 处理父级勾选状态
-        const updateTree = ()=>{
-            const findTarget = (list:Array<TreeNode>)=>{
-                for(let i = 0;i<list.length;i++){
-                    let item = list[i]
-                    let children:Array<TreeNode> = item[nodeChildren]
-                    if(children && children.length){
-                        findTarget(children)
-                        let num = 0
-                        children.some((i:TreeNode)=>{
-                            //正常节点判断勾选状态
-                            if(i.checked ==='notNull' || (i.disabled && i.childrenCheck==='notNull')){
-                                num=-1
-                                return true
-                            }else if(i.checked === 'checked' ||(i.disabled && i.childrenCheck==='checked')){
-                                num++
-                            }
-                        })
-                        let list = props.ignoreDisabled?children.filter(k=>!k.disabled || (k.disabled && k.childrenCheck)):children
-                        if(num===0){
-                            item.disabled?item.childrenCheck='uncheck':item.checked = 'uncheck'
-                        }else if(num<0 || num!==list.length){
-                            item.disabled?item.childrenCheck='notNull':item.checked = 'notNull'
-                        }else{
-                            item.disabled?item.childrenCheck='checked':item.checked = 'checked'
-                        }
-                    }
-                }
-            }
-            findTarget(source)
-        }
-
-        // 更新选中节点信息
-        const updateSelected = ()=>{
-            selected.value.clear()
-            const changeSelected = (list:Array<TreeNode>)=>{
-                list.forEach((node:TreeNode)=>{
-                    if(node.checked==='checked' || (node.checked==='notNull' && props.notNull)){
-                        if(!(props.lastStage && node[nodeChildren]?.length) || !node.disabled){
-                            selected.value.add(node)
-                        }
-                    }
-                    if(node[nodeChildren] && node[nodeChildren].length){
-                        changeSelected(node[nodeChildren])
-                    }
-                })
-            }
-            changeSelected(source)
-        }
+       
+        
 
         // 勾选当前节点
         const clickCheckbox = (node:TreeNode,e?:Event)=>{

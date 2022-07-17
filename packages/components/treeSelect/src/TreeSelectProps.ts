@@ -1,5 +1,5 @@
 import { PropType } from "vue";
-import { TreeNode } from "../../tree/src/TreeProps";
+import { TreeNode,selectIds} from "../../tree/src/TreeProps";
 export type NodeProps = {
     label?:string,
     class?:string,
@@ -99,6 +99,14 @@ const treeSelectProps = {
     hasConfirm:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    height:{
+        type:Number as PropType<number>,
+        default:308
+    },
+    modelValue:{
+        type:Array as PropType<selectIds[]>,
+        default:[]
     }
 
 } as const;
