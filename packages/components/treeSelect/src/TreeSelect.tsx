@@ -2,14 +2,18 @@ import {
 	defineComponent,
 	h,
 	ref,
+	Ref,
 	computed,
     watch,
     watchEffect,
+		onUnmounted,
+		onMounted,
+		nextTick
 } from 'vue'
-import { TreeNode } from '../../tree/src/TreeProps'
+import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
 import '../styles/index.less'
-import _ from 'lodash'
+import _, { isEqual } from 'lodash'
 import Tree from '../../tree/src/Tree'
 import Select from '../../select/src/Select'
 import { Item } from '../../utils/types'
@@ -25,7 +29,7 @@ const TreeSelect = defineComponent({
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
 
-		const selected = ref([])
+		const selected:Ref<selectIds[]> = ref([])
 
 		//将树数据转成一维数组给select组件回显使用
 		const options = computed(() => {
@@ -37,8 +41,8 @@ const TreeSelect = defineComponent({
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
-                node.parent = parent
-                node.showName = searchLabel(node)
+					node.parent = parent
+					node.showName = searchLabel(node)
 				arr.push(node)
 				if (node[nodeChildren] && node[nodeChildren].length) {
 					arr = [...arr, ...flatten(node[nodeChildren],node)]
@@ -58,11 +62,24 @@ const TreeSelect = defineComponent({
 			}
 			return list.join('/')
 		}
-        
+
 		const search = ref('')
-        watchEffect(()=>{
-            console.log(selected.value)
-        })
+		const selectOpen = ()=>{
+			tree.value!.scrollToSelected()
+		}
+		watch(()=>props.modelValue,(newVal)=>{
+			selected.value = newVal
+		},{immediate:true})
+		watchEffect(()=>{
+			if(!props.hasConfirm){
+				emit('update:modelValue',selected.value)
+			}
+		})
+		const updateData=()=>{
+			nextTick(()=>{
+				emit('update:modelValue',selected.value)
+			})
+		}
 		const renderFn = () => {
 			return (
 				<div class={Array.from(classNames.value)}>
@@ -73,15 +90,20 @@ const TreeSelect = defineComponent({
 						mode="tags"
 						onSearch={word => (search.value = word)}
 						searchable
-                        hasConfirm={props.hasConfirm}
+            hasConfirm={props.hasConfirm}
+						onFocus={selectOpen}
+						onConfirm={updateData}
+						onRemove={updateData}
+						onClear={updateData}
 					>
-						<Tree {...props} v-model={selected.value} filterNodeMethod={search.value}  />
+						<Tree ref="tree" {...props} v-model={selected.value} filterNodeMethod={search.value}/>
 					</Select>
 				</div>
 			)
 		}
 		return {
-			renderFn
+			renderFn,
+			tree
 		}
 	},
 	render() {

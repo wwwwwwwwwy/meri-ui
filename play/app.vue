@@ -37,15 +37,15 @@
 			:props="{label:'name'}"
 			@change="treeChange"
 			:multiple="true"
-			:defaultExpandAll="false"
+			:defaultExpandAll="true"
 			:indent="15"
 			:lastStage="false"
-			:virtual="false"
-			:filter-node-method="input"
+			:virtual="true"
 			:checkStrictly="false"
 			ref="tree"
 			@currentChange="currentNode"
 			:hasConfirm="true"
+			v-model="treeSelectd"
 			>
 		</m-tree-select>
 	</div>
@@ -53,23 +53,25 @@
 
 <script lang="ts">
 	import { defineComponent, ref,onMounted,Ref,watch } from "vue";
-	import mockData from './data.json'
 	import {MTree} from '../packages/components/tree/index'
 	import {TreeNode} from '../packages/components/tree/src/TreeProps'
 	export default defineComponent({
 		setup() {
 			const tree:Ref<typeof MTree> = ref(MTree)
-			const data = ref([mockData])
+			const data = ref([])
 			const treeChange = (selected:TreeNode[],node:TreeNode)=>{
 				console.log('已选中节点数组为：'+selected)
 				console.log('当前节点为:'+node)
 			}
-			const input = ref('')
+			const treeSelectd:Ref<number[]> = ref([])
 			const currentNode = (node:any)=>{
 				console.log('当前节点为:'+node)
 			}
-
-			return { data,treeChange,tree ,input,currentNode};
+			watch(treeSelectd,()=>{
+				console.log('当前数据为:')
+				console.log(treeSelectd.value)
+			})
+			return { data,treeChange,tree ,treeSelectd,currentNode};
 		},
 	});
 </script>

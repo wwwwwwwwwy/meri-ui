@@ -11,7 +11,8 @@ import {
 	nextTick,
 	provide,
 	reactive,
-	Fragment
+	Fragment,
+	toRaw
 } from 'vue'
 import {
 	templateRef,
@@ -82,7 +83,9 @@ const Select = defineComponent({
 				searchVal.value = ''
 			}
 		}
-
+		const confirm = () => {
+			emit("confirm")
+		}
 		const isActive = ref(false)
 		const { focused } = useFocus(refInput)
 		const isHovered = useElementHover(target)
@@ -189,10 +192,8 @@ const Select = defineComponent({
 		})
 
 		watchEffect(() => {
-			console.log('emitupdate')
 			emit('update:modelValue', getSelectIds.value)
 		})
-
 		watch(
 			() => props.modelValue,
 			newVal => {
@@ -227,6 +228,7 @@ const Select = defineComponent({
 		const handleConfirm = () => {
 			cacheSelectItems.value = [...selectItems.value]
 			blur()
+			confirm()
 		}
 
 		const handleCancel = () => {
@@ -498,13 +500,14 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
-						{selfOpen.value ? (
+						{/* {selfOpen.value ? ( */}
 							<div
 								ref="popup"
 								class="m-select-menu"
 								size={props.size}
 								virtual={props.virtual}
 								style={{ ...windowStyle, ...getMenuSizeProp.value }}
+								v-show={selfOpen.value}
 							>
 								{slots.panelHeader?.()}
 								{slots.default ? (
@@ -519,7 +522,7 @@ const Select = defineComponent({
 									: null}
 								{slots.panelFooter?.() || footer}
 							</div>
-						) : null}
+						{/* ) : null} */}
 					</Transition>
 				</Teleport>
 			)
