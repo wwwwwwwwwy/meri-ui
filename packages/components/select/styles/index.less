@@ -12,7 +12,7 @@
 	padding: 0;
 	outline: none;
 	border-radius: 0;
-	background-color: transparent;
+	background-color: var(--gray-0);
 	width: max-content;
 	line-height: var(--line-xxxxl);
 	font-size: var(--font-m);
@@ -22,11 +22,11 @@
 	position: relative;
 	font-weight: 400;
 	height: 32px;
-	&[disabled~='true'] {
-		background-color: #eff0f1;
-		cursor: not-allowed;
+	&[mode='tags'] {
+		height: auto;
+		min-height: 32px;
 	}
-	.icon {
+	&-icon {
 		position: absolute;
 		top: 0;
 		right: 0;
@@ -39,22 +39,13 @@
 		transition: transform 0.2s;
 		color: var(--gray-500);
 	}
-	.placeholder {
+	&-placeholder {
 		color: var(--gray-400);
 	}
-	.rotate {
+	&-rotate {
 		transform: rotate(-180deg);
 	}
-	&-num {
-		padding: 0 5px;
-		color: var(--primary-color);
-	}
-	&-value {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.inner-select {
+	&-inner {
 		height: 100%;
 		width: 100%;
 		border: 1px solid var(--gray-400);
@@ -66,18 +57,44 @@
 		min-height: 30px;
 		outline: none;
 		display: flex;
-		background: var(--gray-0);
 		&-tags {
+			margin-right: 5px;
+			height: fit-content;
+		}
+		&-multiple {
 			overflow: hidden;
+			flex-shrink: 0;
+			white-space: nowrap;
+		}
+		&-num {
+			padding: 0 5px;
+			color: var(--primary-color);
+		}
+		&-value {
+			max-width: 60%;
+			overflow: hidden;
+			text-overflow: ellipsis;
 			white-space: nowrap;
 			flex-shrink: 0;
-			margin-right: 5px;
+			&[searchable='false'] {
+				max-width: 100%;
+			}
+		}
+		&-prefix {
+			font-size: var(--font-m);
+			font-weight: 400;
+			color: var(--notes-color);
+			flex-shrink: 0;
+			padding-right: 3px;
+			max-width: 30%;
+			overflow: hidden;
 		}
 		&-input {
 			border: none;
 			outline: none;
 			flex-shrink: 1;
-			min-width: 50px;
+			flex-basis: 100%;
+			min-width: 10%;
 			font-weight: 400;
 			font-size: var(--font-m);
 			color: var(--gray-900);
@@ -95,13 +112,14 @@
 		&:hover {
 			border: 1px solid var(--blue-400);
 		}
-		&-prefix {
-			font-size: var(--font-m);
-			font-weight: 400;
-			color: var(--notes-color);
-			flex-shrink: 0;
-			// padding-right: 5px;
+		&[disabled='true'] {
+			background-color: var(--gray-400);
+			cursor: not-allowed;
 		}
+		&[disabled='true']:hover {
+			border: 1px solid var(--gray-400);
+		}
+
 		&[active='true'] {
 			border: 1px solid var(--blue-600);
 		}

@@ -1,19 +1,21 @@
+/*
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-11 10:45:41
+ */
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import vueJsx from '@vitejs/plugin-vue-jsx'
+import vueJsx from "@vitejs/plugin-vue-jsx";
 
 export default defineConfig({
-  // resolve: {
-  //   alias: {
-  //     'vue': 'vue/dist/vue.esm-bundler.js'
-  //   }
-  // },
-  plugins: [
-    vue(),
-    vueJsx()
-  ],
+  base: "/",
+  plugins: [vue(), vueJsx()],
   esbuild: {
-    jsxFactory: 'h',
-    jsxFragment: 'Fragment'
-  }
+    jsxFactory: "h",
+    jsxFragment: "Fragment",
+  },
+  server: {
+    port: 8080,
+  },
 });

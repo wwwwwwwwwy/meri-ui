@@ -127,6 +127,7 @@ const Select = defineComponent({
 		})
 
 		const getPlaceholder = computed(() => {
+			if (isShowValue.value) return ''
 			if (props.placeholder) return props.placeholder
 			return props.searchable ? '搜索或选择内容' : '请选择'
 		})
@@ -177,7 +178,7 @@ const Select = defineComponent({
 
 		const getTriggerSizeProp = computed(() => {
 			return props.mode === 'tags' || props.size === 'auto'
-				? { minWidth: `${getSize.value}px` }
+				? { width: `${getSize.value}px` }
 				: { width: `${getSize.value}px` }
 		})
 
@@ -188,6 +189,7 @@ const Select = defineComponent({
 		})
 
 		watchEffect(() => {
+			console.log('emitupdate')
 			emit('update:modelValue', getSelectIds.value)
 		})
 
@@ -209,7 +211,7 @@ const Select = defineComponent({
 		})
 
 		const getIsShowClear = computed(() => {
-			return isShowValue.value && props.clearable && isHovered.value
+			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
 		})
 
 		const getTagText = (text: string): string => {
@@ -274,6 +276,9 @@ const Select = defineComponent({
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
 			const item = selectItems.value.splice(index, 1)
+			if (props.hasConfirm) {
+				cacheSelectItems.value = selectItems.value
+			}
 			emit('remove', item)
 		}
 
@@ -315,7 +320,7 @@ const Select = defineComponent({
 					return
 				}
 				const el = refPopup.value.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
-				const top = el?.offsetTop || 0
+				const top = el?.offsetTop - 40 || 0
 				refPopupContent.value.scrollTop = top
 			})
 		}
@@ -326,11 +331,13 @@ const Select = defineComponent({
 				props,
 				searchVal,
 				getSelectIds,
+				getSelectNames,
 				optionsArray,
 				handleClickItem,
 				handleCheckBoxClick,
 				setCacheOptions,
-				getSearchOptions
+				getSearchOptions,
+				getHideNum
 			}) as unknown as SelectContext
 		)
 
@@ -343,6 +350,7 @@ const Select = defineComponent({
 			const selectProps = {
 				...attrs,
 				disabled,
+				mode: props.mode,
 				onClick: handleClickTrigger,
 				class: classNames
 			}
@@ -352,7 +360,7 @@ const Select = defineComponent({
 				switch (mode) {
 					case 'tags':
 						const tags = (getSelectNames.value as unknown as string[])
-							.slice(0, props.maxTagCount || -1)
+							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
 							.map((name, index) => {
 								return (
 									<Tag
@@ -365,58 +373,68 @@ const Select = defineComponent({
 									</Tag>
 								)
 							})
-						const endTag = (
-							<Tag v-show={getHideNum.value > 0} closable={false}>
-								+{getHideNum.value}
-							</Tag>
-						)
+						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
 						return (
-							<span class="inner-select-tags">
+							<span class="m-select-inner-tags">
 								{tags}
 								{endTag}
 							</span>
 						)
 					case 'multiple':
 						return (
-							<span class="inner-select-tags">
+							<span class="m-select-inner-multiple">
 								已选择
-								<span class="m-select-num">{getSelectItems.value.length}</span>项
+								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
 							</span>
 						)
 					default:
-						return <span class="m-select-value">{getSelectNames.value}</span>
+						return (
+							<span searchable={props.searchable} class="m-select-inner-value">
+								{getSelectNames.value}
+							</span>
+						)
 				}
 			}
+
 			// 输入框
 			const input = (
-				<div class="inner-select" style={getTriggerSizeProp.value} size={props.size} active={isActive.value}>
-					{slots.prefix ? <span class="inner-select-prefix">{slots.prefix?.()}</span> : null}
+				<div
+					class="m-select-inner"
+					disabled={props.disabled}
+					style={getTriggerSizeProp.value}
+					size={props.size}
+					active={isActive.value}
+				>
+					{slots.prefix || props.prefix ? (
+						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
+					) : null}
 					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
 					{props.searchable ? (
 						<input
 							ref="input"
 							v-show={!isShowValue.value || props.multiple}
 							value={searchVal.value || undefined}
-							class="inner-select-input"
+							class="m-select-inner-input"
 							active={isActive.value}
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
 							oninput={onSearchChange}
 						/>
 					) : (
-						<span v-show={!isShowValue.value} class="placeholder">
+						<span v-show={!isShowValue.value} class="m-select-placeholder">
 							{getPlaceholder.value}
 						</span>
 					)}
 				</div>
 			)
+
 			// 下拉图标和清空图标
 			const icon = slots.suffixIcon?.() || (
-				<span class={['icon', 'IconUp', selfOpen.value ? 'rotate' : '']}></span>
+				<span class={['m-select-icon', 'IconUp', selfOpen.value ? 'm-select-rotate' : '']}></span>
 			)
 			const clearIcon = slots.clearIcon?.() || (
 				<span
-					class="icon"
+					class="m-select-icon"
 					onClick={(e: MouseEvent) => {
 						handleClear(e)
 					}}
@@ -424,6 +442,7 @@ const Select = defineComponent({
 					<img src={iconClear}></img>
 				</span>
 			)
+
 			// 下拉弹窗
 			const option = props.virtual ? (
 				<div {...containerProps} style={{ height: getIsEmpty.value ? '0px' : '300px' }}>
@@ -474,6 +493,7 @@ const Select = defineComponent({
 					</Button>
 				</section>
 			) : null
+
 			// window
 			const window = (
 				<Teleport to="body">

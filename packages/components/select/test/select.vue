@@ -1,18 +1,18 @@
 <template>
 	<div class="select">
-		单选选择器
-
-		<m-select
-			ref="select"
-			v-model="selectValue"
-			:options="list"
-			:maxTagCount="10"
-			:maxTagTextLength="5"
-			multiple
-			clearable
-			searchable
-		>
-		</m-select>
+		<section>
+			<div>单选选择器</div>
+			<m-select v-model="selectValue" :options="list"> </m-select>
+		</section>
+		<section>
+			<div>可搜索可清空</div>
+			<m-select v-model="selectValue" :options="list" clearable searchable> </m-select>
+		</section>
+		<section>
+			<div>前置标签</div>
+			<m-select ref="select" v-model="selectValue" :options="list" prefix="标签:" clearable searchable>
+			</m-select>
+		</section>
 	</div>
 </template>
 
@@ -79,4 +79,16 @@ export default defineComponent({
 })
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+.select {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--font-m);
+	& > section {
+		margin-right: 20px;
+		> div {
+			margin-bottom: 5px;
+		}
+	}
+}
+</style>
