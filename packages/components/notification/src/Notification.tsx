@@ -129,7 +129,7 @@ export default defineComponent({
                                         return <div onClick={addEvent.bind(this,itemFooter,index,item)} className="m-notification__footer__item">
                                             <MButton 
                                             type={itemFooter.type ? itemFooter.type : 'link'} 
-                                            size={itemFooter.size ? itemFooter.size : 'large'}>
+                                            size={itemFooter.size ? itemFooter.size : 'medium'}>
                                                 {itemFooter.text}
                                             </MButton>
                                         </div>
