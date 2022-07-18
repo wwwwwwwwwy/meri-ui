@@ -8,11 +8,9 @@ export type SFCWithInstall<T> = T & Plugin;
 export const withInstall = <T, E extends Record<string, any>>(comp: T, extra?: E) => {
     (comp as SFCWithInstall<T>).install = function (app: App, prefix: string = 'M') {
         app.component(`${prefix.toUpperCase()}${(comp as any).name}`, comp);
-        // console.log(`${prefix.toUpperCase()}${(comp as any).name}`);
+        //指令注册
         if ((comp as any).directive) {
-            console.log((comp as any));
-              // (comp as any).name.toLowerCase()
-
+            app.directive(`${(comp as any).name.toLowerCase()}`, (comp as any).directive);
         }
     };
 
