@@ -107,6 +107,14 @@ const treeSelectProps = {
     searchable:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    mode:{
+        type: String as PropType<'multiple' | 'tags'>,
+		default: 'multiple'
+    },
+    disabled:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 } as const;

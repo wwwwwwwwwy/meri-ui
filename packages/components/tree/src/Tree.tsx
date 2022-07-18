@@ -15,7 +15,6 @@ const Tree = defineComponent({
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
-        console.log(props.height,reactive(useElementSize(mTree)).height)
         const classNames = ref(new Set(['m-tree']));
         let source:Array<TreeNode> =props.data
         //节点props字段处理
@@ -241,7 +240,6 @@ const Tree = defineComponent({
         const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
-            
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
@@ -300,7 +298,7 @@ const Tree = defineComponent({
                     treeChangeField([node],'checked','checked',true)
                 }
                 //关联父子关系时更新状态
-                updateTree()
+                !props.lastStage && updateTree()
             }else{
                 node.checked=node.checked==='checked'?'uncheck':'checked'
             }

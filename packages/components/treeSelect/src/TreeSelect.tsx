@@ -101,10 +101,11 @@ const TreeSelect = defineComponent({
 				<div class={Array.from(classNames.value)}>
 					<Select
 						ref="select"
+						disabled={props.disabled}
 						options={options.value as Item[]}
 						v-model={selected.value}
 						multiple={props.multiple}
-						mode="tags"
+						mode={props.mode}
 						onSearch={word => (search.value = word)}
 						searchable={props.searchable}
             hasConfirm={props.hasConfirm}

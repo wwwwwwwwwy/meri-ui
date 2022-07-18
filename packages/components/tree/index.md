@@ -1,6 +1,6 @@
 ---
 index: 0
-text: Tree
+text: Tree 树
 sidebarDepth: 2
 ---
 # Tree 树
@@ -60,10 +60,11 @@ sidebarDepth: 2
 
 ### 属性
 
-| 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
+| 名称     | 类型    | 可选值/示例                                   | 默认值  | 说明                                                       |
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
 | data     | Array   |                                                 | []      | 树结构数据  |
 | v-model  | Array |                                               | []   | 已选中选中节点信息
+| props  | Object |例如：`{label:"name",children:"list",class:"mytree-node"}` | {}   | 可配置节点信息，如节点显示的label对应字段、children对应字段，以及节点class名配置
 | nodeKey  | String  |                                                 | id | 节点唯一标识                                                   |
 | multiple | Boolean |  true / false                                     | false   | 是否开启多选                                                   |
 | defaultExpandAll | Boolean |  true / false                            | false   | 是否默认全部展开                                             |

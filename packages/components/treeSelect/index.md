@@ -46,6 +46,8 @@ sidebarDepth: 2
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
 | hasConfirm  | Boolean |true/ false               | false   | 是否支持确认按钮
 | searchable  | Boolean |true/ false               | false   | 是否支持搜索功能
+| mode  | String |tags/multiple               | multiple   | 选中后回显样式 multiple为个数  tags为标签
+| disabled  | Boolean |true/ false               | false   | 是否禁用
 
 ### 事件
 
