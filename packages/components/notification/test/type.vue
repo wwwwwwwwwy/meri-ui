@@ -7,30 +7,30 @@
 <script lang="ts">
 import { AnyTypeAnnotation } from '@babel/types';
 import { defineComponent } from 'vue';
-import Notification from "../index";
+import $notify from "../index";
 
 export default defineComponent({
     setup() {
         const open1 = (item: any) => {
-            Notification.success({
+            $notify.success({
                 title: 'Success',
                 content: 'This is a success message',
             });
         }
         const open2 = (item: any) => {
-            Notification.warning({
+            $notify.warning({
                 title: 'Warning',
                 content: 'This is a success message',
             });
         }
         const open3 = (item: any) => {
-            Notification.info({
+            $notify.info({
                 title: 'Info',
                 content: 'This is a success message',
             });
         }
         const open4 = (item: any) => {
-            Notification.error({
+            $notify.error({
                 title: 'Error',
                 content: 'This is a success message',
             });

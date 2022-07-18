@@ -1,7 +1,9 @@
 import { defineComponent, h } from 'vue'
 import { tagProps, tagEmits, tagSlots } from './TagProps'
-import { templateRef } from '@vueuse/core'
 import iconClear from '../assets/clear.svg'
+// @ts-ignore
+import { IconMeriComponentClose } from 'meri-icon'
+import 'meri-icon/lib/style.css'
 
 const Tag = defineComponent({
 	components: {},
@@ -23,14 +25,14 @@ const Tag = defineComponent({
 		}
 		return () => {
 			const clearIcon = (
-				<span class="m-tag-icon" onClick={handleClose}>
-					<img src={iconClear}></img>
+				<span class="m-select-tag-icon" onClick={handleClose}>
+					<IconMeriComponentClose></IconMeriComponentClose>
 				</span>
 			)
 			// 渲染内容
 			return (
-				<span class="m-tag" onClick={handleClick}>
-					<span class="m-tag-content">{props.content ? props.content : slots.default?.()}</span>
+				<span class="m-select-tag" onClick={handleClick}>
+					<span class="m-select-tag-content">{props.content ? props.content : slots.default?.()}</span>
 					{props.closable ? clearIcon : null}
 				</span>
 			)
