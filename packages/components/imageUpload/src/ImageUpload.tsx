@@ -15,6 +15,7 @@ import imageUploadProps from "./ImageUploadProps"
 import AddIcon from "./icon/addIcon";
 import ImgError from './icon/imgError';
 import CloseIcon from './icon/closeIcon'
+import { cloneDeep } from 'lodash'
 const iconRenderMap = {
     add: () => <AddIcon />,
 
@@ -29,20 +30,21 @@ type imgItem = {
 const ImageUpload = defineComponent({
     name: "ImageUpload",
     props: imageUploadProps,
-    emits: ['close', "update:isShow"],
+    emits: ['change', 'changList'],
     setup(props, { slots, emit }) {
         const imgList = reactive<imgItem[]>([]);
         const input = templateRef<HTMLElement>('input')
         let num = -1;
         const disableUpload = ref(true)
         const modalStatus = ref(true)
-        const imgSrc = ref('')
-        const itemSelect: any = reactive({ scale: 1, src: '' });
+
+        const itemSelect: any = reactive({ scale: 1, src: '', index: null });
         const imageUploadProp: any = reactive({})
         return () => {
             // 上传图片
             const uploadImgApi = (file: any) => {
                 if (file && file.length) {
+                    emit('change', file)
                     const fileArray = [...file]
                     for (let index = 0; index < fileArray.length; index++) {
                         if (maxLimit()) {
@@ -65,7 +67,6 @@ const ImageUpload = defineComponent({
                     onUploadProgress: (e) => {
                         imgList.forEach((item, key) => {
                             if (item.index == index) {
-                                console.log(index, 'nihahah')
                                 imgList[key] = { status: 'process', src: ``, index, width: ((e.loaded / e.total) * 100).toFixed(2), scale: 0 }
                             }
                         })
@@ -73,7 +74,6 @@ const ImageUpload = defineComponent({
                     timeout: 5000,
                 }).then((res: any) => {
                     if (res) {
-                        console.log(index, 'xuanran')
                         const url = res.data?.url
                         imgList.forEach((item, key) => {
                             if (item.index == index) {
@@ -81,10 +81,12 @@ const ImageUpload = defineComponent({
                                 maxLimit()
                             }
                         })
+                        urlList(imgList)
                     }
                 }).catch(() => {
                     imgList[num] = { status: 'error', src: '', index: num, width: '', scale: 0 }
                     maxLimit()
+                    urlList(imgList)
                 })
             }
             // 达到图片限制
@@ -105,21 +107,36 @@ const ImageUpload = defineComponent({
                 uploadImgApi(file)
 
             };
+            //  删除图片
             const onClick = (e: Event, item: any) => {
                 e.stopPropagation();
 
                 let nums: number = 0
-                console.log(item, 'itemock')
+
                 imgList.forEach((op, indexs) => {
                     if (item.index == op.index) {
-                        console.log(indexs, 'hehe')
+
                         nums = indexs
                     }
                 })
                 imgList.splice(nums, 1)
-                console.log(imgList, 'nowlIST')
+                urlList(imgList)
                 maxLimit()
             };
+            // 上传图片成功集合
+            const urlList = (list: Array<any>) => {
+                let arr: any = []
+                if (list && list.length) {
+                    list.forEach(item => {
+                        console.log(item, 'nihaha')
+                        arr.push(item.src || '')
+                    })
+
+                    emit('changList', cloneDeep(arr));
+                } else {
+                    emit('changList', []);
+                }
+            }
             // 关闭图片框
             const closeModal = () => {
                 modalStatus.value = true
@@ -128,7 +145,9 @@ const ImageUpload = defineComponent({
             const openModal = (e: Event, item: imgItem) => {
                 modalStatus.value = false
                 if (item.status == 'sucess') {
-                    imgSrc.value = item.src
+                    itemSelect.src = item.src
+                    itemSelect.scale = item.scale
+                    itemSelect.index = item.index
                 }
             }
             // 缩放图片
@@ -150,10 +169,42 @@ const ImageUpload = defineComponent({
                     itemSelect.scale < 2 && (itemSelect.scale += 0.1)
                 }
             }
+            // 切换图片
+            const imgTurn = (arrow: string) => {
+                for (let k = 0; k < imgList.length; k++) {
+                    if (imgList[k].index == itemSelect.index) {
+                        if (arrow == 'right') {
+                            if (k != imgList.length - 1) {
+                                itemSelectProps(imgList[k + 1].src, 1, imgList[k + 1].index)
+                                return
+                            } else {
+                                itemSelectProps(imgList[0].src, 1, imgList[0].index)
+                                return
+                            }
+                        } else {
+                            if (k != 0) {
+                                itemSelectProps(imgList[k - 1].src, 1, imgList[k - 1].index)
+                                return
+                            } else {
+                                itemSelectProps(imgList[imgList.length - 1].src, 1, imgList[imgList.length - 1].index)
+                                return
+                            }
+                        }
+
+                    }
+                }
+            }
+            // 赋值问题
+            const itemSelectProps = (src: string, scale: number, index: number) => {
+                itemSelect.src = src
+                itemSelect.scale = scale
+                itemSelect.index = index
+            }
             // 打开图片框
             // // banner 整体样式
             const classNames = ['m-imageUpload', 'm-imageUpload-hover'];
             const contentNames = ['m-imageUpload-content', disableUpload.value ? 'm-imageUpload-hover' : null]
+            // 状态值切换
             const stateDom = (item: any) => {
                 if (item.status === 'error') {
                     return <aside class={["m-img-error", 'm-common-box']}>
@@ -197,22 +248,21 @@ const ImageUpload = defineComponent({
                     </div>) : null}
                     <aside class={{ 'm-image-modal': true, 'm-image-modal-status': modalStatus.value }}>
                         <div class='m-img-content' onWheel={(event) => wheelImg(event)}>
-                            <img src={imgSrc.value} alt="" style={{ transform: `scale(${itemSelect.scale || 1})` }} />
+                            <img src={itemSelect.src} alt="" style={{ transform: `scale(${itemSelect.scale || 1})` }} />
                         </div>
                         <div class='m-close-img-modal' onClick={closeModal}>
                             <IconMeriComponentCancel size={36} color='#606468' />
                         </div>
-                        <div class={['m-turn-left-btn', 'm-turn-btn']}>
+                        <div class={['m-turn-left-btn', 'm-turn-btn']} onClick={() => imgTurn('left')}>
                         </div>
-                        <div class={['m-turn-right-btn', 'm-turn-btn']}>
+                        <div class={['m-turn-right-btn', 'm-turn-btn']} onClick={() => imgTurn('right')}>
                         </div>
                         <footer class='m-footer-oprate-box'>
                             <IconMeriActionDownload size={12} />
                             <span class='m-spline-mark'></span>
-                            <IconMeriActionMinus size={12} onClick={()=>scaleChange('reduce')}/>
-                           
+                            <IconMeriActionMinus size={12} onClick={() => scaleChange('reduce')} />
                             <span class='m-spline-mark'></span>
-                            <IconMeriActionAdd size={12} onClick={()=>scaleChange('')}/>
+                            <IconMeriActionAdd size={12} onClick={() => scaleChange('')} />
                         </footer>
                     </aside>
                 </div>

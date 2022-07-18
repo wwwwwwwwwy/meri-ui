@@ -1,21 +1,23 @@
 <template>
   <div>
-    <m-imageUpload :limit='2' :multiple='true' host='http://120.53.206.130/api' action='http://120.53.206.130/api/upload/fms' accepts=".gjf,.jpeg,.jpe,.jpg,.png" ></m-imageUpload>
+    <m-imageUpload :limit='3' :multiple='true' host='http://120.53.206.130/api' action='http://120.53.206.130/api/upload/fms'
+      accepts=".gjf,.jpeg,.jpe,.jpg,.png"  @changList='changList' @change="change"></m-imageUpload>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
+import { defineComponent, reactive } from "vue";
 
 export default defineComponent({
   setup() {
-    const isShow = ref(true);
-    const success = () => {
-      console.log("nimamma");
+    const defaultFileList: Array<object> = reactive([]);
+    const change = (file: any) => {
+      console.log(file, "file", defaultFileList, "fileList");
     };
-    const clickItem = (...argu: any) => console.log(argu);
-
-    return { clickItem, success,isShow };
+    const changList=(arrs:Array<string>)=>{
+          console.log(arrs,'nihaha')
+    }
+    return { changList,change };
   },
 });
 </script>

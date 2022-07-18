@@ -1,15 +1,5 @@
 <template>
-  <m-button type="primary">主要按钮</m-button>
-  <m-button type="default">默认按钮</m-button>
-  <m-button type="primary" :disabled="true">置灰按钮</m-button>
-  <m-button type="primary" :loading="true">主要按钮</m-button>
-  <m-button type="error">删除按钮</m-button>
-  <m-button type="text">
-    <m-icon type="IconDownload"></m-icon>图标文字按钮
-  </m-button>
-  <m-button type="link">文字按钮</m-button>
-  <m-button type="text"> <m-icon type="IconEdit"></m-icon></m-button>
-  <m-button type="text">
-    <m-icon type="IconDelete"></m-icon>
-  </m-button>
+  <m-banner type="info">这是常见默认的横幅</m-banner>
+  <m-banner type="error">这是错误类型的横幅</m-banner>
+  <m-banner type="warn">这是警告类型的横幅</m-banner>
 </template>

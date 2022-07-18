@@ -1,29 +1,29 @@
 ---
 index: 0
-text: 按钮 Button
+text: 横幅 Banner
 sidebarDepth: 2
 ---
 
-# 按钮 Button
+# 横幅 Banner
 
-常用的操作按钮
+常见状态的横幅
 
 ## 演示
 
 ### Type 类型
 
-<demo src="./test/type.vue" langue="vue"  title="类型演示" desc=" 可以通过type来设置按钮的类型">
+<demo src="./test/type.vue" langue="vue"  title="类型演示" desc=" 可以通过type来设置横幅的类型">
 </demo>
 
-### Size 尺寸
+### closeable 关闭
 
-<demo src="./test/size.vue" langue="vue"  title="尺寸演示" desc="通过 `size` 等于large、medium、small、来控制按钮的状态。">
+<demo src="./test/close.vue" langue="vue"  title="是否关闭演示" desc="通过close来控制">
 </demo>
 
 
-### Icon 图标
+### slot 插槽
 
-<demo src="./test/icon.vue" langue="vue"  title="尺寸演示" desc="内部图标的样式采用的插槽的方式传入（为了更加灵活）。">
+<demo src="./test/edit.vue" langue="vue"  title="尺寸演示" desc="插槽">
 </demo>
 
 
@@ -33,19 +33,19 @@ sidebarDepth: 2
 
 | 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
-| size     | String  | large / medium / small                   | medium  | 按钮大小,图标通过插槽传入图标， 需要通过图标的属性设置大小 |
-| type     | String  | default / primary / error / link /  text | default | 按钮类型                                                   |
-| disabled | Boolean | true /  false                            | false   | 是否禁用                                                   |
-| loading  | Boolean | true /  false                            | false   | 是否正在加载中                                             |
+| type     | String  | info / error / warn                       | info  | 类型控制 |
+| closeable     | Boolean  | true/false | false | 是否关闭按钮                                                   |
+| message | String | | ''   | 横幅内容                                                   |
+
 
 ### 事件
 
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
-| onClick | (e: Event) | 按钮点击回调 |
+| close | (e: Event) | 关闭回调 |
 
 ### Slot
 
 | 名称    | 说明             |
 | :------ | :--------------- |
-| default | 按钮中显示的内容 |
+| default | 任意内容插入 |
