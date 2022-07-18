@@ -29,10 +29,13 @@ import iconClear from '../assets/clear.svg'
 import { selectKey } from './token'
 import type { SelectContext, ItemType } from './token'
 import { ButtonType } from '../../button/src/ButtonProps'
+// @ts-ignore
+import { IconMeriComponentCancel, IconMeriComponentArrowUp } from 'meri-icon'
+import 'meri-icon/lib/style.css'
 
 import Option from './Option'
 import Popup from '../../popup/src/Popup'
-import Tag from '../../tag/src/Tag'
+import Tag from './Tag'
 import Button from '../../button/src/Button'
 
 const Select = defineComponent({
@@ -189,20 +192,19 @@ const Select = defineComponent({
 		})
 
 		watchEffect(() => {
-			console.log('emitupdate')
-			emit('update:modelValue', getSelectIds.value)
+			// console.log('emitupdate')
+			nextTick(() => {
+				emit('update:modelValue', getSelectIds.value)
+			})
 		})
 
 		watch(
 			() => props.modelValue,
 			newVal => {
 				if (isEqual(newVal, getSelectIds.value)) return
-				let newIds = newVal
-				if (typeof newVal === 'string') {
-					newIds = [newVal]
-				}
-				const newSelectItems = optionsArray.value.filter(el => newIds.includes(el.id))
-				selectItems.value = newSelectItems
+				const newIds = typeof newVal === 'string' ? [newVal] : newVal
+				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				cacheSelectItems.value = [...selectItems.value]
 			}
 		)
 
@@ -290,6 +292,10 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
+				if (props.hasConfirm) {
+					handleCancel()
+					return
+				}
 				blur()
 			},
 			{ ignore: [refPopup] }
@@ -430,7 +436,9 @@ const Select = defineComponent({
 
 			// 下拉图标和清空图标
 			const icon = slots.suffixIcon?.() || (
-				<span class={['m-select-icon', 'IconUp', selfOpen.value ? 'm-select-rotate' : '']}></span>
+				<span class={['m-select-icon', selfOpen.value ? 'm-select-rotate' : '']}>
+					<IconMeriComponentArrowUp></IconMeriComponentArrowUp>
+				</span>
 			)
 			const clearIcon = slots.clearIcon?.() || (
 				<span
@@ -439,7 +447,7 @@ const Select = defineComponent({
 						handleClear(e)
 					}}
 				>
-					<img src={iconClear}></img>
+					<IconMeriComponentCancel></IconMeriComponentCancel>
 				</span>
 			)
 

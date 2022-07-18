@@ -1,5 +1,5 @@
 @import '../../../theme/tools.less';
-
+@import './tag.less';
 // 素有按钮的标签
 .m-select {
 	position: relative;
@@ -113,7 +113,7 @@
 			border: 1px solid var(--blue-400);
 		}
 		&[disabled='true'] {
-			background-color: var(--gray-400);
+			background-color: var(--gray-200);
 			cursor: not-allowed;
 		}
 		&[disabled='true']:hover {
@@ -123,7 +123,7 @@
 		&[active='true'] {
 			border: 1px solid var(--blue-600);
 		}
-		.m-tag {
+		.m-select-tag {
 			margin-right: 4px;
 			&:last-child {
 				margin-right: 0;
@@ -211,7 +211,7 @@
 				color: var(--primary-color);
 			}
 			&[disabled='true'] {
-				background: var(--divider-color);
+				background: var(--gray-200);
 				color: var(--disable-title);
 				cursor: not-allowed;
 			}
