@@ -9,7 +9,10 @@ import MButton from '../../button/index';
 interface MessageList {
     type: string,
     title: string,
-    button: string
+    button: string,
+    buttonClick: any,
+    showClose: boolean,
+    className: string
 }
 
 
@@ -24,7 +27,7 @@ const Message = defineComponent({
     components: { IconMeriComponentClose, MButton, IconMeriComponentMessageSuccess, IconMeriComponentMessageError },
     name: "Message",
     props: messageProps,
-    emits: ['click'],
+    emits: ['click', 'buttonClick'],
     setup(props, { slots, attrs, emit }) {
 
 
@@ -33,27 +36,31 @@ const Message = defineComponent({
         const varsStlye = {
             class: classNames
         }
-
+        //button点击回调
+        const buttonClick = () =>{
+            console.log('11111---')
+            emit('buttonClick')
+        }
         return () => {
-
+            console.log(props.messageList)
             return (
                 <ul class="m-message">
                     <TransitionGroup name="move">
                         {
                             props.messageList.map((item, index: any) => {
                                 return (
-                                    <li class={`message-item ${item.type}`}>
+                                    <li class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
                                         <span>
                                             {
-                                                item.type == 'success' ? <IconMeriComponentMessageSuccess size={20}/> : <IconMeriComponentMessageError size={20} color='#F55047'/>
+                                                item.type == 'success' ? <IconMeriComponentMessageSuccess size={20}/> : <IconMeriComponentMessageError size={20}/>
                                                 // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                 // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                             }
                                             {item.title}111
                                         </span>
                                         <span>
-                                            {item.button ? <m-button type="default" size="small">{item.button}</m-button>: ''}
-                                            <IconMeriComponentClose size={14} color='#FFFFFF' onClick={closeMessage.bind(index)} />
+                                            {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button>: ''}
+                                            {item.showClose ? <IconMeriComponentClose  size={14} color='#FFFFFF' onClick={closeMessage.bind(index)} /> : ''}
                                         </span>
                                     </li>
                                 )
@@ -93,6 +100,8 @@ const closeMessage = (index:any)=>{
         instance.value = vm;
     }
 }
+
+
 // 消息显示时长
 const timer = ref<number>(200000);
 
@@ -109,7 +118,7 @@ function handleData(type: string, obj: Object): void {
         if (messageList.length > 0) {
             messageList.shift();
         }
-    }, timer.value);
+    }, obj.duration || timer.value);
 
     // 判断当前示例是否存在
     if (!instance.value) {
@@ -129,8 +138,8 @@ function handleData(type: string, obj: Object): void {
 }
 
 interface MessageImplements {
-    success(title: string): void;
-    error(title: string): void;
+    success(obj: object): void;
+    error(obj: object): void;
 }
 
 class MessageClass implements MessageImplements {

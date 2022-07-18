@@ -52,6 +52,7 @@
 
 
   <m-button type="text" @click="openMessage">message按钮</m-button>
+  <m-button type="text" @click="openError">error按钮</m-button>
 </template>
 
 
@@ -78,12 +79,29 @@ export default defineComponent({
     const openMessage= ()=>{
       $Message.success({
         title: '1234345',
-        button: 'default'
+        showClose: false,
+        duration: 2000,
+        className: 'message_custom',
+        // button: 'default',
+        // buttonClick: ()=>{
+        //   console.log(list)
+        // }
+      });
+    }
+
+    const openError= ()=>{
+      $Message.error({
+        title: '1234345',
+        showClose: true
+        // button: 'default',
+        // buttonClick: ()=>{
+        //   console.log(list)
+        // }
       });
     }
     const clickItem = (...argu: any) => console.log(argu);
 
-    return { list, clickItem, openMessage };
+    return { list, clickItem, openMessage, openError };
   },
 });
 </script>
