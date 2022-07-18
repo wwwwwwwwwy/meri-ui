@@ -65,4 +65,4 @@ sidebarDepth: 2
 
 | 方法名    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
-| onClick | (Notification实例) | 关闭指定的 Notification |
+| onClick | (Notification) | 关闭指定的 Notification |
