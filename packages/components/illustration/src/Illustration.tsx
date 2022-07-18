@@ -2,14 +2,14 @@ import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled } from '../../utils/types';
 import illustrationProps from "./IllustrationProps"
 
-import NocontentIcon from './icons/NoContentIcon'
-import NoAccessIcon from './icons/NoAccessIcon'
-import NoMessageIcon from './icons/NoMessageIcon'
-import NetworkDisconnectedIcon from './icons/NetworkDisconnectedIcon'
-import NoSearchResultIcon from './icons/NoSearchResultIcon'
-import NoDataIcon from './icons/NoDataIcon'
-import PageLoadFailureIcon from './icons/PageLoadFailureIcon'
-import SuccessIcon from './icons/SuccessIcon'
+import NocontentIcon from './svg/NoContentIcon'
+import NoAccessIcon from './svg/NoAccessIcon'
+import NoMessageIcon from './svg/NoMessageIcon'
+import NetworkDisconnectedIcon from './svg/NetworkDisconnectedIcon'
+import NoSearchResultIcon from './svg/NoSearchResultIcon'
+import NoDataIcon from './svg/NoDataIcon'
+import PageLoadFailureIcon from './svg/PageLoadFailureIcon'
+import SuccessIcon from './svg/SuccessIcon'
 
 const iconRenderMap = {
     noContent: (size:any) => <NocontentIcon size={size}/>,

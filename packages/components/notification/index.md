@@ -43,7 +43,7 @@ sidebarDepth: 2
 | title     | string  |      —            |  — | 是  |标题 |
 | type     | string  |      success / info/ error / warning            |  — | 否  |标题 |
 | content     | string/Vue.VNode  |      —            |  — | 是  |通知栏正文内容 |
-| dangerouslyUseHTMLString     | boolean  |     true、false            |  false | 否  |是否将 message 属性作为 HTML 片段处理 |
+| dangerouslyUseHTMLString     | boolean  |     true / false            |  false | 否  |是否将 message 属性作为 HTML 片段处理 |
 | customClass     | string  |      —            |  — | 否  |自定义类名 |
 | duration     | number  |      —            |   5000 | 否  |显示时间, 单位为毫秒。 值为 0 则不会自动关闭 |
 | position     | number  |     topLeft / topRight / bottomLeft / bottomRight         |   topRight | 否  |自定义弹出位置 |
