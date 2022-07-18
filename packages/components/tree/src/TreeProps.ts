@@ -36,11 +36,6 @@ const treeProps = {
         type: Boolean as PropType<boolean>,
         default: false
     },
-    // 只做展示禁止展开收起操作
-    disabled: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    },
     // 节点信息
     props:{
         type: Object as PropType<NodeProps>,
@@ -50,11 +45,6 @@ const treeProps = {
     },
     // 默认展开全部
     defaultExpandAll:{
-        type:Boolean as PropType<boolean>,
-        default:false
-    },
-    // 延迟加载
-    lazy:{
         type:Boolean as PropType<boolean>,
         default:false
     },
@@ -98,8 +88,8 @@ const treeProps = {
         type:String as PropType<string>,
         default:''
     },
-    // 节点事件类型
-    nodeClickType:{
+    // 多选状态下是否将check动作同行点击事件分离
+    detachCheckAction:{
         type:Boolean as PropType<boolean>,
         default:false
     },
@@ -110,7 +100,7 @@ const treeProps = {
     },
     height:{
         type:Number as PropType<number>,
-        default:308
+        default:0
     },
     modelValue:{
         type:Array as PropType<selectIds[]>,

@@ -1,8 +1,8 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: 高铭 gaoming@ccl-bj.com
- * @LastEditTime: 2022-07-18 01:30:57
+ * @LastEditors: gaoming
+ * @LastEditTime: 2022-07-18 14:14:38
 -->
 <template>
   <m-tree
@@ -10,6 +10,7 @@
     ref="tree"
     multiple
     @change="treeChange"
+		checkStrictly
   >
 
   </m-tree>
@@ -17,6 +18,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
+import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
 		const data: any = ref([])
@@ -73,7 +75,7 @@ export default defineComponent({
 				]
 			}
 		]
-		const treeChange = (selectedList,selected) => {
+		const treeChange = (selectedList:number[],selected:TreeNode) => {
       console.log(selectedList)
       console.log(selected)
     }

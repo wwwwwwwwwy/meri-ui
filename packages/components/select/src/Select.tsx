@@ -192,11 +192,14 @@ const Select = defineComponent({
 		})
 
 		watchEffect(() => {
+			debugger
+			console.log('更新select组件model为',getSelectIds.value)
 			emit('update:modelValue', getSelectIds.value)
 		})
 		watch(
 			() => props.modelValue,
 			newVal => {
+				console.log('select组件modelValue改变')
 				if (isEqual(newVal, getSelectIds.value)) return
 				let newIds = newVal
 				if (typeof newVal === 'string') {

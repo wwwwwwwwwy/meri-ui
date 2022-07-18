@@ -15,6 +15,7 @@ const Tree = defineComponent({
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
+        console.log(props.height,reactive(useElementSize(mTree)).height)
         const classNames = ref(new Set(['m-tree']));
         let source:Array<TreeNode> =props.data
         //节点props字段处理
@@ -163,12 +164,10 @@ const Tree = defineComponent({
         }
 
         //全部展开菜单
-        if ( props.defaultExpandAll && !props.lazy){
+        if ( props.defaultExpandAll){
             treeChangeField(source,'open',true)
         }
 
-        //是否禁用树操作，禁用后只做展示
-        if (props.disabled) classNames.value.add("disabled");
 
         // 获取焦点事件
         useEventListener(mTree.value, 'click', (evt) => { console.log(evt) })
@@ -190,13 +189,25 @@ const Tree = defineComponent({
             currentNode.value = node
             emit('currentChange',node)
         }
+        //操作父级展开操作
+        const handleOpen = (node:TreeNode)=>{
+            if(node[nodeChildren]?.length){
+                node.open = !node.open
+                if(node.open){
+                    treeChangeField(node[nodeChildren],'visible',true,false,true)
+                }else{
+                    treeChangeField(node[nodeChildren],'visible',false,false,false)
+                    treeChangeField(node[nodeChildren],'open',false,false,false)
+                }
+            }
+        }
         //两套点击事件处理方式
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
-            updateCurrentNode(node)
             switch (type) {
                 case 'content':
+                    updateCurrentNode(node)
                     if(!props.multiple){
                         if(props.lastStage && node[nodeChildren]?.length){
                             node.open = !node.open
@@ -211,7 +222,7 @@ const Tree = defineComponent({
                     }else{
                         if(props.lastStage){
                             if(node[nodeChildren]?.length){
-                                node.open = !node.open
+                                handleOpen(node)
                             }else{
                                 !node.disabled && !props.readonly && clickCheckbox(node,e)
                             }
@@ -221,9 +232,7 @@ const Tree = defineComponent({
                     }
                     break;
                 case 'icon':
-                    if(node[nodeChildren]?.length){
-                        node.open = !node.open
-                    }
+                    handleOpen(node)
                     break;
                 default:
                     break;
@@ -232,22 +241,10 @@ const Tree = defineComponent({
         const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
-            updateCurrentNode(node)
-
-            //操作父级展开操作
-            const handleOpen = (node:TreeNode)=>{
-                if(node[nodeChildren]?.length){
-                    node.open = !node.open
-                    if(node.open){
-                        treeChangeField(node[nodeChildren],'visible',true,false,true)
-                    }else{
-                        treeChangeField(node[nodeChildren],'visible',false,false,false)
-                        treeChangeField(node[nodeChildren],'open',false,false,false)
-                    }
-                }
-            }
+            
             switch (type) {
                 case 'content':
+                    updateCurrentNode(node)
                     if(!props.multiple){
                         if(props.lastStage && node[nodeChildren]?.length){
                             node.open = !node.open
@@ -272,7 +269,7 @@ const Tree = defineComponent({
                     break;
             }
         }
-        const handleClickItem = props.nodeClickType?clickTypeOne:clickTypeTwo
+        const handleClickItem = props.detachCheckAction?clickTypeTwo:clickTypeOne
 
         //pre处理
         const pre = (str:string)=>{
@@ -283,17 +280,10 @@ const Tree = defineComponent({
         const nodeClass = (node:TreeNode) =>{
             const iClassNames = _.cloneDeep(nodeClassNames.value)
             node.open && iClassNames.add('is-expanded')
-            // node===currentNode.value && iClassNames.add('is-current')
-            selected.value.has(node) && iClassNames.add('is-current')
+            node===currentNode.value && iClassNames.add('is-current')
             node.disabled && iClassNames.add('is-disabled')
             return Array.from(iClassNames)
         }
-
-
-
-
-
-
         // 勾选当前节点
         const clickCheckbox = (node:TreeNode,e?:Event)=>{
             //判断是否需要关联父子状态
@@ -444,9 +434,9 @@ const Tree = defineComponent({
             }
 
             // 行后插槽
-            const rowfixSlot = (node:TreeNode)=>{
-                if (slots.rowfix) {
-                    return <div class="rowfix">{slots.rowfix(node)}</div>
+            const rowSuffixSlot = (node:TreeNode)=>{
+                if (slots.rowSuffix) {
+                    return <div class="rowSuffix">{slots.rowSuffix(node)}</div>
                 }else{
                     return null
                 }
@@ -543,7 +533,7 @@ const Tree = defineComponent({
                                     {prefixSlot(node)}
                                     {label}
                                     {suffixSlot(node)}
-                                    {rowfixSlot(node)}
+                                    {rowSuffixSlot(node)}
                                 </div>
                                 <Transition {...on} >
                                     {
@@ -562,7 +552,7 @@ const Tree = defineComponent({
 
             //虚拟列表
             const virtualList = ():VNode =>{
-                return <div {...containerProps} class="virtual-list-container" style={{height:`${treeHeight}px`}}>
+                return <div {...containerProps} class="virtual-list-container" style={treeHeight>0?{height:`${treeHeight}px`}:{}}>
                     <div class={Array.from(classNames.value)} {...wrapperProps.value}>
                         {
                             list.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -584,7 +574,7 @@ const Tree = defineComponent({
                                             {prefixSlot(data)}
                                             {label}
                                             {suffixSlot(data)}
-                                            {rowfixSlot(data)}
+                                            {rowSuffixSlot(data)}
                                         </div>
                                     </div>
 
@@ -599,7 +589,7 @@ const Tree = defineComponent({
 
             //search列表
             const searchList = ():VNode =>{
-                return <div {...searchContainer} style={{height:`${treeHeight}px`}}>
+                return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}}>
                     <div class={Array.from(classNames.value)} {...searchWrapper.value}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -620,7 +610,7 @@ const Tree = defineComponent({
                                             {prefixSlot(data)}
                                             <span v-html={searchLabel(data,props.filterNodeMethod)}></span>
                                             {suffixSlot(data)}
-                                            {rowfixSlot(data)}
+                                            {rowSuffixSlot(data)}
                                         </div>
                                     </div>
 
@@ -630,7 +620,7 @@ const Tree = defineComponent({
                     </div>
                 </div>
             }
-            const treeStyle = props.virtual?{}:{height:`${treeHeight}px`}
+            const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
             return (
                 <div class="m-tree" ref="mTree" style={treeStyle}>
                     {

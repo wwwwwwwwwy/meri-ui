@@ -68,7 +68,11 @@ const TreeSelect = defineComponent({
 			tree.value!.scrollToSelected()
 		}
 		watch(()=>props.modelValue,(newVal)=>{
+            console.log(newVal)
 			selected.value = newVal
+            setTimeout(() => {
+                console.log(selected.value)
+            }, 2000);
 		},{immediate:true})
 		watchEffect(()=>{
 			if(!props.hasConfirm){
