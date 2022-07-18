@@ -1,8 +1,8 @@
 /*
- * @Author: wangyongcun
- * @Date: 2021-12-02 10:16:12
- * @LastEditors: wangyongcun
- * @LastEditTime: 2022-01-18 17:17:34
+ * @Author: yanyongkai
+ * @Date: 2022-07-18 10:16:12
+ * @LastEditors: yanyongkai
+ * @LastEditTime: 2022-07-18 17:17:34
  * @Description: InputNumberProps
  */
 import { PropType } from 'vue';

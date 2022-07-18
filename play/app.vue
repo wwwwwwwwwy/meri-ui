@@ -1,3 +1,9 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
   <div>
     正常<br>
@@ -23,13 +29,7 @@ value:{{dataVal}}
       </template>
      </m-input-number>
   </div>
-
-
-
-
   <br>
-
-
 
   <m-button type="primary" size="large" loading @click="clickItem">主要按钮</m-button>
   <m-button type="primary" size="large" disabled>主要按钮</m-button>
@@ -81,14 +81,17 @@ value:{{dataVal}}
   <m-button type="text"><m-icon type="IconDelete" size="medium"></m-icon>图标按钮</m-button>
   <m-button type="text">图标按钮<m-icon type="IconDelete" size="medium"></m-icon></m-button>
   <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
-</template>
 
+
+  <m-button type="text" @click="openMessage">message按钮</m-button>
+  <m-button type="text" @click="openError">error按钮</m-button>
+</template>
 
 
 <script lang="ts">
 import { log } from "console";
 import { defineComponent, ref } from "vue";
-
+import { $Message } from "../packages/components";
 export default defineComponent({
   setup() {
     const list = ref([
@@ -108,9 +111,70 @@ export default defineComponent({
     const dataVal = ref<number>(18)
     console.log(dataVal);
     
+
+    const openMessage= ()=>{
+      $Message.success({
+        title: '1234345',
+        showClose: false,
+        duration: 2000,
+        className: 'message_custom',
+        // button: 'default',
+        // buttonClick: ()=>{
+        //   console.log(list)
+        // }
+      });
+    }
+
+    const openError= ()=>{
+      $Message.error({
+        title: '1234345',
+        showClose: true
+        // button: 'default',
+        // buttonClick: ()=>{
+        //   console.log(list)
+        // }
+      });
+    }
     const clickItem = (...argu: any) => console.log(argu);
 
-    return { list, clickItem ,dataVal};
+    return { list,dataVal, clickItem, openMessage, openError };
   },
 });
 </script>
+<style>
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.aaa {
+  width: 200px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ssssss {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+.left {
+  flex: 1;
+  overflow: auto;
+  margin-right: 20px;
+}
+.left > div {
+  height: 200px;
+}
+.left > div:nth-of-type(even) {
+  background-color: bisque;
+}
+.right {
+  flex: 0 0 230px;
+}
+</style>

@@ -1,7 +1,6 @@
 import { defineComponent, h } from 'vue'
 import {ButtonType} from "./ButtonProps";
 import buttonProps from "./ButtonProps"
-import MIcon from "../../icon/index";
 import * as components from "meri-icon";
 import "meri-icon/lib/style.css"
 const Button = defineComponent({
