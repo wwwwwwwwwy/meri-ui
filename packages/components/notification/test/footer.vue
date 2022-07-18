@@ -4,12 +4,12 @@
 <script lang="ts">
 import { AnyTypeAnnotation } from '@babel/types';
 import { defineComponent } from 'vue';
-import Notification from "../index";
+import $notify from "../index";
 
 export default defineComponent({
     setup() {
         const open = (item: any) => {
-            Notification.info({
+            $notify.info({
                 title: 'Title',
                 content: "This is a success message",
                 duration: 0,

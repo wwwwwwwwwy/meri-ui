@@ -14,10 +14,10 @@ import SuccessIcon from './svg/SuccessIcon'
 const iconRenderMap = {
     noContent: (size:any) => <NocontentIcon size={size}/>,
     noAccess: (size:any) => <NoAccessIcon size={size}/>,
-    noMessage: (size:any) => <NoMessageIcon />,
+    noMessage: (size:any) => <NoMessageIcon size={size} />,
     networkDisconnected: (size:any) => <NetworkDisconnectedIcon size={size}/>,
     noSearchResult: (size:any) => <NoSearchResultIcon size={size}/>,
-    noData: (size:any) => <NoDataIcon />,
+    noData: (size:any) => <NoDataIcon size={size} />,
     pageLoadFailure: (size:any) => <PageLoadFailureIcon size={size}/>,
     success: (size:any) => <SuccessIcon size={size} />
 }
