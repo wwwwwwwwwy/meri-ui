@@ -23,7 +23,7 @@ const Message = defineComponent({
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
 
-
+        console.log(props.messageList);
         const classNames = ['m-message'];
 
         const varsStlye = {
@@ -56,7 +56,7 @@ const messageList = reactive<MessageList[]>([
 
 ]);
 // 消息显示时长
-const timer = ref<number>(2000);
+const timer = ref<number>(5000);
 
 // 创建的示例
 const instance = ref<VNode>();
