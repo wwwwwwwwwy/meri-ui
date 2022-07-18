@@ -26,7 +26,7 @@ const Tag = defineComponent({
 		return () => {
 			const clearIcon = (
 				<span class="m-select-tag-icon" onClick={handleClose}>
-					<IconMeriComponentClose></IconMeriComponentClose>
+					<IconMeriComponentClose size={14}></IconMeriComponentClose>
 				</span>
 			)
 			// 渲染内容

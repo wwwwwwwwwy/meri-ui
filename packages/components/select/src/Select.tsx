@@ -25,24 +25,23 @@ import { Item, Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
-import iconClear from '../assets/clear.svg'
-import { selectKey } from './token'
-import type { SelectContext, ItemType } from './token'
+import { selectKey } from '../../selectHeader/src/token'
+import type { SelectContext, ItemType } from '../../selectHeader/src/token'
 import { ButtonType } from '../../button/src/ButtonProps'
 // @ts-ignore
-import { IconMeriComponentCancel, IconMeriComponentArrowUp } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 
 import Option from './Option'
 import Popup from '../../popup/src/Popup'
-import Tag from './Tag'
 import Button from '../../button/src/Button'
+import SelectHeader from '../../selectHeader/src/SelectHeader'
 
 const Select = defineComponent({
 	components: {
 		Popup,
 		Option,
-		Button
+		Button,
+		SelectHeader
 	},
 	name: 'Select',
 	props: selectProps,
@@ -52,8 +51,7 @@ const Select = defineComponent({
 		// 当前组件
 		const target = templateRef<HTMLElement>('target', null)
 
-		// 当前输入框
-		const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null)
+		const refTrigger = templateRef<HTMLElement>('trigger', null)
 
 		// 当前显示的弹窗
 		const refPopup = templateRef<HTMLElement>('popup', null)
@@ -66,11 +64,12 @@ const Select = defineComponent({
 		const selfOpen = ref(false)
 
 		watch(selfOpen, () => {
-			focused.value = selfOpen.value
 			if (selfOpen.value) {
+				refTrigger.value.focus()
 				scrollToChecked()
 				emit('focus')
 			} else {
+				refTrigger.value.blur()
 				emit('blur')
 			}
 		})
@@ -81,14 +80,7 @@ const Select = defineComponent({
 
 		const blur = () => {
 			selfOpen.value = false
-			if (props.autoClearSearch) {
-				searchVal.value = ''
-			}
 		}
-
-		const isActive = ref(false)
-		const { focused } = useFocus(refInput)
-		const isHovered = useElementHover(target)
 
 		const cachedOptions: Ref<ItemType[]> = ref([])
 
@@ -106,8 +98,8 @@ const Select = defineComponent({
 
 		const searchVal = ref<string>('')
 
-		const onSearchChange = (event: InputEvent) => {
-			searchVal.value = (event.target as HTMLInputElement).value
+		const onSearchChange = (val: string) => {
+			searchVal.value = val
 			emit('search', searchVal.value)
 		}
 
@@ -129,18 +121,19 @@ const Select = defineComponent({
 			return isNil(props.isShowEmpty) ? getSearchOptions.value.length === 0 : props.isShowEmpty
 		})
 
-		const getPlaceholder = computed(() => {
-			if (isShowValue.value) return ''
-			if (props.placeholder) return props.placeholder
-			return props.searchable ? '搜索或选择内容' : '请选择'
-		})
-
 		const selectItems: Ref<ItemType[]> = ref([])
 
 		const cacheSelectItems: Ref<ItemType[]> = ref([])
 
-		const getSelectItems = computed(() => {
-			return props.hasConfirm ? cacheSelectItems.value : selectItems.value
+		const getSelectItems = computed({
+			get: () => (props.hasConfirm ? cacheSelectItems.value : selectItems.value),
+			set: val => {
+				if (props.hasConfirm) {
+					cacheSelectItems.value = val
+					return
+				}
+				selectItems.value = val
+			}
 		})
 
 		const getSelectNames = computed(() => {
@@ -171,18 +164,8 @@ const Select = defineComponent({
 			return width
 		}
 
-		const getSize = computed(() => {
-			return countSize(props.size)
-		})
-
 		const getMenuSize = computed(() => {
 			return countSize(props.menuSize || props.size)
-		})
-
-		const getTriggerSizeProp = computed(() => {
-			return props.mode === 'tags' || props.size === 'auto'
-				? { width: `${getSize.value}px` }
-				: { width: `${getSize.value}px` }
 		})
 
 		const getMenuSizeProp = computed(() => {
@@ -204,27 +187,8 @@ const Select = defineComponent({
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
-				cacheSelectItems.value = [...selectItems.value]
 			}
 		)
-
-		const isShowValue = computed(() => {
-			return getSelectItems.value && getSelectItems.value.length > 0
-		})
-
-		const getIsShowClear = computed(() => {
-			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
-		})
-
-		const getTagText = (text: string): string => {
-			if (props.maxTagTextLength && text.length > props.maxTagTextLength) {
-				return `${text.slice(0, props.maxTagTextLength)}...`
-			}
-			return text
-		}
-		const getHideNum = computed(() => {
-			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
-		})
 
 		const handleConfirm = () => {
 			cacheSelectItems.value = [...selectItems.value]
@@ -241,13 +205,12 @@ const Select = defineComponent({
 				event.preventDefault()
 				return
 			}
-			isActive.value = true
-			focused.value = true
+			refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
 		}
 
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
-			focused.value = true
+			refTrigger.value.focus()
 			if (el.disabled) {
 				event.stopPropagation()
 				return
@@ -258,7 +221,7 @@ const Select = defineComponent({
 				emit('change', getSelectIds.value)
 				return
 			}
-			if (!getSelectIds.value.includes(el.id)) {
+			if (Array.isArray(getSelectIds.value) && !getSelectIds.value.includes(el.id)) {
 				if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
 				selectItems.value.push(el)
 			} else {
@@ -269,17 +232,17 @@ const Select = defineComponent({
 		}
 
 		const handleClear = (event: MouseEvent) => {
-			event.stopPropagation()
-			selectItems.value = []
-			cacheSelectItems.value = []
+			nextTick(() => {
+				if (props.hasConfirm) {
+					selectItems.value = [...cacheSelectItems.value]
+				}
+			})
 			emit('clear')
 		}
 
-		const handleTagClose = (event: MouseEvent, index: number) => {
-			event.stopPropagation()
-			const item = selectItems.value.splice(index, 1)
+		const handleTagClose = (item: ItemType) => {
 			if (props.hasConfirm) {
-				cacheSelectItems.value = selectItems.value
+				selectItems.value = [...cacheSelectItems.value]
 			}
 			emit('remove', item)
 		}
@@ -342,113 +305,45 @@ const Select = defineComponent({
 				handleClickItem,
 				handleCheckBoxClick,
 				setCacheOptions,
-				getSearchOptions,
-				getHideNum
+				getSearchOptions
 			}) as unknown as SelectContext
 		)
 
 		const selectRender = () => {
 			// 获取按钮是Icon 合适对应得Select
-			const classNames = ['m-select']
-			const disabled = props.disabled
-			if (disabled) classNames.push('disabled')
-
-			const selectProps = {
-				...attrs,
-				disabled,
+			const selectHeaderProps = {
+				disabled: props.disabled,
+				prefix: props.prefix,
+				clearable: props.clearable,
+				searchable: props.searchable,
+				autoClearSearch: props.autoClearSearch,
+				multiple: props.multiple,
+				multipleLimit: props.multipleLimit,
 				mode: props.mode,
-				onClick: handleClickTrigger,
-				class: classNames
+				placeholder: props.placeholder,
+				size: props.size,
+				maxTagCount: props.maxTagCount,
+				maxTagTextLength: props.maxTagTextLength,
+				onSearch: onSearchChange,
+				onRemove: handleTagClose,
+				onClear: handleClear,
+				onClick: handleClickTrigger
 			}
 
-			// 当前显示选中的内容
-			const valueRender = (mode: 'multiple' | 'tags' | 'default') => {
-				switch (mode) {
-					case 'tags':
-						const tags = (getSelectNames.value as unknown as string[])
-							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
-							.map((name, index) => {
-								return (
-									<Tag
-										onClose={e => {
-											handleTagClose(e, index)
-										}}
-										onClick={handleClickTrigger}
-									>
-										{getTagText(name)}
-									</Tag>
-								)
-							})
-						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
-						return (
-							<span class="m-select-inner-tags">
-								{tags}
-								{endTag}
-							</span>
-						)
-					case 'multiple':
-						return (
-							<span class="m-select-inner-multiple">
-								已选择
-								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
-							</span>
-						)
-					default:
-						return (
-							<span searchable={props.searchable} class="m-select-inner-value">
-								{getSelectNames.value}
-							</span>
-						)
-				}
+			const selectHeaderSlots = {
+				prefix: slots.prefix,
+				clearIcon: slots.clearIcon,
+				suffixIcon: slots.suffixIcon
 			}
 
 			// 输入框
 			const input = (
-				<div
-					class="m-select-inner"
-					disabled={props.disabled}
-					style={getTriggerSizeProp.value}
-					size={props.size}
-					active={isActive.value}
-				>
-					{slots.prefix || props.prefix ? (
-						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
-					) : null}
-					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
-					{props.searchable ? (
-						<input
-							ref="input"
-							v-show={!isShowValue.value || props.multiple}
-							value={searchVal.value || undefined}
-							class="m-select-inner-input"
-							active={isActive.value}
-							placeholder={isShowValue.value ? '' : getPlaceholder.value}
-							type="text"
-							oninput={onSearchChange}
-						/>
-					) : (
-						<span v-show={!isShowValue.value} class="m-select-placeholder">
-							{getPlaceholder.value}
-						</span>
-					)}
-				</div>
-			)
-
-			// 下拉图标和清空图标
-			const icon = slots.suffixIcon?.() || (
-				<span class={['m-select-icon', selfOpen.value ? 'm-select-rotate' : '']}>
-					<IconMeriComponentArrowUp></IconMeriComponentArrowUp>
-				</span>
-			)
-			const clearIcon = slots.clearIcon?.() || (
-				<span
-					class="m-select-icon"
-					onClick={(e: MouseEvent) => {
-						handleClear(e)
-					}}
-				>
-					<IconMeriComponentCancel></IconMeriComponentCancel>
-				</span>
+				<SelectHeader
+					ref="trigger"
+					v-model={getSelectItems.value}
+					v-slots={selectHeaderSlots}
+					{...selectHeaderProps}
+				></SelectHeader>
 			)
 
 			// 下拉弹窗
@@ -534,9 +429,8 @@ const Select = defineComponent({
 
 			// 弹窗的内容
 			return (
-				<div ref="target" {...selectProps}>
+				<div ref="target">
 					{slots.trigger?.() || input}
-					{getIsShowClear.value ? clearIcon : icon}
 					{window}
 				</div>
 			)

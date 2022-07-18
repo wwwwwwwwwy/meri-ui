@@ -1,4 +1,4 @@
-import { Item } from './../../utils/types'
+import { Item } from '../../utils/types'
 import type { InjectionKey, Ref } from 'vue'
 
 interface SelectGroupContext {

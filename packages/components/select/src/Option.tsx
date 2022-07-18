@@ -7,8 +7,8 @@
  */
 
 import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
-import { selectKey } from './token'
-import type { SelectContext } from './token'
+import { selectKey } from '../../selectHeader/src/token'
+import type { SelectContext } from '../../selectHeader/src/token'
 import Checkbox from '../../checkbox/src/Checkbox'
 import { State } from '../../checkbox/src/CheckboxProps'
 import { optionProps, optionSlots, optionEmits } from './OptionProps'
