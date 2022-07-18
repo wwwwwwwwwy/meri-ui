@@ -3,12 +3,12 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-15 17:23:17
+ * @LastEditTime: 2022-07-18 18:58:46
  */
 
 import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
-import { selectKey } from '../../selectHeader/src/token'
-import type { SelectContext } from '../../selectHeader/src/token'
+import { selectKey } from './token'
+import type { SelectContext } from './token'
 import Checkbox from '../../checkbox/src/Checkbox'
 import { State } from '../../checkbox/src/CheckboxProps'
 import { optionProps, optionSlots, optionEmits } from './OptionProps'

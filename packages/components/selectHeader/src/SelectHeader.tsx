@@ -1,30 +1,8 @@
-import {
-	defineComponent,
-	h,
-	ref,
-	Ref,
-	computed,
-	Teleport,
-	watch,
-	watchEffect,
-	Transition,
-	nextTick,
-	provide,
-	reactive,
-	Fragment
-} from 'vue'
-import {
-	templateRef,
-	onClickOutside,
-	useFocus,
-	useTemplateRefsList,
-	useElementHover,
-	useVirtualList
-} from '@vueuse/core'
-import { Item, Size } from '../../utils/types'
-import _, { escapeRegExp, isEqual, isNil } from 'lodash'
+import { defineComponent, h, ref, Ref, computed, watch, watchEffect, Fragment } from 'vue'
+import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
+import _, { isEqual } from 'lodash'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
-import type { SelectContext, ItemType } from './token'
+import type { ItemType } from '../../select/src/token'
 // @ts-ignore
 import { IconMeriComponentCancel, IconMeriComponentArrowUp } from 'meri-icon'
 import 'meri-icon/lib/style.css'
