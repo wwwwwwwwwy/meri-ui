@@ -8,14 +8,15 @@ export type Item = {
 }
 
 export type TreeNode = {
-    id?: string | number,
-    name?: string | number,
-    open?: boolean,
-    disabled?: boolean,
-    checked?: string,
-    visible?: boolean,
-    children?: Array<TreeNode>,
-    [key: string]: any
+    id?:string|number,
+    name?:string|number,
+    open?:boolean,
+    disabled?:boolean,
+    checked?:string,
+    visible?:boolean,
+    children?:Array<TreeNode>,
+    parent?:TreeNode| null
+    [key:string]:any
 }
 
 export default {

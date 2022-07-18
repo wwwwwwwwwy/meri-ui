@@ -39,7 +39,7 @@ const Transfer = defineComponent({
                 // 不联动
                 // lastStage为true表示只能选择末级，处理方式与不联动一样
                 if (row.checked === 'checked') {
-                    data.selectedData.push({ id: row.id, name: row.name });
+                    data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
                 } else {
                     data.selectedData = data.selectedData.filter(d => d.id !== row.id);
                 }
@@ -132,7 +132,7 @@ const Transfer = defineComponent({
          * @param id 当前被移除选中的id
          * @param cStatus 需要设置的子集状态
          */
-        const linkageSetUpperAndLowerStatus = (mulData, id, cStatus) => {
+        const linkageSetUpperAndLowerStatus = (mulData: Array<TreeNode>, id: number | string, cStatus: string) => {
             const tileData = TileTool([], JSON.parse(JSON.stringify(mulData)), '-1');
             // 通过子级id查找父级数据
             const parentIds = GetParentIdById([], id, tileData);
@@ -152,7 +152,16 @@ const Transfer = defineComponent({
             return data;
         }
 
-
+        /** 
+         * 获取父级的名称
+         * @param 父级 
+         */
+        const getParentName = (parent?: Array<TreeNode>): string => {
+            if (parent) {
+                return `${getParentName(parent.parent)}${parent.name}/`;
+            }
+            return '';
+        }
 
         /**
          * 联动-设置选中的数据
