@@ -22,6 +22,8 @@
   <m-button @click="createLoadingApi()">加载</m-button>
   <div class="test" style=" margin: 0 auto; width: 500px;height: 500px;background-color: red;border: 1px solid red;"></div>
 
+  <div style="width: 100px;height: 2000px"></div>
+
 </template>
 
 <script lang="ts">
@@ -94,9 +96,9 @@ export default defineComponent({
 
       const l = loading({
         target: ".test",
-        fullscreen: false,
+        // fullscreen: true,
         // progressBar: true,
-        lock: true,
+        // lock: true,
       });
 
       setTimeout(() => {

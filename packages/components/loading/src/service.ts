@@ -5,14 +5,31 @@
  * @fileName: LoadingApi
  */
 
-import Loading from './Loading';
-import {createApp, createVNode, ref, render, VNodeChild} from "vue"
-import {Options} from "./types";
+import Loading from './LoadingComponent';
+import {createApp, VNodeChild} from "vue"
 import {random} from "lodash";
+import {isClient} from '@vueuse/core';
+
+export interface LoadingOptions {
+    target?: string;
+    fullscreen?: boolean;
+    background?: string;
+    customClass?: string;
+    content?: string | VNodeChild;
+    error?: string | VNodeChild;
+    progressBar?: boolean;
+    duration?: number;
+    lock?: boolean;
+    reload?: () => void;
+}
 
 //创建Loading实例
-export function createLoadingComponent(options?: Options): any {
-    const parent = document.querySelector(options?.fullscreen ? "body" : options?.target || "body");
+export function createLoadingComponent(options?: LoadingOptions): any {
+
+    if (!isClient) return undefined as any;
+
+    //创建Loading实例
+    const parent = document.querySelector(options?.target || "body");
 
     // 加载超时定时器
     let durationInterval: any = null;
@@ -93,7 +110,6 @@ export function createLoadingComponent(options?: Options): any {
         destroy,
         vm
     }
-
 }
 
 
@@ -102,8 +118,9 @@ export function createLoadingComponent(options?: Options): any {
  * @param options
  * @param parent
  */
-function addClass(options: Options = {}, parent: HTMLElement) {
+function addClass(options: LoadingOptions = {}, parent: HTMLElement) {
     parent.classList.add('m-loading-parent--relative');
+
 
     if (options?.fullscreen || options?.lock) {
         document.body.classList.add('m-loading-parent--hidden');
@@ -116,7 +133,7 @@ function addClass(options: Options = {}, parent: HTMLElement) {
  * @param options
  * @param parent
  */
-function removeClass(options: Options = {}, parent: HTMLElement) {
+function removeClass(options: LoadingOptions = {}, parent: HTMLElement) {
     parent.classList.remove('m-loading-parent--relative');
 
     if (options?.fullscreen || options?.lock) {
@@ -125,7 +142,6 @@ function removeClass(options: Options = {}, parent: HTMLElement) {
 }
 
 export default createLoadingComponent;
-
 
 export type LoadingInstance = ReturnType<typeof createLoadingComponent>;
 

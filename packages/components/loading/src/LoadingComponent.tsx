@@ -4,10 +4,9 @@
  * @date: 2022/7/4
  * @fileName: Loading
  */
-import {defineComponent, Teleport, h, PropType, ref, computed, watch, onMounted, nextTick, watchEffect, Ref} from 'vue';
+import {defineComponent, h, ref} from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import plane from "../image/plane.gif";
-import _ from "lodash";
 import illustration from '../../illustration'
 import button from "../../button";
 
@@ -50,19 +49,13 @@ export default defineComponent({
     props: loadingProps,
     inheritAttrs: false,
     components: {
-        illustration,
-        "m-button": button
+        MIllustration: illustration,
+        MButton: button
     },
     setup(props, {slots, attrs, expose}) {
 
         // 1 加载  0 加载失败
         const state = ref(1);
-
-        // 加载超时时间
-        let durationInterval = null;
-
-        //进度条
-        const progress = ref(0);
 
         // 样式
         const style = ref({
@@ -92,6 +85,7 @@ export default defineComponent({
             setProgress
         })
 
+        console.log(illustration);
         return () => {
 
             // 加载中的node
@@ -101,7 +95,7 @@ export default defineComponent({
 
             // 加载失败时的提示
             const failNode = (
-                <illustration
+                <m-illustration
                     v-slots={{
                         footer: () =>
                             <m-button
@@ -113,7 +107,7 @@ export default defineComponent({
                     type="pageLoadFailure"
                     size="small"
                     title="页面加载失败">
-                </illustration>
+                </m-illustration>
             );
 
 

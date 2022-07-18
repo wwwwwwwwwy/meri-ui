@@ -1,4 +1,5 @@
 import {VNodeChild} from "vue";
+import createLoadingComponent from "./service";
 
 /**
  * @Description: types
@@ -7,7 +8,7 @@ import {VNodeChild} from "vue";
  * @fileName: types
  */
 
-export interface Options {
+export interface LoadingOptions {
     target?: string;
     fullscreen?: boolean;
     background?: string;
