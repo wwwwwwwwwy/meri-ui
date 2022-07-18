@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-15 18:39:55
 -->
 <template>
-  <m-transfer :data="transferData.treeData" :linkage="false"></m-transfer>
+  <m-transfer :data="transferData.treeData" :linkage="false" :lastStage="true"></m-transfer>
 </template>
 
 <script lang="ts">

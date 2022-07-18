@@ -6,11 +6,13 @@ const Transfer = defineComponent({
     props: TransferProps,
     emits: ['click'],
     setup(props, { slots, attrs, emit }) {
-        const classNames = ['m-transfer']
         const inputValue = ref('')
 
-        const componentAttrs = {
-            class: classNames
+        const treeProps = {
+            data: props.data,
+            multiple: true,
+            linkage: props.linkage,
+            lastStage: props.lastStage
         }
 
         const data = reactive({ selectedData: [] as Array<TreeNode> })
@@ -191,7 +193,7 @@ const Transfer = defineComponent({
                 const { name, id } = item;
                 return <li class={'m-transfer-selected-item'}>
                     <span>{name}</span>
-                    <span class={'m-transfer-selected-item-clear'} onClick={removeItem.bind(this, index, id)}>删除</span>
+                    <span class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, id)}>删除</span>
                 </li>
             })
 
@@ -201,7 +203,7 @@ const Transfer = defineComponent({
                     <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
-                    <m-tree data={props.data} multiple={true} onChange={treeChange}></m-tree>
+                    <m-tree onChange={treeChange} {...treeProps}></m-tree>
                 </section>
             </div>
 
@@ -211,7 +213,7 @@ const Transfer = defineComponent({
                     已选
                     <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
-                <article class={['m-transfer-right-clear', 'disabled', 'm-transfer-right-clear-active']} onClick={handleEmpty.bind(this)}>清空</article>
+                <article class={['m-transfer-right-clear', 'disabled', 'm-transfer-right-clear-active']} onClick={() => handleEmpty()}>清空</article>
             </section>
 
             // 右侧选中内容

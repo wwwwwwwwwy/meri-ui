@@ -48,5 +48,10 @@ export default {
     linkage: {
         type: Boolean,
         default: true
+    },
+    // 只能选择末级
+    lastStage: {
+        type: Boolean,
+        default: false
     }
 }
