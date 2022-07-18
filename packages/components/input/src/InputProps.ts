@@ -10,8 +10,11 @@ export enum Size {
 }
 
 const inputProps = {
+    width: {
+        type: String as PropType<string | number>,
+    },
     height: {
-        type: String as PropType<string>,
+        type: String as PropType<string | number>,
     },
     // 当前输入框的值
     modelValue: {

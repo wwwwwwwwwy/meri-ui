@@ -21,7 +21,6 @@ const Input = defineComponent({
         if (props.type!='textarea') {
             classNames.value.add('m-input');
             classNames.value.delete('m-input-textarea');
-            classNames.value.add('m-input-' + props.size)
         }else{
             classNames.value.delete('m-input');
             classNames.value.add('m-input-textarea')
@@ -157,9 +156,9 @@ const Input = defineComponent({
             const CurrenIcon = components[type];
           if(props.type === "password"){
                 showPsdIcon = props.modelValue?.length && props.showPassword? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={16}></CurrenIcon> </div>:null;
-                input = <input ref="input"  value={props.modelValue}   style={{height: props.height +'px'}} {...inputAttrs}  type={show.value?'password':'text'} placeholder={props.placeholder}  />;
+                input = <input ref="input"  value={props.modelValue}    {...inputAttrs}  type={show.value?'password':'text'} placeholder={props.placeholder}  />;
             } else if(props.type === "vericode"){
-                input = <input ref="input" value={props.modelValue}  style={{height: props.height +'px'}} {...inputAttrs} placeholder={props.placeholder} />;
+                input = <input ref="input" value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else  if (props.type === "textarea") {
               console.log( attrs)
               input = <textarea auto-height="true"  value={props.modelValue}  placeholder={props.placeholder}   rows={props.rows} {...inputAttrs}   style={{width: attrs.width +'px'}} ref="input"  />;
@@ -173,14 +172,14 @@ const Input = defineComponent({
                   }/{props.maxlength}</span>;
               }
           }else  {
-              input = <input ref="input"  value={props.modelValue}   type={props.type} style={{height: props.height +'px'}} {...inputAttrs} placeholder={props.placeholder}  />;
+              input = <input ref="input"  value={props.modelValue}   type={props.type}  {...inputAttrs} placeholder={props.placeholder}  />;
 
           }
 
             return (
-                <div class={Array.from(classNames.value)}>
+                <div class={Array.from(classNames.value)} style={{height:props.type !== "textarea"?props.height +'px':'',width:props.type !== "textarea"?props.width+'px':''}} >
                     {prefixText}
-                    <div class={["inner-input" ,Array.from(classNamesInner.value)]}>
+                    <div class={["inner-input" ,Array.from(classNamesInner.value)]} >
 
                         {prefixIcon}
                         {input}
