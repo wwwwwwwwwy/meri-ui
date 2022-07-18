@@ -1,5 +1,5 @@
 import { useElementBounding, useWindowSize, reactiveComputed } from '@vueuse/core'
-import { CSSProperties, Ref, reactive, onUpdated, computed } from 'vue'
+import { CSSProperties, Ref, ref, reactive, onUpdated, computed } from 'vue'
 import { Flow } from '../../utils/types'
 import { useZIndex } from '../../utils/z-index'
 /**
@@ -8,27 +8,28 @@ import { useZIndex } from '../../utils/z-index'
  * @param flow 当前的弹窗朝向
  * @param padding 当前弹窗的边距
  */
-export const usePopupStyle = (
-	target: Ref<HTMLElement>,
-	topOffset = 0,
-	padding = 4,
-	align: undefined | Flow = undefined
-) => {
+export type OptionsType = {
+	align?: Flow
+	topOffset?: number
+	leftOffset?: number
+	padding?: number
+}
+
+export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) => {
+	const { align = undefined, topOffset = 0, leftOffset = 0, padding = 0 } = options
+
 	const rect = reactive(useElementBounding(target, { reset: false, immediate: true }))
-	const windowsize = useWindowSize()
-	onUpdated(() => {
-		rect.update()
-	})
+
+	const windowsize = reactive(useWindowSize())
+
+	// onUpdated(() => {
+	// 	rect.update()
+	// })
 
 	const cssStyleVars = reactiveComputed(() => {
+		// 获取各种位置信息
 		const { width, height, left, right, top, bottom, x, y } = rect
-		const { width: widthScreen, height: heightScreen } = windowsize as any
-		const { nextZIndex } = useZIndex()
-		// 获取当前对象的宽高
-		const cssStyleVars: CSSProperties = reactive({
-			position: 'fixed',
-			'z-index': nextZIndex as unknown as number
-		})
+		const { width: widthScreen, height: heightScreen } = windowsize
 		// 获取组件的中心点
 		const centerY = top + height / 2
 		const centerX = left + width / 2
@@ -37,34 +38,44 @@ export const usePopupStyle = (
 		const screenWidth = widthScreen / 2
 
 		// 判断当前弹窗的朝向
-		let vertical = centerY > screenHeight ? 'top' : 'bottom'
-		let level = centerX > screenWidth ? 'Left' : 'Right'
-		let flow = `${vertical}${level}`
+		const vertical = centerY > screenHeight ? 'top' : 'bottom'
+		const level = centerX > screenWidth ? 'Left' : 'Right'
+		const flow = `${vertical}${level}`
+		const placement = align || flow
+
+		// 获取最新的z-index
+		const { nextZIndex } = useZIndex()
+
+		const cssStyleVars: CSSProperties & { placement?: string } = reactive({
+			position: 'fixed',
+			'z-index': nextZIndex as unknown as number,
+			placement
+		})
+
 		// 当前矩形的宽高
 		// 获取其对应的定位和边距
-		switch (align || flow) {
+		switch (placement) {
 			case Flow.topLeft:
 				cssStyleVars.top = `${y - topOffset}px`
-				cssStyleVars.left = `${right}px`
+				cssStyleVars.left = `${right - leftOffset}px`
 				cssStyleVars.transform = 'translate(-100%,-100%)'
 				cssStyleVars.paddingBottom = `${padding}px`
 				break
 			case Flow.topRight:
 				cssStyleVars.top = `${y - topOffset}px`
-				cssStyleVars.left = `${left}px`
+				cssStyleVars.left = `${left + leftOffset}px`
 				cssStyleVars.transform = 'translate(0,-100%)'
 				cssStyleVars.paddingBottom = `${padding}px`
 				break
 			case Flow.bottomLeft:
 				cssStyleVars.top = `${height + y + topOffset}px`
-				cssStyleVars.left = `${right}px`
+				cssStyleVars.left = `${right - leftOffset}px`
 				cssStyleVars.transform = 'translate(-100%,0)'
 				cssStyleVars.paddingTop = `${padding}px`
 				break
 			case Flow.bottomRight:
 				cssStyleVars.top = `${height + y + topOffset}px`
-				cssStyleVars.left = `${left}px`
-				// cssStyleVars.transform = 'none'
+				cssStyleVars.left = `${left + leftOffset}px`
 				cssStyleVars.paddingTop = `${padding}px`
 			default:
 				break
