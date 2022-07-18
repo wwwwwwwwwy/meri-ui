@@ -1,96 +1,300 @@
-import { templateRef, toRefs, useEventListener, useVModel } from '@vueuse/core';
-import { defineComponent, h, ref, PropType, computed, CSSProperties, onBeforeMount, onMounted, toRef, customRef } from 'vue';
-import { Disabled, Size } from '../../utils/types';
-import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from "./SelectHeaderProps"
-import MInput from "../../input";
-import { propsToRef } from "../../utils";
-import { message } from 'gulp-typescript/release/utils';
+import {
+	defineComponent,
+	h,
+	ref,
+	Ref,
+	computed,
+	Teleport,
+	watch,
+	watchEffect,
+	Transition,
+	nextTick,
+	provide,
+	reactive,
+	Fragment
+} from 'vue'
+import {
+	templateRef,
+	onClickOutside,
+	useFocus,
+	useTemplateRefsList,
+	useElementHover,
+	useVirtualList
+} from '@vueuse/core'
+import { Item, Size } from '../../utils/types'
+import _, { escapeRegExp, isEqual, isNil } from 'lodash'
+import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
+import type { SelectContext, ItemType } from './token'
+// @ts-ignore
+import { IconMeriComponentCancel, IconMeriComponentArrowUp } from 'meri-icon'
+import 'meri-icon/lib/style.css'
+import Tag from './Tag'
 
 const SelectHeader = defineComponent({
-    name: "SelectHeader",
-    props: selectHeaderProps,
-    emits: selectHeaderEmits,
-    slots: selectHeaderSlots,
-    setup(props, { slots, attrs, emit }) {
-        console.log("setup");
-        // 获取按钮是Icon 合适对应得Select
-        const classNames = ref(new Set(['m-select-header']));
-        
-        if (props.disabled) classNames.value.add("disabled");
-        if (props.errorMessage) classNames.value.add("error");
+	components: {
+		Option
+	},
+	name: 'SelectHeader',
+	props: selectHeaderProps,
+	emits: selectHeaderEmits,
+	slots: selectHeaderSlots,
+	setup(props, { slots, attrs, emit, expose }) {
+		// 当前组件
+		const target = templateRef<HTMLElement>('target', null)
 
-        // 当前输入框
-        const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null);
-        // 获取焦点事件
-        const focus = (e: FocusEvent) => {
-            emit("focus", e);
-            classNames.value.add("focus");
-            // classNames.value.delete("error");
-        }
-        // 失去焦点事件
-        const blur = (e: FocusEvent) => {
-            emit("blur", e);
-            classNames.value.delete("focus");
-        }
-        useEventListener(refInput, "focus", focus);
-        useEventListener(refInput, "blur", blur);
+		// 当前输入框
+		const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null)
 
-        // 当前图标
-        // const refIcon = templateRef<HTMLElement>('icon', null);
-        // const classNamesIcon = ref(new Set(["icon", 'IconUp']));
+		const isActive = ref(false)
 
-        // 展开收起的状态
-        const open = propsToRef<boolean>(props, emit, 'open', false);
+		const focus = () => {
+			isActive.value = true
+		}
 
-        const refTarget = templateRef<HTMLElement>("target", null);
+		const blur = () => {
+			isActive.value = false
+			if (props.autoClearSearch) {
+				searchVal.value = ''
+				emit('search', searchVal.value)
+			}
+		}
 
-        useEventListener(refTarget, "click", () => {
-            open.value = !open.value;
-        })
+		const { focused } = useFocus(refInput)
+		const isHovered = useElementHover(target)
 
-        const onClick = (event: Event) => {
-            if (props.disabled) {
-                event.preventDefault();
-                return;
-            }
-            emit('click', event);
-        };
+		const searchVal = ref<string>('')
 
+		const onSearchChange = (event: InputEvent) => {
+			searchVal.value = (event.target as HTMLInputElement).value
+			emit('search', searchVal.value)
+		}
 
-        return () => {
-            // 获取按钮是Icon 合适对应得Select
+		const getPlaceholder = computed(() => {
+			if (isShowValue.value) return ''
+			if (props.placeholder) return props.placeholder
+			return props.searchable ? '搜索或选择内容' : '请选择'
+		})
 
-            const selectProps = {
-                ...attrs,
-                onClick,
-                class: Array.from(classNames.value),
-            };
+		const selectItems: Ref<ItemType[]> = ref([])
 
-            // 当前显示选中的内容
-            let input;
-            if (props.showSearch) {
-                input = <input ref="input" class="innert_select" type="text" value={props.moduleValue} />;
-            } else {
-                input = <div class="innert_select">{props.moduleValue}</div>;
-            }
-            // 下拉图标
+		const getSelectItems = computed(() => {
+			return selectItems.value
+		})
 
-            const iconClassList = ["icon", 'IconUp'].concat((open.value ? '' : 'rotate'));
-            const icon = <span class={iconClassList}></span>;
+		const getSelectNames = computed(() => {
+			const names = getSelectItems.value.map(el => el.showName || el.name)
+			return props.multiple ? names : names[0] || ''
+		})
 
-            // 错误信息
-            const message = props.errorMessage ? <span class="message">{props.errorMessage}</span> : ""
+		const countSize = (size: string | number): number => {
+			let width = 208
+			switch (size) {
+				case 'small':
+					width = 185
+					break
+				case 'medium':
+					width = 240
+					break
+				case 'large':
+					width = 408
+					break
+				default:
+					width = typeof size === 'number' ? size : 208
+					break
+			}
+			return width
+		}
 
+		const getSize = computed(() => {
+			return countSize(props.size)
+		})
 
-            // 弹窗的内容
-            return (
-                <div  {...selectProps} ref="target">
-                    {input}
-                    {icon}
-                    {message}
-                </div>
-            )
-        }
-    }
+		const getTriggerSizeProp = computed(() => {
+			return props.mode === 'tags' || props.size === 'auto'
+				? { width: `${getSize.value}px` }
+				: { width: `${getSize.value}px` }
+		})
+
+		watchEffect(() => {
+			emit('update:modelValue', getSelectItems.value)
+		})
+
+		watch(
+			() => props.modelValue,
+			newVal => {
+				if (isEqual(newVal, selectItems.value)) return
+				selectItems.value = newVal
+			}
+		)
+
+		const isShowValue = computed(() => {
+			return getSelectItems.value && getSelectItems.value.length > 0
+		})
+
+		const getIsShowClear = computed(() => {
+			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
+		})
+
+		const getTagText = (text: string): string => {
+			if (props.maxTagTextLength && text.length > props.maxTagTextLength) {
+				return `${text.slice(0, props.maxTagTextLength)}...`
+			}
+			return text
+		}
+
+		const getHideNum = computed(() => {
+			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
+		})
+
+		const handleClickTrigger = (event: Event) => {
+			if (props.disabled) {
+				event.preventDefault()
+				emit('click')
+				return
+			}
+			isActive.value = true
+			focused.value = true
+			emit('click')
+		}
+
+		const handleClear = (event: MouseEvent) => {
+			event.stopPropagation()
+			selectItems.value = []
+			emit('clear')
+		}
+
+		const handleTagClose = (event: MouseEvent, index: number) => {
+			event.stopPropagation()
+			const item = selectItems.value.splice(index, 1)
+			emit('remove', item)
+		}
+
+		onClickOutside(
+			target,
+			event => {
+				blur()
+				emit('clickOutSide')
+			},
+			{ ignore: [props.ignore] }
+		)
+
+		const selectRender = () => {
+			// 获取按钮是Icon 合适对应得Select
+			const classNames = ['m-select']
+			const disabled = props.disabled
+			if (disabled) classNames.push('disabled')
+
+			const selectProps = {
+				...attrs,
+				disabled,
+				mode: props.mode,
+				onClick: handleClickTrigger,
+				class: classNames
+			}
+
+			// 当前显示选中的内容
+			const valueRender = (mode: 'multiple' | 'tags' | 'default') => {
+				switch (mode) {
+					case 'tags':
+						const tags = (getSelectNames.value as unknown as string[])
+							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
+							.map((name, index) => {
+								return (
+									<Tag
+										onClose={e => {
+											handleTagClose(e, index)
+										}}
+										onClick={handleClickTrigger}
+									>
+										{getTagText(name)}
+									</Tag>
+								)
+							})
+						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
+						return (
+							<span class="m-select-inner-tags">
+								{tags}
+								{endTag}
+							</span>
+						)
+					case 'multiple':
+						return (
+							<span class="m-select-inner-multiple">
+								已选择
+								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
+							</span>
+						)
+					default:
+						return (
+							<span searchable={props.searchable} class="m-select-inner-value">
+								{getSelectNames.value}
+							</span>
+						)
+				}
+			}
+
+			// 输入框
+			const input = (
+				<div
+					class="m-select-inner"
+					disabled={props.disabled}
+					style={getTriggerSizeProp.value}
+					size={props.size}
+					active={isActive.value}
+				>
+					{slots.prefix || props.prefix ? (
+						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
+					) : null}
+					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
+					{props.searchable ? (
+						<input
+							ref="input"
+							v-show={!isShowValue.value || props.multiple}
+							value={searchVal.value || undefined}
+							class="m-select-inner-input"
+							active={isActive.value}
+							placeholder={isShowValue.value ? '' : getPlaceholder.value}
+							type="text"
+							oninput={onSearchChange}
+						/>
+					) : (
+						<span v-show={!isShowValue.value} class="m-select-placeholder">
+							{getPlaceholder.value}
+						</span>
+					)}
+				</div>
+			)
+
+			// 下拉图标和清空图标
+			const icon = slots.suffixIcon?.() || (
+				<span class={['m-select-icon', isActive.value ? 'm-select-rotate' : '']}>
+					<IconMeriComponentArrowUp></IconMeriComponentArrowUp>
+				</span>
+			)
+
+			const clearIcon = slots.clearIcon?.() || (
+				<span
+					class="m-select-icon"
+					onClick={(e: MouseEvent) => {
+						handleClear(e)
+					}}
+				>
+					<IconMeriComponentCancel></IconMeriComponentCancel>
+				</span>
+			)
+
+			// 弹窗的内容
+			return (
+				<div ref="target" {...selectProps}>
+					{slots.trigger?.() || input}
+					{getIsShowClear.value ? clearIcon : icon}
+				</div>
+			)
+		}
+		return { blur, focus, selectRender }
+	},
+	render() {
+		return this.selectRender()
+	}
 })
-export default SelectHeader;
+export default SelectHeader

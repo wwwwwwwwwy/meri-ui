@@ -6,8 +6,10 @@
  */
 export * from './avatar'
 export * from './button'
+export * from './banner'
 export * from './checkbox'
 export * from './icon'
+export * from './imageUpload'
 export * from './message'
 export * from './radio'
 export * from './select'

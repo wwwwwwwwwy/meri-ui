@@ -7,33 +7,33 @@
 <script lang="ts">
 import { AnyTypeAnnotation } from '@babel/types';
 import { defineComponent } from 'vue';
-import Notification from "../index";
+import $notify from "../index";
 
 export default defineComponent({
     setup() {
         const open1 = (item: any) => {
-            Notification.info({
+            $notify.info({
                 title: 'Custom Position',
                 content: "I'm at the top right corner",
                 
             });
         }
         const open2 = (item: any) => {
-            Notification.info({
+            $notify.info({
                 title: 'Custom Position',
                 content: "I'm at the bottom right corner",
                 position: 'bottomRight',
             });
         }
         const open3 = (item: any) => {
-            Notification.info({
+            $notify.info({
                 title: 'Custom Position',
                 content: 'This is a bottom left message',
                 position: 'bottomLeft',
             });
         }
         const open4 = (item: any) => {
-            Notification.info({
+            $notify.info({
                 title: 'Custom Position',
                 content: 'This is a top left message',
                 position: 'topLeft',

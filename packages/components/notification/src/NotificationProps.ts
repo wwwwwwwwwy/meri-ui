@@ -25,8 +25,8 @@ const getUuid = () => {
   seed += 1;
   return `rcNotification_${now}_${id}`;
 }
-let notification:any;
-notification = (options: any) => {
+let $notify:any;
+$notify = (options: any) => {
     if(!options.position) {
       options.position = 'topRight'
     }
@@ -74,7 +74,7 @@ notification = (options: any) => {
     return options
 }
 // 全部销毁
-notification.destroyAll = (): void => {
+$notify.destroyAll = (): void => {
     for (const key in NotificationVMObj) {
         if(  NotificationVMObj[key] ) {
             NotificationVMObj[key]?.component?.proxy?.destroyAll();
@@ -82,7 +82,7 @@ notification.destroyAll = (): void => {
     }
 }
 //关闭指定的消息通知
-notification.close = (options: any) => {
+$notify.close = (options: any) => {
   NotificationVMObj[options?.position]?.component?.proxy?.remove(options?.id);
 }
 //footer 
@@ -111,8 +111,8 @@ export interface Options {
 
 const iconTypes: IconType[] = ['success', 'info', 'warning', 'error'];
 iconTypes.forEach(type => {
-  notification[type] = (args: Options) => {
-        return notification({
+  $notify[type] = (args: Options) => {
+        return $notify({
             ...args,
             type,
         });
@@ -121,4 +121,4 @@ iconTypes.forEach(type => {
 
 
 
-export default  notification ;
+export default  $notify ;

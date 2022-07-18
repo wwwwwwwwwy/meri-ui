@@ -58,11 +58,11 @@ sidebarDepth: 2
 | 名称     | 类型    | 可选值                                   | 默认值  |  是否必填  |说明                                                       |
 | :------- | :------ | :---------------------------------------| :------ | :------ |:--------------------------------------------------------- |
 | text     | string  |      —            |  — | 是  |按钮文本 |
-| size     | string  |      —            |  — | 否  |按钮大小 |
+| size     | string  |      large / medium / small            |  medium | 否  |按钮大小 |
 | type     | string  |      default / primary / error / link / text            |  link | 否  |按钮类型 |
 | action     | function  |      —            |  — | 否  |按钮点击后的回调close()可以关闭当前按钮 |
 ### Notification 方法
 
 | 方法名    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
-| onClick | (Notification实例) | 关闭指定的 Notification |
+| onClick | (Notification) | 关闭指定的 Notification |

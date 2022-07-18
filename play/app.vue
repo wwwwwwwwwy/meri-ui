@@ -1,8 +1,8 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 10:12:33
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
   <div class="ssssss">
@@ -211,130 +211,72 @@
   </div>
 </template>
 
+
 <script lang="ts">
-import { defineComponent, reactive, ref, toRefs } from "vue";
-import { DropdownOption } from "../packages/components/dropdown/src/type";
-
+import { defineComponent, ref } from 'vue'
+import { $Message } from '../packages/components'
 export default defineComponent({
-  setup() {
-    window.scroll = () => {
-      console.log(123);
-    };
-    const state = reactive({
-      sections: [
-        {
-          label: "基础用法11111111111111111111 ",
-          id: "base",
-          children: [{ label: "取消背景" }, { label: "取消侧面的轨道" }],
-        },
+	setup() {
+		const list = ref([
+			{
+				id: 1,
+				name: 11
+			},
+			{
+				id: 1,
+				name: 22
+			},
+			{
+				id: 1,
+				name: 33
+			}
+		])
 
-        { label: "固定位置" },
-        { label: "滚动到" },
-        {
-          id: "anchor",
-          label: "Anchor 属性Anchor 属性Anchor 属性Anchor 属性Anchor 属性",
-        },
-        { id: "anchorFun", label: "Anchor 方法" },
-      ],
-      visible: false,
-      options: [
-        {
-          label: "滨海",
-          key: "marina bay sands",
-          disabled: true,
-        },
-        {
-          label: "布朗",
-          key: "brown's hotel, london",
-        },
-        {
-          label: "亚特兰蒂斯巴哈马，拿骚",
-          key: "atlantis nahamas, nassau",
-        },
-        {
-          label: "比佛利山庄酒店，洛杉矶",
-          key: "the beverly hills hotel, los angeles",
-        },
-      ],
-      options1: [
-        {
-          label: "滨海",
-          key: "marina bay sands",
-          disabled: true,
-        },
-        {
-          type: "divider",
-          key: "d1",
-          label: "分割线",
-          divider: true,
-        },
-        {
-          label: "布朗",
-          key: "brown's hotel, london",
-        },
-        {
-          type: "divider",
-          key: "d1",
-          label: "分割线无横线",
-          divider: false,
-        },
-        {
-          label: "亚特兰蒂斯巴哈马，拿骚",
-          key: "atlantis nahamas, nassau",
-        },
-        {
-          label: "比佛利山庄酒店，洛杉矶",
-          key: "the beverly hills hotel, los angeles",
-        },
-      ],
-    });
-    const handleClick = () => {
-      state.visible = !state.visible;
-    };
+		const openMessage = () => {
+			$Message.success({
+				title: '1234345',
+				showClose: false,
+				duration: 2000,
+				className: 'message_custom'
+				// button: 'default',
+				// buttonClick: ()=>{
+				//   console.log(list)
+				// }
+			})
+		}
 
-    return {
-      ...toRefs(state),
-      handleClick,
-      select: (data: string, obj: DropdownOption) => {
-        console.log(data);
-        console.log(obj);
-      },
-      beforeShow: () => {
-        return true;
-      },
-      show: (data: { x: number; y: number }) => {
-        console.log(data);
-      },
-      showDrop: () => {
-        console.log(1111);
-      },
-      btnClick: () => {
-        console.log(111111);
-      },
-      pageNum: ref(2),
-      changepag: (pageNum: number) => {
-        console.log("app" + pageNum);
-      },
-    };
-  },
-});
+		const openError = () => {
+			$Message.error({
+				title: '1234345',
+				showClose: true
+				// button: 'default',
+				// buttonClick: ()=>{
+				//   console.log(list)
+				// }
+			})
+		}
+		const clickItem = (...argu: any) => console.log(argu)
+
+		return { list, clickItem, openMessage, openError }
+	}
+})
 </script>
 <style>
 html,
 body,
 #app {
-  height: 100%;
-  width: 100%;
-  margin: 0;
+	height: 100%;
+	width: 100%;
+	margin: 0;
 }
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 .aaa {
-  width: 200px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+	width: 200px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
 }
 /* .ssssss {
   height: 100%;
@@ -342,17 +284,17 @@ body,
   display: flex;
 } */
 .left {
-  flex: 1;
-  overflow: auto;
-  margin-right: 20px;
+	flex: 1;
+	overflow: auto;
+	margin-right: 20px;
 }
 .left > div {
-  height: 200px;
+	height: 200px;
 }
 .left > div:nth-of-type(even) {
-  background-color: bisque;
+	background-color: bisque;
 }
 .right {
-  flex: 0 0 230px;
+	flex: 0 0 230px;
 }
 </style>
