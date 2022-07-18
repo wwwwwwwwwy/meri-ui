@@ -1,3 +1,9 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
   <m-illustration :title="'暂无数据'"></m-illustration>
   <m-illustration :title="'1212121'" size="small" type="pageLoadFailure" content="121212121212">
@@ -25,6 +31,7 @@
   <div style="width: 100px;height: 2000px"></div>
 
 </template>
+
 
 <script lang="ts">
 import {defineComponent, ref, h, nextTick} from "vue";
@@ -112,5 +119,56 @@ export default defineComponent({
     return {handleOpen, createLoadingApi};
   },
 
+    const openError= ()=>{
+      $Message.error({
+        title: '1234345',
+        showClose: true
+        // button: 'default',
+        // buttonClick: ()=>{
+        //   console.log(list)
+        // }
+      });
+    }
+    const clickItem = (...argu: any) => console.log(argu);
+
+    return { list, clickItem, openMessage, openError };
+  },
 });
 </script>
+<style>
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.aaa {
+  width: 200px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ssssss {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+.left {
+  flex: 1;
+  overflow: auto;
+  margin-right: 20px;
+}
+.left > div {
+  height: 200px;
+}
+.left > div:nth-of-type(even) {
+  background-color: bisque;
+}
+.right {
+  flex: 0 0 230px;
+}
+</style>

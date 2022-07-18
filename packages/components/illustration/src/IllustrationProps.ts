@@ -1,5 +1,5 @@
 import { PropType, VNodeChild } from "vue";
-type IllustrationType = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
+type IllustrationType = 'noContent'| 'noAccess' | 'noMessage' | 'networkDisconnected' | 'noSearchResult' | 'noData' | 'pageLoadFailure' | 'success' ;
 type SizeType = 'small | normal'
 const illustrationProps = {
     size: {//大小norma'/small
@@ -11,11 +11,11 @@ const illustrationProps = {
         default: ""
     },
     title: {//标题 必填项
-        type: String as PropType<string | VNodeChild>,
+        type: String as PropType<string>,
         default: ""
     },
     content: {//描述
-        type: String as PropType<string | VNodeChild>,
+        type: String as PropType<string>,
         default: ""
     },
 } as const;

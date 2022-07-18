@@ -2,22 +2,22 @@ import { defineComponent, h, ref, PropType, computed } from 'vue';
 import { Disabled } from '../../utils/types';
 import illustrationProps from "./IllustrationProps"
 
-import NocontentIcon from './icons/NoContentIcon'
-import NoAccessIcon from './icons/NoAccessIcon'
-import NoMessageIcon from './icons/NoMessageIcon'
-import NetworkDisconnectedIcon from './icons/NetworkDisconnectedIcon'
-import NoSearchResultIcon from './icons/NoSearchResultIcon'
-import NoDataIcon from './icons/NoDataIcon'
-import PageLoadFailureIcon from './icons/PageLoadFailureIcon'
-import SuccessIcon from './icons/SuccessIcon'
+import NocontentIcon from './svg/NoContentIcon'
+import NoAccessIcon from './svg/NoAccessIcon'
+import NoMessageIcon from './svg/NoMessageIcon'
+import NetworkDisconnectedIcon from './svg/NetworkDisconnectedIcon'
+import NoSearchResultIcon from './svg/NoSearchResultIcon'
+import NoDataIcon from './svg/NoDataIcon'
+import PageLoadFailureIcon from './svg/PageLoadFailureIcon'
+import SuccessIcon from './svg/SuccessIcon'
 
 const iconRenderMap = {
     noContent: (size:any) => <NocontentIcon size={size}/>,
     noAccess: (size:any) => <NoAccessIcon size={size}/>,
-    noMessage: (size:any) => <NoMessageIcon />,
+    noMessage: (size:any) => <NoMessageIcon size={size} />,
     networkDisconnected: (size:any) => <NetworkDisconnectedIcon size={size}/>,
     noSearchResult: (size:any) => <NoSearchResultIcon size={size}/>,
-    noData: (size:any) => <NoDataIcon />,
+    noData: (size:any) => <NoDataIcon size={size} />,
     pageLoadFailure: (size:any) => <PageLoadFailureIcon size={size}/>,
     success: (size:any) => <SuccessIcon size={size} />
 }
@@ -25,9 +25,9 @@ const Illustration = defineComponent({
     name: "Illustration",
     props: illustrationProps,
     emits: ['click'],
-    setup(props, { slots, attrs, emit }) {
+    setup(props, { slots, attrs }) {
         return () => {
-            if( !props.title) {
+            if( !props.title && !slots.title) {
                 return ''
             }
             const size = props.size == 'small' ? 'small' : 'normal';

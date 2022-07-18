@@ -12,29 +12,27 @@ import {
     TransitionGroup,
     ref,
     onMounted,
-    handleError
+    handleError,
+    HtmlHTMLAttributes
 } from 'vue';
-import SuccessIcon from "./icons/SuccessIcon";
-import ErrorIcon from "./icons/ErrorIcon";
-import InfoIcon from "./icons/InfoIcon";
-import WarningIcon from "./icons/WarningIcon";
-import CloseIcon from "./icons/CloseIcon";
 import MButton from "../../button";
-let seed = 0;
-const now = Date.now();
 
-function getUuid() {
-    const id = seed;
-    seed += 1;
-    return `rcNotification_${now}_${id}`;
-}
-
+import { 
+    IconMeriComponentClose, 
+    IconMeriComponentNotificationSuccess,
+    IconMeriComponentNotificationError,
+    IconMeriComponentNotificationInfo,
+    IconMeriComponentNotificationWarning
+}  
+from 'meri-icon';
+import "meri-icon/lib/style.css"
+import { selectHeaderEmits } from '../../selectHeader/src/SelectHeaderProps';
 
 const iconRenderMap = {
-    info: () => <InfoIcon />,
-    success: () => <SuccessIcon/>,
-    warning: () => <WarningIcon />,
-    error: () => <ErrorIcon />,
+    info: () => <IconMeriComponentNotificationInfo size={24} />,
+    success: () => <IconMeriComponentNotificationSuccess size={24} />,
+    warning: () => <IconMeriComponentNotificationWarning size={24} />,
+    error: () => <IconMeriComponentNotificationError size={24} />,
     // default: () => null
 }
 interface StyleAttr {
@@ -53,10 +51,10 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close, mouseEnter, mouseLeave, addEvent} = this;
+        const {position, notices, close, mouseEnter, mouseLeave, addEvent,click} = this;
         let Vm = notices.map((item: any, index: number) => {
         const styleAttr = ref<StyleAttr>();
-        if( item.offset != undefined && item.position.startsWith('top')  ) {
+        if( item.offset ) {
             
             if( item.position.endsWith('Right') ) {
                 styleAttr.value = {
@@ -73,64 +71,69 @@ export default defineComponent({
                     marginTop: "0px"
                 }
             }
-        }else if( item.offset != undefined && item.position.startsWith('bottom')  ) {
-            if( item.position.endsWith('Right') ) {
-                styleAttr.value = {
-                    bottom: item.offset+'px',
-                    position: "fixed",
-                    right: '0px',
-                    marginBottom: "0px"
-                }
-            }else if( item.position.endsWith('Left') ) {
-                styleAttr.value = {
-                    bottom: item.offset+'px',
-                    position: "fixed",
-                    left: '0px',
-                    marginBottom: "0px"
-                }
-            }
-            
         }
-        let style = {
-            style: styleAttr.value
-        }
-        
         if (!item.visible) return null;
+            let mainClasName = "m-notification-main";
+            let contentClasName = "m-notification__content";
+            if( item.type ) {
+                mainClasName += ' m-notification-main--'+item.type
+            }else {
+                contentClasName += " m-notification__custom"
+            }
             return (
                 <div 
-                    className="m-notification-wrapper" 
+                    className={"m-notification-wrapper " + item.customClass}
                     key={item.id} 
                     id={item.id}
                     onMouseenter={() => {mouseEnter(item)}}
                     onMouseleave={() => {mouseLeave(item)}}
-                    before-Leave={item.oClose}
+                    before-Leave={item.onClose && item.onClose(item)}
                     { ...styleAttr.value ? {"style":{...styleAttr.value}} : '' }
                     
                 >
-                    <div className={"m-notification-main m-notification-main--"+ item.type} onClick={item.onClick}>
-                        <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
-                        <div v-show={item.showClose != false} className="m-notification__close" onClick={(e) => {
-                            close(index);
-                            item.onClose && item.onClose(e, index);
-                        }}>
-                            <CloseIcon/>
-                        </div>
-                        <div className="m-notification__content">
-                            <div className="m-notification__content__header">{item.id}</div>
+                    
+                    <div className={mainClasName} onClick={() => {click(item)}}>
+                        {
+                            item.type ?
+                            <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
+                            :
+                            ''
+                        }
+                        
+                        {
+                            item.showClose != false ? 
+                            <div className="m-notification__close" onClick={(e) => {
+                                close(index);
+                                item.onClose && item.onClose(item);
+                            }}>
+                                <IconMeriComponentClose color={'#8D9399'} size={20} />
+                            </div>
+                            :
+                            ''
+                        }
+                        
+                        <div className={contentClasName}>
+                            <div className="m-notification__content__header">{item.title}</div>
                             {
-                                item.dangerouslyUseHTMLString ? 
-                                <div className="m-notification__content__text" v-html={item.content}></div> :
-                                <div className="m-notification__content__text">{item.content}</div>
+                                item.dangerouslyUseHTMLString ?
+                                <div className="m-notification__content__text" v-html={item.content}></div> 
+                                :
+                                <div className="m-notification__content__text">{item.content}</div> 
                             }
+
                             
                         </div>
-                        <div className="m-notification__footer">
+                        <div v-show={item.footer} className="m-notification__footer">
                             {   
-                                item.footer.map((itemFooter: any) => {
-                                        return <div onClick={addEvent.bind(this,itemFooter,index)} className="m-notification__footer__item">
-                                            <MButton type={itemFooter.type ? itemFooter.type : 'link'} width={'120'}>{itemFooter.text}</MButton>
+                              item.footer?.map((itemFooter: any) => {
+                                        return <div onClick={addEvent.bind(this,itemFooter,index,item)} className="m-notification__footer__item">
+                                            <MButton 
+                                            type={itemFooter.type ? itemFooter.type : 'link'} 
+                                            size={itemFooter.size ? itemFooter.size : 'medium'}>
+                                                {itemFooter.text}
+                                            </MButton>
                                         </div>
-                                })
+                                }) 
                                 
                             }
                         </div>
@@ -151,7 +154,7 @@ export default defineComponent({
         )
     },
     emits: ['click'],
-    setup(props: any,{emit}) {
+    setup() {
         let notices: any = ref([]); // 存放所有的通知
         let maxCount = 4; // 最大通知数量
         let position = ref(null); // 通知的位置
@@ -173,7 +176,6 @@ export default defineComponent({
             
             notices.value.push({
                 ...options,
-                id: getUuid(),
                 visible: true,
             });
             handletimer(notices.value[notices.value.length-1])
@@ -188,10 +190,28 @@ export default defineComponent({
             }
             
         }
-        // 关闭通知
+        //移出某个通知
+        const remove = (id: string) => {
+            let deleteIndex = -1;
+            for (let index = 0; index < notices.value.length; index++) {
+                const item = notices.value[index];
+                if( item.id === id ) {
+                    deleteIndex = index;
+                    break;
+                }
+            }
+            notices.value.splice(deleteIndex, 1)
+        }
+        // 关闭当前通知
         const close = (index: number) => {
             // console.log(index)
             notices.value.splice(index, 1)
+        }
+        //点击当前通知框
+        const click = (item: any) => {
+            if(item.onClick) {
+                item.onClick(item)
+            }
         }
 
         // 清空通知
@@ -208,11 +228,12 @@ export default defineComponent({
         const mouseLeave = (item: object) => {
             handletimer(item);
         }
-        const addEvent = (item: any, index: number,event:any) => {
-            item.action({
+        const addEvent = (item: any, index: number,data: any,event:any) => {
+            item.action && item.action({
                 close: () => {
                     close(index)
-                }
+                },
+                data: data
             })
             event.stopImmediatePropagation();
             
@@ -222,12 +243,14 @@ export default defineComponent({
             notices,
             position,
             add,
+            remove,
             close,
             destroyAll,
             mouseEnter,
             mouseLeave,
             duration,
             addEvent,
+            click
         }
     },
 })

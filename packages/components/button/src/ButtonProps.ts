@@ -1,50 +1,46 @@
-import { PropType } from "vue";
-import { Disabled, Size } from '../../utils/types';
+import { PropType } from 'vue';
+import {Size, Loading, Disabled} from '../../utils/types'
 
-// 类型
+//type
 export enum ButtonType {
-    // 默认
-    default = "default",
-    // 主要
-    primary = "primary",
-    // 错误
-    error = "error",
-    // 链接
-    link = "link",
+    //主要
+    primary = 'primary',
+    //默认
+    default = 'default',
+    //危险
+    danger = 'danger',
     // 文字
     text = "text",
-    // 图标
-    // icon = "icon",
+    //链接
+    link = 'link',
+    //图标按钮
+    icon = 'icon'
 }
 
-export enum ButtonShape {
-    // 圆
-    circle = "circle",
-    // 椭圆
-    round = "round"
-}
 
-const buttonProps = {
-    // 尺寸
+const buttonProps ={
     size: {
         type: String as PropType<Size>,
-        default: Size.medium
+        default:Size.medium
     },
-    // 类型
-    type: {
+    iconSize: {
+        type: Number as PropType<Number>,
+    },
+    type:{
         type: String as PropType<ButtonType>,
         default: ButtonType.default
     },
-    // 禁用
-    disabled: {
-        type: Boolean as PropType<Disabled>,
+    loading:{
+        type:Boolean as PropType<Loading>,
         default: false
     },
-    // 是否正在加载中
-    loading: {
-        type: Boolean as PropType<boolean>,
+    disabled:{
+        type:Boolean as PropType<Disabled>,
         default: false
-    }
+    },
+    iconBg:{
+        type:Boolean as PropType<Disabled>,
+        default: false
+    },
 } as const;
-
-export default buttonProps;
+export default  buttonProps
