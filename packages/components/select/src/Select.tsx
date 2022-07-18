@@ -395,7 +395,7 @@ const Select = defineComponent({
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
 						{selfOpen.value ? (
-							<div style={{ ...windowStyle, ...getMenuSizeProp.value }}>
+							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }}>
 								<div
 									ref="popup"
 									class="m-select-menu"
