@@ -1,17 +1,23 @@
 <template>
   <div>
-    正常
-    <m-input-number controls="normal" v-model="dataVal"></m-input-number>
+    正常<br>
+    <m-input-number  controls="normal" v-model:modelValue="dataVal"></m-input-number>
+    <br>
     两侧icon带边框
-    <m-input-number  controls="operator" :precision='2' :defaultValue="18" :max="20" :min="18" v-model="dataVal"></m-input-number>
+    <br>
+    <m-input-number errorText='111'  @change="clickItem"  controls="operator" :precision='2'  :max="200000" :step='0.5' :min="18" v-model:modelValue="dataVal"></m-input-number>
     <!-- <m-input-number controls="arrow" ></m-input-number> -->
-
+    <br>
+    <br>
      两侧icon
-     <m-input-number controls="operatorIcon" width='146px' :min="18" v-model:modelValue="dataVal"></m-input-number>
-
-
+     <br>
+     <m-input-number size='large' controls="operatorIcon" @change="clickItem" :precision='0'  width='146px' :min="18" v-model:modelValue="dataVal" :max='22' :step='0.5'></m-input-number>
+       <br>
+value:{{dataVal}}
+  <br>
     右侧button
-     <m-input-number :prefix='"123"' controls="rightButton" v-model="dataVal">
+    <br>
+     <m-input-number  :prefix='"123"' @change="clickItem"  controls="rightButton" v-model="dataVal">
        <template #suffix>
         元
       </template>
@@ -21,7 +27,7 @@
 
 
 
-
+  <br>
 
 
 
@@ -80,6 +86,7 @@
 
 
 <script lang="ts">
+import { log } from "console";
 import { defineComponent, ref } from "vue";
 
 export default defineComponent({
@@ -98,8 +105,9 @@ export default defineComponent({
         name: 33,
       },
     ]);
-    const dataVal = ref(Number(0))
-
+    const dataVal = ref<number>(18)
+    console.log(dataVal);
+    
     const clickItem = (...argu: any) => console.log(argu);
 
     return { list, clickItem ,dataVal};
