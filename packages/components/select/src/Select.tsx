@@ -13,20 +13,13 @@ import {
 	reactive,
 	Fragment
 } from 'vue'
-import {
-	templateRef,
-	onClickOutside,
-	useFocus,
-	useTemplateRefsList,
-	useElementHover,
-	useVirtualList
-} from '@vueuse/core'
-import { Item, Size } from '../../utils/types'
+import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList } from '@vueuse/core'
+import { Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
-import { selectKey } from '../../selectHeader/src/token'
-import type { SelectContext, ItemType } from '../../selectHeader/src/token'
+import { selectKey } from './token'
+import type { SelectContext, ItemType } from './token'
 import { ButtonType } from '../../button/src/ButtonProps'
 // @ts-ignore
 import 'meri-icon/lib/style.css'

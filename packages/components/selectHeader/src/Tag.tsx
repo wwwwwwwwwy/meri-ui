@@ -1,6 +1,5 @@
 import { defineComponent, h } from 'vue'
 import { tagProps, tagEmits, tagSlots } from './TagProps'
-import iconClear from '../assets/clear.svg'
 // @ts-ignore
 import { IconMeriComponentClose } from 'meri-icon'
 import 'meri-icon/lib/style.css'
