@@ -18,7 +18,7 @@
 import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
 export default defineComponent({
 	setup() {
-		const data:any = ref([])
+		const data:Ref<TreeNode[]> = ref([])
 		data.value = [
 			{
 				id: 220000200903081730,

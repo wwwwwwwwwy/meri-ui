@@ -84,6 +84,7 @@ const Select = defineComponent({
 			selfOpen.value = false
 			if (props.autoClearSearch) {
 				searchVal.value = ''
+				emit("search",searchVal.value)
 			}
 		}
 		const confirm = () => {
@@ -197,6 +198,7 @@ const Select = defineComponent({
 		watchEffect(() => {
 			// console.log('emitupdate')
 			nextTick(() => {
+				console.log('更新数据为',getSelectIds.value)
 				emit('update:modelValue', getSelectIds.value)
 			})
 		})

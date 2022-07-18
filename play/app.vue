@@ -1,150 +1,77 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: gaoming
- * @LastEditTime: 2022-07-18 15:23:56
--->
 <template>
-  <m-button type="primary" size="large" loading @click="clickItem">主要按钮</m-button>
-  <m-button type="primary" size="large" disabled>主要按钮</m-button>
-  <m-button type="primary" size="large" @click="clickItem">主要按钮</m-button>
-  <m-button type="primary" size="medium">主要按钮</m-button>
-  <m-button type="primary" size="small">主要按钮</m-button>
-  <br />
-  <br />
-  <m-button type="default" size="large" loading>默认按钮</m-button>
-  <m-button type="default" size="large" disabled>默认按钮</m-button>
-  <m-button type="default" size="large">默认按钮</m-button>
-  <m-button type="default" size="medium">默认按钮</m-button>
-  <m-button type="default" size="small">默认按钮</m-button>
-  <br />
-  <br />
-  <m-button type="danger" size="large" loading>警示按钮</m-button>
-  <m-button type="danger" size="large" disabled>警示按钮</m-button>
-  <m-button type="danger" size="large">警示按钮</m-button>
-  <m-button type="danger" size="medium">警示按钮</m-button>
-  <m-button type="danger" size="small">警示按钮</m-button>
-  <br />
-  <br />
-  <m-button type="text" size="large" disabled >文字按钮</m-button>
-  <m-button type="text" size="large"  >文字按钮</m-button>
-  <m-button type="text" size="medium">文字按钮</m-button>
-  <m-button type="text" size="small">文字按钮</m-button>
-  <br />
-  <br />
-  <m-button type="link" size="large" disabled>链接按钮</m-button>
-  <m-button type="link" size="large" >链接按钮</m-button>
-  <m-button type="link" size="medium" >链接按钮</m-button>
-  <m-button type="link" size="small" >链接按钮</m-button>
-  <br />
-  <br />
-  <m-button type="icon" icon="IconDelete" disabled size="large">图标按钮</m-button>
-  <m-button type="icon" icon="IconDelete" size="large">图标按钮</m-button>
-  <m-button type="icon" icon="IconDelete" size="medium">图标按钮</m-button>
-  <m-button type="icon" icon="IconDelete" size="small">图标按钮</m-button>
-  <br />
-  <br />
-  <m-button type="icon" icon-bg icon="IconDelete" disabled size="large">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconDelete" size="large">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconDelete" size="medium">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconDelete" size="small">图标按钮</m-button>
-  <br />
-  <br />
-  <m-button type="text" disabled><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
-  <m-button type="text" ><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
-  <m-button type="text"><m-icon type="IconDelete" size="medium"></m-icon>图标按钮</m-button>
-  <m-button type="text">图标按钮<m-icon type="IconDelete" size="medium"></m-icon></m-button>
-  <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
+  <m-tree-select
+    :data="data"
+    v-model="selected"
+  >
 
-
-  <m-button type="text" @click="openMessage">message按钮</m-button>
-  <m-button type="text" @click="openError">error按钮</m-button>
+  </m-tree-select>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-import { $Message } from "../packages/components";
+import { defineComponent, ref,watch,Ref } from "vue";
+import {TreeNode} from '../packages/components/tree/src/TreeProps'
 export default defineComponent({
   setup() {
-    const list = ref([
-      {
-        id: 1,
-        name: 11,
-      },
-      {
-        id: 1,
-        name: 22,
-      },
-      {
-        id: 1,
-        name: 33,
-      },
-    ]);
-
-    const openMessage= ()=>{
-      $Message.success({
-        title: '1234345',
-        showClose: false,
-        duration: 2000,
-        className: 'message_custom',
-        // button: 'default',
-        // buttonClick: ()=>{
-        //   console.log(list)
-        // }
-      });
-    }
-
-    const openError= ()=>{
-      $Message.error({
-        title: '1234345',
-        showClose: true
-        // button: 'default',
-        // buttonClick: ()=>{
-        //   console.log(list)
-        // }
-      });
-    }
-    const clickItem = (...argu: any) => console.log(argu);
-
-    return { list, clickItem, openMessage, openError };
+    const data:Ref<TreeNode[]> = ref([])
+    data.value = [
+			{
+				id: 220000200903081730,
+				name: '武洋',
+				disabled: false,
+				children: [
+					{
+						id: 360000201803240300,
+						name: '阎秀兰',
+						disabled: false,
+						children: []
+					}
+				]
+			},
+			{
+				id: 360000199002174140,
+				name: '吕磊',
+				disabled: false,
+				children: [
+					{
+						id: 620000200612047400,
+						name: '韩静',
+						disabled: false,
+						children: []
+					}
+				]
+			},
+			{
+				id: 230000201203243900,
+				name: '秦涛',
+				disabled: false,
+				children: [
+					{
+						id: 510000197804013440,
+						name: '许磊',
+						disabled: false,
+						children: []
+					},
+					{
+						id: 340000197007195460,
+						name: '邵磊',
+						disabled: false,
+						children: []
+					},
+					{
+						id: 150000201404113820,
+						name: '韩敏',
+						disabled: false,
+						children: []
+					}
+				]
+			}
+		]
+    const selected = ref([])
+    watch(selected,()=>{
+      console.log(selected.value)
+    })
+    return { data,selected };
   },
 });
 </script>
-<style>
-html,
-body,
-#app {
-  height: 100%;
-  width: 100%;
-  margin: 0;
-}
-* {
-  box-sizing: border-box;
-}
-.aaa {
-  width: 200px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.ssssss {
-  height: 100%;
-  width: 100%;
-  display: flex;
-}
-.left {
-  flex: 1;
-  overflow: auto;
-  margin-right: 20px;
-}
-.left > div {
-  height: 200px;
-}
-.left > div:nth-of-type(even) {
-  background-color: bisque;
-}
-.right {
-  flex: 0 0 230px;
-}
-</style>

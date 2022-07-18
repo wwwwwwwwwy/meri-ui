@@ -23,6 +23,7 @@ const TreeSelect = defineComponent({
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const tree = ref<InstanceType<typeof Tree>>()
+		const select = ref<InstanceType<typeof Select>>()
 		const source: Array<TreeNode> = _.clone(props.data)
 		const classNames = ref(new Set(['m-tree-select']))
 		//节点props字段处理
@@ -68,15 +69,14 @@ const TreeSelect = defineComponent({
 			tree.value!.scrollToSelected()
 		}
 		watch(()=>props.modelValue,(newVal)=>{
-            console.log(newVal)
 			selected.value = newVal
-            setTimeout(() => {
-                console.log(selected.value)
-            }, 2000);
 		},{immediate:true})
 		watchEffect(()=>{
 			if(!props.hasConfirm){
 				emit('update:modelValue',selected.value)
+				if(selected.value.length===1 && !props.multiple){
+
+				}
 			}
 		})
 		const updateData=()=>{
@@ -84,30 +84,44 @@ const TreeSelect = defineComponent({
 				emit('update:modelValue',selected.value)
 			})
 		}
+		watch(search,()=>{
+			console.log(search.value)
+		})
+
+		const treeChange = (ids:selectIds[],node:TreeNode)=>{
+			if(!props.multiple && node){
+				nextTick(()=>{
+					// select.value!.blur()
+				})
+			}
+			emit("change",ids,node)
+		}
 		const renderFn = () => {
 			return (
 				<div class={Array.from(classNames.value)}>
 					<Select
+						ref="select"
 						options={options.value as Item[]}
 						v-model={selected.value}
 						multiple={props.multiple}
 						mode="tags"
 						onSearch={word => (search.value = word)}
-						searchable
+						searchable={props.searchable}
             hasConfirm={props.hasConfirm}
 						onFocus={selectOpen}
 						onConfirm={updateData}
 						onRemove={updateData}
 						onClear={updateData}
 					>
-						<Tree ref="tree" {...props} v-model={selected.value} filterNodeMethod={search.value}/>
+						<Tree ref="tree" {...props} v-model={selected.value} filterNodeMethod={search.value} onChange={treeChange}/>
 					</Select>
 				</div>
 			)
 		}
 		return {
 			renderFn,
-			tree
+			tree,
+			select
 		}
 	},
 	render() {

@@ -19,7 +19,7 @@ import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
 import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
-		const data:any = ref([])
+		const data:Ref<TreeNode[]> = ref([])
 		function dig(path = '0', level = 3) {
 			const list: TreeNode[] = [];
 			for (let i = 0; i < 10; i += 1) {

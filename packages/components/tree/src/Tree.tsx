@@ -589,7 +589,7 @@ const Tree = defineComponent({
 
             //search列表
             const searchList = ():VNode =>{
-                return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}}>
+                return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}} class="search-list">
                     <div class={Array.from(classNames.value)} {...searchWrapper.value}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-07-18 14:14:33
+ * @LastEditTime: 2022-07-18 15:58:26
 -->
 <template>
   <m-tree
@@ -22,7 +22,7 @@ import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
 import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
-		const data: any = ref([])
+		const data:Ref<TreeNode[]> = ref([])
 		data.value = [
 			{
 				id: 220000200903081730,

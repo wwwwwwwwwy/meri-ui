@@ -23,11 +23,6 @@ const treeSelectProps = {
         type: Boolean as PropType<boolean>,
         default: false
     },
-    // 只做展示禁止展开收起操作
-    disabled: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    },
     // 节点信息
     props:{
         type: Object as PropType<NodeProps>,
@@ -53,7 +48,7 @@ const treeSelectProps = {
     // 在复选框的情况下是否严格的遵循父子不互相关联的做法
     checkStrictly:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     //水平缩进长度
     indent:{
@@ -63,7 +58,7 @@ const treeSelectProps = {
     //仅末级可选
     lastStage:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     // 多选情况下是否返回父级节点信息
     returnParentNode:{
@@ -78,7 +73,7 @@ const treeSelectProps = {
     // 是否开始虚拟列表
     virtual:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     // 树过滤方法
     filterNodeMethod:{
@@ -86,7 +81,7 @@ const treeSelectProps = {
         default:''
     },
     // 节点事件类型
-    nodeClickType:{
+    detachCheckAction:{
         type:Boolean as PropType<boolean>,
         default:false
     },
@@ -102,14 +97,20 @@ const treeSelectProps = {
     },
     height:{
         type:Number as PropType<number>,
-        default:308
+        default:300
     },
     modelValue:{
         type:Array as PropType<selectIds[]>,
         default:[]
+    },
+    //是否可搜索
+    searchable:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 } as const;
 
 
 export default treeSelectProps;
+
