@@ -12,6 +12,7 @@ export enum Size {
 const inputProps = {
     width: {
         type: String as PropType<string | number>,
+        default:200
     },
     height: {
         type: String as PropType<string | number>,
@@ -45,10 +46,6 @@ const inputProps = {
     rows: {
         type: Number as PropType<number>,
         default: 4
-    },
-    size: {
-        type: String as PropType<Size>,
-        default: Size.M
     },
     showPassword: {
         type: Boolean as PropType<boolean>,

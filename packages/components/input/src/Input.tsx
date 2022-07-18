@@ -17,7 +17,6 @@ const Input = defineComponent({
         const classNamesInner = ref(new Set([]));
         let show = ref(props.showPassword);
 
-        //除了类型为textarea外 添加 size尺寸
         if (props.type!='textarea') {
             classNames.value.add('m-input');
             classNames.value.delete('m-input-textarea');
@@ -161,7 +160,7 @@ const Input = defineComponent({
                 input = <input ref="input" value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else  if (props.type === "textarea") {
               console.log( attrs)
-              input = <textarea auto-height="true"  value={props.modelValue}  placeholder={props.placeholder}   rows={props.rows} {...inputAttrs}   style={{width: attrs.width +'px'}} ref="input"  />;
+              input = <textarea auto-height="true"   style={{height:Number(props.height ) -2 +'px', width:Number(props.width) - 2+'px'}}  value={props.modelValue}  placeholder={props.placeholder}   rows={props.rows} {...inputAttrs}    ref="input"  />;
               if (props.maxlength) {
                   const totalClassList = ["total"];
                   if (props.modelValue && props.modelValue?.length > props.maxlength) {
