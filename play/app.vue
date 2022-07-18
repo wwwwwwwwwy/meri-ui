@@ -6,60 +6,113 @@
 -->
 <template>
   <div class="ssssss">
-    <div class="left">
+    <div
+      class="left"
+      v-if="false"
+    >
       <div id="base"><button @click="handleClick">11111</button></div>
       <div id="取消背景">取消背景</div>
       <div id="取消侧面的轨道">取消侧面的轨道</div>
-      <div id="固定位置" style="padding-left: 200px">
+      <div
+        id="固定位置"
+        style="padding-left: 200px"
+      >
         固定位置
         <br />
         <br />
         <m-popover :show-arrow="false">
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+            <m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
+          <template #trigger>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+          </template>
         </m-popover>
         <br />
         <br />
-        <m-popover trigger="click" placement="bottom" :beforeShow="beforeShow" @show="show">
+        <m-popover
+          trigger="click"
+          placement="bottom"
+          :beforeShow="beforeShow"
+          @show="show"
+        >
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+            <m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
+          <template #trigger>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+          </template>
         </m-popover>
         <br />
         <br />
-        <m-popover trigger="click" v-model:visible="visible">
+        <m-popover
+          trigger="click"
+          v-model:visible="visible"
+        >
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+            <m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger><m-tag color="#078372"> 噢！我要自己手动！ </m-tag></template>
+          <template #trigger>
+            <m-tag color="#078372"> 噢！我要自己手动！ </m-tag>
+          </template>
         </m-popover>
       </div>
-      <div id="滚动到" style="padding-left: 200px">
-        <m-dropdown :options="options" @select="select" @show="showDrop">
+      <div
+        id="滚动到"
+        style="padding-left: 200px"
+      >
+        <m-dropdown
+          :options="options"
+          @select="select"
+          @show="showDrop"
+        >
           <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
         </m-dropdown>
       </div>
       <div id="滚动到">
         滚动到
-        <div class="aaa" v-ellipsis>滚动到滚动到滚动到滚动到滚动到滚动到</div>
-        <m-popover placement="top-start"  trigger="click">
+        <div
+          class="aaa"
+          v-ellipsis
+        >滚动到滚动到滚动到滚动到滚动到滚动到</div>
+        <m-popover
+          placement="top-start"
+          trigger="click"
+        >
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+            <m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
+          <template #trigger>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+          </template>
         </m-popover>
-        <m-popover placement="top-end"  trigger="click">
+        <m-popover
+          placement="top-end"
+          trigger="click"
+        >
           <template #content>
-            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag><m-tag color="#078372"> 自动计 </m-tag>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+            <m-tag color="#078372"> 自动计 </m-tag>
           </template>
-          <template #trigger><m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag></template>
+          <template #trigger>
+            <m-tag color="#078372"> 自动计算背景色12123123123123123 </m-tag>
+          </template>
         </m-popover>
       </div>
-      <div id="anchor" style="padding-left: 200px">
-        <m-dropdown :options="options" @select="select" @show="showDrop" text="Dropdown List"> </m-dropdown>
+      <div
+        id="anchor"
+        style="padding-left: 200px"
+      >
+        <m-dropdown
+          :options="options"
+          @select="select"
+          @show="showDrop"
+          text="Dropdown List"
+        > </m-dropdown>
         <br />
         <br />
         <m-dropdown
@@ -94,7 +147,11 @@
         ></m-pagination>
         <br />
         <br />
-        <m-pagination :page-num="pageNum" :total="200" layout="total,prev,pager,next"></m-pagination>
+        <m-pagination
+          :page-num="pageNum"
+          :total="200"
+          layout="total,prev,pager,next"
+        ></m-pagination>
         <br />
         <br />
         <m-pagination
@@ -106,7 +163,12 @@
         ></m-pagination>
         <br />
         <br />
-        <m-pagination disabled :page-num="pageNum" :total="200" layout="total,prev,pager,next"></m-pagination>
+        <m-pagination
+          disabled
+          :page-num="pageNum"
+          :total="200"
+          layout="total,prev,pager,next"
+        ></m-pagination>
       </div>
       <br />
       <br />
@@ -135,9 +197,17 @@
       <br />
       <div style="height: 500px"></div>
     </div>
-    <div class="right">
-      <m-anchor :sections="sections" target=".left" width="200px"> </m-anchor>
+    <div
+      class="right"
+      v-if="false"
+    >
+      <m-anchor
+        :sections="sections"
+        target=".left"
+        width="200px"
+      > </m-anchor>
     </div>
+    <m-search></m-search>
   </div>
 </template>
 
@@ -266,11 +336,11 @@ body,
   overflow: hidden;
   white-space: nowrap;
 }
-.ssssss {
+/* .ssssss {
   height: 100%;
   width: 100%;
   display: flex;
-}
+} */
 .left {
   flex: 1;
   overflow: auto;
