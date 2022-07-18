@@ -9,7 +9,7 @@ export const tagProps = {
 	},
 	closable: {
 		type: Boolean as PropType<boolean>,
-		default: ''
+		default: true
 	}
 } as const
 

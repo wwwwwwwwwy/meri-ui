@@ -19,6 +19,10 @@ export const selectProps = {
 		type: Boolean as PropType<Disabled>,
 		default: false
 	},
+	prefix: {
+		type: String as PropType<string>,
+		default: ''
+	},
 	// 是否可以清空选项
 	clearable: {
 		type: Boolean as PropType<boolean>,
@@ -29,6 +33,7 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	// 确认后自动清除搜索结果
 	autoClearSearch: {
 		type: Boolean as PropType<boolean>,
 		default: true
@@ -88,6 +93,7 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	// 是否显示空插槽 此处可以自定义是否显示
 	isShowEmpty: {
 		type: Boolean as PropType<boolean | undefined>,
 		default: undefined

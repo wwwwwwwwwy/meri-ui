@@ -1,6 +1,4 @@
 import { PropType } from "vue";
-import { Disabled } from "../../utils/types";
-import { State } from '../../checkbox/src/CheckboxProps'
 export type TreeNode = {
     id?:string|number,
     name?:string|number,
@@ -68,7 +66,7 @@ const treeProps = {
     // 在复选框的情况下是否严格的遵循父子不互相关联的做法
     checkStrictly:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     //水平缩进长度
     indent:{
@@ -78,7 +76,7 @@ const treeProps = {
     //仅末级可选
     lastStage:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     // 多选情况下是否返回父级节点信息
     returnParentNode:{
@@ -93,7 +91,7 @@ const treeProps = {
     // 是否开始虚拟列表
     virtual:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     // 树过滤方法
     filterNodeMethod:{
@@ -117,9 +115,14 @@ const treeProps = {
     modelValue:{
         type:Array as PropType<selectIds[]>,
         default:[]
+    },
+    //树只可展开收起不做选中处理
+    readonly:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
-} as const;
+};
 
 
 export default treeProps;
