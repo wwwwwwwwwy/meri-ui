@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-15 11:18:34
+ * @LastEditTime: 2022-07-18 21:02:45
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed } from 'vue'
@@ -33,34 +33,37 @@ const Steps = defineComponent({
         return () => {
             let { modelValue, category, source, layout, size, lineType, defaultColor, readonly } = props;
             let classNames = ['m-steps', `m-steps-${layout}`]
+            const wrapperClassName = ['m-steps-item-wrapper', `m-steps-${layout}-${category}`, `m-steps-${size}`]
+            if (!readonly && category != 'default') {
+                wrapperClassName.push('m-steps-item-wrapper-hover')
+            }
             const stepsProps = {
                 ...attrs,
                 class: classNames
             }
             return (
-                // {...stepsProps}
                 <div {...stepsProps} >
                     {source && source.map((_item: any, _index: Number) => {
                         let CurrenIcon: any;
                         if (category == 'icon') {
                             CurrenIcon = components[_item.icon];
                         }
-                        return <div key={_index} class={[`item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)}>
-                            {_index != source.length - 1 ? <div class={['item-tail', `item-tail-${category}`, `item-tail-${lineType}`]}></div> : null}
-                            <div class={['item-node', `item-node-${category}`, `item-node-${layout}-${category}`]}>
+                        return <div key={_index} class={[`m-steps-item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)}>
+                            {_index != source.length - 1 ? <div class={['m-steps-item-tail', `m-steps-item-tail-${category}`, `m-steps-${lineType}`]}></div> : null}
+                            <div class={['m-steps-item', `m-steps-item-${category}`, `m-steps-item-${layout}-${category}`]}>
                                 {
                                     category == 'icon' ? <CurrenIcon size={16} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} /> :
                                         (!defaultColor && category == 'default'
-                                            ? <div class={[`item-node-${category}-content`, category == 'default' && _item.status && `m-steps-${_item.status}`]} style={{ backgroundColor: _item.color }}></div>
-                                            : <div class={[`item-node-${category}-content`, category == 'default' && !_item.status && 'm-bg-default', category == 'default' && _item.status && `m-steps-${_item.status}`, modelValue == _item.id && "item-content-active", _index < curIndex && "item-content-success"]}>
+                                            ? <div class={[`m-steps-item-${category}-content`, category == 'default' && _item.status && `m-steps-${_item.status}`]} style={{ backgroundColor: _item.color }}></div>
+                                            : <div class={[`m-steps-item-${category}-content`, category == 'default' && !_item.status && 'm-bg-default', category == 'default' && _item.status && `m-steps-${_item.status}`, modelValue == _item.id && "m-steps-item-active", _index < curIndex && "m-steps-item-success"]}>
                                                 {category == 'number'
                                                     ? (_index < curIndex ? <IconMeriActionDone size={8} color={'#246FE5'}></IconMeriActionDone> : <span class={'m-steps-index'}>{_index + 1}</span>)
                                                     : null}</div>)
                                 }
                             </div>
-                            <div class={['item-wrapper', `m-steps-${layout}-${category}`, `m-steps-${size}`, !readonly && 'item-wrapper-hover']}>
-                                <div class='item-title'>{_item.title}</div>
-                                <div class='item-prompt'>{_item.tips}</div>
+                            <div class={wrapperClassName}>
+                                <div class='m-steps-item-title'>{_item.title}</div>
+                                <div class='m-steps-item-prompt'>{_item.tips}</div>
                             </div>
                         </div>
                     })}
