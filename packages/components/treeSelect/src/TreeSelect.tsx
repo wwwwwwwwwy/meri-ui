@@ -66,26 +66,37 @@ const TreeSelect = defineComponent({
 
 		const search = ref('')
 		const selectOpen = ()=>{
-			tree.value!.scrollToSelected()
+			// tree.value!.scrollToSelected()
 		}
 		watch(()=>props.modelValue,(newVal)=>{
+			console.log(newVal)
 			selected.value = newVal
 		},{immediate:true})
 		watchEffect(()=>{
-			if(!props.hasConfirm){
-				emit('update:modelValue',selected.value)
-				if(selected.value.length===1 && !props.multiple){
-
+			nextTick(()=>{
+				if(!props.hasConfirm){
+					console.log(selected.value)
+					emit('update:modelValue',selected.value)
+					if(selected.value.length===1 && !props.multiple){
+	
+					}
 				}
-			}
+			})
 		})
 		const updateData=()=>{
+			console.log(8888)
 			nextTick(()=>{
 				emit('update:modelValue',selected.value)
 			})
 		}
 		watch(search,()=>{
 			console.log(search.value)
+		})
+		watch(selected,()=>{
+			console.log(selected.value)
+			setTimeout(() => {
+				console.log(selected.value)
+			}, 2000);
 		})
 
 		const treeChange = (ids:selectIds[],node:TreeNode)=>{

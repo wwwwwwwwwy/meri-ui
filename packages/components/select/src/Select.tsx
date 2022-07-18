@@ -185,7 +185,7 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
-				console.log('select组件modelValue改变')
+				console.log('select组件modelValue改变',newVal)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
@@ -281,6 +281,7 @@ const Select = defineComponent({
 					if (typeof getSelectIds.value === 'string') {
 						return el.id === getSelectIds.value
 					}
+					console.log(getSelectIds.value)
 					return getSelectIds.value.includes(el.id)
 				})
 			const index = filterOptions.at(0)?.index || 0
