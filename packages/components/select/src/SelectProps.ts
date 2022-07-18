@@ -84,7 +84,7 @@ export const selectProps = {
 		default: 0
 	},
 	// 下拉框弹出方向
-	flow: {
+	placement: {
 		type: String as PropType<Flow | undefined>,
 		default: undefined
 	},

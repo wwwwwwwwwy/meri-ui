@@ -264,7 +264,7 @@ const Select = defineComponent({
 			{ ignore: [refPopup] }
 		)
 
-		const { windowStyle } = usePopupStyle(target, 10, undefined, props.flow)
+		const { windowStyle } = usePopupStyle(target, { topOffset: 10, align: props.placement })
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
@@ -400,30 +400,32 @@ const Select = defineComponent({
 			// window
 			const window = (
 				<Teleport to="body">
-					<Transition name="zoom-in-top">
-						{selfOpen.value ? (
-							<div
-								ref="popup"
-								class="m-select-menu"
-								size={props.size}
-								virtual={props.virtual}
-								style={{ ...windowStyle, ...getMenuSizeProp.value }}
-							>
-								{slots.panelHeader?.()}
-								{slots.default ? (
-									<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
-										{slots.default?.()}
-									</section>
-								) : (
-									option
-								)}
-								{getIsEmpty.value
-									? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
-									: null}
-								{slots.panelFooter?.() || footer}
-							</div>
-						) : null}
-					</Transition>
+					<div style={{ ...windowStyle, ...getMenuSizeProp.value }}>
+						<Transition name="zoom-in-top">
+							{selfOpen.value ? (
+								<div
+									ref="popup"
+									class="m-select-menu"
+									placement={windowStyle.placement}
+									size={props.size}
+									virtual={props.virtual}
+								>
+									{slots.panelHeader?.()}
+									{slots.default ? (
+										<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+											{slots.default?.()}
+										</section>
+									) : (
+										option
+									)}
+									{getIsEmpty.value
+										? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
+										: null}
+									{slots.panelFooter?.() || footer}
+								</div>
+							) : null}
+						</Transition>
+					</div>
 				</Teleport>
 			)
 

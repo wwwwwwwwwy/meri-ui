@@ -2,7 +2,7 @@
 	<div class="select">
 		<section>
 			<div>多选带确认</div>
-			<m-select v-model="selectValue" :options="list" multiple clearable searchable hasConfirm>
+			<m-select v-model="selectValue" :options="list" flow="topLeft" multiple clearable searchable hasConfirm>
 				<m-option v-for="item in list" :key="item.id" :value="item.id" :label="item.name">
 					{{ `自定义${item.name}` }}
 				</m-option>
