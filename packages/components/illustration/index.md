@@ -30,7 +30,7 @@ sidebarDepth: 2
 | :------- | :------ | :---------------------------------------| :------ | :-------- |:-------------------------------------------------------|
 | size     | string  |      small / normal           | normal| 否  |插画大小 |
 | type     | string  |      noContent / noAccess / noMessage / networkDisconnected / noSearchResult / noData / pageLoadFailure /  success          |  — | 否  |标题 |
-| title     | string  |      success/info/error/warning            |  — | 是  |标题 |
+| title     | string  |      —            |  — | 是  |标题 |
 | content     | string  |      —            |  — | 否  |通知栏正文内容 |
 
 
