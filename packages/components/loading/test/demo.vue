@@ -1,13 +1,6 @@
 <template>
-  <m-button @click="createLoading">加载</m-button>
-
-  <!--  -->
-  <!--  <m-illustration :title="'1212121'" size="small" type="pageLoadFailure" content="121212121212">-->
-  <!--    <template #footer>-->
-  <!--      <m-button type="primary">topRight</m-button>-->
-  <!--    </template>-->
-  <!--  </m-illustration>-->
-  <div v-loading="load" style="width: 500px;height: 500px;border: 1px solid green; margin: 50px auto"></div>
+  <m-button v-loading:options.fullscreen="load" @click="loadFun">指令方式</m-button>
+  <m-button @click="createLoading">服务方式</m-button>
 </template>
 
 
@@ -18,13 +11,11 @@ import loading from "../index";
 export default defineComponent({
   setup() {
 
+    const load = ref(false)
+
     function createLoading() {
-
-
       const l = loading.service({
         fullscreen: true,
-        // progressBar: true,
-
       })
 
       setTimeout(() => {
@@ -33,12 +24,20 @@ export default defineComponent({
 
     }
 
-    const load = ref(true)
+
+    function loadFun() {
+      load.value = true;
+
+      setTimeout(() => {
+        // load.value = false;
+      }, 3000)
+
+    }
 
     return {
       createLoading,
+      loadFun,
       load
-
     }
 
   },

@@ -114,7 +114,7 @@ export function createLoadingComponent(options?: LoadingOptions, isDirective?: b
 
     if (!isDirective) useDurationInterval();
 
-    useProgressInterval();
+    if (options?.progressBar) useProgressInterval();
 
     return {
         destroy,

@@ -2,7 +2,7 @@ import {App, DirectiveBinding, VNode} from "vue";
 import createLoadingComponent from "./service";
 
 const elementLoading = {
-    instance: {} as any,
+    instance: null as any,
     options: {},
 };
 
@@ -19,11 +19,17 @@ export default {
         }
     },
     updated(el: Element, binding: DirectiveBinding) {
-        if (!binding.value) {
+        console.log(binding);
+
+        if (binding.value && !binding.oldValue) {
+            elementLoading.instance = createLoadingComponent(elementLoading.options, true);
+        }
+
+        if (!binding.value && binding.oldValue) {
             elementLoading?.instance?.destroy();
         }
     },
     unmounted() {
-        elementLoading?.instance?.destroy();
+        if (elementLoading) elementLoading.instance?.destroy();
     }
 }
