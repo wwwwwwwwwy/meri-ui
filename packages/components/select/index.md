@@ -28,14 +28,36 @@ sidebarDepth: 2
 <demo src="./test/confirm.vue" langue="vue"  title="带有确认取消按钮" desc="只有点击确定的时候, 数据才会回显, 点击取消会恢复上一次选择的状态">
 </demo>
 
+## 虚拟列表的选择器
+
+<demo src="./test/virtual.vue" langue="vue"  title="开启虚拟列表" desc="通过virtual属性设置是否开启虚拟列表, 建议只有当数据量较大的时候开启虚拟列表,开启虚拟列表, 必须传入options属性">
+</demo>
+
 ## API
 
 ### Attributes
 
-| 名称 | 类型   | 可选值                                  | 默认值  | 说明     |
-| :--- | :----- | :-------------------------------------- | :------ | :------- |
-| size | String | large / medium / small                  | medium  | 按钮大小 |
-| type | String | default / primary / error / link / text | default | 按钮类型 |
+| 名称 | 类型 | 可选值 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| modelValue/v-model | string/string[] | -- | ''/[] | 绑定值, 单选是字符串, 多选是字符串数组 |
+| options | Item[] | -- | [] | 下拉列表选项数组, item类型`{id:string,name:string,disabled:boolean}` |
+| disabled | boolean | -- | false | 禁用整个组件 |
+| prefix | string | -- | '' | 前置标签 |
+| clearable | boolean | -- | false | 是否可以清空 |
+| searchable | boolean | -- | false | 是否可以搜索 |
+| autoClearSearch | boolean | -- | true | 失去焦点后自动清空筛选 |
+| multiple | boolean | -- | false | 是否多选 |
+| multipleLimit | number | -- | 0 | 多选限制数量,0为不限制, |
+| hasConfirm | boolean | -- | false | 当多选时, 是否需要确认取消按钮 |
+| mode | string | 'multiple'&#124;'tags' | 'multiple' | 仅开启多选有效,显示模式为标签或者'已选择XX |
+| placeholder | string | -- | '请选择'&#124; '搜索或选择' | <br /> |
+| size | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium" | 设置触发器和下拉框的宽度 |
+| menuSize | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium" | 单独设置下拉框的宽度 |
+| maxTagCount | number | -- | 0 | 最多显示多少个 ,0表示不限制, tag 剩余的显示+n |
+| maxTagTextLength | number | <br /> | 0 | 最大显示的 tag 文本长度 |
+| placement | string | Flow | -- | 设定下拉框的弹出方向 |
+| virtual | boolean | -- | false | 是否开启虚拟列表 |
+| isShowEmpty | boolean | -- | undefined | 自定义显示空插槽 |
 
 ### Events
 

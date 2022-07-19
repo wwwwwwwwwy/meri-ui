@@ -97,6 +97,11 @@ export const selectProps = {
 	isShowEmpty: {
 		type: Boolean as PropType<boolean | undefined>,
 		default: undefined
+	},
+	// 树下拉选组件专用的一些特性
+	isTree: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 
