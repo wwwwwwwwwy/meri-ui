@@ -5,6 +5,7 @@ sidebarDepth: 2
 ---
 
 # Loading 加载
+加载数据时显示动效
 
 <demo src="./test/demo.vue" langue="vue"  title="基本用法" desc="Loading">
 </demo>
