@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-18 21:02:45
+ * @LastEditTime: 2022-07-19 20:03:21
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed } from 'vue'
@@ -30,13 +30,24 @@ const Steps = defineComponent({
             emit("update:modelValue", _item.id);
             emit('change', _item, e)
         }
+        // 设置间距padding
+        const stylePadding = computed(() => {
+            if (typeof props.space !== 'number') {
+                Number(props.space)
+            }
+            return {
+                '--padding-vertical': props.layout == 'vertical' ? props.space + 'px' : 0,
+                '--padding-horizontal': props.layout == 'horizontal' ? (props.space / 2) + 'px' : 0
+            }
+        });
         return () => {
-            let { modelValue, category, source, layout, size, lineType, defaultColor, readonly } = props;
+            let { modelValue, category, source, layout, size, lineType, defaultColor, readonly, space } = props;
             let classNames = ['m-steps', `m-steps-${layout}`]
             const wrapperClassName = ['m-steps-item-wrapper', `m-steps-${layout}-${category}`, `m-steps-${size}`]
             if (!readonly && category != 'default') {
                 wrapperClassName.push('m-steps-item-wrapper-hover')
             }
+            // 间距设置
             const stepsProps = {
                 ...attrs,
                 class: classNames
@@ -48,9 +59,9 @@ const Steps = defineComponent({
                         if (category == 'icon') {
                             CurrenIcon = components[_item.icon];
                         }
-                        return <div key={_index} class={[`m-steps-item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)}>
+                        return <div key={_index} class={[`m-steps-item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)} style={{ "--padding-vertical": stylePadding.value["--padding-vertical"], '--padding-horizontal': stylePadding.value["--padding-horizontal"] } as any}>
                             {_index != source.length - 1 ? <div class={['m-steps-item-tail', `m-steps-item-tail-${category}`, `m-steps-${lineType}`]}></div> : null}
-                            <div class={['m-steps-item', `m-steps-item-${category}`, `m-steps-item-${layout}-${category}`]}>
+                            <div class={['m-steps-item', `m-steps-item-${category}`, `m-steps-item-${layout}-${category}`]} >
                                 {
                                     category == 'icon' ? <CurrenIcon size={16} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} /> :
                                         (!defaultColor && category == 'default'
