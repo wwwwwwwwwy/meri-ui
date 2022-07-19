@@ -5,6 +5,32 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
+  <div>
+    正常<br>
+    <m-input-number  controls="normal" v-model:modelValue="dataVal"></m-input-number>
+    <br>
+    两侧icon带边框
+    <br>
+    <m-input-number errorText='111'  @change="clickItem"  controls="operator" :precision='2'  :max="200000" :step='0.5' :min="18" v-model:modelValue="dataVal"></m-input-number>
+    <!-- <m-input-number controls="arrow" ></m-input-number> -->
+    <br>
+    <br>
+     两侧icon
+     <br>
+     <m-input-number size='large' controls="operatorIcon" @change="clickItem" :precision='0'  width='146px' :min="18" v-model:modelValue="dataVal" :max='22' :step='0.5'></m-input-number>
+       <br>
+value:{{dataVal}}
+  <br>
+    右侧button
+    <br>
+     <m-input-number  :prefix='"123"' @change="clickItem"  controls="rightButton" v-model="dataVal">
+       <template #suffix>
+        元
+      </template>
+     </m-input-number>
+  </div>
+  <br>
+
   <m-button type="primary" size="large" loading @click="clickItem">主要按钮</m-button>
   <m-button type="primary" size="large" disabled>主要按钮</m-button>
   <m-button type="primary" size="large" @click="clickItem">主要按钮</m-button>
@@ -63,6 +89,7 @@
 
 
 <script lang="ts">
+import { log } from "console";
 import { defineComponent, ref } from "vue";
 import { $Message } from "../packages/components";
 export default defineComponent({
@@ -81,6 +108,9 @@ export default defineComponent({
         name: 33,
       },
     ]);
+    const dataVal = ref<number>(18)
+    console.log(dataVal);
+    
 
     const openMessage= ()=>{
       $Message.success({
@@ -107,7 +137,7 @@ export default defineComponent({
     }
     const clickItem = (...argu: any) => console.log(argu);
 
-    return { list, clickItem, openMessage, openError };
+    return { list,dataVal, clickItem, openMessage, openError };
   },
 });
 </script>
