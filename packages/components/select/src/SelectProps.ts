@@ -133,7 +133,9 @@ export const selectEmits = [
 	'remove', // 移除事件, 返回被移除的Item对象
 	'clear', // 清空事件
 	'blur', //	失去焦点的时回调
-	'focus' //	获得焦点时回调	function
+	'focus', //	获得焦点时回调	function
+	'confirm', //	点击确定事件 function (value: string[])
+	'cancel' //	点击取消事件 function (value: string[])
 ]
 
 export default selectProps

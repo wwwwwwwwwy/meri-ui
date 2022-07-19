@@ -187,7 +187,7 @@ const Select = defineComponent({
 			cacheSelectItems.value = [...selectItems.value]
 			updateModelValue()
 			blur()
-			confirm()
+			emit('confirm', getSelectIds.value)
 		}
 		
 		const handleCancel = () => {
@@ -196,6 +196,7 @@ const Select = defineComponent({
 				updateModelValue()
 			}
 			blur()
+			emit('cancel', getSelectIds.value)
 		}
 
 		const handleClickTrigger = (event: Event) => {

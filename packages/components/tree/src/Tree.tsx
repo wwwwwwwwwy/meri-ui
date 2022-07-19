@@ -127,7 +127,10 @@ const Tree = defineComponent({
         watch(()=>props.data,()=>{
             source = _.clone(props.data)
         })
+
+        //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
+            console.log(newVal)
             if(!isEqual(newVal,Array.from(toRaw(selected.value)).map((node)=>node[props.nodeKey]))){
                 treeChangeField(source,'checked','uncheck')
                 for(let i = 0;i<props.modelValue.length;i++){
@@ -143,10 +146,13 @@ const Tree = defineComponent({
                 if(!props.checkStrictly){
                     updateTree()
                 }
+                console.log(selected.value)
                 updateSelected()
                 emitChange()
             }
         },{immediate:true})
+
+
         //判断当前节点下可选项是否全部选中
         const allChecked = (node:TreeNode)=>{
             return node[nodeChildren].every((item:TreeNode)=>{

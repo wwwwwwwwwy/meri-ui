@@ -86,12 +86,13 @@ const TreeSelect = defineComponent({
 		// 	})
 		// })
 
-		
+
 		const updateData=()=>{
-			nextTick(()=>{
-				selectData.value = treeData.value
-				emit('update:modelValue',selectData.value)
-			})
+			selectData.value = treeData.value
+			emit('update:modelValue',selectData.value)
+		}
+		const cancel = ()=>{
+			treeData.value = selectData.value
 		}
 		watch(()=>props.modelValue,(newVal)=>{
 			if(!isEqual(newVal,selected.value)){
@@ -116,7 +117,7 @@ const TreeSelect = defineComponent({
 		const treeChange = (ids:selectIds[],node:TreeNode)=>{
 			if(!props.multiple && node){
 				nextTick(()=>{
-					// select.value!.blur()
+
 				})
 			}
 		}
@@ -129,6 +130,7 @@ const TreeSelect = defineComponent({
 			hasConfirm,
 			clearable:true,
 			onConfirm:updateData,
+			onCancel:cancel,
 			onFocus:selectOpen,
 			onSearch:(word:string) => search.value = word
 		}

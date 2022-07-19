@@ -1,13 +1,15 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 11:38:18
+ * @LastEditors: gaoming
+ * @LastEditTime: 2022-07-19 18:37:22
  */
 export * from './avatar'
 export * from './button'
+export * from './banner'
 export * from './checkbox'
 export * from './icon'
+export * from './imageUpload'
 export * from './message'
 export * from './radio'
 export * from './select'
@@ -15,12 +17,14 @@ export * from './popup'
 
 export * from './tabs'
 export * from './input'
-export * from './inputNumber'
+// export * from './inputNumber'
 export * from './logo'
 export * from './switch'
 export * from './selectHeader'
 export * from './tree'
 export * from './treeSelect'
+export * from './inputNumber'
+
 export * from './Steps'
 export * from './breadcrumb'
 export * from './illustration'

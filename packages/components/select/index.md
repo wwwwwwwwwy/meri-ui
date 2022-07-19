@@ -61,6 +61,13 @@ sidebarDepth: 2
 
 ### Events
 
-| 名称    | 参数       | 说明         |
-| :------ | :--------- | :----------- |
-| onClick | (e: Event) | 按钮点击回调 |
+| 名称 | 回调参数 | 说明 |
+| --- | --- | --- |
+| change | (value: string&#124; string[]) | 绑定值变化时触发 |
+| search | (value: string) | 搜索输入框输入时触发 |
+| remove | (value: Item) | tag的移除事件, 返回被移除的Item对象 |
+| clear | -- | clear事件 |
+| blur | -- | blur事件 |
+| focus | -- | focus事件 |
+| confirm | value: string[] | 当有确认按钮时, 点击确认按钮事件 |
+| cancel | value: string[] | 当有确认取消时, 点击取消按钮事件 |
