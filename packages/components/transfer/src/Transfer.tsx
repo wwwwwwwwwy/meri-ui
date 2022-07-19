@@ -12,7 +12,8 @@ const Transfer = defineComponent({
             data: props.data,
             multiple: true,
             linkage: props.linkage,
-            lastStage: props.lastStage
+            lastStage: props.lastStage,
+            checkStrictly: !props.linkage
         }
 
         const data = reactive({ selectedData: [] as Array<TreeNode> })
@@ -79,11 +80,11 @@ const Transfer = defineComponent({
         /**
          * 移除选中项
          * @param i 索引
-         * @param id id
+         * @param row 当前项
          */
-        const removeItem = (i: number, id: number | string) => {
+        const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
-            removeChecked(id, props.data);
+            removeChecked(row, props.data);
             // 取消搜索的数据被选中
             // const sd = searchData;
             // if (sd && sd.length) {
@@ -101,7 +102,8 @@ const Transfer = defineComponent({
          * @param mulData 数据
          * @return {*}
          */
-        const removeChecked = (id: number | string, mulData: Array<TreeNode>) => {
+        const removeChecked = (row: TreeNode, mulData: Array<TreeNode>) => {
+            const { id } = row
             if (flat.value === 'mt') {
                 if (props.linkage) {
                     /* 上下级联动 */
@@ -112,7 +114,7 @@ const Transfer = defineComponent({
                     if (d.id === id) {
                         d.checked = 'uncheck';
                     } else {
-                        if (d.children && d.children.length) removeChecked(id, d.children);
+                        if (d.children && d.children.length) removeChecked(row, d.children);
                     }
                     return d;
                 });
@@ -126,37 +128,75 @@ const Transfer = defineComponent({
             }
         }
 
+        //将树扁平化转为一维数组
+        const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
+            let arr: Array<TreeNode> = []
+            list.forEach((node) => {
+                arr.push(node)
+                if (node.children && node.children.length) {
+                    arr = [...arr, ...flatten(node.children, lv + 1, node)]
+                }
+            })
+            return arr
+        }
+
+        const nodeList = computed(() => flatten(props.data, 0, null)).value
+
+        /**
+         * 改变tree的checked状态
+         * @param data
+         * @return {string}
+         * @constructor
+         */
+        const ChangeStatus = (data: Array<TreeNode>) => {
+            let checked = '';
+            // 去除所有disabled状态的数据
+            const dataArr = data.filter(d => !d.disabled);
+            if (dataArr.every(d => d.checked === 'checked')) {
+                checked = 'checked';
+            } else if (dataArr.every(d => d.checked === 'uncheck')) {
+                checked = 'uncheck';
+            } else {
+                checked = 'notNull';
+            }
+            return checked;
+        };
+
+        // 改变父级的勾选状态
+        const changeParentStatus = (list: TreeNode) => {
+            list.checked = ChangeStatus(list.children)
+            if(list.parent && list.children) {
+                changeParentStatus(list.parent)
+            }
+        }
+
         /**
          * 联动-设置上下级状态
          * @param mulData 需要遍历的数据
          * @param id 当前被移除选中的id
          * @param cStatus 需要设置的子集状态
          */
-        const linkageSetUpperAndLowerStatus = (mulData: Array<TreeNode>, id: number | string, cStatus: string) => {
-            const tileData = TileTool([], JSON.parse(JSON.stringify(mulData)), '-1');
-            // 通过子级id查找父级数据
-            const parentIds = GetParentIdById([], id, tileData);
-
-            // 设置子项取消选中
-            const data = this.recursionMulData(mulData, id, cStatus);
-            // 接收父级数据
-            const pArr = this.getParentData([], data, parentIds);
-            // 设置父级checked状态
-            pArr.forEach(d => {
-                if (d.children && d.children.length) {
-                    d.checked = ChangeStatus(d.children);
+        const linkageSetUpperAndLowerStatus = (mulData: Array<TreeNode>, id: number | string | undefined, cStatus?: string) => {
+            let parentData = {} as TreeNode
+            // 改变删除项的勾选状态
+            nodeList.forEach(nodeItem => {
+                if (id === nodeItem.id) {
+                    nodeItem.checked = cStatus;
+                    parentData = nodeItem.parent;
                 }
-            });
-            // 设置选中的数据
-            this.selectedData = this.setSelectedData([], data);
-            return data;
+            })
+
+            // 改变父级勾选状态
+            changeParentStatus(parentData)
+
+            data.selectedData = setSelectedData([], mulData)
         }
 
         /** 
          * 获取父级的名称
-         * @param 父级 
+         * @param parent 父级 
          */
-        const getParentName = (parent?: Array<TreeNode>): string => {
+        const getParentName = (parent?: TreeNode | null): string => {
             if (parent) {
                 return `${getParentName(parent.parent)}${parent.name}/`;
             }
@@ -170,12 +210,13 @@ const Transfer = defineComponent({
          */
         const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>): any => {
             tree.forEach(d => {
+
                 if (!d.disabled) {
                     if (props.notNull && props.returnParentNode) {
                         if (d.checked === 'checked' || d.checked === 'notNull') {
                             data.push({
                                 id: d.id,
-                                name: d.name
+                                name: `${getParentName(d.parent)}${d.name}`
                             });
                         }
                     } else {
@@ -183,7 +224,7 @@ const Transfer = defineComponent({
                             if (d.checked === 'checked') {
                                 data.push({
                                     id: d.id,
-                                    name: d.name
+                                    name: `${getParentName(d.parent)}${d.name}`
                                 });
                             }
                         }
@@ -202,7 +243,7 @@ const Transfer = defineComponent({
                 const { name, id } = item;
                 return <li class={'m-transfer-selected-item'}>
                     <span>{name}</span>
-                    <span class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, id)}>删除</span>
+                    <span class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, item)}>删除</span>
                 </li>
             })
 

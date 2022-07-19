@@ -8,15 +8,15 @@ export type Item = {
 }
 
 export type TreeNode = {
-    id?:string|number,
-    name?:string|number,
-    open?:boolean,
-    disabled?:boolean,
-    checked?:string,
-    visible?:boolean,
-    children?:Array<TreeNode>,
-    parent?:TreeNode| null
-    [key:string]:any
+    id?: string | number,
+    name?: string | number,
+    open?: boolean,
+    disabled?: boolean,
+    checked?: string,
+    visible?: boolean,
+    children?: Array<TreeNode>,
+    parent?: TreeNode | null
+    [key: string]: any
 }
 
 export default {
@@ -32,27 +32,27 @@ export default {
     },
     // 占位符
     placeholder: {
-        type: String,
+        type: String as PropType<string>,
         default: '请选择'
     },
     // 是否返回半选状态父对象数据
     returnParentNode: {
-        type: Boolean,
+        type: Boolean as PropType<boolean>,
         default: true
     },
     //  是否返回半选状态的id
     notNull: {
-        type: Boolean,
+        type: Boolean as PropType<boolean>,
         default: false
     },
     // 上下级联动
     linkage: {
-        type: Boolean,
+        type: Boolean as PropType<boolean>,
         default: true
     },
     // 只能选择末级
     lastStage: {
-        type: Boolean,
+        type: Boolean as PropType<boolean>,
         default: false
     }
 }
