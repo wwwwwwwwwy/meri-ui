@@ -94,7 +94,8 @@
 
     .m-steps-item-vertical {
         position: relative;
-        padding-bottom: var(--padding-6);
+        --padding-vertical: 0;
+        padding-bottom: var(--padding-vertical);
 
         .m-steps-item-tail {
             position: absolute;
@@ -182,7 +183,9 @@
     .m-steps-item-horizontal {
 
         position: relative;
-        padding: 0 30px;
+        --padding-horizontal: 0;
+        padding-left: var(--padding-horizontal);
+        padding-right: var(--padding-horizontal);
 
         .m-steps-item-tail {
             position: absolute;
