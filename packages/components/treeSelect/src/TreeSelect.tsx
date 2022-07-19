@@ -95,25 +95,22 @@ const TreeSelect = defineComponent({
 			treeData.value = selectData.value
 		}
 		watch(()=>props.modelValue,(newVal)=>{
-			if(!isEqual(newVal,selected.value)){
+			if(!isEqual(newVal,selectData.value)){
 				selectData.value = newVal
 			}
 		},{immediate:true})
 
-		watchEffect(()=>{
+		watch(selectData,()=>{
+			treeData.value = selectData.value
 			nextTick(()=>{
 				updateData()
 			})
-		})
-
-		watch(selectData,()=>{
-			treeData.value = selectData.value
-		})
+		},{immediate:true})
 		watch(treeData,()=>{
 			if(!hasConfirm){
 				updateData()
 			}
-		})
+		},{immediate:true})
 		const treeChange = (ids:selectIds[],node:TreeNode)=>{
 			if(!props.multiple && node){
 				nextTick(()=>{
@@ -121,7 +118,7 @@ const TreeSelect = defineComponent({
 				})
 			}
 		}
-		
+
 		const selectOptions={
 			disabled,
 			multiple,

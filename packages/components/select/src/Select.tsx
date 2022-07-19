@@ -189,7 +189,7 @@ const Select = defineComponent({
 			blur()
 			emit('confirm', getSelectIds.value)
 		}
-		
+
 		const handleCancel = () => {
 			if (!isEqual(selectItems.value, cacheSelectItems.value)) {
 				selectItems.value = [...cacheSelectItems.value]
@@ -273,7 +273,6 @@ const Select = defineComponent({
 					if (typeof getSelectIds.value === 'string') {
 						return el.id === getSelectIds.value
 					}
-					console.log(getSelectIds.value)
 					return getSelectIds.value.includes(el.id)
 				})
 			const index = filterOptions.at(0)?.index || 0

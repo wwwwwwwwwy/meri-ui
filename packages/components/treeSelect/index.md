@@ -6,7 +6,7 @@ sidebarDepth: 2
 # TreeSelect 树选择
 
 ## 类型
-<figure style="display:flex">
+<!-- <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio.vue" langue="vue"  title="单选树选择"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check.vue" langue="vue"  title="多选树选择"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search.vue" langue="vue"  title="可搜索树选择"></demo>
@@ -29,13 +29,13 @@ sidebarDepth: 2
 <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-check.vue" langue="vue"  title="子父级联动" desc="即勾选子级，父级显示为半选状态"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-check-checkStrictly.vue" langue="vue"  title="子父级不联动" desc="子父级都可选，且父级作为单独的一个选项，即勾选子级，父级没有半选状态"></demo>
-</figure>
+</figure> -->
 
 ### 带确定按钮的下拉
 <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-confirm.vue" langue="vue"  title="单选"></demo>
-    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-confirm.vue" langue="vue"  title="多选" ></demo>
-    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-confirm.vue" langue="vue"  title="搜索" ></demo>
+    <!-- <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-confirm.vue" langue="vue"  title="多选" ></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-confirm.vue" langue="vue"  title="搜索" ></demo> -->
 </figure>
 
 ## API

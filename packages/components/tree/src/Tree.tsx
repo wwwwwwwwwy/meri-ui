@@ -130,23 +130,22 @@ const Tree = defineComponent({
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
-            console.log(newVal)
             if(!isEqual(newVal,Array.from(toRaw(selected.value)).map((node)=>node[props.nodeKey]))){
                 treeChangeField(source,'checked','uncheck')
                 for(let i = 0;i<props.modelValue.length;i++){
                     let id = props.modelValue[i]
                     let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
                     //如果父子关联 删除父级 子级同步删除
-                    if(!props.checkStrictly && target.parent&& (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
+
+                    if(!props.checkStrictly && props.multiple && !props.lastStage && target.parent&& (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
                         target.checked = 'uncheck'
                     }else{
                         target.checked = 'checked'
                     }
                 }
-                if(!props.checkStrictly){
+                if(!props.checkStrictly && props.multiple && !props.lastStage){
                     updateTree()
                 }
-                console.log(selected.value)
                 updateSelected()
                 emitChange()
             }
@@ -362,6 +361,7 @@ const Tree = defineComponent({
         }
         //判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
         const scrollToSelected = (node?:TreeNode)=>{
+            currentNode.value = null
             let firstNode = Array.from(selected.value).find(i=>!i[nodeChildren]?.length)
             let current = node || firstNode
             if(!current){
