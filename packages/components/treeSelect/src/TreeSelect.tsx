@@ -36,7 +36,7 @@ const TreeSelect = defineComponent({
 		const options = computed(() => {
 			return flatten(source,null)
 		})
-
+		let {clearable,searchable,hasConfirm,disabled,multiple,mode} = props
 		//树扁平化
 		const flatten = (list: Array<TreeNode>,parent:TreeNode | null) => {
 			let arr: Array<TreeNode> = []
@@ -70,25 +70,48 @@ const TreeSelect = defineComponent({
 				tree.value!.scrollToSelected()
 			})
 		}
-		watch(()=>props.modelValue,(newVal)=>{
-			selected.value = newVal
-		},{immediate:true})
-		watchEffect(()=>{
-			nextTick(()=>{
-				if(!props.hasConfirm){
-					emit('update:modelValue',selected.value)
-					if(selected.value.length===1 && !props.multiple){
-					}
-				}
-			})
-		})
+		const selectData:Ref<selectIds[]> = ref([])
+		const treeData:Ref<selectIds[]> = ref([])
+
+		// watch(()=>props.modelValue,(newVal)=>{
+		// 	selected.value = newVal
+		// },{immediate:true})
+		// watchEffect(()=>{
+		// 	nextTick(()=>{
+		// 		if(!props.hasConfirm){
+		// 			emit('update:modelValue',selected.value)
+		// 			if(selected.value.length===1 && !props.multiple){
+		// 			}
+		// 		}
+		// 	})
+		// })
+
+		
 		const updateData=()=>{
 			nextTick(()=>{
-				emit('update:modelValue',selected.value)
+				selectData.value = treeData.value
+				emit('update:modelValue',selectData.value)
 			})
 		}
-		watch(selected,()=>{
-			console.log(selected.value)
+		watch(()=>props.modelValue,(newVal)=>{
+			if(!isEqual(newVal,selected.value)){
+				selectData.value = newVal
+			}
+		},{immediate:true})
+
+		watchEffect(()=>{
+			nextTick(()=>{
+				updateData()
+			})
+		})
+
+		watch(selectData,()=>{
+			treeData.value = selectData.value
+		})
+		watch(treeData,()=>{
+			if(!hasConfirm){
+				updateData()
+			}
 		})
 		const treeChange = (ids:selectIds[],node:TreeNode)=>{
 			if(!props.multiple && node){
@@ -96,19 +119,16 @@ const TreeSelect = defineComponent({
 					// select.value!.blur()
 				})
 			}
-			emit("change",ids,node)
 		}
-		let {clearable,searchable,hasConfirm,disabled,multiple,mode} = props
+		
 		const selectOptions={
 			disabled,
 			multiple,
 			mode,
 			searchable,
 			hasConfirm,
-			clearable,
+			clearable:true,
 			onConfirm:updateData,
-			onRemove:updateData,
-			onClear:updateData,
 			onFocus:selectOpen,
 			onSearch:(word:string) => search.value = word
 		}
@@ -118,11 +138,11 @@ const TreeSelect = defineComponent({
 					<Select
 						ref="select"
 						options={options.value as Item[]}
-						v-model={selected.value}
+						v-model={selectData.value}
 						isTree
 						{...selectOptions}
 					>
-						<Tree ref="tree" {...props} v-model={selected.value} filterNodeMethod={search.value} onChange={treeChange}/>
+						<Tree ref="tree" {...props} v-model={treeData.value} filterNodeMethod={search.value} onChange={treeChange}/>
 					</Select>
 				</div>
 			)

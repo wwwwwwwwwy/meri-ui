@@ -64,6 +64,7 @@ const Select = defineComponent({
 				emit('focus')
 			} else {
 				refTrigger.value.blur()
+				handleCancel()
 				emit('blur')
 			}
 		})
@@ -119,15 +120,8 @@ const Select = defineComponent({
 
 		const cacheSelectItems: Ref<ItemType[]> = ref([])
 
-		const getSelectItems = computed({
-			get: () => (props.hasConfirm ? cacheSelectItems.value : selectItems.value),
-			set: val => {
-				if (props.hasConfirm) {
-					cacheSelectItems.value = val
-					return
-				}
-				selectItems.value = val
-			}
+		const getSelectItems = computed(() => {
+			return props.hasConfirm ? cacheSelectItems.value : selectItems.value
 		})
 
 		const getSelectNames = computed(() => {
@@ -136,7 +130,7 @@ const Select = defineComponent({
 		})
 
 		const getSelectIds = computed(() => {
-			return props.multiple ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
+			return props.multiple || props.isTree ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
 		})
 
 		const countSize = (size: string | number): number => {
@@ -169,29 +163,38 @@ const Select = defineComponent({
 		})
 
 		watchEffect(() => {
-			// console.log('emitupdate')
-			nextTick(() => {
-				emit('update:modelValue', props.isTree && !props.multiple ? getSelectIds.value===''?[]:[getSelectIds.value] : getSelectIds.value)
-			})
+			if (!props.hasConfirm) {
+				cacheSelectItems.value = [...selectItems.value]
+			}
 		})
+
+		const updateModelValue = () => {
+			emit('update:modelValue', getSelectIds.value)
+		}
+
 		watch(
 			() => props.modelValue,
 			newVal => {
-				console.log('select组件modelValue改变',newVal)
+				// console.log('newval', newVal)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				cacheSelectItems.value = [...selectItems.value]
 			}
 		)
 
 		const handleConfirm = () => {
 			cacheSelectItems.value = [...selectItems.value]
+			updateModelValue()
 			blur()
 			confirm()
 		}
-
+		
 		const handleCancel = () => {
-			selectItems.value = [...cacheSelectItems.value]
+			if (!isEqual(selectItems.value, cacheSelectItems.value)) {
+				selectItems.value = [...cacheSelectItems.value]
+				updateModelValue()
+			}
 			blur()
 		}
 
@@ -212,6 +215,7 @@ const Select = defineComponent({
 			}
 			if (!props.multiple) {
 				selectItems.value = [el]
+				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value)
 				return
@@ -223,22 +227,21 @@ const Select = defineComponent({
 				const index = selectItems.value.findIndex(item => item.id === el.id)
 				selectItems.value.splice(index, 1)
 			}
+			if (!props.hasConfirm) {
+				updateModelValue()
+			}
 			emit('change', getSelectIds.value)
 		}
 
 		const handleClear = (event: MouseEvent) => {
-			nextTick(() => {
-				if (props.hasConfirm) {
-					selectItems.value = [...cacheSelectItems.value]
-				}
-			})
+			selectItems.value = [...cacheSelectItems.value]
+			updateModelValue()
 			emit('clear')
 		}
 
 		const handleTagClose = (item: ItemType) => {
-			if (props.hasConfirm) {
-				selectItems.value = [...cacheSelectItems.value]
-			}
+			selectItems.value = [...cacheSelectItems.value]
+			updateModelValue()
 			emit('remove', item)
 		}
 
@@ -250,10 +253,6 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				if (props.hasConfirm) {
-					handleCancel()
-					return
-				}
 				blur()
 			},
 			{ ignore: [refPopup] }
@@ -280,7 +279,7 @@ const Select = defineComponent({
 
 			nextTick(() => {
 				if (props.virtual) {
-					console.log('index', index)
+					// console.log('index', index)
 					scrollTo(index as number)
 					return
 				}
@@ -336,7 +335,7 @@ const Select = defineComponent({
 			const input = (
 				<SelectHeader
 					ref="trigger"
-					v-model={getSelectItems.value}
+					v-model={cacheSelectItems.value}
 					v-slots={selectHeaderSlots}
 					{...selectHeaderProps}
 				></SelectHeader>
@@ -434,7 +433,7 @@ const Select = defineComponent({
 				</div>
 			)
 		}
-		return { blur, focus, selectRender, selfOpen, optionsArray }
+		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray }
 	},
 	render() {
 		return this.selectRender()

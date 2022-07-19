@@ -2,13 +2,14 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-07-18 14:45:00
+ * @LastEditTime: 2022-07-19 17:31:29
 -->
 <template>
     <m-tree
       :data="data"
       ref="tree"
 			virtual
+			:height="300"
     >
 
     </m-tree>
