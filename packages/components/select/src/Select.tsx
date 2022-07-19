@@ -87,7 +87,17 @@ const Select = defineComponent({
 		}
 
 		const optionsArray = computed(() => {
-			return cachedOptions.value?.length ? cachedOptions.value : props.options
+			return props.options.length
+				? props.options.map(el => {
+						if (typeof el === 'string' || typeof el === 'number') {
+							return {
+								id: el,
+								name: el
+							}
+						}
+						return el
+				  })
+				: cachedOptions.value
 		})
 
 		const searchVal = ref<string>('')
