@@ -93,9 +93,9 @@ const SelectHeader = defineComponent({
 				: { width: `${getSize.value}px` }
 		})
 
-		watchEffect(() => {
+		const updateModelValue = () => {
 			emit('update:modelValue', getSelectItems.value)
-		})
+		}
 
 		watch(
 			() => props.modelValue,
@@ -138,12 +138,14 @@ const SelectHeader = defineComponent({
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
 			selectItems.value = []
+			updateModelValue()
 			emit('clear')
 		}
 
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
 			const item = selectItems.value.splice(index, 1)
+			updateModelValue()
 			emit('remove', item)
 		}
 

@@ -28,6 +28,11 @@ sidebarDepth: 2
 <demo src="./test/confirm.vue" langue="vue"  title="带有确认取消按钮" desc="只有点击确定的时候, 数据才会回显, 点击取消会恢复上一次选择的状态">
 </demo>
 
+## 虚拟列表的选择器
+
+<demo src="./test/virtual.vue" langue="vue"  title="开启虚拟列表" desc="通过virtual属性设置是否开启虚拟列表, 建议只有当数据量较大的时候开启虚拟列表,开启虚拟列表, 必须传入options属性">
+</demo>
+
 ## API
 
 ### Attributes
