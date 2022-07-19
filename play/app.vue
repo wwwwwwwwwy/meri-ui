@@ -208,6 +208,11 @@
       > </m-anchor>
     </div>
     <m-search></m-search>
+    <br>
+    <m-search
+      :border="false"
+      :key="1"
+    ></m-search>
   </div>
 </template>
 
