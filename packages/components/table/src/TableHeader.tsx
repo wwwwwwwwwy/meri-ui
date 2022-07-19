@@ -15,12 +15,11 @@ const TableHeader = defineComponent({
             const column = { title: 'leo11111112dddddddddd', dataIndex: 'leo', ellipsis: true };
 
             return (
+
                 <div class='m-table-header' {...attrs}>
-                    <TableHeaderColumn column={column}></TableHeaderColumn>
-                    <TableHeaderColumn column={column}></TableHeaderColumn>
-                    <TableHeaderColumn column={column}></TableHeaderColumn>
-                    <TableHeaderColumn column={column}></TableHeaderColumn>
-                    <TableHeaderColumn column={column}></TableHeaderColumn>
+                    {
+                        props.columns.map(column => <TableHeaderColumn column={column}></TableHeaderColumn>)
+                    }
                 </div>
             )
         }

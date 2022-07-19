@@ -10,14 +10,15 @@ const Table = defineComponent({
     emits: [],
     setup(props, { slots, attrs, emit }) {
 
-        console.log(TableHeader)
-
         return () => {
 
             return (
                 <div class='m-table' >
-                    <TableHeader>123</TableHeader>
-                    12312312
+                    <div class="container-left boxshow">
+                        <TableHeader columns={props.columns}></TableHeader>
+                    </div>
+                    <div class="container"></div>
+                    <div class="container-right boxshow"></div>
                 </div>
             )
         }

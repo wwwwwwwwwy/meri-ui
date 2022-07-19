@@ -38,10 +38,36 @@ const TableHeaderColumn = defineComponent({
 
             console.log(style)
 
+            let children = [];
+
+            if (props.column?.children) {
+                const children = props.column?.children.map(column => {
+                    return <TableHeaderColumn column={column}></TableHeaderColumn>
+                })
+            }
+
+
             return (
-                <div class='m-table-header-column' style={style} {...attrs}>
-                    {props.column?.title}
+
+                <div class="m-table-header-group-column" style={style} {...attrs}>
+
+                    <div class="m-table-header-group-column-cell">
+
+                        <span class="m-table-header-group-column-cell-title">
+                            {props.column?.title}
+                        </span>
+
+                    </div>
+                    <div class="m-table-header-group">
+                    {
+                        props.column?.children ? props.column?.children.map(column => {
+                            return <TableHeaderColumn column={column}></TableHeaderColumn>
+                        }) : null
+                    }
+                    </div>
+
                 </div>
+
             )
         }
     }

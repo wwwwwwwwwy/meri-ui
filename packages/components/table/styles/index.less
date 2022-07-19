@@ -6,25 +6,122 @@
 // 表头
 .m-table-header {}
 
+.boxshow {
+    position: relative;
+
+    &::after {
+        position: absolute;
+        content: " ";
+        width: 10px;
+        top: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, var(--gray-200) 0%, var(--gray-0) 100%);
+    }
+
+}
+
 .m-table {
     display: flex;
-    flex-flow: column nowrap;
+    flex-flow: row nowrap;
+    width: 1200px;
+    height: 600px;
+    justify-content: flex-start;
+    align-items: stretch;
+    border: 1px solid var(--red-500);
+
+    // 左侧固定列
+    .container-left {
+        flex: 1;
+        border: 1px solid red;
+
+        // 滚动之后出现的阴影
+        &.boxshow {
+            position: relative;
+
+            &::after {
+                position: absolute;
+                left: 100%;
+                content: " ";
+                width: 10px;
+                top: 0;
+                bottom: 0;
+                background: linear-gradient(90deg, var(--gray-200) 0%, var(--gray-0) 100%);
+            }
+
+        }
+    }
+
+    // 右侧固定列
+    .container-right {
+        flex: 1;
+        border: 1px solid red;
+
+        // 滚动之后出现的阴影
+        &.boxshow {
+            position: relative;
+
+            &::after {
+                position: absolute;
+                right: 100%;
+                content: " ";
+                width: 10px;
+                top: 0;
+                bottom: 0;
+                background: linear-gradient(270deg, var(--gray-200) 0%, var(--gray-0) 100%);
+            }
+
+        }
+    }
+
+    // 中间的内容区域
+    .container {
+        flex: 1;
+    }
 
     // 表头
     .m-table-header {
         display: flex;
         flex-flow: row nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
 
-        // 表头列
-        .m-table-header-column {
-            width: 100px;
-            height: 50px;
-            background: var(--gray-100);
-            vertical-align: middle;
-      
-            // justify-content: center;
-   
-            min-width: 0;
+        // 列分组
+        &-group {
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: flex-start;
+            align-items: stretch;
+            box-sizing: content-box;
+
+            // 列 （列中可包含列分组）
+            &-column {
+                display: flex;
+                min-width: 100px;
+                flex-flow: column;
+                justify-content: flex-start;
+                align-items: stretch;
+                background: var(--gray-100);
+
+                // 列中格
+                &-cell {
+                    min-height: 50px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100%;
+                    border: .5px solid var(--gray-300);
+
+                    // 格中的文字
+                    &-title {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        color: var(--gray-600);
+                        flex: 1;
+                    }
+                }
+            }
         }
+
     }
 }

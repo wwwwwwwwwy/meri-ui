@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<m-table :columns="[{}]">主要按钮</m-table>
+	<m-table :columns="list"></m-table>
 </template>
 
 
@@ -20,15 +20,45 @@ export default defineComponent({
 		const list = ref([
 			{
 				id: 1,
-				name: 11
+				title: 1,
+				children: [
+					{
+						id: 1,
+						title: 11,
+						children: [
+							{
+								id: 1,
+								title: 111
+							},
+							{
+								id: 1,
+								title: 112
+							}
+						]
+					},
+					{
+						id: 1,
+						title: 12
+					}
+				]
 			},
 			{
 				id: 1,
-				name: 22
+				title: 22
 			},
 			{
 				id: 1,
-				name: 33
+				title: 33,
+				children: [
+					{
+						id: 1,
+						title: 331
+					},
+					{
+						id: 1,
+						title: 332
+					}
+				]
 			}
 		])
 
