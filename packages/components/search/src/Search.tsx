@@ -72,7 +72,7 @@ const Search = defineComponent({
      * 自动扩宽input宽度
     */
     const autoContainerWidth = () => {
-      if (props.width) return
+      if (props.border || props.width) return
       calcWordLength(modelValue.value, inputRef.value, (width) => {
         if ((width + 74) > 200) {
           containerStyles.width = `${width + 74}px`
