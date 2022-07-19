@@ -11,10 +11,6 @@ import illustration from '../../illustration'
 import button from "../../button";
 
 const loadingProps = {
-    target: {
-        type: String,
-        default: 'body'
-    },
     fullscreen: {
         type: Boolean,
         default: false
@@ -23,20 +19,6 @@ const loadingProps = {
     progressBar: {
         type: Boolean,
         default: false
-    },
-    // 是否滚动页面
-    lock: {
-        type: Boolean,
-        default: false
-    },
-    //加载超时时间
-    time: {
-        type: Number,
-        default: 10
-    },
-    // 自定义class
-    customClass: {
-        type: String,
     },
     reload: {
         type: Function
@@ -85,7 +67,6 @@ export default defineComponent({
             setProgress
         })
 
-        console.log(illustration);
         return () => {
 
             // 加载中的node

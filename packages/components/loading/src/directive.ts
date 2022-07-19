@@ -1,26 +1,29 @@
-import {App} from "vue";
+import {App, DirectiveBinding, VNode} from "vue";
+import createLoadingComponent from "./service";
+
+const elementLoading = {
+    instance: {} as any,
+    options: {},
+};
+
 
 export default {
-    // 指令具有一组生命周期钩子：
-    // 在绑定元素的 attribute 或事件监听器被应用之前调用
-    created() {
+    mounted(el: Element, binding: DirectiveBinding) {
+        elementLoading.options = {
+            target: el,
+            ...binding.modifiers,
+        };
+        //创建实例
+        if (binding.value) {
+            elementLoading.instance = createLoadingComponent(elementLoading.options, true);
+        }
     },
-    // 在绑定元素的父组件挂载之前调用
-    beforeMount() {
+    updated(el: Element, binding: DirectiveBinding) {
+        if (!binding.value) {
+            elementLoading?.instance?.destroy();
+        }
     },
-    // 在绑定元素的父组件挂载之后调用
-    mounted() {
-    },
-    // 在包含组件的 VNode 更新之前调用
-    beforeUpdate() {
-    },
-    // 在包含组件的 VNode 及其子组件的 VNode 更新之后调用
-    updated() {
-    },
-    // 在绑定元素的父组件卸载之前调用
-    beforeUnmount() {
-    },
-    // 在绑定元素的父组件卸载之后调用
     unmounted() {
+        elementLoading?.instance?.destroy();
     }
 }

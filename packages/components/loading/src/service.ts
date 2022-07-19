@@ -2,16 +2,16 @@
  * @Description:
  * @author: 邓红军
  * @date: 2022/7/13
- * @fileName: LoadingApi
+ * @fileName: 组价
  */
 
 import Loading from './LoadingComponent';
-import {createApp, VNodeChild} from "vue"
-import {random} from "lodash";
+import {App, createApp, VNodeChild} from "vue"
+import {isElement, random} from "lodash";
 import {isClient} from '@vueuse/core';
 
 export interface LoadingOptions {
-    target?: string;
+    target?: string | Element;
     fullscreen?: boolean;
     background?: string;
     customClass?: string;
@@ -23,13 +23,22 @@ export interface LoadingOptions {
     reload?: () => void;
 }
 
+export interface LoadingReturn {
+    destroy?: () => void,
+    vm?: App
+}
+
 //创建Loading实例
-export function createLoadingComponent(options?: LoadingOptions): any {
+export function createLoadingComponent(options?: LoadingOptions, isDirective?: boolean): LoadingReturn {
 
     if (!isClient) return undefined as any;
 
     //创建Loading实例
-    const parent = document.querySelector(options?.target || "body");
+    const parent = isElement(options?.target) ? options?.target : document.querySelector<any>(options?.target || "body");
+
+    if (!parent) {
+        // return console.error("挂在对象不能为空");
+    }
 
     // 加载超时定时器
     let durationInterval: any = null;
@@ -95,7 +104,7 @@ export function createLoadingComponent(options?: LoadingOptions): any {
     }
 
     // vm
-    const vm = createApp(Loading, options as any);
+    const vm: App = createApp(Loading, options as any);
 
     const loadingInstance: any = vm.mount(document.createElement('div'));
 
@@ -103,7 +112,8 @@ export function createLoadingComponent(options?: LoadingOptions): any {
 
     addClass(options, parent as any);
 
-    useDurationInterval();
+    if (!isDirective) useDurationInterval();
+
     useProgressInterval();
 
     return {
@@ -111,7 +121,6 @@ export function createLoadingComponent(options?: LoadingOptions): any {
         vm
     }
 }
-
 
 /**
  * @Description: 添加class
@@ -142,8 +151,6 @@ function removeClass(options: LoadingOptions = {}, parent: HTMLElement) {
 }
 
 export default createLoadingComponent;
-
-export type LoadingInstance = ReturnType<typeof createLoadingComponent>;
 
 
 

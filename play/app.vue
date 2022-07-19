@@ -26,9 +26,15 @@
 
 
   <m-button @click="createLoadingApi()">加载</m-button>
-  <div class="test" style=" margin: 0 auto; width: 500px;height: 500px;background-color: red;border: 1px solid red;"></div>
+  <!--  <div class="test" style=" margin: 0 auto; width: 500px;height: 500px;background-color: red;border: 1px solid red;"></div>-->
 
-  <div style="width: 100px;height: 2000px"></div>
+  <div v-loading="loadingShow"
+       style="width: 500px;height: 500px;border: 1px solid green; margin: 50px auto"></div>
+
+  <br>
+  <br>
+  <br>
+  <br>
 
 </template>
 
@@ -36,7 +42,7 @@
 <script lang="ts">
 import {defineComponent, ref, h, nextTick} from "vue";
 import notification from "../packages/components/notification";
-import loading, {} from "../packages/components/loading/src/service";
+import loading from "../packages/components/loading/index";
 
 export default defineComponent({
   setup() {
@@ -101,7 +107,7 @@ export default defineComponent({
 
     const createLoadingApi = () => {
 
-      const l = loading({
+      const l = loading.service({
         target: ".test",
         // fullscreen: true,
         // progressBar: true,
@@ -114,25 +120,17 @@ export default defineComponent({
 
     };
 
+    const loadingShow = ref(true)
+
+    setTimeout(() => {
+      loadingShow.value = false;
+    }, 5000)
+
     // createLoadingApi({fullscreen:true})
 
-    return {handleOpen, createLoadingApi};
+    return {handleOpen, createLoadingApi, loadingShow};
   },
 
-    const openError= ()=>{
-      $Message.error({
-        title: '1234345',
-        showClose: true
-        // button: 'default',
-        // buttonClick: ()=>{
-        //   console.log(list)
-        // }
-      });
-    }
-    const clickItem = (...argu: any) => console.log(argu);
-
-    return { list, clickItem, openMessage, openError };
-  },
 });
 </script>
 <style>
@@ -143,31 +141,38 @@ body,
   width: 100%;
   margin: 0;
 }
+
 * {
   box-sizing: border-box;
 }
+
 .aaa {
   width: 200px;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
 }
+
 .ssssss {
   height: 100%;
   width: 100%;
   display: flex;
 }
+
 .left {
   flex: 1;
   overflow: auto;
   margin-right: 20px;
 }
+
 .left > div {
   height: 200px;
 }
+
 .left > div:nth-of-type(even) {
   background-color: bisque;
 }
+
 .right {
   flex: 0 0 230px;
 }
