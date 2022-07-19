@@ -1,3 +1,4 @@
+import { Flow } from './../../utils/types';
 import { PropType } from 'vue'
 
 export enum SearchType {
@@ -17,6 +18,10 @@ const searchProps = {
     type: String as PropType<string>,
     default: '搜索'
   },
+  placement: {
+    type: String as PropType<Flow | undefined>,
+    default: undefined
+  },
   border: {
     type: Boolean as PropType<boolean>,
     default: true
@@ -29,9 +34,17 @@ const searchProps = {
     type: String as PropType<SearchType>,
     default: SearchType.REAL
   },
-  options: {
-    type: Array as PropType<string[]>,
+  label: {
+    type: String as PropType<string>,
+    default: 'label'
+  },
+  suggestions: {
+    type: Array as PropType<Record<string, any>[]>,
     default: () => []
+  },
+  triggerOnFocus: {
+    type: Boolean as PropType<boolean>,
+    default: true
   }
 } as const
 

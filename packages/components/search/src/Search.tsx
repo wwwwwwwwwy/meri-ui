@@ -1,7 +1,11 @@
-import { defineComponent, h, ref, computed, watch, reactive } from 'vue';
+import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition } from 'vue';
 import { templateRef, useEventListener } from '@vueuse/core'
 import { IconMeriActionSearch, IconMeriComponentCancel } from "meri-icon";
 import searchProps, { SearchType } from './searchProps'
+import { usePopupStyle } from '../../select/src/usePopupStyle'
+import Option from './Option';
+import { debounce, escapeRegExp } from 'lodash';
+
 // 计算文本长度用
 let canvasEl = document.createElement('canvas')
 let ctx = canvasEl.getContext('2d')
@@ -10,11 +14,13 @@ let ctx = canvasEl.getContext('2d')
 const Search = defineComponent({
   name: 'Search',
   props: searchProps,
-  emits: ['input', 'enter', 'focus', 'blur'],
-  components: { IconMeriActionSearch },
+  emits: ['input', 'change', 'enter', 'focus', 'blur', 'select'],
+  components: { IconMeriActionSearch, IconMeriComponentCancel, Option },
   setup(props, { slots, attrs, emit }) {
     // input ref
     const inputRef = templateRef<HTMLElement>('input')
+    const containerRef = templateRef<HTMLElement>('container', null)
+
     const containerClassNames = ref(new Set(['m-search']))
     // 输入框值
     const modelValue = ref('')
@@ -25,7 +31,12 @@ const Search = defineComponent({
       width: '',
       height: ''
     })
+    // 省略号背景
     const ellipsisStyles = reactive({ background: '#fff' })
+    // 展开状态
+    const open = ref(true)
+    // 选择项
+    const lists = ref(new Set([]))
     const hasClear = computed(() => !!modelValue.value?.length)
     if (!props.border) containerClassNames.value.add('no-border')
     if (props.disabled) containerClassNames.value.add('disabled')
@@ -87,13 +98,17 @@ const Search = defineComponent({
       autoContainerWidth()
     })
     // input 事件监听
-    const onInput = (ev: Event) => {
+    const onInput = debounce((ev: Event) => {
       const val = (ev.target as any).value
       modelValue.value = val
-      if (props.type === SearchType.REAL) emit('input', val)
-    }
+      if (props.type === SearchType.REAL) {
+        emit('input', val)
+        emit('change', val)
+      }
+    }, 50)
     const onFocus = (ev: Event) => {
       containerClassNames.value.add('focus')
+      open.value = true
       emit('focus')
     }
     const onBlur = (ev: Event) => {
@@ -115,6 +130,24 @@ const Search = defineComponent({
     const clearInp = () => {
       modelValue.value = ''
     }
+
+    const { windowStyle } = usePopupStyle(containerRef, { topOffset: 10, align: props.placement })
+    
+    const normalizeListItem = (item:Record<string, any>) => {
+      const keyword = modelValue.value.trim()
+			if (keyword === '') {
+				return item[props.label]
+			}
+			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
+      return item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+    }
+
+    const onClickSuggest = (item:any) => {
+      modelValue.value = item[props.label]
+      open.value = false
+      emit('select', item)
+    }
+
     const render = () => {
       const input = <input ref="input" type="text" value={modelValue.value} {...inputAttrs} />
 
@@ -123,13 +156,32 @@ const Search = defineComponent({
       const searchIcon = <span class={'m-search-icon search'}><IconMeriActionSearch size={16} /></span>
 
       const clearIcon = hasClear.value ? <span class={'m-search-icon clear'} onClick={clearInp}><IconMeriComponentCancel size={16} hoverColor={'#0091FF'} /></span> : null
+      
+      const popup = (
+        <Teleport to="body">
+          <div style={{...windowStyle}}>
+            <Transition name="zoom-in-top">
+              {open.value ? (
+                <div ref="popup" class="m-search-suggestion">
+                  <ul class="m-search-suggestion-wrap" data-empty={!props.suggestions.length}>
+                    {...props.suggestions.map(item => {
+                      return slots.default ? <li class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>{slots.default(item)}</li> :  <li class={'m-search-suggestion-item'} innerHTML={normalizeListItem(item)} />
+                    })} 
+                  </ul>
+                </div>
+              ) : null}
+            </Transition>
+          </div>
+        </Teleport>
+      )
 
       return (
-        <div class={Array.from(containerClassNames.value)} style={containerStyles}>
+        <div ref="container" class={Array.from(containerClassNames.value)} style={containerStyles}>
           {searchIcon}
           {input}
           {ellipsis}
           {clearIcon}
+          {popup}
         </div>
       )
     }

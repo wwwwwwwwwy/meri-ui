@@ -21,6 +21,38 @@
     border: 1px solid var(--blue-500);
   }
 
+  &-suggestion {
+		background-color: var(--gray-0);
+		box-shadow: var(--small-shadow);
+		border-radius: var(--big-radius);
+		user-select: none;
+    &-wrap {
+      margin: 0;
+      padding: 0;
+      width: 200px;
+			min-height: 96px;
+			max-height: 308px;
+			overflow-y: auto;
+			padding: 4px 0;
+      &[data-empty='true'] {
+				display: none;
+			}
+    }
+    &-item {
+      width: 100%;
+      list-style: none;
+      min-height: 40px;
+      line-height: 22px;
+      padding: 9px 12px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      &:hover {
+        background: var(--gray-100);
+      }
+    }
+  }
+
   >input {
     flex: 1;
     min-width: 100px;
@@ -112,4 +144,21 @@ input:-ms-input-placeholder {
 input::-ms-input-placeholder {
   /* Microsoft Edge */
   color: #C3C7CB;
+}
+
+.zoom-in-top-enter-active,
+.zoom-in-top-leave-active {
+	opacity: 1;
+	transform: scaleY(1) !important;
+	transition: transform 0.2s, opacity 0.2s;
+	transform-origin: center top;
+
+	&[placement^='top'] {
+		transform-origin: center bottom;
+	}
+}
+.zoom-in-top-enter-from,
+.zoom-in-top-leave-active {
+	opacity: 0;
+	transform: scaleY(0) !important;
 }
