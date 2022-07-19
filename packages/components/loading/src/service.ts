@@ -29,7 +29,7 @@ export interface LoadingReturn {
 }
 
 //创建Loading实例
-export function createLoadingComponent(options?: LoadingOptions, isDirective?: boolean): LoadingReturn {
+export function createLoadingComponent(options?: LoadingOptions, isDirective?: boolean): any {
 
     if (!isClient) return undefined as any;
 
@@ -37,7 +37,7 @@ export function createLoadingComponent(options?: LoadingOptions, isDirective?: b
     const parent = isElement(options?.target) ? options?.target : document.querySelector<any>(options?.target || "body");
 
     if (!parent) {
-        // return console.error("挂在对象不能为空");
+        return console.error("挂在对象不能为空");
     }
 
     // 加载超时定时器
