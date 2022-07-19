@@ -83,8 +83,10 @@ value:{{dataVal}}
   <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
 
 
-  <m-button type="text" @click="openMessage">message按钮</m-button>
-  <m-button type="text" @click="openError">error按钮</m-button>
+  <m-button type="text" @click="openMessage">successMessage</m-button>
+  <m-button type="text" @click="openError">errorMessage</m-button>
+  <m-button type="text" @click="openInfoMessage">infoMessage</m-button>
+  <m-button type="text" @click="openDefaultMessage">defaultMessage</m-button>
 </template>
 
 
@@ -124,10 +126,23 @@ export default defineComponent({
         // }
       });
     }
+    const openMessage= ()=>{
+      $Message.success({
+        title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
+        showClose: true,
+        duration: 2000000,
+        className: 'message_custom',
+        button: 'default',
+        buttonClick: ()=>{
+          console.log(list)
+        }
+      });
+    }
 
     const openError= ()=>{
       $Message.error({
-        title: '1234345',
+        title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
+        duration: 2000000,
         showClose: true
         // button: 'default',
         // buttonClick: ()=>{
