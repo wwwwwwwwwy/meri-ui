@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-15 18:39:55
 -->
 <template>
-  <m-transfer :data="transferData.treeData"></m-transfer>
+  <m-transfer :data="transferData.treeData" :notNull="true"></m-transfer>
 </template>
 
 <script lang="ts">

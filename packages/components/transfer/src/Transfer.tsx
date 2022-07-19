@@ -13,7 +13,8 @@ const Transfer = defineComponent({
             multiple: true,
             linkage: props.linkage,
             lastStage: props.lastStage,
-            checkStrictly: !props.linkage
+            checkStrictly: !props.linkage,
+            notNull: props.notNull
         }
 
         const data = reactive({ selectedData: [] as Array<TreeNode> })
@@ -163,10 +164,23 @@ const Transfer = defineComponent({
         };
 
         // 改变父级的勾选状态
-        const changeParentStatus = (list: TreeNode) => {
-            list.checked = ChangeStatus(list.children)
-            if(list.parent && list.children) {
-                changeParentStatus(list.parent)
+        const changeParentStatus = (parentData: TreeNode) => {
+            parentData.checked = ChangeStatus(parentData.children)
+            if(parentData.parent && parentData.children) {
+                changeParentStatus(parentData.parent)
+            }
+        }
+
+        // 需要设置的子级状态
+        const changeChildrenStatus = (childrData: TreeNode) => {
+            if(childrData.children && childrData.children.length) {
+                childrData.children.forEach(item => {
+                    item.checked = 'uncheck';
+                    changeChildrenStatus(item)
+                })
+            } 
+            else {
+                changeParentStatus(childrData.parent)
             }
         }
 
@@ -174,21 +188,26 @@ const Transfer = defineComponent({
          * 联动-设置上下级状态
          * @param mulData 需要遍历的数据
          * @param id 当前被移除选中的id
-         * @param cStatus 需要设置的子集状态
+         * @param cStatus 需要设置的子级状态
          */
         const linkageSetUpperAndLowerStatus = (mulData: Array<TreeNode>, id: number | string | undefined, cStatus?: string) => {
-            let parentData = {} as TreeNode
+            let nodeData = {} as TreeNode
             // 改变删除项的勾选状态
             nodeList.forEach(nodeItem => {
                 if (id === nodeItem.id) {
                     nodeItem.checked = cStatus;
-                    parentData = nodeItem.parent;
+                    nodeData = nodeItem;
                 }
             })
 
-            // 改变父级勾选状态
-            changeParentStatus(parentData)
-
+            // 当返回半选状态时
+            if(props.notNull) {
+                changeChildrenStatus(nodeData)
+            } else {
+                // 改变父级勾选状态
+                changeParentStatus(nodeData.parent)
+            }
+            
             data.selectedData = setSelectedData([], mulData)
         }
 

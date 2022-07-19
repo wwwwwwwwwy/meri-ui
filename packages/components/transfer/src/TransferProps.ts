@@ -40,7 +40,7 @@ export default {
         type: Boolean as PropType<boolean>,
         default: true
     },
-    //  是否返回半选状态的id
+    //  是否返回半选状态
     notNull: {
         type: Boolean as PropType<boolean>,
         default: false
