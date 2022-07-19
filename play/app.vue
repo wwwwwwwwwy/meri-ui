@@ -116,18 +116,6 @@ export default defineComponent({
 
     const openMessage= ()=>{
       $Message.success({
-        title: '1234345',
-        showClose: false,
-        duration: 2000,
-        className: 'message_custom',
-        // button: 'default',
-        // buttonClick: ()=>{
-        //   console.log(list)
-        // }
-      });
-    }
-    const openMessage= ()=>{
-      $Message.success({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
         duration: 2000000,
