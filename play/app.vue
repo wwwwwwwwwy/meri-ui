@@ -5,146 +5,71 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-  <m-button type="primary" size="large" loading @click="clickItem">主要按钮</m-button>
-  <m-button type="primary" size="large" disabled>主要按钮</m-button>
-  <m-button type="primary" size="large" @click="clickItem">主要按钮</m-button>
-  <m-button type="primary" size="medium">主要按钮</m-button>
-  <m-button type="primary" size="small">主要按钮</m-button>
-  <br />
-  <br />
-  <m-button type="default" size="large" loading>默认按钮</m-button>
-  <m-button type="default" size="large" disabled>默认按钮</m-button>
-  <m-button type="default" size="large">默认按钮</m-button>
-  <m-button type="default" size="medium">默认按钮</m-button>
-  <m-button type="default" size="small">默认按钮</m-button>
-  <br />
-  <br />
-  <m-button type="danger" size="large" loading>警示按钮</m-button>
-  <m-button type="danger" size="large" disabled>警示按钮</m-button>
-  <m-button type="danger" size="large">警示按钮</m-button>
-  <m-button type="danger" size="medium">警示按钮</m-button>
-  <m-button type="danger" size="small">警示按钮</m-button>
-  <br />
-  <br />
-  <m-button type="text" size="large" disabled >文字按钮</m-button>
-  <m-button type="text" size="large"  >文字按钮</m-button>
-  <m-button type="text" size="medium">文字按钮</m-button>
-  <m-button type="text" size="small">文字按钮</m-button>
-  <br />
-  <br />
-  <m-button type="link" size="large" disabled>链接按钮</m-button>
-  <m-button type="link" size="large" >链接按钮</m-button>
-  <m-button type="link" size="medium" >链接按钮</m-button>
-  <m-button type="link" size="small" >链接按钮</m-button>
-  <br />
-  <br />
-  <m-button type="icon" icon="IconDelete" disabled size="large">图标按钮</m-button>
-  <m-button type="icon" icon="IconDelete" size="large">图标按钮</m-button>
-  <m-button type="icon" icon="IconDelete" size="medium">图标按钮</m-button>
-  <m-button type="icon" icon="IconDelete" size="small">图标按钮</m-button>
-  <br />
-  <br />
-  <m-button type="icon" icon-bg icon="IconDelete" disabled size="large">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconDelete" size="large">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconDelete" size="medium">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconDelete" size="small">图标按钮</m-button>
-  <br />
-  <br />
-  <m-button type="text" disabled><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
-  <m-button type="text" ><m-icon type="IconDelete" size="large"></m-icon>图标按钮</m-button>
-  <m-button type="text"><m-icon type="IconDelete" size="medium"></m-icon>图标按钮</m-button>
-  <m-button type="text">图标按钮<m-icon type="IconDelete" size="medium"></m-icon></m-button>
-  <m-button type="text"><m-icon type="IconDelete" size="small"></m-icon>图标按钮</m-button>
-
-
-  <m-button type="text" @click="openMessage">message按钮</m-button>
-  <m-button type="text" @click="openError">error按钮</m-button>
+	<m-table :columns="[{}]">主要按钮</m-table>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-import { $Message } from "../packages/components";
+import { defineComponent, ref } from 'vue'
+import { MTable } from '../packages/components'
 export default defineComponent({
-  setup() {
-    const list = ref([
-      {
-        id: 1,
-        name: 11,
-      },
-      {
-        id: 1,
-        name: 22,
-      },
-      {
-        id: 1,
-        name: 33,
-      },
-    ]);
+	components: {
+		MTable
+	},
+	setup() {
+		const list = ref([
+			{
+				id: 1,
+				name: 11
+			},
+			{
+				id: 1,
+				name: 22
+			},
+			{
+				id: 1,
+				name: 33
+			}
+		])
 
-    const openMessage= ()=>{
-      $Message.success({
-        title: '1234345',
-        showClose: false,
-        duration: 2000,
-        className: 'message_custom',
-        // button: 'default',
-        // buttonClick: ()=>{
-        //   console.log(list)
-        // }
-      });
-    }
-
-    const openError= ()=>{
-      $Message.error({
-        title: '1234345',
-        showClose: true
-        // button: 'default',
-        // buttonClick: ()=>{
-        //   console.log(list)
-        // }
-      });
-    }
-    const clickItem = (...argu: any) => console.log(argu);
-
-    return { list, clickItem, openMessage, openError };
-  },
-});
+		return { list }
+	}
+})
 </script>
 <style>
 html,
 body,
 #app {
-  height: 100%;
-  width: 100%;
-  margin: 0;
+	height: 100%;
+	width: 100%;
+	margin: 0;
 }
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 .aaa {
-  width: 200px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+	width: 200px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
 }
 .ssssss {
-  height: 100%;
-  width: 100%;
-  display: flex;
+	height: 100%;
+	width: 100%;
+	display: flex;
 }
 .left {
-  flex: 1;
-  overflow: auto;
-  margin-right: 20px;
+	flex: 1;
+	overflow: auto;
+	margin-right: 20px;
 }
 .left > div {
-  height: 200px;
+	height: 200px;
 }
 .left > div:nth-of-type(even) {
-  background-color: bisque;
+	background-color: bisque;
 }
 .right {
-  flex: 0 0 230px;
+	flex: 0 0 230px;
 }
 </style>

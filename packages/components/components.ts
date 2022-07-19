@@ -29,3 +29,5 @@ export * from './dropdown'
 export * from './pagination'
 export * from './tags'
 export * from './anchor'
+
+export * from './table'

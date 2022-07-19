@@ -1,0 +1,30 @@
+@import '../../../theme/tools.less';
+
+// 表头列
+.m-header-column {}
+
+// 表头
+.m-table-header {}
+
+.m-table {
+    display: flex;
+    flex-flow: column nowrap;
+
+    // 表头
+    .m-table-header {
+        display: flex;
+        flex-flow: row nowrap;
+
+        // 表头列
+        .m-table-header-column {
+            width: 100px;
+            height: 50px;
+            background: var(--gray-100);
+            vertical-align: middle;
+      
+            // justify-content: center;
+   
+            min-width: 0;
+        }
+    }
+}
