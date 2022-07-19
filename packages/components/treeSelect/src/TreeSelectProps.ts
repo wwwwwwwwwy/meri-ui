@@ -115,7 +115,12 @@ const treeSelectProps = {
     disabled:{
         type:Boolean as PropType<boolean>,
         default:false
-    }
+    },
+    // 是否可以清空选项
+	clearable: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 
 } as const;
 

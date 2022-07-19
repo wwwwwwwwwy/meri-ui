@@ -171,8 +171,7 @@ const Select = defineComponent({
 		watchEffect(() => {
 			// console.log('emitupdate')
 			nextTick(() => {
-				console.log('更新数据为',getSelectIds.value)
-				emit('update:modelValue', getSelectIds.value)
+				emit('update:modelValue', props.isTree && !props.multiple ? getSelectIds.value===''?[]:[getSelectIds.value] : getSelectIds.value)
 			})
 		})
 		watch(
@@ -398,9 +397,10 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
-						{selfOpen.value ? (
+						{selfOpen.value || props.isTree ? (
 							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }}>
 								<div
+									v-show={selfOpen.value || !props.isTree}
 									ref="popup"
 									class="m-select-menu"
 									placement={windowStyle.placement}

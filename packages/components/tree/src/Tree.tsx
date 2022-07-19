@@ -147,8 +147,6 @@ const Tree = defineComponent({
                 emitChange()
             }
         },{immediate:true})
-        //判断
-
         //判断当前节点下可选项是否全部选中
         const allChecked = (node:TreeNode)=>{
             return node[nodeChildren].every((item:TreeNode)=>{
