@@ -1,5 +1,6 @@
 import { defineComponent, h, ref, PropType, computed, reactive } from 'vue';
 import TransferProps, { TreeNode } from "./TransferProps"
+import { IconMeriComponentCancel } from 'meri-icon'
 
 const Transfer = defineComponent({
     name: "Transfer",
@@ -53,12 +54,13 @@ const Transfer = defineComponent({
         // 清空选中的数据
         const handleEmpty = () => {
             if (!data.selectedData.length) return;
+
             if (flat.value === 'mt') {
                 setMulDataUncheck(props.data)
             } else {
                 setMulDataUnSelected(props.data);
             }
-            console.log(data.selectedData)
+
             emit("change", data.selectedData, [])
             data.selectedData = []
         }
@@ -269,14 +271,14 @@ const Transfer = defineComponent({
                 const { name, id } = item;
                 return <li class={'m-transfer-selected-item'}>
                     <span>{name}</span>
-                    <span class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, item)}>删除</span>
+                    <IconMeriComponentCancel class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, item)} hoverColor={'#246fe5'}></IconMeriComponentCancel>
                 </li>
             })
 
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} v-model={inputValue.value}></m-input>
+                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={inputValue.value}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
                     <m-tree onChange={treeChange} {...treeProps}></m-tree>
@@ -290,6 +292,7 @@ const Transfer = defineComponent({
                     <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
                 <article class={clearNames} onClick={() => handleEmpty()}>清空</article>
+
             </section>
 
             // 右侧选中内容
