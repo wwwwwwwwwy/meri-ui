@@ -73,7 +73,7 @@
     height: 24px;
     line-height: 24px;
     color: var(--gray-900);
-    width: 160px;
+    max-width: 160px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -85,42 +85,43 @@
     font-family: 'Arial';
     font-size: 12px;
     color: var(--gray-500);
-    width: 160px;
+    max-width: 160px;
     word-break: break-all;
 }
 
 .m-steps-vertical {
     flex-direction: column;
 
-    .item-vertical {
+    .m-steps-item-vertical {
         position: relative;
-        padding-bottom: var(--padding-6);
+        --padding-vertical: 0;
+        padding-bottom: var(--padding-vertical);
 
-        .item-tail {
+        .m-steps-item-tail {
             position: absolute;
             height: 100%;
         }
 
-        .item-tail-default {
+        .m-steps-item-tail-default {
             .item-position(6px, 4px)
         }
 
-        .item-tail-number,
-        .item-tail-icon {
+        .m-steps-item-tail-number,
+        .m-steps-item-tail-icon {
             .item-position(10px, 4px)
         }
 
-        .item-tail-dashed {
+        .m-steps-dashed {
             border-left: 1px dashed;
             border-color: var(--gray-500);
         }
 
-        .item-tail-solid {
+        .m-steps-solid {
             border-left: 1px solid;
             border-color: var(--gray-400);
         }
 
-        .item-node {
+        .m-steps-item {
             position: absolute;
             left: 0px;
             top: 4px;
@@ -128,18 +129,18 @@
             border-radius: 90px;
         }
 
-        .item-node-default {
+        .m-steps-item-default {
             .node-status(12px, 12px);
             background-color: var(--gray-0);
         }
 
-        .item-node-number,
-        .item-node-icon Ï {
+        .m-steps-item-number,
+        .m-steps-item-icon Ï {
             .node-status(20px, 20px);
             background-color: var(--gray-0);
         }
 
-        .item-node-default-content {
+        .m-steps-item-default-content {
             width: 8px;
             height: 8px;
             border-radius: 90px;
@@ -149,8 +150,8 @@
             background-color: var(--gray-400);
         }
 
-        .item-node-number-content,
-        .item-node-icon-content {
+        .m-steps-item-number-content,
+        .m-steps-item-icon-content {
             .node-status(14px, 14px);
             border: 1px solid;
             border-color: var(--gray-500);
@@ -158,19 +159,19 @@
 
 
 
-        F .item-wrapper {
+        .m-steps-item-wrapper {
             position: relative;
             // max-width: 160px;
             top: -4px;
             padding: 4px 8px;
             border-radius: 4px;
 
-            .item-title {
+            .m-steps-item-title {
                 .item-content();
 
             }
 
-            .item-prompt {
+            .m-steps-item-prompt {
                 .item-tips()
             }
         }
@@ -179,36 +180,38 @@
 
 .m-steps-horizontal {
 
-    .item-horizontal {
+    .m-steps-item-horizontal {
 
         position: relative;
-        padding: 0 30px;
+        --padding-horizontal: 0;
+        padding-left: var(--padding-horizontal);
+        padding-right: var(--padding-horizontal);
 
-        .item-tail {
+        .m-steps-item-tail {
             position: absolute;
             width: 100%;
         }
 
-        .item-tail-default {
+        .m-steps-item-tail-default {
             .item-position(calc(50% - 18px), 9px)
         }
 
-        .item-tail-number,
-        .item-tail-icon {
+        .m-steps-item-tail-number,
+        .m-steps-item-tail-icon {
             .item-position(calc(50% - 22px), 11px)
         }
 
-        .item-tail-dashed {
+        .m-steps-dashed {
             border-top: 1px dashed;
             border-color: var(--gray-500);
         }
 
-        .item-tail-solid {
+        .m-steps-solid {
             border-top: 1px solid;
             border-color: var(--gray-400);
         }
 
-        .item-node {
+        .m-steps-item {
             position: absolute;
             top: 0;
             left: 0;
@@ -216,27 +219,27 @@
             border-radius: 90px;
         }
 
-        .item-node-default {
+        .m-steps-item-default {
             .node-status(18px, 18px);
             background-color: var(--gray-0);
         }
 
-        .item-node-number,
-        .item-node-icon {
+        .m-steps-item-number,
+        .m-steps-item-icon {
             .node-status(22px, 22px);
             background-color: var(--gray-0);
         }
 
-        .item-node-horizontal-default {
+        .m-steps-item-horizontal-default {
             left: calc(50% - 18px);
         }
 
-        .item-node-horizontal-number,
-        .item-node-horizontal-icon {
+        .m-steps-item-horizontal-number,
+        .m-steps-item-horizontal-icon {
             left: calc(50% - 22px);
         }
 
-        .item-node-default-content {
+        .m-steps-item-default-content {
             width: 8px;
             height: 8px;
             border-radius: 90px;
@@ -247,26 +250,26 @@
             background-color: var(--gray-400);
         }
 
-        .item-node-number-content,
-        .item-node-icon-content {
+        .m-steps-item-number-content,
+        .m-steps-item-icon-content {
             .node-status(16px, 16px);
             border: 1px solid;
             border-color: var(--gray-500);
         }
 
-        .item-wrapper {
+        .m-steps-item-wrapper {
             position: relative;
             // max-width: 160px;
             padding: 4px 8px;
             border-radius: 4px;
 
-            .item-title {
+            .m-steps-item-title {
                 .item-content();
                 text-align: center;
 
             }
 
-            .item-prompt {
+            .m-steps-item-prompt {
                 .item-tips();
                 text-align: center;
             }
@@ -274,19 +277,14 @@
 
         }
 
-        .item-wrapper-hover {
-            &:hover {
-                cursor: pointer;
-                background-color: var(--gray-200);
-            }
-        }
+
 
 
     }
 }
 
 .m-steps {
-    .item-content-active {
+    .m-steps-item-active {
         border-color: var(--blue-500);
         background-color: var(--blue-500);
 
@@ -295,11 +293,18 @@
         }
     }
 
-    .item-content-success {
+    .m-steps-item-success {
         border-color: var(--blue-500);
 
         .m-steps-index {
             color: var(--gray-0)
+        }
+    }
+
+    &-item-wrapper-hover {
+        &:hover {
+            cursor: pointer;
+            background-color: var(--gray-200);
         }
     }
 }

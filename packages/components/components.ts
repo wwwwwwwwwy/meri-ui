@@ -17,10 +17,11 @@ export * from './popup'
 
 export * from './tabs'
 export * from './input'
-export * from './inputNumber'
+// export * from './inputNumber'
 export * from './logo'
 export * from './switch'
 export * from './selectHeader'
+export * from './inputNumber'
 
 export * from './Steps'
 export * from './breadcrumb'
