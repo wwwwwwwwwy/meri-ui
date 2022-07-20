@@ -167,9 +167,13 @@
             background: var(--gray-0);
             z-index: 1000;
             cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .m-turn-left-btn {
+            transform:rotate(180deg);
             left: 24px;
         }
 
@@ -190,6 +194,7 @@
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
+
             .m-spline-mark {
                 width: 0px;
                 height: 12px;
