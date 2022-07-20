@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-15 18:39:55
 -->
 <template>
-  <m-transfer :data="transferData.treeData" :notNull="true"></m-transfer>
+  <m-transfer :data="transferData.treeData"  @change="handleChange"></m-transfer>
 </template>
 
 <script lang="ts">
@@ -37,7 +37,7 @@ export default defineComponent({
             {
               id: '2', name: '一级2', open: true, checked: 'uncheck',
               children: [
-                { id: '222', name: '二二级2', checked: 'uncheck' },
+                { id: '222', name: '二二级2', checked: 'uncheck', disabled: true },
                 { id: '2221', name: '二二级1', checked: 'uncheck' },
                 { id: '2222', name: '二二级3', checked: 'uncheck' }
               ]
@@ -54,7 +54,11 @@ export default defineComponent({
         }
       ]
     })
-    return { transferData };
+
+    const handleChange = (row, data) => {
+      console.log(row, data)
+    }
+    return { transferData, handleChange };
   }
 });
 </script>

@@ -4,7 +4,7 @@ import TransferProps, { TreeNode } from "./TransferProps"
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
-    emits: ['click'],
+    emits: ['change'],
     setup(props, { slots, attrs, emit }) {
         const inputValue = ref('')
 
@@ -46,16 +46,20 @@ const Transfer = defineComponent({
                     data.selectedData = data.selectedData.filter(d => d.id !== row.id);
                 }
             }
+            emit("change", row, data.selectedData)
         }
 
 
         // 清空选中的数据
         const handleEmpty = () => {
+            if (!data.selectedData.length) return;
             if (flat.value === 'mt') {
                 setMulDataUncheck(props.data)
             } else {
                 setMulDataUnSelected(props.data);
             }
+            console.log(data.selectedData)
+            emit("change", data.selectedData, [])
             data.selectedData = []
         }
 
@@ -95,6 +99,7 @@ const Transfer = defineComponent({
             //         searchData = this.removeSearchDataChecked(id, 'id', sd);
             //     }
             // }
+            emit("change", row, data.selectedData);
         }
 
         /**
@@ -166,19 +171,19 @@ const Transfer = defineComponent({
         // 改变父级的勾选状态
         const changeParentStatus = (parentData: TreeNode) => {
             parentData.checked = ChangeStatus(parentData.children)
-            if(parentData.parent && parentData.children) {
+            if (parentData.parent && parentData.children) {
                 changeParentStatus(parentData.parent)
             }
         }
 
         // 需要设置的子级状态
         const changeChildrenStatus = (childrData: TreeNode) => {
-            if(childrData.children && childrData.children.length) {
+            if (childrData.children && childrData.children.length) {
                 childrData.children.forEach(item => {
                     item.checked = 'uncheck';
                     changeChildrenStatus(item)
                 })
-            } 
+            }
             else {
                 changeParentStatus(childrData.parent)
             }
@@ -201,13 +206,13 @@ const Transfer = defineComponent({
             })
 
             // 当返回半选状态时
-            if(props.notNull) {
+            if (props.notNull) {
                 changeChildrenStatus(nodeData)
             } else {
                 // 改变父级勾选状态
                 changeParentStatus(nodeData.parent)
             }
-            
+
             data.selectedData = setSelectedData([], mulData)
         }
 
@@ -258,6 +263,8 @@ const Transfer = defineComponent({
 
 
         return () => {
+            const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
+
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const { name, id } = item;
                 return <li class={'m-transfer-selected-item'}>
@@ -269,7 +276,7 @@ const Transfer = defineComponent({
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input placeholder={props.placeholder} v-model={inputValue.value}></m-input>
+                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} v-model={inputValue.value}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
                     <m-tree onChange={treeChange} {...treeProps}></m-tree>
@@ -277,12 +284,12 @@ const Transfer = defineComponent({
             </div>
 
             // 右侧头部区域
-            const transferRightHead = <section class={['m-transfer-right-header', 'g-disabled-bg']}>
+            const transferRightHead = <section class={['m-transfer-right-header']}>
                 <article class={'m-transfer-right-header-text'}>
                     已选
                     <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
-                <article class={['m-transfer-right-clear', 'disabled', 'm-transfer-right-clear-active']} onClick={() => handleEmpty()}>清空</article>
+                <article class={clearNames} onClick={() => handleEmpty()}>清空</article>
             </section>
 
             // 右侧选中内容

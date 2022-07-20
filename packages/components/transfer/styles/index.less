@@ -80,7 +80,11 @@
             .m-transfer-right-clear {
                 color: var(--primary-color);
                 cursor: pointer;
-                .g-disabled-bg();
+
+                &.disabled {
+                    color: var(--gray-400);
+                    cursor: not-allowed;
+                }
             }
 
 
