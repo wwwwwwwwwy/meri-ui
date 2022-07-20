@@ -2,7 +2,7 @@
 	<div class="select">
 		<section>
 			<div>单选选择器</div>
-			<m-select v-model="selectValue" :options="list"> </m-select>
+			<m-select v-model="selectValue" :options="list" :maxScrollHeight="500"> </m-select>
 		</section>
 		<section>
 			<div>可搜索可清空</div>

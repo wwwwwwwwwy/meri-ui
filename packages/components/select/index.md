@@ -53,6 +53,7 @@ sidebarDepth: 2
 | placeholder | string | -- | '请选择'&#124; '搜索或选择' | <br /> |
 | size | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium" | 设置触发器和下拉框的宽度 |
 | menuSize | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium" | 单独设置下拉框的宽度 |
+| maxScrollHeight | number &#124;  | -- | -- |设置下拉菜单可滚动区域的最大高度 |
 | maxTagCount | number | -- | 0 | 最多显示多少个 ,0表示不限制, tag 剩余的显示+n |
 | maxTagTextLength | number | <br /> | 0 | 最大显示的 tag 文本长度 |
 | placement | string | Flow | -- | 设定下拉框的弹出方向 |
@@ -71,3 +72,23 @@ sidebarDepth: 2
 | focus | -- | focus事件 |
 | confirm | value: string[] | 当有确认按钮时, 点击确认按钮事件 |
 | cancel | value: string[] | 当有确认取消时, 点击取消按钮事件 |
+
+### Slots
+
+| 插槽名      | 说明                                 |
+| ----------- | ------------------------------------ |
+| default     | 默认插槽可以自定义下拉面板           |
+| prefix      | 跟属性prefix同名插槽, 自定义前置标题 |
+| suffixIcon  | 自定义选择框后缀图标                 |
+| clearIcon   | 自定义的多选框清除图标               |
+| trigger     | 自定义触发器                         |
+| empty       | 当下拉列表为空时显示的内容           |
+| panelHeader | 下拉框的header                       |
+| panelFooter | 下拉框的footer                       |
+
+### Function
+
+| 方法名 | 说明                                   | 参数 |
+| ------ | -------------------------------------- | ---- |
+| focus  | 使选择器的输入框获取焦点, 并打开下拉框 | -    |
+| blur   | 使选择器的输入框失去焦点, 并隐藏下拉框 | -    |

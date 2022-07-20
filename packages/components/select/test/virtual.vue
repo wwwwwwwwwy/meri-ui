@@ -14,18 +14,14 @@ import Select from '../src/Select'
 export default defineComponent({
 	setup() {
 		const list = ref(Array.from(Array(99999).keys()))
+
 		const selectValue = ref()
 
 		const select = ref<InstanceType<typeof Select>>()
-		const toggleShow = () => {
-			select.value!.focus()
-			// isShow.value = !isShow.value
-		}
-		console.log([1, 2, 3].at(-1))
+
 		return {
 			list,
 			selectValue,
-			toggleShow,
 			select
 		}
 	}

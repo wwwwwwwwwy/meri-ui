@@ -88,7 +88,17 @@ const Select = defineComponent({
 		}
 
 		const optionsArray = computed(() => {
-			return cachedOptions.value?.length ? cachedOptions.value : props.options
+			return props.options.length
+				? props.options.map(el => {
+						if (typeof el === 'string' || typeof el === 'number') {
+							return {
+								id: el,
+								name: el
+							}
+						}
+						return el
+				  })
+				: cachedOptions.value
 		})
 
 		const searchVal = ref<string>('')
@@ -160,6 +170,15 @@ const Select = defineComponent({
 			return props.menuSize === 'auto'
 				? { minWidth: `${getMenuSize.value}px` }
 				: { width: `${getMenuSize.value}px` }
+		})
+
+		const getScrollSizeProp = computed(() => {
+			return props.maxScrollHeight ? { maxHeight: `${props.maxScrollHeight}px` } : {}
+		})
+
+		const getVirtualProp = computed(() => {
+			if (getIsEmpty.value) return { height: '0px' }
+			return { height: `${props.maxScrollHeight || 308}px` }
 		})
 
 		watchEffect(() => {
@@ -343,7 +362,7 @@ const Select = defineComponent({
 
 			// 下拉弹窗
 			const option = props.virtual ? (
-				<div {...containerProps} style={{ height: getIsEmpty.value ? '0px' : '300px' }}>
+				<div {...containerProps} style={getVirtualProp.value}>
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
@@ -361,7 +380,12 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+				<section
+					ref="content"
+					class="m-select-menu-content"
+					style={getScrollSizeProp.value}
+					isEmpty={getIsEmpty.value}
+				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							ref={refsOptions.value.set}
@@ -407,7 +431,12 @@ const Select = defineComponent({
 								>
 									{slots.panelHeader?.()}
 									{slots.default ? (
-										<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+										<section
+											ref="content"
+											class="m-select-menu-content"
+											style={getScrollSizeProp.value}
+											isEmpty={getIsEmpty.value}
+										>
 											{slots.default?.()}
 										</section>
 									) : (
