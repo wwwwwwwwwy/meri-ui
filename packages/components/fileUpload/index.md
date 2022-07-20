@@ -25,7 +25,7 @@ sidebarDepth: 2
 | host     | String | 无                       |   无   | 图片请求服务根地址             |
 | action | String |  无                       |   无   | 图片上传请求的接口             |
 | multiple    | Boolean | true/false              | false   |   上传是否可以选择多个               |
-| accept  | String | 无             | ".gjf,.jpeg,.jpe,.jpg,.png" | 可接受文件类型               |
+| accept  | String | 无             |  | 可接受文件类型               |
 | limit | Number |  无                                          | 9       | 可上传文件数                 |
 
 
