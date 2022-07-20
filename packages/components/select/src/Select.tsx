@@ -171,6 +171,15 @@ const Select = defineComponent({
 				: { width: `${getMenuSize.value}px` }
 		})
 
+		const getScrollSizeProp = computed(() => {
+			return props.maxScrollHeight ? { maxHeight: `${props.maxScrollHeight}px` } : {}
+		})
+
+		const getVirtualProp = computed(() => {
+			if (getIsEmpty.value) return { height: '0px' }
+			return { height: `${props.maxScrollHeight || 308}px` }
+		})
+
 		watchEffect(() => {
 			if (!props.hasConfirm) {
 				cacheSelectItems.value = [...selectItems.value]
@@ -352,7 +361,7 @@ const Select = defineComponent({
 
 			// 下拉弹窗
 			const option = props.virtual ? (
-				<div {...containerProps} style={{ height: getIsEmpty.value ? '0px' : '300px' }}>
+				<div {...containerProps} style={getVirtualProp.value}>
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
@@ -370,7 +379,12 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+				<section
+					ref="content"
+					class="m-select-menu-content"
+					style={getScrollSizeProp.value}
+					isEmpty={getIsEmpty.value}
+				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							ref={refsOptions.value.set}
@@ -417,7 +431,12 @@ const Select = defineComponent({
 								>
 									{slots.panelHeader?.()}
 									{slots.default ? (
-										<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+										<section
+											ref="content"
+											class="m-select-menu-content"
+											style={getScrollSizeProp.value}
+											isEmpty={getIsEmpty.value}
+										>
 											{slots.default?.()}
 										</section>
 									) : (
