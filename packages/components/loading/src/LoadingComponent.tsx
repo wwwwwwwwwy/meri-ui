@@ -1,0 +1,122 @@
+/**
+ * @Description:
+ * @author: 邓红军
+ * @date: 2022/7/4
+ * @fileName: Loading
+ */
+import {defineComponent, h, PropType, ref, watch} from 'vue';
+import {useZIndex} from "../../utils/z-index";
+import plane from "../image/plane.gif";
+import ball from "../image/ball.gif";
+import illustration from '../../illustration'
+import button from "../../button";
+
+const loadingProps = {
+    fullscreen: {
+        type: Boolean,
+        default: false
+    },
+    // 是否显示进度条
+    progressBar: {
+        type: Boolean,
+        default: false
+    },
+    reload: {
+        type: Function
+    },
+    icon: {
+        type: String as PropType<"plane" | "ball">,
+        default: "plane",
+    }
+};
+
+const iconMap = {
+    plane: plane,
+    ball: ball,
+};
+
+
+export default defineComponent({
+    name: "Loading",
+    props: loadingProps,
+    inheritAttrs: false,
+    components: {
+        MIllustration: illustration,
+        MButton: button
+    },
+    setup(props, {slots, attrs, expose}) {
+
+        // 1 加载  0 加载失败
+        const state = ref(1);
+
+        watch(() => state.value, (cb) => {
+            if (cb === 0) setProgress(0);
+        })
+
+        // 样式
+        const style = ref({
+            zIndex: useZIndex().nextZIndex(), //  获取index
+            background: "rgba(255, 255, 255, 1)",
+            "--progress-bar": "0%",
+        });
+
+        /**
+         *  设置状态
+         * @param value
+         */
+        function setState(value: number) {
+            state.value = value;
+        }
+
+        /**
+         * 设置进度
+         * @param value
+         */
+        function setProgress(value: number) {
+            style.value["--progress-bar"] = `${value}%`;
+        }
+
+        expose({
+            setState,
+            setProgress
+        })
+
+        return () => {
+
+            // 加载中的node
+            const loadNode = (
+                <img class="m-loading-icon" src={iconMap[props.icon]} alt="加载中"/>
+            );
+
+            // 加载失败时的提示
+            const failNode = (
+                <m-illustration
+                    v-slots={{
+                        footer: () =>
+                            <m-button
+                                size="small"
+                                onClick={props.reload}
+                                type="primary">重新加载
+                            </m-button>
+                    }}
+                    type="pageLoadFailure"
+                    size="small"
+                    title="页面加载失败">
+                </m-illustration>
+            );
+
+
+            return (
+                <div class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null]}
+                     style={style.value}>
+                    <div class="m-loading-spinner">
+                        {state.value === 1 ? loadNode : failNode}
+                        {state.value === 1 && props.progressBar ? <div class="m-loading-bar"></div> : null}
+                    </div>
+                </div>
+            )
+        }
+    }
+})
+
+
