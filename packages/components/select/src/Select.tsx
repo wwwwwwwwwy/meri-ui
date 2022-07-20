@@ -53,7 +53,6 @@ const Select = defineComponent({
 		const refPopupContent = templateRef<HTMLElement>('content', null)
 
 		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
-		console.log(slots)
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
 

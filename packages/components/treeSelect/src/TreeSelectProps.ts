@@ -95,6 +95,7 @@ const treeSelectProps = {
         type:Boolean as PropType<boolean>,
         default:false
     },
+    //树容器高度
     height:{
         type:Number as PropType<number>,
         default:300
@@ -124,7 +125,7 @@ const treeSelectProps = {
     //最大标签数 0为不限制有多少显示多少
     maxTagCount:{
         type:Number as PropType<number>,
-        default:0
+        default:3
     },
     // 确认后自动清除搜索结果
 	autoClearSearch: {
@@ -135,6 +136,21 @@ const treeSelectProps = {
     placeholder:{
         type: String as PropType<string>,
 		default: '请选择'
+    },
+    //触发器宽度
+    size:{
+        type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
+		default: 'medium'
+    },
+    //下拉面板宽度，不设置时与触发器同宽
+    menuSize:{
+        type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
+		default: 0
+    },
+    //单选状态下是否显示子父级路径
+    showParentName:{
+        type: Boolean as PropType<boolean>,
+		default: true
     }
 
 } as const;

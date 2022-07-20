@@ -4,6 +4,7 @@
     v-model="selected"
 		searchable
 		hasConfirm
+		clearable
   >
 
   </m-tree-select>

@@ -87,6 +87,7 @@ sidebarDepth: 2
 | :------ | :--------- | :----------- |
 | onChange | (ids:TreeNode[],selectNode:TreeNode) | 选中回调，ids为已选中节点id数组，selectNode为当前选中的节点信息 |
 
+
 ### Slot
 
 | 名称    | 说明             |

@@ -7,10 +7,23 @@
 		ref="treeSelect"
   >
 		<template v-slot:panelHeader>
-			<div>这是头部插槽</div>
+			<div class="header">
+				此处可以填加头部插槽
+			</div>
 		</template>
 		<template v-slot:panelFooter>
-			<div>这是尾部插槽</div>
+			<div class="footer">
+				此处可以填加尾部插槽
+			</div>
+		</template>
+		<template v-slot:prefix="node">
+				<m-tag v-if="node.children.length===0" type="rejected" size="small" dot/>
+		</template>
+		<template v-slot:suffix="node">
+			<m-tag v-if="node.children.length===0" color="#AA7803">工程</m-tag>
+		</template>
+		<template v-slot:rowSuffix="node">
+			<m-icon type="IconBasicPlus"></m-icon>
 		</template>
   </m-tree-select>
 </template>
@@ -22,6 +35,7 @@ import {TreeNode} from '../../tree/src/TreeProps'
 import TreeSelect from '../src/TreeSelect'
 export default defineComponent({
   setup() {
+		
     const data:Ref<TreeNode[]> = ref([])
     data.value = [
 			{
@@ -78,14 +92,24 @@ export default defineComponent({
 		]
     const selected = ref([])
     watch(selected,()=>{
-      console.log(selected.value)
+			console.log(selected.value)
     })
 
-		const treeSelect = ref<InstanceType<typeof TreeSelect>>()
-		const checkAll = (status?:boolean) =>{
-			treeSelect.value!.checkAll(status)
-		}
-    return { data,selected,checkAll,treeSelect };
+		
+	
+		
+    return { data,selected };
   },
 });
 </script>
+<style lang="less">
+.header,.footer{
+	display: flex;
+	align-items: center;
+	background-color:#D9EBFF;
+	color: #666666;
+	padding: 4px 15px;
+	font-size: 14px;
+	height: 40px;
+}
+</style>

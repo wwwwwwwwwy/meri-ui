@@ -26,7 +26,7 @@ const TreeSelect = defineComponent({
 			return flatten(source, null)
 		})
 
-		let { clearable, searchable, hasConfirm, disabled, multiple, mode } = props
+		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size} = props
 
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, parent: TreeNode | null) => {
@@ -34,7 +34,7 @@ const TreeSelect = defineComponent({
 			list.forEach(node => {
 				//添加select回显文本
 				node.parent = parent
-				node.showName = searchLabel(node)
+				node.showName =props.showParentName?searchLabel(node):node[nodeLabel]
 				arr.push(node)
 				if (node[nodeChildren] && node[nodeChildren].length) {
 					arr = [...arr, ...flatten(node[nodeChildren], node)]
@@ -54,6 +54,9 @@ const TreeSelect = defineComponent({
 			}
 			return list.join('/')
 		}
+
+		//下拉面板最大高度
+		const maxScrollHeight = 480
 
 		const search = ref('')
 		const selectOpen = () => {
@@ -105,7 +108,6 @@ const TreeSelect = defineComponent({
 				nextTick(() => {})
 			}
 		}
-
 		const selectOptions = {
 			disabled,
 			multiple,
@@ -117,8 +119,15 @@ const TreeSelect = defineComponent({
 			onCancel: cancel,
 			onFocus: selectOpen,
 			onSearch: (word: string) => (search.value = word),
-			// menuSize: 'auto'
+			menuSize,
+			maxScrollHeight,
+			maxTagCount,
+			placeholder,
+			autoClearSearch,
+			size
 		}
+		const {prefix,suffix,rowSuffix,panelHeader,panelFooter} = slots
+		console.log(prefix)
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
 		}
@@ -133,15 +142,17 @@ const TreeSelect = defineComponent({
 						isTree
 						{...selectOptions}
 					>
-						{slots.panelHeader && slots.panelHeader()}
+						{panelHeader && panelHeader()}
 						<Tree
 							ref="tree"
 							{...props}
 							v-model={treeData.value}
 							filterNodeMethod={search.value}
 							onChange={treeChange}
-						/>
-						{slots.panelFooter && slots.panelFooter()}
+							v-slots={slots}
+						>
+						</Tree>
+						{panelFooter && panelFooter()}
 					</Select>
 				</div>
 			)

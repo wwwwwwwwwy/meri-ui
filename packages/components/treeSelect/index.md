@@ -6,7 +6,7 @@ sidebarDepth: 2
 # TreeSelect 树选择
 
 ## 类型
-<!-- <figure style="display:flex">
+<figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio.vue" langue="vue"  title="单选树选择"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check.vue" langue="vue"  title="多选树选择"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search.vue" langue="vue"  title="可搜索树选择"></demo>
@@ -36,12 +36,12 @@ sidebarDepth: 2
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-confirm.vue" langue="vue"  title="单选"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-confirm.vue" langue="vue"  title="多选" ></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-confirm.vue" langue="vue"  title="搜索" ></demo>
-</figure> -->
-
-### 带面板插槽的下拉
-<figure style="display:flex">
-    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-slot.vue" langue="vue"  title="带插槽的树，可手动控制全选"></demo>
 </figure>
+
+### 带插槽的下拉
+<demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-slot.vue" langue="vue"  title="带插槽的树"></demo>
+
+
 ## API
 
 ### 属性
@@ -52,6 +52,9 @@ sidebarDepth: 2
 | searchable  | Boolean |true/ false               | false   | 是否支持搜索功能
 | mode  | String |tags/multiple               | multiple   | 选中后回显样式 multiple为个数  tags为标签
 | disabled  | Boolean |true/ false               | false   | 是否禁用
+| showParentName  | Boolean |true/ false               | true   | 是否显示子父级路径
+
+
 
 ### 事件
 
@@ -59,6 +62,11 @@ sidebarDepth: 2
 | :------ | :--------- | :----------- |
 | onChange | (ids:TreeNode[],selectNode:TreeNode) | 选中回调，ids为已选中节点id数组，selectNode为当前选中的节点信息 |
 
+### 方法
+
+| 名称    | 参数       | 说明         |
+| :------ | :--------- | :----------- |
+| checkAll | true/false | 全选或者取消全选 |
 ### Slot
 
 | 名称    | 说明             |
@@ -66,3 +74,6 @@ sidebarDepth: 2
 | prefix | 节点前缀 |
 | suffix | 节点后缀 |
 | rowSuffix | 节点行后缀 |
+| panelHeader | 下拉框的header                       |
+| panelFooter | 下拉框的footer                       |
+#### 其余参数参考select和tree组件

@@ -11,7 +11,7 @@ const Tree = defineComponent({
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange"],
     setup(props, { slots, attrs, emit }) {
-
+        console.log(slots)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
@@ -404,6 +404,8 @@ const Tree = defineComponent({
                     treeChangeField(source,'checked','uncheck')
                 }
             }
+            updateSelected()
+            emitChange()
         }
 
         const renderFn = () => {
@@ -426,9 +428,17 @@ const Tree = defineComponent({
 
             //节点样式处理
             const nodeStyle = (node:TreeNode,lv:number)=>{
-                let style ={
-                    'padding-left':lv*(props.indent+9)+'px',
+                let style;
+                if(lv===0){
+                    style ={
+                        'padding-left':'12px',
+                    }
+                }else{
+                    style ={
+                        'padding-left':lv*(props.indent+22)+'px',
+                    }
                 }
+                
                 return style
             }
 
