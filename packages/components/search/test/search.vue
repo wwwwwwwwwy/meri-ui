@@ -1,20 +1,20 @@
 <template>
-  <m-search
-    :clearable="true"
-    v-model="value"
-  > </m-search>
-  value:{{ value }}
+  <div style="display: flex;width: 100%;justify-content: space-around;">
+    <m-search
+      @change="handleChange"
+      :clearable="false"
+    > </m-search>
+    <m-search
+      @change="handleChange"
+      :border="false"
+    > </m-search>
+  </div>
 </template>
 
 
 
-<script lang="ts">
-import { defineComponent, ref } from "vue";
-
-export default defineComponent({
-  setup() {
-    const value = ref("");
-    return { value };
-  },
-});
+<script setup>
+const handleChange = val => {
+	console.log(val)
+}
 </script>

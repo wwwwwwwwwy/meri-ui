@@ -7,6 +7,15 @@ export enum SearchType {
 }
 
 const searchProps = {
+  // 默认值
+  defaultValue: {
+    type: String as PropType<string>,
+    default: ''
+  },
+  immediate: {
+    type: Boolean as PropType<boolean>,
+    default: false
+  },
   width: {
     type: String as PropType<string | number>
   },
@@ -18,10 +27,6 @@ const searchProps = {
     type: String as PropType<string>,
     default: '搜索'
   },
-  placement: {
-    type: String as PropType<Flow | undefined>,
-    default: undefined
-  },
   border: {
     type: Boolean as PropType<boolean>,
     default: true
@@ -30,21 +35,28 @@ const searchProps = {
     type: Boolean as PropType<boolean>,
     default: false
   },
+  clearable: {
+    type: Boolean as PropType<boolean>,
+    default: true
+  },
   type: {
     type: String as PropType<SearchType>,
     default: SearchType.REAL
+  },
+  placement: {
+    type: String as PropType<Flow | undefined>,
+    default: undefined
   },
   label: {
     type: String as PropType<string>,
     default: 'label'
   },
-  suggestions: {
-    type: Array as PropType<Record<string, any>[]>,
-    default: () => []
+  fetchSuggestions: {
+    type: Function
   },
   triggerOnFocus: {
     type: Boolean as PropType<boolean>,
-    default: true
+    default: false
   }
 } as const
 

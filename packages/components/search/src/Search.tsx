@@ -1,10 +1,9 @@
-import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition } from 'vue';
-import { templateRef, useEventListener } from '@vueuse/core'
+import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition, onMounted, nextTick } from 'vue';
+import { templateRef, onClickOutside } from '@vueuse/core'
 import { IconMeriActionSearch, IconMeriComponentCancel } from "meri-icon";
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
-import Option from './Option';
-import { debounce, escapeRegExp } from 'lodash';
+import { debounce, escapeRegExp, isArray } from 'lodash';
 
 // 计算文本长度用
 let canvasEl = document.createElement('canvas')
@@ -17,13 +16,15 @@ const Search = defineComponent({
   emits: ['input', 'change', 'enter', 'focus', 'blur', 'select'],
   components: { IconMeriActionSearch, IconMeriComponentCancel, Option },
   setup(props, { slots, attrs, emit }) {
-    // input ref
-    const inputRef = templateRef<HTMLElement>('input')
+    const inputRef = templateRef<HTMLElement>('input', null)
     const containerRef = templateRef<HTMLElement>('container', null)
+    const popupRef = templateRef<HTMLElement>('popup', null)
 
     const containerClassNames = ref(new Set(['m-search']))
     // 输入框值
-    const modelValue = ref('')
+    const modelValue = ref(props.defaultValue || '')
+    // 下拉选项
+    const suggestions = ref<Record<string, any>[]>([])
     // 前置省略号
     const showEllipsis = ref(false)
     // 外框大小
@@ -33,11 +34,10 @@ const Search = defineComponent({
     })
     // 省略号背景
     const ellipsisStyles = reactive({ background: '#fff' })
-    // 展开状态
-    const open = ref(true)
-    // 选择项
-    const lists = ref(new Set([]))
-    const hasClear = computed(() => !!modelValue.value?.length)
+    // 展开选项
+    const openPopup = ref(false)
+    // 显示清空icon
+    const hasClear = computed(() => !!modelValue.value?.length && props.clearable)
     if (!props.border) containerClassNames.value.add('no-border')
     if (props.disabled) containerClassNames.value.add('disabled')
 
@@ -72,11 +72,11 @@ const Search = defineComponent({
      * 计算显示省略号
     */
     const setEllipsis = () => {
-      if (!props.width) return
+      if (!props.width || props.border) return
       const contWidth = parseInt(props.width + '') - 50
       calcWordLength(modelValue.value, inputRef.value, (width: number) => {
         showEllipsis.value = width > contWidth
-        ellipsisStyles.background = getElStyles(inputRef.value, 'backgroundColor')
+        nextTick().then(() => { ellipsisStyles.background = getElStyles(inputRef.value, 'backgroundColor') })
       })
     }
     /**
@@ -93,30 +93,72 @@ const Search = defineComponent({
       })
     }
 
+    /**
+     * 获取输入建议
+     */
+    const getSuggestions = () => {
+      props.fetchSuggestions?.(modelValue.value, (data: any) => {
+        if (isArray(data)) {
+          suggestions.value = data
+          nextTick().then(() => {
+            openPopup.value = true
+          })
+        } else {
+          console.error('search suggestions must be an object array');
+        }
+      })
+    }
+    /**
+     * 高亮选中的字体
+     */
+    const normalizeListItem = (item: Record<string, any>) => {
+      const keyword = modelValue.value.trim()
+      if (keyword === '') {
+        return item[props.label]
+      }
+      const Reg = new RegExp(escapeRegExp(keyword), 'gi')
+      // Reflect.ownKeys(item).forEach(key => {
+      //   if (typeof key === 'string') {
+      //     item[key] = item[key].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+      //   }
+      // })
+      // item[props.label] = item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+      return item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+    }
+
     watch(modelValue, () => {
       setEllipsis()
       autoContainerWidth()
+      // TODO:什么时候显示建议
+      // openPopup.value = !!suggestions.value.length && !!modelValue.value?.length && !props.triggerOnFocus
     })
     // input 事件监听
     const onInput = debounce((ev: Event) => {
       const val = (ev.target as any).value
       modelValue.value = val
       if (props.type === SearchType.REAL) {
-        emit('input', val)
-        emit('change', val)
+        emit('input', modelValue.value)
+        emit('change', modelValue.value)
       }
+      getSuggestions()
     }, 50)
     const onFocus = (ev: Event) => {
       containerClassNames.value.add('focus')
-      open.value = true
-      emit('focus')
+      emit('focus', ev)
+      setEllipsis()
+      if (props.triggerOnFocus || modelValue.value) {
+        getSuggestions()
+      }
     }
     const onBlur = (ev: Event) => {
       containerClassNames.value.delete('focus')
-      emit('blur')
+      emit('blur', ev)
+      setEllipsis()
     }
     const onKeyup = (ev: KeyboardEvent) => {
-      if (ev.keyCode === 13 && props.type === SearchType.ENTER) emit('enter', modelValue.value)
+      if (ev.keyCode === 13 && props.type === SearchType.ENTER) {
+        emit('enter', modelValue.value)
+      }
     }
     // input 输入框属性
     const inputAttrs = {
@@ -129,51 +171,63 @@ const Search = defineComponent({
     // 清空
     const clearInp = () => {
       modelValue.value = ''
+      getSuggestions()
+      if (props.type === SearchType.REAL) {
+        emit('input', modelValue.value)
+        emit('change', modelValue.value)
+      }
+    }
+    // 点击建议项
+    const onClickSuggest = (item: any) => {
+      modelValue.value = item[props.label]
+      openPopup.value = false
+      emit('select', item)
     }
 
     const { windowStyle } = usePopupStyle(containerRef, { topOffset: 10, align: props.placement })
-    
-    const normalizeListItem = (item:Record<string, any>) => {
-      const keyword = modelValue.value.trim()
-			if (keyword === '') {
-				return item[props.label]
-			}
-			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-      return item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
-    }
+    // 关闭下拉
+    onClickOutside(containerRef, () => {
+      openPopup.value = false
+    }, { ignore: [popupRef] })
 
-    const onClickSuggest = (item:any) => {
-      modelValue.value = item[props.label]
-      open.value = false
-      emit('select', item)
-    }
+    onMounted(() => {
+      if (props.immediate) {
+        emit('change', modelValue.value)
+        emit('input', modelValue.value)
+        emit('enter', modelValue.value)
+      }
+    })
 
     const render = () => {
       const input = <input ref="input" type="text" value={modelValue.value} {...inputAttrs} />
 
-      const ellipsis = showEllipsis.value ? <span class={'m-search-ellipsis'} style={ellipsisStyles}>...</span> : null
-
       const searchIcon = <span class={'m-search-icon search'}><IconMeriActionSearch size={16} /></span>
 
+      const ellipsis = showEllipsis.value ? <span class={'m-search-ellipsis'} style={ellipsisStyles}>...</span> : null
+
       const clearIcon = hasClear.value ? <span class={'m-search-icon clear'} onClick={clearInp}><IconMeriComponentCancel size={16} hoverColor={'#0091FF'} /></span> : null
-      
-      const popup = (
+
+      const suggestion = (item: any) => {
+        return slots.default
+          ? <li class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>{slots.default({ ...item, [props.label]: normalizeListItem(item) })}</li>
+          : <li class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)} innerHTML={normalizeListItem(item)} />
+      }
+
+      const popup = props.fetchSuggestions ? (
         <Teleport to="body">
-          <div style={{...windowStyle}}>
+          <div style={{ ...windowStyle }}>
             <Transition name="zoom-in-top">
-              {open.value ? (
+              {openPopup.value ? (
                 <div ref="popup" class="m-search-suggestion">
-                  <ul class="m-search-suggestion-wrap" data-empty={!props.suggestions.length}>
-                    {...props.suggestions.map(item => {
-                      return slots.default ? <li class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>{slots.default(item)}</li> :  <li class={'m-search-suggestion-item'} innerHTML={normalizeListItem(item)} />
-                    })} 
+                  <ul class="m-search-suggestion-wrap" data-empty={!suggestions.value.length}>
+                    {...suggestions.value.map(suggestion)}
                   </ul>
                 </div>
               ) : null}
             </Transition>
           </div>
         </Teleport>
-      )
+      ) : null
 
       return (
         <div ref="container" class={Array.from(containerClassNames.value)} style={containerStyles}>

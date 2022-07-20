@@ -1,8 +1,6 @@
 @import '../../../theme/tools.less';
 
 .m-search {
-  margin: 100px;
-
   position: relative;
   display: flex;
   box-sizing: border-box;
@@ -10,7 +8,9 @@
   align-items: center;
   width: 240px;
   height: 32px;
-  border-radius: 4px;
+  min-width: 96px;
+  min-height: 20px;
+  border-radius: var(--big-radius);
   border: 1px solid var(--gray-400);
   .g-disabled-bg();
   .g-disabled-border();
@@ -22,22 +22,25 @@
   }
 
   &-suggestion {
-		background-color: var(--gray-0);
-		box-shadow: var(--small-shadow);
-		border-radius: var(--big-radius);
-		user-select: none;
+    background-color: var(--gray-0);
+    box-shadow: var(--small-shadow);
+    border-radius: var(--big-radius);
+    user-select: none;
+
     &-wrap {
       margin: 0;
       padding: 0;
       width: 200px;
-			min-height: 96px;
-			max-height: 308px;
-			overflow-y: auto;
-			padding: 4px 0;
+      min-height: 96px;
+      max-height: 308px;
+      overflow-y: auto;
+      padding: 4px 0;
+
       &[data-empty='true'] {
-				display: none;
-			}
+        display: none;
+      }
     }
+
     &-item {
       width: 100%;
       list-style: none;
@@ -47,6 +50,7 @@
       text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
+
       &:hover {
         background: var(--gray-100);
       }
@@ -55,14 +59,15 @@
 
   >input {
     flex: 1;
-    min-width: 100px;
+    display: inline-flex;
+    min-width: 0;
     height: 100%;
     line-height: 100%;
     outline: none;
     box-shadow: none;
     border: none;
-    padding: 0 var(--padding-3);
-    border-radius: 4px;
+    padding: 0 var(--padding-1) 0 var(--padding-3);
+    border-radius: var(--big-radius);
     cursor: pointer;
     caret-color: var(--blue-500);
     .g-disabled-bg();
@@ -82,7 +87,8 @@
     &.clear {
       cursor: pointer;
       width: 26px;
-      justify-content: center;
+      padding: 0 var(--padding-2) 0 0;
+      justify-content: end;
 
       &:hover {
         color: var(--blue-500);
@@ -104,6 +110,7 @@
 
     .m-search-ellipsis {
       z-index: 1;
+      line-height: 1;
       background: var(--gray-200);
     }
 
@@ -115,6 +122,10 @@
 
       >input {
         background: var(--gray-200);
+      }
+
+      .m-search-ellipsis {
+        background: var(--gray-200) !important;
       }
     }
 
@@ -148,17 +159,18 @@ input::-ms-input-placeholder {
 
 .zoom-in-top-enter-active,
 .zoom-in-top-leave-active {
-	opacity: 1;
-	transform: scaleY(1) !important;
-	transition: transform 0.2s, opacity 0.2s;
-	transform-origin: center top;
+  opacity: 1;
+  transform: scaleY(1) !important;
+  transition: transform 0.2s, opacity 0.2s;
+  transform-origin: center top;
 
-	&[placement^='top'] {
-		transform-origin: center bottom;
-	}
+  &[placement^='top'] {
+    transform-origin: center bottom;
+  }
 }
+
 .zoom-in-top-enter-from,
 .zoom-in-top-leave-active {
-	opacity: 0;
-	transform: scaleY(0) !important;
+  opacity: 0;
+  transform: scaleY(0) !important;
 }
