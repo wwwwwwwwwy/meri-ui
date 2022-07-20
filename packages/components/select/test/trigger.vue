@@ -14,8 +14,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import Select from '../src/Select'
-import Button from '../../button/src/Button'
+const selectValue = ref()
 
 const list = ref([
 	{
@@ -56,7 +55,6 @@ const list = ref([
 		name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
 	}
 ])
-const selectValue = ref()
 </script>
 
 <style lang="less" scoped>
