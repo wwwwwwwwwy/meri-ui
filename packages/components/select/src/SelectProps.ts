@@ -73,6 +73,12 @@ export const selectProps = {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 0
 	},
+
+	// 自定义下拉菜单可滚动区域的最大高度
+	maxScrollHeight: {
+		type: Number as PropType<number | undefined>,
+		default: undefined
+	},
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {
 		type: Number as PropType<number>,

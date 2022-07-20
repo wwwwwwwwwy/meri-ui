@@ -10,21 +10,18 @@ import { useZIndex } from '../../utils/z-index'
  */
 export type OptionsType = {
 	align?: Flow
+	level?: 'Left' | 'Right'
 	topOffset?: number
 	leftOffset?: number
 	padding?: number
 }
 
 export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) => {
-	const { align = undefined, topOffset = 0, leftOffset = 0, padding = 0 } = options
+	const { align = undefined, level = undefined, topOffset = 0, leftOffset = 0, padding = 0 } = options
 
 	const rect = reactive(useElementBounding(target, { reset: false, immediate: true }))
 
 	const windowsize = reactive(useWindowSize())
-
-	// onUpdated(() => {
-	// 	rect.update()
-	// })
 
 	const cssStyleVars = reactiveComputed(() => {
 		// 获取各种位置信息
@@ -39,8 +36,8 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 
 		// 判断当前弹窗的朝向
 		const vertical = centerY > screenHeight ? 'top' : 'bottom'
-		const level = centerX > screenWidth ? 'Left' : 'Right'
-		const flow = `${vertical}${level}`
+		const getLevel = level || (centerX > screenWidth ? 'Left' : 'Right')
+		const flow = `${vertical}${getLevel}`
 		const placement = align || flow
 
 		// 获取最新的z-index
@@ -57,25 +54,25 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 		switch (placement) {
 			case Flow.topLeft:
 				cssStyleVars.top = `${y - topOffset}px`
-				cssStyleVars.left = `${right - leftOffset}px`
-				cssStyleVars.transform = 'translate(-100%,-100%)'
-				cssStyleVars.paddingBottom = `${padding}px`
-				break
-			case Flow.topRight:
-				cssStyleVars.top = `${y - topOffset}px`
 				cssStyleVars.left = `${left + leftOffset}px`
 				cssStyleVars.transform = 'translate(0,-100%)'
 				cssStyleVars.paddingBottom = `${padding}px`
 				break
+			case Flow.topRight:
+				cssStyleVars.top = `${y - topOffset}px`
+				cssStyleVars.left = `${right - leftOffset}px`
+				cssStyleVars.transform = 'translate(-100%,-100%)'
+				cssStyleVars.paddingBottom = `${padding}px`
+				break
 			case Flow.bottomLeft:
 				cssStyleVars.top = `${height + y + topOffset}px`
-				cssStyleVars.left = `${right - leftOffset}px`
-				cssStyleVars.transform = 'translate(-100%,0)'
+				cssStyleVars.left = `${left + leftOffset}px`
 				cssStyleVars.paddingTop = `${padding}px`
 				break
 			case Flow.bottomRight:
 				cssStyleVars.top = `${height + y + topOffset}px`
-				cssStyleVars.left = `${left + leftOffset}px`
+				cssStyleVars.left = `${right - leftOffset}px`
+				cssStyleVars.transform = 'translate(-100%,0)'
 				cssStyleVars.paddingTop = `${padding}px`
 			default:
 				break
