@@ -1,10 +1,10 @@
 ---
 index: 0
-text: 上传图片 imageUpload
+text: 上传文件 fileUpload
 sidebarDepth: 2
 ---
 
-# 上传图片 imageUpload
+# 上传文件 fileUpload
 
 头像可以用来代表人物或对象， 支持三种类型：图标、图片和字符
 
@@ -33,7 +33,7 @@ sidebarDepth: 2
 
 | 名称    | 参数       | 说明                     |
 | :------ | :--------- | :----------------------- |
-| chang  | (e: Event) | 上传图片的回调 |
+|
 | changList  | (list: Array) | 已上传成功或者删除后的一个回调 |
 
 
