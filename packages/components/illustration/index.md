@@ -29,7 +29,7 @@ sidebarDepth: 2
 | 名称     | 类型    | 可选值                                   | 默认值  |  是否必填  |说明                                                       |
 | :------- | :------ | :---------------------------------------| :------ | :-------- |:-------------------------------------------------------|
 | size     | string  |      small / normal           | normal| 否  |插画大小 |
-| type     | string  |      noContent / noAccess / noMessage / networkDisconnected / noSearchResult / noData / pageLoadFailure /  success          |  — | 否  |标题 |
+| type     | string  |      noContent / noAccess / noMessage / networkDisconnected / noSearchResult / noData / pageLoadFailure /  success          |  — | 否  |插画类型 |
 | title     | string  |      —            |  — | 是  |标题 |
 | content     | string  |      —            |  — | 否  |通知栏正文内容 |
 

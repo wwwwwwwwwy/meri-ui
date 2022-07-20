@@ -1,12 +1,15 @@
 <template>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> gm
+=======
+>>>>>>> master
 	<div class="select">
 		<section>
 			<div>单选选择器</div>
-			<m-select v-model="selectValue" :options="list"> </m-select>
+			<m-select v-model="selectValue" :options="list" :maxScrollHeight="500"> </m-select>
 		</section>
 		<section>
 			<div>可搜索可清空</div>
@@ -18,6 +21,7 @@
 			</m-select>
 		</section>
 	</div>
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
   <m-select :options="options" :moduleValue="value"></m-select>
@@ -33,6 +37,11 @@
 
 <script lang="ts">
 >>>>>>> gm
+=======
+</template>
+
+<script lang="ts">
+>>>>>>> master
 import { defineComponent, ref } from 'vue'
 import Select from '../src/Select'
 
@@ -94,6 +103,7 @@ export default defineComponent({
 	}
 })
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import {defineComponent, ref, reactive} from "vue";
 
@@ -129,6 +139,8 @@ export default defineComponent({
 >>>>>>> master
 =======
 >>>>>>> gm
+=======
+>>>>>>> master
 </script>
 
 <style lang="less" scoped>

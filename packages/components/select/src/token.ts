@@ -1,4 +1,4 @@
-import { Item } from './../../utils/types'
+import { Item } from '../../utils/types'
 import type { InjectionKey, Ref } from 'vue'
 
 interface SelectGroupContext {
@@ -14,6 +14,7 @@ export interface SelectContext {
 	}
 	searchVal: string
 	getSelectIds: string | string[]
+	getSelectIdsArray: string[]
 	optionsArray: Item[]
 	getSearchOptions: ItemType[]
 	handleClickItem(event: MouseEvent, el: Item): void

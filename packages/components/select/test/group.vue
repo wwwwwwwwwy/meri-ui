@@ -2,7 +2,7 @@
 	<div class="select">
 		<section>
 			<div>带分组的单选</div>
-			<m-select v-model="selectValue" clearable>
+			<m-select v-model="selectValue" clearable searchable>
 				<m-option-group v-for="item in list" :key="item.id" :label="item.name">
 					<m-option v-for="el in item.children" :key="el.id" :value="el.id" :label="el.name"></m-option>
 				</m-option-group>
