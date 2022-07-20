@@ -11,7 +11,6 @@ const Tree = defineComponent({
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange"],
     setup(props, { slots, attrs, emit }) {
-        console.log(slots)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
@@ -170,9 +169,6 @@ const Tree = defineComponent({
             treeChangeField(source,'open',true)
         }
 
-
-        // 获取焦点事件
-        useEventListener(mTree.value, 'click', (evt) => { console.log(evt) })
 
         // 失去焦点事件
         useEventListener(mTree, 'blur', (e) => {

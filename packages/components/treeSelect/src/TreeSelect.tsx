@@ -127,7 +127,6 @@ const TreeSelect = defineComponent({
 			size
 		}
 		const {prefix,suffix,rowSuffix,panelHeader,panelFooter} = slots
-		console.log(prefix)
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
 		}

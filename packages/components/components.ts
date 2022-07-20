@@ -27,8 +27,12 @@ export * from './inputNumber'
 
 export * from './Steps'
 export * from './breadcrumb'
+export * from './notification'
+export * from './loading'
 export * from './illustration'
 export * from './dropdown'
 export * from './pagination'
 export * from './tags'
 export * from './anchor'
+
+export * from './search'
