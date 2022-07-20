@@ -1,18 +1,15 @@
 @import '../../../theme/tools.less';
 // 素有按钮的标签
+.m-select-wrap {
+	display: inline-block;
+}
 .m-select {
 	&-menu {
 		box-sizing: border-box;
-		// padding: 8px 0;
-		// width: 240px;
 		background-color: var(--gray-0);
 		box-shadow: var(--small-shadow);
 		border-radius: var(--big-radius);
 		user-select: none;
-		&[virtual='true'] {
-			max-height: 400px;
-		}
-
 		&-content {
 			min-height: 96px;
 			max-height: 308px;

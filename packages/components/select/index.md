@@ -33,41 +33,67 @@ sidebarDepth: 2
 <demo src="./test/virtual.vue" langue="vue"  title="开启虚拟列表" desc="通过virtual属性设置是否开启虚拟列表, 建议只有当数据量较大的时候开启虚拟列表,开启虚拟列表, 必须传入options属性">
 </demo>
 
+## 自定义触发器
+
+<demo src="./test/trigger.vue" langue="vue"  title="自定义触发器" desc="通过trigger插槽可以自定义整个触发器, 比如将触发器换成按钮">
+</demo>
+
 ## API
 
 ### Attributes
 
-| 名称 | 类型 | 可选值 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| modelValue/v-model | string/string[] | -- | ''/[] | 绑定值, 单选是字符串, 多选是字符串数组 |
-| options | Item[] | -- | [] | 下拉列表选项数组, item类型`{id:string,name:string,disabled:boolean}` |
-| disabled | boolean | -- | false | 禁用整个组件 |
-| prefix | string | -- | '' | 前置标签 |
-| clearable | boolean | -- | false | 是否可以清空 |
-| searchable | boolean | -- | false | 是否可以搜索 |
-| autoClearSearch | boolean | -- | true | 失去焦点后自动清空筛选 |
-| multiple | boolean | -- | false | 是否多选 |
-| multipleLimit | number | -- | 0 | 多选限制数量,0为不限制, |
-| hasConfirm | boolean | -- | false | 当多选时, 是否需要确认取消按钮 |
-| mode | string | 'multiple'&#124;'tags' | 'multiple' | 仅开启多选有效,显示模式为标签或者'已选择XX |
-| placeholder | string | -- | '请选择'&#124; '搜索或选择' | <br /> |
-| size | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium" | 设置触发器和下拉框的宽度 |
-| menuSize | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium" | 单独设置下拉框的宽度 |
-| maxTagCount | number | -- | 0 | 最多显示多少个 ,0表示不限制, tag 剩余的显示+n |
-| maxTagTextLength | number | <br /> | 0 | 最大显示的 tag 文本长度 |
-| placement | string | Flow | -- | 设定下拉框的弹出方向 |
-| virtual | boolean | -- | false | 是否开启虚拟列表 |
-| isShowEmpty | boolean | -- | undefined | 自定义显示空插槽 |
+| 名称               | 类型                 | 可选值                                               | 默认值                      | 说明                                                                  |
+| ------------------ | -------------------- | ---------------------------------------------------- | --------------------------- | --------------------------------------------------------------------- |
+| modelValue/v-model | string/string[]      | --                                                   | ''/[]                       | 绑定值, 单选是字符串, 多选是字符串数组                                |
+| options            | Item[]               | --                                                   | []                          | 下拉列表选项数组, item 类型`{id:string,name:string,disabled:boolean}` |
+| disabled           | boolean              | --                                                   | false                       | 禁用整个组件                                                          |
+| prefix             | string               | --                                                   | ''                          | 前置标签                                                              |
+| clearable          | boolean              | --                                                   | false                       | 是否可以清空                                                          |
+| searchable         | boolean              | --                                                   | false                       | 是否可以搜索                                                          |
+| autoClearSearch    | boolean              | --                                                   | true                        | 失去焦点后自动清空筛选                                                |
+| multiple           | boolean              | --                                                   | false                       | 是否多选                                                              |
+| multipleLimit      | number               | --                                                   | 0                           | 多选限制数量,0 为不限制,                                              |
+| hasConfirm         | boolean              | --                                                   | false                       | 当多选时, 是否需要确认取消按钮                                        |
+| mode               | string               | 'multiple'&#124;'tags'                               | 'multiple'                  | 仅开启多选有效,显示模式为标签或者'已选择 XX                           |
+| placeholder        | string               | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                                                |
+| size               | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium"                    | 设置触发器和下拉框的宽度                                              |
+| menuSize           | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium"                    | 单独设置下拉框的宽度                                                  |
+| maxScrollHeight    | number &#124;        | --                                                   | --                          | 设置下拉菜单可滚动区域的最大高度                                      |
+| maxTagCount        | number               | --                                                   | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
+| maxTagTextLength   | number               | <br />                                               | 0                           | 最大显示的 tag 文本长度                                               |
+| placement          | string               | Flow                                                 | --                          | 设定下拉框的弹出方向                                                  |
+| virtual            | boolean              | --                                                   | false                       | 是否开启虚拟列表                                                      |
+| isShowEmpty        | boolean              | --                                                   | undefined                   | 自定义显示空插槽                                                      |
 
 ### Events
 
-| 名称 | 回调参数 | 说明 |
-| --- | --- | --- |
-| change | (value: string&#124; string[]) | 绑定值变化时触发 |
-| search | (value: string) | 搜索输入框输入时触发 |
-| remove | (value: Item) | tag的移除事件, 返回被移除的Item对象 |
-| clear | -- | clear事件 |
-| blur | -- | blur事件 |
-| focus | -- | focus事件 |
-| confirm | value: string[] | 当有确认按钮时, 点击确认按钮事件 |
-| cancel | value: string[] | 当有确认取消时, 点击取消按钮事件 |
+| 名称    | 回调参数                       | 说明                                   |
+| ------- | ------------------------------ | -------------------------------------- |
+| change  | (value: string&#124; string[]) | 绑定值变化时触发                       |
+| search  | (value: string)                | 搜索输入框输入时触发                   |
+| remove  | (value: Item)                  | tag 的移除事件, 返回被移除的 Item 对象 |
+| clear   | --                             | clear 事件                             |
+| blur    | --                             | blur 事件                              |
+| focus   | --                             | focus 事件                             |
+| confirm | value: string[]                | 当有确认按钮时, 点击确认按钮事件       |
+| cancel  | value: string[]                | 当有确认取消时, 点击取消按钮事件       |
+
+### Slots
+
+| 插槽名      | 说明                                   |
+| ----------- | -------------------------------------- |
+| default     | 默认插槽可以自定义下拉面板             |
+| prefix      | 跟属性 prefix 同名插槽, 自定义前置标题 |
+| suffixIcon  | 自定义选择框后缀图标                   |
+| clearIcon   | 自定义的多选框清除图标                 |
+| trigger     | 自定义触发器                           |
+| empty       | 当下拉列表为空时显示的内容             |
+| panelHeader | 下拉框的 header                        |
+| panelFooter | 下拉框的 footer                        |
+
+### Function
+
+| 方法名 | 说明                                   | 参数 |
+| ------ | -------------------------------------- | ---- |
+| focus  | 使选择器的输入框获取焦点, 并打开下拉框 | -    |
+| blur   | 使选择器的输入框失去焦点, 并隐藏下拉框 | -    |

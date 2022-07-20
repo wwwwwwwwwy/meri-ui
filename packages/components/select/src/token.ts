@@ -14,6 +14,7 @@ export interface SelectContext {
 	}
 	searchVal: string
 	getSelectIds: string | string[]
+	getSelectIdsArray: string[]
 	optionsArray: Item[]
 	getSearchOptions: ItemType[]
 	handleClickItem(event: MouseEvent, el: Item): void

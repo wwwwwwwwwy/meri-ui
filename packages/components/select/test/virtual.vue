@@ -2,7 +2,7 @@
 	<div class="select">
 		<section>
 			<div>开启虚拟列表的选择器</div>
-			<m-select v-model="selectValue" :options="list" multiple clearable searchable virtual> </m-select>
+			<m-select v-model="selectValue" :options="list" clearable searchable virtual> </m-select>
 		</section>
 	</div>
 </template>
@@ -13,7 +13,8 @@ import Select from '../src/Select'
 
 export default defineComponent({
 	setup() {
-		const list = ref(Array.from(Array(99999).keys()))
+		const array = Array.from(Array(99999).keys()).map((el: number) => ({ id: el.toString(), name: el.toString() }))
+		const list = ref(array)
 
 		const selectValue = ref()
 

@@ -59,8 +59,10 @@ const Select = defineComponent({
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
 				refTrigger.value.focus()
-				scrollToChecked()
 				emit('focus')
+				setTimeout(() => {
+					scrollToChecked()
+				}, 0)
 			} else {
 				refTrigger.value.blur()
 				handleCancel()
@@ -87,17 +89,7 @@ const Select = defineComponent({
 		}
 
 		const optionsArray = computed(() => {
-			return props.options.length
-				? props.options.map(el => {
-						if (typeof el === 'string' || typeof el === 'number') {
-							return {
-								id: el,
-								name: el
-							}
-						}
-						return el
-				  })
-				: cachedOptions.value
+			return props.options.length ? props.options : cachedOptions.value
 		})
 
 		const searchVal = ref<string>('')
@@ -138,8 +130,12 @@ const Select = defineComponent({
 			return props.multiple ? names : names[0] || ''
 		})
 
+		const getSelectIdsArray = computed(() => {
+			return selectItems.value.map(el => el.id)
+		})
+
 		const getSelectIds = computed(() => {
-			return props.multiple || props.isTree ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
+			return props.multiple || props.isTree ? getSelectIdsArray.value : getSelectIdsArray.value.at(0) || ''
 		})
 
 		const countSize = (size: string | number): number => {
@@ -169,6 +165,15 @@ const Select = defineComponent({
 			return props.menuSize === 'auto'
 				? { minWidth: `${getMenuSize.value}px` }
 				: { width: `${getMenuSize.value}px` }
+		})
+
+		const getScrollSizeProp = computed(() => {
+			return props.maxScrollHeight ? { maxHeight: `${props.maxScrollHeight}px` } : {}
+		})
+
+		const getVirtualProp = computed(() => {
+			if (getIsEmpty.value) return { height: '0px' }
+			return { height: `${props.maxScrollHeight || 308}px` }
 		})
 
 		watchEffect(() => {
@@ -230,7 +235,7 @@ const Select = defineComponent({
 				emit('change', getSelectIds.value)
 				return
 			}
-			if (Array.isArray(getSelectIds.value) && !getSelectIds.value.includes(el.id)) {
+			if (!getSelectIdsArray.value.includes(el.id)) {
 				if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
 				selectItems.value.push(el)
 			} else {
@@ -268,7 +273,7 @@ const Select = defineComponent({
 			{ ignore: [refPopup] }
 		)
 
-		const { windowStyle } = usePopupStyle(target, { topOffset: 10, align: props.placement })
+		const { windowStyle } = usePopupStyle(target, { topOffset: 10, align: props.placement, level: 'Left' })
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
@@ -276,16 +281,7 @@ const Select = defineComponent({
 		})
 
 		const scrollToChecked = () => {
-			const filterOptions = optionsArray.value
-				.map((item, index) => ({ ...item, index }))
-				.filter(el => {
-					if (typeof getSelectIds.value === 'string') {
-						return el.id === getSelectIds.value
-					}
-					return getSelectIds.value.includes(el.id)
-				})
-			const index = filterOptions.at(0)?.index || 0
-
+			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
 				if (props.virtual) {
 					// console.log('index', index)
@@ -303,6 +299,7 @@ const Select = defineComponent({
 			reactive({
 				props,
 				searchVal,
+				getSelectIdsArray,
 				getSelectIds,
 				getSelectNames,
 				optionsArray,
@@ -341,7 +338,11 @@ const Select = defineComponent({
 			}
 
 			// 输入框
-			const input = (
+			const input = slots.trigger ? (
+				<section ref="trigger" onClick={handleClickTrigger}>
+					{slots.trigger?.({ list: cacheSelectItems.value })}
+				</section>
+			) : (
 				<SelectHeader
 					ref="trigger"
 					v-model={cacheSelectItems.value}
@@ -352,12 +353,11 @@ const Select = defineComponent({
 
 			// 下拉弹窗
 			const option = props.virtual ? (
-				<div {...containerProps} style={{ height: getIsEmpty.value ? '0px' : '300px' }}>
+				<div {...containerProps} style={getVirtualProp.value}>
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
 								<Option
-									ref={refsOptions.value.set}
 									notRequiredFilter
 									key={item.index}
 									value={item.data.id}
@@ -370,7 +370,12 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+				<section
+					ref="content"
+					class="m-select-menu-content"
+					style={getScrollSizeProp.value}
+					isEmpty={getIsEmpty.value}
+				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							ref={refsOptions.value.set}
@@ -417,7 +422,12 @@ const Select = defineComponent({
 								>
 									{slots.panelHeader?.()}
 									{slots.default ? (
-										<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+										<section
+											ref="content"
+											class="m-select-menu-content"
+											style={getScrollSizeProp.value}
+											isEmpty={getIsEmpty.value}
+										>
 											{slots.default?.()}
 										</section>
 									) : (
@@ -436,8 +446,8 @@ const Select = defineComponent({
 
 			// 弹窗的内容
 			return (
-				<div ref="target">
-					{slots.trigger?.() || input}
+				<div ref="target" class="m-select-wrap">
+					{input}
 					{window}
 				</div>
 			)
