@@ -1,14 +1,13 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: 高铭 gaoming@ccl-bj.com
- * @LastEditTime: 2022-07-18 01:21:22
+ * @LastEditors: gaoming
+ * @LastEditTime: 2022-07-18 11:07:17
 -->
 <template>
     <m-tree
       :data="data"
       ref="tree"
-			lastStage
     >
 
     </m-tree>
@@ -18,15 +17,15 @@
 import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
 export default defineComponent({
 	setup() {
-		const data:any = ref([])
+		const data:Ref<TreeNode[]> = ref([])
 		data.value = [
 			{
-				id: 220000200903081730,
+				id: "220000200903081730",
 				name: '武洋',
 				disabled: false,
 				children: [
 					{
-						id: 360000201803240300,
+						id: "360000201803240300",
 						name: '阎秀兰',
 						disabled: false,
 						children: []
@@ -34,12 +33,12 @@ export default defineComponent({
 				]
 			},
 			{
-				id: 360000199002174140,
+				id: "360000199002174140",
 				name: '吕磊',
 				disabled: false,
 				children: [
 					{
-						id: 620000200612047400,
+						id: "620000200612047400",
 						name: '韩静',
 						disabled: false,
 						children: []
@@ -47,24 +46,24 @@ export default defineComponent({
 				]
 			},
 			{
-				id: 230000201203243900,
+				id: "230000201203243900",
 				name: '秦涛',
 				disabled: false,
 				children: [
 					{
-						id: 510000197804013440,
+						id: "510000197804013440",
 						name: '许磊',
 						disabled: false,
 						children: []
 					},
 					{
-						id: 340000197007195460,
+						id: "340000197007195460",
 						name: '邵磊',
 						disabled: false,
 						children: []
 					},
 					{
-						id: 150000201404113820,
+						id: "150000201404113820",
 						name: '韩敏',
 						disabled: false,
 						children: []

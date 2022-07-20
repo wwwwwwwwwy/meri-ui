@@ -13,7 +13,7 @@ import {
 	reactive,
 	Fragment
 } from 'vue'
-import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList } from '@vueuse/core'
+import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList,useElementVisibility } from '@vueuse/core'
 import { Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
@@ -52,7 +52,6 @@ const Select = defineComponent({
 		const refPopupContent = templateRef<HTMLElement>('content', null)
 
 		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
-
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
 
@@ -411,9 +410,8 @@ const Select = defineComponent({
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
 						{selfOpen.value || props.isTree ? (
-							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }}>
+							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }} v-show={selfOpen.value || !props.isTree}>
 								<div
-									v-show={selfOpen.value || !props.isTree}
 									ref="popup"
 									class="m-select-menu"
 									placement={windowStyle.placement}

@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 11:38:18
+ * @LastEditors: gaoming
+ * @LastEditTime: 2022-07-19 18:37:22
  */
 export * from './avatar'
 export * from './button'
@@ -28,6 +28,8 @@ export * from './inputNumber'
 
 export * from './Steps'
 export * from './breadcrumb'
+export * from './notification'
+export * from './loading'
 export * from './illustration'
 export * from './dropdown'
 export * from './pagination'

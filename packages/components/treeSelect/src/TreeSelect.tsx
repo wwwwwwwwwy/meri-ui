@@ -1,15 +1,4 @@
-import {
-	defineComponent,
-	h,
-	ref,
-	Ref,
-	computed,
-    watch,
-    watchEffect,
-		onUnmounted,
-		onMounted,
-		nextTick
-} from 'vue'
+import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick } from 'vue'
 import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
 import '../styles/index.less'
@@ -22,30 +11,33 @@ const TreeSelect = defineComponent({
 	props: treeSelectProps,
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode'],
 	setup(props, { slots, attrs, emit, expose }) {
+
 		const tree = ref<InstanceType<typeof Tree>>()
+		const select = ref<InstanceType<typeof Select>>()
 		const source: Array<TreeNode> = _.clone(props.data)
 		const classNames = ref(new Set(['m-tree-select']))
 		//节点props字段处理
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
 
-		const selected:Ref<selectIds[]> = ref([])
 
 		//将树数据转成一维数组给select组件回显使用
 		const options = computed(() => {
-			return flatten(source,null)
+			return flatten(source, null)
 		})
 
+		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size} = props
+
 		//树扁平化
-		const flatten = (list: Array<TreeNode>,parent:TreeNode | null) => {
+		const flatten = (list: Array<TreeNode>, parent: TreeNode | null) => {
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
-					node.parent = parent
-					node.showName = searchLabel(node)
+				node.parent = parent
+				node.showName =props.showParentName?searchLabel(node):node[nodeLabel]
 				arr.push(node)
 				if (node[nodeChildren] && node[nodeChildren].length) {
-					arr = [...arr, ...flatten(node[nodeChildren],node)]
+					arr = [...arr, ...flatten(node[nodeChildren], node)]
 				}
 			})
 			return arr
@@ -63,47 +55,112 @@ const TreeSelect = defineComponent({
 			return list.join('/')
 		}
 
+		//下拉面板最大高度
+		const maxScrollHeight = 480
+
 		const search = ref('')
-		const selectOpen = ()=>{
-			tree.value!.scrollToSelected()
-		}
-		watch(()=>props.modelValue,(newVal)=>{
-			selected.value = newVal
-		},{immediate:true})
-		watchEffect(()=>{
-			if(!props.hasConfirm){
-				emit('update:modelValue',selected.value)
-			}
-		})
-		const updateData=()=>{
-			nextTick(()=>{
-				emit('update:modelValue',selected.value)
+		const selectOpen = () => {
+			nextTick(() => {
+				tree.value!.scrollToSelected()
 			})
 		}
+		const selectData: Ref<selectIds[]> = ref([])
+		const treeData: Ref<selectIds[]> = ref([])
+
+		const updateData = () => {
+			selectData.value = treeData.value
+			emit('update:modelValue', selectData.value)
+		}
+		const cancel = () => {
+			treeData.value = selectData.value
+		}
+		watch(
+			() => props.modelValue,
+			newVal => {
+				if (!isEqual(newVal, selectData.value)) {
+					selectData.value = newVal
+				}
+			},
+			{ immediate: true }
+		)
+
+		watch(
+			selectData,
+			() => {
+				treeData.value = selectData.value
+				nextTick(() => {
+					updateData()
+				})
+			},
+			{ immediate: true }
+		)
+		watch(
+			treeData,
+			() => {
+				if (!hasConfirm) {
+					updateData()
+				}
+			},
+			{ immediate: true }
+		)
+		const treeChange = (ids: selectIds[], node: TreeNode) => {
+			if (!props.multiple && node) {
+				nextTick(() => {})
+			}
+		}
+		const selectOptions = {
+			disabled,
+			multiple,
+			mode,
+			searchable,
+			hasConfirm,
+			clearable,
+			onConfirm: updateData,
+			onCancel: cancel,
+			onFocus: selectOpen,
+			onSearch: (word: string) => (search.value = word),
+			menuSize,
+			maxScrollHeight,
+			maxTagCount,
+			placeholder,
+			autoClearSearch,
+			size
+		}
+		const {prefix,suffix,rowSuffix,panelHeader,panelFooter} = slots
+		const checkAll = (status?: boolean) => {
+			tree.value?.checkAll(status)
+		}
 		const renderFn = () => {
+			
 			return (
 				<div class={Array.from(classNames.value)}>
 					<Select
+						ref="select"
 						options={options.value as Item[]}
-						v-model={selected.value}
-						multiple={props.multiple}
-						mode="tags"
-						onSearch={word => (search.value = word)}
-						searchable
-            hasConfirm={props.hasConfirm}
-						onFocus={selectOpen}
-						onConfirm={updateData}
-						onRemove={updateData}
-						onClear={updateData}
+						v-model={selectData.value}
+						isTree
+						{...selectOptions}
 					>
-						<Tree ref="tree" {...props} v-model={selected.value} filterNodeMethod={search.value}/>
+						{panelHeader && panelHeader()}
+						<Tree
+							ref="tree"
+							{...props}
+							v-model={treeData.value}
+							filterNodeMethod={search.value}
+							onChange={treeChange}
+							v-slots={slots}
+						>
+						</Tree>
+						{panelFooter && panelFooter()}
 					</Select>
 				</div>
 			)
 		}
 		return {
 			renderFn,
-			tree
+			tree,
+			select,
+			checkAll
 		}
 	},
 	render() {

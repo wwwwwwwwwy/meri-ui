@@ -7,26 +7,14 @@
 	</div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
-import Select from '../src/Select'
+<script setup lang="ts">
+import { ref } from 'vue'
 
-export default defineComponent({
-	setup() {
-		const array = Array.from(Array(99999).keys()).map((el: number) => ({ id: el.toString(), name: el.toString() }))
-		const list = ref(array)
+const array = Array.from(Array(99999).keys()).map((el: number) => ({ id: el.toString(), name: el.toString() }))
 
-		const selectValue = ref()
+const list = ref(array)
 
-		const select = ref<InstanceType<typeof Select>>()
-
-		return {
-			list,
-			selectValue,
-			select
-		}
-	}
-})
+const selectValue = ref()
 </script>
 
 <style lang="less" scoped>
