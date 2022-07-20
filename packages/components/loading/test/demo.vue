@@ -1,6 +1,7 @@
 <template>
   <m-button v-loading:options.fullscreen="load" @click="loadFun">指令方式</m-button>
-  <m-button @click="createLoading">服务方式</m-button>
+  <m-button @click="createLoading(true)">服务方式</m-button>
+  <m-button @click="createLoading(false)">进度条</m-button>
 </template>
 
 
@@ -13,15 +14,25 @@ export default defineComponent({
 
     const load = ref(false)
 
-    function createLoading() {
+    function createLoading(b: boolean) {
       const l = loading.service({
         fullscreen: true,
+        progressBar: !b,
+        reload: () => {
+          l.reload();
+
+          setTimeout(() => {
+            l.destroy();
+          }, 5000)
+        }
       })
 
-      setTimeout(() => {
-        // l.destroy();
-      }, 3000)
+      if (b) {
+        setTimeout(() => {
+          l.destroy();
 
+        }, 3000)
+      }
     }
 
 
@@ -29,7 +40,7 @@ export default defineComponent({
       load.value = true;
 
       setTimeout(() => {
-        // load.value = false;
+        load.value = false;
       }, 3000)
 
     }

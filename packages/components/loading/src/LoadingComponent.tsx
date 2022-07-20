@@ -4,9 +4,10 @@
  * @date: 2022/7/4
  * @fileName: Loading
  */
-import {defineComponent, h, ref} from 'vue';
+import {defineComponent, h, PropType, ref, watch} from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import plane from "../image/plane.gif";
+import ball from "../image/ball.gif";
 import illustration from '../../illustration'
 import button from "../../button";
 
@@ -22,7 +23,16 @@ const loadingProps = {
     },
     reload: {
         type: Function
+    },
+    icon: {
+        type: String as PropType<"plane" | "ball">,
+        default: "plane",
     }
+};
+
+const iconMap = {
+    plane: plane,
+    ball: ball,
 };
 
 
@@ -38,6 +48,10 @@ export default defineComponent({
 
         // 1 加载  0 加载失败
         const state = ref(1);
+
+        watch(() => state.value, (cb) => {
+            if (cb === 0) setProgress(0);
+        })
 
         // 样式
         const style = ref({
@@ -71,7 +85,7 @@ export default defineComponent({
 
             // 加载中的node
             const loadNode = (
-                <img class="m-loading-plane" src={plane} alt="加载中"/>
+                <img class="m-loading-icon" src={iconMap[props.icon]} alt="加载中"/>
             );
 
             // 加载失败时的提示

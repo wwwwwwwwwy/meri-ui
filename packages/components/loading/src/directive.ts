@@ -1,8 +1,8 @@
 import {App, DirectiveBinding, VNode} from "vue";
-import createLoadingComponent from "./service";
+import createLoadingComponent, {LoadingReturn} from "./service";
 
 const elementLoading = {
-    instance: null as any,
+    instance: <LoadingReturn>{},
     options: {},
 };
 
@@ -18,18 +18,17 @@ export default {
             elementLoading.instance = createLoadingComponent(elementLoading.options, true);
         }
     },
-    updated(el: Element, binding: DirectiveBinding) {
-        console.log(binding);
+    async updated(el: Element, binding: DirectiveBinding) {
 
         if (binding.value && !binding.oldValue) {
             elementLoading.instance = createLoadingComponent(elementLoading.options, true);
         }
 
         if (!binding.value && binding.oldValue) {
-            elementLoading?.instance?.destroy();
+            await elementLoading?.instance?.destroy();
         }
     },
     unmounted() {
-        if (elementLoading) elementLoading.instance?.destroy();
+        // if (elementLoading) elementLoading.instance?.destroy();
     }
 }

@@ -15,29 +15,29 @@ export interface LoadingOptions {
     fullscreen?: boolean;
     background?: string;
     customClass?: string;
-    content?: string | VNodeChild;
-    error?: string | VNodeChild;
     progressBar?: boolean;
     duration?: number;
     lock?: boolean;
     reload?: () => void;
+    icon?: string,
 }
 
-export interface LoadingReturn {
-    destroy?: () => void,
-    vm?: App
+export type LoadingReturn = {
+    destroy: () => void,
+    reload: () => void,
+    vm: App
 }
 
 //创建Loading实例
-export function createLoadingComponent(options?: LoadingOptions, isDirective?: boolean): any {
+export function createLoadingComponent(options?: LoadingOptions, isDirective?: boolean): LoadingReturn {
 
     if (!isClient) return undefined as any;
 
     //创建Loading实例
-    const parent = isElement(options?.target) ? options?.target : document.querySelector<any>(options?.target || "body");
+    const target = isElement(options?.target) ? options?.target : document.querySelector<any>(options?.target || "body");
 
-    if (!parent) {
-        return console.error("挂在对象不能为空");
+    if (!target) {
+        throw new Error('挂在对象不能为空') as any;
     }
 
     // 加载超时定时器
@@ -64,7 +64,7 @@ export function createLoadingComponent(options?: LoadingOptions, isDirective?: b
             if (duration === time) {
                 clearInterval(durationInterval);
                 loadingInstance?.setState(0);
-                progress = 0;
+                time = 0;
             }
         }, 1000);
     }
@@ -81,7 +81,9 @@ export function createLoadingComponent(options?: LoadingOptions, isDirective?: b
                 }
 
                 if (progress === 100) {
-                    removeClass(options, parent as any);
+                    removeClass(options, target as any);
+                    progress = 0;
+                    loadingInstance?.setProgress(0);
                     vm.unmount();
                 }
             }, seed);
@@ -99,25 +101,35 @@ export function createLoadingComponent(options?: LoadingOptions, isDirective?: b
             return;
         }
 
-        removeClass(options, parent as any);
+        removeClass(options, target as any);
         vm.unmount();
     }
+
+    // 重新加载
+    function reload() {
+        loadingInstance?.setState(1);
+        progress = 0;
+        if (!isDirective && options?.progressBar) useDurationInterval();
+        if (options?.progressBar) useProgressInterval();
+    }
+
 
     // vm
     const vm: App = createApp(Loading, options as any);
 
     const loadingInstance: any = vm.mount(document.createElement('div'));
 
-    parent?.append(loadingInstance.$el);
+    target?.append(loadingInstance.$el);
 
-    addClass(options, parent as any);
+    addClass(options, target as any);
 
-    if (!isDirective) useDurationInterval();
+    if (!isDirective && options?.progressBar) useDurationInterval();
 
     if (options?.progressBar) useProgressInterval();
 
     return {
         destroy,
+        reload,
         vm
     }
 }
@@ -125,10 +137,10 @@ export function createLoadingComponent(options?: LoadingOptions, isDirective?: b
 /**
  * @Description: 添加class
  * @param options
- * @param parent
+ * @param target
  */
-function addClass(options: LoadingOptions = {}, parent: HTMLElement) {
-    parent.classList.add('m-loading-parent--relative');
+function addClass(options: LoadingOptions = {}, target: HTMLElement) {
+    target.classList.add('m-loading-parent--relative');
 
 
     if (options?.fullscreen || options?.lock) {
@@ -140,17 +152,20 @@ function addClass(options: LoadingOptions = {}, parent: HTMLElement) {
 /**
  * @Description: 清除class
  * @param options
- * @param parent
+ * @param target
  */
-function removeClass(options: LoadingOptions = {}, parent: HTMLElement) {
-    parent.classList.remove('m-loading-parent--relative');
+function removeClass(options: LoadingOptions = {}, target: HTMLElement) {
+    target.classList.remove('m-loading-parent--relative');
 
     if (options?.fullscreen || options?.lock) {
         document.body.classList.remove('m-loading-parent--hidden');
     }
 }
 
-export default createLoadingComponent;
+export default function loading(options?: LoadingOptions, isDirective?: boolean): LoadingReturn {
+    return createLoadingComponent(options, false);
+};
+
 
 
 
