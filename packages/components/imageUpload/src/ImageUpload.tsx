@@ -8,13 +8,14 @@
 import { templateRef, useEventListener } from '@vueuse/core';
 import { defineComponent, h, ref, reactive, computed, toRef, } from 'vue';
 import axios from 'axios';
-import { IconMeriComponentCancel, IconMeriActionDownload, IconMeriActionAdd, IconMeriActionMinus } from 'meri-icon'
+import { IconMeriComponentCancel, IconMeriActionScan, IconMeriActionAdd, IconMeriActionMinus } from 'meri-icon'
 import "meri-icon/lib/style.css"
 // import { BannerType } from "./ImageUploadProps"
 import imageUploadProps from "./ImageUploadProps"
 import AddIcon from "./icon/addIcon";
 import ImgError from './icon/imgError';
-import CloseIcon from './icon/closeIcon'
+import CloseIcon from './icon/closeIcon';
+import BtnIcon from './icon/btnIcon';
 import { cloneDeep } from 'lodash'
 const iconRenderMap = {
     add: () => <AddIcon />,
@@ -37,7 +38,7 @@ const ImageUpload = defineComponent({
         let num = -1;
         const disableUpload = ref(true)
         const modalStatus = ref(true)
-
+        const valueinput=ref(null)
         const itemSelect: any = reactive({ scale: 1, src: '', index: null });
         const imageUploadProp: any = reactive({})
         return () => {
@@ -56,7 +57,7 @@ const ImageUpload = defineComponent({
                         imgList.push({ status: 'process', src: ``, index: indexs, width: '0', scale: 0 })
                         uploadImgProcess(formData, indexs)
                     }
-
+                    valueinput.value=null
                 }
 
             }
@@ -165,7 +166,11 @@ const ImageUpload = defineComponent({
             const scaleChange = (str: string) => {
                 if (str == 'reduce') {
                     itemSelect.scale > 0.4 && (itemSelect.scale -= 0.1)
-                } else {
+                } 
+                else if(str=='orgin'){
+                    itemSelect.scale=1
+                }
+                else {
                     itemSelect.scale < 2 && (itemSelect.scale += 0.1)
                 }
             }
@@ -240,7 +245,7 @@ const ImageUpload = defineComponent({
                 <div class={classNames}>
                     <div class={contentNames}>
                         <div>{iconRenderMap.add()}</div>
-                        <input type="file" ref="input"  {...imageUploadProp} class="m-imageUpload-input" onChange={uploadChange} />
+                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class="m-imageUpload-input" onChange={uploadChange} />
                         <span class="m-label">添加图片</span> <span class="m-number">{imgList.length}/{limit}</span>
                     </div>
                     {imgList.length ? imgList.map(item => <div class='m-img-list'>
@@ -254,11 +259,13 @@ const ImageUpload = defineComponent({
                             <IconMeriComponentCancel size={36} color='#606468' />
                         </div>
                         <div class={['m-turn-left-btn', 'm-turn-btn']} onClick={() => imgTurn('left')}>
+                        <BtnIcon/>
                         </div>
                         <div class={['m-turn-right-btn', 'm-turn-btn']} onClick={() => imgTurn('right')}>
+                          <BtnIcon/>
                         </div>
                         <footer class='m-footer-oprate-box'>
-                            <IconMeriActionDownload size={12} />
+                            <IconMeriActionScan size={12} onClick={() => scaleChange('orgin')} />
                             <span class='m-spline-mark'></span>
                             <IconMeriActionMinus size={12} onClick={() => scaleChange('reduce')} />
                             <span class='m-spline-mark'></span>
