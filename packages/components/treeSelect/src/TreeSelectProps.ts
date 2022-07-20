@@ -110,7 +110,7 @@ const treeSelectProps = {
     },
     mode:{
         type: String as PropType<'multiple' | 'tags'>,
-		default: 'multiple'
+		default: 'tags'
     },
     disabled:{
         type:Boolean as PropType<boolean>,
@@ -121,6 +121,21 @@ const treeSelectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+    //最大标签数 0为不限制有多少显示多少
+    maxTagCount:{
+        type:Number as PropType<number>,
+        default:0
+    },
+    // 确认后自动清除搜索结果
+	autoClearSearch: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+    //占位提示语
+    placeholder:{
+        type: String as PropType<string>,
+		default: '请选择'
+    }
 
 } as const;
 

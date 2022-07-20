@@ -392,6 +392,20 @@ const Tree = defineComponent({
 
         }
 
+        //全选操作
+        const checkAll=(status?:boolean)=>{
+            if(!props.multiple)return
+            if(status!==undefined){
+                treeChangeField(source,'checked',status?'checked':'uncheck')
+            }else{
+                if(nodeList.some(node=>node.checked==='uncheck' && !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage))){
+                    treeChangeField(source,'checked','checked')
+                }else{
+                    treeChangeField(source,'checked','uncheck')
+                }
+            }
+        }
+
         const renderFn = () => {
 
             //icon 展开图标
@@ -633,8 +647,8 @@ const Tree = defineComponent({
         }
         return {
             renderFn,
-            scrollToSelected
-
+            scrollToSelected,
+            checkAll
         }
     },
     render(){

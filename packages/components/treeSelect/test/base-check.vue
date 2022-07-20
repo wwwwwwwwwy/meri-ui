@@ -3,8 +3,8 @@
     :data="data"
     v-model="selected"
 		multiple
+		ref="treeSelect"
   >
-
   </m-tree-select>
 </template>
 
@@ -12,6 +12,7 @@
 <script lang="ts">
 import { defineComponent, ref,watch,Ref } from "vue";
 import {TreeNode} from '../../tree/src/TreeProps'
+import TreeSelect from '../src/TreeSelect'
 export default defineComponent({
   setup() {
     const data:Ref<TreeNode[]> = ref([])
@@ -72,7 +73,12 @@ export default defineComponent({
     watch(selected,()=>{
       console.log(selected.value)
     })
-    return { data,selected };
+
+		const treeSelect = ref<InstanceType<typeof TreeSelect>>()
+		const checkAll = (status?:boolean) =>{
+			treeSelect.value!.checkAll(status)
+		}
+    return { data,selected,checkAll,treeSelect };
   },
 });
 </script>
