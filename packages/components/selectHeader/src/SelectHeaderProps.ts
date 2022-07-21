@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 import { Disabled, Item } from '../../utils/types'
-import type { ItemType } from './token'
+import type { ItemType } from '../../select/src/token'
 
 // 下拉框的属性
 export const selectHeaderProps = {
