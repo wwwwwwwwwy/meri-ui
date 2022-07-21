@@ -15,11 +15,11 @@ export default defineComponent({
     };
     const classes = computed(() => {
       const leftorright =
-        props.type === 0 ? "cc-zuoshuangjiantou" : "cc-youshuangjiantou";
+        props.type === 0 ? "m-zuo IconOpen" : "m-you IconOpen";
       return [
         "ri-more-fill",
-        "iconfont",
-        isHover.value ? leftorright : "cc-elipsis",
+        "m-icon",
+        isHover.value ? leftorright : "IconMore",
       ];
     });
     return {

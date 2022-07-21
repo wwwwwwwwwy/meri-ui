@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 20:11:53
+ * @LastEditTime: 2022-07-21 11:51:48
  */
 import { computed, defineComponent,h } from "vue";
 export default defineComponent({
@@ -27,7 +27,7 @@ export default defineComponent({
         {props.text ? (
           <span class="page-text">{props.text}</span>
         ) : (
-          <i class="page-icon iconfont cc-arrow-left-filling"></i>
+          <i class="page-icon m-icon IconUp m-you"></i>
         )}
       </li>
     );
