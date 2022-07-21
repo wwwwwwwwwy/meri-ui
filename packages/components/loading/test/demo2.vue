@@ -1,32 +1,48 @@
 <template>
-  <!--  <m-button v-loading:options.fullscreen="load" @click="loadFun">指令方式</m-button>-->
-  <!--  <m-button @click="createLoading">服务方式</m-button>-->
-
-  <div style="display:flex;width: 100%;justify-content: space-between">
-    <div class="test1" style="width: 38%;height: 300px;border: 1px solid #999"></div>
-    <div class="test2" style="width: 38%;height: 300px;border: 1px solid #999"></div>
+  <div class="test">
+    <div class="test1"></div>
+    <div v-loading="show" element-loading-lottiename="ball" class="test2"></div>
   </div>
 </template>
 
 
 <script lang="ts">
-import {defineComponent, nextTick, ref} from "vue";
+import {defineComponent, nextTick, ref, render} from "vue";
 import loading from "../index";
 
 export default defineComponent({
   setup() {
-    nextTick(() => {
-      loading.service({
-        target: ".test1",
-      })
-      loading.service({
-        target: ".test2",
-        icon: "ball",
-        reload: () => {
-          window.location.reload();
-        },
-      })
+
+    const show = ref(true);
+
+    loading.service({
+      target: ".test1",
+      fullscreen: false,
+      duration: 50,
     })
+    return {
+      show
+    }
+
   },
 });
 </script>
+
+
+<style lang="less" scoped>
+
+.test {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  div {
+    width: 48%;
+    height: 300px;
+    border: 1px solid #999;
+    margin: 10px;
+  }
+}
+
+</style>

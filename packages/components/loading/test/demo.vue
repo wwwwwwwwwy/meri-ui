@@ -1,54 +1,44 @@
 <template>
-  <m-button v-loading:options.fullscreen="load" @click="loadFun">指令方式</m-button>
-  <m-button @click="createLoading(true)">服务方式</m-button>
-  <m-button @click="createLoading(false)">进度条</m-button>
+  <m-button @click="bar(true)">有进度条</m-button>
+  <m-button @click="bar(false)">无进度条</m-button>
+  <m-button @click="fail()">加载失败</m-button>
+
 </template>
 
 
 <script lang="ts">
-import {defineComponent, ref} from "vue";
+import {defineComponent, inject, ref} from "vue";
 import loading from "../index";
 
 export default defineComponent({
   setup() {
-
-    const load = ref(false)
-
-    function createLoading(b: boolean) {
+    function bar(b: boolean) {
       const l = loading.service({
-        fullscreen: true,
-        progressBar: !b,
-        reload: () => {
+        progressBar: b,
+      })
+
+      setTimeout(() => {
+        l.destroy();
+      }, 1000)
+    }
+
+    function fail() {
+      const l = loading.service({
+        background: "rgba(255, 255, 255, 0.8)",
+        duration: 3,
+        loadButton: () => {
           l.reload();
 
           setTimeout(() => {
             l.destroy();
-          }, 5000)
+          }, 2000)
         }
       })
-
-      if (b) {
-        setTimeout(() => {
-          l.destroy();
-
-        }, 3000)
-      }
-    }
-
-
-    function loadFun() {
-      load.value = true;
-
-      setTimeout(() => {
-        load.value = false;
-      }, 3000)
-
     }
 
     return {
-      createLoading,
-      loadFun,
-      load
+      bar,
+      fail
     }
 
   },
