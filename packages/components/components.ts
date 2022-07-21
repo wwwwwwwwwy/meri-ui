@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: gaoming
- * @LastEditTime: 2022-07-19 18:37:22
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-07-21 10:34:02
  */
 export * from './avatar'
 export * from './button'
@@ -10,6 +10,7 @@ export * from './banner'
 export * from './checkbox'
 export * from './icon'
 export * from './imageUpload'
+export * from './fileUpload'
 export * from './message'
 export * from './radio'
 export * from './select'
@@ -34,5 +35,6 @@ export * from './dropdown'
 export * from './pagination'
 export * from './tags'
 export * from './anchor'
+export * from './guide'
 
 export * from './search'

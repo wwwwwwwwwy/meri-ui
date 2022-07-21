@@ -1,5 +1,5 @@
-import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition, onMounted, nextTick } from 'vue';
-import { templateRef, onClickOutside } from '@vueuse/core'
+import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition, onMounted, nextTick, Ref } from 'vue';
+import { templateRef, onClickOutside, useElementBounding, useElementSize } from '@vueuse/core'
 import { IconMeriActionSearch, IconMeriComponentCancel } from "meri-icon";
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
@@ -13,7 +13,7 @@ let ctx = canvasEl.getContext('2d')
 const Search = defineComponent({
   name: 'Search',
   props: searchProps,
-  emits: ['input', 'change', 'enter', 'focus', 'blur', 'select'],
+  emits: ['change', 'focus', 'blur', 'select'],
   components: { IconMeriActionSearch, IconMeriComponentCancel, Option },
   setup(props, { slots, attrs, emit }) {
     const inputRef = templateRef<HTMLElement>('input', null)
@@ -38,7 +38,7 @@ const Search = defineComponent({
     const openPopup = ref(false)
     // 显示清空icon
     const hasClear = computed(() => !!modelValue.value?.length && props.clearable)
-    if (!props.border) containerClassNames.value.add('no-border')
+    if (!props.border) containerClassNames.value.add('m-search-no-border')
     if (props.disabled) containerClassNames.value.add('disabled')
 
     const normalizeAttr = (attr: string | number) => {
@@ -53,14 +53,14 @@ const Search = defineComponent({
     /**
      * 获取元素css
     */
-    const getElStyles = (el: HTMLElement, prop?: string) => {
+    const getElStyles = (el: Ref<HTMLElement>, prop?: string) => {
       if (!el) return {}
-      return prop ? window.getComputedStyle(el, null)[prop] : window.getComputedStyle(el, null)
+      return prop ? window.getComputedStyle(el.value, null)[prop] : window.getComputedStyle(el.value, null)
     }
     /**
      * 计算文字长度
     */
-    const calcWordLength = (word: string, el: HTMLElement, fn: (w: number) => void) => {
+    const calcWordLength = (word: string, el: Ref<HTMLElement>, fn: (w: number) => void) => {
       const { fontSize, fontFamily } = getElStyles(el)
       if (ctx) {
         ctx.font = `${fontSize} ${fontFamily}`
@@ -73,10 +73,10 @@ const Search = defineComponent({
     */
     const setEllipsis = () => {
       if (!props.width || props.border) return
-      const contWidth = parseInt(props.width + '') - 50
-      calcWordLength(modelValue.value, inputRef.value, (width: number) => {
+      const contWidth = parseInt(props.width + '') - 66
+      calcWordLength(modelValue.value, inputRef, (width: number) => {
         showEllipsis.value = width > contWidth
-        nextTick().then(() => { ellipsisStyles.background = getElStyles(inputRef.value, 'backgroundColor') })
+        nextTick().then(() => { ellipsisStyles.background = getElStyles(inputRef, 'backgroundColor') })
       })
     }
     /**
@@ -84,7 +84,7 @@ const Search = defineComponent({
     */
     const autoContainerWidth = () => {
       if (props.border || props.width) return
-      calcWordLength(modelValue.value, inputRef.value, (width) => {
+      calcWordLength(modelValue.value, inputRef, (width) => {
         if ((width + 74) > 200) {
           containerStyles.width = `${width + 74}px`
         } else {
@@ -117,12 +117,6 @@ const Search = defineComponent({
         return item[props.label]
       }
       const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-      // Reflect.ownKeys(item).forEach(key => {
-      //   if (typeof key === 'string') {
-      //     item[key] = item[key].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
-      //   }
-      // })
-      // item[props.label] = item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
       return item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
     }
 
@@ -137,7 +131,6 @@ const Search = defineComponent({
       const val = (ev.target as any).value
       modelValue.value = val
       if (props.type === SearchType.REAL) {
-        emit('input', modelValue.value)
         emit('change', modelValue.value)
       }
       getSuggestions()
@@ -157,7 +150,7 @@ const Search = defineComponent({
     }
     const onKeyup = (ev: KeyboardEvent) => {
       if (ev.keyCode === 13 && props.type === SearchType.ENTER) {
-        emit('enter', modelValue.value)
+        emit('change', modelValue.value)
       }
     }
     // input 输入框属性
@@ -173,7 +166,6 @@ const Search = defineComponent({
       modelValue.value = ''
       getSuggestions()
       if (props.type === SearchType.REAL) {
-        emit('input', modelValue.value)
         emit('change', modelValue.value)
       }
     }
@@ -183,18 +175,17 @@ const Search = defineComponent({
       openPopup.value = false
       emit('select', item)
     }
-
-    const { windowStyle } = usePopupStyle(containerRef, { topOffset: 10, align: props.placement })
     // 关闭下拉
     onClickOutside(containerRef, () => {
       openPopup.value = false
     }, { ignore: [popupRef] })
 
+    const { windowStyle } = usePopupStyle(containerRef, { topOffset: 10, align: props.placement })
+    const { width: popupWidth } = useElementSize(containerRef)
+
     onMounted(() => {
       if (props.immediate) {
         emit('change', modelValue.value)
-        emit('input', modelValue.value)
-        emit('enter', modelValue.value)
       }
     })
 
@@ -215,7 +206,7 @@ const Search = defineComponent({
 
       const popup = props.fetchSuggestions ? (
         <Teleport to="body">
-          <div style={{ ...windowStyle }}>
+          <div style={{ ...windowStyle, width: `${popupWidth.value + 2}px` }}>
             <Transition name="zoom-in-top">
               {openPopup.value ? (
                 <div ref="popup" class="m-search-suggestion">

@@ -51,6 +51,10 @@ const searchProps = {
     type: String as PropType<string>,
     default: 'label'
   },
+  highLightField: {
+    type: Array as PropType<string[]>,
+    default: ['label']
+  },
   fetchSuggestions: {
     type: Function
   },

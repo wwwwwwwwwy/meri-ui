@@ -9,7 +9,7 @@
       height="22"
       type="enter"
       :border="false"
-      @enter="handleChange"
+      @change="handleChange"
     />
   </div>
 </template>

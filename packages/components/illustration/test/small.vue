@@ -1,5 +1,5 @@
 <template>
-    <div class="box">
+    <div :class="{'box': true,'small-box': 1817 > width }">
             <m-illustration title="页面暂无内容" type="noContent" size="small" content="这一行是说明文本，也可以没有">
             <template #footer>
                 <m-button type="primary">Button</m-button>
@@ -43,13 +43,36 @@
                 <m-button type="primary">Button</m-button>
             </template>
             </m-illustration>
+            
     </div>
 </template>
+<script lang="ts">
+import { defineComponent, onMounted } from 'vue'
+
+export default defineComponent({
+    setup() {
+        let width = window.innerWidth;
+        onMounted(() => {
+            window.addEventListener('resize', () => {
+                width = window.innerWidth;
+            })
+        }) 
+        return {
+            width
+        }
+    },
+    
+})
+</script>
+
 <style lang="less" scoped>
 .box{
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+}
+.small-box{
+    justify-content: flex-start;
 }
 .illustration-box{
         margin-bottom: 30px;
