@@ -112,16 +112,19 @@ export default defineComponent({
 
         // 添加class
         function addClass() {
-            target.classList.add("m-loading-parent--relative"); // 添加父级class
+            target?.classList?.add("m-loading-parent--relative"); // 添加父级class
 
             if (props.fullscreen || props.lock) document.body.classList.add("m-loading-parent--hidden"); // // 全屏或者锁住屏幕
         }
 
         // 移除class
         function removeClass() {
-            target.classList.remove("m-loading-parent--relative");
-
-            if (props.fullscreen || props.lock) document.body.classList.remove("m-loading-parent--hidden");
+            getTarget();
+            let removeTimer = setTimeout(() => {
+                target?.classList?.remove("m-loading-parent--relative");
+                if (props.fullscreen || props.lock) document.body.classList.remove("m-loading-parent--hidden");
+                clearTimeout(removeTimer);
+            }, 200)
         }
 
         // 超时
@@ -150,9 +153,14 @@ export default defineComponent({
             }, random(10, 150));
         }
 
+        // 回去挂载对象
+        function getTarget() {
+            isElement(props.target) ? target = props.target : target = document.querySelector(props.target as string);
+        }
+
         // 加载
         function load() {
-            isElement(props.target) ? target = props.target : target = document.querySelector(props.target as string);
+            getTarget();
             addClass();
             visible.value = true;
 
@@ -177,8 +185,8 @@ export default defineComponent({
 
         //关闭
         function close() {
-            removeClass();
             visible.value = false;
+            removeClass();
             notice();
         }
 

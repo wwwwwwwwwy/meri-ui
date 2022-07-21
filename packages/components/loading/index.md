@@ -13,7 +13,7 @@ sidebarDepth: 2
 <demo src="./test/demo.vue" langue="vue"  title="基本用法" desc="Loading">
 </demo>
 
-### 自定义配置
+### 局部加载
 
 <demo src="./test/demo2.vue" langue="vue"  title="基本用法" desc="Loading">
 </demo>
@@ -22,11 +22,14 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称          | 类型       | 可选值        | 默认值           | 说明                                       |
-|:------------|:---------|:-----------|:--------------|:-----------------------------------------|
-| target      | String   | -          | document.body | Loading 需要覆盖的 DOM 节点                     |
-| fullscreen  | boolean  | -          | false         | 覆盖全屏v-loading 指令中的 fullscreen 修饰符        |
-| lock        | boolean  | -          | false         | 是否支持滚动同 v-loading 指令中的 lock 修饰符          |
-| progressBar | boolean  | -          | false         | 是否显示进度条,同 v-loading 指令中的 progressBar 修饰符 | 
-| icon        | string   | plane/ball | plane         | 是否显示进度条,同 v-loading 指令中的 progressBar 修饰符 | 
-| reload      | Function | -          | -             | 加载失败按钮函数                                 | 
+| 名称                                    | 类型       | 可选值          | 默认值                    | 说明                                                     |
+|:--------------------------------------|:---------|:-------------|:-----------------------|:-------------------------------------------------------|
+| target                                | String   | -            | document.body          | Loading 需要覆盖的 DOM 节点                                   |
+| fullscreen                            | boolean  | -            | true                   | 覆盖全屏                                                   |
+| lock                                  | boolean  | -            | false                  | 锁住页面禁止滚动                                               |
+| background                            | string   | -            | rgba(255, 255, 255, 1) | 加载背景颜色                                                 |
+| progressBar                           | boolean  | -            | false                  | 是否显示进度条，`只有在服务调用才生效`                                   | 
+| duration                              | number   | -            | 10                     | 加载超时时间 默认 10秒                                          | 
+| lottieName/element-loading-lottieName | string   | plane / ball | plane                  | 动画显示 服务调用使用：lottieName 指令使用：element-loading-lottieName | 
+| failText                              | string   | -            | 页面加载失败                 | 加载失败按钮下文案                                              | 
+| loadButton                            | Function | -            | ()=>void               | 加载失败按钮回调                                               | 

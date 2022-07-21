@@ -1,11 +1,7 @@
 <template>
-  <m-button @click="loadFun">指令方式</m-button>
-  <m-button @click="createLoading()">服务方式</m-button>
-  <m-button @click="bar(false)">进度条</m-button>
-  <div
-      v-loading="load"
-      style="width: 100%;height: 500px;border: 1px saddlebrown solid"
-  ></div>
+  <m-button @click="bar(true)">有进度条</m-button>
+  <m-button @click="bar(false)">无进度条</m-button>
+  <m-button @click="fail()">加载失败</m-button>
 
 </template>
 
@@ -16,55 +12,33 @@ import loading from "../index";
 
 export default defineComponent({
   setup() {
-    const load = ref(false)
-
-    function createLoading() {
+    function bar(b: boolean) {
       const l = loading.service({
-        fullscreen: true,
-        loadButton: () => {
-          l.reload();
-
-          setTimeout(() => {
-            l.destroy();
-          }, 5000)
-        }
+        progressBar: b,
       })
-    }
-
-
-    function bar() {
-      const l = loading.service({
-        fullscreen: true,
-        progressBar: true,
-        duration: 500,
-
-        loadButton: () => {
-          l.reload();
-          setTimeout(() => {
-            l.destroy();
-          }, 3000)
-        }
-      })
-
-
-    }
-
-    function loadFun() {
-      load.value = true;
 
       setTimeout(() => {
-        load.value = false;
-      }, 3000)
-
+        l.destroy();
+      }, 2000)
     }
-    loadFun()
 
+    function fail() {
+      const l = loading.service({
+        background: "rgba(255, 255, 255, 0.8)",
+        duration: 3,
+        loadButton: () => {
+          l.reload();
+
+          setTimeout(() => {
+            l.destroy();
+          }, 2000)
+        }
+      })
+    }
 
     return {
-      createLoading,
-      loadFun,
-      load,
-      bar
+      bar,
+      fail
     }
 
   },
