@@ -1,7 +1,7 @@
 import { PropType } from "vue";
 export type TreeNode = {
     id?:string|number,
-    name?:string|number,
+    name?:string,
     open?:boolean,
     disabled?:boolean,
     checked?:string,
@@ -85,7 +85,7 @@ const treeProps = {
     },
     // 树过滤方法
     filterNodeMethod:{
-        type:String as PropType<string>,
+        type:[String,Function] as PropType<string|Function>,
         default:''
     },
     // 多选状态下是否将check动作同行点击事件分离
@@ -110,6 +110,10 @@ const treeProps = {
     readonly:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    filterValue:{
+        type: String as PropType<string>,
+        default:''
     }
 
 };

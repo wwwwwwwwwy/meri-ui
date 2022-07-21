@@ -77,7 +77,7 @@ const treeSelectProps = {
     },
     // 树过滤方法
     filterNodeMethod:{
-        type:String as PropType<string>,
+        type:[String,Function] as PropType<string|Function>,
         default:''
     },
     // 节点事件类型
@@ -111,7 +111,7 @@ const treeSelectProps = {
     },
     mode:{
         type: String as PropType<'multiple' | 'tags'>,
-		default: 'tags'
+		default: 'multiple'
     },
     disabled:{
         type:Boolean as PropType<boolean>,

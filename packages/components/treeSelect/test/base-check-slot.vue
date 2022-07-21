@@ -16,10 +16,10 @@
 				此处可以填加尾部插槽
 			</div>
 		</template>
-		<template v-slot:prefix="node">
+		<template v-slot:nodePrefix="node">
 				<m-tag v-if="node.children.length===0" type="rejected" size="small" dot/>
 		</template>
-		<template v-slot:suffix="node">
+		<template v-slot:nodeSuffix="node">
 			<m-tag v-if="node.children.length===0" color="#AA7803">工程</m-tag>
 		</template>
 		<template v-slot:rowSuffix="node">

@@ -50,3 +50,21 @@
   border-bottom-color: transparent;
   border-right-color: transparent;
 }
+
+.zoom-in-top-enter-active,
+.zoom-in-top-leave-active {
+  opacity: 1;
+  transform: scaleY(1) !important;
+  transition: transform 0.2s, opacity 0.2s;
+  transform-origin: center top;
+
+  &[placement^='top'] {
+    transform-origin: center bottom;
+  }
+}
+
+.zoom-in-top-enter-from,
+.zoom-in-top-leave-active {
+  opacity: 0;
+  transform: scaleY(0) !important;
+}

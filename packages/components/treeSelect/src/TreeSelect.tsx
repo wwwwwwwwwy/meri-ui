@@ -60,10 +60,17 @@ const TreeSelect = defineComponent({
 
 		const search = ref('')
 		const selectOpen = () => {
-			nextTick(() => {
+			setTimeout(() => {
 				tree.value!.scrollToSelected()
-			})
+			}, 0);
 		}
+		watch(()=>search.value,(newVal,oldVal)=>{
+			if(props.searchable && !isEqual(newVal,oldVal) && newVal===''){
+				setTimeout(() => {
+					tree.value!.scrollToSelected()
+				}, 0);
+			}
+		})
 		const selectData: Ref<selectIds[]> = ref([])
 		const treeData: Ref<selectIds[]> = ref([])
 
@@ -126,7 +133,6 @@ const TreeSelect = defineComponent({
 			autoClearSearch,
 			size
 		}
-		const {prefix,suffix,rowSuffix,panelHeader,panelFooter} = slots
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
 		}
@@ -140,18 +146,17 @@ const TreeSelect = defineComponent({
 						v-model={selectData.value}
 						isTree
 						{...selectOptions}
+						v-slots={slots}
 					>
-						{panelHeader && panelHeader()}
 						<Tree
 							ref="tree"
 							{...props}
 							v-model={treeData.value}
-							filterNodeMethod={search.value}
+							filterValue={search.value}
 							onChange={treeChange}
 							v-slots={slots}
 						>
 						</Tree>
-						{panelFooter && panelFooter()}
 					</Select>
 				</div>
 			)
