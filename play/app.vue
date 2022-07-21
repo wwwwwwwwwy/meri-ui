@@ -5,7 +5,8 @@
  * @LastEditTime: 2022-07-15 18:39:55
 -->
 <template>
-  <m-transfer :data="transferData.treeData"  @change="handleChange"></m-transfer>
+  <m-transfer :data="transferData.treeData" :linkage="true" @change="handleChange"></m-transfer>
+
 </template>
 
 <script lang="ts">
@@ -52,11 +53,12 @@ export default defineComponent({
             }
           ]
         }
-      ]
+      ],
+      value: ''
     })
 
     const handleChange = (row, data) => {
-      console.log(row, data)
+      // console.log(row, data)
     }
     return { transferData, handleChange };
   }

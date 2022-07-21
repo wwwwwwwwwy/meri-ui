@@ -7,18 +7,14 @@ const Transfer = defineComponent({
     props: TransferProps,
     emits: ['change'],
     setup(props, { slots, attrs, emit }) {
-        const inputValue = ref('')
-
         const treeProps = {
-            data: props.data,
+            ...props,
             multiple: true,
-            linkage: props.linkage,
-            lastStage: props.lastStage,
-            checkStrictly: !props.linkage,
-            notNull: props.notNull
+            checkStrictly: !props.linkage
         }
 
-        const data = reactive({ selectedData: [] as Array<TreeNode> })
+        const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' })
+
         /*
          *   mt-多选树形结构
          *   mn-多选一维结构
@@ -28,6 +24,19 @@ const Transfer = defineComponent({
             if (tree) return 'mt';
             return 'mn';
         })
+
+        //将树扁平化转为一维数组
+        const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
+            let arr: Array<TreeNode> = []
+            list.forEach((node) => {
+                arr.push(node)
+                if (node.children && node.children.length) {
+                    arr = [...arr, ...flatten(node.children, lv + 1, node)]
+                }
+            })
+            return arr
+        }
+        const nodeList = computed(() => flatten(props.data, 0, null)).value
 
         /** 
          * 左侧tree勾选改变
@@ -92,15 +101,6 @@ const Transfer = defineComponent({
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
             removeChecked(row, props.data);
-            // 取消搜索的数据被选中
-            // const sd = searchData;
-            // if (sd && sd.length) {
-            //     if (this.flat === 'mt') {
-            //         searchData = this.removeSearchDataChecked(id, 'lId', sd);
-            //     } else {
-            //         searchData = this.removeSearchDataChecked(id, 'id', sd);
-            //     }
-            // }
             emit("change", row, data.selectedData);
         }
 
@@ -135,20 +135,6 @@ const Transfer = defineComponent({
                 });
             }
         }
-
-        //将树扁平化转为一维数组
-        const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
-            let arr: Array<TreeNode> = []
-            list.forEach((node) => {
-                arr.push(node)
-                if (node.children && node.children.length) {
-                    arr = [...arr, ...flatten(node.children, lv + 1, node)]
-                }
-            })
-            return arr
-        }
-
-        const nodeList = computed(() => flatten(props.data, 0, null)).value
 
         /**
          * 改变tree的checked状态
@@ -262,8 +248,6 @@ const Transfer = defineComponent({
             return data;
         }
 
-
-
         return () => {
             const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
 
@@ -278,10 +262,10 @@ const Transfer = defineComponent({
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={inputValue.value}></m-input>
+                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
-                    <m-tree onChange={treeChange} {...treeProps}></m-tree>
+                    <m-tree onChange={treeChange} {...treeProps} filterNodeMethod={data.searchValue}></m-tree>
                 </section>
             </div>
 
