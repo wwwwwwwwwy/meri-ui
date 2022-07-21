@@ -9,9 +9,6 @@ import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 
 const SelectHeader = defineComponent({
-	components: {
-		Option
-	},
 	name: 'SelectHeader',
 	props: selectHeaderProps,
 	emits: selectHeaderEmits,

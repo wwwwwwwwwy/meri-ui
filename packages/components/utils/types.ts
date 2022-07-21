@@ -34,8 +34,27 @@ export enum Flow {
     topRight = "topRight",
     bottomLeft = "bottomLeft",
     bottomRight = "bottomRight",
+    topCenter = "topCenter",
 }
-
+export enum MultipleFlow {
+    // leftTop = "leftTop",
+    // leftBottom = "leftBottom",
+    // rightTop = "rightTop",
+    // rightBottom = "rightBottom",
+    topLeft = "topLeft",
+    topCenter = "topCenter",
+    topRight = "topRight",
+    bottomLeft = "bottomLeft",
+    bottomRight = "bottomRight",
+    bottomCenter="bottomCenter",
+    leftTop="leftTop",
+    leftCenter="leftCenter",
+    leftBottom="leftBottom",
+    rightTop="rightTop",
+    rightBottom="rightBottom",
+    rightCenter="rightCenter"
+    
+}
 
 // 矩形的信息
 export type Rect = {
