@@ -5,17 +5,17 @@ import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
 import { debounce, escapeRegExp, isArray } from 'lodash';
 
-// 计算文本长度用
-let canvasEl = document.createElement('canvas')
-let ctx = canvasEl.getContext('2d')
-
 
 const Search = defineComponent({
   name: 'Search',
   props: searchProps,
   emits: ['change', 'focus', 'blur', 'select'],
-  components: { IconMeriActionSearch, IconMeriComponentCancel, Option },
+  components: { IconMeriActionSearch, IconMeriComponentCancel },
   setup(props, { slots, attrs, emit }) {
+    // 计算文本长度用
+    let canvasEl = document.createElement('canvas')
+    let ctx = canvasEl.getContext('2d')
+
     const inputRef = templateRef<HTMLElement>('input', null)
     const containerRef = templateRef<HTMLElement>('container', null)
     const popupRef = templateRef<HTMLElement>('popup', null)
