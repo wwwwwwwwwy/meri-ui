@@ -69,6 +69,10 @@ const loadingProps = {
     callMethod: {
         type: String as PropType<"service" | "directive">,
         default: "service"
+    },
+    // 自定类名
+    customClass: {
+        type: String,
     }
 };
 
@@ -246,12 +250,13 @@ export default defineComponent({
                 visible.value ?
                     <Transition name="m-loading-fade">
                         <Teleport to={props.target}>
-                            <div class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null]}
-                                 style={
-                                     {
-                                         ...style.value, ...{"--progress-bar": `${progress.value}%`},
-                                     }
-                                 }
+                            <div
+                                class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null, props.customClass ? props.customClass : null]}
+                                style={
+                                    {
+                                        ...style.value, ...{"--progress-bar": `${progress.value}%`},
+                                    }
+                                }
                             >
                                 <div class="m-loading-spinner">
                                     {

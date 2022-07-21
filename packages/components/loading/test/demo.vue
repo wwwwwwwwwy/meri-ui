@@ -19,7 +19,7 @@ export default defineComponent({
 
       setTimeout(() => {
         l.destroy();
-      }, 2000)
+      }, 1000)
     }
 
     function fail() {
