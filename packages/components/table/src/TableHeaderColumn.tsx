@@ -36,8 +36,6 @@ const TableHeaderColumn = defineComponent({
                 style.textOverflow = "ellipsis";
             }
 
-            console.log(style)
-
             let children = [];
 
             if (props.column?.children) {
@@ -49,11 +47,11 @@ const TableHeaderColumn = defineComponent({
 
             return (
 
-                <div class="m-table-header-group-column" style={style} {...attrs}>
+                <div class="m-table-header-group-column" {...attrs}>
 
                     <div class="m-table-header-group-column-cell">
 
-                        <span class="m-table-header-group-column-cell-title">
+                        <span class="m-table-header-group-column-cell-title" style={style}>
                             {props.column?.title}
                         </span>
 

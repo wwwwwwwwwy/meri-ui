@@ -8,8 +8,8 @@ export type Column = {
     dataIndex: string | string[];
     // 对其方式
     align?: 'left' | 'right' | 'center';
-    // 表头列合并,设置为 0 时，不渲染
-    colSpan?: number;
+    // 是否的进行排序
+    sortOder?: boolean;
     // 默认排序顺序
     defaultSortOrder?: 'ascend' | 'descend';
     // 超过宽度将自动省略。设置为 true 时，showTitle 默认为 true
@@ -30,11 +30,29 @@ export type Column = {
     children?: Column[]
 };
 
+/**
+ * 可以设置对应的列展示
+ */
+export const setting = {
+    type:Boolean as PropType<boolean>,
+    default:false
+}
+
+/**
+ * 表格允许复选
+ */
+export const checkbox = {
+    type: Boolean as PropType<boolean>,
+    default: false
+}
+
 export const columns = {
     type: Array as PropType<Column[]>,
     default: []
 } as const;
 
 export default {
-    columns
+    checkbox,
+    setting,
+    columns,
 }

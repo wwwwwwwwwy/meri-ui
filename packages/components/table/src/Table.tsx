@@ -15,10 +15,16 @@ const Table = defineComponent({
             return (
                 <div class='m-table' >
                     <div class="container-left boxshow">
-                        <TableHeader columns={props.columns}></TableHeader>
+                        <TableHeader checkbox={props.checkbox} columns={props.columns}></TableHeader>
                     </div>
-                    <div class="container"></div>
-                    <div class="container-right boxshow"></div>
+                    <div class="container">
+                        <div class="container-center">
+                            <TableHeader columns={props.columns}></TableHeader>
+                        </div>
+                    </div>
+                    <div class="container-right boxshow">
+                        <TableHeader setting={props.setting} columns={props.columns}></TableHeader>
+                    </div>
                 </div>
             )
         }

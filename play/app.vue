@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<m-table :columns="list"></m-table>
+	<m-table :checkbox="true" :setting="true" :columns="list"></m-table>
 </template>
 
 
@@ -21,41 +21,51 @@ export default defineComponent({
 			{
 				id: 1,
 				title: 1,
+				dataIndex:"dataIndex",
+				align:'right',
 				children: [
 					{
 						id: 1,
 						title: 11,
+						dataIndex:"dataIndex",
 						children: [
 							{
 								id: 1,
-								title: 111
+								title: 111,
+								dataIndex:"dataIndex",
 							},
 							{
 								id: 1,
+								dataIndex:"dataIndex",
 								title: 112
 							}
 						]
 					},
 					{
 						id: 1,
+						dataIndex:"dataIndex",
 						title: 12
 					}
 				]
 			},
 			{
 				id: 1,
-				title: 22
+				dataIndex:"dataIndex",
+				title: 2
 			},
 			{
 				id: 1,
-				title: 33,
+				dataIndex:"dataIndex",
+				title: 3,
 				children: [
 					{
 						id: 1,
+						dataIndex:"dataIndex",
 						title: 331
 					},
 					{
 						id: 1,
+						dataIndex:"dataIndex",
 						title: 332
 					}
 				]
