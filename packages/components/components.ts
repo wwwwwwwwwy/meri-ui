@@ -1,8 +1,11 @@
 /*
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 11:38:18
+ * @FilePath: components.ts
+ * @Author: zhangjiaqi
+ * @Date: 2022-07-13 10:06:31
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-07-19 10:15:17
+ * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
+ * @Descripttion: 
  */
 export * from './avatar'
 export * from './button'
@@ -30,3 +33,4 @@ export * from './dropdown'
 export * from './pagination'
 export * from './tags'
 export * from './anchor'
+export * from './guide'
