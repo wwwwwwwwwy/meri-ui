@@ -271,7 +271,6 @@ import { log } from 'console'
 import { defineComponent, ref } from 'vue'
 import { $Message } from '../packages/components'
 export default defineComponent({
-<<<<<<< HEAD
 	setup() {
 		const list = ref([
 			{
@@ -357,17 +356,3 @@ body,
 	flex: 0 0 230px;
 }
 </style>
-=======
-  setup() {
-   
-    const change = (file: any) => {
-      console.log(file, "file");
-    };
-    const changList=(arrs:Array<string>)=>{
-          console.log(arrs,'urllist')
-    }
-    return { changList,change };
-  },
-});
-</script>
->>>>>>> yaoyujian
