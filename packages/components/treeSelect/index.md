@@ -41,6 +41,8 @@ sidebarDepth: 2
 ### 带插槽的下拉
 <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-slot.vue" langue="vue"  title="带插槽的树"></demo>
 
+### 自定义过滤方法的下拉
+<demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-filter.vue" langue="vue"  title="自定义过滤方法"></demo>
 
 ## API
 
@@ -67,13 +69,5 @@ sidebarDepth: 2
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
 | checkAll | true/false | 全选或者取消全选 |
-### Slot
 
-| 名称    | 说明             |
-| :------ | :--------------- |
-| prefix | 节点前缀 |
-| suffix | 节点后缀 |
-| rowSuffix | 节点行后缀 |
-| panelHeader | 下拉框的header                       |
-| panelFooter | 下拉框的footer                       |
-#### 其余参数参考select和tree组件
+#### slot等其余参数参考select和tree组件
