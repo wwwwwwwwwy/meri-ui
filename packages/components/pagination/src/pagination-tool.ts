@@ -12,6 +12,7 @@ import pager from "./components/pager";
 import next from "./components/next";
 import jumper from "./components/jumper";
 import simple from "./components/simple";
+import sizes from "./components/sizes";
 import { PaginationType } from "./Props";
 import { isEvnetNum, warn } from "../../utils/tools";
 
@@ -28,6 +29,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
     pager,
     next,
     jumper,
+    sizes, 
     simple,
   };
 
@@ -200,6 +202,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
       pager: pagerComponents.value,
       next: nextComponents.value,
       jumper: jumperComponents.value,
+      sizes: sizesComponents.value,
       simple: simpleComponents.value,
     };
 

@@ -90,6 +90,12 @@
       .page-icon {
         font-size: 16px;
         color: var(--pagination-icon-color);
+        &.m-you{
+          transform: rotate(-90deg);
+        }
+        &.m-zuo{
+          transform: rotate(90deg);
+        }
       }
 
       .page-text {
@@ -119,7 +125,12 @@
       cursor: pointer;
       color: #8c8c8c;
       .no-select;
-
+      &.m-you{
+        transform: rotate(-90deg);
+      }
+      &.m-zuo{
+        transform: rotate(90deg);
+      }
       &:hover {
         color: var(--pagination-active);
 
@@ -250,6 +261,9 @@
 
   .m-page-sizes {
     margin: 0 8px;
+    .m-select-inner{
+      width: 100px !important;
+    }
   }
 
   // 简洁分页

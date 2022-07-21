@@ -1,10 +1,10 @@
 ---
 index: 0
-text: Dropdown
+text: Popup
 sidebarDepth: 2
 ---
 
-# Dropdown
+# Popup
 
 ### Type 类型
 
