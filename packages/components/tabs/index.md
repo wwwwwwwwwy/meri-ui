@@ -1,23 +1,39 @@
 ---
 index: 0
-text: Tabs 单选
+text: Tabs 页签
 sidebarDepth: 2
 ---
 
-# Tabs
+# Tabs 页签
 
-<demo src="./test/demo.vue" langue="vue"  title="状态演示" desc="通过 `v-model` 控制组件的状态。">
+<demo src="./test/line.vue" langue="vue"  title="基本用法" desc="line模式">
 </demo>
 
+
+<demo src="./test/segment.vue" langue="vue"  title="基本用法" desc="segment模式">
+</demo>
+
+
+<demo src="./test/border.vue" langue="vue"  title="基本用法" desc="border模式">
+</demo>
 
 ## API
 
 ### Attributes
 
-| 名称                  | 类型   | 可选值 | 默认值 | 说明         |
-| :-------------------- | :----- | :----- | :----- | :----------- |
-| model-value / v-model | String | —      | []     | 选中的对象ID |
-| items                 | Item[] | —      | []     | 选项集合     |
+| 名称                    | 类型                                      | 可选值                           | 默认值    | 说明                               |
+|:----------------------|:----------------------------------------|:------------------------------|:-------|:---------------------------------|
+| model-value / v-model | String                                  | -                             | -      | 选中的对象ID                          |
+| items                 | [ ]                                     | -                             | [ ]    | 选项集合                             |
+| type                  | string                                  | `line` - `segment` - `border` | line   | 类型                               |
+| size                  | string                                  | `large` - `medium` - `small`  | medium | 大小，line模式下只有`large` - `medium`可选 |
+| change                | function(id: string, event: MouseEvent) | -                             | -      | 点击回调事件                           |
+
+### Events
+
+| 名称     | 类型                                      | 可选值 | 默认值 | 说明     |
+|:-------|:----------------------------------------|:----|:----|:-------|
+| change | function(id: string, event: MouseEvent) | -   | -   | 点击回调事件 |
 
 ```
 // 单个对象
@@ -27,9 +43,3 @@ export type Item = {
     disabled?: boolean;
 }
 ```
-
-### Events
-
-| 名称              | 参数           | 说明               |
-| :---------------- | :------------- | :----------------- |
-| update:modelValue | (currentValue) | 绑定值被改变时触发 |

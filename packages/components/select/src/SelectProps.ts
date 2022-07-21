@@ -73,6 +73,12 @@ export const selectProps = {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 0
 	},
+
+	// 自定义下拉菜单可滚动区域的最大高度
+	maxScrollHeight: {
+		type: Number as PropType<number | undefined>,
+		default: undefined
+	},
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {
 		type: Number as PropType<number>,
@@ -97,6 +103,11 @@ export const selectProps = {
 	isShowEmpty: {
 		type: Boolean as PropType<boolean | undefined>,
 		default: undefined
+	},
+	// 树下拉选组件专用的一些特性
+	isTree: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 
@@ -128,7 +139,9 @@ export const selectEmits = [
 	'remove', // 移除事件, 返回被移除的Item对象
 	'clear', // 清空事件
 	'blur', //	失去焦点的时回调
-	'focus' //	获得焦点时回调	function
+	'focus', //	获得焦点时回调	function
+	'confirm', //	点击确定事件 function (value: string[])
+	'cancel' //	点击取消事件 function (value: string[])
 ]
 
 export default selectProps

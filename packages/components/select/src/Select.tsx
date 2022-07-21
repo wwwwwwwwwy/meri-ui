@@ -11,9 +11,10 @@ import {
 	nextTick,
 	provide,
 	reactive,
-	Fragment
+	Fragment,
+	toRaw
 } from 'vue'
-import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList } from '@vueuse/core'
+import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList,useElementVisibility } from '@vueuse/core'
 import { Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
@@ -52,17 +53,19 @@ const Select = defineComponent({
 		const refPopupContent = templateRef<HTMLElement>('content', null)
 
 		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
-
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
 
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
 				refTrigger.value.focus()
-				scrollToChecked()
 				emit('focus')
+				setTimeout(() => {
+					scrollToChecked()
+				}, 0)
 			} else {
 				refTrigger.value.blur()
+				handleCancel()
 				emit('blur')
 			}
 		})
@@ -86,7 +89,7 @@ const Select = defineComponent({
 		}
 
 		const optionsArray = computed(() => {
-			return cachedOptions.value?.length ? cachedOptions.value : props.options
+			return props.options.length ? props.options : cachedOptions.value
 		})
 
 		const searchVal = ref<string>('')
@@ -118,15 +121,8 @@ const Select = defineComponent({
 
 		const cacheSelectItems: Ref<ItemType[]> = ref([])
 
-		const getSelectItems = computed({
-			get: () => (props.hasConfirm ? cacheSelectItems.value : selectItems.value),
-			set: val => {
-				if (props.hasConfirm) {
-					cacheSelectItems.value = val
-					return
-				}
-				selectItems.value = val
-			}
+		const getSelectItems = computed(() => {
+			return props.hasConfirm ? cacheSelectItems.value : selectItems.value
 		})
 
 		const getSelectNames = computed(() => {
@@ -134,8 +130,12 @@ const Select = defineComponent({
 			return props.multiple ? names : names[0] || ''
 		})
 
+		const getSelectIdsArray = computed(() => {
+			return selectItems.value.map(el => el.id)
+		})
+
 		const getSelectIds = computed(() => {
-			return props.multiple ? selectItems.value.map(el => el.id) : selectItems.value[0]?.id || ''
+			return props.multiple || props.isTree ? getSelectIdsArray.value : getSelectIdsArray.value.at(0) || ''
 		})
 
 		const countSize = (size: string | number): number => {
@@ -167,30 +167,50 @@ const Select = defineComponent({
 				: { width: `${getMenuSize.value}px` }
 		})
 
-		watchEffect(() => {
-			// console.log('emitupdate')
-			nextTick(() => {
-				emit('update:modelValue', getSelectIds.value)
-			})
+		const getScrollSizeProp = computed(() => {
+			return props.maxScrollHeight ? { maxHeight: `${props.maxScrollHeight}px` } : {}
 		})
+
+		const getVirtualProp = computed(() => {
+			if (getIsEmpty.value) return { height: '0px' }
+			return { height: `${props.maxScrollHeight || 308}px` }
+		})
+
+		watchEffect(() => {
+			if (!props.hasConfirm) {
+				cacheSelectItems.value = [...selectItems.value]
+			}
+		})
+
+		const updateModelValue = () => {
+			emit('update:modelValue', getSelectIds.value)
+		}
 
 		watch(
 			() => props.modelValue,
 			newVal => {
+				// console.log('newval', newVal)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				cacheSelectItems.value = [...selectItems.value]
 			}
 		)
 
 		const handleConfirm = () => {
 			cacheSelectItems.value = [...selectItems.value]
+			updateModelValue()
 			blur()
+			emit('confirm', getSelectIds.value)
 		}
 
 		const handleCancel = () => {
-			selectItems.value = [...cacheSelectItems.value]
+			if (!isEqual(selectItems.value, cacheSelectItems.value)) {
+				selectItems.value = [...cacheSelectItems.value]
+				updateModelValue()
+			}
 			blur()
+			emit('cancel', getSelectIds.value)
 		}
 
 		const handleClickTrigger = (event: Event) => {
@@ -210,33 +230,33 @@ const Select = defineComponent({
 			}
 			if (!props.multiple) {
 				selectItems.value = [el]
+				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value)
 				return
 			}
-			if (Array.isArray(getSelectIds.value) && !getSelectIds.value.includes(el.id)) {
+			if (!getSelectIdsArray.value.includes(el.id)) {
 				if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
 				selectItems.value.push(el)
 			} else {
 				const index = selectItems.value.findIndex(item => item.id === el.id)
 				selectItems.value.splice(index, 1)
 			}
+			if (!props.hasConfirm) {
+				updateModelValue()
+			}
 			emit('change', getSelectIds.value)
 		}
 
 		const handleClear = (event: MouseEvent) => {
-			nextTick(() => {
-				if (props.hasConfirm) {
-					selectItems.value = [...cacheSelectItems.value]
-				}
-			})
+			selectItems.value = [...cacheSelectItems.value]
+			updateModelValue()
 			emit('clear')
 		}
 
 		const handleTagClose = (item: ItemType) => {
-			if (props.hasConfirm) {
-				selectItems.value = [...cacheSelectItems.value]
-			}
+			selectItems.value = [...cacheSelectItems.value]
+			updateModelValue()
 			emit('remove', item)
 		}
 
@@ -248,16 +268,12 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				if (props.hasConfirm) {
-					handleCancel()
-					return
-				}
 				blur()
 			},
 			{ ignore: [refPopup] }
 		)
 
-		const { windowStyle } = usePopupStyle(target, { topOffset: 10, align: props.placement })
+		const { windowStyle } = usePopupStyle(target, { topOffset: 10, align: props.placement, level: 'Left' })
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
@@ -265,19 +281,10 @@ const Select = defineComponent({
 		})
 
 		const scrollToChecked = () => {
-			const filterOptions = optionsArray.value
-				.map((item, index) => ({ ...item, index }))
-				.filter(el => {
-					if (typeof getSelectIds.value === 'string') {
-						return el.id === getSelectIds.value
-					}
-					return getSelectIds.value.includes(el.id)
-				})
-			const index = filterOptions.at(0)?.index || 0
-
+			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
 				if (props.virtual) {
-					console.log('index', index)
+					// console.log('index', index)
 					scrollTo(index as number)
 					return
 				}
@@ -292,6 +299,7 @@ const Select = defineComponent({
 			reactive({
 				props,
 				searchVal,
+				getSelectIdsArray,
 				getSelectIds,
 				getSelectNames,
 				optionsArray,
@@ -330,10 +338,14 @@ const Select = defineComponent({
 			}
 
 			// 输入框
-			const input = (
+			const input = slots.trigger ? (
+				<section ref="trigger" onClick={handleClickTrigger}>
+					{slots.trigger?.({ list: cacheSelectItems.value })}
+				</section>
+			) : (
 				<SelectHeader
 					ref="trigger"
-					v-model={getSelectItems.value}
+					v-model={cacheSelectItems.value}
 					v-slots={selectHeaderSlots}
 					{...selectHeaderProps}
 				></SelectHeader>
@@ -341,12 +353,11 @@ const Select = defineComponent({
 
 			// 下拉弹窗
 			const option = props.virtual ? (
-				<div {...containerProps} style={{ height: getIsEmpty.value ? '0px' : '300px' }}>
+				<div {...containerProps} style={getVirtualProp.value}>
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
 								<Option
-									ref={refsOptions.value.set}
 									notRequiredFilter
 									key={item.index}
 									value={item.data.id}
@@ -359,7 +370,12 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+				<section
+					ref="content"
+					class="m-select-menu-content"
+					style={getScrollSizeProp.value}
+					isEmpty={getIsEmpty.value}
+				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							ref={refsOptions.value.set}
@@ -394,8 +410,8 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="zoom-in-top">
-						{selfOpen.value ? (
-							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }}>
+						{selfOpen.value || props.isTree ? (
+							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }} v-show={selfOpen.value || !props.isTree}>
 								<div
 									ref="popup"
 									class="m-select-menu"
@@ -405,7 +421,12 @@ const Select = defineComponent({
 								>
 									{slots.panelHeader?.()}
 									{slots.default ? (
-										<section ref="content" class="m-select-menu-content" isEmpty={getIsEmpty.value}>
+										<section
+											ref="content"
+											class="m-select-menu-content"
+											style={getScrollSizeProp.value}
+											isEmpty={getIsEmpty.value}
+										>
 											{slots.default?.()}
 										</section>
 									) : (
@@ -424,13 +445,13 @@ const Select = defineComponent({
 
 			// 弹窗的内容
 			return (
-				<div ref="target">
-					{slots.trigger?.() || input}
+				<div ref="target" class="m-select-wrap">
+					{input}
 					{window}
 				</div>
 			)
 		}
-		return { blur, focus, selectRender, selfOpen, optionsArray }
+		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray }
 	},
 	render() {
 		return this.selectRender()

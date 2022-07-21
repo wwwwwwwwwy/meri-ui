@@ -1,11 +1,8 @@
 /*
- * @FilePath: components.ts
- * @Author: zhangjiaqi
- * @Date: 2022-07-13 10:06:31
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-07-19 10:15:17
- * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
- * @Descripttion: 
+ * @LastEditTime: 2022-07-21 10:34:02
  */
 export * from './avatar'
 export * from './button'
@@ -13,6 +10,7 @@ export * from './banner'
 export * from './checkbox'
 export * from './icon'
 export * from './imageUpload'
+export * from './fileUpload'
 export * from './message'
 export * from './radio'
 export * from './select'
@@ -24,13 +22,19 @@ export * from './input'
 export * from './logo'
 export * from './switch'
 export * from './selectHeader'
+export * from './tree'
+export * from './treeSelect'
 export * from './inputNumber'
 
 export * from './Steps'
 export * from './breadcrumb'
+export * from './notification'
+export * from './loading'
 export * from './illustration'
 export * from './dropdown'
 export * from './pagination'
 export * from './tags'
 export * from './anchor'
 export * from './guide'
+
+export * from './search'
