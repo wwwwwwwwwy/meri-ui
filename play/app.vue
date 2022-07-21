@@ -274,6 +274,7 @@
 <script lang="ts">
 import { defineComponent, ref } from "vue";
 import { $Message } from "../packages/components";
+import "meri-icon/lib/style.css"
 export default defineComponent({
   setup() {
     const list = ref([
