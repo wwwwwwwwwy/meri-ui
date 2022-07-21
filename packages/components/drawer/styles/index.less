@@ -1,0 +1,55 @@
+.modalShadow{
+    height: 100vh;
+    position: fixed;
+    left:0;
+    top:0;
+    z-index: 6000;
+    background-color: #646C73;
+    opacity: .5;
+}
+.drawer_container{
+    height: 100vh;
+    position: fixed;
+    right:0;
+    top:0;
+    max-width: 960px;
+    min-width: 240px;
+    background-color: #FFFFFF;
+    box-shadow: var(--small-shadow);
+    z-index: 6001;
+    transition: all 0.8s;
+    // display: flex;
+    // flex-direction: column;
+    .drawerTitle{
+        height: 56px;
+        width: 100%;
+        padding: 16px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #E1E5EB;
+        >span {
+            flex: 1;
+        }
+        >svg {
+            width: 20px;
+            cursor: pointer;
+        }
+    }
+    .drawerContent_hasFooter{
+        height: calc(100vh - 136px);
+    }
+    .drawerContentHeight{
+        height: calc(100vh - 56px);
+    }
+    .drawerFooter{
+        width: 100%;
+        height: 80px;
+        // box-shadow: 0px -5px 10px rgba(31, 35, 41, 0.1);
+        border-top: 1px solid #E1E5EB;
+        padding: 24px 32px 20px;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+}
