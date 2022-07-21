@@ -1,3 +1,10 @@
+<!--
+ * @Author: zhangxueting
+ * @Date: 2022-05-09 09:27:22
+ * @LastEditors: zhangxueting
+ * @LastEditTime: 2022-07-20 19:40:33
+ * @Description: file content
+-->
 <template>
   <div>
     <m-dropdown type="primary" :width="200" :items="list" @itemClick="clickItem"
@@ -50,13 +57,33 @@
       @itemClick="clickItem"
       >text + splitButton
     </m-dropdown>
+
+    <!-- <m-radio modelValue="uncheck" disabled="true">未选中</m-radio> -->
+
+    <checkbox />
+
+    <!-- <radioGroup /> -->
+
+    <radio />
+    <!-- <tabs /> -->
+
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref } from "vue";
+import checkbox from '../packages/components/checkbox/test/state.vue'
+import radio from '../packages/components/radio/test/model.vue'
+import radioGroup from '../packages/components/radioGroup/test/state.vue'
+import tabs from '../packages/components/tabs/test/demo.vue'
 
 export default defineComponent({
+  components: {
+    checkbox,
+    radio,
+    radioGroup,
+    tabs
+  },
   setup() {
     const list = ref([
       {

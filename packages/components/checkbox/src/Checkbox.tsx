@@ -1,8 +1,8 @@
 /*
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: wangyongcun
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors: zhangxueting
+ * @LastEditTime: 2022-07-19 14:39:46
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, StyleValue } from 'vue';
@@ -56,6 +56,7 @@ const Checkbox = defineComponent({
                 class: classNames,
                 style
             };
+            
             if (props.disabled) classNames.push('disabled');
 
             // 添加checkbox 的状态和类型

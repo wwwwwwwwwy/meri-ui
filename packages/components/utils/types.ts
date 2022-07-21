@@ -47,5 +47,7 @@ export type Rect = {
 export type Item = {
     id: string;
     name: string;
+    label?: string;
     disabled?: boolean;
+    checked?: string;
 }

@@ -1,6 +1,5 @@
-import { PropType } from "vue";
-import { Disabled, Item } from "../../utils/types";
-
+import { PropType } from 'vue'
+import { Item } from '../../utils/types'
 
 const tabsProps = {
 
@@ -14,6 +13,6 @@ const tabsProps = {
         type: String as PropType<string>,
         default: null
     }
-} as const;
+} as const
 
 export default tabsProps

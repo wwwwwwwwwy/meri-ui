@@ -160,6 +160,6 @@ export const popupParentVarsStyleByElementBounding = (target: {
             break;
     }
 
-    console.log(cssStyleVars);
+    // console.log(cssStyleVars);
     return cssStyleVars;
 }
