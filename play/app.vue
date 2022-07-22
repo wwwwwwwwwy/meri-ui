@@ -247,47 +247,58 @@
     ></m-icon>图标按钮
   </m-button>
 
-  <m-button
-    type="text"
-    @click="openMessage"
-  >successMessage</m-button>
-  <m-button
-    type="text"
-    @click="openError"
-  >errorMessage</m-button>
-  <m-button
-    type="text"
-    @click="openInfoMessage"
-  >infoMessage</m-button>
-  <m-button
-    type="text"
-    @click="openDefaultMessage"
-  >defaultMessage</m-button>
+
+  <m-button type="text" @click="openMessage">successMessage</m-button>
+  <m-button type="text" @click="openError">errorMessage</m-button>
+  <m-button type="text" @click="openInfoMessage">infoMessage</m-button>
+  <m-button type="text" @click="openDefaultMessage">defaultMessage</m-button>
+
+  <m-button type="text" @click="openDrawer">defaultDrawer</m-button>
+
+  <m-drawer :show='drawerStatus' @close="closeDrawer" width='360px'  shadow={true}>
+    <template #title>
+        <!-- 标题111 -->
+        <m-button type="default" size="small">默认按钮</m-button>
+    </template>
+    <template #content>
+        标题111
+    </template>
+    <template #handle>
+        <m-button type="primary" size="medium" @click="clickItem">主要按钮</m-button>
+        <m-button type="default" size="medium">主要按钮</m-button>
+    </template>
+  </m-drawer>
 </template>
 
 
 <script lang="ts">
-import { log } from 'console'
-import { defineComponent, ref } from 'vue'
-import { $Message } from '../packages/components'
+import { defineComponent, ref } from "vue";
+import { $Message } from "../packages/components";
+import "meri-icon/lib/style.css"
 export default defineComponent({
-	setup() {
-		const list = ref([
-			{
-				id: 1,
-				name: 11
-			},
-			{
-				id: 1,
-				name: 22
-			},
-			{
-				id: 1,
-				name: 33
-			}
-		])
-		const dataVal = ref<number>(18)
-		console.log(dataVal)
+  setup() {
+    const list = ref([
+      {
+        id: 1,
+        name: 11,
+      },
+      {
+        id: 1,
+        name: 22,
+      },
+      {
+        id: 1,
+        name: 33,
+      },
+    ]);
+    const dataVal = ref<number>(18)
+
+    const drawerStatus = ref<boolean>(false)
+    console.log(dataVal);
+    const closeDrawer = () => {
+      console.log('closeDrawer')
+      drawerStatus.value = false
+    }
 
 		const openMessage = () => {
 			$Message.success({
@@ -315,9 +326,12 @@ export default defineComponent({
 		}
 		const clickItem = (...argu: any) => console.log(argu)
 
-		return { list, dataVal, clickItem, openMessage, openError }
-	}
-})
+    const openDrawer = () => {
+      drawerStatus.value = true
+    }
+    return { list,dataVal,drawerStatus, clickItem, openMessage, openError, openDrawer, closeDrawer };
+  },
+});
 </script>
 <style>
 html,

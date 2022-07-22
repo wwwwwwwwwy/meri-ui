@@ -26,6 +26,11 @@ sidebarDepth: 2
 <demo src="./test/icon.vue" langue="vue"  title="尺寸演示" desc="内部图标的样式采用的插槽的方式传入（为了更加灵活）。">
 </demo>
 
+### Loading 加载
+
+<demo src="./test/loading.vue" langue="vue"  title="loading演示">
+</demo>
+
 
 ## API
 

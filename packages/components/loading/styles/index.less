@@ -2,7 +2,6 @@
 
 .m-loading {
 
-
   &-mask {
     position: absolute;
     z-index: 2000;
@@ -33,8 +32,6 @@
   }
 
   &-spinner {
-    //top: 50%;
-    //margin-top: calc((0px - 200px) / 2);
     width: 100%;
     text-align: center;
     position: absolute;
@@ -48,6 +45,20 @@
     left: 0;
     right: 0;
     bottom: 0;
+
+  }
+
+  &-animation {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &--lottie {
+      position: absolute;
+    }
 
   }
 
@@ -67,10 +78,14 @@
       height: 100%;
       background-color: var(--blue-500);
       border-radius: 20px;
-      transition: width .2s;
+      transition: width .1s linear;
     }
 
-    //transition:  ;
 
   }
+
+  &-loading-fade-enter-from, &-loading-fade-leave-to {
+    opacity: 0
+  }
+
 }

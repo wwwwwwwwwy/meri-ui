@@ -38,3 +38,4 @@ export * from './anchor'
 export * from './guide'
 
 export * from './search'
+export * from './drawer'

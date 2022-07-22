@@ -14,13 +14,13 @@
 
   <m-input v-model="value" >
     <template #prepend>
-      <m-dropdown type="text" :items="list">dd前缀</m-dropdown>
+      <m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
     </template>
   </m-input>
 
   <m-input v-model="value">
     <template #append>
-      <m-dropdown type="text" :items="list">dd前缀</m-dropdown>
+      <m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
     </template>
   </m-input>
   value:{{ value }}
@@ -35,16 +35,16 @@ export default defineComponent({
   setup() {
     const list = ref([
       {
-        id: 1,
-        name: 11,
+        key: 1,
+        label: 11,
       },
       {
-        id: 1,
-        name: 22,
+        key: 1,
+        label: 22,
       },
       {
-        id: 1,
-        name: 33,
+        key: 1,
+        label: 33,
       },
     ]);
     const value = ref("");
