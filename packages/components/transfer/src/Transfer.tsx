@@ -1,5 +1,5 @@
-import { defineComponent, h, ref, PropType, computed, reactive } from 'vue';
-import TransferProps, { TreeNode } from "./TransferProps"
+import { defineComponent, h, ref, PropType, computed, reactive, watch, nextTick } from 'vue';
+import TransferProps, { TreeNode, selectIds } from "./TransferProps"
 import { IconMeriComponentCancel } from 'meri-icon'
 
 const Transfer = defineComponent({
@@ -12,6 +12,7 @@ const Transfer = defineComponent({
             multiple: true,
             checkStrictly: !props.linkage
         }
+        console.log(props.selectedIds)
 
         const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' })
 
@@ -37,6 +38,31 @@ const Transfer = defineComponent({
             return arr
         }
         const nodeList = computed(() => flatten(props.data, 0, null)).value
+
+        //监听tree数据变化
+        // watch(() => props.selectedIds, () => {
+        //     setDefaultSelectedData()
+        //     setSelectedData([], props.data)
+        // })
+
+        // 设置默认的勾选项
+        const setDefaultSelectedData = () => {
+            console.log(props.data)
+            props.data.forEach(item => {
+                // if (props.selectedIds.includes(item.id)) {
+                //     item.checked = 'checked'
+                // }
+                item.checked = 'checked'
+                // if (item.children && item.children.length) {
+                //     setDefaultSelectedData()
+                // }
+            })
+        }
+
+        // nextTick(() => {
+        //     setDefaultSelectedData()
+        //     data.selectedData = setSelectedData([], props.data)
+        // })
 
         /** 
          * 左侧tree勾选改变
@@ -183,7 +209,7 @@ const Transfer = defineComponent({
          * @param id 当前被移除选中的id
          * @param cStatus 需要设置的子级状态
          */
-        const linkageSetUpperAndLowerStatus = (mulData: Array<TreeNode>, id: number | string | undefined, cStatus?: string) => {
+        const linkageSetUpperAndLowerStatus = (mulData: Array<TreeNode>, id: selectIds | undefined, cStatus?: string) => {
             let nodeData = {} as TreeNode
             // 改变删除项的勾选状态
             nodeList.forEach(nodeItem => {
@@ -265,7 +291,7 @@ const Transfer = defineComponent({
                     <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
-                    <m-tree onChange={treeChange} {...treeProps} filterNodeMethod={data.searchValue}></m-tree>
+                    <m-tree onChange={treeChange} {...treeProps} filterNodeMethod={data.searchValue} v-model={props.selectedIds}></m-tree>
                 </section>
             </div>
 

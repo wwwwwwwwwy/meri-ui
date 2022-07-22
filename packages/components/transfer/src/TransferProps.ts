@@ -19,15 +19,17 @@ export type TreeNode = {
     [key: string]: any
 }
 
+export type selectIds = string | number;
+
 export default {
     // tree数据
     data: {
         type: Array as PropType<Array<TreeNode>>,
         default: () => []
     },
-    // 当前选中数据，默认选中数据
+    // 设置哪些项应该被选中
     selectedIds: {
-        type: Array as PropType<Array<Item>>,
+        type: Array as PropType<Array<selectIds>>,
         default: () => []
     },
     // 占位符
