@@ -1,9 +1,9 @@
 ---
 index: 0
-text: TreeSelect 树选择
+text: 树选择 TreeSelect
 sidebarDepth: 2
 ---
-# TreeSelect 树选择
+# 树选择 TreeSelect
 
 ## 类型
 <figure style="display:flex">
