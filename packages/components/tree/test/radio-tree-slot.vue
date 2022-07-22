@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-07-20 11:28:07
+ * @LastEditTime: 2022-07-21 11:49:45
 -->
 <template>
     <m-tree
@@ -10,10 +10,10 @@
       ref="tree"
 			lastStage
     >
-		<template v-slot:prefix="node">
+		<template v-slot:nodePrefix="node">
 				<m-tag v-if="node.children.length===0" type="rejected" size="small" dot/>
 		</template>
-		<template v-slot:suffix="node">
+		<template v-slot:nodeSuffix="node">
 			<m-tag v-if="node.children.length===0" color="#AA7803">工程</m-tag>
 		</template>
 		<template v-slot:rowSuffix="node">

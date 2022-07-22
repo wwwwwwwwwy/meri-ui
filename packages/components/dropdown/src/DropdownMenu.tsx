@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 10:05:16
+ * @LastEditTime: 2022-07-21 15:24:39
  */
 import { computed, defineComponent, h, ref, watch } from "vue";
 import { resolveWrappedSlot } from "../../utils/resolve-slot";
@@ -61,12 +61,14 @@ export default defineComponent({
       <div class="m-dropdown-menu">
         {this.showSearch ? (
           <div class="m-dropdown-item m-dropdown-input">
-            <input
+            <m-input
               value={this.search}
               onInput={(e: any) => {
                 this.search = e.target.value;
               }}
-            ></input>
+              prefix-icon="IconMeriActionSearch"
+              style="width:100%"
+            ></m-input>
           </div>
         ) : null}
         {this.optionList.length !== 0

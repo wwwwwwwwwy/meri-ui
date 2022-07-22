@@ -319,8 +319,15 @@ const Tree = defineComponent({
         )
 
         //search列表数据处理
-        const searchItems = computed(()=>nodeList.filter((i)=>!i.disabled && i[nodeLabel].includes(props.filterNodeMethod)))
-
+        const searchItems = computed(()=>nodeList.filter((i)=>{
+            if(!i.disabled){
+                if(typeof props.filterNodeMethod ==='function'){
+                    return props.filterNodeMethod(i,nodeList,props.filterValue)
+                }else if(props.filterNodeMethod || props.filterValue){
+                    return i[nodeLabel].includes(props.filterNodeMethod || props.filterValue)
+                }
+            }
+        }))
         const searchVirtualData = useVirtualList(
             ref(searchItems),
             {
@@ -344,8 +351,14 @@ const Tree = defineComponent({
         }
 
          //搜索状态获取显示label
-         const searchLabel = (node:TreeNode,keyword:string)=>{
+         const searchLabel = (node:TreeNode)=>{
             let current = node
+            let keyword;
+            if(typeof props.filterNodeMethod==='function'){
+                keyword = props.filterValue
+            }else{
+                keyword = props.filterNodeMethod || props.filterValue
+            }
             let list = [node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`)]
             if(!props.checkStrictly){
                 while(current.parent){
@@ -404,9 +417,7 @@ const Tree = defineComponent({
             updateSelected()
             emitChange()
         }
-
         const renderFn = () => {
-
             //icon 展开图标
             const icon = (node:TreeNode)=>(
                 node[nodeChildren]?.length?
@@ -441,16 +452,16 @@ const Tree = defineComponent({
 
             // 前插槽
             const prefixSlot = (node:TreeNode)=>{
-                if (slots.prefix) {
-                    return <div class="prefix">{slots.prefix(node)}</div>
+                if (slots.nodePrefix) {
+                    return <div class="prefix">{slots.nodePrefix(node)}</div>
                 }else{
                     return null
                 }
             }
             // 后插槽
             const suffixSlot = (node:TreeNode)=>{
-                if (slots.suffix) {
-                    return <div class="suffix">{slots.suffix(node)}</div>
+                if (slots.nodeSuffix) {
+                    return <div class="suffix">{slots.nodeSuffix(node)}</div>
                 }else{
                     return null
                 }
@@ -631,7 +642,7 @@ const Tree = defineComponent({
                                         <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data,'content')}>
                                             {checkbox(data)}
                                             {prefixSlot(data)}
-                                            <span v-html={searchLabel(data,props.filterNodeMethod)}></span>
+                                            <span v-html={searchLabel(data)}></span>
                                             {suffixSlot(data)}
                                             {rowSuffixSlot(data)}
                                         </div>
@@ -644,10 +655,11 @@ const Tree = defineComponent({
                 </div>
             }
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
+            const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             return (
                 <div class="m-tree" ref="mTree" style={treeStyle}>
                     {
-                        props.filterNodeMethod?searchList():props.virtual?virtualList():deepDom(source,0)
+                        showSearch?searchList():props.virtual?virtualList():deepDom(source,0)
                     }
                 </div>
             )

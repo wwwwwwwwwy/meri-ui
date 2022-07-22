@@ -1,13 +1,15 @@
 <template>
   <div style="display: flex;width: 100%;justify-content: space-around;">
     <m-search
-      @select="handleChange"
+      @select="handleSelect"
+      @change="handleChange"
       :fetch-suggestions="querySuggest"
       label="value"
     />
     <m-search
       :border="false"
-      @select="handleChange"
+      @select="handleSelect"
+      @change="handleChange"
       :fetch-suggestions="querySuggest2"
       label="address"
     />
@@ -15,10 +17,12 @@
 </template>
 
 <script setup>
+const handleSelect = val => {
+	console.log(val)
+}
 const handleChange = val => {
 	console.log(val)
 }
-
 const suggestions = [
 	{ value: '三全鲜食（北新泾店）', address: '长宁区新渔路144号' },
 	{ value: 'Hot honey 首尔炸鸡（仙霞路）', address: '上海市长宁区淞虹路661号' },

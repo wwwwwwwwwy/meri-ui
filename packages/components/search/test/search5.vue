@@ -2,16 +2,20 @@
   <div style="display: flex;width: 100%;justify-content: space-around;">
     <m-search
       @select="handleChange"
-      :fetch-suggestions="querySuggest"
       triggerOnFocus
       label="value"
+      :fetch-suggestions="querySuggest"
+      :high-light-field="['value', 'address']"
     >
       <template v-slot="slotScope">
         <div
           class="m-main"
           v-html="slotScope.value"
         ></div>
-        <div class="m-sub">{{ slotScope.address }}</div>
+        <div
+          class="m-sub"
+          v-html="slotScope.address"
+        ></div>
       </template>
     </m-search>
   </div>

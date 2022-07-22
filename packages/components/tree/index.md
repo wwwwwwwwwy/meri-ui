@@ -73,7 +73,8 @@ sidebarDepth: 2
 | lastStage  | Boolean | true/ false                                  | false   | 是否仅末级可选
 | returnParentNode  | Boolean | true/ false                             | true   | 多选情况下是否返回父级节点信息
 | virtual  | Boolean | true/ false                                       | false   | 是否启用虚拟列表
-| filterNodeMethod     | String  |                                          |         | 树筛选关键字
+| filterNodeMethod     | String/Function  |                                          |         | 树筛选关键字或过滤函数
+| filterValue     | String  |                                          |         | 树筛选关键字
 | detachCheckAction  | Boolean | true/ false                             | false   | 多选状态下是否将check动作与行点击事件分离
 | ignoreDisabled  | Boolean | true/ false                             | false   | 父子关联状态下是否忽略禁用项计算，为true时，子级有禁用项时，当所有其他可选子级都选中后父级也可展示全选状态而不是半选
 | readonly  | Boolean | true/ false                             | false   | 是否只读，该树只做展示
@@ -92,6 +93,6 @@ sidebarDepth: 2
 
 | 名称    | 说明             |
 | :------ | :--------------- |
-| prefix | 节点前缀 |
-| suffix | 节点后缀 |
+| nodePrefix | 节点前缀 |
+| nodeSuffix | 节点后缀 |
 | rowSuffix | 节点行后缀 |

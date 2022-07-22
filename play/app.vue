@@ -5,7 +5,9 @@
  * @LastEditTime: 2022-07-15 18:39:55
 -->
 <template>
-  <m-transfer :data="transferData.treeData" :linkage="true" @change="handleChange" :selectedIds="transferData.selectedIds"	></m-transfer>
+  <!-- <m-transfer :data="transferData.treeData" :linkage="true" @change="handleChange"
+    :selectedIds="transferData.selectedIds"></m-transfer> -->
+  <m-tree :data="transferData.treeData" :linkage="true" :selectedIds="transferData.selectedIds" multiple></m-tree>
 
 </template>
 
@@ -55,14 +57,14 @@ export default defineComponent({
         }
       ],
       value: '',
-      selectedIds: []
+      selectedIds: [] as string[]
     })
 
     const handleChange = (row, data) => {
       console.log(row, data)
     }
 
-    transferData.selectedIds = ['0']
+    transferData.selectedIds = ['1321', '12']
     return { transferData, handleChange };
   }
 });

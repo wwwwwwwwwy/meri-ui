@@ -10,9 +10,6 @@ sidebarDepth: 2
 <demo src="./test/search.vue" langue="vue"  title="类型演示" desc="基础search组件">
 </demo>
 
-## 触发模式
-<demo src="./test/search2.vue" langue="vue" title="类型演示" desc="实时和回车触发"></demo>
-
 ## 自定义尺寸
 <demo src="./test/search3.vue" langue="vue" title="类型演示" desc="自定义尺寸"></demo>
 
@@ -41,9 +38,7 @@ sidebarDepth: 2
 ## Events
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
-| input | (value: string) | 输入框输入回调 |
 | change | (value: string) | 输入框输入回调 |
-| enter | (value: string) | 回车键回调 |
 | focus | (ev: Event) | 获取焦点回调 |
 | input | (ev: Event) | 失去焦点回调 |
 | select | (obj: sugggestion) | 选择下拉回调 |

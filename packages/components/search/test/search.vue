@@ -2,10 +2,12 @@
   <div style="display: flex;width: 100%;justify-content: space-around;">
     <m-search
       @change="handleChange"
-      :clearable="false"
+      immediate
+      default-value="MeriDesign"
     > </m-search>
     <m-search
       @change="handleChange"
+      type="enter"
       :border="false"
     > </m-search>
   </div>
