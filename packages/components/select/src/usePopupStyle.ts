@@ -26,13 +26,14 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 	const cssStyleVars = reactiveComputed(() => {
 		// 获取各种位置信息
 		const { width, height, left, right, top, bottom, x, y } = rect
+		console.log()
 		const { width: widthScreen, height: heightScreen } = windowsize
 		// 获取组件的中心点
-		const centerY = top + height / 2
-		const centerX = left + width / 2
+		const centerY = Math.floor(top + height / 2)
+		const centerX = Math.floor(left + width / 2)
 		// 获取屏幕的宽高
-		const screenHeight = heightScreen / 2
-		const screenWidth = widthScreen / 2
+		const screenHeight = Math.floor(heightScreen / 2)
+		const screenWidth = Math.floor(widthScreen / 2)
 
 		// 判断当前弹窗的朝向
 		const vertical = centerY > screenHeight ? 'top' : 'bottom'

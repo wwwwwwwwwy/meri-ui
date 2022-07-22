@@ -94,18 +94,20 @@
 .m-select-window {
 	transition: height 0.2s;
 }
-.zoom-in-top-enter-active > .m-select-menu,
-.zoom-in-top-leave-active > .m-select-menu {
+
+.m-select-zoom-enter-active > .m-select-menu,
+.m-select-zoom-leave-active > .m-select-menu {
 	opacity: 1;
-	transform: scaleY(1) !important;
+	transform: scaleY(1);
 	transition: transform 0.2s, opacity 0.2s;
 	transform-origin: center top;
 	&[placement^='top'] {
 		transform-origin: center bottom;
 	}
 }
-.zoom-in-top-enter-from > .m-select-menu,
-.zoom-in-top-leave-active > .m-select-menu {
+
+.m-select-zoom-enter-from > .m-select-menu,
+.m-select-zoom-leave-active > .m-select-menu {
 	opacity: 0;
-	transform: scaleY(0) !important;
+	transform: scaleY(0);
 }
