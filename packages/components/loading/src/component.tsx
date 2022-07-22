@@ -4,7 +4,16 @@
  * @date: 2022/7/4
  * @fileName: Loading
  */
-import {defineComponent, h, PropType, ref, Teleport, nextTick, inject, Transition, provide} from 'vue';
+import {
+    defineComponent,
+    h,
+    PropType,
+    ref,
+    Teleport,
+    nextTick,
+    inject,
+    Transition, onUnmounted,
+} from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import plane from "../image/plane.gif";
 import ball from "../image/ball.gif";
@@ -208,9 +217,11 @@ export default defineComponent({
             close();
         }
 
+
         void nextTick(() => {
             load();
         })
+
 
         ctx.expose({
             reload,

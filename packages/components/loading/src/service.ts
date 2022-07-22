@@ -5,7 +5,7 @@
  * @fileName: 组件
  */
 
-import {App, createApp, nextTick, watch} from "vue";
+import {App, createApp} from "vue";
 import component from "./component";
 
 
@@ -43,6 +43,7 @@ function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
 
     const instance: any = vm.mount(document.createElement('div'));
 
+
     return {
         reload: instance.reload,
         destroy: instance.destroy,
@@ -51,6 +52,7 @@ function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
 }
 
 export default function loading(options?: LoadingOptions) {
+
     return createLoadingComponent(options);
 }
 

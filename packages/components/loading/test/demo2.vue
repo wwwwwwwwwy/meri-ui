@@ -13,7 +13,7 @@ import loading from "../index";
 export default defineComponent({
   setup() {
 
-    const show = ref(true);
+    const show = ref(false);
 
     loading.service({
       target: ".test1",
