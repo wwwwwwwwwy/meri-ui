@@ -6,26 +6,22 @@
 </template>
 
 
-<script lang="ts">
-import {defineComponent, nextTick, ref, render} from "vue";
+<script setup>
+import {defineComponent, nextTick, onUnmounted, ref, render, onMounted} from "vue";
 import loading from "../index";
 
-export default defineComponent({
-  setup() {
+onUnmounted(async () => {
+  console.log('onMounted')
+  l.destroy();
+})
+const show = ref(false);
+const l = loading.service({
+  target: ".test1",
+  fullscreen: false,
+  duration: 50,
+})
 
-    const show = ref(false);
 
-    loading.service({
-      target: ".test1",
-      fullscreen: false,
-      duration: 50,
-    })
-    return {
-      show
-    }
-
-  },
-});
 </script>
 
 
