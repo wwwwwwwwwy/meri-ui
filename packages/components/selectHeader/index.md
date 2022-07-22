@@ -1,14 +1,14 @@
 ---
 index: 0
-text: SelectHeader
+text: 选择器输入框 SelectHeader
 sidebarDepth: 2
 ---
 
-# SelectHeader
+# 选择器输入框 SelectHeader
 
-### 基础用法
+### 基础用法(待完善)
 
-绑定 `v-model`到一个`string`类型的变量（`checked`或`uncheck`）
+可以参考 select 组件
 
-<demo src="./test/index.vue" langue="vue"  title="大小演示" desc=" 可以通过size来设置switch大小">
+<demo src="./test/index.vue" langue="vue"  title="基础演示" desc="">
 </demo>
