@@ -272,10 +272,12 @@ const Transfer = defineComponent({
                 <section class={'m-transfer-left-input'}>
                     <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch}></m-input>
                 </section>
-                <section class={['m-transfer-left-content']}>
+                <section class={['m-transfer-left-content']} style="display: flex;     align-items: center;">
 
                     {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} v-model={props.selectedIds} onChange={treeChange}></m-tree>
-                        : <div class={'search-text'}>没有找到任何内容</div>}
+                        : <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration>}
+
+                    {/* <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration> */}
                 </section>
             </div>
 
