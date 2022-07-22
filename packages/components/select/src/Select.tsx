@@ -283,6 +283,10 @@ const Select = defineComponent({
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
+				if (typeof window == 'undefined') {
+					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
+					return
+				}
 				if (props.virtual) {
 					// console.log('index', index)
 					scrollTo(index as number)

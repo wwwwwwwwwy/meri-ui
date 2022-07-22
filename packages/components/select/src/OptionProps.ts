@@ -28,7 +28,6 @@ export const optionProps = {
 export const optionSlots = [
 	// 自定义前置标题
 	'default'
-	// 自定义触发器
 ]
 
 // 下拉框触发的事件
