@@ -1,11 +1,4 @@
 <template>
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gm
-=======
->>>>>>> master
 	<div class="select">
 		<section>
 			<div>单选选择器</div>
@@ -21,35 +14,11 @@
 			</m-select>
 		</section>
 	</div>
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  <m-select :options="options" :moduleValue="value"></m-select>
-  <m-select disabled></m-select>
-  <m-select showSearch placeholder="请输入关键字"></m-select>
->>>>>>> master
 </template>
 
-<<<<<<< HEAD
-<script lang="ts">
-<<<<<<< HEAD
-=======
-</template>
-
-<script lang="ts">
->>>>>>> gm
-=======
-</template>
-
-<script lang="ts">
->>>>>>> master
-import { defineComponent, ref } from 'vue'
-import Select from '../src/Select'
-=======
 <script setup lang="ts">
 import { ref } from 'vue'
 const selectValue = ref()
->>>>>>> master
 
 const list = ref([
 	{
@@ -89,50 +58,7 @@ const list = ref([
 		id: '999',
 		name: '选项3索拉卡的放假阿拉山口几顿饭阿拉山口几顿饭拉卡时代峻峰阿斯蒂芬'
 	}
-<<<<<<< HEAD
-})
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import {defineComponent, ref, reactive} from "vue";
-
-export default defineComponent({
-  setup() {
-    return {
-      value: ref("123456"),
-      options: reactive([
-        {
-          name: "电脑",
-          id: 1,
-        },
-        {
-          name: "手机",
-          id: 2
-        },
-        {
-          name: "游戏",
-          id: 3
-        },
-        {
-          name: "WX",
-          id: 4
-        },
-        {
-          name: "QQ",
-          id: 5
-        },
-      ])
-    };
-  },
-});
->>>>>>> master
-=======
->>>>>>> gm
-=======
->>>>>>> master
-=======
 ])
->>>>>>> master
 </script>
 
 <style lang="less" scoped>

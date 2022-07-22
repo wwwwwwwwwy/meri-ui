@@ -45,7 +45,7 @@ export default {
     //  是否返回半选状态
     notNull: {
         type: Boolean as PropType<boolean>,
-        default: true
+        default: false
     },
     // 上下级联动
     linkage: {

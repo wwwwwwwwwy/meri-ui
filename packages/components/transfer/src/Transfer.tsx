@@ -12,7 +12,6 @@ const Transfer = defineComponent({
             multiple: true,
             checkStrictly: !props.linkage
         }
-        console.log(props.selectedIds)
 
         const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' })
 
@@ -38,31 +37,6 @@ const Transfer = defineComponent({
             return arr
         }
         const nodeList = computed(() => flatten(props.data, 0, null)).value
-
-        //监听tree数据变化
-        // watch(() => props.selectedIds, () => {
-        //     setDefaultSelectedData()
-        //     setSelectedData([], props.data)
-        // })
-
-        // 设置默认的勾选项
-        const setDefaultSelectedData = () => {
-            console.log(props.data)
-            props.data.forEach(item => {
-                // if (props.selectedIds.includes(item.id)) {
-                //     item.checked = 'checked'
-                // }
-                item.checked = 'checked'
-                // if (item.children && item.children.length) {
-                //     setDefaultSelectedData()
-                // }
-            })
-        }
-
-        // nextTick(() => {
-        //     setDefaultSelectedData()
-        //     data.selectedData = setSelectedData([], props.data)
-        // })
 
         /** 
          * 左侧tree勾选改变
