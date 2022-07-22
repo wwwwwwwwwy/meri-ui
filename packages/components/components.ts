@@ -15,7 +15,7 @@ export * from './message'
 export * from './radio'
 export * from './select'
 export * from './popup'
-
+export * from './toolTip'
 export * from './tabs'
 export * from './input'
 // export * from './inputNumber'
