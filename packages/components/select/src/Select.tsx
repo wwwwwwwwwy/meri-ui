@@ -13,7 +13,7 @@ import {
 	reactive,
 	Fragment
 } from 'vue'
-import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList,useElementVisibility } from '@vueuse/core'
+import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useElementVisibility } from '@vueuse/core'
 import { Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
@@ -282,12 +282,16 @@ const Select = defineComponent({
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
+				if (typeof window == 'undefined') {
+					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
+					return
+				}
 				if (props.virtual) {
 					// console.log('index', index)
 					scrollTo(index as number)
 					return
 				}
-				const el = refPopup.value.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
+				const el = refPopup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = el?.offsetTop - 40 || 0
 				refPopupContent.value.scrollTop = top
 			})
@@ -408,9 +412,13 @@ const Select = defineComponent({
 			// window
 			const window = (
 				<Teleport to="body">
-					<Transition name="zoom-in-top">
-						{selfOpen.value || props.isTree ? (
-							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }} v-show={selfOpen.value || !props.isTree}>
+					<Transition name="m-select-zoom">
+						{props.isTree || selfOpen.value ? (
+							<div
+								class="m-select-window"
+								style={{ ...windowStyle, ...getMenuSizeProp.value }}
+								v-show={!props.isTree || selfOpen.value}
+							>
 								<div
 									ref="popup"
 									class="m-select-menu"
