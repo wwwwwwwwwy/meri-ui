@@ -13,7 +13,7 @@ const Transfer = defineComponent({
             checkStrictly: !props.linkage
         }
 
-        const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' })
+        const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' as string, isSearchList: true as boolean })
 
         /*
          *   mt-多选树形结构
@@ -36,7 +36,7 @@ const Transfer = defineComponent({
             })
             return arr
         }
-        const nodeList = computed(() => flatten(props.data, 0, null)).value
+        const nodeList = computed(() => flatten(props.data, 0, null)).value;
 
         /** 
          * 左侧tree勾选改变
@@ -158,7 +158,7 @@ const Transfer = defineComponent({
 
         // 改变父级的勾选状态
         const changeParentStatus = (parentData: TreeNode) => {
-            parentData.checked = ChangeStatus(parentData.children)
+            parentData.checked = ChangeStatus(parentData.children || [])
             if (parentData.parent && parentData.children) {
                 changeParentStatus(parentData.parent)
             }
@@ -173,7 +173,7 @@ const Transfer = defineComponent({
                 })
             }
             else {
-                changeParentStatus(childrData.parent)
+                changeParentStatus(childrData.parent || [])
             }
         }
 
@@ -198,7 +198,7 @@ const Transfer = defineComponent({
                 changeChildrenStatus(nodeData)
             } else {
                 // 改变父级勾选状态
-                changeParentStatus(nodeData.parent)
+                changeParentStatus(nodeData.parent || [])
             }
 
             data.selectedData = setSelectedData([], mulData)
@@ -248,6 +248,14 @@ const Transfer = defineComponent({
             return data;
         }
 
+        const changeSearch = () => {
+            if (data.searchValue.trim() !== '') {
+                data.isSearchList = nodeList.some(item => (item.name + '')?.includes(data.searchValue))
+            } else {
+                data.isSearchList = true
+            }
+        }
+
         return () => {
             const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
 
@@ -262,10 +270,12 @@ const Transfer = defineComponent({
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue}></m-input>
+                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch}></m-input>
                 </section>
                 <section class={['m-transfer-left-content']}>
-                    <m-tree onChange={treeChange} {...treeProps} filterNodeMethod={data.searchValue} v-model={props.selectedIds}></m-tree>
+
+                    {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} v-model={props.selectedIds} onChange={treeChange}></m-tree>
+                        : <div class={'search-text'}>没有找到任何内容</div>}
                 </section>
             </div>
 
