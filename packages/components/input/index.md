@@ -50,9 +50,8 @@ sidebarDepth: 2
 | model-value / v-model   | number / undefined | —              | —      | 选中项绑定值    |
 | type                    | string             | text/password/textarea/vericode | text  | 输入框的类型 vericode为密码输入框类型   |
 | placeholder             | string             |                | 请输入  | 输入框提示文字  |
-| errorText               | string             | —              | null   | 错误信息提示    |
-
-| prefixIcon              | string              |                |        | 前图标          |
+| errorText               | string             | —              | null   | 错误信息提示    | |
+ prefixIcon              | string              |                |        | 前图标          |
 | suffixIcon              | string              |                |        | 后图标          |
 | clearable              | boolean              |    true/false     |           |  清空 输入框
 | rows              | number              |        |            4     |  输入框行数，仅 type 为 'textarea' 时有效

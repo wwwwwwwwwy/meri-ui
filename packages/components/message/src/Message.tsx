@@ -79,7 +79,7 @@ const Message = defineComponent({
                                 return (
                                     (!state.arr[index] || state.arr[index] <= 46) ? 
                                         //单行文本
-                                        <li ref={el => {lisRef.value[index] = el}} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
+                                        <li ref={el => {lisRef.value[index] = el}} style={{ opacity: 1 - (index * 0.2)}} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
                                             <span>
                                                 {
                                                     item.type == 'success' ? <IconMeriComponentMessageSuccess size={20}/> : ''
@@ -113,7 +113,7 @@ const Message = defineComponent({
                                         :
 
                                         //多行文本
-                                        <li class={`area-message-item ${item.type} ${item.className ? item.className : ''}`}>
+                                        <li style={{ opacity: 1 - (index * 0.2)}} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
                                             <div>
                                                 <span>
                                                     {
@@ -189,7 +189,7 @@ const closeMessage = (index:any)=>{
 
 
 // 消息显示时长
-const timer = ref<number>(5000);
+const timer = ref<number>(2000);
 
 // 创建的示例
 const instance = ref<VNode>();
@@ -197,6 +197,7 @@ const instance = ref<VNode>();
 // 处理数据
 function handleData(type: string, obj: Object): void {
     // 数据添加
+    if(state.messageList.length>=5)return;
     state.messageList.unshift({ type, ...obj});
     // 数据删除
     setTimeout(() => {
