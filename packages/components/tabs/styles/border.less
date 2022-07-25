@@ -2,6 +2,7 @@
   background-color: #FFFFFF;
   border-radius: 4px;
 
+
   .m-tab {
     display: inline-flex;
     justify-content: center;
@@ -11,19 +12,19 @@
     font-size: 14px;
     font-weight: 400;
     border: 1px solid var(--gray-400);
-    transition: border .2s;
-
-    &:not(:last-child) {
-      border-right: none;
-    }
-
+    transition: border .3s;
 
     &:first-child {
       border-radius: 4px 0 0 4px;
     }
 
+
     &:last-child {
       border-radius: 0 4px 4px 0;
+    }
+
+    &:not(:last-child) {
+      border-right: 0;
     }
 
 
@@ -34,10 +35,7 @@
 
     &__active {
       color: var(--blue-500);
-      background-color: var(--blue-100);
-      //font-weight: 700;
       border-color: var(--blue-500);
-      transition: all 0.3s;
 
       & + div {
         border-left-color: var(--blue-500);
@@ -66,6 +64,20 @@
     min-width: 72px;
     padding: 3px 8px;
   }
+
+  .m-tabs-bar {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .m-tabs-bar {
+    height: 100%;
+    background-color: var(--blue-100);
+    z-index: -1;
+    //border-radius: 4px;
+
+  }
+
 
 }
 

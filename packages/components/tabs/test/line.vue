@@ -19,7 +19,7 @@ export default defineComponent({
     const items = ref<any[]>([
       {
         id: "1",
-        name: `标签一`,
+        name: `标签一1221`,
         disabled: false,
       },
       {

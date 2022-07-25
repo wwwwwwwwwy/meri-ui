@@ -37,6 +37,7 @@ function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
 
     const vm: App = createApp(component, options as any);
 
+
     vm.provide('loading-notice-api', () => {
         vm.unmount(); //卸载组件
     });

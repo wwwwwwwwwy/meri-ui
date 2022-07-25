@@ -14,6 +14,7 @@ sidebarDepth: 2
 </demo>
 
 
+
 <demo src="./test/border.vue" langue="vue"  title="基本用法" desc="border模式">
 </demo>
 

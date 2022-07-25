@@ -10,10 +10,10 @@
 import {defineComponent, nextTick, onUnmounted, ref, render, onMounted} from "vue";
 import loading from "../index";
 
-onUnmounted(async () => {
-  console.log('onMounted')
-  l.destroy();
-})
+// onUnmounted(async () => {
+//   console.log('onMounted')
+//   l.destroy();
+// })
 const show = ref(false);
 const l = loading.service({
   target: ".test1",
