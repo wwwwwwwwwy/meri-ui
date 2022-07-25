@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-07-21 10:34:02
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2022-07-21 18:23:03
  */
 export * from './avatar'
 export * from './button'
@@ -28,6 +28,8 @@ export * from './treeSelect'
 export * from './inputNumber'
 
 export * from './Steps'
+export * from './Tips'
+export * from './Popover'
 export * from './breadcrumb'
 export * from './notification'
 export * from './loading'
