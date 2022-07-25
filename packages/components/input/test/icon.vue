@@ -14,7 +14,6 @@
       <IconMeriActionSearch  :size="16"  ></IconMeriActionSearch>
     </template>
   </m-input>
-  value:{{ value }}
 </template>
 
 
