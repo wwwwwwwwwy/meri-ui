@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 20:41:50
+ * @LastEditTime: 2022-07-21 17:29:26
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -39,6 +39,7 @@ export function getRelativePosition(element: HTMLElement) {
 }
 // 获取浏览器窗口的宽和高
 export function getViewArea() {
+  if (typeof window == 'undefined') return;
   if (document.compatMode == "BackCompat") {
     // 怪异模式
     return {
@@ -88,7 +89,7 @@ export const widthOrHeightOutOfRange = (type: "width" | "height", target: HTMLEl
   // 获取元素位置位置
   const { x, y } = getRelativePosition(target);
   // 获取元素的宽高
-  const windowSize = getViewArea();
+  const windowSize: any = getViewArea();
   if (type === "width") {
     return x >= windowSize.width / 2;
   }

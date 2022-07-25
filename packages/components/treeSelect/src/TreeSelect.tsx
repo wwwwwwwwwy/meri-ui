@@ -19,15 +19,13 @@ const TreeSelect = defineComponent({
 		//节点props字段处理
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
-
-
 		//将树数据转成一维数组给select组件回显使用
 		const options = computed(() => {
 			return flatten(source, null)
 		})
 
 		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size} = props
-
+		hasConfirm = props.multiple?hasConfirm:false
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, parent: TreeNode | null) => {
 			let arr: Array<TreeNode> = []
