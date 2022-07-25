@@ -95,7 +95,6 @@ export default defineComponent({
         MButton: button,
         Vue3Lottie
     },
-    emits: ["notice"],
     setup(props, ctx) {
 
         // 0 加载  1 加载失败
@@ -108,6 +107,8 @@ export default defineComponent({
         let timeoutTimer: any = null; //  超时定时器实例
 
         let progressBarTimer: any = null; // 进度条定时器实例
+
+        let destroyComponentTimer: any = null; // 自我毁灭定时器
 
         const progress = ref(0); // 进度
 
@@ -143,7 +144,7 @@ export default defineComponent({
         // 超时
         function useTimeoutTimer() {
             timeoutTimer = setTimeout(() => {
-                clearInterval(timeoutTimer); // 清除定时器
+                clearTimeout(timeoutTimer); // 清除定时器
                 state.value = 1; // 设置状态
                 if (props.progressBar) progress.value = 0; // 设置进度
             }, 1000 * props.duration);
@@ -203,11 +204,22 @@ export default defineComponent({
             notice();
         }
 
+        // 未找到挂载对象 自我毁灭
+        function destroyComponent() {
+            destroyComponentTimer = setInterval(() => {
+                getTarget();
+                if (target === null) {
+                    destroy();
+                }
+            }, 5000);
+        }
+
         // 销毁
         function destroy() {
             if (props.callMethod === "service") { // 服务方式调用才需要清除定时器
-                clearInterval(progressBarTimer); // 清除进度条定时器
                 clearTimeout(timeoutTimer); // 清除超时定时器
+                clearInterval(progressBarTimer); // 清除进度条定时器
+                clearInterval(destroyComponentTimer); // 清除自我毁灭定时器
                 if (props.progressBar) {
                     randomProgress.value = 100;
                     useProgressBarTimer();
@@ -220,6 +232,7 @@ export default defineComponent({
 
         void nextTick(() => {
             load();
+            destroyComponent();
         })
 
 
@@ -230,7 +243,6 @@ export default defineComponent({
 
 
         return () => {
-
             const loadNode = (
                 <div class="m-loading-animation">
                     <Vue3Lottie
