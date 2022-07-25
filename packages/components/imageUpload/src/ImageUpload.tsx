@@ -38,7 +38,7 @@ const ImageUpload = defineComponent({
         let num = -1;
         const disableUpload = ref(true)
         const modalStatus = ref(true)
-        const valueinput=ref(null)
+        const valueinput = ref(null)
         const itemSelect: any = reactive({ scale: 1, src: '', index: null });
         const imageUploadProp: any = reactive({})
         return () => {
@@ -57,7 +57,7 @@ const ImageUpload = defineComponent({
                         imgList.push({ status: 'process', src: ``, index: indexs, width: '0', scale: 0 })
                         uploadImgProcess(formData, indexs)
                     }
-                    valueinput.value=null
+                    valueinput.value = null
                 }
 
             }
@@ -166,9 +166,9 @@ const ImageUpload = defineComponent({
             const scaleChange = (str: string) => {
                 if (str == 'reduce') {
                     itemSelect.scale > 0.4 && (itemSelect.scale -= 0.1)
-                } 
-                else if(str=='orgin'){
-                    itemSelect.scale=1
+                }
+                else if (str == 'orgin') {
+                    itemSelect.scale = 1
                 }
                 else {
                     itemSelect.scale < 2 && (itemSelect.scale += 0.1)
@@ -253,16 +253,19 @@ const ImageUpload = defineComponent({
                     </div>) : null}
                     <aside class={{ 'm-image-modal': true, 'm-image-modal-status': modalStatus.value }}>
                         <div class='m-img-content' onWheel={(event) => wheelImg(event)}>
-                            <img src={itemSelect.src} alt="" style={{ transform: `scale(${itemSelect.scale || 1})` }} />
+                            <div  draggable="true">
+                            <img src={itemSelect.src} alt="" style={{ transform: `scale(${itemSelect.scale || 1})` }}/>
+                            </div>
+                           
                         </div>
                         <div class='m-close-img-modal' onClick={closeModal}>
                             <IconMeriComponentCancel size={36} color='#606468' />
                         </div>
                         <div class={['m-turn-left-btn', 'm-turn-btn']} onClick={() => imgTurn('left')}>
-                        <BtnIcon/>
+                            <BtnIcon />
                         </div>
                         <div class={['m-turn-right-btn', 'm-turn-btn']} onClick={() => imgTurn('right')}>
-                          <BtnIcon/>
+                            <BtnIcon />
                         </div>
                         <footer class='m-footer-oprate-box'>
                             <IconMeriActionScan size={12} onClick={() => scaleChange('orgin')} />

@@ -18,21 +18,15 @@ import {
 import MButton from "../../button";
 
 import { 
-    IconMeriComponentClose, 
-    IconMeriComponentNotificationSuccess,
-    IconMeriComponentNotificationError,
-    IconMeriComponentNotificationInfo,
-    IconMeriComponentNotificationWarning
+    
 }  
 from 'meri-icon';
 import "meri-icon/lib/style.css"
 import { selectHeaderEmits } from '../../selectHeader/src/SelectHeaderProps';
 
 const iconRenderMap = {
-    info: () => <IconMeriComponentNotificationInfo size={24} />,
-    success: () => <IconMeriComponentNotificationSuccess size={24} />,
-    warning: () => <IconMeriComponentNotificationWarning size={24} />,
-    error: () => <IconMeriComponentNotificationError size={24} />,
+ 
+   
     // default: () => null
 }
 interface StyleAttr {
