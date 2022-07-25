@@ -20,8 +20,8 @@ const ToolTipProps = {
     
     // 类型
     type: {
-        type: String as PropType<BannerType>,
-        default: BannerType.default
+        type: String as PropType<ToolTipType>,
+        default: ToolTipType.default
     },
     message: {
         type: String as PropType<String>,
