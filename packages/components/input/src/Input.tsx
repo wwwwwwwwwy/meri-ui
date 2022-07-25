@@ -87,7 +87,7 @@ const Input = defineComponent({
                 if ((props.prefixIcon || slots.prefix)) {
                     let type = props.prefixIcon;
                     const CurrenIcon = components[type];
-                    prefixIcon = <div class="prefix-icon">{slots.prefix ? <div class='m-icon'>{slots.prefix()} </div> : null}  {props.prefixIcon ? <div class='m-icon'><CurrenIcon size={16}></CurrenIcon></div> : null} </div>
+                    prefixIcon = <div class={["prefix-icon",slots.prefix?'':'prefix-icon-right']}>{slots.prefix ? <div class='icon'>{slots.prefix()} </div> : null}  {props.prefixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} </div>
                 }
 
                 //清空图标 +  后图标
@@ -95,7 +95,7 @@ const Input = defineComponent({
                 if (props.suffixIcon || slots.suffix || hasClear) {
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
-                    suffixIcon = <div class="suffix-icon">{slots.suffix ? <div class='m-icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='m-icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='m-icon clear' onClick={() => emit("update:modelValue", "")}> <IconMeriComponentCancel size={16}></IconMeriComponentCancel></div> : null}</div>
+                    suffixIcon = <div class={["suffix-icon",slots.suffix ?'':'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={() => emit("update:modelValue", "")}> <IconMeriComponentCancel size={16}></IconMeriComponentCancel></div> : null}</div>
                 }
 
                 // 前内容

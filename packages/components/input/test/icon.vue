@@ -6,12 +6,12 @@
 
   <m-input v-model="value" :clear="true">
     <template #prefix>
-      <m-button style="margin: 0 8px" type="primary" size="small">主要按钮</m-button>
+      <m-button  type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
   <m-input v-model="value" :clear="true">
     <template #suffix>
-      <IconMeriActionSearch  :size="16"  ></IconMeriActionSearch>
+      <m-tag color="#fff" bg-color="#000"> 自定义颜色 </m-tag>
     </template>
   </m-input>
 </template>
@@ -25,8 +25,22 @@ import "meri-icon/lib/style.css"
 export default defineComponent({
   components:{IconMeriActionAdd,IconMeriActionSearch},
   setup() {
+    const list = ref([
+      {
+        key: 1,
+        label: 11,
+      },
+      {
+        key: 1,
+        label: 22,
+      },
+      {
+        key: 1,
+        label: 33,
+      },
+    ]);
     const value = ref("");
-    return { value };
+    return { value ,list};
   },
 });
 </script>
