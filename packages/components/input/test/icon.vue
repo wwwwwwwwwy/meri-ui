@@ -6,7 +6,7 @@
 
   <m-input v-model="value" :clear="true">
     <template #prefix>
-      <IconMeriActionSearch  :size="16"  ></IconMeriActionSearch>
+      <m-button style="margin: 0 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
   <m-input v-model="value" :clear="true">
