@@ -10,8 +10,6 @@
      <m-button type="primary" @click="openModal">打开弹窗</m-button>
   </div>
 </template>
-
-
 <script lang="ts">
 import { log } from 'console'
 import { defineComponent, ref } from 'vue'

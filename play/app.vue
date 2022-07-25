@@ -1,19 +1,13 @@
 <template>
   <div>
-    <m-modal type='default' :visible='show' :title="'我是一个小谭窗'" @close='close'>
-      <span>你好小朋友</span>
-	  <template #content>
-		  <div style="height:99px">
-			  dddddddddddddddddddddddddddddddddddddddddd
-			  ddddddd
-			  ddddddddddddddddddddddddddddvddddddddddddddv
-		  </div>
-	  </template>
-      <template #footer>
-        <m-button type="default" @click='closeModal'>close</m-button>
-        <m-button type="primary">primary</m-button>
-      </template>
-    </m-modal>
+    <m-empty>
+		 <template #content>
+            <div class="content-box">我是自定义描述<a>查看详情</a></div>
+        </template>
+		  <template #footer>
+            <m-button type="primary" >按钮</m-button>
+        </template>
+	</m-empty>
   </div>
 </template>
 

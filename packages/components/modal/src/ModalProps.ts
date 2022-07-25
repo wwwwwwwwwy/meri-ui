@@ -15,7 +15,6 @@ export enum ModalType {
 
 
 const ModalProps = {
-    
     // 类型
     type: {
         type: String as PropType<ModalType>,
