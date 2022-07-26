@@ -16,9 +16,4 @@ export const SidebarCustomProps = {
         type: Boolean as PropType<boolean>,
         default: true
     },
-    // 开启点击按钮收起
-    openClose: {
-        type: Boolean as PropType<boolean>,
-        default: true
-    }
 }

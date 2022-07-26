@@ -7,153 +7,89 @@
 @grey-300: #414859;
 @white: #fff;
 @theme: #21262f;
-@box-shadow-right:(2px 0 10px rgba(24, 28, 34, 1));
-.p-sidebar-custom {
-    display: flex;
-    font-size: 0;
-    height: @height0;
-    overflow: hidden;
+@box-shadow-right: (2px 0 10px rgba(24, 28, 34, 1));
+
+.p-SidebarCustomProps-box {
+    height: 100%;
     position: relative;
-    width: 100%;
-}
 
-.p-sidebar-custom-col-resize {
-    cursor: col-resize;
+    .p-dragAnddrop {
+        position: absolute;
+        left: 0px;
+        background: #fff;
+        width: 4px;
+        height: 100%;
+        z-index: 100;
+        top: 0;
+        cursor: e-resize;
 
-    .p-sidebar-left {
-        pointer-events: none;
     }
-}
 
-.p-sidebar-custom-col-resize>div {
-    pointer-events: none;
-    user-select: none;
-}
+    .p-dragAnddrop-hover {
+        position: absolute;
+        left: 0px;
+        background: #fff;
+        width: 4px;
+        height: 100%;
+        z-index: 101;
+        top: 0;
+        cursor: e-resize;
+    }
 
-.p-sidebar-custom-normal {
-    .p-sidebar-custom-btn {
-        border-radius: 12px;
-        height: 24px;
-        line-height: 24px;
-        transform: translateX(-12px);
-        width: 24px;
+    .p-dragAnddrop-hover:hover {
+        background: #246FE5;
+    }
 
-        svg {
-            height: 12px;
-            width: 1@width7;
+    .backgroundClicko {
+        background: #fff;
+        cursor: e-resize;
+    }
+
+    .backgroundClick {
+        background: #246FE5;
+        cursor: e-resize;
+    }
+
+    .p-SidebarCustomProps {
+        // min-width: 240px;
+        max-width: 680px;
+        height: 100%;
+        background: #F1F4F6;
+        margin: 0 13px;
+        position: relative;
+
+
+
+        .p-content {
+            overflow: hidden;
+            height: 100%;
         }
+
+
     }
 }
 
-.p-sidebar-custom-large {
-    .p-sidebar-custom-btn {
-        border-radius: 14px;
-        height: 28px;
-        line-height: 28px;
-        transform: translateX(-14px);
-        width: 28px;
+.p-SidebarCustomProps-icon {
+    .icon-img-right {
+        width: 50px;
+        height: 60px;
+        position: absolute;
+        left: 2px;
+        z-index: 1000;
+        cursor: pointer;
+        top: 0px;
 
-        svg {
-            height: 16px;
-            width: 16px;
-        }
     }
-}
-
-.p-sidebar-custom-line {
-    background-color: @blue-500;
-    height: @height0;
-    left: 222px;
-    pointer-events: none;
-    position: absolute;
-    top: 0;
-    width: @width7;
-    z-index: 11;
-}
-
-.p-sidebar-custom-bar {
-    height: @height0;
-    position: absolute;
-    top: 0;
-    width: 3px;
-    z-index: 11;
-}
-
-.p-sidebar-custom-bar-change-size {
-    cursor: col-resize;
-
-    &:hover {
-        before {
-            background-color: @blue-500;
-            content: '';
-            display: block;
-            height: @height0;
-            position: absolute;
-            right: 1px;
-            top: 0;
-            width: @width7;
-            z-index: 11;
-        }
-    }
-}
-
-.p-sidebar-custom-btn {
-    background-color:@theme;
-    border: 1px solid @grey-300;
-    box-shadow: @box-shadow-right;
-    cursor: pointer;
-    display: inline-block;
-    font-size: 0;
-    overflow: hidden;
-    position: absolute;
-    text-align: center;
-    top: 16px;
-    transition: background-color 0.3s, left 0.3s;
-    z-index: 12;
-
-    &:hover {
-        background-color: @blue-500;
-        border-color: @blue-500;
-
-        svg {
-            path {
-                fill: @white;
-            }
-        }
+   
+    .icon-img-left {
+        width: 50px;
+        height: 60px;
+        position: absolute;
+        left: -8px;
+        z-index: 1000;
+        cursor: pointer;
+        top: 0px;
     }
 
-    svg {
-        font-size: 0;
-        margin-top: -2px;
-        transition: transform 0.3s;
-        vertical-align: middle;
-
-        path {
-            transition: fill 0.3s;
-        }
-    }
-}
-
-.p-sidebar-custom-btn-rotate {
-    svg {
-        transform: rotate(180deg);
-    }
-}
-
-.p-sidebar-left {
-    background-color: @blue-500;
-    border-right: 1px solid @grey-300;
-    height: @height0;
-    overflow: auto;
-    position: relative;
-    transition: width 0.3s;
-    width: 224px;
-    z-index: 10;
-}
-
-.p-sidebar-right {
-    height: @height0;
-    overflow: auto;
-    transition: width 0.3s;
-    width: calc(100% - 224px);
+    img:hover {}
 }

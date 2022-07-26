@@ -5,103 +5,107 @@
  * @LastEditTime: 2022-06-22 17:00
  * @Description: 侧边栏
  */
-import { defineComponent, h, ref, reactive, PropType, StyleValue, computed } from 'vue';
+
+import { defineComponent, h, ref, reactive, PropType, StyleValue, computed, onMounted, watch } from 'vue';
 import { SidebarCustomProps } from './SidebarCustomProps'
-import doubleleft from '../styles/arrow_double_left.svg'
-const SidebarCustomDataL: any = reactive({
-    pointX: 0,
-    windowWidth: 0,
-    minWidth: 0,
-    maxWidth: 0,
-    lineStatus: false, // 线条显示
-    leftShow: true, // 左侧栏显示
-    leftWidth: 0, // 左侧宽度
-    leftWidthHistory: 0, // 左侧宽度 - 历史记录
-    left: 0 // 容器距离坐标的距离
-})
-const al = { left: SidebarCustomDataL.pointX - SidebarCustomDataL.left - 1 + 'px' }
-const wel = { left: SidebarCustomDataL.leftWidth - 2 + 'px' }
-const widthSide = { width: SidebarCustomDataL.leftWidth + 'px' }
-const sidewidth = { width: `calc(100% - ` + SidebarCustomDataL.leftWidth + `px)` }
-const openCoseLeft = { left: SidebarCustomDataL.leftWidth ? SidebarCustomDataL.leftWidth : (SidebarCustomDataL.windowWidth >= 1920 ? 22 : 20) + `px` }
+import doubleleft from '../styles/img/Group4.svg'
+import doubleright from '../styles/img/1.svg'
+import { template } from 'lodash';
 const SidebarCustom = defineComponent({
     name: "SidebarCustom",
     props: SidebarCustomProps,
-    emits: ['click', "input", "change", 'update:modelValue'],
+    emits: ['click', "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
-        const sidebarCustomClass = computed(() => ['p-sidebar-custom',
-            SidebarCustomDataL.pointX && 'p-sidebar-custom-col-resize',
-            SidebarCustomDataL.windowWidth >= 1920 ? 'p-sidebar-custom-large' : 'p-sidebar-custom-normal'
-        ]);
-        const widthSidebarCustomClass = computed(() => ['p-sidebar-custom-bar',
-            { 'p-sidebar-custom-bar-change-size': props.changeSize && SidebarCustomDataL.leftWidth }
-        ]);
-        const openCloseHtml = computed(() => [SidebarCustomDataL.leftWidth ? 'p-sidebar-custom-btn-normal' : (slots.icon ? '' : 'p-sidebar-custom-btn-rotate')])
-        console.log(openCloseHtml)
-        const MSelected = (event: Event): void => {
-            console.log(event)
+        const ifButtonShow = ref(props.show) // 左侧还是右侧图标
+        const rightPonsition = ref(props.width)
+        const boxWidth = ref(0)
+        const backgroundClick = ref('')
+        const divDraggble = ref('')
+        const widthO = ref(props.width) // 默认宽度
+        const ifShowDivs = ref(true)
+        const onClickHideRight = () => { // 点击切换是否展示 侧边框
+            ifButtonShow.value = !ifButtonShow.value
+            if (ifButtonShow.value) {
+                ifShowDivs.value = true
+            }
+            onMouns.clickDon = false
+            widthO.value = props.width
+            rightPonsition.value = widthO.value
         }
-        const Htmls = document.getElementById('app')
-        const Mousemove = (event: Event): void => {
-            console.log(event)
+        const onMouns = reactive({
+            clickDon: false
+        })
+        const clickDivHide = () => {
+            onMouns.clickDon = true
+            ifShowDivs.value = false
         }
-        const lineMove = (e: any): void => {
-            if (SidebarCustomDataL.pointX) return;
-            const { x } = e
-            if (x - SidebarCustomDataL.left <= SidebarCustomDataL.minWidth) SidebarCustomDataL.pointX = SidebarCustomDataL.minWidth + SidebarCustomDataL.left;
-            else if (x - SidebarCustomDataL.left >= SidebarCustomDataL.maxWidth) SidebarCustomDataL.pointX = SidebarCustomDataL.maxWidth + SidebarCustomDataL.left;
-            else SidebarCustomDataL.pointX = x;
+        const onMouseout = () => {
+            onMouns.clickDon = false
+            ifShowDivs.value = true
         }
-        const lineUp = (e: any): void => {
+        const onMousedown = (ev: Event) => {
+            onMouns.clickDon = true
+            boxWidth.value = 100
+            backgroundClick.value = '#246FE5'
+        }
+        const onDragendCheng = (ev: any) => {
+            if (ev.clientX < 680) {
+                if (ev.clientX < 240) {
+                    rightPonsition.value = 240
+                } else {
+                    rightPonsition.value = ev.clientX
+                }
+            } else {
+                rightPonsition.value = 680
+            }
+            onMouns.clickDon = false
+            ifShowDivs.value = true
+            widthO.value = rightPonsition.value
+        }
+        const onMousemove = (ev: any) => {
+            if (onMouns.clickDon) {
+                if (ev.clientX < 680) {
+                    rightPonsition.value = ev.clientX
+                    if (ev.clientX < 240) {
+                        rightPonsition.value = 240
+                    } else {
+                        rightPonsition.value = ev.clientX
+                    }
+                } else {
+                    rightPonsition.value = 680
+                }
+                onMouns.clickDon = false
+                ifShowDivs.value = true
+                widthO.value = rightPonsition.value
+            }
+        }
 
-        }
-        const lineDown = (e: any): void => {
-
-        }
-        const closeLeft = (e: any): void => {
-
-        }
-        console.log(sidebarCustomClass)
         return () => {
-            let mis = SidebarCustomDataL.pointX ? (<div
-                class='p-sidebar-custom-line'
-                style={al}
-            > </div>) : null
-            let widths = props.width ? (<div
-                class={widthSidebarCustomClass.value as any}
-                style={wel}
-                onMousedown={lineDown}
-            />) : null
+            let divDraggble: any = ''
+            let divClick: any = ''
+            if (!ifButtonShow.value) {
+                ifShowDivs.value = false
+            }
+            if (props.changeSize) {
+                //   可拖动线条
+                divDraggble = ifButtonShow.value ? <div draggable="true" onMouseup={onMouseout} onDrag={onMousemove} onDragend={onDragendCheng} class={['p-dragAnddrop', onMouns.clickDon ? 'backgroundClick' : null]} style={['left:' + (Number(rightPonsition.value) + 10) + 'px']}></div> : <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
+                //    辅助显示线条
+                divClick = !ifShowDivs.value ? null : <div onMousedown={clickDivHide} class={['p-dragAnddrop-hover']} style={['left:' + (Number(rightPonsition.value) + 10) + 'px']} ></div>
+            } else {
+                divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
+            }
 
-            let slotsIcon = slots.icon ? (<slot name="icon" />) : (<doubleleft />)
-            let openCloses = props.openClose ? (<div
-                class={openCloseHtml.value as any}
-                style={openCoseLeft}
-                onClick={closeLeft.bind(this)}
-            >
-                {slotsIcon}
-            </div>) : null
-
-            let leftSidebar = SidebarCustomDataL.leftShow ? (<div class="p-sidebar-left"
-                style={widthSide}
-            >
-                <slot name="left" />
-            </div>) : null
-            let sidebarRight = (<div class="p-sidebar-right" style={sidewidth}>
-                <slot name="right" />
-            </div>)
+            const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <img class={'icon-img-right'} onClick={(onClickHideRight)} src={doubleright} /></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><img class={'icon-img-left'} onClick={(onClickHideRight)} src={doubleleft} style={'left:' + (Number(widthO.value) - 16) + 'px'} /></span></div>
+            //   切换 左右icon
+            const ifShowDiv = ifButtonShow.value ? (<div class={['p-SidebarCustomProps',]} style={'width:' + widthO.value + 'px'}><div class={['p-content']}>{slots.default && slots.default()} </div> {iconRight}</div>) : iconRight
 
             return (
-                <div
-                    class={sidebarCustomClass.value as any}
-                    onMousemove={lineMove}
-                    onMouseup={lineUp}
-                >   {mis}
-                    {widths}
-                    {openCloses}
-                    {leftSidebar}
-                    {sidebarRight}
-                </div >
+                <div class={'p-SidebarCustomProps-box'} onDragenter={onMousedown} style={'width:' + boxWidth + '%'}>
+                    {ifShowDiv}
+                    {divClick}
+                    {divDraggble}
+                </div>
+
             )
         }
     }

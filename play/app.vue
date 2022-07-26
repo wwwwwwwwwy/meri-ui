@@ -1,6 +1,9 @@
 <template>
-  <div>
-    <m-SidebarCustom></m-SidebarCustom>
+  <div style="height: 100vh;">
+    <m-SidebarCustom :width="300">
+      啥也不是
+    </m-SidebarCustom>
+    <!-- <m-switch></m-switch> -->
   </div>
 </template>
 
@@ -9,6 +12,7 @@ import { defineComponent, ref } from "vue";
 
 export default defineComponent({
   setup() {
+    const content = ref('这是什么东西')
     const list = ref([
       {
         id: 1,
@@ -26,7 +30,7 @@ export default defineComponent({
 
     const clickItem = (...argu: any) => console.log(argu);
 
-    return { list, clickItem };
+    return { list, clickItem, content };
   },
 });
 </script>
