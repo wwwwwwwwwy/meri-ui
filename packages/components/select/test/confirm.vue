@@ -5,13 +5,15 @@
 			<m-select
 				v-model="selectValue"
 				:options="list"
-				flow="topLeft"
-				isTree
+				mode="tags"
+				:maxTagCount="2"
+				:maxTagTextLength="2"
 				multiple
 				clearable
-				searchable
 				hasConfirm
 			>
+			</m-select>
+			<m-select v-model="selectValue" :options="list" flow="topLeft" multiple clearable searchable hasConfirm>
 				<m-option
 					v-for="item in list"
 					:key="item.id"
@@ -25,17 +27,6 @@
 		</section>
 		<section>
 			<div>回显tag模式带确认</div>
-			<m-select
-				v-model="selectValue"
-				:options="list"
-				mode="tags"
-				:maxTagCount="2"
-				:maxTagTextLength="2"
-				multiple
-				clearable
-				hasConfirm
-			>
-			</m-select>
 		</section>
 	</div>
 </template>

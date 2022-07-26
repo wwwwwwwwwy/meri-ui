@@ -12,9 +12,10 @@ import {
 	provide,
 	reactive,
 	Fragment,
-	toRaw
+	toRaw,
+	onUpdated
 } from 'vue'
-import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useElementVisibility } from '@vueuse/core'
+import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn } from '@vueuse/core'
 import { Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
@@ -46,13 +47,11 @@ const Select = defineComponent({
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
-
 		// 当前显示的弹窗
 		const refPopup = templateRef<HTMLElement>('popup', null)
 
 		const refPopupContent = templateRef<HTMLElement>('content', null)
 
-		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
 
@@ -60,6 +59,7 @@ const Select = defineComponent({
 			if (selfOpen.value) {
 				refTrigger.value.focus()
 				emit('focus')
+				nextTick(updateIsScroll)
 				setTimeout(() => {
 					scrollToChecked()
 				}, 0)
@@ -111,6 +111,10 @@ const Select = defineComponent({
 				newEl.html = el.name.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
 				return newEl
 			})
+		})
+
+		watch(getSearchOptions, () => {
+			nextTick(updateIsScroll)
 		})
 
 		const getIsEmpty = computed(() => {
@@ -280,6 +284,20 @@ const Select = defineComponent({
 			overscan: 10
 		})
 
+		// const refVirtual = templateRef<HTMLElement>(containerProps.ref.value, null)
+
+		const isScroll = ref(false)
+
+		const updateIsScroll = () => {
+			const el = props.virtual ? containerProps.ref.value : refPopupContent.value
+			if (el) {
+				const { scrollHeight, clientHeight } = el
+				isScroll.value = scrollHeight > clientHeight
+			} else {
+				isScroll.value = false
+			}
+		}
+
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
@@ -382,7 +400,6 @@ const Select = defineComponent({
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
-							ref={refsOptions.value.set}
 							notRequiredFilter
 							value={el.id}
 							label={el.name}
@@ -395,13 +412,8 @@ const Select = defineComponent({
 
 			// footer
 			const footer = props.hasConfirm ? (
-				<section v-show={!getIsEmpty.value} class="m-select-menu-footer">
-					<Button
-						type={ButtonType.default}
-						size={Size.small}
-						style="margin-right:16px"
-						onClick={handleCancel}
-					>
+				<section v-show={!getIsEmpty.value} is-scroll={isScroll.value} class="m-select-menu-footer">
+					<Button type={ButtonType.default} size={Size.small} onClick={handleCancel}>
 						取消
 					</Button>
 					<Button type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
@@ -410,6 +422,32 @@ const Select = defineComponent({
 				</section>
 			) : null
 
+			// 滚动条区域
+			const popup = (
+				<div
+					ref="popup"
+					class="m-select-menu"
+					placement={windowStyle.placement}
+					size={props.size}
+					virtual={props.virtual}
+				>
+					{slots.panelHeader?.()}
+					{slots.default ? (
+						<section
+							ref="content"
+							class="m-select-menu-content"
+							style={getScrollSizeProp.value}
+							isEmpty={getIsEmpty.value}
+						>
+							{slots.default?.()}
+						</section>
+					) : (
+						option
+					)}
+					{getIsEmpty.value ? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div> : null}
+					{slots.panelFooter?.() || footer}
+				</div>
+			)
 			// window
 			const window = (
 				<Teleport to="body">
@@ -420,31 +458,7 @@ const Select = defineComponent({
 								style={{ ...windowStyle, ...getMenuSizeProp.value }}
 								v-show={!props.isTree || selfOpen.value}
 							>
-								<div
-									ref="popup"
-									class="m-select-menu"
-									placement={windowStyle.placement}
-									size={props.size}
-									virtual={props.virtual}
-								>
-									{slots.panelHeader?.()}
-									{slots.default ? (
-										<section
-											ref="content"
-											class="m-select-menu-content"
-											style={getScrollSizeProp.value}
-											isEmpty={getIsEmpty.value}
-										>
-											{slots.default?.()}
-										</section>
-									) : (
-										option
-									)}
-									{getIsEmpty.value
-										? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
-										: null}
-									{slots.panelFooter?.() || footer}
-								</div>
+								{popup}
 							</div>
 						) : null}
 					</Transition>

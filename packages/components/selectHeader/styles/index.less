@@ -54,12 +54,15 @@
 		transition: border-color 0.2s;
 		min-width: 96px;
 		box-sizing: border-box;
-		padding: 0 24px 0 12px;
+		padding-right: 24px;
+		padding-left: 12px;
+		// padding: 0 24px 0 12px;
 		min-height: 30px;
 		outline: none;
 		display: flex;
 		&-tags {
-			margin-right: 5px;
+			// vertical-align: middle;
+			margin-right: 4px;
 			height: fit-content;
 		}
 		&-multiple {
@@ -68,7 +71,7 @@
 			white-space: nowrap;
 		}
 		&-num {
-			padding: 0 5px;
+			padding: 0 4px;
 			color: var(--primary-color);
 		}
 		&-value {
@@ -86,7 +89,6 @@
 			font-weight: 400;
 			color: var(--notes-color);
 			flex-shrink: 0;
-			padding-right: 3px;
 			max-width: 30%;
 			overflow: hidden;
 		}
@@ -124,6 +126,9 @@
 
 		&[active='true'] {
 			border: 1px solid var(--blue-600);
+		}
+		&[mode='tags'] {
+			padding-left: 4px;
 		}
 		.m-select-tag {
 			margin-right: 4px;
