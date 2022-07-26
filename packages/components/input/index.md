@@ -1,6 +1,7 @@
 ---
 index: 0
 text: Input 输入框
+componentIndex:1
 sidebarDepth: 2
 ---
 
@@ -34,6 +35,16 @@ sidebarDepth: 2
 # 报错提示文案
 
 <demo src="./test/message.vue" langue="vue"  title="图标演示" desc="当错误提示信息不为空值时展示错误信息，为空时不展示">
+</demo>
+
+# 自定义宽度
+
+<demo src="./test/width.vue" langue="vue"  title="图标演示" desc="输入框自定义宽度">
+</demo>
+
+# 自定义高度
+
+<demo src="./test/height.vue" langue="vue"  title="图标演示" desc="输入框自定义高度">
 </demo>
 
 # 多行输入框

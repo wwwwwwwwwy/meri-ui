@@ -19,8 +19,12 @@
     border-radius: var(--big-radius);
 
     .m-button-span {
-        display: flex;
-        align-items: center;
+        display: block;
+        //display: flex;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        line-height: 100%;
     }
 
     // 背景颜色
@@ -197,6 +201,7 @@
 
     &.medium {
         height: 32px;
+        line-height: initial;
         &.padding {
             padding: 0 16px;
         }

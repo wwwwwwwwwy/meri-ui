@@ -31,6 +31,12 @@ sidebarDepth: 2
 <demo src="./test/loading.vue" langue="vue"  title="loading演示">
 </demo>
 
+### width  自定义宽度
+
+<demo src="./test/width.vue" langue="vue"  title="width演示">
+</demo>
+
+
 
 ## API
 
