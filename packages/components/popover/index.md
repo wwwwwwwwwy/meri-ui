@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 气泡确认框 Popover
+componentIndex: 4
 sidebarDepth: 2
 ---
 
