@@ -1,10 +1,4 @@
 <template>
-  <div style="height: 100vh;">
-    <m-SidebarCustom width="300" show="false">
-      啥也不是
-    </m-SidebarCustom>
-    <!-- <m-switch></m-switch> -->
-  </div>
 </template>
 
 <script lang="ts">

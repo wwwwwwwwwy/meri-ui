@@ -1,7 +1,7 @@
 ---
 index: 0
 text: 自定义侧边栏
-sidebarDepth: 2
+sidebarDepth: 3
 ---
 
 # 侧边栏 SidebarCustom
@@ -10,7 +10,7 @@ sidebarDepth: 2
 
 ## 演示
 
-### 可拖动状态 宽度设置  展示left框
+### 可拖动状态 宽度设置  展示left框 默认显示
 <demo src="./test/test.vue" ></demo>
 
 ## API

@@ -12,9 +12,7 @@ import doubleleft from '../styles/img/Group4.svg'
 import doubleright from '../styles/img/1.svg'
 import { template } from 'lodash';
 import Lefta from "./icon/lefta"
-import leftb from "./icon/leftb"
 import Righta from "./icon/righta"
-import rightb from "./icon/righta"
 const typeObj = {
     lefta: <Lefta />,
     right: <Righta />
@@ -24,6 +22,7 @@ const SidebarCustom = defineComponent({
     props: SidebarCustomProps,
     emits: ['click', "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
+        const num = ref(1)
         const ifButtonShow = ref(props.show) // 左侧还是右侧图标
         const rightPonsition = ref(props.width)
         const boxWidth = ref(0)
@@ -35,6 +34,7 @@ const SidebarCustom = defineComponent({
             ifButtonShow.value = !ifButtonShow.value
             if (ifButtonShow.value) {
                 ifShowDivs.value = true
+                num.value = 1
             }
             onMouns.clickDon = false
             widthO.value = props.width
@@ -57,35 +57,44 @@ const SidebarCustom = defineComponent({
             backgroundClick.value = '#246FE5'
         }
         const onDragendCheng = (ev: any) => {
-            if (ev.clientX < 680) {
-                if (ev.clientX < 240) {
-                    rightPonsition.value = 240
-                } else {
-                    rightPonsition.value = ev.clientX
-                }
-            } else {
-                rightPonsition.value = 680
+            if (num.value == 1) {
+                num.value = ev.clientX
             }
-            onMouns.clickDon = false
-            ifShowDivs.value = true
-            widthO.value = rightPonsition.value
-        }
-        const onMousemove = (ev: any) => {
             if (onMouns.clickDon) {
-                if (ev.clientX < 680) {
-                    rightPonsition.value = ev.clientX
-                    if (ev.clientX < 240) {
+                let ass = Number(props.width) + ev.clientX - num.value + 10
+                if (ass < 680 && ev.clientX > 0) {
+                    rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
+                    if (ass < 240) {
                         rightPonsition.value = 240
                     } else {
-                        rightPonsition.value = ev.clientX
+                        rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
                     }
-                } else {
+                } else if (ev.clientX > 680) {
                     rightPonsition.value = 680
                 }
                 onMouns.clickDon = false
                 ifShowDivs.value = true
                 widthO.value = rightPonsition.value
             }
+        }
+        const onMousemove = (ev: any) => {
+            if (num.value == 1) {
+                num.value = ev.clientX
+            }
+                let ass = Number(props.width) + ev.clientX - num.value + 10
+                if (ass < 680 && ev.clientX > 0) {
+                    rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
+                    if (ass < 240) {
+                        rightPonsition.value = 240
+                    } else {
+                        rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
+                    }
+                } else if (ev.clientX > 680) {
+                    rightPonsition.value = 680
+                }
+                onMouns.clickDon = false
+                ifShowDivs.value = true
+                widthO.value = rightPonsition.value
         }
 
         return () => {

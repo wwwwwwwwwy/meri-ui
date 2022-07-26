@@ -1,4 +1,5 @@
   <template>
     <m-SidebarCustom width="300" :show="true" :changeSize="true">
-    </m-SidebarCustom>
+    这是个啥
+   </m-SidebarCustom>
   </template>
