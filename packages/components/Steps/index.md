@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 步骤条 Steps
+componentIndex: 4
 sidebarDepth: 2
 ---
 

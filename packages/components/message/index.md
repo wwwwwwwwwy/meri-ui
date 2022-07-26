@@ -2,6 +2,7 @@
 index: 0
 text: Message 全局消息
 sidebarDepth: 2
+componentIndex: 2
 ---
 
 ### EventType 触发的事件

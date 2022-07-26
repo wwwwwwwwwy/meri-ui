@@ -6,12 +6,12 @@
 
   <m-input v-model="value" :clear="true">
     <template #prefix>
-      <m-button  type="primary" size="small">主要按钮</m-button>
+      <m-button style="margin-left: 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
   <m-input v-model="value" :clear="true">
     <template #suffix>
-      <m-tag color="#fff" bg-color="#000"> 自定义颜色 </m-tag>
+      <m-button  style="margin-right: 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
 </template>
