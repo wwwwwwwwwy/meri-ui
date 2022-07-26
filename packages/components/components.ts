@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-07-21 10:34:02
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-26 18:31:05
  */
 export * from './avatar'
 export * from './button'
@@ -40,3 +40,4 @@ export * from './guide'
 
 export * from './search'
 export * from './drawer'
+export * from './popover'
