@@ -11,10 +11,10 @@
   <m-button type="icon" icon-bg icon="IconMeriActionHelp" size="small">图标按钮</m-button>
   <br />
   <br />
-  <m-button type="text" disabled size="large"><IconMeriActionAdd  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
-  <m-button type="text" size="large"> <IconMeriActionAdd  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
-  <m-button type="text" size="medium"> <IconMeriActionAdd  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
-  <m-button type="text" size="small">图标按钮 <IconMeriActionAdd  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd></m-button>
+  <m-button type="text" disabled size="large"><IconMeriActionAdd style="margin-right: 8px"  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
+  <m-button type="text" size="large"> <IconMeriActionAdd style="margin-right: 8px"  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
+  <m-button type="text" size="medium"> <IconMeriActionAdd style="margin-right: 8px"  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
+  <m-button type="text" size="small">图标按钮 <IconMeriActionAdd style="margin-left: 8px"  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd></m-button>
 </template>
 <script lang="ts">
   import { defineComponent, ref } from "vue";

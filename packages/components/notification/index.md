@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 消息通知 Notification
+componentIndex: 2
 sidebarDepth: 2
 ---
 

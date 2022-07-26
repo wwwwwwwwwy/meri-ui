@@ -6,15 +6,14 @@
 
   <m-input v-model="value" :clear="true">
     <template #prefix>
-      <IconMeriActionSearch  :size="16"  ></IconMeriActionSearch>
+      <m-button style="margin-left: 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
   <m-input v-model="value" :clear="true">
     <template #suffix>
-      <IconMeriActionSearch  :size="16"  ></IconMeriActionSearch>
+      <m-button  style="margin-right: 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
-  value:{{ value }}
 </template>
 
 
@@ -26,8 +25,22 @@ import "meri-icon/lib/style.css"
 export default defineComponent({
   components:{IconMeriActionAdd,IconMeriActionSearch},
   setup() {
+    const list = ref([
+      {
+        key: 1,
+        label: 11,
+      },
+      {
+        key: 1,
+        label: 22,
+      },
+      {
+        key: 1,
+        label: 33,
+      },
+    ]);
     const value = ref("");
-    return { value };
+    return { value ,list};
   },
 });
 </script>
