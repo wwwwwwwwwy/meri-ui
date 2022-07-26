@@ -11,6 +11,7 @@ import { SidebarCustomProps } from './SidebarCustomProps'
 import doubleleft from '../styles/img/Group4.svg'
 import doubleright from '../styles/img/1.svg'
 import { template } from 'lodash';
+
 const SidebarCustom = defineComponent({
     name: "SidebarCustom",
     props: SidebarCustomProps,
