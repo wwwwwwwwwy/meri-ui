@@ -11,7 +11,7 @@
   <m-button type="icon" icon-bg icon="IconMeriActionAdd" size="medium">图标按钮</m-button>
   <br />
   <br />
-  <m-button type="text" ><IconMeriActionAdd  :size="16" :color="'red'" :hoverColor="'red'" ></IconMeriActionAdd> sss </m-button>
+  <m-button type="text" > <IconMeriActionAdd style="margin-right: 8px"  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
   <br />
 </template>
 <script lang="ts">

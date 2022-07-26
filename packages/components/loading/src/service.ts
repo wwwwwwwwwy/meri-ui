@@ -5,7 +5,7 @@
  * @fileName: 组件
  */
 
-import {App, createApp, nextTick, watch} from "vue";
+import {App, createApp} from "vue";
 import component from "./component";
 
 
@@ -37,11 +37,13 @@ function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
 
     const vm: App = createApp(component, options as any);
 
+
     vm.provide('loading-notice-api', () => {
         vm.unmount(); //卸载组件
     });
 
     const instance: any = vm.mount(document.createElement('div'));
+
 
     return {
         reload: instance.reload,
@@ -51,6 +53,7 @@ function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
 }
 
 export default function loading(options?: LoadingOptions) {
+
     return createLoadingComponent(options);
 }
 

@@ -29,7 +29,7 @@ const Drawer = defineComponent({
             console.log(props.shadow)
             return (
                 props.show ? 
-                <TransitionGroup name="move" tag='div'>
+                <TransitionGroup name="drawer" tag='div'>
                     {
                         props.shadow ? 
                         <div className="modalShadow" style={{width: props.width ? `calc(100vw - ${props.width})` : 'calc(100vw - 240px)'}} onClick={clickShadow}>

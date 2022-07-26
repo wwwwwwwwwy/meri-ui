@@ -33,7 +33,7 @@ sidebarDepth: 2
 
 ### 带确定按钮的下拉
 <figure style="display:flex">
-    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-confirm.vue" langue="vue"  title="单选"></demo>
+    <!-- <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-confirm.vue" langue="vue"  title="单选"></demo> -->
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-confirm.vue" langue="vue"  title="多选" ></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-confirm.vue" langue="vue"  title="搜索" ></demo>
 </figure>

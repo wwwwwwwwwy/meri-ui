@@ -18,7 +18,6 @@
     v-model="value"
   >
   </m-input>
-  value:{{ value }}
 </template>
 
 

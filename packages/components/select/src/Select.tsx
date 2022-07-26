@@ -10,10 +10,7 @@ import {
 	Transition,
 	nextTick,
 	provide,
-	reactive,
-	Fragment,
-	toRaw,
-	onUpdated
+	reactive
 } from 'vue'
 import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn } from '@vueuse/core'
 import { Size } from '../../utils/types'
@@ -193,7 +190,6 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
-				// console.log('newval', newVal)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
@@ -306,7 +302,6 @@ const Select = defineComponent({
 					return
 				}
 				if (props.virtual) {
-					// console.log('index', index)
 					scrollTo(index as number)
 					return
 				}

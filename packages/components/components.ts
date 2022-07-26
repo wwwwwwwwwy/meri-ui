@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-07-21 10:34:02
+ * @LastEditTime: 2022-07-26 11:08:03
  */
 export * from './avatar'
 export * from './button'
@@ -11,22 +11,27 @@ export * from './checkbox'
 export * from './icon'
 export * from './imageUpload'
 export * from './fileUpload'
+export * from  './empty'
 export * from './message'
+export * from './modal'
 export * from './radio'
 export * from './select'
 export * from './popup'
-
+export * from './toolTip'
 export * from './tabs'
 export * from './input'
 // export * from './inputNumber'
 export * from './logo'
 export * from './switch'
 export * from './selectHeader'
+export * from './transfer'
 export * from './tree'
 export * from './treeSelect'
 export * from './inputNumber'
 
 export * from './Steps'
+export * from './tips'
+export * from './popover'
 export * from './breadcrumb'
 export * from './notification'
 export * from './loading'
