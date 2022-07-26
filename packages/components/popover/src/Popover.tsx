@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-25 20:53:58
+ * @LastEditTime: 2022-07-26 16:18:46
  * @Description: 
  */
 import { useEventListener } from '@vueuse/core'
@@ -27,12 +27,19 @@ import { useZIndex } from '../../../components/utils/z-index'
 import { popoverProps } from './PopoverProps'
 import { placementBottom, placementBottomEnd, placementBottomStart, placementTop } from '../../../components/dropdown/popover/src/tools'
 import { PopPositionType, PositionEnum, PositionType, PosiType } from '../../../components/dropdown/popover/src/type'
-import * as components from "meri-icon";
+import {
+    IconMeriComponentNotificationInfo, IconMeriComponentDialogDelete
+}
+    from 'meri-icon';
 import "meri-icon/lib/style.css"
+const iconRenderMap = {
+    info: () => <IconMeriComponentNotificationInfo size={24} />,
+    warning: () => <IconMeriComponentDialogDelete size={24} />,
+}
 const Popover = defineComponent({
     name: "Popover",
     props: popoverProps,
-    emits: ['update:visible', 'show', 'close', 'cancelEvent', 'confirmEvent'],
+    emits: ['update:visible', 'show', 'close', 'cancelEvent', 'confirmEvent', 'deleteEvent'],
     setup(props, { slots, emit }) {
         // 获取trigger里面插槽的元素
         const TriggerRef = ref<any>()
@@ -62,7 +69,6 @@ const Popover = defineComponent({
         slots.trigger?.()?.[0]
 
         onMounted(() => {
-            console.log('执行了')
             trigger.value = TriggerRef.value?.nextElementSibling
             // 获取trigger插槽元素的宽度
             triggerAttribute.value.width = trigger.value?.offsetWidth
@@ -348,11 +354,14 @@ const Popover = defineComponent({
         // 取消按钮
         const onClickCancel = (e: event) => {
             emit('cancelEvent', e)
-            console.log(e)
         }
         // 确定按钮
-        const onclickConfirm = (e: event) => {
+        const onClickConfirm = (e: event) => {
             emit('confirmEvent', e)
+        }
+        // 删除按钮
+        const onClickDelete = (e: event) => {
+            emit('deleteEvent', e)
         }
         const getArrowPx = () => {
             return props.showArrow ? props.spaceArrow : 3
@@ -362,6 +371,7 @@ const Popover = defineComponent({
             return {
                 display,
                 position: 'fixed',
+                'min-width': props.isNotification ? '316px' : '',
                 'z-index': zIndex.value,
                 '--m-padding': props.padding,
                 '--m-space-arrow': getArrowPx() + 'px',
@@ -395,7 +405,8 @@ const Popover = defineComponent({
             popoverPosition,
             placementValue,
             onClickCancel,
-            onclickConfirm
+            onClickConfirm,
+            onClickDelete
         }
     },
     render() {
@@ -416,13 +427,14 @@ const Popover = defineComponent({
                             data-popper-placement={this.placementValue}
                         >
                             <div class="m-popover-wrapper-content" data-id={this.markerID}>
-                                <div className='m-popover-title'>我是标题</div>
-                                <div><b>设备多开：</b>设备实际开启时长多于计划时间；设备计划为关闭状态，但实际为开启状态时诊断为异常。</div>
-                                <div>
-                                    <m-button type="default" size="small" onClick={this.onClickCancel}>取消</m-button>
-                                    <m-button type="primary" size="small" onClick={this.onclickConfirm}>确定</m-button>
-                                </div>
+                                {this.title ? <div className='m-popover-title' >{this.title}</div> : null}
+                                <div className='m-popover-isNotification' v-show={this.isNotification}> {iconRenderMap[this.iconType]()} <span> {this.notificationText}</span></div>
                                 {resolveWrappedSlot(this.$slots.content, children => children) || this.$props.content}
+                                <div className='m-popover-info' v-show={this.isCancel || this.isConfirm || this.isDelete}>
+                                    {this.isCancel ? <m-button type="default" style='margin-left:12px' size="small" onClick={this.onClickCancel}>取消</m-button> : null}
+                                    {this.isConfirm ? <m-button type="primary" style='margin-left:12px' size="small" onClick={this.onClickConfirm}>{this.confirmText || '确定'}</m-button> : null}
+                                    {this.isDelete ? <m-button type="danger" style='margin-left:12px' size="small" onClick={this.onClickDelete}>删除</m-button> : null}
+                                </div>
                             </div>
                             {this.showArrow ? (
                                 <div
@@ -435,7 +447,7 @@ const Popover = defineComponent({
                             ) : null}
                         </div>
                     </Transition>
-                </Teleport>
+                </Teleport >
             )
         }
         return (

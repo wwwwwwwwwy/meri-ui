@@ -1,10 +1,3 @@
-/*
- * @Author: guoxiaohuan
- * @Date: 2022-06-24 10:42:27
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-25 09:38:58
- * @Description:
- */
 import { PropType, ExtractPropTypes, Prop } from 'vue'
 import { PositionEnum, PositionType } from './type'
 
@@ -12,6 +5,46 @@ export const popoverProps = {
 	content: {
 		type: String as PropType<string>,
 		default: ''
+	},
+	title: {
+		type: String as PropType<string>,
+		default: ''
+	},
+	iconType: {
+		type: String as PropType<string>,
+		default: 'info'
+	},
+	isNotification: {
+		type: Boolean,
+		default: false
+	},
+	notificationText: {
+		type: String as PropType<string>,
+		default: ''
+	},
+	isConfirm: {
+		type: Boolean,
+		default: false
+	},
+	confirmText: {
+		type: String as PropType<string>,
+		default: '确定'
+	},
+	isCancel: {
+		type: Boolean,
+		default: false
+	},
+	cancelText: {
+		type: String as PropType<string>,
+		default: '取消'
+	},
+	isDelete: {
+		type: Boolean,
+		default: false
+	},
+	deleteText: {
+		type: String as PropType<string>,
+		default: '删除'
 	},
 	trigger: {
 		type: String as PropType<'hover' | 'click' | 'manual' | 'focus' | 'context-menu'>,

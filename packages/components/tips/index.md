@@ -22,9 +22,9 @@ sidebarDepth: 2
 
 <demo src="./test/content.vue" langue="vue"  title="内容演示" desc=" 可以通过content来设置需要展示的内容。也可用!#content插槽传入"></demo>
 
-### 弹出方向
+### 响应区域
 
-<demo src="./test/placement.vue" langue="vue"  title="方向演示" desc=" 可以通过placement来设置弹出方向，默认top。"></demo>
+<demo src="./test/placement.vue" langue="vue"  title="方向演示" desc=" 可以通过placement来设置响应区域，默认top。"></demo>
 
 ### 自定义尺寸
 

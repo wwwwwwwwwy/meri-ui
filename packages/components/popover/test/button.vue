@@ -1,38 +1,54 @@
-<!--
- * @Author: guoxiaohuan
- * @Date: 2022-07-25 20:58:10
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-25 20:58:21
- * @Description: 
--->
 <template>
-	<div style='margin:500px 100px'>
-		<m-popover content='我是提示文字' placement='top-start' text='eeeeee' @cancelEvent='cancel' @confirmEvent='confirm'>
-			<template #trigger>
-				<m-button>Dark</m-button>
-			</template>
-		</m-popover>
-		<!-- <m-popover :effect='"light"' content='我是提示文字'>
-			<template #trigger>
-				<m-button>Light</m-button>
-			</template>
-		</m-popover>-->
-	</div>
+	<m-popover
+		isConfirm
+		isCancel
+		isNotification
+		notificationText='确定删除“工作日晴天夏季”？'
+		confirmText='确定'
+		cancelText='取消'
+		iconType='info'
+		@cancelEvent='Cancel'
+		@confirmEvent='Confirm'
+		@deleteEvent='Delete'
+	>
+		<template #trigger>
+			<m-button>Info</m-button>
+		</template>
+	</m-popover>
+	<m-popover
+		isCancel
+		isDelete
+		isNotification
+		notificationText='确定删除“工作日晴天夏季”？'
+		cancelText='取消'
+		deleteText='删除'
+		iconType='warning'
+		@cancelEvent='Cancel'
+		@confirmEvent='Confirm'
+		@deleteEvent='Delete'
+	>
+		<template #trigger>
+			<m-button>Warning</m-button>
+		</template>
+	</m-popover>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, reactive, ref, watch } from 'vue'
+import { defineComponent } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const cancel = () => {
-			console.log('我是默认的按钮呀')
+		const Cancel = (e: any) => {
+			console.log('我是默认按钮呀!', e)
 		}
-		const confirm = () => {
-			console.log('我是qudddd的按钮呀')
+		const Confirm = (e: any) => {
+			console.log('我是确定按钮呀!', e)
 		}
-		return { cancel, confirm }
+		const Delete = (e: any) => {
+			console.log('我是删除按钮呀!', e)
+		}
+		return { Cancel, Confirm, Delete }
 	}
 })
 </script>
