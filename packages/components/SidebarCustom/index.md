@@ -1,6 +1,7 @@
 ---
 index: 0
-text: 侧边栏
+text: 自定义侧边栏
+sidebarDepth: 2
 ---
 
 # 侧边栏 SidebarCustom
@@ -9,25 +10,15 @@ text: 侧边栏
 
 ## 演示
 
-### 可拖动状态
-
-  <m-SidebarCustom :changeSize="true" > </m-SidebarCustom>
-
-### 宽度设置
-
-<m-SidebarCustom  :width="300"> </m-SidebarCustom>
-
-### 是否展示left框
-
-<m-SidebarCustom :show="true"> </m-SidebarCustom>
-
+### 可拖动状态 宽度设置  展示left框
+<demo src="./test/test.vue" ></demo>
 
 ## API
 
 ### Attributes
 
-| 名称          | 类型      | 可选值                      | 默认值   | 说明           |
-| :---------    | :-----   | :-------------------------- | :------ | :------------- |
-| changeSize    | Booleans | true / false                | true    | 显示隐藏拖拽
-| width         | number   | 240-680                      | 680     | 当前组件的大小(必穿)|
-| show          | Booleans | true / false                 | true    | 显示隐藏左侧组件 |
+| 名称          | 类型             | 可选值                      | 默认值   | 说明           |
+| :---------    | :-----          | :-------------------------- | :------ | :------------- |
+| changeSize    | Booleans        | true / false                | true    | 显示隐藏拖拽
+| width         | number/string   | 240-680                      | 680     | 当前组件的大小(必传)|
+| show          | Booleans        | true / false                 | true    | 显示隐藏左侧组件 |
