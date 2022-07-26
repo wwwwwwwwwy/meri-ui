@@ -1,7 +1,7 @@
 ---
 index: 0
 text: Input 输入框
-componentIndex:1
+componentIndex: 1
 sidebarDepth: 2
 ---
 

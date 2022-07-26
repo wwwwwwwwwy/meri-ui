@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 按钮 Button
+componentIndex: 0
 sidebarDepth: 2
 ---
 
