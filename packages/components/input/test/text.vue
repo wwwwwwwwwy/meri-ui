@@ -23,7 +23,6 @@
       <m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
     </template>
   </m-input>
-  value:{{ value }}
 </template>
 
 

@@ -1,6 +1,5 @@
 <template>
   <m-input  :clearable="true" v-model="value"> </m-input>
-  value:{{ value }}
 </template>
 
 

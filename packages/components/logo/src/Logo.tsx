@@ -10,6 +10,10 @@ const logoProps = {
     },
     show: {
         type: Boolean as PropType<boolean>,
+        default: true
+    },
+    type: {
+        type: String,
         default: false
     }
 } as const;
@@ -33,22 +37,25 @@ const Logo = defineComponent({
 
             const skip = Math.cos(Math.PI / 180 * 45) * R - r;
 
-            const stlyeVars = {
-                bottom: `calc(50% + ${skip}px)`,
-                left: `calc(50% + ${skip}px)`,
-            }
+            const stlyeVars = (props.count&&props.type != "dot")? {
+                top: `-6px`,
+                right: `-${r - 1}px`,
+            } : {
+                    top: `-1px`,
+                    right: `-1px`,
+                }
 
-            const countStr = props.count ? (props.count > 99 ? "99+" : props.count) : "";
+            const countStr = (props.count&&props.type != "dot" ) ? (props.count > 99 ? "99+" : props.count) : "";
 
             const classList = ["logo"];
-            if (props.count) {
+            if (props.count && props.type != "dot") {
                 classList.push("has");
             }
 
-            const logo = (countStr || props.show) ? <div ref="logo" style={stlyeVars} class={classList}>{countStr}</div> : null;
+            const logo = ( props.show) ? <div ref="logo" style={stlyeVars} class={classList} type={props.type}>{countStr}</div> : null;
 
             return (
-                <div class="m-logo" ref="el">
+                <div class="m-logo" ref="el" >
                     {logo}
                     {slots.default?.()}
                 </div>

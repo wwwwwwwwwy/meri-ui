@@ -42,5 +42,8 @@ const buttonProps ={
         type:Boolean as PropType<Disabled>,
         default: false
     },
+    width:{
+        type: String as PropType<string | number>,
+    }
 } as const;
 export default  buttonProps

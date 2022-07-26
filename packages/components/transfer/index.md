@@ -1,6 +1,7 @@
 ---
 index: 0
 text: Transfer 穿梭框
+componentIndex: 1
 sidebarDepth: 2
 ---
 # Transfer 穿梭框

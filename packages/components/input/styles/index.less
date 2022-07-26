@@ -78,7 +78,11 @@
             height: 100%;
             min-width: 30px;
             min-height: 30px;
-            .m-icon{
+            .icon{
+                text-align: center;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
                 min-width: 30px;
                 min-height: 30px;
                 &+* {
@@ -90,11 +94,11 @@
                 cursor: pointer;
             }
         }
-        .prefix-icon {
+        .prefix-icon-right {
             margin-right: -8px;
         }
 
-        .suffix-icon {
+        .suffix-icon-right {
             margin-left: -8px;
         }
     }
@@ -149,6 +153,7 @@
             min-width: 84px;
             text-align: center;
             margin: 0 5px;
+            color: var(--blue-500);
         }
         .verification-text:hover{
             background: #F4F5F6;

@@ -1,8 +1,8 @@
 /*
  * @Author: wangyongcun
  * @Date: 2021-08-22 11:42:04
- * @LastEditors: Devin
- * @LastEditTime: 2022-06-15 16:54:52
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-07-26 11:05:34
  * @Description: 创建需要导出组件文件 & 导出所有组件库文档的Sidebar
  */
 const fs = require("fs");
@@ -19,9 +19,33 @@ let packagesNav = {
 
 let packagesSidebar = [
   {
-    text: "通用组件",
+    text: "全局样式", // 菜单归属0
     children: [],
   },
+  {
+    text: "数据录入", // 菜单归属1
+    children: [],
+  },  
+  {
+    text: "消息提示",
+    children: [],
+  }, 
+  {
+    text: "导航",
+    children: [],
+  }, 
+  {
+    text: "信息展示",
+    children: [],
+  }, 
+  {
+    text: "加载",
+    children: [],
+  }, 
+  {
+    text: "未分类",
+    children: [],
+  }, 
 ];
 // let components = ''; // 需要导出的组件库字符串
 // 遍历处理函数
@@ -30,9 +54,9 @@ packagesDocs.forEach((docs) => {
     const docPath = path.join(packagesPath, docs, "index.md");
     // 设置文档slideBar
     if (fs.existsSync(docPath)) {
-      const { index = 0, text } = matter.read(docPath).data;
-      console.log(text);
-      packagesSidebar[index].children.push({
+      const { componentIndex = 6, text,} = matter.read(docPath).data;
+      console.log(matter.read(docPath).data);
+      packagesSidebar[componentIndex].children.push({
         text,
         link: `/packages/components/${docs}/`,
       });
