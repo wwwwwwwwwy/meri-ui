@@ -25,7 +25,7 @@ sidebarDepth: 2
 | 名称                    | 类型                                      | 可选值                           | 默认值    | 说明                               |
 |:----------------------|:----------------------------------------|:------------------------------|:-------|:---------------------------------|
 | model-value / v-model | String                                  | -                             | -      | 选中的对象ID                          |
-| items                 | [ ]                                     | -                             | [ ]    | 选项集合                             |
+| data                  | [ ]                                     | -                             | [ ]    | 选项集合 详细解释如下                      |
 | type                  | string                                  | `line` - `segment` - `border` | line   | 类型                               |
 | size                  | string                                  | `large` - `medium` - `small`  | medium | 大小，line模式下只有`large` - `medium`可选 |
 | change                | function(id: string, event: MouseEvent) | -                             | -      | 点击回调事件                           |
@@ -36,11 +36,18 @@ sidebarDepth: 2
 |:-------|:----------------------------------------|:----|:----|:-------|
 | change | function(id: string, event: MouseEvent) | -   | -   | 点击回调事件 |
 
-```
+``` javascript
 // 单个对象
 export type Item = {
     id: string;
     name: string;
-    disabled?: boolean;
+    disabled: boolean; // 是否禁用
+    renderSlot?: {  // 渲染插槽 
+        component: h(MLogo, {count: 10}), // 组件   注意 component和html同时存在时，优先使用component
+        html: `<div>(<span style="color: red">23</span>/100)</div>`, // html
+        style: {    // renderSlot div容器样式
+            color: 'red'
+        }
+    }; 
 }
 ```

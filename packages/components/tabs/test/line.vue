@@ -1,12 +1,17 @@
 <template>
-  <m-tabs :items="items" v-model="on"></m-tabs>  medium
-  <div style="width: 100%" />
-  <m-tabs  :items="items" v-model="on" size="large"></m-tabs>  large
+  <m-tabs :data="items" v-model="on"></m-tabs>
+  medium
+  <div style="width: 100%"/>
+  <m-tabs :data="items" v-model="on" size="large">
+
+  </m-tabs>
+
 </template>
 
 
 <script lang="ts">
-import {defineComponent, ref} from "vue";
+import {createVNode, defineComponent, ref, h} from "vue";
+import MLogo from "../../logo";
 
 export default defineComponent({
   setup() {
@@ -31,12 +36,20 @@ export default defineComponent({
         id: "3",
         name: `标签三`,
         disabled: false,
+        renderSlot: {
+          html: `<div>(<span style="color: red">23</span>/100)</div>`,
+
+        }
       },
       {
         id: "4",
         name: `标签四`,
         disabled: false,
         tip: 4,
+        renderSlot: {
+          component: h(MLogo, {count: 10}),
+        },
+
       },
       {
         id: "5",

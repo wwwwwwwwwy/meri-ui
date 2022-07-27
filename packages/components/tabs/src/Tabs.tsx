@@ -4,7 +4,7 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType, ref, watch, onMounted, nextTick, watchEffect} from 'vue';
+import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
 import {Size} from '../../utils/types';
 import {templateRef, useCurrentElement} from "@vueuse/core";
 
@@ -25,7 +25,7 @@ export const tabsProps = {
         default: null
     },
     // 当前的选项
-    items: {
+    data: {
         type: Array as PropType<any>,
         default: () => []
     },
@@ -39,6 +39,7 @@ const Tabs = defineComponent({
     name: "Tabs",
     props: tabsProps,
     emits: ["update:modelValue", "change"],
+
     setup(props, {slots, attrs, emit}) {
 
         // 当前组件
@@ -46,30 +47,6 @@ const Tabs = defineComponent({
 
         const barStyle = ref({left: "0", width: "0"});
 
-
-        // line bar 位置
-        // function updateBarStyle() {
-        //     let e: HTMLElement = elTabs.value?.querySelector(".m-tab__active") as HTMLElement;
-        //
-        //     let barSize = 96;
-        //
-        //     if (props.type === "line" && props.size === "large") {
-        //         barSize = 40;
-        //     }
-        //
-        //     let offsetLeft = e?.offsetLeft;
-        //     let offsetWidth = e?.offsetWidth;
-        //     console.log(e.clientWidth);
-        //
-        //     if (props.type != "line") {
-        //         barSize = offsetWidth;
-        //         barStyle.value.left = `${offsetLeft}px`;
-        //     }
-        //     if (offsetWidth > barSize) {
-        //         offsetLeft = (offsetLeft + (offsetWidth / 2)) - (barSize / 2);
-        //     }
-        //     barStyle.value.left = `${offsetLeft}px`;
-        // }
 
         // props
         const tabsProps = {
@@ -85,16 +62,16 @@ const Tabs = defineComponent({
             const classNames = ["m-tab"];
 
             // 如果是选中的
-            if (props.modelValue === item.id) {
+            if (props?.modelValue === item.id) {
                 classNames.push("m-tab__active");
             }
 
             // 如果是禁用的
-            if (item.disabled) {
+            if (item?.disabled) {
                 classNames.push("m-tab__disabled");
             }
 
-            if (item.name.length > 4) {
+            if (item?.name.length > 4 || item?.renderSlot) {
                 classNames.push("m-tabs-padding");
             }
 
@@ -139,6 +116,32 @@ const Tabs = defineComponent({
 
         }
 
+        // 获取slot
+        function getSlot(item: any) {
+            if (item?.renderSlot) {
+                if (item?.renderSlot?.component) {
+                    return (
+                        <div
+                            style={item?.renderSlot?.style}
+                            class="m-tabs-renderSlot">
+                            {item?.renderSlot?.component}
+                        </div>
+                    );
+                }
+
+                if (item?.renderSlot?.html) {
+                    return (
+                        <div
+                            class="m-tabs-renderSlot"
+                            style={item?.renderSlot?.style}
+                            innerHTML={item?.renderSlot?.html}>
+                        </div>
+                    );
+                }
+
+            }
+        }
+
         // 初始化bar left
         void nextTick(() => {
             updateBarStyle();
@@ -155,12 +158,11 @@ const Tabs = defineComponent({
                 <div  {...tabsProps}>
                     <div class="m-tabs-content">
                         {
-                            props.items.map((item: any, index: number) => {
+                            props.data.map((item: any, index: number) => {
                                 return (
                                     <div class={getClass(item)} onClick={(e) => click(item, e?.target)}>
                                         {item.name}
-                                        {/*显示tip小红点*/}
-                                        {/*{getTip(item)}*/}
+                                        {getSlot(item)}
                                     </div>
                                 )
                             })
