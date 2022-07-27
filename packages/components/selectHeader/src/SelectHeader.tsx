@@ -4,7 +4,7 @@ import _, { isEqual } from 'lodash'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import type { ItemType } from '../../select/src/token'
 // @ts-ignore
-import { IconMeriComponentCancel, IconMeriComponentArrowUp } from 'meri-icon'
+import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 
@@ -189,16 +189,16 @@ const SelectHeader = defineComponent({
 							})
 						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
 						return (
-							<span class="m-select-inner-tags">
+							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
 								{endTag}
 							</span>
 						)
 					case 'multiple':
 						return (
-							<span class="m-select-inner-multiple">
+							<span searchable={props.searchable} class="m-select-inner-multiple">
 								已选择
-								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
+								<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
 							</span>
 						)
 					default:
@@ -217,6 +217,7 @@ const SelectHeader = defineComponent({
 					disabled={props.disabled}
 					style={getTriggerSizeProp.value}
 					size={props.size}
+					mode={props.mode}
 					active={isActive.value}
 				>
 					{slots.prefix || props.prefix ? (
@@ -245,7 +246,7 @@ const SelectHeader = defineComponent({
 			// 下拉图标和清空图标
 			const icon = slots.suffixIcon?.() || (
 				<span class={['m-select-icon', isActive.value ? 'm-select-rotate' : '']}>
-					<IconMeriComponentArrowUp></IconMeriComponentArrowUp>
+					<IconMeriComponentArrowDown></IconMeriComponentArrowDown>
 				</span>
 			)
 

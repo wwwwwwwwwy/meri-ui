@@ -13,20 +13,22 @@
 	min-height: 22px;
 	background-color: var(--gray-200);
 	border-radius: var(--small-radius);
-	line-height: var(--line-xl);
+	&-content {
+		line-height: var(--line-xl);
+		word-wrap: break-word;
+		word-break: break-all;
+	}
 	&-icon {
-		// width: 22px;
-		height: 20px;
-		font-family: icon;
+		width: 16px;
+		height: 16px;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		transition: transform 0.2s;
+		transition: transform 0.2s, background-color 0.2s;
 		flex-shrink: 0;
-		// color: var(--gray-500);
 		margin-left: 5px;
 		&:hover {
-			color: var(--stroke-color);
+			background-color: var(--gray-300);
 		}
 	}
 }

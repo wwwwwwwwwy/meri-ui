@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 选择器  Select
+componentIndex: 1
 sidebarDepth: 2
 ---
 
@@ -117,9 +118,9 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称     | 类型    | 可选值 | 默认值 | 说明                                    |
-| -------- | ------- | ------ | ------ | --------------------------------------- |
-| value    | string  | --     | ''     | 选项的值,一般绑定id值                   |
-| label    | string  | --     | ''     | 选项展示的值, 一般绑定name              |
-| html     | string  | --     | ''     | 选项可以渲染html字符串, 优先级比label高 |
-| disabled | boolean | --     | false  | 是否禁用该选项                          |
+| 名称     | 类型    | 可选值 | 默认值 | 说明                                        |
+| -------- | ------- | ------ | ------ | ------------------------------------------- |
+| value    | string  | --     | ''     | 选项的值,一般绑定 id 值                     |
+| label    | string  | --     | ''     | 选项展示的值, 一般绑定 name                 |
+| html     | string  | --     | ''     | 选项可以渲染 html 字符串, 优先级比 label 高 |
+| disabled | boolean | --     | false  | 是否禁用该选项                              |

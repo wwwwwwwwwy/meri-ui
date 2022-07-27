@@ -25,7 +25,12 @@
 			justify-content: flex-end;
 			height: 44px;
 			padding: 0 16px;
-			box-shadow: var(--small-shadow);
+			&[is-scroll='true'] {
+				box-shadow: var(--small-shadow);
+			}
+			> .m-button {
+				margin-right: 12px;
+			}
 		}
 		&-empty {
 			display: flex;

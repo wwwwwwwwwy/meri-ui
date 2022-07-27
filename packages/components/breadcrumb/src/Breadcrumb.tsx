@@ -7,7 +7,8 @@
 
 import {defineComponent, h, ref} from 'vue';
 import {onClickOutside} from "@vueuse/core";
-
+import * as components from "meri-icon";
+import "meri-icon/lib/style.css"
 
 const breadcrumbProps = {
     separator: {
@@ -22,11 +23,7 @@ const breadcrumbProps = {
         type: Array,
         default: () => []
     },
-    itemNameKey: {
-        type: String,
-        default: 'name'
-    },
-    itemUrlKey: {
+    nameKey: {
         type: String,
         default: 'name'
     },
@@ -44,18 +41,21 @@ export default defineComponent({
     render() {
         let tsx: any = null;
 
-        const {$props: {separator, data, itemNameKey, itemUrlKey, separatorIcon}, change, trigger} = this;
+        const {$props: {separator, data, nameKey, separatorIcon}, change, trigger} = this;
 
-        const scp = separatorIcon ? (
-            <span class={["m-breadcrumb-item__separator", "m-icon", separatorIcon]}></span>) : (
-            <span class="m-breadcrumb-item__separator">{separator}</span>);
+        const CurrenIcon = components[separatorIcon];
+
+        const scp = separatorIcon
+            ? (<CurrenIcon/>)
+            : (<span class="m-breadcrumb-item__separator">{separator}</span>);
 
         if (this.isItem) {
             let before: any = data.shift();
             let after: any = data.pop();
+
             tsx = (<ul>
                 <li onClick={change.bind(this, before, 0)} class="m-breadcrumb-item m-breadcrumb-item__clickable">
-                    <span class="m-breadcrumb-item__link">{before[itemNameKey]}</span>
+                    <span class="m-breadcrumb-item__link">{before[nameKey]}</span>
                     {scp}
                 </li>
 
@@ -68,27 +68,32 @@ export default defineComponent({
                         {
                             data?.map((item: any, index: number) =>
                                 <span onClick={change.bind(this, item, index + 1)}
-                                      class="trigger-item m-breadcrumb-item__clickable ">{item[itemNameKey]}</span>)
+                                      class="trigger-item m-breadcrumb-item__clickable ">{item[nameKey]}</span>
+                            )
                         }
                     </div>
                 </li>
 
                 <li class="m-breadcrumb-item">
-                    <span class="m-breadcrumb-item__link">{after[itemNameKey]}</span>
+                    <span class="m-breadcrumb-item__link">{after[nameKey]}</span>
                     {scp}
                 </li>
             </ul>)
         } else {
-            tsx = (<ul>{data.map((item: any, index: number) => {
-                return (
-                    <li onClick={(index < data.length - 1) ? change.bind(this, item, index) : () => {
-                    }}
-                        class={["m-breadcrumb-item", (item[itemUrlKey] && index < data.length - 1) ? 'm-breadcrumb-item__clickable' : '']}>
-                        <span class="m-breadcrumb-item__link">{item[itemNameKey]}</span>
-                        {scp}
-                    </li>
-                )
-            })}</ul>);
+            tsx = (
+                <ul>
+                    {data.map((item: any, index: number) => {
+                        return (
+                            <li onClick={(index < data.length - 1) ? change.bind(this, item, index) : () => {
+                            }}
+                                class={["m-breadcrumb-item", (index < data.length - 1) ? 'm-breadcrumb-item__clickable' : '']}>
+                                <span class="m-breadcrumb-item__link">{item[nameKey]}</span>
+                                {scp}
+                            </li>
+                        )
+                    })}
+                </ul>
+            );
         }
 
         return (
