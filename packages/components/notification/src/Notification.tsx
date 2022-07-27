@@ -18,15 +18,21 @@ import {
 import MButton from "../../button";
 
 import { 
-    
+    IconMeriComponentClose, 
+    IconMeriComponentNotificationSuccess,
+    IconMeriComponentNotificationError,
+    IconMeriComponentNotificationInfo,
+    IconMeriComponentNotificationWarning
 }  
 from 'meri-icon';
 import "meri-icon/lib/style.css"
-import { selectHeaderEmits } from '../../selectHeader/src/SelectHeaderProps';
+// import { selectHeaderEmits } from '../../selectHeader/src/SelectHeaderProps';
 
 const iconRenderMap = {
- 
-   
+    info: () => <IconMeriComponentNotificationInfo size={24} />,
+    success: () => <IconMeriComponentNotificationSuccess size={24} />,
+    warning: () => <IconMeriComponentNotificationWarning size={24} />,
+    error: () => <IconMeriComponentNotificationError size={24} />,
     // default: () => null
 }
 interface StyleAttr {
@@ -135,15 +141,28 @@ export default defineComponent({
                 </div>
             )
         })
-
+        // 判断position是否是左侧
+        let isLeft = position?.endsWith('Left');
         return (
             <div className={"m-notification-container  m-notification-container--" + position}>
-                <TransitionGroup 
-                name="m-notification-fade">
+                {
+                    isLeft ?
+                    <TransitionGroup 
+                name={ "m-notification-fade"}>
                     {{
                         default: () => Vm
                     }}
                 </TransitionGroup>
+                :
+                <TransitionGroup 
+                name={ "m-notification-fade m-notification-fade-right"}>
+                    {{
+                        default: () => Vm
+                    }}
+                </TransitionGroup>
+
+                }
+                
             </div>
         )
     },
