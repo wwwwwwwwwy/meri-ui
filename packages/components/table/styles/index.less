@@ -15,6 +15,7 @@
 // }
 
 .m-table {
+    position: relative;
     display: flex;
     flex-flow: column nowrap;
     width: 100vw;
@@ -23,117 +24,125 @@
     align-items: stretch;
     border: 1px solid var(--red-500);
 
-    &-ea
+    box-sizing: border-box;
 
-    // 左侧固定列
-    .container-left {
-        // border: 1px solid red;
-
-        // 滚动之后出现的阴影
-        // &.boxshow {
-        //     position: relative;
-
-        //     &::after {
-        //         position: absolute;
-        //         left: 100%;
-        //         content: " ";
-        //         width: 10px;
-        //         top: 0;
-        //         bottom: 0;
-        //         background: linear-gradient(90deg, var(--gray-200) 0%, var(--gray-0) 100%);
-        //     }
-
-        // }
+    // 锁定左边
+    &-fix-left {
+        position: sticky;
+        left: 0;
+        z-index: 100;
     }
 
-    // 右侧固定列
-    .container-right {
-        // border: 1px solid red;
-
-        // 滚动之后出现的阴影
-        // &.boxshow {
-        //     position: relative;
-
-        //     &::after {
-        //         position: absolute;
-        //         right: 100%;
-        //         content: " ";
-        //         width: 10px;
-        //         top: 0;
-        //         bottom: 0;
-        //         background: linear-gradient(270deg, var(--gray-200) 0%, var(--gray-0) 100%);
-        //     }
-
-        // }
+    // 锁定右边
+    &-fix-rigth {
+        position: sticky;
+        right: 0;
+        z-index: 100;
     }
 
-    // 中间的内容区域
-    .container {
+    // 中间
+    &-center {
         position: relative;
-        flex: 1;
-        overflow-x: scroll;
-
-        .container-center {
-            position: absolute;
-        }
+        // flex: 1 1 auto;
+        min-height: 100%;
+        // 暂时做的超宽
+        // width: 2000px;
     }
 
-    .m-table-row{
-        height: 48px;
+    // 视图窗口
+    &-viewport {
+        overflow-x: auto;
+        display: flex;
+        // overflow: hidden;
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 100%;
+        // 隐藏滚动条
+        // height: calc(100% + 15px);
+
+        &-container {
+            display: flex;
+            height: 100%;
+
+            // 列分组
+            &-group {
+                display: flex;
+                flex-flow: row nowrap;
+                justify-content: flex-start;
+                align-items: stretch;
+                box-sizing: content-box;
+
+                // 列 （列中可包含列分组）
+                &-column {
+                    display: flex;
+                    min-width: 100px;
+                    flex-flow: column;
+                    justify-content: flex-start;
+                    align-items: stretch;
+                    background: var(--gray-100);
+
+                    // 列中格
+                    &-cell {
+                        min-height: 50px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        height: 100%;
+                        border: .5px solid var(--gray-300);
+
+                        // 暂时设定
+                        min-width: 80px;
+
+                        // 格中的文字
+                        &-title {
+                            display: inline-block;
+                            width: 100%;
+                            color: var(--gray-600);
+                        }
+                    }
+                }
+            }
+
+            //  设置列按钮
+            &-setting {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 48px;
+                border: .5px solid var(--gray-300);
+                background: var(--gray-100);
+            }
+        }
     }
 
     // 表头
     .m-table-header {
-        display: flex;
-        flex-flow: row nowrap;
-        justify-content: flex-start;
-        align-items: stretch;
+        flex-grow: 0;
+        flex-shrink: 0;
+        overflow-y: hidden;
+    }
 
-        // 列分组
-        &-group {
+    // 表头
+    .m-table-body {
+        flex: 1;
+        overflow-y: overlay;
+    }
+
+
+    .m-table-rows-group {
+        &-row {
             display: flex;
             flex-flow: row nowrap;
             justify-content: flex-start;
-            align-items: stretch;
-            box-sizing: content-box;
+            align-items: center;
 
-            // 列 （列中可包含列分组）
             &-column {
-                display: flex;
-                min-width: 100px;
-                flex-flow: column;
-                justify-content: flex-start;
-                align-items: stretch;
-                background: var(--gray-100);
-
-                // 列中格
-                &-cell {
-                    min-height: 50px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    height: 100%;
-                    border: .5px solid var(--gray-300);
-
-                    // 格中的文字
-                    &-title {
-                        display: inline-block;
-                        width: 100%;
-                        color: var(--gray-600);
-                    }
-                }
+                min-height: 48px;
+                min-width: 200px;
             }
         }
 
-        //  设置列按钮
-        &-setting{
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 48px;
-            border: .5px solid var(--gray-300);
-            background: var(--gray-100);
-        }
-
     }
+
 }

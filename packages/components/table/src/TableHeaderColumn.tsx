@@ -23,7 +23,7 @@ const TableHeaderColumn = defineComponent({
             const { width, minWidth, maxWidth } = props.column!;
 
             const style: CSSProperties = {
-                textAlign: props.column?.align || 'left',
+                // textAlign: props.column?.align || 'left',
                 width,
                 minWidth,
                 maxWidth
@@ -47,16 +47,16 @@ const TableHeaderColumn = defineComponent({
 
             return (
 
-                <div class="m-table-header-group-column" {...attrs}>
+                <div class="m-table-viewport-container-group-column" {...attrs}>
 
-                    <div class="m-table-header-group-column-cell">
+                    <div class="m-table-viewport-container-group-column-cell">
 
-                        <span class="m-table-header-group-column-cell-title" style={style}>
+                        <span class="m-table-viewport-container-group-column-cell-title" style={style}>
                             {props.column?.title}
                         </span>
 
                     </div>
-                    <div class="m-table-header-group">
+                    <div class="m-table-viewport-container-group">
                     {
                         props.column?.children ? props.column?.children.map(column => {
                             return <TableHeaderColumn column={column}></TableHeaderColumn>

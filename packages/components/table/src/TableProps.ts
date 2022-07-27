@@ -34,8 +34,8 @@ export type Column = {
  * 可以设置对应的列展示
  */
 export const setting = {
-    type:Boolean as PropType<boolean>,
-    default:false
+    type: Boolean as PropType<boolean>,
+    default: false
 }
 
 /**
@@ -51,8 +51,34 @@ export const columns = {
     default: []
 } as const;
 
+// 默认传入的数据源
+export const dataSource = {
+    type: Array as PropType<any[]>,
+    default: []
+}
+
+// 每个单元格
+export type Cell = {
+    text: string,
+}
+
+// 每一行
+export type Row = {
+    // 当前行的单元行集合
+    cells: Cell[],
+    // 子行
+    children: Row[]
+}
+
+// 默认一个分组的数据
+export const row = {
+    type: Object as PropType<Row>,
+    default: null
+}
+
 export default {
     checkbox,
     setting,
     columns,
+    dataSource
 }
