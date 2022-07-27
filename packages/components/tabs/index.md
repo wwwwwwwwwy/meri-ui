@@ -6,16 +6,16 @@ sidebarDepth: 2
 
 # Tabs 页签
 
-<demo src="./test/line.vue" langue="vue"  title="基本用法" desc="line模式">
+<demo src="./test/line.vue" langue="vue"  title="Demo演示" desc="type为line状态下显示">
 </demo>
 
 
-<demo src="./test/segment.vue" langue="vue"  title="基本用法" desc="segment模式">
+<demo src="./test/segment.vue" langue="vue"  title="Demo演示" desc="type为segment状态下显示">
 </demo>
 
 
 
-<demo src="./test/border.vue" langue="vue"  title="基本用法" desc="border模式">
+<demo src="./test/border.vue" langue="vue"  title="Demo演示" desc="type为border状态下显示">
 </demo>
 
 ## API

@@ -7,6 +7,7 @@
 import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
 import {Size} from '../../utils/types';
 import {templateRef, useCurrentElement} from "@vueuse/core";
+import {data} from "autoprefixer";
 
 export const tabsProps = {
     // 类型
@@ -18,6 +19,11 @@ export const tabsProps = {
     size: {
         default: "medium",
         type: String as PropType<Size>,
+    },
+    //宽度
+    itemWidth: {
+        default: null,
+        type: Number as PropType<number>,
     },
     // 选中的值
     modelValue: {
@@ -55,27 +61,6 @@ const Tabs = defineComponent({
                 `m-tabs--${props.type}`,
                 `m-tabs--${props.type}-${props.size}`
             ],
-        }
-
-        // 获取item getClass
-        function getClass(item: any) {
-            const classNames = ["m-tab"];
-
-            // 如果是选中的
-            if (props?.modelValue === item.id) {
-                classNames.push("m-tab__active");
-            }
-
-            // 如果是禁用的
-            if (item?.disabled) {
-                classNames.push("m-tab__disabled");
-            }
-
-            if (item?.name.length > 4 || item?.renderSlot) {
-                classNames.push("m-tabs-padding");
-            }
-
-            return classNames
         }
 
 
@@ -142,6 +127,32 @@ const Tabs = defineComponent({
             }
         }
 
+        // 获取item getClass
+        function getClass(item: any) {
+            const classNames = ["m-tab"];
+
+            // 如果是选中的
+            if (props?.modelValue === item.id) {
+                classNames.push("m-tab__active");
+            }
+
+            // 如果是禁用的
+            if (item?.disabled) {
+                classNames.push("m-tab__disabled");
+            }
+
+            if (item?.name.length > 4 || item?.renderSlot) {
+                classNames.push("m-tabs-padding");
+            }
+
+            return classNames
+        }
+
+        function getStyle() {
+            return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
+        }
+
+
         // 初始化bar left
         void nextTick(() => {
             updateBarStyle();
@@ -160,7 +171,9 @@ const Tabs = defineComponent({
                         {
                             props.data.map((item: any, index: number) => {
                                 return (
-                                    <div class={getClass(item)} onClick={(e) => click(item, e?.target)}>
+                                    <div class={getClass(item)}
+                                         style={getStyle()}
+                                         onClick={(e) => click(item, e?.target)}>
                                         {item.name}
                                         {getSlot(item)}
                                     </div>
