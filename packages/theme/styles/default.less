@@ -1,103 +1,276 @@
 /*
  * @Author: wangyongcun
  * @Date: 2021-08-13 14:45:08
- * @LastEditors: Devin
- * @LastEditTime: 2022-06-20 11:17:28
+ * @LastEditors: gaoming
+ * @LastEditTime: 2022-07-19 18:37:38
  * @Description: 默认主题 - 全局样式变量
  */
 
-:root {
+ :root {
+	/* 蓝色 */
+	--blue-50: #ebf6ff;
+	--blue-100: #d9ebff;
+	--blue-200: #9fc9fb;
+	--blue-300: #64a6f7;
+	--blue-400: #2481f2;
+	--blue-500: #246fe5;
+	--blue-600: #215dd9;
+	--blue-700: #1b4acc;
+	--blue-800: #1241bf;
+	--blue-900: #1034b2;
 
-    /* 蓝色 */
-    --blue-50: #F0F8FF;
-    --blue-100: #E0F2FF;
-    --blue-200: #BAE0FD;
-    --blue-300: #83C7FC;
-    --blue-400: #4EB1FD;
-    --blue-500: #0091FF;
-    --blue-600: #007CDB;
-    --blue-700: #0065B3;
-    --blue-800: #00518F;
-    --blue-900: #004275;
+    /* 青色 */
+    --cyan-50: #E0F5FA;
+    --cyan-100: #B1E6F2;
+    --cyan-200: #80D7EA;
+    --cyan-300: #4CC5E1;
+    --cyan-400: #25B9DA;
+    --cyan-500: #00AFD6;
+    --cyan-600: #009EC2;
+    --cyan-700: #0089A8;
+    --cyan-800: #00758F;
+    --cyan-900: #00647A;
 
     /* 蓝绿色 */
-    --turquoise-50: #EAFAF8;
-    --turquoise-100: #D5F6F2;
-    --turquoise-200: #A9EFE6;
-    --turquoise-300: #64E8D6;
-    --turquoise-400: #14E1C6;
-    --turquoise-500: #00D6BA;
-    --turquoise-600: #04B49C;
-    --turquoise-700: #078372;
-    --turquoise-800: #036356;
-    --turquoise-900: #024B41;
+    --turquoise-50: #E6FCF7;
+    --turquoise-100: #CBF7F3;
+    --turquoise-200: #A6EDE8;
+    --turquoise-300: #72E1DE;
+    --turquoise-400: #33D4D2;
+    --turquoise-500: #14C4C4;
+    --turquoise-600: #09B3B5;
+    --turquoise-700: #00A2A7;
+    --turquoise-800: #008E96;
+    --turquoise-900: #00818C;
 
-    /* 橙色 */
-    --orange-50: #FFF5EB;
-    --orange-100: #FEEAD2;
-    --orange-200: #FED4A4;
-    --orange-300: #FFBA6B;
-    --orange-400: #FFA53D;
-    --orange-500: #F58300;
-    --orange-600: #DE7802;
-    --orange-700: #B16106;
-    --orange-800: #9F4F04;
-    --orange-900: #6B3900;
+    /* 绿色 */
+    --green-50: #EBFFEB;
+    --green-100: #DAF7E1;
+    --green-200: #B6E9C7;
+    --green-300: #8EDBAB;
+    --green-400: #69CD90;
+    --green-500: #3FBE72;
+    --green-600: #15AE55;
+    --green-700: #0C9B4A;
+    --green-800: #0F8843;
+    --green-900: #13753F;
+
+	/* 黄色 */
+	--yellow-50: #fdffe5;
+	--cyan-100: #fcf8b8;
+	--cyan-200: #fcef7e;
+	--cyan-300: #fbe750;
+	--cyan-400: #fbdf23;
+	--cyan-500: #f8d60c;
+	--cyan-600: #f2cb0c;
+	--cyan-700: #ecc00c;
+	--cyan-800: #e6b507;
+	--cyan-900: #e0a800;
+
+	/* 橙色 */
+	--orange-50: #fffbe6;
+	--orange-100: #fff0cc;
+	--orange-200: #ffe399;
+	--orange-300: #ffd873;
+	--orange-400: #ffcc47;
+	--orange-500: #ffb800;
+	--orange-600: #f29f00;
+	--orange-700: #e68600;
+	--orange-800: #d96c00;
+	--orange-900: #cc5300;
+    /* 青色 */
+    --lime-50: #F1FCE6;
+    --lime-100: #E8F7BB;
+    --lime-200: #DBED8F;
+    --lime-300: #CCE062;
+    --lime-400: #BDD436;
+    --lime-500: #AAC41C;
+    --lime-600: #95B315;
+    --lime-700: #80A20E;
+    --lime-800: #6A9107;
+    --lime-900: #558000;
+
+    /* 黄色 */
+    --yellow-50: #FDFFE5;
+    --yellow-100: #FCF8B8;
+    --yellow-200: #FCEF7E;
+    --yellow-300: #FBE750;
+    --yellow-400: #FBDF23;
+    --yellow-500: #F8D60C;
+    --yellow-600: #F2CB0C;
+    --yellow-700: #ECC00C;
+    --yellow-800: #E6B507;
+    --yellow-900: #E0A800;
 
     /* 红色 */
-    --red-50: #FEF1F1;
-    --red-100: #FDE4E2;
-    --red-200: #FBBFBC;
-    --red-300: #F9908B;
-    --red-400: #F76B64;
+    --red-50: #FFF5F5;
+    --red-100: #FFE6E5;
+    --red-200: #FDC1BE;
+    --red-300: #FA9B96;
+    --red-400: #F8766F;
     --red-500: #F55047;
-    --red-600: #D83A31;
-    --red-700: #AE2F29;
-    --red-800: #832621;
-    --red-900: #631C18;
+    --red-600: #E63C35;
+    --red-700: #D72824;
+    --red-800: #C71412;
+    --red-900: #B80000;
+
+    /* 胭脂红 */
+    --carmine-50: #FFF2FD;
+    --carmine-100: #F7E3F5;
+    --carmine-200: #F1C5EE;
+    --carmine-300: #E9A8E6;
+    --carmine-400: #DE8BDC;
+    --carmine-500: #D069D2;
+    --carmine-600: #BE49C5;
+    --carmine-700: #A928B7;
+    --carmine-800: #910AA7;
+    --carmine-900: #780094;
+
+	/* 紫色 */
+	--purple-50: #fcf5ff;
+	--cyan-100: #f1e5fe;
+	--cyan-200: #e6d1ff;
+	--cyan-300: #d3b2ff;
+	--cyan-400: #b286f5;
+	--cyan-500: #9b6ced;
+	--cyan-600: #8252e3;
+	--cyan-700: #683bd6;
+	--cyan-800: #5124c4;
+	--cyan-900: #4016b5;
+
+	/* 中性色 */
+	--gray-0: #ffffff;
+	--gray-50: #f7f9fa;
+	--gray-100: #f1f4f6;
+	--gray-200: #edf1f5;
+	--gray-300: #e1e5eb;
+	--gray-400: #c4c9cf;
+	--gray-500: #8b949e;
+	--gray-600: #626c78;
+	--gray-700: #424c59;
+	--gray-800: #2e3742;
+	--gray-900: #1b2129;
+    /* 紫色 */
+    --purple-50: #FCF5FF;
+    --purple-100: #F1E5FE;
+    --purple-200: #E6D1FF;
+    --purple-300: #D3B2FF;
+    --purple-400: #B286F5;
+    --purple-500: #9B6CED;
+    --purple-600: #8252E3;
+    --purple-700: #683BD6;
+    --purple-800: #5124C4;
+    --purple-900: #4016B5;
 
     /* 中性色 */
     --gray-0: #FFFFFF;
-    --gray-50: #F8F9FA;
-    --gray-100: #F5F6F7;
-    --gray-200: #EFF0F1;
-    --gray-300: #E4E5E7;
-    --gray-400: #C3C7CB;
-    --gray-500: #8D9399;
-    --gray-600: #646C73;
-    --gray-700: #454D54;
-    --gray-800: #333940;
-    --gray-900: #1F2429;
+    --gray-50: #F7F9FA;
+    --gray-100: #F1F4F6;
+    --gray-200: #EDF1F5;
+    --gray-300: #E1E5EB;
+    --gray-400: #C4C9CF;
+    --gray-500: #8B949E;
+    --gray-600: #626C78;
+    --gray-700: #424C59;
+    --gray-800: #2E3742;
+    --gray-900: #1B2129;
 
     /* 主色 */
-    --primary-color: #0091ff;
+    --primary-color: var(--blue-500);
     /* 辅助色-成功 */
-    --success-color: #00D6B9;
+    --success-color: var(--green-500);
     /* 辅助色-危险 */
-    --danger-color: #f54e45;
+    --danger-color: var(--red-500);
     /* 辅助色-警示 */
-    --warning-color: #F58300;
+    --warning-color: var(--orange-500);
     /* 辅助色-禁用 */
-    --disable-color: #EFF0F1;
+    --disable-color: var(--gray-200);
     /* 辅助色-禁用 */
-    --disable-title: #C3C7CB;
+    --disable-title: var(--gray-400);
+    /* 组件 Placeholder 默认状态、组件 Disable 状态、文字按钮的 Disable 状态 */
+    --disable-bg-color: var(--gray-200);
+    --disable-text-color: var(--gray-400);
 
     /* 中性色-一级标题/二级标题/已输入文字 */
-    --title-color: #1F2429;
+    --title-color: var(--gray-900);
     /* 中性色-注释文字/有底色表头文字*/
-    --notes-color: #646C73;
+    --notes-color: var(--gray-600);
     /* 中性色-辅助信息文字/描述文字*/
-    --describe-color: #8D9399;
+    --describe-color: var(--gray-500);
     /* 中性色-辅助信息文字/描述文字*/
-    --title-white: #FFFFFF;
+    --title-white: var(--gray-0);
     /* 中性色-输入框提示文字/按钮边框/输入框边框*/
-    --border-color: #C3C7CB;
-    /*  中性色-细分割线/表格描边线 */
-    --stroke-color: #E4E6E7;
-    /*  中性色-页面分割线 */
-    --divider-color: #EFF0F1;
+    --border-color: var(--gray-400);
+    /* 中性色-细分割线/表格描边线 */
+    --stroke-color: var(--gray-300);
+    /* 中性色-页面分割线 */
+    --divider-color: var(--gray-200);
     /* 中性色-页面背景色 */
-    --background-color: #FFFFFF;
+    --background-color: var(--gray-50);
+
+	/* 中性色-一级标题/二级标题/已输入文字 */
+	--title-color: var(--gray-900);
+	/* 中性色-注释文字/有底色表头文字*/
+	--notes-color: var(--gray-600);
+	/* 中性色-辅助信息文字/描述文字*/
+	--describe-color: var(--gray-500);
+	/* 中性色-辅助信息文字/描述文字*/
+	--title-white: var(--gray-0);
+	/* 中性色-输入框提示文字/按钮边框/输入框边框*/
+	--border-color: var(--gray-400);
+	/* 中性色-细分割线/表格描边线 */
+	--stroke-color: var(--gray-300);
+	/* 中性色-页面分割线 */
+	--divider-color: var(--gray-200);
+	/* 中性色-页面背景色 */
+	--background-color: var(--gray-50);
+    /* 主色 */
+    --primary-color: var(--blue-500);
+    /* 辅助色-成功 */
+    --success-color: var(--green-500);
+    /* 辅助色-危险 */
+    --danger-color: var(--red-500);
+    /* 辅助色-警示 */
+    --warning-color: var(--orange-500);
+    /* 辅助色-禁用 */
+    --disable-color: var(--gray-200);
+    /* 辅助色-禁用 */
+    --disable-title: var(--gray-400);
+    /* 组件 Placeholder 默认状态、组件 Disable 状态、文字按钮的 Disable 状态 */
+    --disable-bg-color: var(--gray-200);
+    --disable-text-color: var(--gray-400);
+
+    /* --------------------------- 图标颜色 --------------------------- */
+    /* 基本图标颜色 */
+    --icon-color: var(--gray-500);
+    /* 图标文字颜色 */
+    --text-icon-color: var(--gray-50);
+    /* 提示性图标 */
+    --tip-icon-color: var(--primary-color);
+    /* 警告性图标 */
+    --warning-icon-color: var(--warning-color);
+    /* 错误性图标 */
+    --error-icon-color: var(--danger-color);
+    /* 反色图标 */
+    --reverse-icon-color: var(--gray-0);
+
+    /* --------------------------- 界面、组件常用元素 --------------------------- */
+    /* 侧边栏背景 */
+    --sidebar-bg-color: var(--gray-50);
+    /* 表头底色 */
+    --table-head-bg-color: var(--gray-100);
+    /* 可交互操作、选项hover底色 如：按钮、下拉选项、表格行 */
+    --operation-hover-bg-color: var(--gray-200);
+    /* 输入框、选择器、tab选项、二级按钮 边框 滚动条 */
+    --border-color: var(--gray-400);
+    /* 模块分割线 表格内容分割线、边框线 */
+    --divider-bg-color: var(--gray-300);
+    /* Checkbox、Radio默认边框 */
+    --radio-border-color: var(--gray-500);
+    /* 弹窗Mask 投影原色 */
+    --modal-bg-color: var(--gray-600);
+
+
     /* 小圆角（主要用于复选框、标签） */
     --samll-radius: 2px;
     /* 大圆角（常用尺寸，主要用于按钮、输入框、卡片、弹窗）  */
@@ -143,14 +316,4 @@
     --padding-6: 24px;
     --padding-8: 32px;
     --padding-15: 60px;
-
-    /* z-index */
-    --m-message-z-index: 9000;
-    --m-loading-z-index: 8000;
-    --m-select-z-index: 7000;
-    --m-dialog-z-index: 6000;
-    --m-model-z-index: 5500;
-    --m-menu-z-index: 5000;
-    --m-nav-z-index: 4000;
-    --m-drawer-z-index: 3000;
 }

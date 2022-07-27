@@ -52,7 +52,7 @@ export default defineComponent({
         <ul>
           <li>
             123
-            <m-dropdown type="primary">primary</m-dropdown>
+            <m-dropdown type="primary" onClick={click}>primary</m-dropdown>
           </li>
           {/* <li>
             <m-dropdown type="default">default</m-dropdown>

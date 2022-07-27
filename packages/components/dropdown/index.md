@@ -1,83 +1,70 @@
 ---
 index: 0
-text: 下拉菜单Dropdown
+text: 下拉菜单 DropDown
+componentIndex: 3
 sidebarDepth: 2
 ---
 
-# Dropdown
+# 下拉菜单 DropDown
 
-### Type 类型
+当你想触发一些操作的时候。
 
-<demo src="./test/type.vue" langue="vue"  title="类型演示" desc=" 可以通过type来设置按钮的类型">
+## 演示
+
+### 基础用法
+
+<demo src="./test/default.vue" langue="vue" title="下拉菜单的基础用法演示。">
 </demo>
 
+### 触发
 
-### size 尺寸
-
-<demo src="./test/size.vue" langue="vue"  title="尺寸" desc=" 可以通过size来设置按钮的类型">
+<demo src="./test/trigger.vue" langue="vue" title="下拉菜单不同的触发方式。">
 </demo>
 
-### disabled 禁用
+### 显示箭头
 
-<demo src="./test/disabled.vue" langue="vue"  title="disabled" desc=" 可以通过disabled来设置按钮的激活状态">
+<demo src="./test/showarrow.vue" langue="vue" title="显示箭头用法演示。">
 </demo>
 
-### splitButton 分割线
+### 禁用选项
 
-<demo src="./test/splitButton.vue" langue="vue"  title="分割线" desc=" 可以通过splitButton来设置按钮的分割线，分割线使用的过程中 click 和 hover 的触发区域由整个按钮变更为右侧图标">
+<demo src="./test/disable.vue" langue="vue" title="禁用选项用法演示。">
 </demo>
 
-### 下拉数据传递 items
+### 自定义下拉菜单
 
-<demo src="./test/items.vue" langue="vue"  title="下拉数据" desc=" 可以通过splitButton来设置按钮的分割线，分割线使用的过程中 click 和 hover 的触发区域由整个按钮变更为右侧图标">
+<demo src="./test/defaultslot.vue" langue="vue" title="自定义下拉菜单用法演示。">
 </demo>
 
-### 自定义下拉内容 slot
+### 分组下拉
 
-<demo src="./test/slot.vue" langue="vue"  title="slot" desc=" 插槽来自定义下拉的内容，插槽的优先级高于items">
+<demo src="./test/array.vue" langue="vue" title="分组下拉用法演示。">
 </demo>
 
-### 自定义下拉框的宽高
+### 可搜索下拉框
 
-<demo src="./test/width.vue" langue="vue"  title="自定义宽高" desc="根据属性自定义宽高">
+<demo src="./test/search.vue" langue="vue" title="可以搜索的下拉框用法演示。">
 </demo>
 
-### EventType 触发的事件
-
-<demo src="./test/event.vue" langue="vue"  title="类型演示" desc="根据属性自定义触发事件">
-</demo>
-
-
-### Open 外部控制弹窗状态
-
-<demo src="./test/open.vue" langue="vue"  title="类型演示" desc="根据属性控制弹窗的状态，组件内部触发时会通过回调事件修改属性">
-</demo>
-
-
-### flow 外部控制弹窗状态
-
-<demo src="./test/flow.vue" langue="vue"  title="类型演示" desc="根据属性控制弹窗的状态，组件内部触发时会通过回调事件修改属性">
-</demo>
+## API
 
 ### Attributes
 
-| 名称        | 类型    | 可选值                                  | 默认值     | 说明                           |
-| :---------- | :------ | :-------------------------------------- | :--------- | :----------------------------- |
-| type        | String  | default / primary / link/text           | default    | 菜单的状态                     |
-| size        | String  | large / medium / small                  | medium     | 尺寸                           |
-| disabled    | Boolean | true/ false                             | false      | 是否禁用                       |
-| splitButton | Boolean | true/ false                             | false      | 是否是分割按钮                 |
-| items       | Any[]   | Item[]                                  | default    | 下拉菜单数组                   |
-| eventType   | String  | click/ hover                            | hover      | 触发下拉的方式                 |
-| open        | Boolean | true/ false                             | default    | 外部控制展开收齐菜单           |
-| width       | Number  | Number                                  | 200        | 弹窗的宽度                     |
-| height      | Number  | Number                                  | 100        | 弹窗的高度                     |
-| flow        | String  | topLeft/topRight/bottomLeft/bottomRight | bottomLeft | 可制定弹窗位置，不传时自动计算 |
+| 名称       | 类型   | 可选值            | 默认值  | 说明 | 必须 |
+| :--------- | :----- | :---------------- | :------ | :------------- | :------ |
+| options | Array | [] | [] | 数据列表 | No
+| text | String | any | - | 触发下拉菜单的文字内容 | No
+| type | String | text/button | text | 触发下拉菜单的类型，默认text | No
+| trigger | String | hover/click | hover | 触发的方式, 默认hover | No
+| showArrow | Boolean | true/false | false | 下拉框是否显示箭头 | No
+| showSearch | Boolean | true/false | false | 是否有可搜索下拉框 | No
 
-### Events
+### Node Attributes （单个对象中的属性）
 
-| 名称        | 参数              | 说明               |
-| :---------- | :---------------- | :----------------- |
-| click       | (e: Event)        | 按钮点击回调       |
-| itemClick   | (s:Item,e: Event) | 点击下拉时的回调   |
-| update:open | (show:Boolean)    | 展开收齐下拉的回调 |
+| 参数       | 类型   | 说明 |
+| :--------- | :----- | :---------------- |
+| label | String | 下拉操作项内容 (必须)|
+| key | String | 下拉操作项唯一标识(必须) |
+| disabled | Boolean | 下拉操作项是否禁用 |
+| type | String | 分组下拉的类型（可选值divider） |
+| divider | Boolean | 是否展示分割线 | 

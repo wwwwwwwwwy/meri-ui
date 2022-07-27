@@ -1,79 +1,118 @@
 @import '../../../theme/tools.less';
-
-
 // 素有按钮的标签
+.m-select-wrap {
+	display: inline-block;
+}
 .m-select {
-    position: relative;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+	&-menu {
+		box-sizing: border-box;
+		background-color: var(--gray-0);
+		box-shadow: var(--small-shadow);
+		border-radius: var(--big-radius);
+		user-select: none;
+		&-content {
+			min-height: 96px;
+			max-height: 308px;
+			overflow-y: auto;
+			padding: 4px 0;
+			&[isEmpty='true'] {
+				display: none;
+			}
+		}
+		&-footer {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			height: 44px;
+			padding: 0 16px;
+			&[is-scroll='true'] {
+				box-shadow: var(--small-shadow);
+			}
+			> .m-button {
+				margin-right: 12px;
+			}
+		}
+		&-empty {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 90px;
+			font-size: var(--font-m);
+			font-weight: 400;
+			color: var(--describe-color);
+		}
+		&-group {
+			font-size: var(--font-m);
+			font-weight: 400;
+			color: var(--describe-color);
+			padding: 0 12px;
+			height: 30px;
+			display: flex;
+			align-items: center;
+		}
+		&-divider {
+			width: calc(100% - 20px);
+			height: 1px;
+			background: var(--divider-color);
+			margin: 10px auto;
+			&:last-of-type {
+				display: none;
+			}
+		}
+		&-item {
+			box-sizing: border-box;
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+			width: 100%;
+			height: 40px;
+			padding: 0 12px;
+			font-size: var(--font-m);
+			font-weight: 400;
+			color: var(--title-color);
+			&-name {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			&:hover {
+				background: var(--divider-color);
+				cursor: pointer;
+			}
+			&[selected='true'] {
+				background: var(--blue-100);
+				color: var(--primary-color);
+			}
+			&[disabled='true'] {
+				background: var(--gray-200);
+				color: var(--disable-title);
+				cursor: not-allowed;
+			}
+		}
+	}
 
-    // 清理按钮样式
-    margin: 0;
-    padding: 0;
-    outline: none;
-    border-radius: 0;
-    background-color: transparent;
-    width: max-content;
-    line-height: 30px;
-    border: none;
-    cursor: pointer;
-    box-sizing: border-box;
-    position: relative;
+	&:after {
+		border: none;
+	}
+}
 
-    .icon {
-        position: absolute;
-        top: 0;
-        right: 0;
-        height: 30px;
-        width: 30px;
-        font-family: icon;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        transition: transform .2s;
-        color: var(--gray-500);
+.m-select-window {
+	transition: height 0.2s;
+}
 
-        &.rotate {
-            transform: rotate(-180deg);
-        }
-    }
+.m-select-zoom-enter-active > .m-select-menu,
+.m-select-zoom-leave-active > .m-select-menu {
+	opacity: 1;
+	transform: scaleY(1);
+	transition: transform 0.2s, opacity 0.2s;
+	transform-origin: center top;
+	&[placement^='top'] {
+		transform-origin: center bottom;
+	}
+}
 
-    .innert_select {
-        height: 100%;
-        width: 100%;
-        border: 1px solid var(--gray-400);
-        border-radius: var(--big-radius);
-        min-width: 160px;
-        padding: 0 24px 0 12px;
-        min-height: 30px;
-        outline: none;
-
-
-        .g-hover( {
-                border: 1px solid var(--blue-400);
-            }
-
-        );
-
-        .g-active( {
-                border: 1px solid var(--blue-600);
-            }
-
-        )
-    }
-
-    // * {
-    //     pointer-events: none;
-    // }
-
-    // .test {
-    //     cursor: pointer;
-    // }
-
-
-    &:after {
-        border: none;
-    }
-
+.m-select-zoom-enter-from > .m-select-menu,
+.m-select-zoom-leave-active > .m-select-menu {
+	opacity: 0;
+	transform: scaleY(0);
 }

@@ -1,203 +1,144 @@
-import { defineComponent, h, ref, PropType, computed, HTMLAttributes, toRefs, watch, CSSProperties, Teleport } from 'vue';
-import { Disabled, Flow, Item, Size } from '../../utils/types';
-import { DropdownType } from "./DropdownProps"
-import Popup from '../../popup/src/Popup';
-import { EventType } from '../../popup/src/PopupProps';
-import dropdownProps from "./DropdownProps";
-import { onClickOutside, templateRef, useElementBounding, useEventListener, useMouseInElement } from '@vueuse/core'
-import _ from "lodash"
-import {  popupParentVarsStyleByElementBounding } from '../../utils/popup';
+/*
+ * @Author: Devin
+ * @Date: 2022-06-28 17:38:25
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-21 15:15:04
+ */
+import { computed, defineComponent, Fragment, h, ref, Transition } from 'vue'
+import Popover from '../popover'
+import { PopoverType } from '../popover/src/props'
+import { resolveWrappedSlot } from '../../utils/resolve-slot'
+import DropdownMenu from './DropdownMenu'
+import props from './props'
+import { IconMeriComponentArrowDown } from 'meri-icon'
 
-const Dropdown = defineComponent({
-    name: "Dropdown",
-    props: dropdownProps,
-    emits: ["click", "update:open", "itemClick"],
-    setup(props, { slots, attrs, emit, expose }) {
-
-        // 当前组件
-        const self = templateRef<HTMLElement>('component', null);
-        // 当前组件的属性
-        const selfElementBounding = useElementBounding(self);
-        // 弹窗组件
-        const popup = templateRef<HTMLElement | null>('popup', null)
-        // 图标组件
-        const icon = templateRef<HTMLElement | null>('icon', null)
-        // 触发动画的DOM
-        const actionSelf = props.splitButton ? icon : self;
-        // 获取当前鼠标是否在组件中
-        const { isOutside: selfOutside } = useMouseInElement(actionSelf);
-        const { isOutside: popupOutside } = useMouseInElement(popup);
-        // 当前鼠标在组件外
-        const isOutComponent = computed(() => {
-            if (open.value) return selfOutside.value && popupOutside.value;
-            return selfOutside.value;
-        });
-
-        // 获取外界是否传入open
-        const hasOpenProp = props.open !== undefined;
-        // 当前组件私有的状态
-        const _open = ref(false);
-        // 获取当前的弹窗显示状态
-        const open = computed(() => hasOpenProp ? props.open : _open.value);
-
-        const ClickOutside = () => {
-            // 判断鼠标位置是否在组件内部
-            if (isOutComponent.value) hide();
-        }
-        // 改变Open状态
-        const updateOpen = (show: boolean) => {
-            if (props.disabled) return;
-            hasOpenProp ? emit("update:open", show) : _open.value = show;
-        }
-        // 显示弹窗
-        const show = () => updateOpen(true);
-        // 隐藏弹窗
-        const hide = () => updateOpen(false)
-        // 弹窗显隐
-        const showOrHide = () => {
-            open.value ? hide() : show();
-        }
-
-        // 按钮的点击事件
-        const click = (event: Event) => {
-            if (props.disabled) {
-                event.preventDefault();
-                return;
-            }
-            emit('click', event);
-        };
-
-        // 下拉对象点击事件
-        const clickItem = ((item: Item, e: MouseEvent) => {
-            e.stopPropagation();
-            hide();
-            emit("itemClick", item, e);
-        })
-
-
-        if (props.eventType === EventType.hover) {
-            // 监听鼠标的位置控制显隐
-            // 防止hover 过程中短暂的抖动
-            watch(isOutComponent, _.debounce((val) => {
-                // 鼠标在组件外部时隐藏/显示
-                val ? hide() : show();
-            }, 100))
-
-        } else if (props.eventType === EventType.click) {
-            // 点击显示或隐藏
-            useEventListener(actionSelf, "click", showOrHide);
-            // 弹窗外的点击事件
-            onClickOutside(actionSelf, ClickOutside);
-            onClickOutside(popup, ClickOutside);
-        }
-
-        return () => {
-            // 组件的属性
-            // 获取按钮是Icon 合适对应得Button
-            const classNames = ['m-dropdown'];
-            // 添加大小
-            classNames.push(props.size);
-            if (props.disabled) classNames.push("disabled");
-            // 添加不同的样式类型
-            if (props.type === DropdownType.default) {
-                classNames.push("bg-white")
-                classNames.push("font-gray")
-                classNames.push("border-gray")
-            } else if (props.type === DropdownType.primary) {
-                classNames.push("bg-blue")
-                classNames.push("font-white")
-            } else if (props.type === DropdownType.link) {
-                classNames.push("font-blue")
-            } else if (props.type === DropdownType.text) {
-                classNames.push("font-gray")
-            }
-
-            // 获取当前触发的元素
-            const target = useElementBounding(self);
-
-            const componentAttrs: HTMLAttributes = {
-                ...attrs,
-                class: classNames,
-            };
-       
-            // 获取边框定位
-            const windowStyle: CSSProperties = popupParentVarsStyleByElementBounding(selfElementBounding, props.flow);
-            const pop = (open.value) ? (<teleport to="body">
-                <div style={windowStyle} ref="popup">
-                    <div class="m-dropdown panel">
-                        {
-                            slots.content ?
-                                slots.content?.() :
-                                props.items.map(item => (<div class="item" title={item.name} onClick={clickItem.bind(this, item)}>
-                                    {item.name}
-                                </div>))
-                        }
-                    </div>
-                </div>
-            </teleport>) : null;
-
-            // 分割线部分
-            const lineClass = ["line"];
-            if (props.type === DropdownType.default) {
-                lineClass.push("gray")
-            } else {
-                lineClass.push("white")
-            }
-            const line = props.splitButton ? <span class={lineClass}></span> : "";
-
-            // 文字部分
-            const text = <span class="text" onClick={click}>
-                {slots.default?.()}
-            </span>
-
-
-            // Icon的属性
-            const iconClass = ["font", "IconTreeOpen"];
-            if (props.splitButton) {
-                // 根据组件类型渲染不同的颜色
-                if (props.type === DropdownType.default) {
-                    iconClass.push("gray")
-                } else if (props.type === DropdownType.primary) {
-                    iconClass.push("white")
-                } else if (props.type === DropdownType.text || props.type === DropdownType.link) {
-                    iconClass.push("gray")
-                }
-            } else {
-                if (props.type === DropdownType.primary) {
-                    iconClass.push("g-white")
-                } else {
-                    iconClass.push("g-gray")
-                }
-            }
-
-            if (open.value) {
-                iconClass.push("rotate")
-            }
-            const iconAttrs = {
-                // class: open.value ? "font IconTreeOpen rotate" : "font IconTreeOpen",
-                class: iconClass
-            } as HTMLAttributes;
-            const icon = <span class="icon" ref="icon">
-                <span {...iconAttrs}></span>
-            </span>
-
-            return (
-                <div {...componentAttrs} ref="component">
-                    {
-                        text
-                    }
-                    {
-                        line
-                    }
-                    {
-                        icon
-                    }
-                    {
-                        pop
-                    }
-                </div>
-            )
-        }
-    }
+export default defineComponent({
+	name: 'Dropdown',
+	props,
+	inheritAttrs: false,
+	emits: ['show', 'close', 'btnClick'],
+	setup(props, { emit, slots }) {
+		const menuProps = computed(() => {
+			return {
+				...props,
+				options: props.options,
+				onSelect: props.onSelect,
+				onActive: onActive
+			}
+		})
+		const showDropdown = ref<boolean>(false)
+		const showDropdownHandle = () => {
+			showDropdown.value = true
+			emit('show')
+		}
+		const closeDropdownHandle = () => {
+			showDropdown.value = false
+			emit('close')
+		}
+		const activeItem = ref('')
+		const Popover = ref<any>(null)
+		const onActive = (data: string) => {
+			activeItem.value = data
+			Popover.value?.closePopover()
+		}
+		const popoverAttr = ref({
+			trigger: props.trigger,
+			padding: '0px',
+			radius: '4px',
+			showArrow: props.showArrow,
+			displayDirective: 'show',
+			placement: 'bottom',
+			isAlignment: true,
+			onShow: showDropdownHandle,
+			onClose: closeDropdownHandle,
+			beforeShow: props.beforeShow,
+			beforeClose: props.beforeClose
+		})
+		const btnClick = (event: MouseEvent) => {
+			event?.stopPropagation()
+			emit('btnClick')
+		}
+		const isHover = ref<boolean>(false)
+		const iconAttrs = computed(() => {
+			return {
+				color: showDropdown.value
+					? 'var(--primary-color)'
+					: isHover.value
+					? 'var(--primary-color)'
+					: 'var(--gray-600)'
+			}
+		})
+		return {
+			menuProps,
+			popoverAttr,
+			showDropdown,
+			activeItem,
+			Popover,
+			btnClick,
+			iconAttrs,
+			isHover
+		}
+	},
+	render() {
+		const arrow = () => {
+			return (
+				<div class="m-dropdown-arrow">
+					<IconMeriComponentArrowDown {...this.iconAttrs}></IconMeriComponentArrowDown>
+				</div>
+			)
+		}
+		const text = () => {
+			return (
+				<>
+					<div class="m-dropdown-text">{this.text}</div>
+					{arrow()}
+				</>
+			)
+		}
+		const button = () => {
+			return (
+				<>
+					<button class="m-dropdown-button m-button" onClick={this.btnClick}>
+						{this.text}
+					</button>
+					<button class="m-dropdown-button m-button">{arrow()}</button>
+				</>
+			)
+		}
+		const content = this.type === 'text' ? text() : button()
+		const tirggerAttrs = {
+			...this.$attrs,
+			class: ['m-dropdown', this.showDropdown ? 'open' : ''],
+			onMouseenter: () => {
+				this.isHover = true
+			},
+			onMouseleave: () => {
+				this.isHover = false
+			}
+		}
+		return (
+			<Popover {...(this.popoverAttr as unknown as PopoverType)} ref="Popover">
+				{{
+					content: () => (
+							<DropdownMenu
+								{...(this.menuProps as any)}
+								showDropdown={this.showDropdown}
+								activeItem={this.activeItem}
+							>
+								{{
+									...this.$slots
+								}}
+							</DropdownMenu>
+					),
+					trigger: () => {
+						return (
+							<div {...tirggerAttrs}>
+								{resolveWrappedSlot(this.$slots.default, children => children) || content}
+							</div>
+						)
+					}
+				}}
+			</Popover>
+		)
+	}
 })
-export default Dropdown;

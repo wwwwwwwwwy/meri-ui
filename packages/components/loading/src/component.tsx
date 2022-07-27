@@ -1,0 +1,302 @@
+/**
+ * @Description:
+ * @author: 邓红军
+ * @date: 2022/7/4
+ * @fileName: Loading
+ */
+import {
+    defineComponent,
+    h,
+    PropType,
+    ref,
+    Teleport,
+    nextTick,
+    inject,
+    Transition, onUnmounted,
+} from 'vue';
+import {useZIndex} from "../../utils/z-index";
+import plane from "../image/plane.gif";
+import ball from "../image/ball.gif";
+import illustration from '../../illustration'
+import button from "../../button";
+import {isElement, random} from "lodash";
+import {Vue3Lottie} from "vue3-lottie"
+import "vue3-lottie/dist/style.css"
+import planeJson from "../json/plane.json"
+import ballJson from "../json/ball.json"
+
+const animationDataMap = {
+    plane: planeJson,
+    ball: ballJson,
+};
+
+const loadingProps = {
+    //挂载对象
+    target: {
+        type: [String, HTMLElement],
+        default: "body"
+    },
+    // 是否全屏
+    fullscreen: {
+        type: Boolean,
+        default: true
+    },
+    // 锁住屏幕 禁止滚动
+    lock: {
+        type: Boolean,
+        default: false,
+    },
+    // 背景颜色
+    background: {
+        type: String,
+        default: "rgba(255, 255, 255, 1)",
+    },
+    // 是否显示进度条
+    progressBar: {
+        type: Boolean,
+        default: false
+    },
+    // 超时时间
+    duration: {
+        type: Number,
+        default: 10
+    },
+    //lottieName
+    lottieName: {
+        type: String as PropType<"plane" | "ball">,
+        default: "plane",
+    },
+    failText: {
+        type: String,
+        default: "页面加载失败"
+    },
+    // 重新加载按钮
+    loadButton: {
+        type: Function
+    },
+    // 调用方式
+    callMethod: {
+        type: String as PropType<"service" | "directive">,
+        default: "service"
+    },
+    // 自定类名
+    customClass: {
+        type: String,
+    }
+};
+
+
+export default defineComponent({
+    name: "Loading",
+    props: loadingProps,
+    inheritAttrs: false,
+    components: {
+        MIllustration: illustration,
+        MButton: button,
+        Vue3Lottie
+    },
+    setup(props, ctx) {
+
+        // 0 加载  1 加载失败
+        const state = ref(0);
+
+        const visible = ref(false); // 是否显示
+
+        let target: HTMLElement | any; // 挂在的对象
+
+        let timeoutTimer: any = null; //  超时定时器实例
+
+        let progressBarTimer: any = null; // 进度条定时器实例
+
+        let destroyComponentTimer: any = null; // 自我毁灭定时器
+
+        const progress = ref(0); // 进度
+
+        const randomProgress = ref(random(30, 75));  // 随机数 模拟加载进度
+
+        const notice: any = inject("loading-notice-api") // 通知
+
+
+        // 样式
+        const style = ref({
+            zIndex: useZIndex().nextZIndex(), //  获取index
+            background: props.background,
+        });
+
+
+        // 添加class
+        function addClass() {
+            target?.classList?.add("m-loading-parent--relative"); // 添加父级class
+
+            if (props.fullscreen || props.lock) document.body.classList.add("m-loading-parent--hidden"); // // 全屏或者锁住屏幕
+        }
+
+        // 移除class
+        function removeClass() {
+            getTarget();
+            let removeTimer = setTimeout(() => {
+                target?.classList?.remove("m-loading-parent--relative");
+                if (props.fullscreen || props.lock) document.body.classList.remove("m-loading-parent--hidden");
+                clearTimeout(removeTimer);
+            }, 200)
+        }
+
+        // 超时
+        function useTimeoutTimer() {
+            timeoutTimer = setTimeout(() => {
+                clearTimeout(timeoutTimer); // 清除定时器
+                state.value = 1; // 设置状态
+                if (props.progressBar) progress.value = 0; // 设置进度
+            }, 1000 * props.duration);
+        }
+
+        // 进度条
+        function useProgressBarTimer() {
+            progressBarTimer = setInterval(() => {
+                progress.value++;
+
+                if (progress.value === randomProgress.value) {
+                    clearInterval(progressBarTimer); // 清除定时器
+                }
+
+                // 进度条100%
+                if (progress.value === 100) {
+                    close();
+                }
+
+            }, random(10, 150));
+        }
+
+        // 回去挂载对象
+        function getTarget() {
+            isElement(props.target) ? target = props.target : target = document.querySelector(props.target as string);
+        }
+
+        // 加载
+        function load() {
+            getTarget();
+            addClass();
+            visible.value = true;
+
+            if (props.callMethod === "service") { //服务方式调用才需要超时
+                useTimeoutTimer();
+                if (props.progressBar) useProgressBarTimer();
+            }
+
+        }
+
+
+        // 重新加载
+        function reload() {
+            // 如果有进度条
+            if (props.progressBar) {
+                useProgressBarTimer();
+            }
+
+            useTimeoutTimer();
+            state.value = 0; // 设置状态
+        }
+
+        //关闭
+        function close() {
+            visible.value = false;
+            removeClass();
+            notice();
+        }
+
+        // 未找到挂载对象 自我毁灭
+        function destroyComponent() {
+            destroyComponentTimer = setInterval(() => {
+                getTarget();
+                if (target === null) {
+                    destroy();
+                }
+            }, 5000);
+        }
+
+        // 销毁
+        function destroy() {
+            if (props.callMethod === "service") { // 服务方式调用才需要清除定时器
+                clearTimeout(timeoutTimer); // 清除超时定时器
+                clearInterval(progressBarTimer); // 清除进度条定时器
+                clearInterval(destroyComponentTimer); // 清除自我毁灭定时器
+                if (props.progressBar) {
+                    randomProgress.value = 100;
+                    useProgressBarTimer();
+                    return;
+                }
+            }
+            close();
+        }
+
+
+        void nextTick(() => {
+            load();
+            destroyComponent();
+        })
+
+
+        ctx.expose({
+            reload,
+            destroy,
+        })
+
+
+        return () => {
+            const loadNode = (
+                <div class="m-loading-animation">
+                    <Vue3Lottie
+                        class="m-loading-animation--lottie"
+                        animationData={animationDataMap[props.lottieName]}
+                        height="220px"
+                        width="220px"/>
+                </div>
+            );
+
+            const failNode = (
+                <m-illustration
+                    v-slots={{
+                        footer: () =>
+                            <m-button
+                                size="small"
+                                onClick={props.loadButton}
+                                type="primary">重新加载
+                            </m-button>
+                    }}
+                    type="pageLoadFailure"
+                    size="small"
+                    title={props.failText}>
+                </m-illustration>
+            );
+
+            return (
+                visible.value ?
+                    <Transition name="m-loading-fade">
+                        <Teleport to={props.target}>
+                            <div
+                                class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null, props.customClass ? props.customClass : null]}
+                                style={
+                                    {
+                                        ...style.value, ...{"--progress-bar": `${progress.value}%`},
+                                    }
+                                }
+                            >
+                                <div class="m-loading-spinner">
+                                    {
+                                        state.value === 0 ? loadNode : failNode
+                                    }
+                                    {/* 如果有进度条*/}
+                                    {
+                                        state.value === 0 && props.progressBar ?
+                                            <div class="m-loading-bar"></div> : null
+                                    }
+                                </div>
+                            </div>
+                        </Teleport>
+                    </Transition> : null
+            )
+        }
+    }
+})
+
+

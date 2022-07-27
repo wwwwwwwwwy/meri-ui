@@ -1,8 +1,8 @@
 /*
- * @Author: wangyongcun
- * @Date: 2021-12-02 10:16:12
- * @LastEditors: wangyongcun
- * @LastEditTime: 2022-01-18 17:17:34
+ * @Author: yanyongkai
+ * @Date: 2022-07-18 10:16:12
+ * @LastEditors: yanyongkai
+ * @LastEditTime: 2022-07-18 17:17:34
  * @Description: InputNumberProps
  */
 import { PropType } from 'vue';
@@ -44,7 +44,7 @@ export default {
     },
     // 数值精度
     precision: {
-        type: Number,
+        type: Number||String,
         default: 0
     },
     // 是否禁用		
@@ -55,16 +55,18 @@ export default {
     // 输入框默认 placeholder
     placeholder: {
         type: String,
-        default: ''
+        default: '请输入'
     },
     // 文字显示位置
     textAlign: {
-        type: String
+        type: String,
+        default: 'center'
     },
-    // 快捷操作按钮
+    // 快捷操作按钮 
+    //normal 是正常无按钮的状态   operator 是两侧有button的按钮 operatorIcon两侧只有图标的类型  rightButton 是右侧带单位输入框
     controls: {
-        type: String as PropType<'normal' | 'operator' | 'arrow'>,
-        default: 'normal'
+        type: String as PropType<'normal' | 'operator' |'operatorIcon'| 'rightButton'>,
+        default: 'operator'
     },
     // 输入框头部内容
     prefix: {
@@ -81,4 +83,9 @@ export default {
         type: String,
         default: ''
     },
+    //尺寸高度 medium 和 large两种类型 medium 是32高度 large是40的高度
+    size:{
+        type:String,
+        default:'medium'
+    }
 }

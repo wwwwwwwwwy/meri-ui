@@ -126,7 +126,7 @@ mkdir packages/components/breadcrumb/src
 touch packages/components/breadcrumb/index.ts
 touch packages/components/breadcrumb/styles/index.less
 touch packages/components/breadcrumb/index.md
-touch packages/components/breadcrumb/src/Breadcrumb.tsx
+touch packages/components/breadcrumb/src/Notification.tsx
 touch packages/components/breadcrumb/src/BreadcrumbProps.ts
 ```
 
@@ -298,18 +298,12 @@ packages/theme/index.less
 
 特殊组件z-index需要固定
 
-其他：根据组件类型声明基准zIndex，不同类型组件之间的基准值相差至少10，同时组件内部基于基准值维护各自的zIndex
+其他：使用utils里面的z-index.ts，里面的useZIndex方法会导出一个对象，其中initialZIndex代表初始值，currentZIndex代表累加过后的值，nextZIndex()方法代表下一个值
 
 例如：
 
-| 组件    | 初始值 |
-| ------- | ------ |
-| message | 9000~9499   |
-| loading | 8000~8499   |
-| 下拉列表 | 7000~7499   |
-| 模态弹框 | 6000~6499   |
-| 遮罩层/Popover  | 5500~5999   |
-| 全局菜单  | 5000~5499   |
-| 顶栏  | 4000~4499   |
-| 侧边栏  | 3000~3499   |
+```javascript
+import { useZIndex } from "utils/z-index";
+style.['z-index'] = useZIndex().nextZIndex();
+```
 
