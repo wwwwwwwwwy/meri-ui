@@ -11,11 +11,11 @@ export default defineComponent({
     const state = reactive({
       options: [
         {
-          label: "他知我心",
+          label: "他知",
           key: "marina bay sands",
         },
         {
-          label: "流年染指心痛",
+          label: "流年",
           key: "brown's hotel, london",
         },
         {
@@ -23,8 +23,24 @@ export default defineComponent({
           key: "atlantis nahamas, nassau",
         },
         {
-          label: "只有自己强大，才不会被别人践踏。",
+          label: "只有",
           key: "the beverly hills hotel, los angeles",
+        },
+        {
+          label: "他知",
+          key: "marina bay sands2",
+        },
+        {
+          label: "流年",
+          key: "brown's hotel, london2",
+        },
+        {
+          label: "袭月",
+          key: "atlantis nahamas, nassau2",
+        },
+        {
+          label: "只有",
+          key: "the beverly hills hotel, los angeles2",
         },
       ],
     });

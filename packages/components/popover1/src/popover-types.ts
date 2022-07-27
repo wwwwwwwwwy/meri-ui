@@ -59,6 +59,11 @@ export const popoverProps = {
     type: Boolean,
     default: false
   },
+  showArrow: {
+    type: Boolean,
+    default: true
+  },
+  width: String,
   zIndex: Number
 };
 
@@ -69,4 +74,5 @@ export interface UsePopoverEvent {
   handlePositionChange: (pos: string) => void;
   onMouseenter: () => void;
   onMouseleave: () => void;
+  manuallyHide: () => void;
 }

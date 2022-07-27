@@ -4,7 +4,7 @@ import { debounce } from 'lodash';
 import { PopoverProps, UsePopoverEvent } from './popover-types';
 import { useZIndex } from '../../utils/z-index';
 
-const TransformOriginMap: Record<string, string> = {
+const TransformOriginMap = {
   top: '50% calc(100% + 8px)',
   bottom: '50% -8px',
   left: 'calc(100% + 8px)',
@@ -17,11 +17,12 @@ export function usePopover(
   placement: Ref<string>,
   origin: Ref<HTMLElement | undefined>,
   popoverRef: Ref
-): { overlayStyles: ComputedRef<Record<string, number | string>> } {
-  const { trigger, isOpen, zIndex } = toRefs(props);
+): { overlayStyles: ComputedRef } {
+  const { trigger, isOpen, zIndex, width } = toRefs(props);
   const overlayStyles = computed(() => ({
     zIndex: zIndex || useZIndex().nextZIndex(),
-    transformOrigin: TransformOriginMap[placement.value]
+    transformOrigin: TransformOriginMap[placement.value],
+    width: width?.value
   }));
 
   const onDocumentClick: (e: Event) => void = (e: Event) => {
@@ -93,14 +94,17 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
   const handlePositionChange: (pos: string) => void = (pos: string) => {
     placement.value = pos.split('-')[0];
   };
+  const manuallyHide = () => {
+    visible.value = false;
+  };
   onMounted(() => {
     if (trigger.value === 'click') {
-      origin.value.addEventListener('click', onClick);
+      origin.value?.addEventListener('click', onClick);
     } else if (trigger.value === 'hover') {
-      origin.value.addEventListener('mouseenter', onMouseenter);
-      origin.value.addEventListener('mouseleave', onMouseleave);
+      origin.value?.addEventListener('mouseenter', onMouseenter);
+      origin.value?.addEventListener('mouseleave', onMouseleave);
     }
   });
 
-  return { placement, handlePositionChange, onMouseenter, onMouseleave };
+  return { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide };
 }

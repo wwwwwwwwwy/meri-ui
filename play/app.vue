@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-26 19:26:35
+ * @LastEditTime: 2022-07-27 19:12:22
 -->
 <template>
 	<div class="main">
@@ -23,7 +23,7 @@
 			</MFlexibleOverlay>
 		</Teleport>
 		<div class="main-h">
-			<m-popover content="default">
+			<m-popover width="100px" content="default" :position="['bottom','bottom-start','top']" align="start">
 				<m-button>default</m-button>
 			</m-popover>
 		</div>
@@ -55,7 +55,6 @@ body,
 .main {
 	display: flex;
 	align-items: center;
-	justify-content: space-around;
 	flex-direction: column;
 	height: 2000px;
 	margin-top: 400px;
