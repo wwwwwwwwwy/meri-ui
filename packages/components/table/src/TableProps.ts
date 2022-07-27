@@ -62,12 +62,19 @@ export type Cell = {
     text: string,
 }
 
+// 单元格
+export const cell = {
+    type: Object as PropType<Cell>,
+}
+
 // 每一行
 export type Row = {
     // 当前行的单元行集合
     cells: Cell[],
     // 子行
-    children: Row[]
+    children: Row[],
+    // 当前行信息
+    obj: any
 }
 
 // 默认一个分组的数据

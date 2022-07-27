@@ -1,24 +1,10 @@
 @import '../../../theme/tools.less';
 
-// .boxshow {
-//     position: relative;
-
-//     &::after {
-//         position: absolute;
-//         content: " ";
-//         width: 10px;
-//         top: 0;
-//         bottom: 0;
-//         background: linear-gradient(90deg, var(--gray-200) 0%, var(--gray-0) 100%);
-//     }
-
-// }
-
 .m-table {
     position: relative;
     display: flex;
     flex-flow: column nowrap;
-    width: 100vw;
+    width: 800px;
     height: 600px;
     justify-content: flex-start;
     align-items: stretch;
@@ -72,6 +58,7 @@
                 justify-content: flex-start;
                 align-items: stretch;
                 box-sizing: content-box;
+                height: 100%;
 
                 // 列 （列中可包含列分组）
                 &-column {
@@ -88,7 +75,7 @@
                         display: flex;
                         justify-content: center;
                         align-items: center;
-                        height: 100%;
+                        height: var(--line-height);
                         border: .5px solid var(--gray-300);
 
                         // 暂时设定
@@ -97,8 +84,14 @@
                         // 格中的文字
                         &-title {
                             display: inline-block;
+                            text-align: center;
                             width: 100%;
                             color: var(--gray-600);
+                        }
+
+                        // 最后一级的列把高度铺满
+                        &.last {
+                            height: 100%;
                         }
                     }
                 }
@@ -129,20 +122,39 @@
         overflow-y: overlay;
     }
 
-
+    // 内容行
     .m-table-rows-group {
+        display: flex;
+        flex-flow: column nowrap;
+
         &-row {
             display: flex;
             flex-flow: row nowrap;
             justify-content: flex-start;
             align-items: center;
+            background: var(--gray-0);
+
+            &-setting {
+                display: inline-block;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                width: 100%;
+                color: var(--gray-600);
+                border: .5px solid var(--gray-200);
+                height: 48px;
+                min-width: 48px;
+            }
 
             &-column {
                 min-height: 48px;
-                min-width: 200px;
+                min-width: 100px;
+                border: .5px solid var(--gray-200);
+                display: flex;
+                justify-content: center;
+                align-items: center;
             }
         }
-
     }
-
 }

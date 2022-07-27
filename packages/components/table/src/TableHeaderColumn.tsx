@@ -49,20 +49,23 @@ const TableHeaderColumn = defineComponent({
 
                 <div class="m-table-viewport-container-group-column" {...attrs}>
 
-                    <div class="m-table-viewport-container-group-column-cell">
+                    <div class={["m-table-viewport-container-group-column-cell", !props.column?.children ? "last" : ""]}>
 
                         <span class="m-table-viewport-container-group-column-cell-title" style={style}>
                             {props.column?.title}
                         </span>
 
                     </div>
-                    <div class="m-table-viewport-container-group">
                     {
-                        props.column?.children ? props.column?.children.map(column => {
-                            return <TableHeaderColumn column={column}></TableHeaderColumn>
-                        }) : null
+                        props.column?.children ? (<div class="m-table-viewport-container-group">
+                            {
+                                props.column?.children ? props.column?.children.map(column => {
+                                    return <TableHeaderColumn column={column}></TableHeaderColumn>
+                                }) : null
+                            }
+                        </div>) : null
                     }
-                    </div>
+
 
                 </div>
 
