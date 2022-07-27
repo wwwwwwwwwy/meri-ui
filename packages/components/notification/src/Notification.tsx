@@ -75,14 +75,18 @@ export default defineComponent({
         if (!item.visible) return null;
             let mainClasName = "m-notification-main";
             let contentClasName = "m-notification__content";
+            let warpperCalssName = "m-notification-wrapper";
             if( item.type ) {
                 mainClasName += ' m-notification-main--'+item.type
             }else {
                 contentClasName += " m-notification__custom"
             }
+            if( item.customClass ) {
+                warpperCalssName += ' '+item.customClass
+            }
             return (
                 <div 
-                    className={"m-notification-wrapper " + item.customClass}
+                    class={warpperCalssName}
                     key={item.id} 
                     id={item.id}
                     onMouseenter={() => {mouseEnter(item)}}
@@ -92,17 +96,17 @@ export default defineComponent({
                     
                 >
                     
-                    <div className={mainClasName} onClick={() => {click(item)}}>
+                    <div class={mainClasName} onClick={() => {click(item)}}>
                         {
                             item.type ?
-                            <div className="m-notification__icon">{iconRenderMap[item.type]()}</div>
+                            <div class="m-notification__icon">{iconRenderMap[item.type]()}</div>
                             :
                             ''
                         }
                         
                         {
                             item.showClose != false ? 
-                            <div className="m-notification__close" onClick={(e) => {
+                            <div class="m-notification__close" onClick={(e) => {
                                 close(index);
                                 item.onClose && item.onClose(item);
                             }}>
@@ -112,21 +116,21 @@ export default defineComponent({
                             ''
                         }
                         
-                        <div className={contentClasName}>
-                            <div className="m-notification__content__header">{item.title}</div>
+                        <div class={contentClasName}>
+                            <div class="m-notification__content__header">{item.title}</div>
                             {
                                 item.dangerouslyUseHTMLString ?
-                                <div className="m-notification__content__text" v-html={item.content}></div> 
+                                <div class="m-notification__content__text" v-html={item.content}></div> 
                                 :
-                                <div className="m-notification__content__text">{item.content}</div> 
+                                <div class="m-notification__content__text">{item.content}</div> 
                             }
 
                             
                         </div>
-                        <div v-show={item.footer} className="m-notification__footer">
+                        <div v-show={item.footer} class="m-notification__footer">
                             {   
                               item.footer?.map((itemFooter: any) => {
-                                        return <div onClick={addEvent.bind(this,itemFooter,index,item)} className="m-notification__footer__item">
+                                        return <div onClick={addEvent.bind(this,itemFooter,index,item)} class="m-notification__footer__item">
                                             <MButton 
                                             type={itemFooter.type ? itemFooter.type : 'link'} 
                                             size={itemFooter.size ? itemFooter.size : 'medium'}>
@@ -144,7 +148,7 @@ export default defineComponent({
         // 判断position是否是左侧
         let isLeft = position?.endsWith('Left');
         return (
-            <div className={"m-notification-container  m-notification-container--" + position}>
+            <div class={"m-notification-container  m-notification-container--" + position}>
                 {
                     isLeft ?
                     <TransitionGroup 
