@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-26 16:18:46
+ * @LastEditTime: 2022-07-27 11:12:36
  * @Description: 
  */
 import { useEventListener } from '@vueuse/core'
@@ -79,7 +79,7 @@ const Popover = defineComponent({
                 BodyElement.value = document.querySelector('body')
             } else if (triggterType === 'hover') {
                 trigger.value?.addEventListener('mouseenter', debounce(handleMouseEnter, 300))
-                // trigger.value?.addEventListener('mouseleave', debounce(handleMouseLeave, 300))
+                trigger.value?.addEventListener('mouseleave', debounce(handleMouseLeave, 300))
             }
 
         })
