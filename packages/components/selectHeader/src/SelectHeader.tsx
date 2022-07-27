@@ -189,16 +189,16 @@ const SelectHeader = defineComponent({
 							})
 						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
 						return (
-							<span class="m-select-inner-tags">
+							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
 								{endTag}
 							</span>
 						)
 					case 'multiple':
 						return (
-							<span class="m-select-inner-multiple">
+							<span searchable={props.searchable} class="m-select-inner-multiple">
 								已选择
-								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
+								<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
 							</span>
 						)
 					default:

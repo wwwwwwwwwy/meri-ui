@@ -10,7 +10,7 @@
 		</section>
 		<section>
 			<div>前置标签</div>
-			<m-select ref="select" v-model="selectValue" :options="list" prefix="标签:" clearable searchable>
+			<m-select ref="select" v-model="selectValue" :options="list" prefix="标签啦啦：" clearable searchable>
 			</m-select>
 		</section>
 	</div>
