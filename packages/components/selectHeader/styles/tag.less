@@ -17,6 +17,11 @@
 		line-height: var(--line-xl);
 		word-wrap: break-word;
 		word-break: break-all;
+		&[is-set-width='true'] {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
 	}
 	&-icon {
 		width: 16px;

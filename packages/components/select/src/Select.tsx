@@ -140,8 +140,11 @@ const Select = defineComponent({
 		})
 
 		const countSize = (size: string | number): number => {
-			let width = 208
+			let width = 240
 			switch (size) {
+				case 'min':
+					width = 96
+					break
 				case 'small':
 					width = 185
 					break
@@ -151,8 +154,13 @@ const Select = defineComponent({
 				case 'large':
 					width = 408
 					break
+				case 'max':
+					width = 680
+					break
 				default:
-					width = typeof size === 'number' ? size : 208
+					width = typeof size === 'number' ? size : 240
+					if (width < 96) width = 96
+					if (width > 680) width = 680
 					break
 			}
 			return width
@@ -194,7 +202,8 @@ const Select = defineComponent({
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
-			}
+			},
+			{ immediate: true }
 		)
 
 		const handleConfirm = () => {
@@ -342,6 +351,7 @@ const Select = defineComponent({
 				size: props.size,
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
+				maxTagWidth: props.maxTagWidth,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,

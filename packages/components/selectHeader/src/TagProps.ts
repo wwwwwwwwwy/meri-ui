@@ -10,6 +10,10 @@ export const tagProps = {
 	closable: {
 		type: Boolean as PropType<boolean>,
 		default: true
+	},
+	width: {
+		type: Number as PropType<number>,
+		default: 0
 	}
 } as const
 
