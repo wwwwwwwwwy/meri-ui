@@ -62,7 +62,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const countSize = (size: string | number): number => {
-			let width = 208
+			let width = 240
 			switch (size) {
 				case 'small':
 					width = 185
@@ -74,7 +74,7 @@ const SelectHeader = defineComponent({
 					width = 408
 					break
 				default:
-					width = typeof size === 'number' ? size : 208
+					width = typeof size === 'number' ? size : 240
 					break
 			}
 			return width
@@ -111,6 +111,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getTagText = (text: string): string => {
+			if (props.maxTagWidth) return text
 			if (props.maxTagTextLength && text.length > props.maxTagTextLength) {
 				return `${text.slice(0, props.maxTagTextLength)}...`
 			}
@@ -182,6 +183,7 @@ const SelectHeader = defineComponent({
 											handleTagClose(e, index)
 										}}
 										onClick={handleClickTrigger}
+										width={props.maxTagWidth}
 									>
 										{getTagText(name)}
 									</Tag>

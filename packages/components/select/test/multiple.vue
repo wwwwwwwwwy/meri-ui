@@ -9,13 +9,13 @@
 			</m-select>
 		</section>
 		<section>
-			<div>回显tag模式</div>
+			<div>回显tag模式(自定义tag宽度示例)</div>
 			<m-select
 				v-model="selectValue"
 				:options="list"
 				mode="tags"
 				:maxTagCount="2"
-				:maxTagTextLength="2"
+				:maxTagWidth="80"
 				multiple
 				clearable
 			>
@@ -23,8 +23,7 @@
 		</section>
 		<section>
 			<div>禁用状态</div>
-			<m-select ref="select" v-model="selectValue" multiple :options="list" prefix="标签:" clearable disabled>
-			</m-select>
+			<m-select ref="select" v-model="selectValue" multiple :options="list" disabled> </m-select>
 		</section>
 	</div>
 </template>
