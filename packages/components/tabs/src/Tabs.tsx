@@ -4,9 +4,9 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType, ref, watch, onMounted, nextTick, watchEffect} from 'vue';
+import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
 import {Size} from '../../utils/types';
-import {templateRef} from "@vueuse/core";
+import {templateRef, useCurrentElement} from "@vueuse/core";
 
 export const tabsProps = {
     // 类型
@@ -25,7 +25,7 @@ export const tabsProps = {
         default: null
     },
     // 当前的选项
-    items: {
+    data: {
         type: Array as PropType<any>,
         default: () => []
     },
@@ -39,51 +39,13 @@ const Tabs = defineComponent({
     name: "Tabs",
     props: tabsProps,
     emits: ["update:modelValue", "change"],
+
     setup(props, {slots, attrs, emit}) {
 
         // 当前组件
-        const refTabs = templateRef<HTMLElement>('refTabs', null);
+        const el = useCurrentElement();
 
-        //线性模式////////////////
-
-        //bar 位置样式
-        const inkBarStyle = ref({left: "0"});
-
-        if (props.type === "line") {
-            // 初始化bar left
-            onMounted(() => {
-                updateInkBarStyle()
-            })
-
-            watch(() => props.modelValue, async (cb) => {
-                await nextTick()
-                updateInkBarStyle();
-            })
-
-
-            //线性的选中bar长度
-            const lineInkBar = props.size === "large" ? 96 : 40;
-
-
-            // line bar 位置
-            function updateInkBarStyle() {
-                const e: any = refTabs.value?.querySelector(".m-tab__active");
-                let offsetLeft = e?.offsetLeft;
-                let offsetWidth = e?.offsetWidth;
-                if (offsetWidth > lineInkBar) {
-                    offsetLeft = (offsetLeft + (offsetWidth / 2)) - (lineInkBar / 2);
-                }
-                inkBarStyle.value.left = `${offsetLeft}px`;
-            }
-
-        }
-
-        function getTip(item: any) {
-            if (item?.tip && props.type === "line") return (<span class="m-tab__tip">{item.tip}</span>)
-            return null
-        }
-
-        ///线性模式结束///////////////////////
+        const barStyle = ref({left: "0", width: "0"});
 
 
         // props
@@ -95,22 +57,27 @@ const Tabs = defineComponent({
             ],
         }
 
-        // 获取item style
-        function getStyle(item: any) {
+        // 获取item getClass
+        function getClass(item: any) {
             const classNames = ["m-tab"];
 
             // 如果是选中的
-            if (props.modelValue === item.id) {
+            if (props?.modelValue === item.id) {
                 classNames.push("m-tab__active");
             }
 
             // 如果是禁用的
-            if (item.disabled) {
+            if (item?.disabled) {
                 classNames.push("m-tab__disabled");
+            }
+
+            if (item?.name.length > 4 || item?.renderSlot) {
+                classNames.push("m-tabs-padding");
             }
 
             return classNames
         }
+
 
         // 点击事件
         function click(item: any, e: any) {
@@ -119,22 +86,89 @@ const Tabs = defineComponent({
             emit("change", item, e);
         }
 
+        function getBarSize(elActive: HTMLElement) {
+            if (props.type === "line") {
+                if (props.size === "medium") {
+                    return 40;
+                }
+                return 96;
+            }
+
+            return elActive.offsetWidth;
+        }
+
+        // bar
+        function updateBarStyle() {
+            let elActive: HTMLElement = el.value?.querySelector(".m-tab__active") as HTMLElement;
+
+            let barSize = getBarSize(elActive) as number;
+
+
+            let offsetLeft = elActive?.offsetLeft;
+            let offsetWidth = elActive?.offsetWidth;
+
+            if (elActive?.offsetWidth > barSize) {
+                offsetLeft = (offsetLeft + (offsetWidth / 2)) - (barSize / 2);
+            }
+
+            barStyle.value.width = `${barSize}px`;
+            barStyle.value.left = `${offsetLeft}px`;
+
+        }
+
+        // 获取slot
+        function getSlot(item: any) {
+            if (item?.renderSlot) {
+                if (item?.renderSlot?.component) {
+                    return (
+                        <div
+                            style={item?.renderSlot?.style}
+                            class="m-tabs-renderSlot">
+                            {item?.renderSlot?.component}
+                        </div>
+                    );
+                }
+
+                if (item?.renderSlot?.html) {
+                    return (
+                        <div
+                            class="m-tabs-renderSlot"
+                            style={item?.renderSlot?.style}
+                            innerHTML={item?.renderSlot?.html}>
+                        </div>
+                    );
+                }
+
+            }
+        }
+
+        // 初始化bar left
+        void nextTick(() => {
+            updateBarStyle();
+        })
+
+        watch(() => props.modelValue, async (cb) => {
+            await nextTick()
+            updateBarStyle();
+        })
+
 
         return () => {
             return (
-                <div ref="refTabs" {...tabsProps}>
-                    {
-                        props.items.map((item: any, index: number) => {
-                            return (
-                                <div class={getStyle(item)} onClick={(e) => click(item, e?.target)}>
-                                    {item.name}
-                                    {/*显示tip小红点*/}
-                                    {getTip(item)}
-                                </div>
-                            )
-                        })
-                    }
-                    {props.type == "line" && <div class="m-tabs-inkBar" style={inkBarStyle.value}></div>}
+                <div  {...tabsProps}>
+                    <div class="m-tabs-content">
+                        {
+                            props.data.map((item: any, index: number) => {
+                                return (
+                                    <div class={getClass(item)} onClick={(e) => click(item, e?.target)}>
+                                        {item.name}
+                                        {getSlot(item)}
+                                    </div>
+                                )
+                            })
+                        }
+                    </div>
+                    <span class="m-tabs-bar" style={barStyle.value}></span>
                 </div>
             )
         }

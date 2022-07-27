@@ -8,11 +8,9 @@
 
 import { defineComponent, h, ref, reactive, PropType, StyleValue, computed, onMounted, watch } from 'vue';
 import { SidebarCustomProps } from './SidebarCustomProps'
-import doubleleft from '../styles/img/Group4.svg'
-import doubleright from '../styles/img/1.svg'
-import { template } from 'lodash';
 import Lefta from "./icon/lefta"
 import Righta from "./icon/righta"
+import 'meri-icon/lib/style.css'
 const typeObj = {
     lefta: <Lefta />,
     right: <Righta />
