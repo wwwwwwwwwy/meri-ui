@@ -1,5 +1,6 @@
 ---
 index: 0
+componentIndex: 3
 text: Pagination 分页
 sidebarDepth: 2
 ---

@@ -2,6 +2,7 @@
 index: 0
 text: Tags 标签
 sidebarDepth: 2
+componentIndex: 3
 ---
 # 标签 Tag
 通常用来展示一些属性，偶尔也用来当一些备选的属性。
