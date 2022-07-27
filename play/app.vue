@@ -50,6 +50,8 @@
       @itemClick="clickItem"
       >text + splitButton
     </m-dropdown>
+
+    <m-cascader :options="list"/>
   </div>
 </template>
 
@@ -60,16 +62,24 @@ export default defineComponent({
   setup() {
     const list = ref([
       {
-        id: 1,
-        name: 11,
+        id: "1",
+        name: "水果",
+        children:[
+          {
+            id:"11",
+            name:"苹果"
+          }
+        ]
       },
       {
-        id: 1,
-        name: 22,
-      },
-      {
-        id: 1,
-        name: 33,
+        id: "2",
+        name: "动物",
+        children:[
+          {
+            id:"22",
+            name:"狗"
+          }
+        ]
       },
     ]);
 

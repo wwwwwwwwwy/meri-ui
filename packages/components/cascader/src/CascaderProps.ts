@@ -1,0 +1,54 @@
+import type {PropType} from 'vue'
+
+type CascaderNodeValue = string | number;
+type CascaderNodePathValue = CascaderNodeValue[]
+type CascaderValue =
+    | CascaderNodeValue
+    | CascaderNodePathValue
+    | (CascaderNodeValue | CascaderNodePathValue)[]
+
+interface CascaderOption extends Record<string, unknown> {
+    id?: string
+    name?: CascaderNodeValue
+    children?: CascaderOption[]
+    disabled?: boolean
+    leaf?: boolean
+}
+
+enum Trigger {
+    CLICK = 'click',
+    HOVER = 'hover',
+}
+
+ const CascaderProps = {
+    // 双向绑定的值
+    modelValue: [Number, String, Array] as PropType<CascaderValue>,
+    // 宽度
+    width: {
+        type: Number,
+        default: 300,
+    },
+    // 标题
+    caption: {
+        type: String,
+        default: "",
+    },
+    // 输入框占位文本
+    placeholder: {
+        type: String,
+        default: "请选择",
+    },
+    // 数据列表
+    options: {
+        type: Array as PropType<CascaderOption[]>,
+        default: () => [] as CascaderOption[],
+    },
+    // 触发方式
+    trigger: {
+        type: String,
+        default: Trigger.CLICK,
+    },
+}
+
+export default CascaderProps;
+

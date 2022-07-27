@@ -1,4 +1,4 @@
-lockfileVersion: 5.4
+lockfileVersion: 5.3
 
 specifiers:
   '@babel/types': ^7.15.6
@@ -3681,7 +3681,7 @@ packages:
     dev: true
 
   /image-size/0.5.5:
-    resolution: {integrity: sha1-Cd/Uq50g4p6xw+gLiZA3jfnjy5w=}
+    resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
     hasBin: true
     requiresBuild: true
@@ -6216,7 +6216,7 @@ packages:
       glob: 7.2.0
     dev: true
 
-  /rollup-plugin-esbuild/4.8.1_phmtj3cnozn4glq7giddwsb5gy:
+  /rollup-plugin-esbuild/4.8.1_esbuild@0.13.14+rollup@2.60.0:
     resolution: {integrity: sha512-prGY+azzysPnH3McwQnw1tTRMWIYtEVO75GtG40ETrLCX/43+tLrXzPEzxPelcFCaOK9112QgYJKJ6aS1J4l0w==}
     engines: {node: '>=12'}
     peerDependencies:
@@ -6917,7 +6917,7 @@ packages:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
     dev: true
 
-  /ts-jest/27.1.2_yghxwkhbvsucgxldp5mwxmd6iu:
+  /ts-jest/27.1.2_c18f7b28e1aca8235d637f596bb07e45:
     resolution: {integrity: sha512-eSOiJOWq6Hhs6Khzk5wKC5sgWIXgXqOCiIl1+3lfnearu58Hj4QpE5tUhQcA3xtZrELbcvAGCsd6HB8OsaVaTA==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
     hasBin: true
@@ -7289,10 +7289,10 @@ packages:
       prismjs: 1.25.0
       rimraf: 3.0.2
       rollup: 2.60.0
-      rollup-plugin-esbuild: 4.8.1_phmtj3cnozn4glq7giddwsb5gy
+      rollup-plugin-esbuild: 4.8.1_esbuild@0.13.14+rollup@2.60.0
       semver: 7.3.5
       sirv: 1.0.18
-      ts-jest: 27.1.2_yghxwkhbvsucgxldp5mwxmd6iu
+      ts-jest: 27.1.2_c18f7b28e1aca8235d637f596bb07e45
       typescript: 4.5.2
       vite: 2.7.7_less@4.1.2
       vue: 3.2.26
