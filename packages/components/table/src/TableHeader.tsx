@@ -13,38 +13,6 @@ const TableHeader = defineComponent({
     emits: [],
     setup(props, { slots, attrs, emit }) {
 
-        // 表头信息
-        // const headerLeft = computed(() => {
-
-        //     const left: Column[] = [];
-        //     const center: Column[] = [];
-        //     const right: Column[] = [];
-
-        //     for (const item of props.columns) {
-        //         if (item.fixed) {
-        //             if ([true, 'left'].includes(item.fixed)) {
-        //                 left.push(item);
-        //             } else if (item.fixed === "right") {
-        //                 right.push(item);
-        //             } else {
-        //                 center.push(item);
-        //             }
-        //         } else {
-        //             center.push(item);
-        //         }
-        //     }
-
-        //     return {
-        //         left,
-        //         center,
-        //         right
-        //     };
-        // })
-
-        // defineExpose({
-        //     headerLeft
-        // })
-
         const headerCenter = computed(() => {
             return props.columns.filter(item => !item.fixed);
         })

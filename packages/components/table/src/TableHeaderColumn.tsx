@@ -1,5 +1,6 @@
 import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
 import { Column } from "./TableProps"
+import { DefaultAlign, GetStyleOfRect } from './utils';
 
 
 const TableHeaderColumn = defineComponent({
@@ -11,30 +12,11 @@ const TableHeaderColumn = defineComponent({
     setup(props, { slots, attrs, emit }) {
 
 
-        const style = reactive({
-            align: props.column?.align || 'left'
 
-        })
 
         return () => {
 
-
-
-            const { width, minWidth, maxWidth } = props.column!;
-
-            const style: CSSProperties = {
-                // textAlign: props.column?.align || 'left',
-                width,
-                minWidth,
-                maxWidth
-            };
-
-            // 如果文字需要超出...
-            if (props.column?.ellipsis) {
-                style.whiteSpace = "normal";
-                style.overflow = "hidden";
-                style.textOverflow = "ellipsis";
-            }
+            const style = GetStyleOfRect(props.column!);
 
             let children = [];
 

@@ -1,84 +1,9 @@
 import { defineComponent, h, ref, PropType, computed } from 'vue';
-import { Disabled, Size } from '../../utils/types';
-import tableProps, { Column, Row } from "./TableProps"
+import tableProps, { Column } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { get } from "lodash"
+import { DataSrouceItem2Row, GetStyleVarsBySize } from './utils';
 
-
-
-
-/**
- * 将每行数据转换成为符合表格的行数据
- * @param columns 当前表头
- * @param data 当前数据
- */
-const DataSrouceItem2Row = (columns: Column[], data: any) => {
-    let row: Row = {
-        // 当前行的单元格
-        cells: [],
-        // 当前的子行
-        children: [],
-        // 当前对象信息
-        obj: null
-    }
-
-    // 获取最低级的列信息
-    const cols: Column[] = [];
-
-    // 递归获取最末级的列信息
-    function deep(item: Column) {
-        if (Array.isArray(item.children) && item.children.length) {
-            item.children.forEach(deep);
-        } else {
-            cols.push(item);
-        }
-    };
-
-    columns.forEach(deep);
-
-    /**
-     * 递归获取所有的行信息 
-     * @param cols 列信息
-     * @param data 单行信息
-     */
-    function deepRow(cols: Column[], data: any) {
-        // 创建单行的对象
-        let row: Row = {
-            // 当前行的单元格
-            cells: [],
-            // 当前的子行
-            children: [],
-            // 当前对象信息
-            obj: null
-        }
-        // 循环表头的列获取每行的列信息
-        for (const item of cols) {
-
-            const key = Array.isArray(item.dataIndex) ? item.dataIndex.join(".") : item.dataIndex;
-
-            const cell = {
-                text: get(data, key)
-            }
-
-            // 保存当前行的列信息
-            row.cells.push(cell);
-            // 保存当前行的对象信息
-            row.obj = data;
-            // 如果还有子行
-            if (Array.isArray(data.children)) {
-
-                row.children = data.children.map((item: any) => {
-                    return deepRow(cols, item);
-                })
-            }
-        }
-
-        return row;
-    }
-
-    return deepRow(cols,data);
-}
 
 
 const Table = defineComponent({
@@ -92,9 +17,8 @@ const Table = defineComponent({
         // 内容容器
         const ref_body = ref<HTMLDivElement>();
 
-        const cssVars = {
-            "--line-height": "50px",
-        }
+        // 获取公用的变量
+        const cssVars = GetStyleVarsBySize(props.size);
 
         // 头部需要的信息
         const headers = computed(() => {
@@ -177,7 +101,7 @@ const Table = defineComponent({
                     {/* 表头 */}
                     <div class='m-table-header'>
                         {/* 表头窗口 */}
-                        <div class='m-table-viewport' ref={ref_header} onScroll={scrollX}>
+                        <div class='m-table-viewport hiddenXScrollBar' ref={ref_header} onScroll={scrollX}>
                             {/* 整体宽度 */}
                             <div class="m-table-viewport-container">
                                 {/* 锁定左边 */}
@@ -197,7 +121,6 @@ const Table = defineComponent({
                             </div>
 
                         </div>
-
                     </div>
 
                     {/* 表体 */}

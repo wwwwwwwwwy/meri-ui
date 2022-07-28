@@ -1,5 +1,6 @@
 import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
 import { cell } from "./TableProps"
+import { GetStyleOfRect } from './utils';
 
 
 const TableRow = defineComponent({
@@ -11,10 +12,12 @@ const TableRow = defineComponent({
     setup(props, { slots, attrs, emit }) {
 
         return () => {
-
+            const style = GetStyleOfRect(props.cell!);
             return (
                 // 单元格
-                <div class="m-table-rows-group-row-column">{props.cell?.text}</div>
+                <div class="m-table-rows-group-row-column">
+                    <span class="m-table-rows-group-row-column-cell" style={style}>{props.cell?.text}</span>
+                </div>
             )
         }
     }
