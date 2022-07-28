@@ -187,15 +187,14 @@ export default defineComponent({
             if( options.maxCount ) {
                 maxCount = options.maxCount
             }
-            if (notices.value.length > maxCount-1) {
-                notices.value.shift();
-            }
-            
             notices.value.push({
                 ...options,
                 visible: true,
             });
             handletimer(notices.value[notices.value.length-1])
+            if (notices.value.length > maxCount) {
+                notices.value.shift();
+            }
         }
         const handletimer = (item: any) => {
             // console.log(item.duration)
