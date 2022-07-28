@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-27 18:50:57
+ * @LastEditTime: 2022-07-28 18:35:47
  */
 import { computed, defineComponent, h, ref, watch } from 'vue';
 import { resolveWrappedSlot } from '../../utils/resolve-slot';
@@ -86,19 +86,23 @@ export default defineComponent({
                   return (
                     <DropdownDivider
                       {...dropdownitem}
-                      style={{ display: this.search ? 'none' : 'flex' }}
+                      style={{ display: this.search ? 'none' : 'block' }}
                     ></DropdownDivider>
                   );
                 } else {
                   return (
                     <DropdownItem
-                      style={{ display: this.searchFun(dropdownitem.label) ? 'flex' : 'none' }}
+                      style={{ display: this.searchFun(dropdownitem.label) ? 'block' : 'none' }}
                       {...dropdownitem}
                       value={dropdownitem.key}
                       class={classItem}
                       onSelect={(active) => (this.active = active)}
                       showDropdown={this.showDropdown}
-                    ></DropdownItem>
+                    >
+                      {{
+                        ...this.$slots
+                      }}
+                    </DropdownItem>
                   );
                 }
               })

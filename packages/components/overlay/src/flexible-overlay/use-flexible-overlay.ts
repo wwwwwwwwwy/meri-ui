@@ -71,7 +71,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     // 该函数返回和 坐标以将浮动元素放置在给定参考元素旁边。
     const { x, y, placement, middlewareData } = (await computePosition(hostEl, overlayEl, {
       strategy: 'fixed',
-      placement: placementChange.value,
+      placement: props.position[0],
       middleware
     })) as any;
     let applyX = x;

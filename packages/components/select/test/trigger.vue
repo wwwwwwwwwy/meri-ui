@@ -83,7 +83,7 @@ const list = ref([
 	}
 }
 .custom-select {
-	/deep/.m-select-inner {
+	:deep(.m-select-inner) {
 		border: none;
 		background: var(--gray-200);
 	}

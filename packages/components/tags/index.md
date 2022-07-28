@@ -1,6 +1,6 @@
 ---
 index: 0
-text: Tags 标签
+text: 标签 Tag
 sidebarDepth: 2
 componentIndex: 4
 ---
