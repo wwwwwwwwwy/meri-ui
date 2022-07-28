@@ -20,34 +20,34 @@
 		<div class='left'>
 			<m-popover content='我是提示文字' placement='left-start'>
 				<template #trigger>
-					<m-button style='margin-top:20px'>left-start</m-button>
+					<m-button style='margin-top:32px'>left-start</m-button>
 				</template>
 			</m-popover>
 			<m-popover content='我是提示文字' placement='left'>
 				<template #trigger>
-					<m-button style='margin-top:20px'>left</m-button>
+					<m-button style='margin-top:32px'>left</m-button>
 				</template>
 			</m-popover>
 			<m-popover content='我是提示文字' placement='left-end'>
 				<template #trigger>
-					<m-button style='margin-top:20px'>left-end</m-button>
+					<m-button style='margin-top:32px'>left-end</m-button>
 				</template>
 			</m-popover>
 		</div>
 		<div class='right'>
 			<m-popover content='我是提示文字' placement='right-start'>
 				<template #trigger>
-					<m-button style='margin-top:20px'>right-start</m-button>
+					<m-button style='margin-top:32px'>right-start</m-button>
 				</template>
 			</m-popover>
 			<m-popover content='我是提示文字' placement='right'>
 				<template #trigger>
-					<m-button style='margin-top:20px'>right</m-button>
+					<m-button style='margin-top:32px'>right</m-button>
 				</template>
 			</m-popover>
 			<m-popover content='我是提示文字' placement='right-end'>
 				<template #trigger>
-					<m-button style='margin-top:20px'>right-end</m-button>
+					<m-button style='margin-top:32px'>right-end</m-button>
 				</template>
 			</m-popover>
 		</div>
@@ -73,8 +73,6 @@
 
 <style lang="less">
 .container {
-	// width: 500px;
-	// height: 300px;
 	margin: 0 auto;
 	.top,
 	.bottom {
@@ -83,13 +81,16 @@
 		display: flex;
 		justify-content: space-around;
 	}
+	.bottom {
+		width: 80%;
+	}
 	.left {
-		height: 180px;
+		height: 232px;
 		float: left;
 		width: 100px;
 	}
 	.right {
-		height: 180px;
+		height: 232px;
 		float: right;
 		text-align: right;
 		width: 100px;
