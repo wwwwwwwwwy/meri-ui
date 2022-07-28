@@ -1,10 +1,18 @@
+<!--
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-07-28 23:46:49
+ * @LastEditTime: 2022-07-29 00:00:46
+ * @LastEditors: Devin
+ * @Reference: 
+-->
 <template>
   <div style="display: flex; align-items: center">
     <m-dropdown :options="options" text="悬浮！！！！" style="margin-right: 30px"> </m-dropdown>
     <m-dropdown :options="options" text="点我哦！" style="margin-right: 30px" trigger="click"> </m-dropdown>
     <m-dropdown
       :options="options"
-      text="需要你帮助我展开！"
+      text="我需要你的帮助"
       style="margin-right: 30px"
       trigger="manually"
       v-model="isOpen"

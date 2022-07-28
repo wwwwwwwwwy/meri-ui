@@ -64,12 +64,14 @@ sidebarDepth: 2
 | :--------- | :----- | :---------------- | :------ | :------------- | :------ |
 | options | Array | [] | [] | 数据列表 | No
 | text | String | any | - | 触发下拉菜单的文字内容 | No
-| type | String | text/button | text | 触发下拉菜单的类型，默认text | No
-| trigger | String | hover/click | hover | 触发的方式, 默认hover | No
-| showArrow | Boolean | true/false | false | 下拉框是否显示箭头 | No
-| showSearch | Boolean | true/false | false | 是否有可搜索下拉框 | No
+| type | String | text \| button | text | 触发下拉菜单的类型，默认text | No
+| trigger | String | hover \| click | hover | 触发的方式, 默认hover | No
+| showArrow | Boolean | true \| false | false | 下拉框是否显示箭头 | No
+| showSearch | Boolean | true \| false | false | 是否有可搜索下拉框 | No
+| search \| v-model:search | String \| Number | - | '' | 搜索框绑定的值 | No
+| modelValue \| v-model | Boolean | true \| false | false | 手动触发绑定的值 | No
 
-### Node Attributes （单个对象中的属性）
+### Options Attributes （options单个对象中的属性）
 
 | 参数       | 类型   | 说明 |
 | :--------- | :----- | :---------------- |
@@ -78,3 +80,20 @@ sidebarDepth: 2
 | disabled | Boolean | 下拉操作项是否禁用 |
 | type | String | 分组下拉的类型（可选值divider） |
 | divider | Boolean | 是否展示分割线 | 
+| slotName | String | 每项插槽的名称 | 
+### slot插槽
+
+| 参数       | 类型   | 说明 |
+| :--------- | :----- | :---------------- |
+| label | String | 下拉操作项内容 (必须)|
+| key | String | 下拉操作项唯一标识(必须) |
+| disabled | Boolean | 下拉操作项是否禁用 |
+| type | String | 分组下拉的类型（可选值divider） |
+| divider | Boolean | 是否展示分割线 | 
+| slotName | String | 每项插槽的名称 | 
+### Dropdown Methods
+| 名称     | 类型                 | 说明                   |
+| -------- | -------------------- | ---------------------- |
+| show | (status: boolean) => void | 下拉菜单展开的回调 |
+| close | (status: boolean) => void | 下拉菜单关闭的回调 |
+| change | (value: string, option: OptionType) => void | 选中值发生变化时触发 |

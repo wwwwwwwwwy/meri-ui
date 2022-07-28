@@ -2,28 +2,27 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 19:27:39
+ * @LastEditTime: 2022-07-29 00:28:09
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
 import Popover from '../../popover1';
 import { resolveWrappedSlot } from '../../utils/resolve-slot';
 import DropdownMenu from './DropdownMenu';
-import props from './props';
+import props, { OptionType } from './props';
 import { IconMeriComponentArrowDown } from 'meri-icon';
 
 export default defineComponent({
   name: 'Dropdown',
   props,
   inheritAttrs: false,
-  emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue'],
+  emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'change'],
   setup(props, { emit, slots }) {
     // 下拉菜单的props
     const menuProps: any = computed(() => {
       return {
         ...props,
         options: props.options,
-        onSelect: props.onSelect,
-        onActive: onActive
+        onSelect: onSelect
       };
     });
     // 下拉菜单的显示隐藏状态
@@ -55,9 +54,10 @@ export default defineComponent({
       }
     };
     // 激活的事件
-    const onActive = (data: string) => {
+    const onSelect = (data: string, option: OptionType) => {
       activeItem.value = data;
       Popover.value.manuallyHide();
+      emit('change', data, option);
     };
     // 按钮是否移入鼠标的状态标识
     const isHover = ref<boolean>(false);
@@ -74,7 +74,7 @@ export default defineComponent({
         emit('update:search', data);
       });
     };
-    
+
     return {
       menuProps,
       showDropdown,

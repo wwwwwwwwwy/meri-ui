@@ -1,5 +1,13 @@
+<!--
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-07-27 22:37:50
+ * @LastEditTime: 2022-07-28 23:59:59
+ * @LastEditors: Devin
+ * @Reference: 
+-->
 <template>
-  <div><m-dropdown :options="options" text="万箭齐发" showArrow trigger="click"> </m-dropdown></div>
+  <div><m-dropdown :options="options" text="指向前方的道路" showArrow trigger="click"> </m-dropdown></div>
 </template>
 
 <script lang="ts">

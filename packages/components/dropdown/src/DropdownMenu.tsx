@@ -2,17 +2,18 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 18:35:47
+ * @LastEditTime: 2022-07-29 00:28:13
  */
-import { computed, defineComponent, h, ref, watch } from 'vue';
+import { computed, defineComponent, h, PropType, ref, watch } from 'vue';
 import { resolveWrappedSlot } from '../../utils/resolve-slot';
 import DropdownDivider from './DropdownDivider';
 import DropdownItem from './DropdownItem';
 import MInput from '../../input';
+import { OptionType } from './props';
 export default defineComponent({
   props: {
     options: {
-      type: Array,
+      type: Array as PropType<OptionType[]>,
       default: () => []
     },
     onSelect: {
@@ -36,11 +37,10 @@ export default defineComponent({
       emit(
         'select',
         active.value,
-        props.options.find((item: any) => {
+        props.options.find((item: OptionType) => {
           return item.key === active.value;
         })
       );
-      emit('active', active.value);
     });
     const searchFun = computed(() => {
       return (label: string) => {
@@ -80,19 +80,19 @@ export default defineComponent({
           {this.optionList.length !== 0
             ? this.options.map((dropdownitem: any) => {
                 const classItem = {
-                  'is-active': this.active === dropdownitem.key
+                  'is-active': this.active === dropdownitem.key,
+                  'm-dropdown__search': !this.searchFun(dropdownitem.label)
                 };
                 if (dropdownitem.type === 'divider') {
                   return (
                     <DropdownDivider
                       {...dropdownitem}
-                      style={{ display: this.search ? 'none' : 'block' }}
+                      class={{ ['m-dropdown__search']: this.search }}
                     ></DropdownDivider>
                   );
                 } else {
                   return (
                     <DropdownItem
-                      style={{ display: this.searchFun(dropdownitem.label) ? 'block' : 'none' }}
                       {...dropdownitem}
                       value={dropdownitem.key}
                       class={classItem}

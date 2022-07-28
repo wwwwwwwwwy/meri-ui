@@ -2,23 +2,27 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 19:26:28
+ * @LastEditTime: 2022-07-29 00:21:37
  */
 import { Placement } from '@floating-ui/dom';
 import { PropType } from 'vue';
 import { Alignment, TriggerType } from '../../popover1';
-
+export interface OptionType {
+  label: String;
+  key: String;
+  disabled?: Boolean;
+  type?: 'divider';
+  divider?: Boolean;
+  slotName?: String;
+}
 export default {
   options: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<OptionType[]>,
     default: () => []
   },
   search: {
     type: [String, Number],
     default: ''
-  },
-  onSelect: {
-    type: Function
   },
   show: Function,
   close: Function,
@@ -65,5 +69,5 @@ export default {
   placement: {
     type: String as PropType<Placement>,
     default: 'bottom-start'
-  },
+  }
 };

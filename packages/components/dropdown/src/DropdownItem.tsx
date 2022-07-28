@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:38
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 18:36:21
+ * @LastEditTime: 2022-07-29 00:23:55
  */
 import { defineComponent, h, HTMLAttributes, PropType, ref } from 'vue';
 import { DropdownOption } from './type';
@@ -12,14 +12,7 @@ export default defineComponent({
     label: String,
     key: String,
     disabled: Boolean,
-    icon: {
-      type: Object
-    },
     props: Object as PropType<HTMLAttributes>,
-    children: {
-      type: Array as PropType<DropdownOption[]>,
-      default: () => []
-    },
     active: String,
     value: String,
     showDropdown: Boolean,
