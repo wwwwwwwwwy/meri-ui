@@ -27,7 +27,7 @@ function adjustArrowPosition(isArrowCenter: boolean, point: Point, placement: Pl
 export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseOverlayFn {
   const overlayRef = ref<HTMLElement | undefined>();
   const arrowRef = ref<HTMLElement | undefined>();
-  const placementChange = ref<Placement>(props.position[0]);
+  const placementChange = ref<Placement>(props.placement);
   let originParent: any = null;
 
   // 更新小箭头的位置
@@ -71,7 +71,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     // 该函数返回和 坐标以将浮动元素放置在给定参考元素旁边。
     const { x, y, placement, middlewareData } = (await computePosition(hostEl, overlayEl, {
       strategy: 'fixed',
-      placement: props.position[0],
+      placement: props.placement,
       middleware
     })) as any;
     let applyX = x;

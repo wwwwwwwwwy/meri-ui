@@ -1,7 +1,7 @@
 import { toRefs, ref, computed, watch, onUnmounted, onMounted } from 'vue';
 import type { Ref, ComputedRef } from 'vue';
 import { debounce } from 'lodash';
-import { PopoverProps, UsePopoverEvent } from './popover-types';
+import { Placement, PopoverProps, UsePopoverEvent } from './popover-types';
 import { useZIndex } from '../../utils/z-index';
 
 const TransformOriginMap = {
@@ -50,10 +50,8 @@ export function usePopover(
 }
 
 export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, origin: Ref): UsePopoverEvent {
-  const { trigger, position, mouseEnterDelay, mouseLeaveDelay, disabled } = toRefs(props);
+  const { trigger, placement, mouseEnterDelay, mouseLeaveDelay, disabled } = toRefs(props);
   const isClick: ComputedRef<boolean> = computed(() => trigger.value === 'click');
-  const isManually: ComputedRef<boolean> = computed(() => trigger.value === 'manually');
-  const placement: Ref<string> = ref(position.value[0].split('-')[0]);
   const isEnter: Ref<boolean> = ref(false);
 
   const onClick = () => {
@@ -92,8 +90,8 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
       quickLeave();
     }
   });
-  const handlePositionChange: (pos: string) => void = (pos: string) => {
-    placement.value = pos.split('-')[0];
+  const handlePositionChange: (pos: Placement) => void = (pos: Placement) => {
+    placement.value = pos;
   };
   const manuallyHide = () => {
     visible.value = false;

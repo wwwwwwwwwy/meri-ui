@@ -2,8 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 15:55:31
+ * @LastEditTime: 2022-07-28 19:26:28
  */
+import { Placement } from '@floating-ui/dom';
 import { PropType } from 'vue';
 import { Alignment, TriggerType } from '../../popover1';
 
@@ -60,5 +61,9 @@ export default {
   modelValue: {
     type: Boolean as PropType<boolean>,
     default: false
-  }
+  },
+  placement: {
+    type: String as PropType<Placement>,
+    default: 'bottom-start'
+  },
 };

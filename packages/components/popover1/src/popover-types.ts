@@ -27,6 +27,10 @@ export const popoverProps = {
     type: Array as PropType<Array<Placement>>,
     default: ['bottom']
   },
+  placement: {
+    type: String as PropType<Placement>,
+    default: 'bottom'
+  },
   align: {
     type: String as PropType<Alignment> | null,
     default: null
@@ -74,8 +78,8 @@ export const popoverProps = {
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>;
 
 export interface UsePopoverEvent {
-  placement: Ref<string>;
-  handlePositionChange: (pos: string) => void;
+  placement: Ref<Placement>;
+  handlePositionChange: (pos: Placement) => void;
   onMouseenter: () => void;
   onMouseleave: () => void;
   manuallyHide: () => void;

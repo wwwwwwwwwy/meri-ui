@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 17:49:30
+ * @LastEditTime: 2022-07-28 19:27:39
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
 import Popover from '../../popover1';
@@ -130,7 +130,7 @@ export default defineComponent({
         ref="Popover"
         trigger={this.trigger}
         isOpen={this.modelValue}
-        position={['bottom-start', 'bottom-start', 'bottom-end', 'top', 'top-start', 'top-end']}
+        placement={this.placement}
         mouse-enter-delay={this.mouseEnterDelay}
         mouse-leave-delay={this.mouseLeaveDelay}
         disabled={this.disabled}
