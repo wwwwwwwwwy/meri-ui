@@ -20,7 +20,7 @@ enum Trigger {
     HOVER = 'hover',
 }
 
- const CascaderProps = {
+const CascaderProps = {
     // 双向绑定的值
     modelValue: [Number, String, Array] as PropType<CascaderValue>,
     // 宽度
@@ -48,6 +48,11 @@ enum Trigger {
         type: String,
         default: Trigger.CLICK,
     },
+    // 是否多选
+    multiple: {
+        type: Boolean,
+        default: true,
+    }
 }
 
 export default CascaderProps;

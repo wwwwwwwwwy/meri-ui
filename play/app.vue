@@ -62,23 +62,31 @@ export default defineComponent({
   setup() {
     const list = ref([
       {
-        id: "1",
+        id: "f",
         name: "水果",
         children:[
           {
             id:"11",
             name:"苹果"
+          },
+          {
+            id:"12",
+            name:"香蕉"
           }
         ]
       },
       {
-        id: "2",
+        id: "d",
         name: "动物",
         children:[
           {
             id:"22",
             name:"狗"
-          }
+          },
+          {
+            id:"23",
+            name:"猫"
+          },
         ]
       },
     ]);
