@@ -2,10 +2,10 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:38
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 11:47:20
+ * @LastEditTime: 2022-07-28 18:36:21
  */
-import { defineComponent, h, HTMLAttributes, PropType, ref } from "vue";
-import { DropdownOption } from "./type";
+import { defineComponent, h, HTMLAttributes, PropType, ref } from 'vue';
+import { DropdownOption } from './type';
 
 export default defineComponent({
   props: {
@@ -13,35 +13,36 @@ export default defineComponent({
     key: String,
     disabled: Boolean,
     icon: {
-      type: Object,
+      type: Object
     },
     props: Object as PropType<HTMLAttributes>,
     children: {
       type: Array as PropType<DropdownOption[]>,
-      default: () => [],
+      default: () => []
     },
     active: String,
     value: String,
     showDropdown: Boolean,
+    slotName: String
   },
-  emits: ["select"],
+  emits: ['select'],
   setup(props, { emit }) {
     const handleClick = () => {
-      !props.disabled && emit("select", props.value);
+      !props.disabled && emit('select', props.value);
     };
     return {
-      handleClick,
+      handleClick
     };
   },
   render() {
     return (
       <div
-        class={["m-dropdown-item m-ellipsis", this.disabled ? "disabled" : ""]}
+        class={['m-dropdown-item m-ellipsis', this.disabled ? 'disabled' : '']}
         onClick={this.handleClick}
-        v-ellipsis={{ time: 500, showDropdown: this.showDropdown }}
+        v-ellipsis={{ time: 500 }}
       >
-        {this.label}
+        {this.slotName ? this.$slots[this.slotName]?.(this.$props) : this.label}
       </div>
     );
-  },
+  }
 });

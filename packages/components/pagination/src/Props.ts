@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:13:37
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-08 11:11:01
+ * @LastEditTime: 2022-07-28 15:05:32
  */
 import { ExtractPropTypes, PropType } from "vue";
 import { usePaginationValidator } from "./pagination-tool";
@@ -28,7 +28,7 @@ const props = {
   totalTmpString: { type: String, default: "共 {total} 条" }, // 替代总数文案模板
   pagesTmpString: { type: String, default: "共 {totalPages} 页" }, // 替代总页数文案模板
   jumperTmpString: { type: String, default: "跳至{jumper}页" }, // 替代输入跳转文案模板
-  sizesTmpString: { type: String, default: "{value}条/页" }, // 替代每页显示条数选项文案模板
+  sizesTmpString: { type: String, default: "{value}条 / 页" }, // 替代每页显示条数选项文案模板
   background: { type: Boolean, default: false }, // 是否添加背景色
   simple: { type: Boolean, default: false }, // 是否渲染成简洁分页
   hideOnSinglePage: { type: Boolean, default: false }, // 只有一页时隐藏

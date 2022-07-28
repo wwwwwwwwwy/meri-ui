@@ -1,9 +1,10 @@
 ---
 index: 0
-text: Pagination 分页
+componentIndex: 3
+text: 页码 Pagination
 sidebarDepth: 2
 ---
-# 分页 Pagination
+# 页码 Pagination
 长数据之友。
 
 ## 基础用法

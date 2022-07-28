@@ -1,11 +1,11 @@
 ---
 index: 0
-text: 下拉菜单 DropDown
+text: 下拉菜单 Dropdown
 componentIndex: 3
 sidebarDepth: 2
 ---
 
-# 下拉菜单 DropDown
+# 下拉菜单 Dropdown
 
 当你想触发一些操作的时候。
 
@@ -44,6 +44,16 @@ sidebarDepth: 2
 ### 可搜索下拉框
 
 <demo src="./test/search.vue" langue="vue" title="可以搜索的下拉框用法演示。">
+</demo>
+
+### 使用插槽
+
+<demo src="./test/slots.vue" langue="vue" title="可以自定义的用法演示。">
+</demo>
+
+### 溢出显示tip
+
+<demo src="./test/tip.vue" langue="vue" title="文本溢出自动hover自动显示tip">
 </demo>
 
 ## API

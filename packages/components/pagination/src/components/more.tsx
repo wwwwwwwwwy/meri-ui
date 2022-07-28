@@ -19,7 +19,7 @@ export default defineComponent({
       return [
         "ri-more-fill",
         "m-icon",
-        isHover.value ? leftorright : "IconMore",
+        isHover.value ? leftorright : "IconMore more",
       ];
     });
     return {

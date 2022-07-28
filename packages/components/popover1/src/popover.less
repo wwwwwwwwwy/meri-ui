@@ -1,0 +1,99 @@
+.m-popover__content {
+  --m-flexible-overlay-color: var(--gray-900);
+  --m-flexible-overlay-bg-color: var(--gray-0);
+  --m-flexible-overlay-padding: var(--padding-3) var(--padding-5);
+  --m-flexible-overlay-border-radius: 8px;
+  --m-flexible-overlay-font-size: var(--font-m);
+  --m-flexible-overlay-border: 1px solid var(--gray-300);
+
+}
+
+.m-popover__content.m-flexible-overlay {
+  padding: var(--m-flexible-overlay-padding);
+  border-radius: var(--m-flexible-overlay-border-radius);
+  color: var(--m-flexible-overlay-color);
+  background-color: var(--m-flexible-overlay-bg-color);
+  font-size: var(--m-flexible-overlay-font-size);
+  border: var(--m-flexible-overlay-border);
+
+}
+
+.m-popover__content {
+  .m-flexible-overlay {
+    &__arrow {
+      border: 1px solid var(--gray-300);
+    }
+    &__arrow[data-placement^=top] {
+      border-top-color: transparent;
+      border-left-color: transparent;
+    }
+
+    &__arrow[data-placement^=right] {
+      border-top-color: transparent;
+      border-right-color: transparent;
+    }
+
+    &__arrow[data-placement^=left] {
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+
+    }
+
+    &__arrow[data-placement^=bottom] {
+      border-bottom-color: transparent;
+      border-right-color: transparent;
+    }
+  }
+
+}
+
+.m-popover--fade {
+
+  &-bottom,
+  &-top {
+
+    &-enter-from,
+    &-leave-to {
+      opacity: 0.8;
+      transform: scaleY(0.8);
+    }
+
+    &-enter-to,
+    &-leave-from {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    &-enter-active {
+      transition: transform 0.1s cubic-bezier(0.16, 0.75, 0.5, 1), opacity 0.1s cubic-bezier(0.16, 0.75, 0.5, 1);
+    }
+
+    &-leave-active {
+      transition: transform 0.1s cubic-bezier(0.5, 0, 0.84, 0.25), opacity 0.1s cubic-bezier(0.5, 0, 0.84, 0.25);
+    }
+  }
+
+  &-left,
+  &-right {
+
+    &-enter-from,
+    &-leave-to {
+      opacity: 0.8;
+      transform: scaleX(0.8);
+    }
+
+    &-enter-to,
+    &-leave-from {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    &-enter-active {
+      transition: transform 0.1s cubic-bezier(0.16, 0.75, 0.5, 1), opacity 0.1s cubic-bezier(0.16, 0.75, 0.5, 1);
+    }
+
+    &-leave-active {
+      transition: transform 0.1s cubic-bezier(0.5, 0, 0.84, 0.25), opacity 0.1s cubic-bezier(0.5, 0, 0.84, 0.25);
+    }
+  }
+}
