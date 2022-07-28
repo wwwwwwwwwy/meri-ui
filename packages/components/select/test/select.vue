@@ -17,11 +17,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-<<<<<<< HEAD
-const selectValue = ref('123123')
-=======
 const selectValue = ref('999')
->>>>>>> master
 
 const list = ref([
 	{
