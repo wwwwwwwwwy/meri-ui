@@ -58,12 +58,14 @@
 
   <!-- <m-transfer :data="transferData.treeData" :linkage="true" @change="handleChange"
     :selectedIds="transferData.selectedIds"></m-transfer> -->
-  <m-tree :data="transferData.treeData"  v-model="transferData.selectedIds" multiple ignoreDisabled ></m-tree>
-
+  <m-tree :data="transferData.treeData" v-model="transferData.selectedIds" multiple ignoreDisabled></m-tree>
+  <m-sidebar-custom width="300" :show="true" :changeSize="true">
+    侧边栏内容
+  </m-sidebar-custom>
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, ref,watch} from 'vue';
+import { defineComponent, reactive, ref, watch } from 'vue';
 
 export default defineComponent({
   setup() {
@@ -114,7 +116,7 @@ export default defineComponent({
     const handleChange = (row, data) => {
       console.log(row, data)
     }
-    watch(transferData, (newVal)=>{
+    watch(transferData, (newVal) => {
       console.log(newVal)
     })
     const dataVal = ref<number>(18)
