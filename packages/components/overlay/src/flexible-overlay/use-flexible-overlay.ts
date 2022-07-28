@@ -1,4 +1,4 @@
-import { ref, unref, watch, nextTick, onUnmounted, CSSProperties, StyleValue } from 'vue';
+import { ref, unref, watch, nextTick, onUnmounted } from 'vue';
 import { arrow, autoPlacement, computePosition, flip, offset, shift } from '@floating-ui/dom';
 import { FlexibleOverlayProps, Placement, Point, UseOverlayFn, EmitEventFn, Rect } from './flexible-overlay-types';
 import { getScrollParent } from './utils';
