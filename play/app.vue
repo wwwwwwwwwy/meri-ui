@@ -113,7 +113,7 @@ export default defineComponent({
       selectedIds: [] as string[]
     })
 
-    const handleChange = (row, data) => {
+    const handleChange = (row: any, data: any) => {
       console.log(row, data)
     }
     watch(transferData, (newVal) => {
