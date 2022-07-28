@@ -47,6 +47,7 @@ componentIndex: 4
 
 ### Tag Props
 
+<<<<<<< HEAD
 | **名称** | **类型** | **可选值**                                                   | **默认值**                    | **说明**     |
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
 | color    | string   | -                                                            | -                             | 设置字体颜色 |
@@ -55,4 +56,14 @@ componentIndex: 4
 | type     | string   | `processing` | `canceled` | `completed` | `rejected` | `error` | -                             | 类型         |
 | dot      | boolean  | `true`| `false`                                              | `false`                       |              |
 | icon     | string   | -                                                            | -                             | 图标         |
+=======
+| **名称**   | **类型**  | **可选值**      | **默认值**          | **说明**      |
+|----------|---------|--------------|------------------|-------------|
+| color    | string  | -            | -                | 设置字体颜色      |
+| bg-color | string  | -            | 默认取字体颜色并设置透明为0.2 | 设置背景颜色      |
+| size     | string  | `small`      | `large`          | `small`     | 尺寸         |
+| type     | string  | `processing` | `canceled`       | `completed` | `rejected` | `error` | -                             | 类型         |
+| dot      | boolean | `true`       | `false`          | `false`     |              |
+| icon     | string  | -            | -                | 图标          |
+>>>>>>> master
 

@@ -30,10 +30,10 @@ export enum PositionEnum {
 	rightStart = 'right-start',
 	right = 'right',
 	rightEnd = 'right-end',
-	bottomStart = 'top-start',
+	bottomStart = 'bottom-start',
 	bottom = 'bottom',
-	bottomEnd = 'bottom-start',
-	leftStart = 'left-end',
+	bottomEnd = 'bottom-end',
+	leftStart = 'left-start',
 	left = 'left',
 	leftEnd = 'left-end'
 }

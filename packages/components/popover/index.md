@@ -39,7 +39,7 @@ sidebarDepth: 2
 | :--------- | :----- | :---------------- | :------ | :------------- | :------ |
 | trigger | String | hover/click | hover | 触发的方式 | No
 | content | String | any | '' | 显示的内容，也可以通过 slot#content 传入 DOM | Yes
-| placement | String | top-start/top/top-end/bottom| top | tips出现的位置 | No
+| placement | String | top-start/top/top-end/bottom-start/bottom/bottom-end/left-start/left/left-end/right-start/right/right-end | top | tips出现的位置 | No
 | width | Number | AN | 0 | 自定义宽度, 默认元素撑开, 默认最大值为420 | No
 | height | Number | AN | 0 | 自定义高度, 默认元素撑开, 默认最大值为480 | No
 | title | String | any | '' | 自定义标题 | No

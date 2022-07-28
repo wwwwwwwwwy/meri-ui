@@ -3,7 +3,6 @@
   &--line {
     .m-tab {
       min-width: 96px;
-      padding: 0 16px;
       text-align: center;
       cursor: pointer;
       display: inline-flex;
@@ -14,19 +13,7 @@
       position: relative;
 
 
-      &__tip {
-        display: inline-flex;
-        align-items: center;
-        color: #fff;
-        background-color: var(--red-500);
-        margin-left: 4px;
-        padding: 5px 6px;
-        border-radius: 50%;
-        font-size: 12px;
-        width: 18px;
-        height: 18px;
 
-      }
 
       &:hover {
         background-color: var(--gray-200);
@@ -58,7 +45,7 @@
     &-large {
       font-size: 16px;
 
-      .m-tabs-inkBar {
+      .m-tabs-bar {
         width: 96px;
       }
 
@@ -75,12 +62,14 @@
       font-size: 14px;
 
 
-      .m-tabs-inkBar {
+      .m-tabs-bar {
         width: 40px;
       }
 
       .m-tab {
         font-weight: 400;
+        min-width: auto;
+        padding: 0 16px;
 
 
         &__active {
@@ -99,15 +88,6 @@
     }
   }
 
-  &-inkBar {
-    width: 96px;
-    transition: width .3s, left .3s, right .3s;
-    height: 2px;
-    position: absolute;
-    background-color: var(--blue-500);
-    pointer-events: none;
-    left: 0;
-    bottom: 0;
-  }
+
 }
 

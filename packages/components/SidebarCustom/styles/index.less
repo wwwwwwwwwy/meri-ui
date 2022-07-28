@@ -1,0 +1,106 @@
+@import '../../../theme/styles/base.less';
+
+.p-SidebarCustomProps-box {
+    height: 100vh;
+    position: relative;
+
+    .p-dragAnddrop {
+        position: absolute;
+        left: 0px;
+        background: var(--gray-100);
+        width: 4px;
+        height: 100%;
+        z-index: 100;
+        top: 0;
+        cursor: e-resize;
+
+    }
+
+    .p-dragAnddrop-hover {
+        position: absolute;
+        left: 0px;
+        background: var(--gray-100);
+        width: 4px;
+        height: 100%;
+        z-index: 101;
+        top: 0;
+        cursor: e-resize;
+    }
+
+    .p-dragAnddrop-hover:hover {
+        background: var(--blue-500);
+    }
+
+    .backgroundClicko {
+        background: var(--gray-100);
+        cursor: e-resize;
+    }
+
+    .backgroundClick {
+        background: var(--blue-500);
+        cursor: e-resize;
+    }
+
+    .p-SidebarCustomProps {
+        // min-width: 240px;
+        max-width: 680px;
+        height: 100%;
+        background: var(--gray-100);
+        margin: 0 13px;
+        position: relative;
+
+
+
+        .p-content {
+            overflow: hidden;
+            height: 100%;
+        }
+
+
+    }
+}
+
+.p-SidebarCustomProps-icon {
+    .icon-img-right {
+        width: 50px;
+        height: 60px;
+        position: absolute;
+        left: 2px;
+        z-index: 1000;
+        cursor: pointer;
+        top: 0px;
+
+    }
+
+    .icon-img-left {
+        width: 50px;
+        height: 60px;
+        position: absolute;
+        left: -8px;
+        z-index: 1000;
+        cursor: pointer;
+        top: 0px;
+    }
+
+    .icon-img-right>svg:hover {
+
+        rect {
+            fill: var(--blue-500) !important;
+        }
+
+        path {
+            fill: #fff;
+        }
+    }
+
+    .icon-img-left>svg:hover {
+
+        rect {
+            fill: var(--blue-500) !important;
+        }
+
+        path {
+            fill: #fff;
+        }
+    }
+}

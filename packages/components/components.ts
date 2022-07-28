@@ -44,4 +44,9 @@ export * from './guide'
 
 export * from './search'
 export * from './drawer'
+<<<<<<< HEAD
 export * from './popover1'
+=======
+export * from './sidebarCustom'
+
+>>>>>>> master

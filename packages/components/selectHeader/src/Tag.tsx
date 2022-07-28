@@ -1,4 +1,4 @@
-import { defineComponent, h } from 'vue'
+import { computed, defineComponent, h } from 'vue'
 import { tagProps, tagEmits, tagSlots } from './TagProps'
 // @ts-ignore
 import { IconMeriComponentClose } from 'meri-icon'
@@ -22,6 +22,18 @@ const Tag = defineComponent({
 			event.stopPropagation()
 			emit('close', event)
 		}
+
+		const getIsSetWidth = computed(() => {
+			return props.width !== 0
+		})
+
+		const getTagProp = computed(() => {
+			if (!getIsSetWidth.value) return {}
+			return {
+				width: props.width < 55 ? '55px' : `${props.width}px`
+			}
+		})
+
 		return () => {
 			const clearIcon = (
 				<span class="m-select-tag-icon" onClick={handleClose}>
@@ -30,8 +42,10 @@ const Tag = defineComponent({
 			)
 			// 渲染内容
 			return (
-				<span class="m-select-tag" onClick={handleClick}>
-					<span class="m-select-tag-content">{props.content ? props.content : slots.default?.()}</span>
+				<span class="m-select-tag" style={getTagProp.value} onClick={handleClick}>
+					<span class="m-select-tag-content" is-set-width={getIsSetWidth.value}>
+						{props.content ? props.content : slots.default?.()}
+					</span>
 					{props.closable ? clearIcon : null}
 				</span>
 			)

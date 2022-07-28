@@ -232,7 +232,7 @@ export default defineComponent({
 
         void nextTick(() => {
             load();
-            destroyComponent();
+            // destroyComponent();
         })
 
 
