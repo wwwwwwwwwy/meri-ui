@@ -2,9 +2,10 @@
   <m-tabs :data="items" v-model="on"></m-tabs>
   medium
   <div style="width: 100%"/>
-  <m-tabs :data="items" v-model="on" size="large">
+  <m-tabs :data="items"   v-model="on" size="large">
 
   </m-tabs>
+  large
 
 </template>
 

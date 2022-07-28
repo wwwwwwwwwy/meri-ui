@@ -6,8 +6,7 @@
  */
 import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
 import {Size} from '../../utils/types';
-import {templateRef, useCurrentElement} from "@vueuse/core";
-import {data} from "autoprefixer";
+import {useCurrentElement} from "@vueuse/core";
 
 export const tabsProps = {
     // 类型
@@ -22,8 +21,7 @@ export const tabsProps = {
     },
     //宽度
     itemWidth: {
-        default: null,
-        type: Number as PropType<number>,
+        type: String as PropType<string>,
     },
     // 选中的值
     modelValue: {
@@ -148,6 +146,7 @@ const Tabs = defineComponent({
             return classNames
         }
 
+        // 获取style
         function getStyle() {
             return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
         }
@@ -158,6 +157,7 @@ const Tabs = defineComponent({
             updateBarStyle();
         })
 
+        //监听props.modelValue
         watch(() => props.modelValue, async (cb) => {
             await nextTick()
             updateBarStyle();
