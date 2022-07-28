@@ -5,6 +5,57 @@
  * @LastEditTime: 2022-07-22 16:03:38
 -->
 <template>
+    正常<br>
+    <m-input-number
+      controls="normal"
+      textAlign='center'
+      v-model:modelValue="dataVal"
+    ></m-input-number>
+    <br>
+    两侧icon带边框
+    <br>
+    <m-input-number
+      errorText='111'
+      @change="clickItem"
+      controls="operator"
+      :precision='2'
+      :max="28"
+      :step='0.5'
+      v-model:modelValue="dataVal"
+    ></m-input-number>
+    <!-- <m-input-number controls="arrow" ></m-input-number> -->
+    <br>
+    <br>
+    两侧icon
+    <br>
+    <m-input-number
+      size='large'
+      controls="operatorIcon"
+      @change="clickItem"
+      :precision='0'
+      width='146px'
+      v-model:modelValue="dataVal"
+      :max='22'
+      :step='0.5'
+    ></m-input-number>
+    <br>
+    value:{{dataVal}}
+    <br>
+    右侧button
+    <br>
+    <m-input-number
+    textAlign='left'
+      :prefix='"123"'
+      @change="clickItem"
+      controls="rightButton"
+      v-model="dataVal"
+    >
+      <template #suffix>
+        元
+      </template>
+    </m-input-number>
+  <br>
+
   <!-- <m-transfer :data="transferData.treeData" :linkage="true" @change="handleChange"
     :selectedIds="transferData.selectedIds"></m-transfer> -->
   <m-tree :data="transferData.treeData" v-model="transferData.selectedIds" multiple ignoreDisabled></m-tree>
@@ -62,14 +113,15 @@ export default defineComponent({
       selectedIds: [] as string[]
     })
 
-    const handleChange = (row, data) => {
+    const handleChange = (row: any, data: any) => {
       console.log(row, data)
     }
     watch(transferData, (newVal) => {
       console.log(newVal)
     })
-    transferData.selectedIds = ['9', '1', '12']
-    return { transferData, handleChange };
+    const dataVal = ref<number>(18)
+    transferData.selectedIds = ['9','1','12']
+    return { transferData, handleChange,dataVal };
   }
 });
 </script>

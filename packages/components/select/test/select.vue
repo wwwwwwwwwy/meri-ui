@@ -2,28 +2,27 @@
 	<div class="select">
 		<section>
 			<div>单选选择器</div>
-			<m-select v-model="selectValue" :options="list" :maxScrollHeight="500"> </m-select>
+			<m-select v-model="selectValue" :options="list"> </m-select>
 		</section>
 		<section>
-			<div>可搜索可清空</div>
-			<m-select v-model="selectValue" :options="list" clearable searchable> </m-select>
+			<div>可清空</div>
+			<m-select v-model="selectValue" :options="list" clearable> </m-select>
 		</section>
 		<section>
 			<div>前置标签</div>
-			<m-select ref="select" v-model="selectValue" :options="list" prefix="标签啦啦：" clearable searchable>
-			</m-select>
+			<m-select ref="select" v-model="selectValue" :options="list" prefix="设备状态："> </m-select>
 		</section>
 	</div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const selectValue = ref()
+const selectValue = ref('999')
 
 const list = ref([
 	{
 		id: '123123',
-		name: '选项1-1'
+		name: '选项1'
 	},
 	{
 		id: '22222',
@@ -40,7 +39,7 @@ const list = ref([
 	},
 	{
 		id: '555',
-		name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰拉屎的看法'
+		name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰的看法'
 	},
 	{
 		id: '666',

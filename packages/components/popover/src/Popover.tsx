@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-27 11:12:36
+ * @LastEditTime: 2022-07-28 09:46:57
  * @Description: 
  */
 import { useEventListener } from '@vueuse/core'
@@ -25,8 +25,8 @@ import { resolveWrappedSlot } from '../../../components/utils/resolve-slot'
 import { getRelativePosition, getViewArea, widthOrHeightOutOfRange } from '../../../components/utils/tools'
 import { useZIndex } from '../../../components/utils/z-index'
 import { popoverProps } from './PopoverProps'
-import { placementBottom, placementBottomEnd, placementBottomStart, placementTop } from '../../../components/dropdown/popover/src/tools'
-import { PopPositionType, PositionEnum, PositionType, PosiType } from '../../../components/dropdown/popover/src/type'
+import { placementBottom, placementBottomEnd, placementBottomStart, placementTop } from './tool'
+import { PopPositionType, PositionEnum, PositionType, PosiType } from './type'
 import {
     IconMeriComponentNotificationInfo, IconMeriComponentDialogDelete
 }
@@ -169,6 +169,12 @@ const Popover = defineComponent({
                 case PositionEnum.bottom:
                     getBottomPosition({ x, y })
                     break
+                case PositionEnum.bottomStart:
+                    getBottomStartPosition({ x, y })
+                    break
+                case PositionEnum.bottomEnd:
+                    getBottomEndPosition({ x, y })
+                    break
                 default:
                     break
             }
@@ -180,7 +186,13 @@ const Popover = defineComponent({
                 returnPlacement = placementBottom(trigger.value, returnPlacement, position, contentAttribute.value)
             }
             if (placement === PositionEnum.bottomEnd) {
-                returnPlacement = placementBottomEnd(trigger.value, returnPlacement, position, contentAttribute.value)
+                returnPlacement = placementBottomEnd(
+                    trigger.value,
+                    returnPlacement,
+                    position,
+                    contentAttribute.value,
+                    placement
+                )
             }
             if (placement === PositionEnum.bottomStart) {
                 returnPlacement = placementBottomStart(
@@ -240,6 +252,19 @@ const Popover = defineComponent({
                 }
             }
         }
+        const setBottomMargin = ({ x, y }: PosiType, width: number | string) => {
+            style.value['margin-bottom'] = 'var(--m-space-arrow)'
+            return {
+                arrow: {
+                    transform: ` rotate(45deg)`,
+                    bottom: contentAttribute.value.height + 3 + 'px',
+                    left: isString(width) ? width : width + 'px'
+                },
+                popover: {
+                    top: y - (contentAttribute.value.height + getArrowPx()) + 'px'
+                }
+            }
+        }
         // 设置top居中位置
         const getTopPosition = ({ x, y }: PosiType) => {
             style.value['margin-top'] = '0'
@@ -283,6 +308,29 @@ const Popover = defineComponent({
             const popoverPositionObj = {
                 top: y + triggerAttribute.value.height + 'px',
                 left: x + (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getBottomStartPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setBottomMargin({ x, y }, '10%')
+            const arrowStyleObj = getMargin.arrow
+            const popoverPositionObj = {
+                top: y + triggerAttribute.value.height + 'px',
+                left: x + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getBottomEndPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setBottomMargin({ x, y }, '80%')
+            const arrowStyleObj = getMargin.arrow
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                top: y + triggerAttribute.value.height + 'px',
+                right: ViewArea.width - (x + triggerAttribute.value.width) + 'px'
             }
             setPosition(arrowStyleObj, popoverPositionObj)
         }

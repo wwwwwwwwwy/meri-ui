@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-07-25 09:35:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-25 15:31:38
+ * @LastEditTime: 2022-07-28 09:37:57
  * @Description: 
  */
 import { useEventListener } from '@vueuse/core'
@@ -164,6 +164,12 @@ const Tips = defineComponent({
                 case PositionEnum.bottom:
                     getBottomPosition({ x, y })
                     break
+                case PositionEnum.bottomStart:
+                    getBottomStartPosition({ x, y })
+                    break
+                case PositionEnum.bottomEnd:
+                    getBottomEndPosition({ x, y })
+                    break
                 default:
                     break
             }
@@ -235,6 +241,19 @@ const Tips = defineComponent({
                 }
             }
         }
+        const setBottomMargin = ({ x, y }: PosiType, width: number | string) => {
+            style.value['margin-bottom'] = 'var(--m-space-arrow)'
+            return {
+                arrow: {
+                    transform: ` rotate(45deg)`,
+                    bottom: contentAttribute.value.height + 3 + 'px',
+                    left: isString(width) ? width : width + 'px'
+                },
+                popover: {
+                    top: y - (contentAttribute.value.height + getArrowPx()) + 'px'
+                }
+            }
+        }
         // 设置top居中位置
         const getTopPosition = ({ x, y }: PosiType) => {
             style.value['margin-top'] = '0'
@@ -282,6 +301,29 @@ const Tips = defineComponent({
                 left: x + (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) + 'px'
             }
             console.log(tipsPositionObj.left, x, triggerAttribute.value, triggerAttribute.value.width, contentAttribute.value.width, '44444444444')
+            setPosition(arrowStyleObj, tipsPositionObj)
+        }
+        const getBottomStartPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setBottomMargin({ x, y }, '10%')
+            const arrowStyleObj = getMargin.arrow
+            const tipsPositionObj = {
+                top: y + triggerAttribute.value.height + 'px',
+                left: x + 'px'
+            }
+            setPosition(arrowStyleObj, tipsPositionObj)
+        }
+        const getBottomEndPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setBottomMargin({ x, y }, '80%')
+            const arrowStyleObj = getMargin.arrow
+            const ViewArea = getViewArea()
+            const tipsPositionObj = {
+                top: y + triggerAttribute.value.height + 'px',
+                right: ViewArea.width - (x + triggerAttribute.value.width) + 'px'
+            }
             setPosition(arrowStyleObj, tipsPositionObj)
         }
         // 设置弹出框样式
