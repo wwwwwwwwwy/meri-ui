@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-26 19:52:31
+ * @LastEditTime: 2022-07-28 17:36:31
  */
 export * from './avatar'
 export * from './button'
@@ -30,7 +30,7 @@ export * from './treeSelect'
 export * from './inputNumber'
 
 export * from './Steps'
-export * from './tips'
+// export * from './tips'
 export * from './popover'
 export * from './breadcrumb'
 export * from './notification'
@@ -44,9 +44,6 @@ export * from './guide'
 
 export * from './search'
 export * from './drawer'
-<<<<<<< HEAD
 export * from './popover1'
-=======
-export * from './sidebarCustom'
+export * from './SidebarCustom'
 
->>>>>>> master
