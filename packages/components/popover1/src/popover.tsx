@@ -32,11 +32,11 @@ export default defineComponent({
     });
 
     const flexFun = {
-      onClick: withModifiers(() => ({}), ['stop']),
+      onClick: props.trigger === 'manually' ? null : withModifiers(() => ({}), ['stop']),
       onPositionChange: handlePositionChange,
       onPointerup: withModifiers(() => ({}), ['stop']),
-      onMouseenter: onMouseenter,
-      onMouseleave: onMouseleave
+      onMouseenter: props.trigger === 'manually' ? null : onMouseenter,
+      onMouseleave: props.trigger === 'manually' ? null : onMouseleave
     };
     return () => (
       <>
@@ -50,7 +50,7 @@ export default defineComponent({
               position={position.value}
               align={align.value}
               offset={offset.value}
-              class={['m-popover', ' m-popover__content']}
+              class={['m-popover', ' m-popover__content',props.popoverClass]}
               is-arrow-center={false}
               style={overlayStyles.value}
               showArrow={props.showArrow}

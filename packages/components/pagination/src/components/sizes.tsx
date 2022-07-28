@@ -1,4 +1,4 @@
-import { defineComponent, ref, watch, watchEffect } from 'vue';
+import { defineComponent, onMounted, ref, watch, watchEffect } from 'vue';
 
 export default defineComponent({
   name: 'm-pagination-size',
@@ -15,7 +15,7 @@ export default defineComponent({
 
     const sizeValue = ref(props.currentPageSize);
     const sizeList = ref<any>([]);
-
+    
     watch(
       () => sizeValue.value,
       (val) => emit('change', val)
@@ -28,6 +28,9 @@ export default defineComponent({
       }
       sizeList.value = arr;
     });
+		onMounted(()=>{
+			// sizeValue.value = props.currentPageSize;
+		})
     return { sizeList, sizeValue };
   },
   render() {
@@ -37,7 +40,8 @@ export default defineComponent({
           v-model={this.sizeValue}
           disabled={this.disabled}
           options={this.sizeList}
-          placeholder=""
+          menuSize={120}
+          size={110}
         ></m-select>
       </div>
     );

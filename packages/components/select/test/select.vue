@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const selectValue = ref()
+const selectValue = ref('123123')
 
 const list = ref([
 	{

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-27 19:03:01
+ * @LastEditTime: 2022-07-28 15:55:31
  */
 import { PropType } from 'vue';
 import { Alignment, TriggerType } from '../../popover1';
@@ -55,5 +55,10 @@ export default {
   align: {
     type: String as PropType<Alignment>,
     default: ''
+  },
+  // 当前输入框的值
+  modelValue: {
+    type: Boolean as PropType<boolean>,
+    default: false
   }
 };
