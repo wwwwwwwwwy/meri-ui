@@ -2,7 +2,7 @@
 index: 0
 text: Tags 标签
 sidebarDepth: 2
-componentIndex: 3
+componentIndex: 4
 ---
 # 标签 Tag
 通常用来展示一些属性，偶尔也用来当一些备选的属性。
@@ -50,7 +50,7 @@ componentIndex: 3
 | **名称** | **类型** | **可选值**                                                   | **默认值**                    | **说明**     |
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
 | color    | string   | -                                                            | -                             | 设置字体颜色 |
-| bg-color | string   | -                                                            | 默认取字体颜色并设置透明为0.2 | 设置背景颜色 |
+| bg-color | string   | -                                                            | 默认取字体颜色并设置透明为0.15 | 设置背景颜色 |
 | size     | string   | `small` | `large`                                            | `small`                       | 尺寸         |
 | type     | string   | `processing` | `canceled` | `completed` | `rejected` | `error` | -                             | 类型         |
 | dot      | boolean  | `true`| `false`                                              | `false`                       |              |

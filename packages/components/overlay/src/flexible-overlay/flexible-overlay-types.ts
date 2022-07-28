@@ -48,6 +48,10 @@ export const flexibleOverlayProps = {
     type: Array as PropType<Array<Placement>>,
     default: ['bottom']
   },
+  placement: {
+    type: String as PropType<Placement>,
+    default: 'bottom'
+  },
   offset: {
     type: [Number, Object] as PropType<number | OffsetOptions>,
     default: 8

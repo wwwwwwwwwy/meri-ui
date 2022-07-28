@@ -1,5 +1,5 @@
 import { ref, unref, watch, nextTick, onUnmounted, CSSProperties, StyleValue } from 'vue';
-import { arrow, autoPlacement, computePosition, offset, shift } from '@floating-ui/dom';
+import { arrow, autoPlacement, computePosition, flip, offset, shift } from '@floating-ui/dom';
 import { FlexibleOverlayProps, Placement, Point, UseOverlayFn, EmitEventFn, Rect } from './flexible-overlay-types';
 import { getScrollParent } from './utils';
 
@@ -48,7 +48,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
       [staticSide]: '-5px'
     });
   };
-  // 更新遮罩层的位置
+  // 更新弹框的位置
   const updatePosition = async () => {
     // 获取起点元素的实例
     const hostEl = <HTMLElement>props.origin;
@@ -58,10 +58,12 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     const arrowEl = <HTMLElement>unref(arrowRef.value);
     const middleware = [
       offset(props.offset),
-      autoPlacement({
-        alignment: props.align,
-        allowedPlacements: props.position
-      })
+      flip(),
+
+      // autoPlacement({
+      //   alignment: props.align,
+      //   allowedPlacements: props.position
+      // })
     ];
 
     props.showArrow && middleware.push(arrow({ element: arrowEl }));
@@ -69,6 +71,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     // 该函数返回和 坐标以将浮动元素放置在给定参考元素旁边。
     const { x, y, placement, middlewareData } = (await computePosition(hostEl, overlayEl, {
       strategy: 'fixed',
+      placement: placementChange.value,
       middleware
     })) as any;
     let applyX = x;
