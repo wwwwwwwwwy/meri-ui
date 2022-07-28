@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-07-25 09:35:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-28 09:37:57
+ * @LastEditTime: 2022-07-28 15:15:43
  * @Description: 
  */
 import { useEventListener } from '@vueuse/core'
@@ -62,13 +62,10 @@ const Tips = defineComponent({
         slots.trigger?.()?.[0]
 
         onMounted(() => {
-            console.log('执行了')
             trigger.value = TriggerRef.value?.nextElementSibling
-            console.log('trigger.value', trigger.value)
             // 获取trigger插槽元素的宽度
             triggerAttribute.value.width = trigger.value?.offsetWidth
             triggerAttribute.value.height = trigger.value?.offsetHeight
-            console.log(triggerAttribute.value.width)
             const triggterType = props.visible !== null ? 'manual' : props.trigger
             if (triggterType === 'click') {
                 useEventListener(trigger.value, 'click', handleClick)
@@ -170,6 +167,24 @@ const Tips = defineComponent({
                 case PositionEnum.bottomEnd:
                     getBottomEndPosition({ x, y })
                     break
+                case PositionEnum.left:
+                    getLeftPosition({ x, y })
+                    break
+                case PositionEnum.leftStart:
+                    getLeftStartPosition({ x, y })
+                    break
+                case PositionEnum.leftEnd:
+                    getLeftEndPosition({ x, y })
+                    break
+                case PositionEnum.right:
+                    getRightPosition({ x, y })
+                    break
+                case PositionEnum.rightStart:
+                    getRightStartPosition({ x, y })
+                    break
+                case PositionEnum.rightEnd:
+                    getRightEndPosition({ x, y })
+                    break
                 default:
                     break
             }
@@ -245,9 +260,48 @@ const Tips = defineComponent({
             style.value['margin-bottom'] = 'var(--m-space-arrow)'
             return {
                 arrow: {
-                    transform: ` rotate(45deg)`,
-                    bottom: contentAttribute.value.height + 3 + 'px',
+                    transform: `rotate(45deg)`,
+                    bottom: '-5px',
                     left: isString(width) ? width : width + 'px'
+                },
+                popover: {
+                    top: y - (contentAttribute.value.height + getArrowPx()) + 'px'
+                }
+            }
+        }
+        const setLeftMargin = ({ x, y }: PosiType, width: number | string) => {
+            style.value['margin-bottom'] = 'var(--m-space-arrow)'
+            return {
+                arrow: {
+                    transform: ` rotate(45deg)`,
+                    top: isString(width) ? width : width + 'px',
+                    right: 5 + 'px'
+                },
+                popover: {
+                    top: y - (contentAttribute.value.height + getArrowPx()) + 'px'
+                }
+            }
+        }
+        const setLeftBottomMargin = ({ x, y }: PosiType, width: number | string) => {
+            style.value['margin-bottom'] = 'var(--m-space-arrow)'
+            return {
+                arrow: {
+                    transform: ` rotate(45deg)`,
+                    bottom: isString(width) ? width : width + 'px',
+                    right: 5 + 'px'
+                },
+                popover: {
+                    top: y - (contentAttribute.value.height + getArrowPx()) + 'px'
+                }
+            }
+        }
+        const setRightBottomMargin = ({ x, y }: PosiType, width: number | string) => {
+            style.value['margin-bottom'] = 'var(--m-space-arrow)'
+            return {
+                arrow: {
+                    transform: ` rotate(45deg)`,
+                    top: isString(width) ? width : width + 'px',
+                    left: 5 + 'px'
                 },
                 popover: {
                     top: y - (contentAttribute.value.height + getArrowPx()) + 'px'
@@ -263,7 +317,6 @@ const Tips = defineComponent({
                 top: getMargin.tips.top,
                 left: x + (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) + 'px'
             }
-            console.log(tipsPositionObj.left)
             setPosition(arrowStyleObj, tipsPositionObj)
         }
         // 设置topStart位置
@@ -274,7 +327,6 @@ const Tips = defineComponent({
                 top: getMargin.tips.top,
                 left: x + 'px'
             }
-            console.log(tipsPositionObj.left)
             setPosition(arrowStyleObj, tipsPositionObj)
         }
         // 设置topEnd位置
@@ -293,14 +345,12 @@ const Tips = defineComponent({
             style.value['margin-top'] = 'var(--m-space-arrow)'
             style.value['margin-bottom'] = '0'
             const arrowStyleObj = {
-                transform: `translate(${contentAttribute.value.width / 2 - 5}px, -${contentAttribute.value.height + getArrowPx() - 7
-                    }px) rotate(45deg)`
+                transform: `translate(${contentAttribute.value.width / 2 - 5}px, 5px) rotate(45deg)`
             }
             const tipsPositionObj = {
                 top: y + triggerAttribute.value.height + 'px',
                 left: x + (triggerAttribute.value.width / 2 - contentAttribute.value.width / 2) + 'px'
             }
-            console.log(tipsPositionObj.left, x, triggerAttribute.value, triggerAttribute.value.width, contentAttribute.value.width, '44444444444')
             setPosition(arrowStyleObj, tipsPositionObj)
         }
         const getBottomStartPosition = ({ x, y }: PosiType) => {
@@ -325,6 +375,84 @@ const Tips = defineComponent({
                 right: ViewArea.width - (x + triggerAttribute.value.width) + 'px'
             }
             setPosition(arrowStyleObj, tipsPositionObj)
+        }
+        const getLeftPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const arrowStyleObj = { transform: `translate(-5px, ${triggerAttribute.value.height / 2 - 2.5}px) rotate(45deg)` }
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                // top: y + triggerAttribute.value.height + 'px',
+                // top: y - 15 + 'px',
+                top: y - (contentAttribute.value.height / 2 - triggerAttribute.value.height / 2) + 'px',
+                left: x - contentAttribute.value.width - 10 + 'px'
+                // right: ViewArea.width - (x + triggerAttribute.value.width) + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getLeftStartPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setLeftMargin({ x, y }, '20%')
+            const arrowStyleObj = getMargin.arrow
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                top: y + 'px',
+                left: x - contentAttribute.value.width - 10 + 'px'
+                // top: y + triggerAttribute.value.height + 'px',
+                // right: ViewArea.width - (x + triggerAttribute.value.width) + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getLeftEndPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setLeftBottomMargin({ x, y }, '20%')
+            const arrowStyleObj = getMargin.arrow
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                top: y - (contentAttribute.value.height) + triggerAttribute.value.height + 'px',
+                left: x - contentAttribute.value.width - 10 + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getRightPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setBottomMargin({ x, y }, '80%')
+            const arrowStyleObj = { transform: `translate(5px, ${triggerAttribute.value.height / 2 - 2.5}px) rotate(45deg)` }
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                top: y - (contentAttribute.value.height / 2 - triggerAttribute.value.height / 2) + 'px',
+                // right: ViewArea.width - (x + triggerAttribute.value.width) + 'px' contentAttribute
+                right: ViewArea.width - x - triggerAttribute.value.width - contentAttribute.value.width - 15 + 'px'
+
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getRightStartPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setRightBottomMargin({ x, y }, '20%')
+            const arrowStyleObj = getMargin.arrow
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                top: y + 'px',
+                right: ViewArea.width - x - triggerAttribute.value.width - contentAttribute.value.width - 15 + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
+        }
+        const getRightEndPosition = ({ x, y }: PosiType) => {
+            style.value['margin-top'] = 'var(--m-space-arrow)'
+            style.value['margin-bottom'] = '0'
+            const getMargin = setRightBottomMargin({ x, y }, '60%')
+            const arrowStyleObj = getMargin.arrow
+            const ViewArea = getViewArea()
+            const popoverPositionObj = {
+                top: y - (contentAttribute.value.height) + triggerAttribute.value.height + 'px',
+                right: ViewArea.width - x - triggerAttribute.value.width - contentAttribute.value.width - 15 + 'px'
+            }
+            setPosition(arrowStyleObj, popoverPositionObj)
         }
         // 设置弹出框样式
         const setPosition = (arrowStyleObj: any, tipsPositionObj: any) => {
@@ -354,7 +482,6 @@ const Tips = defineComponent({
         }
         const update = () => {
             const content = tipsRef.value
-            console.log(content)
             const display = content?.style.display
             content.style.display = 'block'
             let width = 0
@@ -382,7 +509,6 @@ const Tips = defineComponent({
             } else {
                 style.value.width = 0
             }
-            console.log(style.value.width)
             gettipsPosition()
             bindScrollEvent(trigger.value)
             document.addEventListener('scroll', closetips)
