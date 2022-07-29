@@ -12,15 +12,17 @@ const INSTANCE_KEY = Symbol('MLoading')
 
 interface DirectiveLoadingOptions extends LoadingOptions {
     callMethod?: string;
+    target?: any;
 }
 
 export type LoadingBinding = boolean | UnwrapRef<DirectiveLoadingOptions>
 
-export interface ElementLoading extends HTMLElement {
+export interface ElementLoading {
     [INSTANCE_KEY]?: {
         instance: LoadingInstance
         options: DirectiveLoadingOptions
     }
+    getAttribute: Function,
 }
 
 /**
