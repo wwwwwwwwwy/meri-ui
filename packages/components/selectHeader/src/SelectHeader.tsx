@@ -54,7 +54,7 @@ const SelectHeader = defineComponent({
 		const selectItems: Ref<ItemType[]> = ref([])
 
 		const getSelectItems = computed(() => {
-			return selectItems.value
+			return props.modelValue
 		})
 
 		const getSelectNames = computed(() => {
@@ -91,17 +91,17 @@ const SelectHeader = defineComponent({
 				: { width: `${getSize.value}px` }
 		})
 
-		const updateModelValue = () => {
-			emit('update:modelValue', getSelectItems.value)
+		const updateModelValue = (val: ItemType[]) => {
+			emit('update:modelValue', val)
 		}
 
-		watch(
-			() => props.modelValue,
-			newVal => {
-				if (isEqual(newVal, selectItems.value)) return
-				selectItems.value = newVal
-			}
-		)
+		// watch(
+		// 	() => props.modelValue,
+		// 	newVal => {
+		// 		if (isEqual(newVal, selectItems.value)) return
+		// 		selectItems.value = newVal
+		// 	}
+		// )
 
 		const isShowValue = computed(() => {
 			return getSelectItems.value && getSelectItems.value.length > 0
@@ -129,15 +129,15 @@ const SelectHeader = defineComponent({
 
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
-			selectItems.value = []
-			updateModelValue()
+			updateModelValue([])
 			emit('clear')
 		}
 
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
-			const item = selectItems.value.splice(index, 1)
-			updateModelValue()
+			const arr = [...getSelectItems.value]
+			const item = arr.splice(index, 1)
+			updateModelValue(arr)
 			emit('remove', item)
 		}
 
