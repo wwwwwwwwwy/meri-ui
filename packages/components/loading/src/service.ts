@@ -53,9 +53,7 @@ export function createLoadingComponent(options?: LoadingOptions): LoadingReturn 
 
 export default function loading(options?: LoadingOptions): LoadingReturn {
 
-    onUnmounted(() => {
-        if (instance?.destroy) instance.destroy();
-    })
+    onUnmounted(() => instance?.destroy && instance.destroy());
 
     const instance: LoadingReturn = createLoadingComponent(options);
 
