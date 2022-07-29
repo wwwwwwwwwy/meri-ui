@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 面包屑 Breadcrumb
+componentIndex: 3
 sidebarDepth: 2
 ---
 
