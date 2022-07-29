@@ -1,18 +1,21 @@
 <template>
-	<m-popover isConfirm isCancel confirmText='确定' cancelText='取消' title='这里是描述信息' content='我是提示文字'>
-		<template #content>
-			<div class='span'>信息点值</div>
-			<div class='span'>
-				<m-search style='padding:0 8px' immediate default-value='popover'></m-search>
-			</div>
-		</template>
-		<template #trigger>
-			<m-button>Default</m-button>
-		</template>
-	</m-popover>
+  <m-popover content="我是提示文字">
+    <m-button>hover</m-button>
+  </m-popover>
+  <m-popover content="我是提示文字" trigger="click">
+    <m-button>click</m-button>
+  </m-popover>
+  <m-popover content="我是提示文字" :isOpen="isOpen" trigger="manually">
+    <m-button @click="isOpen = !isOpen">manually</m-button>
+  </m-popover>
 </template>
-<style lang="less">
-.span {
-	padding: 8px;
-}
-</style>
+
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+export default defineComponent({
+  setup() {
+    const isOpen = ref<boolean>(false);
+    return { isOpen };
+  }
+});
+</script>

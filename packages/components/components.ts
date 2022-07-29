@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-07-26 11:08:03
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-29 09:21:27
  */
 export * from './avatar'
 export * from './button'
@@ -30,8 +30,8 @@ export * from './treeSelect'
 export * from './inputNumber'
 
 export * from './Steps'
-export * from './tips'
-export * from './popover'
+// export * from './tips'
+export * from './popoverConfirm'
 export * from './breadcrumb'
 export * from './notification'
 export * from './loading'
@@ -44,5 +44,6 @@ export * from './guide'
 
 export * from './search'
 export * from './drawer'
-export * from './sidebarCustom'
+export * from './popover'
+export * from './SidebarCustom'
 

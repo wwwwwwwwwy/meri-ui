@@ -9,27 +9,16 @@
 }
 
 
-
-.m-large-height {
-  height: 38px;
-  min-height: 38px;
-  font-size: 16px;
-}
-
-.m-normal-height {
-  height: 34px;
-  min-height: 34px;
-  font-size: 13px;
+.m-default-height {
+  height: 28px;
+  min-height: 28px;
 }
 
 .m-small-height {
-  height: 30px;
-  min-height: 30px;
-  font-size: 12px;
+  height: 24px;
+  min-height: 24px;
 }
-
 .m-mini-height {
-  height: 22px;
   height: 22px;
   min-height: 22px;
   font-size: 12px;
@@ -44,13 +33,17 @@
   font-size: var(--pagination-text-size);
 }
 
-
+.m-pagination + .m-pagination {
+  margin-top: 10px;
+}
 .m-pagination {
   position: relative;
   display: flex;
-  ul{
+  font-size: 14px;
+  ul {
     margin: 0;
   }
+
   li {
     list-style: none;
   }
@@ -73,6 +66,7 @@
   // 分页容器
   .m-page-container {
     display: flex;
+    align-items: center;
     .m-small-height; // 单个分页按钮
 
     .m-page-item {
@@ -82,24 +76,25 @@
       float: left;
       box-sizing: border-box;
       text-align: center;
-      margin: 0 4px;
+      margin: 0 2px;
       border-radius: 4px;
       cursor: pointer;
       .no-select;
 
       .page-icon {
-        font-size: 16px;
+        font-size:14px;
         color: var(--pagination-icon-color);
-        &.m-you{
+
+        &.m-you {
           transform: rotate(-90deg);
         }
-        &.m-zuo{
+
+        &.m-zuo {
           transform: rotate(90deg);
         }
       }
 
       .page-text {
-        padding: 0 8px;
         color: var(--pagination-text-color);
       }
 
@@ -122,19 +117,22 @@
       list-style: none;
       float: left;
       font-weight: normalF;
+      color: var(--pagination-text-color);
       cursor: pointer;
-      color: #8c8c8c;
       .no-select;
-      &.m-you{
+      &.more {
+        margin-top: 2px;
+      }
+      &.m-you { 
+        margin-left: 3px;
         transform: rotate(-90deg);
       }
-      &.m-zuo{
-        transform: rotate(90deg);
-      }
-      &:hover {
-        color: var(--pagination-active);
 
+      &.m-zuo {
+        transform: rotate(90deg);
+        margin-right: 3px;
       }
+  
     }
 
     // 激活状态
@@ -151,28 +149,23 @@
       }
     }
 
+    
+    .page-item-disabled.page-item-active {
+      background-color: var(--pagination-nobg-disabled-active);
+    }
+
     // 禁用状态
     .page-item-disabled {
       cursor: not-allowed;
-
       .page-icon {
         color: var(--pagination-disabled-icon-color);
-      }
-
-      &:hover {
-        background: none;
-
-        .page-icon {
-          color: var(--pagination-disabled-icon-color);
-        }
-
       }
     }
 
     // 总数
     .m-page-total,
     .m-page-totalPages {
-      .m-small-height;
+      .m-default-height;
       padding: 0 10px;
       display: flex;
       align-items: center;
@@ -206,16 +199,29 @@
 
   // 带背景
   .container-background {
+    .m-default-height;
     .m-page-item {
+      margin: 0 4px;
       border: 1px solid var(--pagination-border-color);
 
       &:hover {
         background-color: #ffffff;
         border: 1px solid var(--pagination-active);
-        .page-text,.page-icon{
+
+        .page-text,
+        .page-icon {
           color: var(--pagination-active);
         }
       }
+      .ri-more-fill {
+        &:hover {
+          color: var(--pagination-active);
+  
+        }
+      }
+    }
+    .page-item-disabled.page-item-active {
+      background-color: var(--pagination-bg-active);
     }
 
     // 激活状态
@@ -261,15 +267,19 @@
 
   .m-page-sizes {
     margin: 0 8px;
-    .m-select-inner{
-      width: 100px !important;
+
+    .m-select-inner {
+      // width: 110px !important;
+      color: var(--pagination-text-color);
+    }
+    .m-select {
+      height: 28px
     }
   }
 
   // 简洁分页
   .container-simple {
     .m-page-layout;
-
     .m-page-item {
       .m-mini-height;
       width: 22px;

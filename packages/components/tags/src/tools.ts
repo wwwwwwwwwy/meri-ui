@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-10 17:29:41
  * @LastEditors: Devin
- * @LastEditTime: 2022-06-15 17:29:54
+ * @LastEditTime: 2022-07-28 11:47:20
  */
 interface TypeIcon {
   processing: string;
@@ -14,16 +14,23 @@ interface TypeIcon {
 export const typeIcon: TypeIcon = {
   processing: "IconTime",
   error: "IconSolidWarning",
-  completed: "IconTick",
+  completed: "IconSolidSuccess",
   rejected: "IconClose",
   canceled: "IconClose",
 };
 export const typeColor: TypeIcon = {
-  processing: "#0091FF",
-  error: "#F54E45",
-  completed: "#34C724",
-  rejected: "#F58300",
-  canceled: "#8D9399",
+  processing: "var(--primary-color)",
+  error: "var(--danger-color)",
+  completed: "var(--success-color)",
+  rejected: "var(--warning-color)",
+  canceled: "var(--disable-text-color)",
+};
+export const typebBgColor: TypeIcon = {
+  processing: "var(--blue-100)",
+  error: "var(--red-100)",
+  completed: "var(--green-100)",
+  rejected: "var(--orange-100)",
+  canceled: "var(--disable-bg-color)",
 };
 
 export const getbgColorVar = (
