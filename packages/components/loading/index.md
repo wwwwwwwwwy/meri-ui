@@ -10,25 +10,25 @@ sidebarDepth: 2
 
 ### 全局加载
 
-<demo src="./test/demo.vue" langue="vue"  title="基本用法" desc="Loading">
+<demo src="./test/demo.vue" langue="vue"  title="Demo演示" desc="进度条/无进度条/加载失败背景透明用法">
 </demo>
 
 ### 局部加载
 
-<demo src="./test/demo2.vue" langue="vue"  title="服务调用与指令" desc="">
+<demo src="./test/demo2.vue" langue="vue"  title="Demo演示" desc="服务调用与指令用法">
 </demo>
 
 ### 服务
 
 Loading 还可以以服务的方式调用。引入 Loading 服务：
 
-```javascript
+```typescript
 import { Loading } from 'meri-ui';
 ```
 
 在需要调用时：
 
-```javascript
+```typescript
 Loading.service( options );
 ```
 
@@ -45,7 +45,7 @@ setTimeout( () => {
 
 ## API
 
-### Attributes
+### Options
 
 | 名称                                    | 类型       | 可选值          | 默认值                    | 说明                                                     |
 |:--------------------------------------|:---------|:-------------|:-----------------------|:-------------------------------------------------------|
