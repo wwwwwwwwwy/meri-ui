@@ -5,7 +5,7 @@
  * @fileName: 组件
  */
 
-import {App, createApp, nextTick, watch} from "vue";
+import {App, createApp, onMounted, onUnmounted} from "vue";
 import component from "./component";
 
 
@@ -33,15 +33,16 @@ export  type LoadingReturn = {
  * 创建组件
  * @param options
  */
-function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
+export function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
 
     const vm: App = createApp(component, options as any);
 
-    vm.provide('loading-notice-api', () => {
-        vm.unmount(); //卸载组件
-    });
+
+    vm.provide('loading-notice-api', () => vm.unmount()); //卸载组件
+
 
     const instance: any = vm.mount(document.createElement('div'));
+
 
     return {
         reload: instance.reload,
@@ -50,8 +51,13 @@ function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
     }
 }
 
-export default function loading(options?: LoadingOptions) {
-    return createLoadingComponent(options);
+export default function loading(options?: LoadingOptions): LoadingReturn {
+
+    onUnmounted(() => instance?.destroy && instance.destroy());
+
+    const instance: LoadingReturn = createLoadingComponent(options);
+
+    return instance;
 }
 
 export type LoadingInstance = ReturnType<typeof createLoadingComponent>
