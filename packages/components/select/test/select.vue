@@ -21,7 +21,7 @@ const selectValue = ref('999')
 
 const list = ref([
 	{
-		id: '123123',
+		id: 12312313,
 		name: '选项1'
 	},
 	{

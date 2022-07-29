@@ -1,17 +1,18 @@
 import { PropType } from 'vue'
 import { Flow } from '../../utils/types'
 import { Disabled, Item } from '../../utils/types'
+import type { ItemType } from './token'
 
 // 下拉框的属性
 export const selectProps = {
 	// 当前下拉框的值
 	modelValue: {
-		type: [String, Array] as PropType<string | string[]>,
+		type: [String, Number, Array] as PropType<string | number | (string | number)[]>,
 		default: ''
 	},
 	// 下拉选项值
 	options: {
-		type: Array as PropType<Item[]>,
+		type: Array as PropType<ItemType[]>,
 		default: []
 	},
 	// 禁用
