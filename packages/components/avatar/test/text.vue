@@ -7,13 +7,13 @@
     >活</m-avatar
   >
 
-  <m-avatar type="text" color="#fff" bgColor="#0091ff" fontSize="16"
+  <m-avatar type="text" color="#fff" bgColor="#0091ff" fontSize="14"
     >示例</m-avatar
   >
   <m-avatar type="text" color="#fff" bgColor="#0091ff" fontSize="18"
-    >示</m-avatar
+    >Y</m-avatar
   >
-  <m-avatar type="text" color="#fff" bgColor="#0091ff" fontSize="12"
-    >三个字的</m-avatar
-  >
+  <!-- <m-avatar type="text" color="#fff" bgColor="#0091ff" fontSize="12"
+    >三个字</m-avatar
+  > -->
 </template>

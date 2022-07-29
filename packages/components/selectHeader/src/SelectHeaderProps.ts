@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 import { Disabled, Item } from '../../utils/types'
-import type { ItemType } from './token'
+import type { ItemType } from '../../select/src/token'
 
 // 下拉框的属性
 export const selectHeaderProps = {
@@ -74,6 +74,11 @@ export const selectHeaderProps = {
 	},
 	// 最大显示的 tag 文本长度
 	maxTagTextLength: {
+		type: Number as PropType<number>,
+		default: 0
+	},
+	// 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
+	maxTagWidth: {
 		type: Number as PropType<number>,
 		default: 0
 	}

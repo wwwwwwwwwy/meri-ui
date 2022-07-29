@@ -1,5 +1,5 @@
 <template>
-  <m-breadcrumb separator-icon="IconRevoke" @change="change" :data="data"/>
+  <m-breadcrumb separator-icon="IconMeriComponentChevronUp" @change="change" :data="data"/>
   <br/>
   <m-breadcrumb separator="/" @change="change" :data="data"/>
 </template>

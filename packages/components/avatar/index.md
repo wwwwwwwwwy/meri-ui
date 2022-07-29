@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 头像 Avatar
+componentIndex: 4
 sidebarDepth: 2
 ---
 

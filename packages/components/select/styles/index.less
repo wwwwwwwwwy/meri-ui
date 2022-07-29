@@ -1,18 +1,15 @@
 @import '../../../theme/tools.less';
 // 素有按钮的标签
+.m-select-wrap {
+	display: inline-block;
+}
 .m-select {
 	&-menu {
 		box-sizing: border-box;
-		// padding: 8px 0;
-		// width: 240px;
 		background-color: var(--gray-0);
 		box-shadow: var(--small-shadow);
 		border-radius: var(--big-radius);
 		user-select: none;
-		&[virtual='true'] {
-			max-height: 400px;
-		}
-
 		&-content {
 			min-height: 96px;
 			max-height: 308px;
@@ -28,7 +25,12 @@
 			justify-content: flex-end;
 			height: 44px;
 			padding: 0 16px;
-			box-shadow: var(--small-shadow);
+			&[is-scroll='true'] {
+				box-shadow: var(--small-shadow);
+			}
+			> .m-button {
+				margin-right: 12px;
+			}
 		}
 		&-empty {
 			display: flex;
@@ -95,20 +97,22 @@
 }
 
 .m-select-window {
-	transition: all 0.3s;
+	transition: height 0.2s;
 }
-.zoom-in-top-enter-active > .m-select-menu,
-.zoom-in-top-leave-active > .m-select-menu {
+
+.m-select-zoom-enter-active > .m-select-menu,
+.m-select-zoom-leave-active > .m-select-menu {
 	opacity: 1;
-	transform: scaleY(1) !important;
+	transform: scaleY(1);
 	transition: transform 0.2s, opacity 0.2s;
 	transform-origin: center top;
 	&[placement^='top'] {
 		transform-origin: center bottom;
 	}
 }
-.zoom-in-top-enter-from > .m-select-menu,
-.zoom-in-top-leave-active > .m-select-menu {
+
+.m-select-zoom-enter-from > .m-select-menu,
+.m-select-zoom-leave-active > .m-select-menu {
 	opacity: 0;
-	transform: scaleY(0) !important;
+	transform: scaleY(0);
 }

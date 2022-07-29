@@ -1,38 +1,4 @@
 .m-message {
-    // position: relative;
-    // top: 0;
-    // left: 50%;
-    // transform: translateX(-50%);
-    // height: 200px;
-    // width: 300px;
-    // text-align: center;
-    // color: var(--title-white);
-
-    // animation-name: message;
-    // animation-duration: 2s;
-    // animation-timing-function: linear;
-    // animation-delay: 2s;
-    // animation-iteration-count: infinite;
-    // animation-direction: alternate;
-    // animation-play-state: running;
-
-    // &.success {
-    //     background: var(--primary-color);
-    // }
-
-    // &.fail {
-    //     background: var(--danger-color);
-    // }
-
-    // @keyframes message {
-    //     from {
-    //         top: 0;
-    //     }
-
-    //     to {
-    //         top: -200px;
-    //     }
-    // }
 
     position: fixed;
     top: 0;
@@ -45,9 +11,10 @@
     align-items: center;
 
     .message-item {
-        // display: inline-block;
+        display: inline-block;
         padding: 8px 14px 8px 17px;
         // text-align: center;
+        max-width: 600px;
         margin-top: 10px;
         min-width: 248px;
         background-color: #e6f3ff;
@@ -66,11 +33,19 @@
             align-items: center;
             >svg{
                 margin-right:9px;
-                padding-top:5px
+                padding-top:5px;
+                width: 20px;
+                height: 20px;
+                display: inline-block;
+            }
+            >p {
+                display: inline-block;
+                margin: 0;
+                flex: 1;
             }
         }
         >span:last-child{
-            margin-left: 50px;
+            margin-left: 20px;
             display: flex;
             text-align: right;
             align-items: center;
@@ -80,6 +55,63 @@
                 margin-right:10px;
             }
         }
+        
+        // .success_icon, .error_icon{
+        //     width: 14px;
+        //     height: 14px;
+        //     border-radius: 50%;
+        //     background-color: #fff;
+        //     display: flex;
+        //     align-items: center;
+        //     justify-content: center;
+        //     margin-right: 9px;
+        // }
+    }
+
+    .area-message-item{
+        display: inline-block;
+        padding: 8px 14px 8px 17px;
+        text-align: center;
+        max-width: 600px;
+        margin-top: 10px;
+        min-width: 248px;
+        background-color: #e6f3ff;
+        font-size: 14px;
+        color: #007bff;
+        text-align: left;
+        box-shadow: 0 1px 1px 0 hsla(0, 0%, 80.4%, 0.5);
+        border-radius: 2px;
+        cursor: default;
+        >div{
+            width: 100%;
+            display: flex;
+            padding-top: 2px;
+            >span:last-child{
+                margin: 0 10px 0;
+            }
+            >span:first-child{
+                flex: 1;
+                display: flex;
+                >svg {
+                    margin: 0 8px 0 16px;
+                }
+                .content{
+                    flex: 1;
+                    margin: 0;
+                    margin-top: -2px;
+                }
+            }
+        }
+        >div:last-child {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            >.m-button{
+                margin: 8px 36px 12px 0;
+            }
+        }
+    }
+    .message-item, .area-message-item{
         &.success {
             background: var(--green-500);
             color: var(--title-white);
@@ -96,29 +128,28 @@
                 color: var(--title-white);
             }
         }
-        &.fail {
+        &.info {
+            background: var(--gray-800);
             color: var(--title-white);
-            background: var(--danger-color);
+            .m-button{
+                background: var(--gray-800);
+                color: var(--title-white);
+            }
+        }
+        &.default, &.customIcon{
+            background: var(--blue-500);
+            color: var(--title-white);
+            .m-button{
+                background: var(--blue-500);
+                color: var(--title-white);
+            }
         }
         &:first-child{
             margin-top: 0;
         }
-        // .success_icon, .error_icon{
-        //     width: 14px;
-        //     height: 14px;
-        //     border-radius: 50%;
-        //     background-color: #fff;
-        //     display: flex;
-        //     align-items: center;
-        //     justify-content: center;
-        //     margin-right: 9px;
-        // }
     }
 
-
-
     .move {
-
         &-enter-active,
         &-leave-active {
             transition: opacity 1s;

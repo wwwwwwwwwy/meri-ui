@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 按钮 Button
+componentIndex: 0
 sidebarDepth: 2
 ---
 
@@ -25,6 +26,17 @@ sidebarDepth: 2
 
 <demo src="./test/icon.vue" langue="vue"  title="尺寸演示" desc="内部图标的样式采用的插槽的方式传入（为了更加灵活）。">
 </demo>
+
+### Loading 加载
+
+<demo src="./test/loading.vue" langue="vue"  title="loading演示">
+</demo>
+
+### width  自定义宽度
+
+<demo src="./test/width.vue" langue="vue"  title="width演示">
+</demo>
+
 
 
 ## API

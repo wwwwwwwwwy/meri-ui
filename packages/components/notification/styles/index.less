@@ -54,7 +54,7 @@
     font-family: inherit;
     background-color: #FFFFFF;
     width: 386px;
-    min-height: 74px;
+    min-height: 90px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -62,7 +62,7 @@
     flex-shrink: 0;
     opacity: 1;
     border-radius: var(--big-radius);
-    box-shadow: 0 12px 32px rgba(31, 36, 41, 0.1);
+    box-shadow: var(--shadow-3);
     padding-bottom: 16px;
     box-sizing: border-box;
     &--success{
@@ -72,10 +72,13 @@
       border-left: var(--padding-1) solid var(--red-500);
     }
     &--info{
-      border-left: var(--padding-1) solid var(--blue-600);
+      border-left: var(--padding-1) solid var(--blue-500);
     }
     &--warning{
       border-left: var(--padding-1) solid var(--orange-600);
+    }
+    &--footer{
+      padding-bottom: 12px;
     }
   }
   &--top{
@@ -104,7 +107,7 @@
     padding-right: 42px;
 
     &__header {
-      color: #1F2429;
+      color: var(--gray-900);
       font-family: inherit;
       font-style: normal;
       font-weight: 700;
@@ -123,7 +126,7 @@
       font-weight: 400;
       font-size: var(--font-m);
       line-height: 22px;
-      color: #646C73;
+      color: var(--gray-600);
       margin-top: 10px;
     }
 
@@ -132,23 +135,25 @@
     padding-left: 30px;
   }
   &__footer {
-    padding: 0 16px;
+    padding: 0 0px;
     box-sizing: border-box;
     display: flex;
     justify-content: flex-end;
     margin-top: 3px;
     align-items: center;
     &__item {
-      margin-right: 10px;
+      .m-button.medium.padding{
+        // padding: 0;
+      }
     }
-    &__name {
-      font-weight: 400;
-      font-size: var(--font-xl);
-      line-height: 24px;
-      text-align: right;
-      cursor: pointer;
-      color: var(--blue-600);
-    }
+    // &__name {
+    //   font-weight: 400;
+    //   font-size: var(--font-xl);
+    //   line-height: 24px;
+    //   text-align: right;
+    //   cursor: pointer;
+    //   color: var(--blue-600);
+    // }
   }
 
 
@@ -174,12 +179,14 @@
     transform: translateX(0);
     opacity: 1;
   }
-
   &-fade-enter-from {
     opacity: 0;
     transform: translateX(-100%);
   }
-
+  &-fade-right-enter-from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
   &-fade-leave-to, &-fade-leave-active {
     animation: NotificationFadeOut 0.3s ease-in-out;
   }

@@ -20,8 +20,7 @@ export default defineComponent({
             {
                 title: "Duration 0",
                 position: "topRight",
-                dangerouslyUseHTMLString: true,
-                content: "<strong>This is <i>HTML</i> string</strong>",
+                content: "This is a message",
                 duration: 0,
             },
             {

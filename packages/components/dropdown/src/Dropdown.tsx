@@ -2,77 +2,90 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 10:05:07
+ * @LastEditTime: 2022-07-29 00:28:09
  */
-import { computed, defineComponent, Fragment, h, ref } from "vue";
-import Popover from "../popover";
-import { PopoverType } from "../popover/src/props";
-import { resolveWrappedSlot } from "../../utils/resolve-slot";
-import DropdownMenu from "./DropdownMenu";
-import props from "./props";
-import { IconMeriComponentArrowDown } from "meri-icon";
+import { computed, defineComponent, Fragment, h, ref } from 'vue';
+import Popover from '../../popover';
+import { resolveWrappedSlot } from '../../utils/resolve-slot';
+import DropdownMenu from './DropdownMenu';
+import props, { OptionType } from './props';
+import { IconMeriComponentArrowDown } from 'meri-icon';
 
 export default defineComponent({
-  name: "Dropdown",
+  name: 'Dropdown',
   props,
   inheritAttrs: false,
-  emits: ["show", "close", "btnClick"],
+  emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'change'],
   setup(props, { emit, slots }) {
-    const menuProps = computed(() => {
+    // 下拉菜单的props
+    const menuProps: any = computed(() => {
       return {
         ...props,
         options: props.options,
-        onSelect: props.onSelect,
-        onActive: onActive,
+        onSelect: onSelect
       };
     });
+    // 下拉菜单的显示隐藏状态
     const showDropdown = ref<boolean>(false);
-    const showDropdownHandle = () => {
-      showDropdown.value = true;
-      emit("show");
-    };
-    const closeDropdownHandle = () => {
-      showDropdown.value = false;
-      emit("close");
-    };
-    const activeItem = ref("");
-    const Popover = ref<any>(null);
-    const onActive = (data: string) => {
-      activeItem.value = data;
-      Popover.value?.closePopover();
-    };
-    const popoverAttr = ref({
-      trigger: props.trigger,
-      padding: "0px",
-      radius: "4px",
-      showArrow: props.showArrow,
-      displayDirective: "if",
-      placement: "bottom",
-      isAlignment: true,
-      onShow: showDropdownHandle,
-      onClose: closeDropdownHandle,
-      beforeShow: props.beforeShow,
-      beforeClose: props.beforeClose,
-    });
+    // 激活的每项
+    const activeItem = ref('');
+    // 弹框的实例
+    const Popover = ref<HTMLElement | any>(null);
+    // 按钮点击事件
     const btnClick = (event: MouseEvent) => {
       event?.stopPropagation();
-      emit("btnClick");
+      emit('btnClick');
     };
+    // 显示弹框的返回方法
+    const show = () => {
+      showDropdown.value = true;
+      emit('show');
+      updateValue(true);
+    };
+    // 隐藏弹框的返回方法
+    const hide = () => {
+      showDropdown.value = false;
+      emit('close');
+      updateValue(false);
+    };
+    const updateValue = (data: boolean) => {
+      if (props.trigger === 'manually') {
+        emit('update:modelValue', data);
+      }
+    };
+    // 激活的事件
+    const onSelect = (data: string, option: OptionType) => {
+      activeItem.value = data;
+      Popover.value.manuallyHide();
+      emit('change', data, option);
+    };
+    // 按钮是否移入鼠标的状态标识
     const isHover = ref<boolean>(false);
+    // icon的属性值
     const iconAttrs = computed(() => {
       return {
-        color: showDropdown.value ? "var(--primary-color)" : isHover.value ? "var(--primary-color)" : "var(--gray-600)",
+        color: showDropdown.value ? 'var(--primary-color)' : isHover.value ? 'var(--primary-color)' : 'var(--gray-500)'
       };
     });
+    // 更新搜索字段
+    const updateSearch = (data: string) => {
+      // 更新弹框位置
+      Popover.value.popoverRef.updatePosition().then(() => {
+        emit('update:search', data);
+      });
+    };
+
     return {
       menuProps,
-      popoverAttr,
       showDropdown,
+      show,
+      hide,
       activeItem,
       Popover,
       btnClick,
       iconAttrs,
       isHover,
+      updateSearch
     };
   },
   render() {
@@ -101,34 +114,53 @@ export default defineComponent({
         </>
       );
     };
-    const content = this.type === "text" ? text() : button();
+    const content = this.type === 'text' ? text() : button();
     const tirggerAttrs = {
       ...this.$attrs,
-      class: ["m-dropdown", this.showDropdown ? "open" : ""],
+      class: ['m-dropdown', this.showDropdown ? 'open' : ''],
       onMouseenter: () => {
         this.isHover = true;
       },
       onMouseleave: () => {
         this.isHover = false;
-      },
+      }
     };
     return (
-      <Popover {...(this.popoverAttr as unknown as PopoverType)} ref="Popover">
+      <Popover
+        ref="Popover"
+        trigger={this.trigger}
+        isOpen={this.modelValue}
+        placement={this.placement}
+        mouse-enter-delay={this.mouseEnterDelay}
+        mouse-leave-delay={this.mouseLeaveDelay}
+        disabled={this.disabled}
+        show-arrow={this.showArrow}
+        offset={this.offset}
+        align={this.align}
+        class={['d-popover__dropdown']}
+        onShow={this.show}
+        onHide={this.hide}
+        {...this.$attrs}
+      >
         {{
           content: () => (
-            <DropdownMenu {...(this.menuProps as any)} showDropdown={this.showDropdown} activeItem={this.activeItem}>
+            <DropdownMenu
+              {...this.menuProps}
+              showDropdown={this.showDropdown}
+              activeItem={this.activeItem}
+              onUpdateSearch={this.updateSearch}
+              search={this.search}
+            >
               {{
-                ...this.$slots,
+                ...this.$slots
               }}
             </DropdownMenu>
           ),
-          trigger: () => {
-            return (
-              <div {...tirggerAttrs}>{resolveWrappedSlot(this.$slots.default, (children) => children) || content}</div>
-            );
-          },
+          default: () => (
+            <div {...tirggerAttrs}>{resolveWrappedSlot(this.$slots.default, (children) => children) || content}</div>
+          )
         }}
       </Popover>
     );
-  },
+  }
 });

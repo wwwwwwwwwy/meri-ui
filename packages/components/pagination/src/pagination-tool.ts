@@ -4,16 +4,17 @@
  * @LastModifiedBy:   Sam
  * @LastModifiedTime: 2022-03-04 06:31:44
  */
-import { ref, computed, watchEffect, Component } from "vue";
-import total from "./components/total";
-import totalPages from "./components/totalPages";
-import prev from "./components/prev";
-import pager from "./components/pager";
-import next from "./components/next";
-import jumper from "./components/jumper";
-import simple from "./components/simple";
-import { PaginationType } from "./Props";
-import { isEvnetNum, warn } from "../../utils/tools";
+import { ref, computed, watchEffect, Component } from 'vue';
+import total from './components/total';
+import totalPages from './components/totalPages';
+import prev from './components/prev';
+import pager from './components/pager';
+import next from './components/next';
+import jumper from './components/jumper';
+import simple from './components/simple';
+import sizes from './components/sizes';
+import { PaginationType } from './Props';
+import { isEvnetNum, warn } from '../../utils/tools';
 
 export const usePagination = (props: PaginationType, emit: any) => {
   /**
@@ -28,7 +29,8 @@ export const usePagination = (props: PaginationType, emit: any) => {
     pager,
     next,
     jumper,
-    simple,
+    sizes,
+    simple
   };
 
   /**
@@ -58,12 +60,12 @@ export const usePagination = (props: PaginationType, emit: any) => {
    */
   const setCurrentPage = (type: string, pageNum: number = 1, isEmit: boolean = true) => {
     let num = currentPage.value;
-    type === "prev" ? num-- : type === "next" ? num++ : (num = Number(pageNum));
+    type === 'prev' ? num-- : type === 'next' ? num++ : (num = Number(pageNum));
 
     // 限制页码的边界值，最小为 1，最大不超过总页数
     currentPage.value = num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num;
     if (isEmit) {
-      emit("page-change", currentPage.value);
+      emit('page-change', currentPage.value);
     }
   };
 
@@ -73,7 +75,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
    */
   const setCurrentPageSize = (v: number) => {
     currentPageSize.value = Number(v);
-    emit("size-change", currentPageSize.value);
+    emit('size-change', currentPageSize.value);
   };
 
   watchEffect(() => {
@@ -82,7 +84,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 
     // 相应的，在每页条数和总页数有变化时，需要重新设定当前激活页，以防止溢出边界值的情况
     if (totalPagesNum.value) {
-      setCurrentPage("page", currentPage.value, false);
+      setCurrentPage('page', currentPage.value, false);
     }
   });
 
@@ -91,8 +93,8 @@ export const usePagination = (props: PaginationType, emit: any) => {
     return {
       bind: {
         value: props.total,
-        tmpString: props.totalTmpString,
-      },
+        tmpString: props.totalTmpString
+      }
     };
   });
 
@@ -101,8 +103,8 @@ export const usePagination = (props: PaginationType, emit: any) => {
     return {
       bind: {
         value: totalPagesNum.value,
-        tmpString: props.pagesTmpString,
-      },
+        tmpString: props.pagesTmpString
+      }
     };
   });
 
@@ -112,9 +114,10 @@ export const usePagination = (props: PaginationType, emit: any) => {
       bind: {
         text: props.prevText,
         disabled: props.disabled || currentPage.value === 1,
+        background: props.background
       },
-      event: "click",
-      eventName: setCurrentPage,
+      event: 'click',
+      eventName: setCurrentPage
     };
   });
 
@@ -125,10 +128,10 @@ export const usePagination = (props: PaginationType, emit: any) => {
         pages: totalPagesNum.value,
         pagerCount: Number(props.pagerCount),
         currentPage: currentPage.value,
-        repeatClick: Boolean(props.repeatClick),
+        repeatClick: Boolean(props.repeatClick)
       },
-      event: "click",
-      eventName: setCurrentPage,
+      event: 'click',
+      eventName: setCurrentPage
     };
   });
 
@@ -138,9 +141,10 @@ export const usePagination = (props: PaginationType, emit: any) => {
       bind: {
         text: props.nextText,
         disabled: props.disabled || currentPage.value === totalPagesNum.value,
+        background: props.background
       },
-      event: "click",
-      eventName: setCurrentPage,
+      event: 'click',
+      eventName: setCurrentPage
     };
   });
 
@@ -150,10 +154,10 @@ export const usePagination = (props: PaginationType, emit: any) => {
       bind: {
         pages: totalPagesNum.value,
         currentPage: currentPage.value,
-        tmpString: props.jumperTmpString,
+        tmpString: props.jumperTmpString
       },
-      event: "change",
-      eventName: setCurrentPage,
+      event: 'change',
+      eventName: setCurrentPage
     };
   });
 
@@ -164,10 +168,10 @@ export const usePagination = (props: PaginationType, emit: any) => {
         currentPageSize: currentPageSize.value,
         pageSize: props.pageSize,
         sizesList: props.sizesList,
-        tmpString: props.sizesTmpString,
+        tmpString: props.sizesTmpString
       },
-      event: "change",
-      eventName: setCurrentPageSize,
+      event: 'change',
+      eventName: setCurrentPageSize
     };
   });
 
@@ -178,17 +182,17 @@ export const usePagination = (props: PaginationType, emit: any) => {
         pages: totalPagesNum.value,
         currentPageSize: currentPageSize.value,
         currentPage: currentPage.value,
-        pageSize: props.pageSize,
+        pageSize: props.pageSize
       },
-      event: "change",
-      eventName: setCurrentPage,
+      event: 'change',
+      eventName: setCurrentPage
     };
   });
 
   // 返回一个包含组件模板、属性以及事件的组件列表
   const componentsList = computed(() => {
     const { layout, simple } = props;
-    const layout_list = simple ? ["prev", "simple", "next"] : layout.split(","); // 可自定义的分页布局配置
+    const layout_list = simple ? ['prev', 'simple', 'next'] : layout.split(','); // 可自定义的分页布局配置
 
     const components: any = [];
 
@@ -200,14 +204,15 @@ export const usePagination = (props: PaginationType, emit: any) => {
       pager: pagerComponents.value,
       next: nextComponents.value,
       jumper: jumperComponents.value,
-      simple: simpleComponents.value,
+      sizes: sizesComponents.value,
+      simple: simpleComponents.value
     };
 
     layout_list.map((name) => {
       components.push({
         name,
         component: layout_map[name],
-        ...component_map[name],
+        ...component_map[name]
       });
     });
     return components;
@@ -215,7 +220,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 
   return {
     componentsList,
-    hidePagination,
+    hidePagination
   };
 };
 
@@ -229,8 +234,8 @@ export const usePaginationValidator = () => {
     const num = Number(v);
     if (isEvnetNum(num) || num < 5 || num > 21) {
       warn(
-        "PaginationValidator",
-        "属性 `pager-count` 须为大于等于 5 且小于等于 21 的奇数 The props of `pager-count` must be an odd number greater than or equal to 5 and less than or equal to 21"
+        'PaginationValidator',
+        '属性 `pager-count` 须为大于等于 5 且小于等于 21 的奇数 The props of `pager-count` must be an odd number greater than or equal to 5 and less than or equal to 21'
       );
     }
     return true;
@@ -241,10 +246,10 @@ export const usePaginationValidator = () => {
    * @param {String} v
    * @returns Boolean
    */
-  const layoutValidator = (v: string) => v.split(",").length !== 0;
+  const layoutValidator = (v: string) => v.split(',').length !== 0;
 
   return {
     pagerCountValidator,
-    layoutValidator,
+    layoutValidator
   };
 };

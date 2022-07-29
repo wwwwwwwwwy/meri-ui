@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 18:58:46
+ * @LastEditTime: 2022-07-29 17:06:41
  */
 
 import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
@@ -24,7 +24,7 @@ const Option = defineComponent({
 		const itemData = computed(() => {
 			return {
 				id: props.value,
-				name: props.label || props.value,
+				name: props.label || props.value.toString(),
 				disabled: props.disabled,
 				html: props.html
 			}
@@ -34,18 +34,12 @@ const Option = defineComponent({
 			const id = props.value
 			if (id === '') return false
 			if (select.props.multiple || select.searchVal) return false
-			if (Array.isArray(select.getSelectIds)) {
-				return select.getSelectIds.includes(id)
-			}
-			return select.getSelectIds === id
+			return select.getSelectIdsArray.includes(id)
 		})
 
 		const getIsCheck = computed((): State => {
 			const id = props.value
-			if (Array.isArray(select.getSelectIds)) {
-				return select.getSelectIds.includes(id) ? State.checked : State.uncheck
-			}
-			return State.uncheck
+			return select.getSelectIdsArray.includes(id) ? State.checked : State.uncheck
 		})
 
 		const getIsShow = computed((): boolean => {
@@ -61,10 +55,13 @@ const Option = defineComponent({
 		})
 
 		const handleClickOption = (event: MouseEvent): void => {
+			// debugger
+			event.stopPropagation()
 			select.handleClickItem(event, itemData.value)
 		}
 
 		const handleCheckBoxClick = (event: MouseEvent): void => {
+			event.stopPropagation()
 			select.handleCheckBoxClick(event, itemData.value)
 		}
 
@@ -76,6 +73,7 @@ const Option = defineComponent({
 		return () => {
 			const item = (
 				<span
+					v-show={getIsShow.value}
 					class="m-select-menu-item"
 					checked={getIsCheck.value}
 					selected={getIsSelect.value}
@@ -93,12 +91,16 @@ const Option = defineComponent({
 							}}
 						></Checkbox>
 					) : null}
-					<span v-html={getHtml.value || props.label || props.value} class="m-select-menu-item-name">
-						{slots.default?.() || props.label || props.value}
-					</span>
+					{slots.default ? (
+						<span class="m-select-menu-item-name">{slots.default?.()}</span>
+					) : (
+						<span v-html={getHtml.value || props.label || props.value} class="m-select-menu-item-name">
+							{props.label || props.value}
+						</span>
+					)}
 				</span>
 			)
-			return getIsShow.value ? item : null
+			return item
 		}
 	}
 })

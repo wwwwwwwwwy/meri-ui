@@ -30,36 +30,36 @@ const Illustration = defineComponent({
             if( !props.title && !slots.title) {
                 return ''
             }
-            const size = props.size == 'small' ? 'small' : 'normal';
+            const size = props.size || 'normal';
             let img;
             let title ;
             let content;
             let footer;
             
             if( slots.img ) {
-                img = <div className='img-box'>{slots.img()}</div>
+                img = <div  class='img-box'>{slots.img()}</div>
             }else if( props.type ) {
-                img = <div className='img-box'>
+                img = <div  class='img-box'>
                         {iconRenderMap[props.type](size)}
                     </div>
                 
             }
             
             if( slots.title ) {
-                title = <div className='title-box'>{slots.title()}</div>
+                title = <div  class='title-box'>{slots.title()}</div>
             }else if( props.title ) {
-                title = <div className='title-box'>{props.title}</div>
+                title = <div  class='title-box'>{props.title}</div>
             }
             if( slots.content ) {
-                content = <div className='description-box'>{slots.content()}</div>
+                content = <div  class='description-box'>{slots.content()}</div>
             }else if( props.content ) {
-                content = <div className='description-box'>{props.content}</div>
+                content = <div  class='description-box'>{props.content}</div>
             }
             if( slots.footer ) {
-                footer = <div className='footer-box'>{slots.footer()}</div>
+                footer = <div  class='footer-box'>{slots.footer()}</div>
             }
             return (
-                <div className='illustration-box' v-show={title}>
+                <div  class='illustration-box' v-show={title}>
                     {img ? img : ''}
                     {title ? title : ''}
                     {content ? content : ''}

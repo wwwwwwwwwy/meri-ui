@@ -1,8 +1,8 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-07-28 19:32:04
 -->
 <template>
 	<h2>基础表格</h2>
@@ -13,7 +13,6 @@
 	<span>我</span>
 	<m-table :checkbox="true" :setting="false" :columns="list" :dataSource="data"></m-table>
 </template>
-
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
@@ -64,7 +63,8 @@ export default defineComponent({
 	}
 })
 </script>
-<style>
+
+<style lang="less">
 html,
 body,
 #app {

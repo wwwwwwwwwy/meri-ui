@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 数字输入框 InputNumber
+componentIndex: 1
 sidebarDepth: 2
 ---
 
@@ -12,7 +13,7 @@ sidebarDepth: 2
 
 ### 基础用法
 
-<demo src="./test/index.vue" langue="vue"  title="Demo演示" desc="通过controls属性控制数字输入框的显示形式, controls不为normal时，可以通过step调整步进长度，默认为1"></demo>
+<demo src="./test/index.vue" langue="vue"  title="Demo演示" desc="通过controls属性控制数字输入框的显示形式, controls不为rightButton时，可以通过step调整步进长度，默认为1 特别说明:rightButton需要传入对应的插槽内容才可显示"></demo>
 
 ### 禁用状态
 
@@ -22,9 +23,9 @@ sidebarDepth: 2
 
 <demo src="./test/precision.vue" langue="vue"  title="Demo演示" desc="通过precision可以调整数据的精度，默认精度为0"></demo>
 
-### 前后缀
+### 大小
 
-<demo src="./test/fix.vue" langue="vue"  title="Demo演示" desc="通过prefix和suffix可以给输入框添加固定的前后缀">
+<demo src="./test/fix.vue" langue="vue"  title="Demo演示" desc="通过size来控制大小，默认是medium：32px">
 </demo>
 
 ### 宽度
@@ -53,14 +54,13 @@ sidebarDepth: 2
 | min | number   |  —  |-Infinity  |设置计数器允许的最小值|
 | max | number   |  —  | Infinity  |设置计数器允许的最大值|
 | step | number   |  —  | 1  |计数器步长|
-| precision | number   |  —  |  —  |数值精度|
+| precision | number   |  —  |  0  |数值精度|
 | disabled | boolean   |  —  |  false  |是否禁用计数器	|
-| controls | string   | normal/operator/arrow |  normal  |操作按钮的控制按钮		|
-| prefix | string   | — |  —  |输入框前缀		|
-| suffix | string   | — |  —  |输入框后缀		|
+| controls | string   | operator/rightButton/operatorIcon |  operator  |操作按钮的控制按钮		|
 | placeholder | string   | — |  —  |输入框默认 placeholder		|
 | textAlign | string   | left/center/right |  —  |数字的显示位置	|
 | errorText | string   | — |  —  |错误提示文字	|
+| size | string   | large/medium |  medium  |size大小	|
 
 ### Events
 

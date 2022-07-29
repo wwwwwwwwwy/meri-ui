@@ -1,17 +1,18 @@
 import { PropType } from 'vue'
 import { Flow } from '../../utils/types'
 import { Disabled, Item } from '../../utils/types'
+import type { ItemType } from './token'
 
 // 下拉框的属性
 export const selectProps = {
 	// 当前下拉框的值
 	modelValue: {
-		type: [String, Array] as PropType<string | string[]>,
+		type: [String, Number, Array] as PropType<string | number | (string | number)[]>,
 		default: ''
 	},
 	// 下拉选项值
 	options: {
-		type: Array as PropType<Item[]>,
+		type: Array as PropType<ItemType[]>,
 		default: []
 	},
 	// 禁用
@@ -70,8 +71,14 @@ export const selectProps = {
 	},
 	// 尺寸选择
 	menuSize: {
-		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
+		type: [String, Number] as PropType<number | 'min' | 'small' | 'medium' | 'large' | 'max' | 'auto'>,
 		default: 0
+	},
+
+	// 自定义下拉菜单可滚动区域的最大高度
+	maxScrollHeight: {
+		type: Number as PropType<number | undefined>,
+		default: undefined
 	},
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {
@@ -80,6 +87,11 @@ export const selectProps = {
 	},
 	// 最大显示的 tag 文本长度
 	maxTagTextLength: {
+		type: Number as PropType<number>,
+		default: 0
+	},
+	// 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
+	maxTagWidth: {
 		type: Number as PropType<number>,
 		default: 0
 	},
@@ -97,6 +109,11 @@ export const selectProps = {
 	isShowEmpty: {
 		type: Boolean as PropType<boolean | undefined>,
 		default: undefined
+	},
+	// 树下拉选组件专用的一些特性
+	isTree: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 
@@ -128,7 +145,9 @@ export const selectEmits = [
 	'remove', // 移除事件, 返回被移除的Item对象
 	'clear', // 清空事件
 	'blur', //	失去焦点的时回调
-	'focus' //	获得焦点时回调	function
+	'focus', //	获得焦点时回调	function
+	'confirm', //	点击确定事件 function (value: string[])
+	'cancel' //	点击取消事件 function (value: string[])
 ]
 
 export default selectProps
