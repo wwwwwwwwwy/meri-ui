@@ -1,9 +1,9 @@
 /*
  * @Author: guoxiaohuan
  * @Date: 2022-07-25 09:35:07
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-28 15:15:43
- * @Description: 
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-29 15:38:56
+ * @Description:
  */
 import { useEventListener } from '@vueuse/core'
 import { debounce, isString, uniqueId } from 'lodash'
@@ -59,7 +59,7 @@ const Tips = defineComponent({
         const gettipsShow = (): boolean => {
             return tipsShow.value
         }
-        slots.trigger?.()?.[0]
+        // slots.trigger?.()?.[0]
 
         onMounted(() => {
             trigger.value = TriggerRef.value?.nextElementSibling
@@ -598,4 +598,3 @@ const Tips = defineComponent({
 })
 
 export default Tips;
-

@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-27 16:02:02
+ * @LastEditTime: 2022-07-29 17:06:41
  */
 
 import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
@@ -24,7 +24,7 @@ const Option = defineComponent({
 		const itemData = computed(() => {
 			return {
 				id: props.value,
-				name: props.label || props.value,
+				name: props.label || props.value.toString(),
 				disabled: props.disabled,
 				html: props.html
 			}
@@ -55,10 +55,13 @@ const Option = defineComponent({
 		})
 
 		const handleClickOption = (event: MouseEvent): void => {
+			// debugger
+			event.stopPropagation()
 			select.handleClickItem(event, itemData.value)
 		}
 
 		const handleCheckBoxClick = (event: MouseEvent): void => {
+			event.stopPropagation()
 			select.handleCheckBoxClick(event, itemData.value)
 		}
 

@@ -81,6 +81,10 @@ export default defineComponent({
             }else {
                 contentClasName += " m-notification__custom"
             }
+            //是否有操作按钮
+            if( item.footer && item.footer.length ) {
+                mainClasName += ' m-notification-main--footer'
+            }
             if( item.customClass ) {
                 warpperCalssName += ' '+item.customClass
             }
