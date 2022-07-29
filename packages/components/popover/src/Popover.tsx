@@ -11,7 +11,7 @@ export default defineComponent({
   props: popoverProps,
   emits: ['show', 'hide'],
   setup(props: PopoverProps, { slots, attrs, emit, expose }) {
-    const { content, align, offset, showAnimation } = toRefs(props);
+    const { content, offset, showAnimation } = toRefs(props);
     // 定义
     const origin = ref<HTMLElement>();
     const popoverRef = ref<HTMLElement>();
@@ -47,7 +47,6 @@ export default defineComponent({
               ref={popoverRef}
               origin={origin.value}
               placement={placement.value}
-              align={align.value}
               offset={offset.value}
               class={popoverClass}
               is-arrow-center={false}

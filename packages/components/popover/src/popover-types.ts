@@ -15,7 +15,6 @@ export type Placement =
   | 'bottom-end'
   | 'left-start'
   | 'left-end';
-export type Alignment = 'start' | 'end';
 export type OffsetOptions = { mainAxis?: number; crossAxis?: number };
 export type ThemeType = 'dark' | 'light' | 'darkTransparent';
 export type PopoverClass = string | Array<string> | Record<string, string>;
@@ -31,10 +30,6 @@ export const popoverProps = {
   placement: {
     type: String as PropType<Placement>,
     default: 'bottom'
-  },
-  align: {
-    type: String as PropType<Alignment> | null,
-    default: null
   },
   offset: {
     type: [Number, Object] as PropType<number | OffsetOptions>,

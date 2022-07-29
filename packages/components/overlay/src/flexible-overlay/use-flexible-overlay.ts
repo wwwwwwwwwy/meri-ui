@@ -1,5 +1,5 @@
 import { ref, unref, watch, nextTick, onUnmounted } from 'vue';
-import { arrow, autoPlacement, computePosition, flip, offset, shift } from '@floating-ui/dom';
+import { arrow, computePosition, flip, offset, shift } from '@floating-ui/dom';
 import { FlexibleOverlayProps, Placement, Point, UseOverlayFn, EmitEventFn, Rect } from './flexible-overlay-types';
 import { getScrollParent } from './utils';
 
@@ -57,15 +57,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     const overlayEl = <HTMLElement>unref(overlayRef.value);
     // 获取小箭头元素实例
     const arrowEl = <HTMLElement>unref(arrowRef.value);
-    const middleware = [
-      offset(props.offset),
-      flip()
-
-      // autoPlacement({
-      //   alignment: props.align,
-      //   allowedPlacements: props.position
-      // })
-    ];
+    const middleware = [offset(props.offset), flip()];
 
     props.showArrow && middleware.push(arrow({ element: arrowEl }));
     props.shiftOffset !== undefined && middleware.push(shift());

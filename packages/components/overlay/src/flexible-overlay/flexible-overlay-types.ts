@@ -14,7 +14,6 @@ export type Placement =
   | 'left-start'
   | 'left-end';
 
-export type Alignment = 'start' | 'end';
 export type OffsetOptions = { mainAxis?: number; crossAxis?: number };
 
 export type Point = { x?: number; y?: number };
@@ -58,10 +57,6 @@ export const flexibleOverlayProps = {
   },
   shiftOffset: {
     type: Number
-  },
-  align: {
-    type: String as PropType<Alignment> | null,
-    default: null
   },
   showArrow: {
     type: Boolean,
