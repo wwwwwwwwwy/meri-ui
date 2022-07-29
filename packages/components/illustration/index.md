@@ -1,10 +1,11 @@
 ---
 index: 0
-text: 插画 Illustration
+text: 插画 Illustrator
+componentIndex: 4
 sidebarDepth: 2
 ---
 
-# 插画 Illustration
+# 插画 Illustrator
 
 
 ## 演示

@@ -1,6 +1,7 @@
 ---
 index: 0
 text: Input 输入框
+componentIndex: 1
 sidebarDepth: 2
 ---
 
@@ -36,6 +37,16 @@ sidebarDepth: 2
 <demo src="./test/message.vue" langue="vue"  title="图标演示" desc="当错误提示信息不为空值时展示错误信息，为空时不展示">
 </demo>
 
+# 自定义宽度
+
+<demo src="./test/width.vue" langue="vue"  title="图标演示" desc="输入框自定义宽度">
+</demo>
+
+# 自定义高度
+
+<demo src="./test/height.vue" langue="vue"  title="图标演示" desc="输入框自定义高度">
+</demo>
+
 # 多行输入框
 
 <demo src="./test/textarea.vue" langue="vue"  title="图标演示" desc="支持原生的rows属性">
@@ -50,9 +61,8 @@ sidebarDepth: 2
 | model-value / v-model   | number / undefined | —              | —      | 选中项绑定值    |
 | type                    | string             | text/password/textarea/vericode | text  | 输入框的类型 vericode为密码输入框类型   |
 | placeholder             | string             |                | 请输入  | 输入框提示文字  |
-| errorText               | string             | —              | null   | 错误信息提示    |
-
-| prefixIcon              | string              |                |        | 前图标          |
+| errorText               | string             | —              | null   | 错误信息提示    | |
+ prefixIcon              | string              |                |        | 前图标          |
 | suffixIcon              | string              |                |        | 后图标          |
 | clearable              | boolean              |    true/false     |           |  清空 输入框
 | rows              | number              |        |            4     |  输入框行数，仅 type 为 'textarea' 时有效

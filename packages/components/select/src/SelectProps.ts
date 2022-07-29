@@ -70,7 +70,7 @@ export const selectProps = {
 	},
 	// 尺寸选择
 	menuSize: {
-		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
+		type: [String, Number] as PropType<number | 'min' | 'small' | 'medium' | 'large' | 'max' | 'auto'>,
 		default: 0
 	},
 
@@ -86,6 +86,11 @@ export const selectProps = {
 	},
 	// 最大显示的 tag 文本长度
 	maxTagTextLength: {
+		type: Number as PropType<number>,
+		default: 0
+	},
+	// 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
+	maxTagWidth: {
 		type: Number as PropType<number>,
 		default: 0
 	},

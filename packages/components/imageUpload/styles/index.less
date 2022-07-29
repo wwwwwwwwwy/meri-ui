@@ -149,12 +149,14 @@
         width: 100%;
         height: calc(100%);
         background: rgba(173, 178, 182, 1);
-
+        top:0;
+        left:0;
+        z-index:1000;
         .m-close-img-modal {
             position: absolute;
             top: 24px;
             right: 32px;
-            z-index: 1000;
+            z-index: 2000;
             cursor: pointer;
         }
 
@@ -165,7 +167,7 @@
             height: 32px;
             border-radius: 32px;
             background: var(--gray-0);
-            z-index: 1000;
+            z-index: 3000;
             cursor: pointer;
             display: flex;
             justify-content: center;

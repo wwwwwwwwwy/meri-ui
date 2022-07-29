@@ -11,6 +11,7 @@ const Tree = defineComponent({
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange"],
     setup(props, { slots, attrs, emit }) {
+        console.log(props.modelValue)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
@@ -135,9 +136,36 @@ const Tree = defineComponent({
                     let id = props.modelValue[i]
                     let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
                     //如果父子关联 删除父级 子级同步删除
-
-                    if(!props.checkStrictly && props.multiple && !props.lastStage && target.parent&& (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
-                        target.checked = 'uncheck'
+                    if(!props.checkStrictly && props.multiple && !props.lastStage){
+                        if(props.returnParentNode){
+                            if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
+                                target.checked = 'uncheck'
+                            }else{
+                                if(target[nodeChildren]?.length){
+                                    let num = 0;
+                                    let children:Array<TreeNode> = target[nodeChildren]
+                                    children.forEach((node:TreeNode)=>{
+                                        if(props.modelValue.includes(node[props.nodeKey])){
+                                            num++
+                                        }
+                                    })
+                                    let list = props.ignoreDisabled?children.filter(k=>!k.disabled):children
+                                    if(num===0){
+                                        target.checked = 'uncheck'
+                                    }else if(num<0 || num!==list.length){
+                                        target.checked = 'notNull'
+                                    }else{
+                                        target.checked = 'checked'
+                                    }
+                                    
+                                }else{
+                                    target.checked = 'checked'
+                                }
+                            }
+                        }else{
+                            !target[nodeChildren]?.length && (target.checked = 'checked')
+                        }
+                        
                     }else{
                         target.checked = 'checked'
                     }

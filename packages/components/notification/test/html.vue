@@ -12,7 +12,7 @@ export default defineComponent({
             $notify.info({
                 title: 'HTML String',
                 dangerouslyUseHTMLString: true,
-                content: "<strong>This is <i>HTML</i> string</strong>",
+                content: "This is <i>HTML</i> string",
             });
         }
        

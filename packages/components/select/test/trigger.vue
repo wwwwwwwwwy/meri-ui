@@ -1,7 +1,11 @@
 <template>
 	<div class="select">
 		<section>
-			<div>自定义触发器</div>
+			<div>覆盖样式自定义触发器</div>
+			<m-select class="custom-select" v-model="selectValue" :size="150" :options="list" multiple> </m-select>
+		</section>
+		<section>
+			<div>完全自定义触发器</div>
 			<m-select v-model="selectValue" :options="list" multiple>
 				<template #trigger="scope">
 					<m-button>点我打开下拉面板</m-button>
@@ -36,7 +40,7 @@ const list = ref([
 	},
 	{
 		id: '555',
-		name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰拉屎的看法'
+		name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰的看法'
 	},
 	{
 		id: '666',
@@ -62,6 +66,7 @@ const list = ref([
 	display: flex;
 	justify-content: space-between;
 	font-size: var(--font-m);
+	flex-grow: 1;
 	&-item {
 		display: inline-block;
 		padding: 3px 5px;
@@ -71,9 +76,16 @@ const list = ref([
 	}
 	& > section {
 		margin-right: 20px;
+		flex-basis: 50%;
 		> div {
 			margin-bottom: 5px;
 		}
+	}
+}
+.custom-select {
+	:deep(.m-select-inner) {
+		border: none;
+		background: var(--gray-200);
 	}
 }
 </style>

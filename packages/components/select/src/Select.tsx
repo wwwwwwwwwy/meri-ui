@@ -10,11 +10,9 @@ import {
 	Transition,
 	nextTick,
 	provide,
-	reactive,
-	Fragment,
-	toRaw
+	reactive
 } from 'vue'
-import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList,useElementVisibility } from '@vueuse/core'
+import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn } from '@vueuse/core'
 import { Size } from '../../utils/types'
 import _, { escapeRegExp, isEqual, isNil } from 'lodash'
 import { selectProps, selectEmits, selectSlots } from './SelectProps'
@@ -46,13 +44,11 @@ const Select = defineComponent({
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
-
 		// 当前显示的弹窗
 		const refPopup = templateRef<HTMLElement>('popup', null)
 
 		const refPopupContent = templateRef<HTMLElement>('content', null)
 
-		const refsOptions = useTemplateRefsList<InstanceType<typeof Option>>()
 		// 私有的展开收齐状态
 		const selfOpen = ref(false)
 
@@ -60,6 +56,7 @@ const Select = defineComponent({
 			if (selfOpen.value) {
 				refTrigger.value.focus()
 				emit('focus')
+				nextTick(updateIsScroll)
 				setTimeout(() => {
 					scrollToChecked()
 				}, 0)
@@ -113,6 +110,10 @@ const Select = defineComponent({
 			})
 		})
 
+		watch(getSearchOptions, () => {
+			nextTick(updateIsScroll)
+		})
+
 		const getIsEmpty = computed(() => {
 			return isNil(props.isShowEmpty) ? getSearchOptions.value.length === 0 : props.isShowEmpty
 		})
@@ -139,8 +140,11 @@ const Select = defineComponent({
 		})
 
 		const countSize = (size: string | number): number => {
-			let width = 208
+			let width = 240
 			switch (size) {
+				case 'min':
+					width = 96
+					break
 				case 'small':
 					width = 185
 					break
@@ -150,8 +154,13 @@ const Select = defineComponent({
 				case 'large':
 					width = 408
 					break
+				case 'max':
+					width = 680
+					break
 				default:
-					width = typeof size === 'number' ? size : 208
+					width = typeof size === 'number' ? size : 240
+					if (width < 96) width = 96
+					if (width > 680) width = 680
 					break
 			}
 			return width
@@ -189,12 +198,12 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
-				// console.log('newval', newVal)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds = typeof newVal === 'string' ? [newVal] : newVal
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
-			}
+			},
+			{ immediate: true }
 		)
 
 		const handleConfirm = () => {
@@ -280,15 +289,32 @@ const Select = defineComponent({
 			overscan: 10
 		})
 
+		// const refVirtual = templateRef<HTMLElement>(containerProps.ref.value, null)
+
+		const isScroll = ref(false)
+
+		const updateIsScroll = () => {
+			const el = props.virtual ? containerProps.ref.value : refPopupContent.value
+			if (el) {
+				const { scrollHeight, clientHeight } = el
+				isScroll.value = scrollHeight > clientHeight
+			} else {
+				isScroll.value = false
+			}
+		}
+
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
+				if (typeof window == 'undefined') {
+					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
+					return
+				}
 				if (props.virtual) {
-					// console.log('index', index)
 					scrollTo(index as number)
 					return
 				}
-				const el = refPopup.value.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
+				const el = refPopup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = el?.offsetTop - 40 || 0
 				refPopupContent.value.scrollTop = top
 			})
@@ -325,6 +351,7 @@ const Select = defineComponent({
 				size: props.size,
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
+				maxTagWidth: props.maxTagWidth,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,
@@ -378,7 +405,6 @@ const Select = defineComponent({
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
-							ref={refsOptions.value.set}
 							notRequiredFilter
 							value={el.id}
 							label={el.name}
@@ -391,13 +417,8 @@ const Select = defineComponent({
 
 			// footer
 			const footer = props.hasConfirm ? (
-				<section v-show={!getIsEmpty.value} class="m-select-menu-footer">
-					<Button
-						type={ButtonType.default}
-						size={Size.small}
-						style="margin-right:16px"
-						onClick={handleCancel}
-					>
+				<section v-show={!getIsEmpty.value} is-scroll={isScroll.value} class="m-select-menu-footer">
+					<Button type={ButtonType.default} size={Size.small} onClick={handleCancel}>
 						取消
 					</Button>
 					<Button type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
@@ -406,37 +427,43 @@ const Select = defineComponent({
 				</section>
 			) : null
 
+			// 滚动条区域
+			const popup = (
+				<div
+					ref="popup"
+					class="m-select-menu"
+					placement={windowStyle.placement}
+					size={props.size}
+					virtual={props.virtual}
+				>
+					{slots.panelHeader?.()}
+					{slots.default ? (
+						<section
+							ref="content"
+							class="m-select-menu-content"
+							style={getScrollSizeProp.value}
+							isEmpty={getIsEmpty.value}
+						>
+							{slots.default?.()}
+						</section>
+					) : (
+						option
+					)}
+					{getIsEmpty.value ? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div> : null}
+					{slots.panelFooter?.() || footer}
+				</div>
+			)
 			// window
 			const window = (
 				<Teleport to="body">
-					<Transition name="zoom-in-top">
-						{selfOpen.value || props.isTree ? (
-							<div class="m-select-window" style={{ ...windowStyle, ...getMenuSizeProp.value }} v-show={selfOpen.value || !props.isTree}>
-								<div
-									ref="popup"
-									class="m-select-menu"
-									placement={windowStyle.placement}
-									size={props.size}
-									virtual={props.virtual}
-								>
-									{slots.panelHeader?.()}
-									{slots.default ? (
-										<section
-											ref="content"
-											class="m-select-menu-content"
-											style={getScrollSizeProp.value}
-											isEmpty={getIsEmpty.value}
-										>
-											{slots.default?.()}
-										</section>
-									) : (
-										option
-									)}
-									{getIsEmpty.value
-										? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div>
-										: null}
-									{slots.panelFooter?.() || footer}
-								</div>
+					<Transition name="m-select-zoom">
+						{props.isTree || selfOpen.value ? (
+							<div
+								class="m-select-window"
+								style={{ ...windowStyle, ...getMenuSizeProp.value }}
+								v-show={!props.isTree || selfOpen.value}
+							>
+								{popup}
 							</div>
 						) : null}
 					</Transition>

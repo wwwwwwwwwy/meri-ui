@@ -2,6 +2,7 @@
 	<div class="select">
 		<section>
 			<div>多选带确认</div>
+
 			<m-select v-model="selectValue" :options="list" flow="topLeft" multiple clearable searchable hasConfirm>
 				<m-option
 					v-for="item in list"
@@ -54,7 +55,7 @@ const list = ref([
 	},
 	{
 		id: '555',
-		name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰拉屎的看法'
+		name: '选项3爱斯达克了放寒假奥斯卡的交付按时来得快积分拉卡时代峻峰的看法'
 	},
 	{
 		id: '666',
