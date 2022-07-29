@@ -1,11 +1,11 @@
 ---
 index: 0
-text: 气泡确认框 Popover
+text: 气泡确认框 PopoverConfirm
 componentIndex: 4
 sidebarDepth: 2
 ---
 
-# 气泡确认框 Popover
+# 气泡确认框 PopoverConfirm
 
 常用的操作按钮
 

@@ -4,7 +4,6 @@ import { PopperTrigger } from './popper-trigger';
 import { popoverProps, PopoverProps } from './popover-types';
 import { POPPER_TRIGGER_TOKEN } from './popper-trigger/src/popper-trigger-types';
 import { usePopover, usePopoverEvent } from './use-popover';
-import './popover.less';
 
 export default defineComponent({
   name: 'Popover',
