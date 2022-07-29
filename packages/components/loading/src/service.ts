@@ -7,6 +7,7 @@
 
 import {App, createApp, onMounted, onUnmounted} from "vue";
 import component from "./component";
+import {useCurrentElement} from "@vueuse/core";
 
 
 export interface LoadingOptions {
@@ -54,6 +55,7 @@ export function createLoadingComponent(options?: LoadingOptions): LoadingReturn 
 export default function loading(options?: LoadingOptions): LoadingReturn {
 
     onUnmounted(() => instance?.destroy && instance.destroy());
+
 
     const instance: LoadingReturn = createLoadingComponent(options);
 
