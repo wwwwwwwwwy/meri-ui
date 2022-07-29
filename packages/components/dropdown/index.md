@@ -58,7 +58,7 @@ sidebarDepth: 2
 
 ## API
 
-### Attributes
+### Dropdown Props
 
 | 名称       | 类型   | 可选值            | 默认值  | 说明 | 必须 |
 | :--------- | :----- | :---------------- | :------ | :------------- | :------ |
@@ -81,7 +81,7 @@ sidebarDepth: 2
 | type | String | 分组下拉的类型（可选值divider） |
 | divider | Boolean | 是否展示分割线 | 
 | slotName | String | 每项插槽的名称 | 
-### slot插槽
+### Dropdown 插槽
 
 | 参数       | 类型   | 说明 |
 | :--------- | :----- | :---------------- |
