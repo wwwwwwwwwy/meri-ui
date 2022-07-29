@@ -1,5 +1,6 @@
 ---
 index: 0
+componentIndex: 1
 text: 树选择 TreeSelect
 sidebarDepth: 2
 ---
@@ -18,12 +19,29 @@ sidebarDepth: 2
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-notLastStage.vue" langue="vue"  title="子父级单独作为选项都可选择"></demo>
 </figure>
 
+
+
 ### 多选树
 <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check.vue" langue="vue"  title="子父级联动" desc="即勾选子级，父级显示为半选状态"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-checkStrictly.vue" langue="vue"  title="子父级不联动" desc="子父级都可选，且父级作为单独的一个选项，即勾选子级，父级没有半选状态"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-lastStage.vue" langue="vue"  title="仅子级可选" desc=""></demo>
 </figure>
+&emsp;
+
+#### mode默认值为multiple显示已选个数,值为tags展示已选中选项tag
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-tag.vue" langue="vue"  title="多选时回显tag" desc="maxTagCount设置最大显示tag数量,为0时不限制个数，默认值为2多余tag以 +n 形式显示"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-tag-maxTagTextLength.vue" langue="vue"  title="tag文本长度限制" desc="maxTagTextLength设置tag展示最大字符长度，溢出显示..."></demo>
+</figure>
+&emsp;
+
+#### 选中项回显,showParentName默认值为true，即显示父级路径，false时只显示当前节点内容
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-showParentName.vue" langue="vue"  title="单选状态下不显示父级路径"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-showParentName.vue" langue="vue"  title="多选状态下不显示父级路径"></demo>
+</figure>
+&emsp;
 
 ### 搜索树
 <figure style="display:flex">
@@ -33,7 +51,6 @@ sidebarDepth: 2
 
 ### 带确定按钮的下拉
 <figure style="display:flex">
-    <!-- <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-confirm.vue" langue="vue"  title="单选"></demo> -->
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-confirm.vue" langue="vue"  title="多选" ></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-confirm.vue" langue="vue"  title="搜索" ></demo>
 </figure>
@@ -43,6 +60,31 @@ sidebarDepth: 2
 
 ### 自定义过滤方法的下拉
 <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-filter.vue" langue="vue"  title="自定义过滤方法"></demo>
+
+### 自适应面板宽度的下拉
+<demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-menuSize.vue" langue="vue"  title="下拉面板自适应宽度"></demo>
+
+### 打开面板后定位到已选内容
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-scroll.vue" langue="vue"  title="单选"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-scroll.vue" langue="vue"  title="多选" ></demo>
+</figure>
+
+### 分段式响应
+&emsp;
+#### 单选
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-lastStage-detachHoverAction.vue" langue="vue"  title="仅子级可选，父级作为分类"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-detachHoverAction.vue" langue="vue"  title="子父级都可选" ></demo>
+</figure>
+&emsp;
+
+#### 多选
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-detachHoverAction.vue" langue="vue"  title="子父级联动，即勾选子级，父级显示为半选状态"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-detachHoverAction-checkStrictly.vue" langue="vue"  title="子父级单独作为一个选项" ></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-detachHoverAction-lastStage.vue" langue="vue"  title="父级仅作为分类，只能勾选子级" ></demo>
+</figure>
 
 ## API
 

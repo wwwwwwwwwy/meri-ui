@@ -6,8 +6,8 @@
     flex: 1;
     height: 100%;
     position: relative;
+    padding: 0 4px;
     overflow-y: auto;
-    // border: 1px solid red;
     user-select:none;
     -ms-user-select:none; // IE
     -moz-user-select:none; // 火狐
@@ -15,15 +15,33 @@
     -webkit-user-select:none;
     &-node{
         align-items: center;
-        // height: 100%;
         &__content{
             display: flex;
             align-items: center;
             height: 40px;
             position: relative;
-            .g-hover({
-                background-color:var(--gray-100);
-            });
+            .container{
+                flex: 1;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                padding-left: 4px;
+                border-radius: 4px;
+            }
+            &.default-content{
+                .hover({
+                    background-color:var(--gray-200);
+                    cursor: pointer;
+                });
+            }
+            &.detach-content{
+                .container{
+                    .hover({
+                        background-color:var(--gray-200);
+                        cursor: pointer;
+                    });
+                }
+            }
             .rowSuffix{
                 position: absolute;
                 right: 10px;
@@ -34,13 +52,16 @@
                 }
             }
             .icon{
-                width: 16px;
-                height: 16px;
+                width: 24px;
+                height: 24px;
                 display: flex;
                 flex-shrink: 0;
                 align-items: center;
-                margin-right: 8px;
+                margin-right: 4px;
                 justify-content: center;
+                &-arrow{
+                    cursor: pointer;
+                }
                 svg{
                     transform: rotate(-90deg);
                     transition: transform 0.3s;
@@ -56,6 +77,12 @@
                     }
                 }
             }
+            .label{
+                padding-right: 20px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
+            }
         }
         &__children{
             // transition: all 0.2s ease-in-out;
@@ -65,18 +92,20 @@
         }
         &.is-current{
             >.content{
-                background-color: var(--gray-100);
+                background-color: var(--gray-200);
             }
         }
         .is-selected{
             background-color: #D9EBFF !important;
+            .container{
+                background-color: #D9EBFF !important;
+            }
             color: #246FE5;
         }
         &.is-disabled{
             &>.content{
                 color: var(--gray-400);
                 background-color: transparent;
-                // cursor: no-drop;
             }
         }
 
