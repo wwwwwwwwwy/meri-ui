@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 复选框 Checkbox
+componentIndex: 1
 sidebarDepth: 2
 ---
 

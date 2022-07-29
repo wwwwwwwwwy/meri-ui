@@ -24,7 +24,7 @@
 		</template>
 	</m-tips>
 </template>
-<style lang="less">
+<style lang="less" scope>
 .text {
 	position: relative;
 	padding-left: 16px;
