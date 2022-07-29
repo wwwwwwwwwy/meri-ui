@@ -1,7 +1,7 @@
 import { toRefs, ref, computed, watch, onUnmounted, onMounted } from 'vue';
 import type { Ref, ComputedRef } from 'vue';
 import { debounce } from 'lodash';
-import { Placement, PopoverProps, UsePopoverEvent } from './popover-types';
+import { Placement, PopoverClass, PopoverProps, UsePopoverEvent } from './popover-types';
 import { useZIndex } from '../../utils/z-index';
 
 const TransformOriginMap = {
@@ -17,14 +17,14 @@ export function usePopover(
   placement: Ref<string>,
   origin: Ref<HTMLElement | undefined>,
   popoverRef: Ref
-): { overlayStyles: ComputedRef } {
+): { overlayStyles: ComputedRef; popoverClass: PopoverClass[] } {
   const { trigger, isOpen, zIndex, width } = toRefs(props);
   const overlayStyles = computed(() => ({
     zIndex: zIndex || useZIndex().nextZIndex(),
     transformOrigin: TransformOriginMap[placement.value],
     width: width?.value
   }));
-
+  const popoverClass: PopoverClass[] = ['m-popover', 'm-popover-' + props.theme, props.popoverClass];
   const onDocumentClick: (e: Event) => void = (e: Event) => {
     if (!origin.value?.contains(<HTMLElement>e.target) && !popoverRef.value.$el?.contains(e.target)) {
       visible.value = false;
@@ -46,7 +46,7 @@ export function usePopover(
     document.removeEventListener('click', onDocumentClick);
   });
 
-  return { overlayStyles };
+  return { overlayStyles, popoverClass };
 }
 
 export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, origin: Ref): UsePopoverEvent {

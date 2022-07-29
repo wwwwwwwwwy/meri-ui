@@ -17,7 +17,8 @@ export type Placement =
   | 'left-end';
 export type Alignment = 'start' | 'end';
 export type OffsetOptions = { mainAxis?: number; crossAxis?: number };
-
+export type ThemeType = 'dark' | 'light' | 'darkTransparent';
+export type PopoverClass = string | Array<string> | Record<string, string>;
 export const popoverProps = {
   isOpen: {
     type: Boolean,
@@ -45,7 +46,7 @@ export const popoverProps = {
   },
   trigger: {
     type: String as PropType<TriggerType>,
-    default: 'click'
+    default: 'hover'
   },
   showAnimation: {
     type: Boolean,
@@ -70,8 +71,12 @@ export const popoverProps = {
   width: String,
   zIndex: Number,
   popoverClass: {
-    type: [String, Array, Object] as PropType<string | Array<string> | Record<string, string>>,
+    type: [String, Array, Object] as PropType<PopoverClass>,
     default: ''
+  },
+  theme: {
+    type: String as PropType<ThemeType>,
+    default: 'light'
   }
 };
 

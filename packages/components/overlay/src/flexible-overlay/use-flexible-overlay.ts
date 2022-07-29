@@ -32,7 +32,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 
   // 更新小箭头的位置
   const updateArrowPosition = (arrowEl: HTMLElement, placement: Placement, point: Point, overlayEl: HTMLElement) => {
-    const { x, y } = adjustArrowPosition(props.isArrowCenter, point, placement, overlayEl.getBoundingClientRect());
+    let { x, y } = adjustArrowPosition(props.isArrowCenter, point, placement, overlayEl.getBoundingClientRect());
     // 设置小箭头偏移量
     const staticSide: any = {
       top: 'bottom',
@@ -40,9 +40,10 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
       bottom: 'top',
       left: 'right'
     }[placement.split('-')[0]];
+
     Object.assign(arrowEl.style, {
       left: x ? `${x}px` : '',
-      top: y ? `${y}px` : '',
+      top: y ? `${placement.includes('end') ? y - 5 : y}px` : '',
       right: '',
       bottom: '',
       [staticSide]: '-5px'
@@ -58,7 +59,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     const arrowEl = <HTMLElement>unref(arrowRef.value);
     const middleware = [
       offset(props.offset),
-      flip(),
+      flip()
 
       // autoPlacement({
       //   alignment: props.align,
@@ -110,5 +111,5 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
     window.removeEventListener('resize', updatePosition);
   });
 
-  return { arrowRef, overlayRef, updatePosition ,placement: placementChange};
+  return { arrowRef, overlayRef, updatePosition, placement: placementChange };
 }
