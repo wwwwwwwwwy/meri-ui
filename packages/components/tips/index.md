@@ -1,9 +1,3 @@
----
-index: 0
-text: 提示说明 Tips
-componentIndex: 4
-sidebarDepth: 2
----
 
 # 提示说明 Tips
 

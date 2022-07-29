@@ -1,9 +1,3 @@
----
-index: 0
-text: 气泡确认框 PopoverConfirm
-componentIndex: 4
-sidebarDepth: 2
----
 
 # 气泡确认框 PopoverConfirm
 
