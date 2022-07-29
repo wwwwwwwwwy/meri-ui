@@ -2,11 +2,11 @@
 	<div class="select">
 		<section>
 			<div>覆盖样式自定义触发器</div>
-			<m-select class="custom-select" v-model="selectValue" :size="150" :options="list" multiple> </m-select>
+			<m-select class="custom-select" v-model="selectValue" :size="120" :options="list" multiple> </m-select>
 		</section>
 		<section>
 			<div>完全自定义触发器</div>
-			<m-select v-model="selectValue" :options="list" multiple>
+			<m-select v-model="selectValue2" :options="list" multiple>
 				<template #trigger="scope">
 					<m-button>点我打开下拉面板</m-button>
 					<span v-for="item in scope.list" :key="item.id" class="select-item">{{ item.name }}</span>
@@ -19,6 +19,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 const selectValue = ref()
+const selectValue2 = ref()
 
 const list = ref([
 	{
