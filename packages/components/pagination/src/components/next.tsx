@@ -2,10 +2,9 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-21 11:51:43
+ * @LastEditTime: 2022-07-28 14:09:17
  */
 import { defineComponent, computed,h } from "vue";
-import { IconMeriComponentArrowRight } from "meri-icon";
 export default defineComponent({
   name: "m-pagination-next",
   props: { text: { type: String, default: "" }, disabled: { type: Boolean, default: false } },

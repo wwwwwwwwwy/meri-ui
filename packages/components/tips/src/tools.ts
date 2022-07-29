@@ -10,7 +10,7 @@ export const placementBottom = (
   if (!widthOrHeightOutOfRange("height", trigger)) {
   } else {
     if (position.y + contentAttribute.height > ViewArea.height) {
-      returnPlacement = PositionEnum.top;
+      returnPlacement = PositionEnum.bottom;
     }
   }
   return returnPlacement;
@@ -24,12 +24,12 @@ export const placementBottomEnd = (
   if (!widthOrHeightOutOfRange("height", trigger)) {
   } else {
     if (position.y + contentAttribute.height > ViewArea.height) {
-      returnPlacement = PositionEnum.topEnd;
+      returnPlacement = PositionEnum.bottomEnd;
     }
   }
   if(!widthOrHeightOutOfRange("width", trigger)){
     if (position.x - contentAttribute.width < 0) {
-      returnPlacement = PositionEnum.topStart;
+      returnPlacement = PositionEnum.bottomEnd;
     }
   }
   return returnPlacement;
@@ -44,7 +44,7 @@ export const placementBottomStart = (
   if (!widthOrHeightOutOfRange("height", trigger)) {
   } else {
     if (position.y + contentAttribute.height > ViewArea.height) {
-      returnPlacement = PositionEnum.top;
+      returnPlacement = PositionEnum.bottomStart;
     }
   }
   return returnPlacement;

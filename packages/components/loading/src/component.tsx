@@ -33,7 +33,7 @@ const animationDataMap = {
 const loadingProps = {
     //挂载对象
     target: {
-        type: [String, HTMLElement],
+        type: [String],
         default: "body"
     },
     // 是否全屏
@@ -232,7 +232,7 @@ export default defineComponent({
 
         void nextTick(() => {
             load();
-            destroyComponent();
+            // destroyComponent();
         })
 
 

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 10:45:41
+ * @LastEditTime: 2022-07-26 14:46:12
  */
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
@@ -16,6 +16,6 @@ export default defineConfig({
     jsxFragment: "Fragment",
   },
   server: {
-    port: 8080,
+    port: 3000,
   },
 });
