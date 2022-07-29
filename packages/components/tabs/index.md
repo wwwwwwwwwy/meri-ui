@@ -1,20 +1,20 @@
 ---
 index: 0
 text: Tabs 页签
+componentIndex: 3
 sidebarDepth: 2
 ---
 
-# Tabs 页签
-
+# 页签 Tabs 
+### line状态, renderSlot渲染
 <demo src="./test/line.vue" langue="vue"  title="Demo演示" desc="type为line状态下显示">
 </demo>
 
-
+### segment状态，自定义 item宽度
 <demo src="./test/segment.vue" langue="vue"  title="Demo演示" desc="type为segment状态下显示">
 </demo>
 
-
-
+###  border状态
 <demo src="./test/border.vue" langue="vue"  title="Demo演示" desc="type为border状态下显示">
 </demo>
 
