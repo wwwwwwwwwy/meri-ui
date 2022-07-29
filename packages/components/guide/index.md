@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 新手指导 Guide
+componentIndex: 0
 sidebarDepth: 2
 ---
 
