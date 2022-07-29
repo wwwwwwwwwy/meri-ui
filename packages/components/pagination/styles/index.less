@@ -18,6 +18,7 @@
   height: 24px;
   min-height: 24px;
 }
+
 .m-mini-height {
   height: 22px;
   min-height: 22px;
@@ -33,13 +34,15 @@
   font-size: var(--pagination-text-size);
 }
 
-.m-pagination + .m-pagination {
+.m-pagination+.m-pagination {
   margin-top: 10px;
 }
+
 .m-pagination {
   position: relative;
   display: flex;
   font-size: 14px;
+
   ul {
     margin: 0;
   }
@@ -82,7 +85,7 @@
       .no-select;
 
       .page-icon {
-        font-size:14px;
+        font-size: 14px;
         color: var(--pagination-icon-color);
 
         &.m-you {
@@ -120,10 +123,12 @@
       color: var(--pagination-text-color);
       cursor: pointer;
       .no-select;
+
       &.more {
         margin-top: 2px;
       }
-      &.m-you { 
+
+      &.m-you {
         margin-left: 3px;
         transform: rotate(-90deg);
       }
@@ -132,7 +137,7 @@
         transform: rotate(90deg);
         margin-right: 3px;
       }
-  
+
     }
 
     // 激活状态
@@ -149,7 +154,7 @@
       }
     }
 
-    
+
     .page-item-disabled.page-item-active {
       background-color: var(--pagination-nobg-disabled-active);
     }
@@ -157,8 +162,15 @@
     // 禁用状态
     .page-item-disabled {
       cursor: not-allowed;
+
       .page-icon {
         color: var(--pagination-disabled-icon-color);
+      }
+
+      &.m-prev-page,&.m-next-page{
+        &:hover {
+          background: none;
+        }
       }
     }
 
@@ -200,6 +212,7 @@
   // 带背景
   .container-background {
     .m-default-height;
+
     .m-page-item {
       margin: 0 4px;
       border: 1px solid var(--pagination-border-color);
@@ -213,13 +226,15 @@
           color: var(--pagination-active);
         }
       }
+
       .ri-more-fill {
         &:hover {
           color: var(--pagination-active);
-  
+
         }
       }
     }
+
     .page-item-disabled.page-item-active {
       background-color: var(--pagination-bg-active);
     }
@@ -272,6 +287,7 @@
       // width: 110px !important;
       color: var(--pagination-text-color);
     }
+
     .m-select {
       height: 28px
     }
@@ -280,6 +296,7 @@
   // 简洁分页
   .container-simple {
     .m-page-layout;
+
     .m-page-item {
       .m-mini-height;
       width: 22px;
