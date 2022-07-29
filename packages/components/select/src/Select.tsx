@@ -227,12 +227,13 @@ const Select = defineComponent({
 				event.preventDefault()
 				return
 			}
-			refTrigger.value.focus()
+			// refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
 		}
 
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
-			refTrigger.value.focus()
+			// refTrigger.value.focus()
+			// debugger
 			if (el.disabled) {
 				event.stopPropagation()
 				return
@@ -254,6 +255,7 @@ const Select = defineComponent({
 			if (!props.hasConfirm) {
 				updateModelValue()
 			}
+
 			emit('change', getSelectIds.value)
 		}
 

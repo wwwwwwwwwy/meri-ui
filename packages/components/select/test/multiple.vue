@@ -15,7 +15,7 @@
 				:options="list"
 				mode="tags"
 				:maxTagCount="2"
-				:maxTagWidth="80"
+				:maxTagWidth="78"
 				multiple
 				clearable
 			>
