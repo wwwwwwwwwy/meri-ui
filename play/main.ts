@@ -8,7 +8,7 @@ import { createApp } from "vue";
 import App from "./app.vue";
 import meri from "../packages/components";
 import overlay from "../packages/components/overlay";
-import popover from "../packages/components/popover";
+import popover from "../packages/components/popoverConfirm";
 import "../packages/theme/index.less";
 import "meri-icon/lib/style.css"
 const app = createApp(App);

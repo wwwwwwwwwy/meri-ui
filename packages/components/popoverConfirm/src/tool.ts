@@ -1,4 +1,4 @@
-import { getViewArea, widthOrHeightOutOfRange } from "../../../components/utils/tools";
+import { getViewArea, widthOrHeightOutOfRange } from "../../utils/tools";
 import { PositionEnum, PositionType, PosiType } from "./type";
 const ViewArea = getViewArea();
 export const placementBottom = (

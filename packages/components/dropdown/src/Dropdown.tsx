@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-29 00:28:09
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
-import Popover from '../../popover1';
+import Popover from '../../popover';
 import { resolveWrappedSlot } from '../../utils/resolve-slot';
 import DropdownMenu from './DropdownMenu';
 import props, { OptionType } from './props';

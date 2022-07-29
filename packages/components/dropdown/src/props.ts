@@ -6,7 +6,7 @@
  */
 import { Placement } from '@floating-ui/dom';
 import { PropType } from 'vue';
-import { Alignment, TriggerType } from '../../popover1';
+import { Alignment, TriggerType } from '../../popover';
 export interface OptionType {
   label: String;
   key: String;
