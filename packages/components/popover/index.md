@@ -17,7 +17,7 @@ sidebarDepth: 2
 
 ### 主题
 
-通过设置 `effect` 来修改主题，默认值为 `light`，`DarkTransparent` 取消了小箭头的展示
+通过设置 `theme` 来修改主题，默认值为 `light`，`DarkTransparent` 取消了小箭头的展示
 
 <demo src="./test/theme.vue" langue="vue"  title="主题" desc="显示和隐藏的事件"></demo>
 
@@ -50,17 +50,18 @@ sidebarDepth: 2
 
 ### Popover Props
 
-| **名称**          | **类型** | **可选值**                                                   | **默认值** | **说明**                                                     |
-| ----------------- | -------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
-| content           | string   | -                                                            | -          | 弹出框的显示内容                                             |
-| is-open           | boolean  | true \| false                                                | `false`    | 手动控制弹出状态                                             |
-| trigger           | string   | click \| hover \| manually                                   | `hover `   | 弹框触发方式                                                 |
-| placement         | string   | 'top'   \| 'right'   \| 'bottom'   \| 'left'   \| 'top-start'   \| 'top-end'   \| 'right-start'   \| 'right-end'   \| 'bottom-start'   \| 'bottom-end'   \| 'left-start'   \| 'left-end' | `bottom`   | 控制弹框出现的方向                                           |
-| offset            | number   | -                                                            | `8`        | 指定相对触发元素的偏移距离                                   |
-| show-animation    | boolean  | true \| false                                                | `true `    | 是否显示动画                                                 |
-| mouse-enter-delay | number   | -                                                            | `150`      | 仅在 `trigger` 为 `hover` 的时候，设置鼠标移入后延时多久才显示 `Popover`，单位是 `ms` |
-| mouse-leave-delay | number   | -                                                            | `100`      | 仅在 `trigger` 为 `hover` 的时候，设置鼠标移出后延时多久才隐藏 `popover`，单位是 `ms` |
-| disabled          | string   | -                                                            | -          | `Popover` 是否可用                                           |
+| **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
+| ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
+| content           | string                    | -                                                            | -          | 弹出框的显示内容                                             |
+| is-open           | boolean                   | true \| false                                                | `false`    | 手动控制弹出状态                                             |
+| trigger           | string                    | click \| hover \| manually                                   | `hover `   | 弹框触发方式                                                 |
+| placement         | string                    | 'top'   \| 'right'   \| 'bottom'   \| 'left'   \| 'top-start'   \| 'top-end'   \| 'right-start'   \| 'right-end'   \| 'bottom-start'   \| 'bottom-end'   \| 'left-start'   \| 'left-end' | `bottom`   | 控制弹框出现的方向                                           |
+| offset            | number                    | -                                                            | `8`        | 指定相对触发元素的偏移距离                                   |
+| show-animation    | boolean                   | true \| false                                                | `true `    | 是否显示动画                                                 |
+| mouse-enter-delay | number                    | -                                                            | `150`      | 仅在 `trigger` 为 `hover` 的时候，设置鼠标移入后延时多久才显示 `Popover`，单位是 `ms` |
+| mouse-leave-delay | number                    | -                                                            | `100`      | 仅在 `trigger` 为 `hover` 的时候，设置鼠标移出后延时多久才隐藏 `popover`，单位是 `ms` |
+| disabled          | string                    | -                                                            | -          | `Popover` 是否可用                                           |
+| popover-class     | string \| array \| object | -                                                            | -          | 为 `Popover` 添加自定义类名                                  |
 
 ### Popover 插槽
 
