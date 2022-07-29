@@ -8,6 +8,7 @@
 import { defineComponent, h, ref, PropType, StyleValue } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
+import { IconMeriActionDone, IconMeriActionMinus } from 'meri-icon'
 
 const CheckboxProps = {
     // 禁用
@@ -56,25 +57,29 @@ const Checkbox = defineComponent({
                 class: classNames,
                 style
             };
-            
+
             if (props.disabled) classNames.push('disabled');
 
             // 添加checkbox 的状态和类型
             const checkboxClass = ['checkbox', props.modelValue];
 
+            let icon = null;
+            let size = props.size - 6;
             if (props.modelValue === State.uncheck) {
                 checkboxClass.push('border-gray')
                 checkboxClass.push('bg-white')
             } else if (props.modelValue === State.checked) {
+                icon = <IconMeriActionDone size={size}></IconMeriActionDone>
                 checkboxClass.push('bg-blue')
             } else if (props.modelValue === State.notNull) {
+                icon = <IconMeriActionMinus size={size}></IconMeriActionMinus>
                 checkboxClass.push('bg-blue')
             }
 
             return (
                 <div {...CheckboxProps}>
                     <span class={checkboxClass}>
-
+                        {icon}
                     </span>
                     {slots.default?.()}
                 </div>

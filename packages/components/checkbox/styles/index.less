@@ -3,8 +3,8 @@
 // 素有按钮的标签
 .m-checkbox {
   display: inline-flex;
-  vertical-align: center;
-  line-height: 1.2em;
+  justify-content: flex-start;
+  align-items: center;
   font-size: var(--size);
   cursor: pointer;
   color: var(--gray-900);
@@ -13,85 +13,59 @@
   .bg-blue {
     background-color: var(--blue-500);
 
-    .g-hover({
-      background-color:var(--blue-400);
-    });
+    .g-hover( {
+        background-color:var(--blue-400);
+      }
+    );
 
-    .g-active({
-      background-color: var(--blue-600);
-    });
+    .g-active( {
+        background-color: var(--blue-600);
+      }
+    );
 
-    .g-disabled({
-      background: var(--gray-400);
-    })
+    .g-disabled( {
+        background: var(--gray-400);
+      }
+    )
   }
 
   .border-gray {
     border-color: var(--gray-500);
 
     .g-hover({
-      border-color: var(--blue-500);
-    });
+        border-color: var(--blue-500);
+        box-shadow: var(--medium-shadow);
+      }
+    );
 
     .g-disabled({
-      background-color: var(--gray-50);
-    });
+        background-color: var(--gray-50);
+        box-shadow:none;
+      }
+    );
 
     .g-active({
-      border-color:var(--blue-500);
-    });
+        border-color:var(--blue-500);
+      }
+    );
+
     .g-disabled-border();
     border-width: 1px;
     border-style: solid;
   }
 
   .checkbox {
-    display: inline-block;
+    display: inline-flex;
     box-sizing: border-box;
     height: var(--size);
     width: var(--size);
     border-radius: var(--big-radius);
     margin-right: 8px;
+    justify-content: center;
+    align-items: center;
 
-    // 绑定不同按钮的颜色
-
-    &.checked {
-      display: inline-block;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-
-      &:after {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        border-right: 2px solid var(--gray-0);
-        border-bottom: 2px solid var(--gray-0);
-        // background: var(--gray-0);
-        width: calc(var(--size) / 4);
-        height: calc(var(--size) / 2);
-        transform-origin: center;
-        transform: translate(calc(-50%), -50%) rotate(45deg);
-        content: " ";
-        box-sizing: border-box;
-      }
-    }
-
-    &.notNull {
-      display: inline-block;
-      position: relative;
-
-      &:after {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        background-color: var(--gray-0);
-        width: calc(var(--size) / 2);
-        height: 2px;
-        transform: translate(-50%, -50%);
-        content: " ";
-        box-sizing: border-box;
-      }
+    .fill_color {
+      fill: var(--gray-0);
     }
   }
 

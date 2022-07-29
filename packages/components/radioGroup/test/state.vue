@@ -6,29 +6,29 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
-import { Item } from '../../utils/types'
+import { defineComponent, ref } from "vue";
+import { Item } from "../../utils/types";
 
 export default defineComponent({
-  setup() {    
+  setup() {
     const items = ref<Item[]>([
       {
-        id: '1',
-        label: '苹果',
+        id: "1",
+        label: "苹果",
         disabled: false,
-        checked: 'uncheck'
+        checked: "uncheck",
       },
       {
-        id: '1',
-        label: '香蕉',
+        id: "1",
+        label: "香蕉",
         disabled: false,
-        checked: 'uncheck'
-      }
-    ])
+        checked: "uncheck",
+      },
+    ]);
 
-    const radio = ref('111111')
+    const radio = ref("111111");
 
-    return { items, radio }
-  }
-})
+    return { items, radio };
+  },
+});
 </script>

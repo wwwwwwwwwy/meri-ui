@@ -26,6 +26,9 @@ packagesDocs.forEach(docs => {
     // 设置文档slideBar
     if (fs.existsSync(docPath)) {
         const { index, text } = matter.read(docPath).data;
+        console.log(packagesSidebar[index]);
+        console.log(index);
+        console.log(docPath);
         packagesSidebar[index].children.push({
             text,
             link: `/packages/components/${docs}/`
