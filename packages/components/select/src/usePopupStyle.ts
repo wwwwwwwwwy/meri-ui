@@ -21,9 +21,9 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 
 	const rect = reactive(useElementBounding(target, { reset: false, immediate: true }))
 
-	// onUpdated(() => {
-	// 	rect.update()
-	// })
+	onUpdated(() => {
+		rect.update()
+	})
 
 	const windowsize = reactive(useWindowSize())
 
