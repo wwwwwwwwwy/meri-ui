@@ -38,7 +38,7 @@
           <template #content>right</template>
           <m-button>right</m-button>
         </m-popover>
-        <m-popover content="我是提示文字" placement="right-end" trigger="click">
+        <m-popover content="我是提示文字" placement="right-end">
           <template #content>right-end<br />right-end</template>
           <m-button>right-end</m-button>
         </m-popover>

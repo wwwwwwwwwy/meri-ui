@@ -17,7 +17,7 @@ sidebarDepth: 2
 
 ### 主题
 
-通过设置 `effect` 来修改主题，默认值为 `light`
+通过设置 `effect` 来修改主题，默认值为 `light`，`DarkTransparent` 取消了小箭头的展示
 
 <demo src="./test/theme.vue" langue="vue"  title="主题" desc="显示和隐藏的事件"></demo>
 
