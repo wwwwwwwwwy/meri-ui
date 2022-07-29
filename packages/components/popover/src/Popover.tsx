@@ -11,7 +11,7 @@ export default defineComponent({
   props: popoverProps,
   emits: ['show', 'hide'],
   setup(props: PopoverProps, { slots, attrs, emit, expose }) {
-    const { content, align, offset, showAnimation } = toRefs(props);
+    const { content, offset, showAnimation } = toRefs(props);
     // 定义
     const origin = ref<HTMLElement>();
     const popoverRef = ref<HTMLElement>();
@@ -22,7 +22,7 @@ export default defineComponent({
       origin
     );
 
-    const { overlayStyles } = usePopover(props, visible, placement, origin, popoverRef);
+    const { overlayStyles, popoverClass } = usePopover(props, visible, placement, origin, popoverRef);
     expose({ manuallyHide, popoverRef });
     // 将ortgin放到PopperTrigger组件进行赋值
     provide(POPPER_TRIGGER_TOKEN, origin);
@@ -47,9 +47,8 @@ export default defineComponent({
               ref={popoverRef}
               origin={origin.value}
               placement={placement.value}
-              align={align.value}
               offset={offset.value}
-              class={['m-popover', ' m-popover__content',props.popoverClass]}
+              class={popoverClass}
               is-arrow-center={false}
               style={overlayStyles.value}
               showArrow={props.showArrow}
