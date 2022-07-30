@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-07-30 21:34:21
- * @LastEditTime: 2022-07-30 23:39:54
+ * @LastEditTime: 2022-07-31 00:36:34
  * @LastEditors: Devin
  * @Reference:
  */
@@ -21,15 +21,19 @@ export default defineComponent({
 		const contentVNode: () => VNode = () => {
 			return (
 				<div class={['m-popconfirm']}>
-					<div class={['m-popconfirm__main', status.value == 'default' ? '' : 'm-popconfirm__type']}>
+					<div class={['m-popconfirm__main']}>
 						{slots.main?.({ status: status.value, content: content.value }) || (
 							<>
-								{status.value == 'default' ? null : status.value == 'primary' ? (
-									<IconMeriComponentDialogWarning size={24} />
-								) : (
-									<IconMeriComponentDialogDelete size={24} />
+								{status.value == 'default' ? null : (
+									<div class="m-popconfirm__icon">
+										{status.value == 'primary' ? (
+											<IconMeriComponentDialogWarning size={24} />
+										) : (
+											<IconMeriComponentDialogDelete size={24} />
+										)}
+									</div>
 								)}
-								{content.value}
+								<div class="m-popconfirm__text">{content.value}</div>
 							</>
 						)}
 					</div>
