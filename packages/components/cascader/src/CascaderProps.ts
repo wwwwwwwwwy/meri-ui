@@ -52,6 +52,16 @@ const CascaderProps = {
     multiple: {
         type: Boolean,
         default: true,
+    },
+    // 多选时，最多显示几个tab
+    maxTagCount: {
+        type: Number,
+        default: 1
+    },
+    // 禁用
+    disabled: {
+        type: Boolean,
+        default: false
     }
 }
 
