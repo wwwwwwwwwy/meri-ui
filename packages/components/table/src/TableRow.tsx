@@ -1,18 +1,21 @@
 import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
-import { row, checkbox } from "./TableProps"
+import { row, checkbox, fixed, checkChange } from "./TableProps"
 import TableRowCell from "./TableRowCell"
+import CheckBox from "../../checkbox/index";
+import { initFixedValue } from './utils';
 
 
 const TableRow = defineComponent({
     name: "TableRow",
     props: {
         row,
-        checkbox
+        checkbox,
+        fixed,
+        checkChange
     },
-    emits: [],
+    emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
 
-        console.log(props)
 
         return () => {
 
@@ -23,15 +26,17 @@ const TableRow = defineComponent({
                     <div class="m-table-rows-group-row">
                         {/* 复选信息 */}
                         {
-                            props.checkbox ? (<div class="m-table-rows-group-row-setting">复选</div>) : null
+                            props.checkbox ? (<div class="m-table-rows-group-row-setting">
+                                <CheckBox onChange={() => props.checkChange && props.checkChange(props.row)} modelValue={props.row.checked}></CheckBox>
+                            </div>) : null
                         }
                         {/* 行中列信息 */}
                         {
-                            props.row.cells.map(cell => <TableRowCell cell={cell}></TableRowCell>)
+                            props.row.cells.filter(item => initFixedValue(item.fixed) === initFixedValue(props.fixed)).map(cell => <TableRowCell cell={cell}></TableRowCell>)
                         }
                     </div>
                     {
-                        Array.isArray(props.row.children) ? props.row.children.map(row => <TableRow checkbox={props.checkbox} row={row}></TableRow>):null
+                        Array.isArray(props.row.children) ? props.row.children.map(row => <TableRow {...props} row={row}></TableRow>) : null
                     }
                 </div>
             )

@@ -5,12 +5,12 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<m-table :checkbox="true" :setting="false" :columns="list" :dataSource="data"></m-table>
+	<m-table :checkbox="true" :columns="list" v-model:defaultCheckeds="checkeds" :dataSource="data"></m-table>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
+import { defineComponent, reactive, ref } from 'vue'
 import _ from 'lodash'
 import { MTable } from '../packages/components'
 export default defineComponent({
@@ -19,8 +19,9 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(10).map(index => {
+			_.range(1).map(index => {
 				return {
+					id: `id-${index}`,
 					0: `0-${index}`,
 					1: `1-${index}`,
 					2: `2-${index}`,
@@ -40,7 +41,8 @@ export default defineComponent({
 					17: `17-${index}`,
 					18: `18-${index}`,
 					19: `19-${index}`,
-					children: _.range(4).map(i => ({
+					children: _.range(2).map(i => ({
+						id: `id-1-${i}`,
 						0: `a0-${i}`,
 						1: `a1-${i}`,
 						2: `a2-${i}`,
@@ -70,11 +72,12 @@ export default defineComponent({
 				id: 0,
 				dataIndex: '0',
 				title: 0,
-				fixed: true
+				fixed: true,
+				minWidth:'50px'
 			},
 			{
 				id: 1,
-				title: 1,
+				title: 111,
 				dataIndex: '1',
 				align: 'right',
 				children: [
@@ -85,45 +88,67 @@ export default defineComponent({
 						children: [
 							{
 								id: 1,
-								title: 111,
-								dataIndex: '3'
+								title: 1,
+								dataIndex: '1'
 							},
 							{
 								id: 1,
-								dataIndex: '4',
-								title: 112
+								dataIndex: '2',
+								title: 2
 							}
 						]
 					},
 					{
 						id: 1,
-						dataIndex: '5',
-						title: 12
+						dataIndex: '3',
+						title: 3
 					}
 				]
 			},
 			{
 				id: 1,
-				dataIndex: '6',
-				title: 2
+				dataIndex: '4',
+				title: 4
 			},
 			{
 				id: 1,
-				dataIndex: '7',
-				title: 3,
+				dataIndex: '55',
+				title: 56,
 				fixed: 'right',
 				children: [
 					{
 						id: 1,
-						dataIndex: '8',
-						title: 331
+						dataIndex: '5',
+						fixed: 'right',
+						title: 5
 					},
 					{
 						id: 1,
-						dataIndex: '9',
-						title: 332
+						dataIndex: '6',
+						fixed: 'right',
+						title: 6
 					}
 				]
+			},
+			{
+				id: 1,
+				dataIndex: '7',
+				title: 7
+			},
+			{
+				id: 1,
+				dataIndex: '8',
+				title: 8
+			},
+			{
+				id: 1,
+				dataIndex: '9',
+				title: 9
+			},
+			{
+				id: 1,
+				dataIndex: '10',
+				title: 10
 			},
 			{
 				id: 1,
@@ -149,30 +174,12 @@ export default defineComponent({
 				id: 1,
 				dataIndex: '15',
 				title: 15
-			},
-			{
-				id: 1,
-				dataIndex: '16',
-				title: 16
-			},
-			{
-				id: 1,
-				dataIndex: '17',
-				title: 17
-			},
-			{
-				id: 1,
-				dataIndex: '18',
-				title: 18
-			},
-			{
-				id: 1,
-				dataIndex: '19',
-				title: 19
 			}
 		])
 
-		return { list, data }
+		const checkeds = ref([])
+
+		return { list, data, checkeds }
 	}
 })
 </script>

@@ -1,23 +1,25 @@
-import { defineComponent, h, ref, PropType, computed } from 'vue';
-import { columns, setting, checkbox, Column } from "./TableProps"
+import { defineComponent, h, computed } from 'vue';
+import { columns, setting, checkbox, checkboxStateValue } from "./TableProps"
 import TableHeaderColumn from "./TableHeaderColumn";
+import CheckBox from "../../checkbox/index";
+import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
+
 
 
 const TableHeader = defineComponent({
     name: "TableHeader",
     props: {
+        // 当前表头
         columns,
+        // 是否允许设置
         setting,
+        // 是否允许勾选
         checkbox,
+        // 当前的勾选状态
+        checkboxStateValue
     },
-    emits: [],
+    emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
-
-        const headerCenter = computed(() => {
-            return props.columns.filter(item => !item.fixed);
-        })
-
-
 
         return () => {
 
@@ -26,7 +28,7 @@ const TableHeader = defineComponent({
                 <div class='m-table-viewport-container-group' {...attrs}>
                     {
                         props.checkbox ? (<div class="m-table-viewport-container-setting">
-                            复选
+                            <CheckBox onClick={e => emit('CheckChange', e)} modelValue={props.checkboxStateValue}></CheckBox>
                         </div>) : null
                     }
                     {

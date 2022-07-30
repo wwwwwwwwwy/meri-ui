@@ -1,8 +1,18 @@
 import { PropType } from 'vue'
 import { Size } from '../../utils/types';
+import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 
 // 横向方向
 export type Align = 'left' | 'right' | 'center';
+
+// 冻结的方向
+export type Fixed = boolean | 'left' | 'center' | 'right';
+
+// 冻结的方向
+export const fixed = {
+    type: [String, Boolean] as PropType<Fixed>,
+    default: false
+}
 
 // 矩形样式
 export type Rect = {
@@ -11,11 +21,13 @@ export type Rect = {
     // 超过宽度将自动省略。设置为 true 时，showTitle 默认为 true
     ellipsis?: boolean;
     // 列宽度
-    width?: string | number;
+    width?: number;
     // 拖动列最小宽度，会受到表格自动调整分配宽度影响
     minWidth?: number;
     // 拖动列最大宽度，会受到表格自动调整分配宽度影响
     maxWidth?: number;
+    // 按百分比进行划分
+    flex?: number;
 }
 
 // 列
@@ -29,7 +41,7 @@ export type Column = {
     // 默认排序顺序
     defaultSortOrder?: 'ascend' | 'descend';
     // 列是否固定，可选 true(等效于 left) 'left' 'right'
-    fixed?: boolean | string;
+    fixed?: Fixed;
     // Vue 需要的 key，如果已经设置了唯一的 dataIndex，可以忽略这个属性
     key?: string;
     // 是否可拖动调整宽度，此时 width 必须是 number 类型, 仅支持叶子结点
@@ -54,6 +66,7 @@ export const checkbox = {
     default: false
 }
 
+// 表头集合
 export const columns = {
     type: Array as PropType<Column[]>,
     default: []
@@ -61,14 +74,22 @@ export const columns = {
 
 // 默认传入的数据源
 export const dataSource = {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<(any & { id: string })[]>,
     default: []
+}
+
+// 默认选中的行
+export const defaultCheckeds = {
+    tpye: Array as PropType<string[]>,
+    default: [] as string[]
 }
 
 // 每个单元格
 export type Cell = {
     // 文字信息
     text: string,
+    // 固定的列
+    fixed?: Fixed,
 } & Rect;
 
 // 单元格
@@ -78,12 +99,16 @@ export const cell = {
 
 // 每一行
 export type Row = {
+    // 当前行Id
+    id: string,
     // 当前行的单元行集合
     cells: Cell[],
     // 子行
     children: Row[],
     // 当前行信息
-    obj: any
+    obj: any,
+    // 是否已经被选中
+    checked: CheckboxState,
 }
 
 // 默认一个分组的数据
@@ -98,10 +123,29 @@ export const size = {
     default: Size.medium
 }
 
+// 复选框状态
+export const checkboxStateValue = {
+    type: String as PropType<CheckboxState>,
+    default: CheckboxState.uncheck
+}
+
+// 复选框状态改变
+export const checkChange = {
+    type: Function as PropType<(row: Row) => void>,
+}
+
+// 表格最小的列宽(像素)
+export const colunmMinWidth = {
+    type: Number as PropType<number>,
+    default: 98
+}
+
 export default {
     checkbox,
     setting,
     columns,
     dataSource,
-    size
+    size,
+    defaultCheckeds,
+    colunmMinWidth
 }

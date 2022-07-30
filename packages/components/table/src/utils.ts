@@ -1,7 +1,8 @@
 import { CSSProperties } from "vue";
 import { get } from "lodash"
-import { Column, Rect, Row } from "./TableProps";
+import { Column, Fixed, Rect, Row } from "./TableProps";
 import { Size } from '../../utils/types';
+import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 
 // 默认文字朝向
 export const DefaultAlign = "left";
@@ -13,18 +14,19 @@ export const DefaultAlign = "left";
  */
 export const GetStyleOfRect = (rect: Rect) => {
     // 获取矩形配置
-    const { width, minWidth, maxWidth, align, ellipsis } = rect;
+    const { width, minWidth, maxWidth, align, ellipsis, flex } = rect;
 
     const style: CSSProperties = {
         textAlign: align || DefaultAlign,
-        width,
-        minWidth,
-        maxWidth
+        width: width ? `${width}px` : void 0,
+        minWidth: minWidth ? `${minWidth}px` : void 0,
+        maxWidth: maxWidth ? `${maxWidth}px` : void 0,
+        flex
     };
 
     // 如果文字需要超出...
     if (ellipsis) {
-        style.whiteSpace = "normal";
+        style.whiteSpace = "nowrap";
         style.overflow = "hidden";
         style.textOverflow = "ellipsis";
     }
@@ -32,29 +34,41 @@ export const GetStyleOfRect = (rect: Rect) => {
     return style;
 }
 
-
-
-
 /**
- * 将每行数据转换成为符合表格的行数据
- * @param columns 当前表头
- * @param data 当前数据
+ * 将树形表头扁平处理
+ * @param columns 树形表头
  */
-export const DataSrouceItem2Row = (columns: Column[], data: any) => {
-    let row: Row = {
-        // 当前行的单元格
-        cells: [],
-        // 当前的子行
-        children: [],
-        // 当前对象信息
-        obj: null
-    }
-
+export const ColumnsTree2List = (columns: Column[]) => {
     // 获取最低级的列信息
     const cols: Column[] = [];
 
-    // 递归获取最末级的列信息
+    // 递归获取信息
     function deep(item: Column) {
+
+        cols.push(item);
+
+        if (Array.isArray(item.children) && item.children.length) {
+            item.children.forEach(deep);
+        }
+    };
+
+    columns.forEach(deep);
+
+    return cols;
+}
+
+/**
+ * 递归获取最末级的树形表头
+ * @param columns 树形表头
+ * @returns 
+ */
+export const GetLastLevelColumns = (columns: Column[]) => {
+    // 获取最低级的列信息
+    const cols: Column[] = [];
+
+    // 递归获取最末级节点
+    function deep(item: Column) {
+
         if (Array.isArray(item.children) && item.children.length) {
             item.children.forEach(deep);
         } else {
@@ -64,6 +78,20 @@ export const DataSrouceItem2Row = (columns: Column[], data: any) => {
 
     columns.forEach(deep);
 
+    return cols;
+}
+
+/**
+ * 将每行数据转换成为符合表格的行数据
+ * @param columns 当前表头
+ * @param data 当前数据
+ * @param checkeds 已经选中的列
+ */
+export const DataSrouceItem2Row = (columns: Column[], data: any, checkeds: string[] = []) => {
+
+    // 获取最低级的列信息
+    const cols = GetLastLevelColumns(columns);
+
     /**
      * 递归获取所有的行信息 
      * @param cols 列信息
@@ -72,13 +100,21 @@ export const DataSrouceItem2Row = (columns: Column[], data: any) => {
     function deepRow(cols: Column[], data: any) {
         // 创建单行的对象
         let row: Row = {
+            // 当前行ID
+            id: "",
             // 当前行的单元格
             cells: [],
             // 当前的子行
             children: [],
             // 当前对象信息
-            obj: null
+            obj: null,
+            // 当前行是否已经被选中
+            checked: checkeds.includes(data.id) ? CheckboxState.checked : CheckboxState.uncheck
         }
+
+        // 保存对应得行的ID
+        row.id = data.id;
+
         // 循环表头的列获取每行的列信息
         for (const item of cols) {
 
@@ -86,6 +122,7 @@ export const DataSrouceItem2Row = (columns: Column[], data: any) => {
 
             const cell = {
                 text: get(data, key),
+                // 绑定列中的信息
                 ...item
             }
 
@@ -107,7 +144,6 @@ export const DataSrouceItem2Row = (columns: Column[], data: any) => {
 
     return deepRow(cols, data);
 }
-
 /**
  * 通过Size 获取vars 变量
  * @param size 
@@ -144,5 +180,19 @@ export const CreateGetTextWidth = (fontSize = 12, fontWeight = 'normal', fontFam
         if (!context) return 0;
         const metrics = context!.measureText(text);
         return metrics.width;
+    }
+}
+
+/**
+ * 初始化锁定列的值
+ * @param value 锁定列的值
+ */
+export const initFixedValue = (value?: Fixed) => {
+    if (value === true || value === "left") {
+        return "left"
+    } else if (value === "right") {
+        return "right"
+    } else {
+        return "center";
     }
 }

@@ -13,6 +13,8 @@ const TableRow = defineComponent({
 
         return () => {
             const style = GetStyleOfRect(props.cell!);
+
+            console.log(style);
             return (
                 // 单元格
                 <div class="m-table-rows-group-row-column">

@@ -11,7 +11,14 @@
 	<span>w</span>
 	<span>W</span>
 	<span>我</span>
-	<m-table :checkbox="true" :setting="false" :columns="list" :dataSource="data"></m-table>
+	<m-table
+		:checkbox="true"
+		:setting="false"
+		:columns="list"
+		v-model:defaultCheckeds="defaultCheckeds"
+		:dataSource="data"
+	></m-table>
+	<div>当前选中的IDS: {{ defaultCheckeds.join('/') }}</div>
 </template>
 
 <script lang="ts">
@@ -26,6 +33,7 @@ export default defineComponent({
 		const data = ref(
 			_.range(30).map(index => {
 				return {
+					id: `id-${index}`,
 					0: `0-${index}`,
 					1: `1-${index}`,
 					2: `2-${index}`,
@@ -50,6 +58,8 @@ export default defineComponent({
 			})
 		)
 
+		const defaultCheckeds = ref(_.range(30).map(index => `id-${index}`))
+
 		const list = ref(
 			_.range(20).map(index => ({
 				id: index,
@@ -59,7 +69,7 @@ export default defineComponent({
 			}))
 		)
 
-		return { list, data }
+		return { list, data, defaultCheckeds }
 	}
 })
 </script>

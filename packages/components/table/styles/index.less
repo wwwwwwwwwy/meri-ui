@@ -4,7 +4,7 @@
     position: relative;
     display: flex;
     flex-flow: column nowrap;
-    width: 800px;
+    width: 90vw;
     height: 600px;
     justify-content: flex-start;
     align-items: stretch;
@@ -20,13 +20,21 @@
     }
 
     // 锁定右边
-    &-fix-rigth {
+    &-fix-right {
         position: sticky;
         right: 0;
         z-index: 100;
     }
 
     // 中间
+    &-fix-center {
+        position: relative;
+        // flex: 1 1 auto;
+        min-height: 100%;
+        // 暂时做的超宽
+        // width: 2000px;
+    }
+
     &-center {
         position: relative;
         // flex: 1 1 auto;
@@ -66,7 +74,7 @@
                 // 列 （列中可包含列分组）
                 &-column {
                     display: flex;
-                    min-width: 100px;
+                    // min-width: 98px;
                     flex-flow: column;
                     justify-content: flex-start;
                     align-items: stretch;
@@ -82,15 +90,19 @@
                         border: .5px solid var(--gray-300);
 
                         // 暂时设定
-                        min-width: 80px;
+                        min-width: 98px;
 
                         // 格中的文字
                         &-title {
                             display: inline-block;
                             text-align: center;
                             width: 100%;
+                            // height: 100%;
                             color: var(--gray-600);
                             font-size: var(--font-sm);
+                            // overflow: hidden;
+                            // text-overflow: ellipsis;
+                            // white-space: nowrap;
                         }
 
                         // 最后一级的列把高度铺满
@@ -144,7 +156,6 @@
                 justify-content: center;
                 align-items: center;
                 text-align: center;
-                width: 100%;
                 color: var(--gray-600);
                 border: .5px solid var(--gray-200);
                 height: var(--line-height);
@@ -153,15 +164,17 @@
 
             &-column {
                 min-height: var(--line-height);
-                min-width: 100px;
-                border: .5px solid var(--gray-200);
+                min-width: 98px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
 
                 &-cell {
                     display: inline-block;
+                    border: .5px solid var(--gray-200);
                     text-align: left;
+                    height: var(--line-height);
+                    line-height: var(--line-height);
                     width: 100%;
                     color: var(--gray-900);
                 }

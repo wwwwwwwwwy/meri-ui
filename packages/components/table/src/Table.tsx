@@ -1,87 +1,161 @@
 import { defineComponent, h, ref, PropType, computed } from 'vue';
-import tableProps, { Column } from "./TableProps"
+import tableProps, { Column, Fixed, Row } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { DataSrouceItem2Row, GetStyleVarsBySize } from './utils';
-
+import { DataSrouceItem2Row, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue } from './utils';
+import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
+import { intersection } from "lodash";
+import { useElementSize } from '@vueuse/core';
 
 
 const Table = defineComponent({
     name: "Table",
     props: tableProps,
-    emits: [],
+    emits: ["update:defaultCheckeds"],
     setup(props, { slots, attrs, emit }) {
 
+        // 表格容器
+        const refTable = ref<HTMLDivElement>();
         // 头部容器
         const ref_header = ref<HTMLDivElement>();
         // 内容容器
         const ref_body = ref<HTMLDivElement>();
 
+        const tableSize = useElementSize(refTable)
+
         // 获取公用的变量
         const cssVars = GetStyleVarsBySize(props.size);
 
-        // 头部需要的信息
-        const headers = computed(() => {
-            const left = [];
-            const right = [];
-            const center = [];
-
-            for (const item of props.columns) {
-
-                if (item.fixed === "left" || item.fixed === true) {
-                    left.push(item);
-                } else if (item.fixed === "right") {
-                    right.push(item);
-                } else {
-                    center.push(item);
-                }
-            }
-
-            return {
-                left,
-                right,
-                center
-            }
+        // 获取最末级的表头 (计算宽度需要从子集进行)
+        const lastLevelColumns = computed(() => {
+            return GetLastLevelColumns(props.columns);
         })
 
-        // 表格体需要的信息
+        // 计算最小单元格的宽度
+        const columnWidth = computed(() => {
+            let totalFlexNumber = 0;
+            let totalWidthNumber = 0;
+            lastLevelColumns.value.forEach(item => {
+                if (item.width) {
+                    totalWidthNumber += item.width || 0;
+                } else {
+                    totalFlexNumber += item.flex || 1;
+                }
+            })
 
-        const bodys = computed(() => {
-            const left = [];
-            const right = [];
-            const center = [];
+            // 用表格的总长度减去 固定的宽度 算出每个相对单元格的宽度
+            return Math.max((tableSize.width.value - totalWidthNumber) / totalFlexNumber, props.colunmMinWidth);
+        })
+
+        // 计算补全表头的宽度信息
+        const columns = computed(() => {
+
+            const deep = (column: Column) => {
+                debugger;
+                // 对原有数据进行结构避免修改传入的数据
+                const col = { ...column };
+                // 如果有子集先对子级进行计算
+                if (Array.isArray(column.children) && column.children.length) {
+                    // 先对子级进行计算
+                    col.children = column.children.map(deep);
+                    // 子集计算完成之后根据子集获取数据
+                    col.width = col.children.reduce((total, item) => total + item.width!, 0)
+
+                } else {
+                    // 如果最末级的宽度不存在则通过flex 进行计算
+                    if (!col.width) {
+                        col.width = (col.flex || 1) * columnWidth.value;
+                    }
+                }
+
+                return col;
+            }
+
+            return props.columns.map(deep);
+        })
+
+        // 表格主体需要的信息
+        const groups = computed(() => {
+
+            const groups: Row[] = [];
 
             for (const item of props.dataSource) {
 
-                const {
-                    left: headerLeft,
-                    right: headerRight,
-                    center: headerCenter
-                } = headers.value;
-
-                if (headerLeft) {
-                    left.push(DataSrouceItem2Row(headerLeft, item))
-                }
-                if (headerRight) {
-                    right.push(DataSrouceItem2Row(headerRight, item))
-                }
-                if (headerCenter) {
-                    center.push(DataSrouceItem2Row(headerCenter, item))
-                }
+                groups.push(DataSrouceItem2Row(columns.value, item, props.defaultCheckeds));
             }
 
-            return {
-                left,
-                right,
-                center
+            return groups;
+        })
+
+        // 表格按照固定列进行切分
+        const segmentations = computed(() => {
+            // 保存切分的部分
+            const segmentations: Fixed[] = [];
+            const s = new Set(columns.value.map(item => initFixedValue(item.fixed)));
+            if (s.has("left")) segmentations.push('left');
+            if (s.has("center")) segmentations.push('center');
+            if (s.has("right")) segmentations.push('right');
+
+            return segmentations;
+        })
+
+        // 将树形数据扁平化
+        const rows = computed(() => {
+            // 所有行
+            const rows: Row[] = [];
+
+            const deep = (row: Row) => {
+                rows.push(row);
+                if (Array.isArray(row.children) && row.children.length) {
+                    row.children.forEach(deep);
+                }
+            }
+            groups.value.forEach(deep);
+
+            return rows;
+        })
+
+        // 计算当前表头是否为选中状态
+        const headerCheckState = computed(() => {
+
+            // 获取当前选中ID和传入ID 的交集
+            const arr = intersection(props.defaultCheckeds, rows.value.map(item => item.id));
+            //  交集与传入数组相同则判断为全选
+            if (arr.length === rows.value.length) {
+                return CheckboxState.checked;
+            } else if (arr.length) {
+                // 有交集则判断为部分选中
+                return CheckboxState.notNull;
+            } else {
+                return CheckboxState.uncheck;
             }
         })
 
-        console.log(headers);
+        // 表头复选框改变
+        const headerCheckChange = (e: CheckboxState) => {
 
-        console.log(bodys);
+            // 全部选中
+            if (e === CheckboxState.checked) {
+                // 全选
+                emit('update:defaultCheckeds', rows.value.map(item => item.id));
+            } else {
+                // 全部取消
+                emit('update:defaultCheckeds', []);
+            }
+        }
+
+        // 表格体复选框改变
+        const bodyCheckChange = (row: Row) => {
+            const index = props.defaultCheckeds.indexOf(row.id);
+            index == -1 ? props.defaultCheckeds.push(row.id) : props.defaultCheckeds.splice(index, 1);
+            // 更改父级
+            emit('update:defaultCheckeds', props.defaultCheckeds);
+        }
 
         return () => {
+            // console.log(tableSize.width.value)
+            // console.log(columnWidth.value)
+            console.log(columns.value)
 
             const scrollX = (e: Event) => {
 
@@ -97,27 +171,21 @@ const Table = defineComponent({
             }
 
             return (
-                <div class='m-table' style={cssVars} >
+                <div class='m-table' style={cssVars} ref={refTable}>
                     {/* 表头 */}
                     <div class='m-table-header'>
                         {/* 表头窗口 */}
                         <div class='m-table-viewport hiddenXScrollBar' ref={ref_header} onScroll={scrollX}>
                             {/* 整体宽度 */}
                             <div class="m-table-viewport-container">
-                                {/* 锁定左边 */}
-                                <div class="m-table-fix-left">
-                                    <TableHeader checkbox={props.checkbox} columns={headers.value.left}></TableHeader>
-                                </div>
-
-                                {/* 中间内容 */}
-                                <div class="m-table-center">
-                                    <TableHeader columns={headers.value.center}></TableHeader>
-                                </div>
-
-                                {/* 锁定右边 */}
-                                <div class="m-table-fix-rigth">
-                                    <TableHeader setting={props.setting} columns={headers.value.right}></TableHeader>
-                                </div>
+                                {/* 循环切割的部分 */}
+                                {
+                                    segmentations.value.map((float, index, content) => (
+                                        <div class={`m-table-fix-${float}`}>
+                                            <TableHeader onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={columns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
+                                        </div>
+                                    ))
+                                }
                             </div>
 
                         </div>
@@ -127,25 +195,16 @@ const Table = defineComponent({
                     <div class="m-table-body" >
                         <div class='m-table-viewport' ref={ref_body} onScroll={scrollX}>
                             <div class="m-table-viewport-container">
-                                {/* 锁定左边 */}
-                                <div class="m-table-fix-left">
-                                    {
-                                        bodys.value.left.map(item => <TableRow checkbox={props.checkbox} row={item}></TableRow>)
-                                    }
-                                </div>
-                                {/* 中间内容 */}
-                                <div class="m-table-center">
-                                    {
-                                        bodys.value.center.map(item => <TableRow row={item}></TableRow>)
-                                    }
-                                </div>
-
-                                {/* 锁定右边 */}
-                                <div class="m-table-fix-rigth">
-                                    {
-                                        bodys.value.right.map(item => <TableRow row={item}></TableRow>)
-                                    }
-                                </div>
+                                {/* 循环切割的部分 */}
+                                {
+                                    segmentations.value.map((float, index) => (
+                                        <div class={`m-table-fix-${float}`}>
+                                            {
+                                                groups.value.map(item => <TableRow fixed={float} checkbox={props.checkbox && !index} checkChange={bodyCheckChange} row={item}></TableRow>)
+                                            }
+                                        </div>
+                                    ))
+                                }
                             </div>
                         </div>
                     </div>
