@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-29 09:21:27
+ * @LastEditors: Hugh 755687004@qq.com
+ * @LastEditTime: 2022-07-30 14:26:38
  */
 export * from './avatar'
 export * from './button'
@@ -32,7 +32,7 @@ export * from './inputNumber'
 
 export * from './Steps'
 // export * from './tips'
-export * from './popoverConfirm'
+// export * from './popoverConfirm'
 export * from './breadcrumb'
 export * from './notification'
 export * from './loading'
