@@ -4,9 +4,9 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
-import {Size} from '../../utils/types';
-import {templateRef, useCurrentElement} from "@vueuse/core";
+import { defineComponent, h, PropType, ref, watch, nextTick, } from 'vue';
+import { Size } from '../../utils/types';
+import { useCurrentElement } from "@vueuse/core";
 
 export const tabsProps = {
     // 类型
@@ -18,6 +18,10 @@ export const tabsProps = {
     size: {
         default: "medium",
         type: String as PropType<Size>,
+    },
+    //宽度
+    itemWidth: {
+        type: String as PropType<string>,
     },
     // 选中的值
     modelValue: {
@@ -40,12 +44,12 @@ const Tabs = defineComponent({
     props: tabsProps,
     emits: ["update:modelValue", "change"],
 
-    setup(props, {slots, attrs, emit}) {
+    setup(props, { slots, attrs, emit }) {
 
         // 当前组件
         const el = useCurrentElement();
 
-        const barStyle = ref({left: "0", width: "0"});
+        const barStyle = ref({ left: "0", width: "0" });
 
 
         // props
@@ -55,27 +59,6 @@ const Tabs = defineComponent({
                 `m-tabs--${props.type}`,
                 `m-tabs--${props.type}-${props.size}`
             ],
-        }
-
-        // 获取item getClass
-        function getClass(item: any) {
-            const classNames = ["m-tab"];
-
-            // 如果是选中的
-            if (props?.modelValue === item.id) {
-                classNames.push("m-tab__active");
-            }
-
-            // 如果是禁用的
-            if (item?.disabled) {
-                classNames.push("m-tab__disabled");
-            }
-
-            if (item?.name.length > 4 || item?.renderSlot) {
-                classNames.push("m-tabs-padding");
-            }
-
-            return classNames
         }
 
 
@@ -142,11 +125,39 @@ const Tabs = defineComponent({
             }
         }
 
+        // 获取item getClass
+        function getClass(item: any) {
+            const classNames = ["m-tab"];
+
+            // 如果是选中的
+            if (props?.modelValue === item.id) {
+                classNames.push("m-tab__active");
+            }
+
+            // 如果是禁用的
+            if (item?.disabled) {
+                classNames.push("m-tab__disabled");
+            }
+
+            if (item?.name.length > 4 || item?.renderSlot) {
+                classNames.push("m-tabs-padding");
+            }
+
+            return classNames
+        }
+
+        // 获取style
+        function getStyle() {
+            return { width: props.itemWidth ? `${props.itemWidth}px` : "" }
+        }
+
+
         // 初始化bar left
         void nextTick(() => {
             updateBarStyle();
         })
 
+        //监听props.modelValue
         watch(() => props.modelValue, async (cb) => {
             await nextTick()
             updateBarStyle();
@@ -160,7 +171,9 @@ const Tabs = defineComponent({
                         {
                             props.data.map((item: any, index: number) => {
                                 return (
-                                    <div class={getClass(item)} onClick={(e) => click(item, e?.target)}>
+                                    <div class={getClass(item)}
+                                        style={getStyle()}
+                                        onClick={(e) => click(item, e?.target)}>
                                         {item.name}
                                         {getSlot(item)}
                                     </div>
@@ -172,6 +185,7 @@ const Tabs = defineComponent({
                 </div>
             )
         }
+
     }
 })
 export default Tabs;

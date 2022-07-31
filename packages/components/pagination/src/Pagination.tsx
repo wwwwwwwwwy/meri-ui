@@ -2,43 +2,44 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-11 10:37:39
+ * @LastEditTime: 2022-07-28 14:44:20
  */
-import { upperFirst } from "lodash";
-import { computed, defineComponent, h } from "vue";
-import { usePagination } from "./pagination-tool";
-import props from "./Props";
+import { upperFirst } from 'lodash';
+import { computed, defineComponent, h } from 'vue';
+import { usePagination } from './pagination-tool';
+import props from './Props';
 
 export default defineComponent({
-  name: "Pagination",
+  name: 'Pagination',
   props,
-  emits: ["page-change", "size-change"],
+  emits: ['page-change', 'size-change'],
   setup(props, { emit }) {
     const { componentsList, hidePagination } = usePagination(props, emit);
     const className = computed(() => {
       const name = [
-        "m-page-container",
+        'm-page-container',
         { disabled: props.disabled },
-        { "container-background": props.background && !props.simple },
-        { "container-simple": props.simple },
+        { 'container-background': props.background && !props.simple },
+        { 'container-simple': props.simple }
       ];
       return name;
     });
     const cssVars = computed(() => {
-      const activeColor = props.disabled ? "var(--gray-600)" : "var(--primary-color)";
+      const activeColor = props.disabled ? 'var(--gray-400)' : 'var(--primary-color)';
       return {
-        "--pagination-size": "28px",
-        "--pagination-text-size": "14px",
-        "--pagination-active": activeColor,
-        "--pagination-border-active": activeColor,
-        "--pagination-bg-active": props.disabled ? "var(--gray-200)" : "var(--blue-100)",
-        "--pagination-text-color": "var(--gray-600)",
-        "--pagination-icon-color": "var(--gray-500)",
-        "--pagination-border-color": "var(--border-color)",
-        "--pagination-disabled-icon-color": "var(--gray-200)",
-        "--pagination-disabled-bg-icon-color": "var(--gray-400)",
-        "--pagination-disabled-bg-color": "var(--gray-200)",
-        "--pagination-nobg-color-hover": "var(--gray-100)",
+        '--pagination-size': props.background ? '28px' : '24px',
+        '--pagination-text-size': '14px',
+        '--pagination-active': activeColor,
+        '--pagination-border-active': activeColor,
+        '--pagination-bg-active': props.disabled ? 'var(--gray-300)' : 'var(--blue-100)',
+        '--pagination-text-color': props.disabled ? 'var(--disable-text-color)' : 'var(--gray-600)',
+        '--pagination-icon-color': 'var(--gray-500)',
+        '--pagination-nobg-disabled-active': 'var(--disable-bg-color)',
+        '--pagination-border-color': props.disabled ? 'var(--gray-300)' : 'var(--border-color)',
+        '--pagination-disabled-icon-color': 'var(--gray-200)',
+        '--pagination-disabled-bg-icon-color': 'var(--gray-400)',
+        '--pagination-disabled-bg-color': 'var(--gray-200)',
+        '--pagination-nobg-color-hover': 'var(--gray-100)'
       };
     });
     return { componentsList, hidePagination, className, cssVars };
@@ -50,8 +51,8 @@ export default defineComponent({
       <div
         class="m-pagination"
         style={{
-          display: this.hidePagination ? "none" : "flex",
-          ...this.cssVars,
+          display: this.hidePagination ? 'none' : 'flex',
+          ...this.cssVars
         }}
       >
         <ul class={this.className}>
@@ -59,17 +60,17 @@ export default defineComponent({
             let event = {};
             if (item.event) {
               event = {
-                ["on" + upperFirst(item.event)]: item.eventName,
+                ['on' + upperFirst(item.event)]: item.eventName
               };
             }
             return h(item.component, {
               disabled: this.disabled,
               ...item.bind,
-              ...event,
+              ...event
             });
           })}
         </ul>
       </div>
     );
-  },
+  }
 });

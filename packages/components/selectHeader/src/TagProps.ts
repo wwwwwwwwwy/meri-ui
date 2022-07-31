@@ -10,6 +10,20 @@ export const tagProps = {
 	closable: {
 		type: Boolean as PropType<boolean>,
 		default: true
+	},
+	isShowTip: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	// 最大显示的 tag 文本长度
+	maxTagTextLength: {
+		type: Number as PropType<number>,
+		default: 0
+	},
+	// 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
+	maxTagWidth: {
+		type: Number as PropType<number>,
+		default: 0
 	}
 } as const
 

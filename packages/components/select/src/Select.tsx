@@ -10,7 +10,8 @@ import {
 	Transition,
 	nextTick,
 	provide,
-	reactive
+	reactive,
+	toRaw
 } from 'vue'
 import { templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn } from '@vueuse/core'
 import { Size } from '../../utils/types'
@@ -54,7 +55,7 @@ const Select = defineComponent({
 
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
-				refTrigger.value.focus()
+				// refTrigger.value.focus()
 				emit('focus')
 				nextTick(updateIsScroll)
 				setTimeout(() => {
@@ -140,8 +141,11 @@ const Select = defineComponent({
 		})
 
 		const countSize = (size: string | number): number => {
-			let width = 208
+			let width = 240
 			switch (size) {
+				case 'min':
+					width = 96
+					break
 				case 'small':
 					width = 185
 					break
@@ -151,8 +155,13 @@ const Select = defineComponent({
 				case 'large':
 					width = 408
 					break
+				case 'max':
+					width = 680
+					break
 				default:
-					width = typeof size === 'number' ? size : 208
+					width = typeof size === 'number' ? size : 240
+					if (width < 96) width = 96
+					if (width > 680) width = 680
 					break
 			}
 			return width
@@ -177,11 +186,11 @@ const Select = defineComponent({
 			return { height: `${props.maxScrollHeight || 308}px` }
 		})
 
-		watchEffect(() => {
-			if (!props.hasConfirm) {
-				cacheSelectItems.value = [...selectItems.value]
-			}
-		})
+		// watch(selectItems, () => {
+		// 	if (!props.hasConfirm) {
+		// 		cacheSelectItems.value = [...selectItems.value]
+		// 	}
+		// })
 
 		const updateModelValue = () => {
 			emit('update:modelValue', getSelectIds.value)
@@ -190,11 +199,13 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
+				// console.log('newVal', isEqual(newVal, getSelectIds.value))
 				if (isEqual(newVal, getSelectIds.value)) return
-				const newIds = typeof newVal === 'string' ? [newVal] : newVal
+				const newIds: Array<string | number> = Array.isArray(newVal) ? newVal : [newVal]
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
-			}
+			},
+			{ immediate: true }
 		)
 
 		const handleConfirm = () => {
@@ -218,18 +229,20 @@ const Select = defineComponent({
 				event.preventDefault()
 				return
 			}
-			refTrigger.value.focus()
+			// refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
 		}
 
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
-			refTrigger.value.focus()
+			// refTrigger.value.focus()
+			// debugger
 			if (el.disabled) {
 				event.stopPropagation()
 				return
 			}
 			if (!props.multiple) {
 				selectItems.value = [el]
+				cacheSelectItems.value = [el]
 				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value)
@@ -243,8 +256,10 @@ const Select = defineComponent({
 				selectItems.value.splice(index, 1)
 			}
 			if (!props.hasConfirm) {
+				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
 			}
+
 			emit('change', getSelectIds.value)
 		}
 
@@ -342,6 +357,7 @@ const Select = defineComponent({
 				size: props.size,
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
+				maxTagWidth: props.maxTagWidth,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,

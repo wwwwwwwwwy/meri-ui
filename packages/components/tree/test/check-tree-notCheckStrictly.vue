@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-07-22 15:55:02
+ * @LastEditTime: 2022-07-29 15:45:28
 -->
 <template>
   <m-tree
@@ -11,6 +11,7 @@
     multiple
     @change="treeChange"
 		v-model="selected"
+		:returnParentNode="false"
   >
 
   </m-tree>
@@ -22,105 +23,230 @@ import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
 		const data:Ref<TreeNode[]> = ref([])
-		// data.value = [
-		// 	{
-		// 		id: "220000200903081730",
-		// 		name: '武洋',
-		// 		disabled: false,
-		// 		children: [
-		// 			{
-		// 				id: "360000201803240300",
-		// 				name: '阎秀兰',
-		// 				disabled: false,
-		// 				children: []
-		// 			}
-		// 		]
-		// 	},
-		// 	{
-		// 		id: "360000199002174140",
-		// 		name: '吕磊',
-		// 		disabled: false,
-		// 		children: [
-		// 			{
-		// 				id: "620000200612047400",
-		// 				name: '韩静',
-		// 				disabled: false,
-		// 				children: []
-		// 			}
-		// 		]
-		// 	},
-		// 	{
-		// 		id: "230000201203243900",
-		// 		name: '秦涛',
-		// 		disabled: false,
-		// 		children: [
-		// 			{
-		// 				id: "510000197804013440",
-		// 				name: '许磊',
-		// 				disabled: false,
-		// 				children: []
-		// 			},
-		// 			{
-		// 				id: "340000197007195460",
-		// 				name: '邵磊',
-		// 				disabled: false,
-		// 				children: []
-		// 			},
-		// 			{
-		// 				id: "150000201404113820",
-		// 				name: '韩敏',
-		// 				disabled: false,
-		// 				children: []
-		// 			}
-		// 		]
-		// 	}
-		// ]
-		data.value =  [
-        {
-          id: '9', name: '顶级', open: true, checked: 'uncheck',
-          children: [
-            {
-              id: '1', name: '一级1', open: true, checked: 'uncheck',
-              children: [
-                { id: '12', name: '一二级2', checked: 'uncheck' },
-                { id: '121', name: '一二级3', checked: 'uncheck' },
-                { id: '122', name: '一二级4', checked: 'uncheck' },
-                {
-                  id: '1321', name: '二级1', open: true, checked: 'uncheck',
-                  children: [
-                    { id: '13', name: '二三级2', checked: 'uncheck' },
-                    { id: '131', name: '二三级3', checked: 'uncheck' },
-                    { id: '132', name: '二三级4', checked: 'uncheck' },
-                  ]
-                }
-              ]
-            },
-            {
-              id: '2', name: '一级2', open: true, checked: 'uncheck',
-              children: [
-                { id: '222', name: '二二级2', checked: 'uncheck', disabled: true },
-                { id: '2221', name: '二二级1', checked: 'uncheck' },
-                { id: '2222', name: '二二级3', checked: 'uncheck' }
-              ]
-            },
-            {
-              id: '3', name: '一级3', open: true, checked: 'uncheck',
-              children: [
-                { id: '3220', name: '三二级0', checked: 'uncheck' },
-                { id: '3221', name: '三二级1', checked: 'uncheck' },
-                { id: '322', name: '三二级2', checked: 'uncheck' }
-              ]
-            }
-          ]
-        }
-      ]
+		data.value = [
+			{
+				id: 'SE',
+				name: '强电专业',
+				open:true,
+				children: [
+					{
+						id: 'SESD',
+						name: '强电人防系统',
+						open:true,
+						children: [
+							{
+								id: 'SDCU',
+								obj_code: 'SDCU',
+								name: '强电人防控制模块'
+							}
+						]
+					},
+					{
+						id: 'SELT',
+						name: '照明系统',
+						children: [
+							{
+								id: 'LTCU',
+								obj_code: 'LTCU',
+								name: '照明控制模块'
+							},
+							{
+								id: 'LTLT',
+								obj_code: 'LTLT',
+								name: '照明灯具'
+							},
+							{
+								id: 'LTCC',
+								obj_code: 'LTCC',
+								name: '照明回路'
+							},
+							{
+								id: 'LTLG',
+								obj_code: 'LTLG',
+								name: '照明灯组'
+							}
+						]
+					}
+				]
+			},
+			{
+				id: 'LT',
+				name: '照明专业',
+				children: []
+			},
+			{
+				id: 'FG',
+				name: '燃气专业',
+				children: []
+			},
+			
+			{
+				id: 'SP',
+				name: '安防专业',
+				children: [
+					{
+						id: 'SPNP',
+						name: '巡更系统',
+						children: [
+							{
+								id: 'NPCU',
+								obj_code: 'NPCU',
+								name: '巡更控制模块'
+							},
+							{
+								id: 'NPPS',
+								obj_code: 'NPPS',
+								name: '巡更棒'
+							},
+							{
+								id: 'NPCP',
+								obj_code: 'NPCP',
+								name: '巡更通讯座'
+							}
+						]
+					},
+					{
+						id: 'SPVS',
+						name: '视频监控系统',
+						children: [
+							{
+								id: 'VSCM',
+								obj_code: 'VSCM',
+								name: '监控摄像头'
+							},
+							{
+								id: 'VSSD',
+								obj_code: 'VSSD',
+								name: '监控视频存储设备 '
+							},
+							{
+								id: 'VSCU',
+								obj_code: 'VSCU',
+								name: '监控控制模块'
+							},
+							{
+								id: 'VSVM',
+								obj_code: 'VSVM',
+								name: '监视器'
+							},
+							{
+								id: 'VSHT',
+								obj_code: 'VSHT',
+								name: '监控主机'
+							}
+						]
+					},
+					{
+						id: 'SPEG',
+						name: '门禁系统',
+						children: [
+							{
+								id: 'EGCR',
+								obj_code: 'EGCR',
+								name: '门禁读卡器'
+							},
+							{
+								id: 'EGWT',
+								obj_code: 'EGWT',
+								name: '门禁对讲机'
+							},
+							{
+								id: 'EGHT',
+								obj_code: 'EGHT',
+								name: '门禁主机'
+							},
+							{
+								id: 'EGCP',
+								obj_code: 'EGCP',
+								name: '门禁控制面板'
+							},
+						]
+					},
+				]
+			},
+			{
+				id: 'OT',
+				name: '其他',
+				children: [
+					{
+						id: 'OTAA',
+						name: '气体管道及附件',
+						children: [
+							{
+								id: 'AAPS',
+								obj_code: 'AAPS',
+								name: '气体管道支吊架'
+							},
+							{
+								id: 'AAPL',
+								obj_code: 'AAPL',
+								name: '气体管道'
+							}
+						]
+					},
+					{
+						id: 'OTAE',
+						name: '执行器',
+						children: [
+							{
+								id: 'AERL',
+								obj_code: 'AERL',
+								name: '继电器'
+							},
+							{
+								id: 'AEIL',
+								obj_code: 'AEIL',
+								name: '提示灯'
+							},
+							{
+								id: 'AEAL',
+								obj_code: 'AEAL',
+								name: '声光报警器'
+							},
+							{
+								id: 'AEFC',
+								obj_code: 'AEFC',
+								name: '变频器'
+							}
+						]
+					},
+					{
+						id: 'OTXX',
+						name: '其他系统',
+						children: [
+							{
+								id: 'XXCD',
+								obj_code: 'XXCD',
+								name: '打码机'
+							},
+							{
+								id: 'XXCR',
+								obj_code: 'XXCR',
+								name: '扫地机器人'
+							},
+							{
+								id: 'XXUA',
+								obj_code: 'XXUA',
+								name: '无人机'
+							},
+							
+						]
+					}
+				]
+			},
+			{
+				id: 'EL',
+				name: '电梯专业',
+				children: []
+			}
+		]
 		const treeChange = (selectedList:number[],selected:TreeNode) => {
       console.log(selectedList)
       console.log(selected)
     }
 
 		const selected:Ref<string[]> = ref([])
-		selected.value = ['12']
+		selected.value = ['SDCU']
 		return { data, treeChange,selected }
 	}
 })

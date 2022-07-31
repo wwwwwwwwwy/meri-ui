@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-21 14:28:43
+ * @LastEditTime: 2022-07-28 12:56:08
  */
 import { defineComponent, reactive, ref, watchEffect, h } from "vue";
 import { beInteger } from "../../../utils/tools";
@@ -29,7 +29,7 @@ export default defineComponent({
       val < 1 && (jumperValue.value = 1);
       val > props.pages && (jumperValue.value = props.pages);
       emit("change", "page", jumperValue.value);
-      jumperValue.value = "";
+      // jumperValue.value = "";
     };
 
     watchEffect(() => {

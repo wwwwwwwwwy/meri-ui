@@ -5,6 +5,7 @@
   <m-tabs :data="items" v-model="on" size="large">
 
   </m-tabs>
+  large
 
 </template>
 
@@ -48,6 +49,7 @@ export default defineComponent({
         tip: 4,
         renderSlot: {
           component: h(MLogo, {count: 10}),
+          style: "margin: 0 0px 4px 8px"
         },
 
       },
