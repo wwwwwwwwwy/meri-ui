@@ -2,7 +2,7 @@
  * @Description: 
  * @Author: Devin
  * @Date: 2022-07-30 21:34:21
- * @LastEditTime: 2022-07-31 17:07:32
+ * @LastEditTime: 2022-07-31 22:17:12
  * @LastEditors: Devin
  * @Reference: 
  */
@@ -47,4 +47,5 @@ export * from './search'
 export * from './drawer'
 export * from './popover'
 export * from './SidebarCustom'
+export * from './messageBox'
 
