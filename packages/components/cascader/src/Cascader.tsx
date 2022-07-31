@@ -13,12 +13,11 @@ import {
 } from 'meri-icon';
 import "meri-icon/lib/style.css";
 import MCheckbox from "../../checkbox";
-import multiple from "../../guide/test/multiple.vue";
 
 const Cascader = defineComponent({
     name: "Cascader",
     props: CascaderProps,
-    emits: [],
+    emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur'],
     components: {
         IconMeriComponentArrowDown,
         IconMeriComponentArrowRight,
@@ -27,9 +26,9 @@ const Cascader = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         // 绑定数据的平铺结构
-        let optionFlatList = ref([]);
+        let optionFlatList:any = ref([]);
         // 帮助方法 - 处理数据
-        const helpGetTreeData = (treeData: Array, parent: any) => {
+        const helpGetTreeData = (treeData: any[], parent: any) => {
             treeData.forEach((item: any) => {
                 // 父级节点
                 item.parent = parent;
@@ -49,11 +48,11 @@ const Cascader = defineComponent({
         // 当前选中的数据Id
         let selectId = ref('');
         // 获取当前选中节点的所有父节点id：用于显示选中态
-        let selectParentIds = ref([]);
+        let selectParentIds:any = ref([]);
         // 初始化数据
-        let itemList = reactive([props.options]);
+        let itemList:any = reactive([props.options]);
         // 多选选中项
-        let multipleSelected = ref([]);
+        let multipleSelected:any = ref([]);
         // 是否Hover选中的input框
         let isHoverInput = ref(false);
 
@@ -70,7 +69,7 @@ const Cascader = defineComponent({
         })
 
         // 帮助方法 - 拼接父级路径
-        const helpGetFullPath = (data: any, result: Array) => {
+        const helpGetFullPath = (data: any, result: any[]) => {
             result.push({id: data.id, name: data.name});
             if (data.parent) {
                 helpGetFullPath(data.parent, result);
@@ -79,7 +78,7 @@ const Cascader = defineComponent({
 
         // 帮助方法 - 多选tags删除、新增
         const helpSetTagsData = (item: any) => {
-            const index = multipleSelected.value.findIndex(o => o.id === item.id);
+            const index = multipleSelected.value.findIndex((o: any) => o.id === item.id);
             if (item.checked === 'checked') {
                 index < 0 && (multipleSelected.value.push({id: item.id, name: item.name}));
             } else {
@@ -116,27 +115,33 @@ const Cascader = defineComponent({
         }
 
         // 事件 - 点击显示子级
-        const handleClick = (item: any, level: Number) => {
+        const handleClick = (item: any, level: number, event: Event) => {
             if (Array.isArray(itemList)) {
-                let fullpath = [];
+                let fullpath: any = [];
                 helpGetFullPath(item, fullpath);
                 // 1. 展开子节点
                 if (Array.isArray(item.children) && item.children.length) {
                     itemList.splice(level + 1)
                     itemList.push(item.children)
+                    // 事件 - 展开子节点
+                    emit('expandChange', item, event);
                 } else {
                     //2. 叶子节点，带着父级路径回显到input框中
-                    !props.multiple && (inputValue.value = fullpath.map(o => o.name).reverse().join(' / '));
+                    if (!props.multiple) {
+                        inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ');
+                        // 单选 - 触发选中事件
+                        emit('change', item, event);
+                    }
                     selectId.value = item.id;
                 }
                 // 获取当前选中项所有父级id列表
-                selectParentIds.value = fullpath.map(o => o.id);
+                selectParentIds.value = fullpath.map((o: any) => o.id);
                 console.log("点击事件：", item.id, selectParentIds.value);
             }
         }
 
         // 事件 - 多选框选中变更
-        const handleCheckChange = (item: any) => {
+        const handleCheckChange = (item: any, event: Event) => {
             // 1. 非末级选中，更改所有子集的选中状态
             setTimeout(() => {
                 console.log("触发change事件：", item);
@@ -148,16 +153,18 @@ const Cascader = defineComponent({
                     // 数据回显到input框中：1. 选中；2. 取消选中
                     helpSetTagsData(item);
                 }
+                // 触发多选选中事件
+                emit('change', multipleSelected, event);
             })
         }
 
         // 事件 - 多选删除
-        const handleCheckClose = (item: any) => {
+        const handleCheckClose = (item: any, event: Event) => {
             console.log("执行删除：", item);
-            const index = multipleSelected.value.findIndex(o => o.id === item.id);
+            const index = multipleSelected.value.findIndex((o: any) => o.id === item.id);
             multipleSelected.value.splice(index, 1);
             // 更改下拉框绑定数据的选中结果
-            const option = optionFlatList.value.find(o => o.id === item.id);
+            const option: any = optionFlatList.value.find((o: any) => o.id === item.id);
             if (option) {
                 option.checked = 'uncheck';
                 // 1. 取消所有子级的选中状态
@@ -165,14 +172,18 @@ const Cascader = defineComponent({
                 // 2. 更新所有父级的选中状态
                 option.parent && (helpSetParentChecked(option.parent.children, option.parent));
             }
+            // 触发tag删除事件
+            emit('removeTag', item, multipleSelected, event);
         }
 
         // 事件 - 清空选中项
-        const handleClear = () => {
+        const handleClear = (event: Event) => {
+            // 阻止冒泡
+            event.stopPropagation();
             // 1. 多选
             if (props.multiple) {
                 multipleSelected.value = [];
-                optionFlatList.value.forEach(o => {
+                optionFlatList.value.forEach((o: any) => {
                     o.checked = 'uncheck';
                 })
             } else {
@@ -180,6 +191,8 @@ const Cascader = defineComponent({
                 selectParentIds.value = [];
                 inputValue.value = '';
             }
+            // 触发清空事件
+            emit('clear', event);
         }
 
         // 事件 - input框鼠标移入事件
@@ -197,10 +210,6 @@ const Cascader = defineComponent({
         const refTrigger = templateRef<HTMLElement>('trigger', null)
         // 当前显示的弹窗
         const refPopup = templateRef<HTMLElement>('popup', null)
-
-        const getScrollSizeProp = computed(() => {
-            return props.maxScrollHeight ? {maxHeight: `${props.maxScrollHeight}px`} : {}
-        })
 
         // 私有的展开收齐状态
         const selfOpen = ref(false)
@@ -230,6 +239,8 @@ const Cascader = defineComponent({
             }
             refTrigger.value.focus()
             selfOpen.value = !selfOpen.value
+            // 触发下拉框出现/隐藏事件
+            emit('visibleChange', selfOpen.value, event);
         }
 
         onClickOutside(
@@ -250,9 +261,9 @@ const Cascader = defineComponent({
             >
                 <div
                     class='m-cascader__result_input'
-                    onclick={handleClickTrigger}
-                    onmouseenter={handleInputMuouseenter}
-                    onmouseleave={handleInputMouseleave}
+                    onClick={handleClickTrigger}
+                    onMouseenter={handleInputMuouseenter}
+                    onMouseleave={handleInputMouseleave}
                 >
                     <span class='m-cascader__result_caption'>标签：</span>
                     <input
@@ -271,12 +282,12 @@ const Cascader = defineComponent({
                 </div>
                 {/*多选选中的tags*/}
                 <div class='m-cascader__result_tags'>
-                    {multipleSelected.value.map((o, index) => {
+                    {multipleSelected.value.map((o: any, index: number) => {
                         return (index < props.maxTagCount && (<span class="label">
                                 {o.name}
                             <IconMeriComponentClose
-                                onclick={() => {
-                                    handleCheckClose(o)
+                                onclick={(event: Event) => {
+                                    handleCheckClose(o, event)
                                 }}
                             />
                             </span>))
@@ -295,17 +306,17 @@ const Cascader = defineComponent({
                                     style={{width: `${props.width / 2}px`}}
                                 >
                                     {
-                                        o.map(item => {
+                                        o.map((item: any) => {
                                             return (
                                                 <span
                                                     class={['m-cascader__list_item', selectParentIds.value.includes(item.id) && 'active']}
-                                                    onclick={() => {
-                                                        handleClick(item, level)
+                                                    onClick={(event) => {
+                                                        handleClick(item, level, event)
                                                     }}
                                                 >
                                                     <MCheckbox
                                                         v-model={item.checked}
-                                                        onclick={() => handleCheckChange(item)}
+                                                        onClick={(event: Event) => handleCheckChange(item, event)}
                                                     />
                                                     <span>
                                                         <span class='m-cascader__list_item-text'>{item.name}</span>
@@ -330,15 +341,12 @@ const Cascader = defineComponent({
                     ref="popup"
                     class="m-select-menu"
                     placement={windowStyle.placement}
-                    size={props.size}
-                    virtual={props.virtual}
                 >
                     {slots.panelHeader?.()}
                     {slots.default ? (
                         <section
                             ref="content"
                             class="m-select-menu-content"
-                            style={getScrollSizeProp.value}
                         >
                             {slots.default?.()}
                         </section>
