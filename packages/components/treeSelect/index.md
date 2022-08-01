@@ -1,7 +1,7 @@
 ---
 index: 0
-componentIndex: 1
 text: 树选择 TreeSelect
+componentIndex: 1
 sidebarDepth: 2
 ---
 # 树选择 TreeSelect

@@ -1,6 +1,7 @@
 ---
 index: 0
 text: Logo 徽标
+componentIndex: 4
 sidebarDepth: 2
 ---
 

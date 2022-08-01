@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 开关 Switch
+componentIndex: 1
 sidebarDepth: 2
 ---
 # 开关Switch
@@ -13,10 +14,6 @@ sidebarDepth: 2
 
 ### disable状态
 <demo src="./test/disable.vue" langue="vue"  title="禁用演示" desc=" 可以通过disabled来设置switch激活状态">
-</demo>
-
-### loading状态
-<demo src="./test/loading.vue" langue="vue"  title="加载中演示" desc="可以通过loading来设置switch加载中状态">
 </demo>
 
 ### 切换

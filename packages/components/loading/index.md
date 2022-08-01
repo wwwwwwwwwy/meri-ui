@@ -1,6 +1,7 @@
 ---
 index: 0
-text: Loading 加载
+text:  加载 Loading
+componentIndex: 5
 sidebarDepth: 2
 ---
 

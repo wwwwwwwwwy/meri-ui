@@ -33,7 +33,6 @@ const animationDataMap = {
 const loadingProps = {
     //挂载对象
     target: {
-        type: [String],
         default: "body"
     },
     // 是否全屏

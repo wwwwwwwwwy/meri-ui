@@ -4,9 +4,9 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
-import {Size} from '../../utils/types';
-import {useCurrentElement} from "@vueuse/core";
+import { defineComponent, h, PropType, ref, watch, nextTick, } from 'vue';
+import { Size } from '../../utils/types';
+import { useCurrentElement } from "@vueuse/core";
 
 export const tabsProps = {
     // 类型
@@ -44,12 +44,12 @@ const Tabs = defineComponent({
     props: tabsProps,
     emits: ["update:modelValue", "change"],
 
-    setup(props, {slots, attrs, emit}) {
+    setup(props, { slots, attrs, emit }) {
 
         // 当前组件
         const el = useCurrentElement();
 
-        const barStyle = ref({left: "0", width: "0"});
+        const barStyle = ref({ left: "0", width: "0" });
 
 
         // props
@@ -148,7 +148,7 @@ const Tabs = defineComponent({
 
         // 获取style
         function getStyle() {
-            return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
+            return { width: props.itemWidth ? `${props.itemWidth}px` : "" }
         }
 
 
@@ -172,8 +172,8 @@ const Tabs = defineComponent({
                             props.data.map((item: any, index: number) => {
                                 return (
                                     <div class={getClass(item)}
-                                         style={getStyle()}
-                                         onClick={(e) => click(item, e?.target)}>
+                                        style={getStyle()}
+                                        onClick={(e) => click(item, e?.target)}>
                                         {item.name}
                                         {getSlot(item)}
                                     </div>
@@ -185,6 +185,7 @@ const Tabs = defineComponent({
                 </div>
             )
         }
+
     }
 })
 export default Tabs;

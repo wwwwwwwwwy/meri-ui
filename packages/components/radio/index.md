@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 单选框 radio
+componentIndex: 1
 sidebarDepth: 2
 ---
 
