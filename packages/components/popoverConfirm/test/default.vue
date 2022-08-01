@@ -1,18 +1,56 @@
 <template>
-	<m-popover isConfirm isCancel confirmText='确定' cancelText='取消' title='这里是描述信息' content='我是提示文字'>
-		<template #content>
-			<div class='span'>信息点值</div>
-			<div class='span'>
-				<m-search style='padding:0 8px' immediate default-value='popover'></m-search>
-			</div>
-		</template>
-		<template #trigger>
-			<m-button>Default</m-button>
-		</template>
-	</m-popover>
+	<m-popconfirm content="确定删除“工作日晴天夏季”？" @cancel="cancel" @confirm="confirm">
+		<m-button>click</m-button>
+	</m-popconfirm>
+	<m-popconfirm
+		content="确定删除“工作日晴天夏季”？确定删除“工作日晴天夏季”？确定删除“工作日晴天夏季”？确定删除“工作日晴天夏季”？"
+		@cancel="cancel"
+		@confirm="confirm"
+		status="danger"
+    confirm-button-text="删除"
+    cancel-button-text="不要"
+		:beforeCancel="beforeCancel"
+	>
+		<m-button>二次取消确认</m-button>
+	</m-popconfirm>
+	<m-popconfirm
+		content="确定删除“工作日晴天夏季”？"
+		@cancel="cancel"
+		@confirm="confirm"
+    status="primary"
+		:beforeConfirm="beforeConfirm"
+    cancel-button-text="no"
+    confirm-button-text="yes"
+	>
+		<m-button>二次确认</m-button>
+	</m-popconfirm>
 </template>
-<style lang="less">
-.span {
-	padding: 8px;
-}
-</style>
+
+<script lang="ts">
+import { defineComponent, ref } from 'vue'
+import { $Message } from '../../message'
+
+export default defineComponent({
+	setup() {
+		const isOpen = ref<boolean>(false)
+
+		return {
+			isOpen,
+			cancel() {
+				$Message.success({ title: '取消' })
+			},
+			confirm() {
+				$Message.success({ title: '确定' })
+			},
+			beforeCancel(done: () => void) {
+				window.alert('是否关闭')
+				done()
+			},
+			beforeConfirm(done: () => void) {
+				window.alert('是否提交')
+				done()
+			}
+		}
+	}
+})
+</script>

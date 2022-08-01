@@ -7,7 +7,7 @@
 
 
 <script lang="ts">
-import {defineComponent,onMounted} from "vue";
+import {defineComponent, onMounted} from "vue";
 import loading from "../index";
 
 export default defineComponent({

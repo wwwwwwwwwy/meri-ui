@@ -5,7 +5,7 @@
  * @fileName: 组件
  */
 
-import {App, createApp, onMounted, onUnmounted} from "vue";
+import {App, createApp} from "vue";
 import component from "./component";
 
 
@@ -52,12 +52,7 @@ export function createLoadingComponent(options?: LoadingOptions): LoadingReturn 
 }
 
 export default function loading(options?: LoadingOptions): LoadingReturn {
-
-    onUnmounted(() => instance?.destroy && instance.destroy());
-
-    const instance: LoadingReturn = createLoadingComponent(options);
-
-    return instance;
+    return createLoadingComponent(options);
 }
 
 export type LoadingInstance = ReturnType<typeof createLoadingComponent>

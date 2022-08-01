@@ -2,6 +2,7 @@
 index: 0
 text: 对话框 Modal
 sidebarDepth: 2
+componentIndex: 2
 ---
 
 # 对话框 Modal

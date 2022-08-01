@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 面包屑 Breadcrumb
+componentIndex: 3
 sidebarDepth: 2
 ---
 
@@ -27,7 +28,6 @@ sidebarDepth: 2
 | **名称**         | **类型** | **可选值** | **默认值** | **说明**            |
 |----------------|--------|---------|---------|-------------------|
 | separator      | string | -       | >       | 默认文字分隔符           |
-| separator-icon | string | -       | -       | meri-icon 图标库名称   |
 | separator-icon | string | -       | -       | meri-icon 图标库名称   |
 | nameKey        | string | -       | name    | item渲染对象的取值key    |
 | itemNum        | number | -       | 4       | 中间item超过显示省略号，下拉框 |

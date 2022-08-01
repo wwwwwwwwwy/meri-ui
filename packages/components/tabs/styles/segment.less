@@ -1,5 +1,5 @@
 .m-tabs--segment {
-  padding: 2px 0;
+  padding: 2px;
   background-color: var(--gray-200);
   border-radius: 4px;
 
@@ -11,8 +11,13 @@
     color: var(--gray-900);
     font-size: 14px;
     font-weight: 400;
-    transition: all .3s;
+    transition: background-color .3s;
     text-align: center;
+
+    &:not(.m-tab__active,.m-tab__disabled):hover {
+      background-color: #FFFFFF;
+      border-radius: 4px;
+    }
 
 
     &__active {
@@ -22,7 +27,7 @@
 
     &__disabled {
       color: var(--gray-400);
-
+      cursor: not-allowed;
     }
 
 

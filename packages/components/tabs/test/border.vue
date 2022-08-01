@@ -1,9 +1,9 @@
 <template>
-  <m-tabs :data="items" type="border"  v-model="on" size="large"></m-tabs>  large
+  <m-tabs :data="items" type="border"  v-model="on" size="large"></m-tabs>
   <div style="width: 100%" />
-  <m-tabs  :data="items" type="border" v-model="on" size="medium"></m-tabs>  medium
+  <m-tabs  :data="items" type="border" v-model="on" size="medium"></m-tabs>
   <div style="width: 100%" />
-  <m-tabs  :data="items" type="border" v-model="on" size="small"></m-tabs>  small
+  <m-tabs  :data="items" type="border" v-model="on" size="small"></m-tabs>
 </template>
 
 
