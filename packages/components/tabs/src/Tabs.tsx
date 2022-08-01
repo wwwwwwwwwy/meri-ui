@@ -49,7 +49,7 @@ const Tabs = defineComponent({
         // 当前组件
         const el = useCurrentElement();
 
-        const barStyle = ref({left: "0", width: "0"});
+        const barStyle = ref<any>({left: "0", width: "0", paddingLeft: "2px", paddingRight: "2px"});
 
 
         // props
@@ -84,6 +84,8 @@ const Tabs = defineComponent({
         function updateBarStyle() {
             let elActive: HTMLElement = el.value?.querySelector(".m-tab__active") as HTMLElement;
 
+            const index = Number(elActive.getAttribute("data-index"));
+
             let barSize = getBarSize(elActive) as number;
 
 
@@ -96,6 +98,20 @@ const Tabs = defineComponent({
 
             barStyle.value.width = `${barSize}px`;
             barStyle.value.left = `${offsetLeft}px`;
+
+            //特殊处理
+            if (props.type === "segment") {
+
+                barStyle.value.paddingLeft = "2px"
+
+                barStyle.value.paddingRight = "2px"
+
+                index === 0 ? barStyle.value.paddingLeft = 0 : "2px"
+
+                index == props.data.length - 1 ? barStyle.value.paddingRight = 0 : "2px"
+
+            }
+
 
         }
 
@@ -173,6 +189,7 @@ const Tabs = defineComponent({
                                 return (
                                     <div class={getClass(item)}
                                          style={getStyle()}
+                                         data-index={index}
                                          onClick={(e) => click(item, e?.target)}>
                                         {item.name}
                                         {getSlot(item)}
