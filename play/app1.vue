@@ -58,6 +58,7 @@ export default defineComponent({
 				// width: `${(index%3 + 1) * 100}px`,
 				flex: (index % 3) + 1,
 				minWidth: 50,
+				desc:"描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息",
 				ellipsis:true
 			}))
 		)

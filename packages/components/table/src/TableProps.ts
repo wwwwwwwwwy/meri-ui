@@ -47,7 +47,9 @@ export type Column = {
     // 是否可拖动调整宽度，此时 width 必须是 number 类型, 仅支持叶子结点
     resizable?: boolean;
     // 子集
-    children?: Column[]
+    children?: Column[];
+    // 描述信息
+    desc?:string;
 } & Rect;
 
 /**
