@@ -2,31 +2,12 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 19:32:04
+ * @LastEditTime: 2022-07-31 22:45:16
 -->
 <template>
 	<div class="main">
-		<MFixedOverlay></MFixedOverlay>
-		<div ref="origin" class="demo-flexible-overlay-origin">1312312</div>
-		<button @click="modelValue = !modelValue">{{ title }}</button>
-		<Teleport to="body">
-			<MFlexibleOverlay
-				v-model="modelValue"
-				:showArrow="true"
-				:origin="origin"
-				:placement="placement"
-				class="custom-overlay"
-				:isArrowCenter="false"
-				align="end"
-			>
-				<div>啊实打实的aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</div>
-			</MFlexibleOverlay>
-		</Teleport>
-		<div class="main-h">
-			<m-popover width="100px" content="default" :position="['bottom','bottom-start','top']" align="start">
-				<m-button>default</m-button>
-			</m-popover>
-		</div>
+		<m-message-box v-model="modelValue" :closeOnClickModal="true"></m-message-box>
+		<m-button @click="modelValue = !modelValue">打开</m-button>
 	</div>
 </template>
 
@@ -37,10 +18,7 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const modelValue = ref(false)
-		const origin = ref()
-		const placement = 'right-end';
-		const title = computed(() => (modelValue.value ? '隐藏' : '显示'))
-		return { modelValue, origin, placement, title }
+		return { modelValue }
 	}
 })
 </script>
@@ -52,27 +30,5 @@ body,
 	height: 100%;
 	margin: 0;
 }
-.main {
-	display: flex;
-	align-items: center;
-	flex-direction: column;
-	height: 2000px;
-	margin-top: 400px;
-}
-.demo-flexible-overlay-origin {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100px;
-	height: 100px;
-	background: #e9edfa;
-	color: #252b3a;
-	margin-left: 200px;
-}
 
-.custom-overlay {
-	height: 150px;
-	width: 400px;
-	text-align: center;
-}
 </style>
