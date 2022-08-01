@@ -5,8 +5,14 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<h2>ellipsis</h2>
-	<m-table :checkbox="true" :columns="list" v-model:defaultCheckeds="checkeds" :dataSource="data"></m-table>
+	<h2>order</h2>
+	<m-table
+		:checkbox="true"
+		:columns="list"
+		@orderChange="orderChange"
+		v-model:defaultCheckeds="checkeds"
+		:dataSource="data"
+	></m-table>
 </template>
 
 
@@ -20,10 +26,10 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(1).map(index => {
+			_.range(100).map(index => {
 				return {
 					id: `id-${index}`,
-					0: `011111111111111111111111111111111111-${index}`,
+					0: index,
 					1: `2222222222222222222222222222222222221-${index}`,
 					2: `22222222222222222222222222222222222212-${index}`,
 					3: `22222222222222222222222222222222222213-${index}`,
@@ -50,22 +56,32 @@ export default defineComponent({
 			_.range(10).map(index => ({
 				id: 0,
 				dataIndex: index,
+				defaultSortOrder: index === 0 ? 'ascend' : null,
 				title:
 					index < 4
 						? `超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长标题${index}:`
 						: `标题${index}:`,
 				fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
-				// width: `${(index%3 + 1) * 100}px`,
 				flex: (index % 3) + 1,
 				minWidth: 50,
-				desc:"描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息",
-				ellipsis:true
+				desc: '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息',
+				ellipsis: true,
+				// 当前是否支持排序
+				sortOder: true
 			}))
 		)
 
 		const checkeds = ref([])
 
-		return { list, data, checkeds }
+		const orderChange = (item: any, state: string) => {
+			console.log(item, state)
+
+			data.value.sort((a, b) => {
+				return ['ascend',void 0].includes(state) ? a['0'] - b['0'] : b['0'] - a['0']
+			})
+		}
+
+		return { list, data, checkeds, orderChange }
 	}
 })
 </script>

@@ -30,6 +30,9 @@ export type Rect = {
     flex?: number;
 }
 
+// 排序的状态类型
+export type SortOrder = 'ascend' | 'descend' | undefined;
+
 // 列
 export type Column = {
     // 列头显示文字
@@ -39,7 +42,7 @@ export type Column = {
     // 是否的进行排序
     sortOder?: boolean;
     // 默认排序顺序
-    defaultSortOrder?: 'ascend' | 'descend';
+    defaultSortOrder?: SortOrder;
     // 列是否固定，可选 true(等效于 left) 'left' 'right'
     fixed?: Fixed;
     // Vue 需要的 key，如果已经设置了唯一的 dataIndex，可以忽略这个属性
@@ -49,7 +52,7 @@ export type Column = {
     // 子集
     children?: Column[];
     // 描述信息
-    desc?:string;
+    desc?: string;
 } & Rect;
 
 /**
@@ -142,6 +145,11 @@ export const colunmMinWidth = {
     default: 98
 }
 
+// 表格排序
+export const tableSortChange = {
+    type: Function as PropType<(col: Column, state: SortOrder) => void>,
+}
+
 export default {
     checkbox,
     setting,
@@ -149,5 +157,5 @@ export default {
     dataSource,
     size,
     defaultCheckeds,
-    colunmMinWidth
+    colunmMinWidth,
 }

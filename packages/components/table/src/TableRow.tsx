@@ -1,8 +1,9 @@
-import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
+import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties, inject, Ref } from 'vue';
 import { row, checkbox, fixed, checkChange } from "./TableProps"
 import TableRowCell from "./TableRowCell"
 import CheckBox from "../../checkbox/index";
 import { initFixedValue } from './utils';
+import { lineNumberOn } from './Hover';
 
 
 const TableRow = defineComponent({
@@ -16,6 +17,13 @@ const TableRow = defineComponent({
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
 
+        const lineNumberOnId = inject<Ref<string>>("lineNumberOnId");
+
+        const hover = () => {
+            if(lineNumberOnId){
+                lineNumberOnId.value = props.row.id;
+            }
+        }
 
         return () => {
 
@@ -23,7 +31,7 @@ const TableRow = defineComponent({
                 // 行分组
                 <div class="m-table-rows-group">
                     {/* 单行信息 */}
-                    <div class="m-table-rows-group-row">
+                    <div class={ ["m-table-rows-group-row",props.row.id===lineNumberOnId?.value?"on":null]} onMousemove={hover}>
                         {/* 复选信息 */}
                         {
                             props.checkbox ? (<div class="m-table-rows-group-row-setting">

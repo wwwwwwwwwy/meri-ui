@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, PropType, computed } from 'vue';
+import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref } from 'vue';
 import tableProps, { Column, Fixed, Row } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
@@ -7,11 +7,14 @@ import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementSize } from '@vueuse/core';
 
+// 当前高亮的行数
+export const lineNumberOn: InjectionKey<string> = Symbol()
+
 
 const Table = defineComponent({
     name: "Table",
     props: tableProps,
-    emits: ["update:defaultCheckeds"],
+    emits: ["update:defaultCheckeds", "update:columns", "orderChange"],
     setup(props, { slots, attrs, emit }) {
 
         // 表格容器
@@ -20,11 +23,15 @@ const Table = defineComponent({
         const ref_header = ref<HTMLDivElement>();
         // 内容容器
         const ref_body = ref<HTMLDivElement>();
-
+        // 当前表格的尺寸
         const tableSize = useElementSize(refTable)
-
         // 获取公用的变量
         const cssVars = GetStyleVarsBySize(props.size);
+
+        // 当前高亮的行
+        const lineNumberOnId = ref<string>("");
+
+        provide<Ref<string>>("lineNumberOnId", lineNumberOnId);
 
         // 获取最末级的表头 (计算宽度需要从子集进行)
         const lastLevelColumns = computed(() => {
@@ -51,7 +58,7 @@ const Table = defineComponent({
         const columns = computed(() => {
 
             const deep = (column: Column) => {
-                debugger;
+
                 // 对原有数据进行结构避免修改传入的数据
                 const col = { ...column };
                 // 如果有子集先对子级进行计算
@@ -152,10 +159,24 @@ const Table = defineComponent({
             emit('update:defaultCheckeds', props.defaultCheckeds);
         }
 
+        // 表格的排序改变
+        const tableSortChange = (col: Column, state?: 'ascend' | 'descend') => {
+
+            const list = GetLastLevelColumns(props.columns);
+            // 找到当前列
+            const item = list.find(item => item.dataIndex === col.dataIndex);
+
+            if (item) {
+                item.defaultSortOrder = state;
+            }
+
+            emit("orderChange", col, state);
+        }
+
         return () => {
             // console.log(tableSize.width.value)
             // console.log(columnWidth.value)
-            console.log(columns.value)
+            // console.log(columns.value)
 
             const scrollX = (e: Event) => {
 
@@ -182,7 +203,7 @@ const Table = defineComponent({
                                 {
                                     segmentations.value.map((float, index, content) => (
                                         <div class={`m-table-fix-${float}`}>
-                                            <TableHeader onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={columns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
+                                            <TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={columns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
                                         </div>
                                     ))
                                 }

@@ -1,8 +1,9 @@
-import { defineComponent, h, computed } from 'vue';
-import { columns, setting, checkbox, checkboxStateValue } from "./TableProps"
+import { defineComponent, h, computed, inject } from 'vue';
+import { columns, setting, checkbox, checkboxStateValue, tableSortChange } from "./TableProps"
 import TableHeaderColumn from "./TableHeaderColumn";
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
+import { lineNumberOn } from "./Table";
 
 
 
@@ -16,12 +17,15 @@ const TableHeader = defineComponent({
         // 是否允许勾选
         checkbox,
         // 当前的勾选状态
-        checkboxStateValue
+        checkboxStateValue,
+        // 排序的回调
+        tableSortChange,
     },
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
 
         return () => {
+            
 
             return (
 
@@ -32,7 +36,7 @@ const TableHeader = defineComponent({
                         </div>) : null
                     }
                     {
-                        props.columns.map(column => <TableHeaderColumn column={column}></TableHeaderColumn>)
+                        props.columns.map(column => <TableHeaderColumn tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn>)
                     }
                     {
                         props.setting ? (<div class="m-table-viewport-container-setting">

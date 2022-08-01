@@ -9,8 +9,48 @@
     justify-content: flex-start;
     align-items: stretch;
     border: 1px solid var(--red-500);
-
     box-sizing: border-box;
+
+    // 排序组件
+    &-table-sort {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        height: 24px;
+
+
+
+        &-icon {
+
+            height: 16px;
+            width: 16px;
+
+            &:first-child {
+                display: flex;
+                flex-flow: column nowrap;
+                justify-content: flex-end;
+                margin-bottom: -2px;
+            }
+
+            &:last-child {
+                display: flex;
+                flex-flow: column nowrap;
+                justify-content: flex-start;
+                margin-top: -2px;
+            }
+
+
+            &:hover * {
+                fill: var(--blue-500);
+            }
+
+            &.on * {
+                fill: var(--blue-500);
+            }
+        }
+    }
+
 
     // 锁定左边
     &-fix-left {
@@ -89,6 +129,14 @@
                         height: var(--line-height);
                         border: .5px solid var(--gray-300);
 
+                        &.hover :hover {
+                            background: var(--gray-200);
+                        }
+
+                        &.hover :visited {
+                            background: var(--red-300);
+                        }
+
                         // 暂时设定
                         min-width: 98px;
 
@@ -97,12 +145,29 @@
                             display: inline-block;
                             text-align: center;
                             width: 100%;
-                            // height: 100%;
                             color: var(--gray-600);
                             font-size: var(--font-sm);
-                            // overflow: hidden;
-                            // text-overflow: ellipsis;
-                            // white-space: nowrap;
+                            display: flex;
+                            justify-content: flex-start;
+                            align-items: center;
+
+                            &-text {
+                                // width: 0;
+                                // flex: 1;
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                            }
+
+                            &-icon {
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+
+                                &:hover * {
+                                    fill: var(--blue-500);
+                                }
+                            }
                         }
 
                         // 最后一级的列把高度铺满
@@ -144,6 +209,11 @@
         flex-flow: column nowrap;
 
         &-row {
+
+            &.on{
+                background: red;
+            }
+
             display: flex;
             flex-flow: row nowrap;
             justify-content: flex-start;
