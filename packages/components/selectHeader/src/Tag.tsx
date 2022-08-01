@@ -1,9 +1,10 @@
-import { computed, defineComponent, h } from 'vue'
+import { computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
 
 import { tagProps, tagEmits, tagSlots } from './TagProps'
 // @ts-ignore
 import { IconMeriComponentClose } from 'meri-icon'
+import { useIsEllipsis } from '../../select/src/useIsEllipsis'
 import 'meri-icon/lib/style.css'
 import Tips from '../../tips/src/Tips'
 
@@ -30,10 +31,12 @@ const Tag = defineComponent({
 			return props.maxTagWidth !== 0
 		})
 
-		const getIsShowTip = computed(() => {
+		const isEllipsis = useIsEllipsis(content)
+
+		const getIsShowTip = computed((): boolean => {
 			if (props.isShowTip === false) return false
 			if (props.maxTagWidth) {
-				return content.value?.scrollWidth > content.value?.clientWidth
+				return isEllipsis.value
 			}
 			if (props.maxTagTextLength) {
 				return props.content.length > props.maxTagTextLength
@@ -68,18 +71,28 @@ const Tag = defineComponent({
 				return slots.default?.() || <span>{props.content}</span>
 			}
 
-			const tag = () => {
-				return (
-					<span class="m-select-tag" style={getTagProp.value} onClick={handleClick}>
-						<span ref="content" class="m-select-tag-content" is-set-width={getIsSetWidth.value}>
-							{slots.default?.() || getTagText.value}
-						</span>
-						{props.closable ? clearIcon : null}
+			const tag = (
+				<span class="m-select-tag" style={getTagProp.value} onClick={handleClick}>
+					<span ref="content" class="m-select-tag-content" is-set-width={getIsSetWidth.value}>
+						{slots.default?.() || getTagText.value}
 					</span>
-				)
+					{props.closable ? clearIcon : null}
+				</span>
+			)
+
+			const renderTag = () => {
+				return tag
+			}
+
+			const tipsSlots = {
+				content
 			}
 			// 渲染内容
-			return getIsShowTip.value ? <Tips v-slots={{ content, trigger: tag }}></Tips> : tag()
+			return (
+				<Tips v-slots={tipsSlots} disabled={!getIsShowTip.value} placement="top" showArrow>
+					{tag}
+				</Tips>
+			)
 		}
 	}
 })
