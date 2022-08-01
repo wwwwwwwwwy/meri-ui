@@ -4,9 +4,9 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import { defineComponent, h, PropType, ref, watch, nextTick, } from 'vue';
-import { Size } from '../../utils/types';
-import { useCurrentElement } from "@vueuse/core";
+import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
+import {Size} from '../../utils/types';
+import {useCurrentElement} from "@vueuse/core";
 
 export const tabsProps = {
     // 类型
@@ -44,12 +44,12 @@ const Tabs = defineComponent({
     props: tabsProps,
     emits: ["update:modelValue", "change"],
 
-    setup(props, { slots, attrs, emit }) {
+    setup(props, {slots, attrs, emit}) {
 
         // 当前组件
         const el = useCurrentElement();
 
-        const barStyle = ref({ left: "0", width: "0" });
+        const barStyle = ref<any>({left: "0", width: "0", paddingLeft: "2px", paddingRight: "2px"});
 
 
         // props
@@ -84,6 +84,8 @@ const Tabs = defineComponent({
         function updateBarStyle() {
             let elActive: HTMLElement = el.value?.querySelector(".m-tab__active") as HTMLElement;
 
+            const index = Number(elActive.getAttribute("data-index"));
+
             let barSize = getBarSize(elActive) as number;
 
 
@@ -96,6 +98,20 @@ const Tabs = defineComponent({
 
             barStyle.value.width = `${barSize}px`;
             barStyle.value.left = `${offsetLeft}px`;
+
+            //特殊处理
+            if (props.type === "segment") {
+
+                barStyle.value.paddingLeft = "2px"
+
+                barStyle.value.paddingRight = "2px"
+
+                index === 0 ? barStyle.value.paddingLeft = 0 : "2px"
+
+                index == props.data.length - 1 ? barStyle.value.paddingRight = 0 : "2px"
+
+            }
+
 
         }
 
@@ -148,7 +164,7 @@ const Tabs = defineComponent({
 
         // 获取style
         function getStyle() {
-            return { width: props.itemWidth ? `${props.itemWidth}px` : "" }
+            return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
         }
 
 
@@ -172,8 +188,9 @@ const Tabs = defineComponent({
                             props.data.map((item: any, index: number) => {
                                 return (
                                     <div class={getClass(item)}
-                                        style={getStyle()}
-                                        onClick={(e) => click(item, e?.target)}>
+                                         style={getStyle()}
+                                         data-index={index}
+                                         onClick={(e) => click(item, e?.target)}>
                                         {item.name}
                                         {getSlot(item)}
                                     </div>
@@ -185,7 +202,6 @@ const Tabs = defineComponent({
                 </div>
             )
         }
-
     }
 })
 export default Tabs;
