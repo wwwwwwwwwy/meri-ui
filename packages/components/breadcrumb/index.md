@@ -29,7 +29,6 @@ sidebarDepth: 2
 |----------------|--------|---------|---------|-------------------|
 | separator      | string | -       | >       | 默认文字分隔符           |
 | separator-icon | string | -       | -       | meri-icon 图标库名称   |
-| separator-icon | string | -       | -       | meri-icon 图标库名称   |
 | nameKey        | string | -       | name    | item渲染对象的取值key    |
 | itemNum        | number | -       | 4       | 中间item超过显示省略号，下拉框 |
 | data           | Array  | -       | []      | 数据列表，格式参照以下       |

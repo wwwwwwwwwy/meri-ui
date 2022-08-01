@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-30 22:36:43
+ * @LastEditTime: 2022-08-01 11:36:25
  */
 import { defineComponent, h, computed, ref, CSSProperties } from 'vue'
 import { commonProps } from './props'
@@ -55,15 +55,9 @@ export default defineComponent({
 				{dot ? (
 					<div class="m-tag__dot" style={{ '--m-tag-dot-bg-color': textColor } as CSSProperties}></div>
 				) : type || icon || this.$slots.icon ? (
-					resolveWrappedSlot(
-						this.$slots.icon,
-						children =>
-							children && <div class="m-tag__icon">{this.$slots.icon?.({ color: textColor })}</div>
-					) || (
 						<div class="m-tag__icon">
-							<TypeStyleIcon size={14} color={textColor} />
+							 {this.$slots.icon?.({color:this.textColor}) ||  <TypeStyleIcon size={14} color={textColor} />}
 						</div>
-					)
 				) : null}
 				<span class={`m-tag__content`} ref="contentRef">
 					{this.$slots.default?.()}

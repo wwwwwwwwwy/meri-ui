@@ -3,7 +3,7 @@ index: 0
 text: 横幅 Banner
 componentIndex: 4
 sidebarDepth: 2
-componentIndex: 2
+
 ---
 
 # 横幅 Banner
