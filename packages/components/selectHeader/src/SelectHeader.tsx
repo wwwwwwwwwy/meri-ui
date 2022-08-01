@@ -51,8 +51,6 @@ const SelectHeader = defineComponent({
 			return props.searchable ? '搜索或选择内容' : '请选择'
 		})
 
-		const selectItems: Ref<ItemType[]> = ref([])
-
 		const getSelectItems = computed(() => {
 			return props.modelValue
 		})
@@ -179,7 +177,9 @@ const SelectHeader = defineComponent({
 										onClose={e => {
 											handleTagClose(e, index)
 										}}
-										onClick={handleClickTrigger}
+										onClick={e => {
+											handleClickTrigger(e)
+										}}
 									></Tag>
 								)
 							})
