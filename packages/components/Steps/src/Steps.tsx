@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-01 17:00:14
+ * @LastEditTime: 2022-08-02 15:45:30
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
@@ -79,8 +79,6 @@ const Steps = defineComponent({
                                 {_item.size >= 30 ? <m-tips content={_item.title} showArrow={false} placement={"top-start"}>
                                     <div class='m-steps-item-title' >{_item.title}</div>
                                 </m-tips> : <div class='m-steps-item-title' >{_item.title}</div>}
-                                <div class='m-steps-item-title' >
-                                </div>
                                 <div class='m-steps-item-prompt'>{_item.tips}</div>
                             </div>
                         </div>
