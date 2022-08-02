@@ -1,15 +1,11 @@
 <template>
   <m-tabs :data="items" type="segment" v-model="on" size="large"></m-tabs>
-  large
   <div style="width: 100%"/>
   <m-tabs :data="items" type="segment" v-model="on" size="medium"></m-tabs>
-  medium
   <div style="width: 100%"/>
   <m-tabs :data="items" type="segment" v-model="on" size="small"></m-tabs>
-  small
   <div style="width: 100%"/>
   <m-tabs :data="items" item-width="150" type="segment" v-model="on" size="small"></m-tabs>
-  small 自定义 item宽度
 </template>
 
 
@@ -33,7 +29,7 @@ export default defineComponent({
       {
         id: "2",
         name: `标签二`,
-        disabled: false,
+        disabled: true,
       },
       {
         id: "3",
@@ -49,7 +45,6 @@ export default defineComponent({
       {
         id: "5",
         name: `标签五`,
-        disabled: true,
       },
     ]);
 

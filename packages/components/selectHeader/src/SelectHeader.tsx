@@ -1,6 +1,5 @@
-import { defineComponent, h, ref, Ref, computed, watch, watchEffect, Fragment } from 'vue'
+import { defineComponent, h, ref, computed } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
-import _, { isEqual } from 'lodash'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import type { ItemType } from '../../select/src/token'
 // @ts-ignore
@@ -8,6 +7,7 @@ import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 import Tips from '../../tips/src/Tips'
+import { useIsEllipsis } from '../../select/src/useIsEllipsis'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
@@ -51,8 +51,6 @@ const SelectHeader = defineComponent({
 			return props.searchable ? '搜索或选择内容' : '请选择'
 		})
 
-		const selectItems: Ref<ItemType[]> = ref([])
-
 		const getSelectItems = computed(() => {
 			return props.modelValue
 		})
@@ -95,6 +93,8 @@ const SelectHeader = defineComponent({
 			emit('update:modelValue', val)
 		}
 
+		const single = templateRef<HTMLElement>('single', null)
+		const isSingleTips = useIsEllipsis(single)
 		// watch(
 		// 	() => props.modelValue,
 		// 	newVal => {
@@ -179,7 +179,9 @@ const SelectHeader = defineComponent({
 										onClose={e => {
 											handleTagClose(e, index)
 										}}
-										onClick={handleClickTrigger}
+										onClick={e => {
+											handleClickTrigger(e)
+										}}
 									></Tag>
 								)
 							})
@@ -199,15 +201,18 @@ const SelectHeader = defineComponent({
 									</div>
 								)
 							},
-							trigger: () => {
+							default: () => {
 								return (
-									<Tag closable={false} isShowTip={false}>
-										+{getHideNum.value}
-									</Tag>
+									<span>
+										<Tag closable={false} isShowTip={false}>
+											+{getHideNum.value}
+										</Tag>
+									</span>
 								)
 							}
 						}
-						const endTag = getHideNum.value > 0 ? <Tips v-slots={tipsSlots}></Tips> : null
+						const endTag =
+							getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top" showArrow></Tips> : null
 						return (
 							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
@@ -230,7 +235,7 @@ const SelectHeader = defineComponent({
 									</div>
 								)
 							},
-							trigger: () => {
+							default: () => {
 								return (
 									<span searchable={props.searchable} class="m-select-inner-multiple">
 										已选择
@@ -240,13 +245,20 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots}></Tips>
+						return <Tips v-slots={tipsSlots} placement="top" showArrow></Tips>
 					}
 					default:
 						return (
-							<span searchable={props.searchable} class="m-select-inner-value">
-								{getSelectNames.value}
-							</span>
+							<Tips
+								content={getSelectNames.value}
+								disabled={!isSingleTips.value}
+								placement="top"
+								showArrow
+							>
+								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
+									{getSelectNames.value}
+								</span>
+							</Tips>
 						)
 				}
 			}
