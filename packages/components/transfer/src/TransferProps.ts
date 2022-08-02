@@ -21,7 +21,7 @@ export type TreeNode = {
 
 export type selectIds = string | number;
 
-export default {
+const transfer = {
     // tree数据
     data: {
         type: Array as PropType<Array<TreeNode>>,
@@ -57,4 +57,6 @@ export default {
         type: Boolean as PropType<boolean>,
         default: false
     }
-}
+} as const
+
+export default transfer;
