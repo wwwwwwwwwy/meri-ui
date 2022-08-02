@@ -1,7 +1,7 @@
 <template>
   <m-radio-group v-model="radio">
-    <m-radio label="111111">111111</m-radio>
-    <m-radio label="22222222">22222222</m-radio>
+    <m-radio label="选项1">选项1</m-radio>
+    <m-radio label="选项2">选项2</m-radio>
   </m-radio-group>
 </template>
 
@@ -26,7 +26,7 @@ export default defineComponent({
       },
     ]);
 
-    const radio = ref("111111");
+    const radio = ref("选项1");
 
     return { items, radio };
   },
