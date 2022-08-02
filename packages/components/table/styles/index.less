@@ -57,6 +57,11 @@
         position: sticky;
         left: 0;
         z-index: 100;
+
+        .m-table-rows-group-row {
+            border-top-left-radius: var(--big-radius);
+            border-bottom-left-radius: var(--big-radius);
+        }
     }
 
     // 锁定右边
@@ -64,6 +69,11 @@
         position: sticky;
         right: 0;
         z-index: 100;
+
+        .m-table-rows-group-row {
+            border-top-right-radius: var(--big-radius);
+            border-bottom-right-radius: var(--big-radius);
+        }
     }
 
     // 中间
@@ -207,11 +217,12 @@
     .m-table-rows-group {
         display: flex;
         flex-flow: column nowrap;
+        background: var(--gray-0);
 
         &-row {
 
-            &.on{
-                background: red;
+            &.on {
+                background: var(--gray-200);
             }
 
             display: flex;
