@@ -6,19 +6,21 @@
 -->
 <template>
 	<div class="main">
-		<m-message-box v-model="modelValue" :closeOnClickModal="true"></m-message-box>
-		<m-button @click="modelValue = !modelValue">打开</m-button>
+		<m-button @click="open">打开</m-button>
 	</div>
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, ref } from 'vue'
-
+import { MessageBox } from '../packages/components/messageBox/src/message'
 export default defineComponent({
 	components: {},
 	setup() {
 		const modelValue = ref(false)
-		return { modelValue }
+		const open = () => {
+			MessageBox({})
+		}
+		return { modelValue, open }
 	}
 })
 </script>
@@ -30,5 +32,4 @@ body,
 	height: 100%;
 	margin: 0;
 }
-
 </style>

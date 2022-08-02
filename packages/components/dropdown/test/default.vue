@@ -1,7 +1,7 @@
 <template>
   <div><m-dropdown :options="options" text="Dropdown List"> </m-dropdown></div>
   <div>
-    <m-dropdown :options="options" text="Dropdown List" type="button" trigger="click" @change="change"> </m-dropdown>
+    <m-dropdown :options="options" text="Dropdown List" type="button" trigger="click" @change="change" placement="bottom-end"> </m-dropdown>
   </div>
 </template>
 

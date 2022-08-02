@@ -5,7 +5,6 @@ import { messageBoxProps } from './message-box-type'
 
 export default defineComponent({
 	name: 'MessageBox',
-	emits: ['update:modelValue'],
 	props: messageBoxProps,
 	setup(props, { slots, emit, attrs }) {
 		const visible = ref<boolean>(true)
@@ -23,7 +22,16 @@ export default defineComponent({
 					v-model={visible.value}
 					style={{ 'z-index': zIndex.value }}
 				>
-					<div class={['m-message-box']}>12312312312</div>
+					<div class="m-messagebox">
+						<div class="m-messagebox__content">
+							<div class="m-messagebox__icon"></div>
+							<div class="m-messagebox__main">
+								<div class="m-messagebox__main-title">{props.title}</div>
+								<div class="m-messagebox__main-text">{props.content}</div>
+							</div>
+						</div>
+						<div class="m-messagebox__footer"></div>
+					</div>
 				</FixedOverlay>
 			</Teleport>
 		)
