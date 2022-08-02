@@ -46,6 +46,6 @@ export * from './guide'
 export * from './search'
 export * from './drawer'
 export * from './popover'
-export * from './SidebarCustom'
+export * from './sidebarCustom'
 export * from './messageBox'
 

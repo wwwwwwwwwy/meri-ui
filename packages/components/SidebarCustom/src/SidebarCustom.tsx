@@ -109,10 +109,7 @@ const SidebarCustom = defineComponent({
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
             }
-
-            // const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <img class={'icon-img-right'} onClick={(onClickHideRight)} src={doubleright} /></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><img class={'icon-img-left'} onClick={(onClickHideRight)} src={doubleleft} style={'left:' + (Number(widthO.value) - 16) + 'px'} /></span></div>
-            const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <span class={'icon-img-right'} onClick={(onClickHideRight)}  >{typeObj.right}</span></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} >{typeObj.lefta}</span></span></div>
-
+            const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <span class={'icon-img-right'} onClick={(onClickHideRight)}  > <Righta /></span></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} > <Lefta /></span></span></div>
             //   切换 左右icon
             const ifShowDiv = ifButtonShow.value ? (<div class={['p-SidebarCustomProps',]} style={'width:' + widthO.value + 'px'}><div class={['p-content']}>{slots.default && slots.default()} </div> {iconRight}</div>) : iconRight
 
