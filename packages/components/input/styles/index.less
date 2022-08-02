@@ -146,12 +146,16 @@
         cursor: pointer;
         min-width: 95px;
         text-align: center;
+        height: 100%;
         &>span{
             color: #C4C4C4;
         }
         .verification-text {
             min-width: 84px;
-            text-align: center;
+            height: calc(100% - 10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin: 0 5px;
             color: var(--blue-500);
         }
