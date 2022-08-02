@@ -1,4 +1,4 @@
-lockfileVersion: 5.4
+lockfileVersion: 5.3
 
 specifiers:
   '@babel/types': ^7.15.6
@@ -6565,7 +6565,7 @@ packages:
       glob: 7.2.3
     dev: true
 
-  /rollup-plugin-esbuild/4.9.1_xahwbuuxcwo4shjnyq5p6ybh6y:
+  /rollup-plugin-esbuild/4.9.1_esbuild@0.13.15+rollup@2.77.2:
     resolution: {integrity: sha512-qn/x7Wz9p3Xnva99qcb+nopH0d2VJwVnsxJTGEg+Sh2Z3tqQl33MhOwzekVo1YTKgv+yAmosjcBRJygMfGrtLw==}
     engines: {node: '>=12'}
     peerDependencies:
@@ -7302,7 +7302,7 @@ packages:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
     dev: true
 
-  /ts-jest/27.1.5_bwusnt4esun2xxcudij25pquya:
+  /ts-jest/27.1.5_0da926cf84951babdc541a13aebe14c0:
     resolution: {integrity: sha512-Xv6jBQPoBEvBq/5i2TeSG9tt/nqkbpcurrEG1b+2yfBrcJelOZF9Ml6dmyMh7bcW9JyFbRYpR5rxROSlBLTZHA==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
     hasBin: true
@@ -7664,10 +7664,10 @@ packages:
       prismjs: 1.28.0
       rimraf: 3.0.2
       rollup: 2.77.2
-      rollup-plugin-esbuild: 4.9.1_xahwbuuxcwo4shjnyq5p6ybh6y
+      rollup-plugin-esbuild: 4.9.1_esbuild@0.13.15+rollup@2.77.2
       semver: 7.3.7
       sirv: 1.0.19
-      ts-jest: 27.1.5_bwusnt4esun2xxcudij25pquya
+      ts-jest: 27.1.5_0da926cf84951babdc541a13aebe14c0
       typescript: 4.7.4
       vite: 2.9.14_less@4.1.3
       vue: 3.2.37
