@@ -6,6 +6,7 @@
   <m-button type="default" @click="openInfoMessage">Info</m-button> 
   <m-button type="primary" @click="openAreaDefault">多行文本</m-button>
   <m-button type="default" @click="openAreaError">多行文本错误状态</m-button>
+  <m-button type="primary" @click="openCustomIcon">自定义icon</m-button>
 </template>
 
 <script lang="ts">
@@ -15,6 +16,19 @@ import MButton from '../../button/index.ts';
 export default defineComponent({
   components: { MButton},
   setup() {
+    const openCustomIcon = () => {
+      $Message.customIcon({
+        title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
+        showClose: true,
+        duration: 2000,
+        customIcon: 'IconMeriComponentShow',
+        className: 'message_custom',
+        button: 'default',
+        buttonClick: ()=>{
+          console.log(1111)
+        }
+      })
+    }
     const openAreaDefault = () => {
       $Message.Default({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
@@ -88,7 +102,7 @@ export default defineComponent({
       });
     }
 
-    return { success, error, openDefaultMessage,  openInfoMessage, openAreaError, openAreaDefault};
+    return { success, error, openDefaultMessage,  openInfoMessage, openAreaError, openAreaDefault, openCustomIcon};
   },
 });
 </script>
