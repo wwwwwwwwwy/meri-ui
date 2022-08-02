@@ -316,6 +316,9 @@ const Select = defineComponent({
 					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
 					return
 				}
+				if (!refPopup.value) {
+					return
+				}
 				if (props.virtual) {
 					scrollTo(index as number)
 					return
@@ -463,15 +466,15 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="m-select-zoom">
-						{props.isTree || selfOpen.value ? (
-							<div
-								class="m-select-window"
-								style={{ ...windowStyle, ...getMenuSizeProp.value }}
-								v-show={!props.isTree || selfOpen.value}
-							>
-								{popup}
-							</div>
-						) : null}
+						<div
+							class="m-select-window"
+							style={{ ...(selfOpen.value ? windowStyle : {}), ...getMenuSizeProp.value }}
+							v-show={selfOpen.value}
+						>
+							{popup}
+						</div>
+						{/* {props.isTree || selfOpen.value ? (
+						) : null} */}
 					</Transition>
 				</Teleport>
 			)
