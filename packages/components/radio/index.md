@@ -13,22 +13,22 @@ sidebarDepth: 2
 
 ### modelValue 状态
 
-<demo src="./test/state.vue" langue="vue"  title="状态演示" desc="通过 `modelValue` 等于checked、uncheck来控制radio的状态。">
+<demo src="./test/state.vue" langue="vue"  title="状态演示" desc="通过 modelValue 等于checked、uncheck来控制radio的状态。">
 </demo>
 
 ### Disable 类型
 
-<demo src="./test/disable.vue" langue="vue"  title="状态演示" desc="通过 `Disable` 控制radio的状态。">
+<demo src="./test/disable.vue" langue="vue"  title="状态演示" desc="通过 Disable 控制radio的状态。">
 </demo>
 
 ### v-model 类型
 
-<demo src="./test/model.vue" langue="vue"  title="状态演示" desc="通过 `v-model` 控制组件的状态。">
+<demo src="./test/model.vue" langue="vue"  title="状态演示" desc="通过 v-model 控制组件的状态。">
 </demo>
 
 ### size 尺寸
 
-<demo src="./test/size.vue" langue="vue"  title="尺寸" desc="通过 `size` 控制组件的大小。">
+<demo src="./test/size.vue" langue="vue"  title="尺寸" desc="通过 size 控制组件的大小。">
 </demo>
 
 
