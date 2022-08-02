@@ -6,7 +6,6 @@
         <m-button type="primary">primary</m-button>
       </template>
     </m-modal>
-	
      <m-button type="primary" @click="openModal">打开弹窗</m-button>
   </div>
 </template>
