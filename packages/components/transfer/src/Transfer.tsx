@@ -44,13 +44,15 @@ const Transfer = defineComponent({
          * @param row 当前选中的数据
          */
         const treeChange = (selected: any, row: TreeNode) => {
+            console.log(selected, row)
             if (props.linkage) {
                 // 联动
                 data.selectedData = setSelectedData([], props.data)
             } else {
                 // 不联动
                 // lastStage为true表示只能选择末级，处理方式与不联动一样
-                if (row.checked === 'checked') {
+                
+                if (row?.checked === 'checked') {
                     data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
                 } else {
                     data.selectedData = data.selectedData.filter(d => d.id !== row.id);
