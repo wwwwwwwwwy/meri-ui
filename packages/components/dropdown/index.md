@@ -83,14 +83,10 @@ sidebarDepth: 2
 | slotName | String | 每项插槽的名称 | 
 ### Dropdown 插槽
 
-| 参数       | 类型   | 说明 |
-| :--------- | :----- | :---------------- |
-| label | String | 下拉操作项内容 (必须)|
-| key | String | 下拉操作项唯一标识(必须) |
-| disabled | Boolean | 下拉操作项是否禁用 |
-| type | String | 分组下拉的类型（可选值divider） |
-| divider | Boolean | 是否展示分割线 | 
-| slotName | String | 每项插槽的名称 | 
+| 名称名  | 说明                        |
+| :------ | :-------------------------- |
+| empty | 空状态 |
+| slotName | 每项插槽的名称 | 
 ### Dropdown Methods
 | 名称     | 类型                 | 说明                   |
 | -------- | -------------------- | ---------------------- |
