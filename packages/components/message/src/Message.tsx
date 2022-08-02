@@ -99,7 +99,6 @@ const Message = defineComponent({
                                                 }
                                                 {
                                                     item.type == 'customIcon' ? 
-                                                        // <component is={item.customIcon} size={20}></component>
                                                         <CurrenIcon size={20}/>
                                                      : ''
                                                 }
