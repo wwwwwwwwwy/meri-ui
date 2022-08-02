@@ -7,5 +7,5 @@ text: 单选框组 radioGroup
 
 ### modelValue 状态
 
-<demo src="./test/state.vue" langue="vue"  title="状态演示" desc="通过 `v-model` 控制组件的状态。">
+<demo src="./test/state.vue" langue="vue"  title="状态演示" desc="通过 v-model 控制组件的状态。">
 </demo>
