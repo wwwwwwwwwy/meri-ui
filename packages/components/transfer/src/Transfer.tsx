@@ -48,14 +48,17 @@ const Transfer = defineComponent({
             if (props.linkage) {
                 // 联动
                 data.selectedData = setSelectedData([], props.data)
+                console.log('联动选中', data.selectedData)
             } else {
                 // 不联动
                 // lastStage为true表示只能选择末级，处理方式与不联动一样
                 
                 if (row?.checked === 'checked') {
                     data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
+                    console.log('不联动选中' , data.selectedData)
                 } else {
                     data.selectedData = data.selectedData.filter(d => d.id !== row.id);
+                    console.log(data.selectedData)
                 }
             }
             emit("change", row, data.selectedData)
@@ -246,7 +249,7 @@ const Transfer = defineComponent({
                 }
                 if (d.children && d.children.length) setSelectedData(data, d.children);
             });
-
+            console.log('选中处理的数据', data)
             return data;
         }
 
