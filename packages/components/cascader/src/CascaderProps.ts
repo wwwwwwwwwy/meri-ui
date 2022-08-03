@@ -51,7 +51,7 @@ const CascaderProps = {
     // 是否多选
     multiple: {
         type: Boolean,
-        default: true,
+        default: false,
     },
     // 多选时，最多显示几个tab
     maxTagCount: {
@@ -62,6 +62,16 @@ const CascaderProps = {
     disabled: {
         type: Boolean,
         default: false
+    },
+    // 显示完整路径
+    showAllLevels: {
+        type: Boolean,
+        default: true
+    },
+    // 显示选中数量
+    showSelectCount: {
+        type: Boolean,
+        default: true
     }
 }
 

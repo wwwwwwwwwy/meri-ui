@@ -16,6 +16,7 @@
     align-items: center;
     position: relative;
 
+
     &:hover {
       border-color: #246FE5;
     }
@@ -43,37 +44,52 @@
           color: #C3C7CB;
         }
       }
+    }
 
-      //.cancel-icon {
-      //  display: none;
-      //}
-      //
-      //&:hover {
-      //  .cancel-icon {
-      //    display: block;
-      //  }
+    &_multiple {
+      position: absolute;
 
-        //.arrow-icon {
-        //  display: none;
-        //}
-      //}
+      .count {
+        display: flex;
+        align-items: center;
+
+        &__number {
+          color: #215DD9;
+          padding: 0 4px;
+          font-weight: bold;
+          cursor: pointer;
+        }
+      }
+
+
+      .tags {
+        display: flex;
+        align-items: center;
+
+        .label {
+          display: flex;
+          height: 24px;
+          align-items: center;
+          border-radius: 2px;
+          background: #EDF1F5;
+          margin-right: 4px;
+          padding: 0 8px;
+          cursor: pointer;
+        }
+      }
 
     }
 
-    &_tags {
-      position: absolute;
-      display: flex;
-      align-items: center;
+    &.disabled {
+      background: #EDF1F5;
+      cursor: not-allowed;
 
-      .label {
-        display: flex;
-        height: 24px;
-        align-items: center;
-        border-radius: 2px;
-        background: #EDF1F5;
-        margin-right: 4px;
-        padding: 0 8px;
-        cursor: pointer;
+      div, input, span {
+        cursor: not-allowed;
+      }
+
+      &:hover {
+        border-color: #C3C7CB;
       }
     }
   }
@@ -82,7 +98,7 @@
   &__list-box {
     display: inline-block;
     border-radius: 4px;
-    box-shadow: 0 2px 10px rgba(31, 36, 41, 0.1);
+    //box-shadow: 0 2px 10px rgba(31, 36, 41, 0.1);
 
     .m-cascader__list {
       padding: 8px 0;
@@ -91,6 +107,7 @@
       display: inline-block;
       border-radius: 0 4px 4px 0;
       float: left;
+      overflow: auto;
 
       &:not(:first-child) {
         box-shadow: inset 1px 0 0 #E4E6E7;
@@ -102,6 +119,7 @@
         height: 40px;
         padding: 0 12px;
         align-items: center;
+        width: 100%;
 
         &:hover {
           background: #EFF0F1;
@@ -114,6 +132,10 @@
 
         &-text {
           flex: 1;
+          width: calc(20vw - 50px);
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
         }
 
         > span {
@@ -121,6 +143,7 @@
           flex: 1;
           align-items: center;
           height: 100%;
+          width: 100%;
         }
       }
     }

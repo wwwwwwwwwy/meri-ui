@@ -26,7 +26,7 @@ const Cascader = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         // 绑定数据的平铺结构
-        let optionFlatList:any = ref([]);
+        let optionFlatList: any = ref([]);
         // 帮助方法 - 处理数据
         const helpGetTreeData = (treeData: any[], parent: any) => {
             treeData.forEach((item: any) => {
@@ -48,11 +48,11 @@ const Cascader = defineComponent({
         // 当前选中的数据Id
         let selectId = ref('');
         // 获取当前选中节点的所有父节点id：用于显示选中态
-        let selectParentIds:any = ref([]);
+        let selectParentIds: any = ref([]);
         // 初始化数据
-        let itemList:any = reactive([props.options]);
+        let itemList: any = reactive([props.options]);
         // 多选选中项
-        let multipleSelected:any = ref([]);
+        let multipleSelected: any = ref([]);
         // 是否Hover选中的input框
         let isHoverInput = ref(false);
 
@@ -129,6 +129,8 @@ const Cascader = defineComponent({
                     //2. 叶子节点，带着父级路径回显到input框中
                     if (!props.multiple) {
                         inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ');
+                        // 关闭下拉框
+                        selfOpen.value = false;
                         // 单选 - 触发选中事件
                         emit('change', item, event);
                     }
@@ -256,7 +258,7 @@ const Cascader = defineComponent({
         const renderUI = () => {
             const inputUI = (<div
                 ref="trigger"
-                class='m-cascader__result'
+                class={['m-cascader__result', props.disabled && 'disabled']}
                 style={{width: `${props.width}px`}}
             >
                 <div
@@ -265,11 +267,12 @@ const Cascader = defineComponent({
                     onMouseenter={handleInputMuouseenter}
                     onMouseleave={handleInputMouseleave}
                 >
-                    <span class='m-cascader__result_caption'>标签：</span>
+                    <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>
                     <input
                         type="text"
                         placeholder={placeholderText.value}
                         value={inputValue.value}
+                        disabled={props.disabled}
                         // readonly
                     />
                     {isShowClearIcon.value ? <IconMeriComponentCancel
@@ -281,26 +284,35 @@ const Cascader = defineComponent({
                     />}
                 </div>
                 {/*多选选中的tags*/}
-                <div class='m-cascader__result_tags'>
-                    {multipleSelected.value.map((o: any, index: number) => {
-                        return (index < props.maxTagCount && (<span class="label">
+                {!!multipleSelected.value.length && (<div class='m-cascader__result_multiple'>
+                    {props.showSelectCount ?
+                        (<div class='count'>
+                            已选择<span class='count__number'>{multipleSelected.value.length}</span>项
+                        </div>) : (
+                            <div class='tags'>
+                                {multipleSelected.value.map((o: any, index: number) => {
+                                    return (index < props.maxTagCount && (<span class="label">
                                 {o.name}
-                            <IconMeriComponentClose
-                                onclick={(event: Event) => {
-                                    handleCheckClose(o, event)
-                                }}
-                            />
+                                        <IconMeriComponentClose
+                                            onclick={(event: Event) => {
+                                                handleCheckClose(o, event)
+                                            }}
+                                        />
                             </span>))
-                    })}
-                    {multipleSelected.value.length > props.maxTagCount && (
-                        <span class="label">+{multipleSelected.value.length - props.maxTagCount}</span>)}
-                </div>
+                                })}
+                                {multipleSelected.value.length > props.maxTagCount && (
+                                    <span class="label">+{multipleSelected.value.length - props.maxTagCount}</span>)}
+                            </div>
+                        )}
+                </div>)}
+
+
             </div>)
             const contentUI = (
                 <div>
                     <div class='m-cascader__list-box'>
                         {
-                            itemList.map((o, level) => {
+                            itemList.map((o: any, level: number) => {
                                 return (<div
                                     class='m-cascader__list'
                                     style={{width: `${props.width / 2}px`}}
@@ -314,11 +326,13 @@ const Cascader = defineComponent({
                                                         handleClick(item, level, event)
                                                     }}
                                                 >
-                                                    <MCheckbox
-                                                        v-model={item.checked}
-                                                        onClick={(event: Event) => handleCheckChange(item, event)}
-                                                    />
-                                                    <span>
+                                                    {
+                                                        props.multiple && (<MCheckbox
+                                                            v-model={item.checked}
+                                                            onClick={(event: Event) => handleCheckChange(item, event)}
+                                                        />)
+                                                    }
+                                                    <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
                                                         <span class='m-cascader__list_item-text'>{item.name}</span>
                                                         {/*有子集的显示右侧的展开箭头*/}
                                                         {Array.isArray(item.children) && item.children.length &&
