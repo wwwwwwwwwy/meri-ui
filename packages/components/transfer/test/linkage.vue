@@ -1,5 +1,5 @@
 <template>
-    <m-transfer :data="transferData.treeData" @change="handleChange"></m-transfer>
+    <m-transfer :data="transferData.treeData" @change="handleChange" :linkage="true"></m-transfer>
 </template>
 
 <script lang="ts">

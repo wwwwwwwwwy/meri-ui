@@ -2,21 +2,24 @@
  * @Author: wangyongcun
  * @Date: 2021-08-20 02:19:49
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-15 11:50:53
+ * @LastEditTime: 2022-07-26 14:45:29
  * @Description: vite 增量配置信息
  */
 import { defineConfig } from 'vite'
-import vueJsx from "@vitejs/plugin-vue-jsx";
-const path = require('path');
+import vueJsx from '@vitejs/plugin-vue-jsx'
+const path = require('path')
 export default defineConfig({
-  plugins: [vueJsx()],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'packages')
-    }
-  },
-  esbuild: {
-    jsxFactory: 'h',
-    jsxFragment: 'Fragment'
-  }
+	plugins: [vueJsx()],
+	resolve: {
+		alias: {
+			'@': path.resolve(__dirname, 'packages')
+		}
+	},
+	esbuild: {
+		jsxFactory: 'h',
+		jsxFragment: 'Fragment'
+	},
+	server: {
+		port: 8020
+	}
 })

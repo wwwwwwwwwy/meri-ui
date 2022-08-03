@@ -2,6 +2,7 @@
 index: 0
 text: 对话框 Modal
 sidebarDepth: 2
+componentIndex: 2
 ---
 
 # 对话框 Modal
@@ -17,11 +18,12 @@ sidebarDepth: 2
 
 
 ###  类型 full
-<demo src="./test/type.vue" langue="vue"  title="mode等于info或者error没有插槽" desc="宽度固定不用设置宽度">
+<demo src="./test/type2.vue" langue="vue"  title="自定义宽度" desc="自定义宽度">
 </demo>
 
 ###  类型 deafult
-<demo src="./test/type2.vue" langue="vue"  title="mode等于info或者error没有插槽" desc="宽度固定不用设置宽度">
+
+<demo src="./test/type.vue" langue="vue"  title="全屏" desc="宽度固定不用设置宽度">
 </demo>
 
 ## API

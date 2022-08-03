@@ -125,7 +125,12 @@ const treeSelectProps = {
     //最大标签数 0为不限制有多少显示多少
     maxTagCount:{
         type:Number as PropType<number>,
-        default:3
+        default:2
+    },
+    //最大标签展示字符数
+    maxTagTextLength:{
+        type: Number as PropType<number>,
+        default:0
     },
     // 确认后自动清除搜索结果
 	autoClearSearch: {
@@ -151,6 +156,16 @@ const treeSelectProps = {
     showParentName:{
         type: Boolean as PropType<boolean>,
 		default: true
+    },
+    //前置标题
+    prefix: {
+		type: String as PropType<string>,
+		default: ''
+	},
+    // 多选状态下是否将hover动作分离
+    detachHoverAction:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 } as const;

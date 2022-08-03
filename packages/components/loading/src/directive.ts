@@ -5,7 +5,7 @@
  * @fileName: directive
  */
 import {DirectiveBinding, isRef, ref, UnwrapRef} from "vue";
-import loading, {LoadingInstance, LoadingOptions} from "./service";
+import {createLoadingComponent, LoadingInstance, LoadingOptions} from "./service";
 import {isObject, isString} from "lodash";
 
 const INSTANCE_KEY = Symbol('MLoading')
@@ -50,7 +50,7 @@ function createInstance(el: ElementLoading, binding: DirectiveBinding<LoadingBin
     }
 
     el[INSTANCE_KEY] = {
-        instance: loading(options),
+        instance: createLoadingComponent(options),
         options,
     }
 }

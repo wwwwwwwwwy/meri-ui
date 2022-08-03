@@ -11,7 +11,12 @@ sidebarDepth: 2
 
 ## 基础用法
 
-<demo src="./test/select.vue" langue="vue"  title="单选下拉" desc="适用广泛的基础单选 v-model 的值为当前被选中的 item 的 id 属性值, 如果使用template风格则选中值为m-option的value属性">
+<demo src="./test/select.vue" langue="vue"  title="单选下拉" desc="适用广泛的基础单选 v-model 的值为当前被选中的 item 的 id 属性值, 如果使用template风格则选中值为m-option的value属性, 「选择内容需要滚动才可查看时，再次打开后会自动定位到已选内容」">
+</demo>
+
+## 带搜索
+
+<demo src="./test/search.vue" langue="vue"  title="搜索示例" desc="searchable属性打开触发器搜索,基于panelHeader插槽可以实现各种形式的下拉面板带搜索">
 </demo>
 
 ## 多选下拉
@@ -32,6 +37,16 @@ sidebarDepth: 2
 ## 虚拟列表的选择器
 
 <demo src="./test/virtual.vue" langue="vue"  title="开启虚拟列表" desc="通过virtual属性设置是否开启虚拟列表, 建议只有当数据量较大的时候开启虚拟列表,开启虚拟列表, 必须传入options属性">
+</demo>
+
+## 可自定义下拉列表宽度
+
+<demo src="./test/width.vue" langue="vue"  title="自定义示例" desc="通过menuSize属性可以自定义下拉列表宽度,支持预设的string类型和number类型">
+</demo>
+
+## 可自定义下拉列表内容
+
+<demo src="./test/custom.vue" langue="vue"  title="自定义示例" desc="searchable属性打开触发器搜索,基于panelHeader插槽可以实现各种形式的下拉面板带搜索">
 </demo>
 
 ## 自定义触发器
@@ -58,10 +73,11 @@ sidebarDepth: 2
 | mode               | string               | 'multiple'&#124;'tags'                               | 'multiple'                  | 仅开启多选有效,显示模式为标签或者'已选择 XX                           |
 | placeholder        | string               | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                                                |
 | size               | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium"                    | 设置触发器和下拉框的宽度                                              |
-| menuSize           | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto' | "medium"                    | 单独设置下拉框的宽度                                                  |
+| menuSize           | number &#124; string |'min'&#124; 'small' &#124; 'medium' &#124; 'large' &#124;'max'&#124; 'auto' | "medium"                    | 单独设置下拉框的宽度                                                  |
 | maxScrollHeight    | number &#124;        | --                                                   | --                          | 设置下拉菜单可滚动区域的最大高度                                      |
 | maxTagCount        | number               | --                                                   | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
 | maxTagTextLength   | number               | <br />                                               | 0                           | 最大显示的 tag 文本长度                                               |
+| maxTagWidth   | number               | <br />                                               | 0                           | 最大 tag 宽度                                               |
 | placement          | string               | Flow                                                 | --                          | 设定下拉框的弹出方向                                                  |
 | virtual            | boolean              | --                                                   | false                       | 是否开启虚拟列表                                                      |
 | isShowEmpty        | boolean              | --                                                   | undefined                   | 自定义显示空插槽                                                      |

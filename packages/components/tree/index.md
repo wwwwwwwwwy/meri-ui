@@ -1,5 +1,6 @@
 ---
 index: 0
+componentIndex: 4
 text: 树 Tree
 sidebarDepth: 2
 ---

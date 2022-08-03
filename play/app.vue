@@ -1,99 +1,79 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-08-03 18:06:27
+-->
 <template>
-  <div>
-    <m-dropdown type="primary" :width="200" :items="list" @itemClick="clickItem"
-      >primary
-    </m-dropdown>
-
-    <m-dropdown :width="200" :items="list" @itemClick="clickItem"
-      >default
-    </m-dropdown>
-
-    <m-dropdown type="link" :width="200" :items="list" @itemClick="clickItem"
-      >link
-    </m-dropdown>
-
-    <m-dropdown type="text" :width="200" :items="list" @itemClick="clickItem"
-      >text
-    </m-dropdown>
-
-    <m-dropdown
-      type="primary"
-      splitButton="true"
-      :width="200"
-      :items="list"
-      @itemClick="clickItem"
-      >primary + splitButton
-    </m-dropdown>
-
-    <m-dropdown
-      :width="200"
-      splitButton="true"
-      :items="list"
-      @itemClick="clickItem"
-      >default + splitButton
-    </m-dropdown>
-
-    <m-dropdown
-      type="link"
-      splitButton="true"
-      :width="200"
-      :items="list"
-      @itemClick="clickItem"
-      >link + splitButton
-    </m-dropdown>
-
-    <m-dropdown
-      type="text"
-      splitButton="true"
-      :width="200"
-      :items="list"
-      @itemClick="clickItem"
-      >text + splitButton
-    </m-dropdown>
-
-    <m-cascader :options="list"/>
-  </div>
+	<div class="main">
+		<m-button @click="open">打开</m-button>
+		<m-button @click="openprimary">打开primary</m-button>
+		<m-button @click="opendanger">打开danger</m-button>
+	</div>
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-
+import { computed, defineComponent, h, ref } from 'vue'
+import MessageBox from '../packages/components/messageBox/src/message'
+import { IconMeriComponentNotificationError } from 'meri-icon'
 export default defineComponent({
-  setup() {
-    const list = ref([
-      {
-        id: "f",
-        name: "水果",
-        children:[
-          {
-            id:"11",
-            name:"苹果"
-          },
-          {
-            id:"12",
-            name:"香蕉"
-          }
-        ]
-      },
-      {
-        id: "d",
-        name: "动物",
-        children:[
-          {
-            id:"22",
-            name:"狗"
-          },
-          {
-            id:"23",
-            name:"猫"
-          },
-        ]
-      },
-    ]);
-
-    const clickItem = (...argu: any) => console.log(argu);
-
-    return { list, clickItem };
-  },
-});
+	components: {},
+	setup() {
+		const modelValue = ref(false)
+		const open = () => {
+			MessageBox.confirm({
+				type: 'default',
+				title: '标题',
+				message: `<b>This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)</b>`,
+				useHtmlString: true,
+				callback(action, app) {
+					console.log(action)
+					console.log(app)
+				}
+			})
+				.then(() => {
+					console.log('confirm')
+				})
+				.catch(() => {
+					console.log('cancel')
+				})
+		}
+		const openprimary = () => {
+			MessageBox({
+				type: 'primary',
+				message: h('p', { style: { color: 'red' } }, '这是虚拟dom'),
+				icon: h(IconMeriComponentNotificationError, { size: 24 })
+			})
+				.then(() => {
+					console.log('confirm')
+				})
+				.catch(() => {
+					console.log('cancel')
+				})
+		}
+		const opendanger = () => {
+			MessageBox({
+				type: 'danger',
+				title: '危险',
+				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
+			})
+				.then(() => {
+					console.log('confirm')
+				})
+				.catch(() => {
+					console.log('cancel')
+				})
+		}
+		return { modelValue, open, openprimary, opendanger }
+	}
+})
 </script>
+
+<style lang="less">
+html,
+body,
+#app {
+	height: 100%;
+	margin: 0;
+}
+</style>

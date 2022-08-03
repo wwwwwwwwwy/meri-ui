@@ -5,13 +5,13 @@ import treeProps, {selectIds, TreeNode} from "./TreeProps"
 import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
+import {IconMeriComponentArrowDown} from 'meri-icon'
 import _, { isEqual } from 'lodash'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange"],
     setup(props, { slots, attrs, emit }) {
-        console.log(props.modelValue)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
@@ -130,7 +130,7 @@ const Tree = defineComponent({
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
-            if(!isEqual(newVal,Array.from(toRaw(selected.value)).map((node)=>node[props.nodeKey]))){
+            if(!isEqual(newVal,oldVal)){
                 treeChangeField(source,'checked','uncheck')
                 for(let i = 0;i<props.modelValue.length;i++){
                     let id = props.modelValue[i]
@@ -234,6 +234,12 @@ const Tree = defineComponent({
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
+                    if(props.detachHoverAction && !props.lastStage){
+                        let className = (e.target as HTMLElement)?.className
+                        if(className.includes('m-tree-node__content') || className.includes('icon')){
+                            return
+                        }
+                    }
                     if(!props.multiple){
                         if(props.lastStage && node[nodeChildren]?.length){
                             node.open = !node.open
@@ -270,6 +276,12 @@ const Tree = defineComponent({
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
+                    if(props.detachHoverAction && !props.lastStage){
+                        let className = (e.target as HTMLElement)?.className
+                        if(className.includes('m-tree-node__content') || className.includes('icon')){
+                            return
+                        }
+                    }
                     if(!props.multiple){
                         if(props.lastStage && node[nodeChildren]?.length){
                             node.open = !node.open
@@ -305,7 +317,7 @@ const Tree = defineComponent({
         const nodeClass = (node:TreeNode) =>{
             const iClassNames = _.cloneDeep(nodeClassNames.value)
             node.open && iClassNames.add('is-expanded')
-            node===currentNode.value && iClassNames.add('is-current')
+            // node===currentNode.value && iClassNames.add('is-current')
             node.disabled && iClassNames.add('is-disabled')
             return Array.from(iClassNames)
         }
@@ -449,12 +461,12 @@ const Tree = defineComponent({
             const icon = (node:TreeNode)=>(
                 node[nodeChildren]?.length?
                 <span class={['icon icon-arrow',node.open?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
-                    <svg  width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M5.42599 6.11135C5.18606 6.40056 4.74237 6.40056 4.50244 6.11135L0.802128 1.65106C0.477718 1.26003 0.755818 0.667968 1.2639 0.667968L8.66453 0.667968C9.17261 0.667968 9.45071 1.26003 9.12631 1.65106L5.42599 6.11135Z" fill="#8B949E"/>
-                    </svg>
+                    <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
                 </span>
                 :<span class="icon"></span>
             )
+
+            const label = (text:string)=><span class="label">{text}</span>
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点
@@ -466,11 +478,11 @@ const Tree = defineComponent({
                 let style;
                 if(lv===0){
                     style ={
-                        'padding-left':'12px',
+                        'padding-left':'8px',
                     }
                 }else{
                     style ={
-                        'padding-left':lv*(props.indent+22)+'px',
+                        'padding-left':lv*(props.indent+16)+8+'px',
                     }
                 }
                 
@@ -585,16 +597,17 @@ const Tree = defineComponent({
                     nodeList.map((node:TreeNode)=>{
                         const children = node[nodeChildren]
                         const open = children?.length
-                        const label= node[nodeLabel]
                         return (
                             <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
+                                <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
                                     {icon(node)}
-                                    {checkbox(node)}
-                                    {prefixSlot(node)}
-                                    {label}
-                                    {suffixSlot(node)}
-                                    {rowSuffixSlot(node)}
+                                    <div class="container">
+                                        {checkbox(node)}
+                                        {prefixSlot(node)}
+                                        {label(node[nodeLabel])}
+                                        {suffixSlot(node)}
+                                        {rowSuffixSlot(node)}
+                                    </div>
                                 </div>
                                 <Transition {...on} >
                                     {
@@ -620,7 +633,6 @@ const Tree = defineComponent({
                                 let {data,index} = node
                                 const children = data[nodeChildren]
                                 const open = children?.length
-                                const label= data[nodeLabel]
                                 const option = {
                                     key:data.id,
                                     style:{
@@ -629,13 +641,15 @@ const Tree = defineComponent({
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
+                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
                                             {icon(data)}
-                                            {checkbox(data)}
-                                            {prefixSlot(data)}
-                                            {label}
-                                            {suffixSlot(data)}
-                                            {rowSuffixSlot(data)}
+                                            <div class="container">
+                                                {checkbox(data)}
+                                                {prefixSlot(data)}
+                                                {label(data[nodeLabel])}
+                                                {suffixSlot(data)}
+                                                {rowSuffixSlot(data)}
+                                            </div>
                                         </div>
                                     </div>
 
@@ -666,7 +680,7 @@ const Tree = defineComponent({
                                     props.lastStage && children?.length?
                                     null:
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'']} onClick={(e)=>handleClickItem(e,data,'content')}>
+                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
                                             {checkbox(data)}
                                             {prefixSlot(data)}
                                             <span v-html={searchLabel(data)}></span>

@@ -8,7 +8,7 @@
 		  </div>
 	  </template>
       <template #footer>
-        <m-button type="default" @click='closeModal'>close</m-button>
+        <m-button type="default" @click.stop='closeModal'>close</m-button>
         <m-button type="primary">primary</m-button>
       </template>
     </m-modal>

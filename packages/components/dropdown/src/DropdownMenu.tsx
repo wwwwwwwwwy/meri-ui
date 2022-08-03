@@ -2,47 +2,50 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-21 15:24:39
+ * @LastEditTime: 2022-07-29 00:28:13
  */
-import { computed, defineComponent, h, ref, watch } from "vue";
-import { resolveWrappedSlot } from "../../utils/resolve-slot";
-import DropdownDivider from "./DropdownDivider";
-import DropdownItem from "./DropdownItem";
-import MInput from "../../input";
+import { computed, defineComponent, h, PropType, ref, watch } from 'vue';
+import { resolveWrappedSlot } from '../../utils/resolve-slot';
+import DropdownDivider from './DropdownDivider';
+import DropdownItem from './DropdownItem';
+import MInput from '../../input';
+import { OptionType } from './props';
 export default defineComponent({
   props: {
     options: {
-      type: Array,
-      default: () => [],
+      type: Array as PropType<OptionType[]>,
+      default: () => []
     },
     onSelect: {
-      type: Function,
+      type: Function
     },
     showDropdown: Boolean,
     activeItem: String,
-    search: String,
     emptyText: String,
     showSearch: Boolean,
+    search: {
+      type: [String, Number],
+      default: ''
+    }
   },
-  emits: ["select", "active"],
+  emits: ['select', 'active', 'updateSearch'],
   components: { MInput },
   setup(props, { emit, slots }) {
     const active: any = ref<string | undefined>(props.activeItem);
-    const search = ref<string>("");
+    const search = ref<string | number>(props.search);
     watch(active, () => {
       emit(
-        "select",
+        'select',
         active.value,
-        props.options.find((item: any) => {
+        props.options.find((item: OptionType) => {
           return item.key === active.value;
         })
       );
-      emit("active", active.value);
     });
     const searchFun = computed(() => {
       return (label: string) => {
         if (search.value) {
-          return label.indexOf(search.value) !== -1;
+          return label.indexOf(search.value + '') !== -1;
         } else {
           return true;
         }
@@ -58,48 +61,56 @@ export default defineComponent({
   },
   render() {
     return (
-      <div class="m-dropdown-menu">
+      <>
         {this.showSearch ? (
-          <div class="m-dropdown-item m-dropdown-input">
+          <div class="m-dropdown-input">
             <m-input
               value={this.search}
               onInput={(e: any) => {
                 this.search = e.target.value;
+                this.$emit('updateSearch', this.search);
               }}
               prefix-icon="IconMeriActionSearch"
               style="width:100%"
             ></m-input>
           </div>
         ) : null}
-        {this.optionList.length !== 0
-          ? this.options.map((dropdownitem: any) => {
-              const classItem = {
-                "is-active": this.active === dropdownitem.key,
-              };
-              if (dropdownitem.type === "divider") {
-                return (
-                  <DropdownDivider
-                    {...dropdownitem}
-                    style={{ display: this.search ? "none" : "flex" }}
-                  ></DropdownDivider>
-                );
-              } else {
-                return (
-                  <DropdownItem
-                    style={{ display: this.searchFun(dropdownitem.label) ? "flex" : "none" }}
-                    {...dropdownitem}
-                    value={dropdownitem.key}
-                    class={classItem}
-                    onSelect={(active) => (this.active = active)}
-                    showDropdown={this.showDropdown}
-                  ></DropdownItem>
-                );
-              }
-            })
-          : resolveWrappedSlot(this.$slots.empty, (empty) => empty) || (
-              <div class="m-dropdown-empty">{this.emptyText}</div>
-            )}
-      </div>
+
+        <div class="m-dropdown-menu">
+          {this.optionList.length !== 0
+            ? this.options.map((dropdownitem: any) => {
+                const classItem = {
+                  'is-active': this.active === dropdownitem.key,
+                  'm-dropdown__search': !this.searchFun(dropdownitem.label)
+                };
+                if (dropdownitem.type === 'divider') {
+                  return (
+                    <DropdownDivider
+                      {...dropdownitem}
+                      class={{ ['m-dropdown__search']: this.search }}
+                    ></DropdownDivider>
+                  );
+                } else {
+                  return (
+                    <DropdownItem
+                      {...dropdownitem}
+                      value={dropdownitem.key}
+                      class={classItem}
+                      onSelect={(active) => (this.active = active)}
+                      showDropdown={this.showDropdown}
+                    >
+                      {{
+                        ...this.$slots
+                      }}
+                    </DropdownItem>
+                  );
+                }
+              })
+            : resolveWrappedSlot(this.$slots.empty, (empty) => empty) || (
+                <div class="m-dropdown-empty">{this.emptyText}</div>
+              )}
+        </div>
+      </>
     );
-  },
+  }
 });

@@ -56,48 +56,62 @@
 		box-sizing: border-box;
 		padding-right: 24px;
 		padding-left: 12px;
-		// padding: 0 24px 0 12px;
 		min-height: 30px;
 		outline: none;
 		display: flex;
 		&-tags {
-			// vertical-align: middle;
 			margin-right: 4px;
 			height: fit-content;
+			flex-basis: 60%;
+			&[searchable='false'] {
+				flex-basis: 100%;
+			}
 		}
 		&-multiple {
 			overflow: hidden;
 			flex-shrink: 0;
 			white-space: nowrap;
-		}
-		&-num {
-			padding: 0 4px;
-			color: var(--primary-color);
+			&-num {
+				padding: 0 4px;
+				color: var(--primary-color);
+			}
+			&-tips {
+				display: flex;
+				gap: 4px;
+				flex-wrap: wrap;
+			}
 		}
 		&-value {
-			max-width: 60%;
+			display: inline-block;
+			flex-basis: 60%;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
 			flex-shrink: 0;
-			&[searchable='false'] {
-				max-width: 100%;
-			}
+			flex-grow: 1;
 		}
 		&-prefix {
+			display: inline-flex;
 			font-size: var(--font-m);
 			font-weight: 400;
 			color: var(--notes-color);
 			flex-shrink: 0;
-			max-width: 30%;
+			max-width: 40%;
 			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			align-items: center;
+			&[searchable='false'] {
+				max-width: 50%;
+			}
 		}
 		&-input {
+			flex-basis: 40%;
+			display: inline-block;
 			border: none;
 			outline: none;
-			flex-shrink: 1;
-			flex-basis: 100%;
 			min-width: 10%;
+			flex-grow: 1;
 			font-weight: 400;
 			font-size: var(--font-m);
 			color: var(--gray-900);
