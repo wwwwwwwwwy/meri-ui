@@ -61,13 +61,13 @@ export default defineComponent({
 					index < 4
 						? `超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长标题${index}:`
 						: `标题${index}:`,
-				fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
-				flex: (index % 3) + 1,
+				// fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
+				// flex: (index % 3) + 1,
 				minWidth: 50,
-				desc: '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息',
-				ellipsis: true,
-				// 当前是否支持排序
-				sortOder: true
+				// desc: '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息',
+				// ellipsis: true,
+				// // 当前是否支持排序
+				// sortOder: true
 			}))
 		)
 

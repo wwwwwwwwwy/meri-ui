@@ -1,5 +1,5 @@
 import { defineComponent, h, computed, inject } from 'vue';
-import { columns, setting, checkbox, checkboxStateValue, tableSortChange } from "./TableProps"
+import { columns, setting, checkbox, checkboxStateValue, tableSortChange, tableDragChange } from "./TableProps"
 import TableHeaderColumn from "./TableHeaderColumn";
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
@@ -20,12 +20,14 @@ const TableHeader = defineComponent({
         checkboxStateValue,
         // 排序的回调
         tableSortChange,
+        // 表格拖拽的回调
+        tableDragChange
     },
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
 
         return () => {
-            
+
 
             return (
 
@@ -36,7 +38,7 @@ const TableHeader = defineComponent({
                         </div>) : null
                     }
                     {
-                        props.columns.map(column => <TableHeaderColumn tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn>)
+                        props.columns.map(column => <TableHeaderColumn tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn>)
                     }
                     {
                         props.setting ? (<div class="m-table-viewport-container-setting">

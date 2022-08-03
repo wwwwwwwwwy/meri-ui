@@ -28,6 +28,9 @@ const Table = defineComponent({
         // 获取公用的变量
         const cssVars = GetStyleVarsBySize(props.size);
 
+        // 当前实现固定的阴影
+        const shadows = ref<(string | boolean)[]>([]);
+
         // 当前高亮的行
         const lineNumberOnId = ref<string>("");
 
@@ -171,25 +174,55 @@ const Table = defineComponent({
             }
 
             emit("orderChange", col, state);
+
+            emit("update:columns");
+        }
+
+        // 表格宽度改变
+        const tableDragChange = (col: Column, size: number) => {
+
+            console.log("tableDragChange");
+
+            const list = GetLastLevelColumns(props.columns);
+            // 找到当前列
+            const item = list.find(item => item.dataIndex === col.dataIndex);
+
+            if (item) {
+                if (col.width) {
+                    item.width = col.width + size;
+                }
+
+                emit("update:columns");
+            }
+        }
+
+        const scrollX = (e: Event) => {
+
+            if (e.target) {
+                const { scrollLeft, scrollWidth, offsetWidth } = e.target as HTMLInputElement;
+
+
+
+                // 清空阴影
+                shadows.value = [];
+                if (scrollLeft) {
+                    shadows.value.push("left")
+                }
+                if ((scrollLeft + offsetWidth) % scrollWidth > 2) {
+                    shadows.value.push("right")
+                }
+
+                if (ref_header.value) {
+                    ref_header.value.scrollLeft = scrollLeft;
+                }
+
+                if (ref_body.value) {
+                    ref_body.value.scrollLeft = scrollLeft;
+                }
+            }
         }
 
         return () => {
-            // console.log(tableSize.width.value)
-            // console.log(columnWidth.value)
-            // console.log(columns.value)
-
-            const scrollX = (e: Event) => {
-
-                if (e.target) {
-                    const { scrollLeft } = e.target as HTMLInputElement;
-                    if (ref_header.value) {
-                        ref_header.value.scrollLeft = scrollLeft;
-                    }
-                    if (ref_body.value) {
-                        ref_body.value.scrollLeft = scrollLeft;
-                    }
-                }
-            }
 
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
@@ -202,8 +235,8 @@ const Table = defineComponent({
                                 {/* 循环切割的部分 */}
                                 {
                                     segmentations.value.map((float, index, content) => (
-                                        <div class={`m-table-fix-${float}`}>
-                                            <TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={columns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
+                                        <div class={[`m-table-fix-${float}`, shadows.value.includes(float) ? 'shadow' : null]}>
+                                            <TableHeader tableDragChange={tableDragChange} tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={columns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
                                         </div>
                                     ))
                                 }
@@ -219,7 +252,7 @@ const Table = defineComponent({
                                 {/* 循环切割的部分 */}
                                 {
                                     segmentations.value.map((float, index) => (
-                                        <div class={`m-table-fix-${float}`}>
+                                        <div class={[`m-table-fix-${float}`, shadows.value.includes(float) ? 'shadow' : null]}>
                                             {
                                                 groups.value.map(item => <TableRow fixed={float} checkbox={props.checkbox && !index} checkChange={bodyCheckChange} row={item}></TableRow>)
                                             }

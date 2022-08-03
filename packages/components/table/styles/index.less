@@ -1,5 +1,13 @@
 @import '../../../theme/tools.less';
 
+
+.bordered {
+    border-top: var(--border-x) solid var(--gray-300);
+    border-bottom: var(--border-x) solid var(--gray-300);
+    border-left: var(--border-y) solid var(--gray-300);
+    border-right: var(--border-y) solid var(--gray-300);
+}
+
 .m-table {
     position: relative;
     display: flex;
@@ -8,8 +16,8 @@
     height: 600px;
     justify-content: flex-start;
     align-items: stretch;
-    border: 1px solid var(--red-500);
     box-sizing: border-box;
+    --border-x: .5px;
 
     // 排序组件
     &-table-sort {
@@ -58,6 +66,10 @@
         left: 0;
         z-index: 100;
 
+        &.shadow {
+            box-shadow: 6px 0px 6px 0px var(--gray-200);
+        }
+
         .m-table-rows-group-row {
             border-top-left-radius: var(--big-radius);
             border-bottom-left-radius: var(--big-radius);
@@ -69,6 +81,10 @@
         position: sticky;
         right: 0;
         z-index: 100;
+
+        &.shadow {
+            box-shadow: -6px 0px 6px 0px var(--gray-200);
+        }
 
         .m-table-rows-group-row {
             border-top-right-radius: var(--big-radius);
@@ -137,7 +153,7 @@
                         justify-content: center;
                         align-items: center;
                         height: var(--line-height);
-                        border: .5px solid var(--gray-300);
+                        .bordered();
 
                         &.hover :hover {
                             background: var(--gray-200);
@@ -160,6 +176,7 @@
                             display: flex;
                             justify-content: flex-start;
                             align-items: center;
+                            position: relative;
 
                             &-text {
                                 // width: 0;
@@ -178,6 +195,16 @@
                                     fill: var(--blue-500);
                                 }
                             }
+
+                            &-drag {
+                                position: absolute;
+                                right: 0;
+                                height: 20px;
+                                width: 8px;
+                                border-left: 1px solid red;
+                                border-right: 1px solid red;
+                                cursor: pointer;
+                            }
                         }
 
                         // 最后一级的列把高度铺满
@@ -194,7 +221,7 @@
                 justify-content: center;
                 align-items: center;
                 width: 48px;
-                border: .5px solid var(--gray-300);
+                .bordered();
                 background: var(--gray-100);
             }
         }
@@ -238,7 +265,7 @@
                 align-items: center;
                 text-align: center;
                 color: var(--gray-600);
-                border: .5px solid var(--gray-200);
+                .bordered();
                 height: var(--line-height);
                 min-width: 48px;
             }
@@ -252,7 +279,7 @@
 
                 &-cell {
                     display: inline-block;
-                    border: .5px solid var(--gray-200);
+                    .bordered();
                     text-align: left;
                     height: var(--line-height);
                     line-height: var(--line-height);

@@ -1,28 +1,28 @@
 import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
-import { Column, SortOrder, tableSortChange } from "./TableProps"
+import { Column, SortOrder, tableDragChange, tableSortChange } from "./TableProps"
 import { GetStyleOfRect } from './utils';
 import { IconMeriActionTips } from "meri-icon";
 import Popover from "../../popover"
 import TableSort from "./TableSort";
+import TableHeaderColumnDrag from './TableHeaderColumnDrag';
 
 const TableHeaderColumn = defineComponent({
     name: "TableHeaderColumn",
     props: {
         column: Object as PropType<Column>,
-        tableSortChange
+        tableSortChange,
+        tableDragChange
     },
     emits: [],
     setup(props, { slots, attrs, emit }) {
 
         return () => {
 
-            // console.log("TableHeaderColumnReRender")
-
             const style = GetStyleOfRect(props.column!);
 
             // 默认获取传入排序规则
             const onClick = () => {
-                debugger;
+
                 const stateList: SortOrder[] = ['ascend', 'descend', undefined];
 
                 let index = stateList.indexOf(props.column?.defaultSortOrder);
@@ -62,6 +62,9 @@ const TableHeaderColumn = defineComponent({
                             {
                                 props.column?.sortOder ? <TableSort {...props}></TableSort> : null
                             }
+                            {
+                                <TableHeaderColumnDrag {...props}></TableHeaderColumnDrag>
+                            }
                         </span>
 
                     </div>
@@ -69,7 +72,7 @@ const TableHeaderColumn = defineComponent({
                         props.column?.children ? (<div class="m-table-viewport-container-group">
                             {
                                 props.column?.children ? props.column?.children.map(column => {
-                                    return <TableHeaderColumn column={column}></TableHeaderColumn>
+                                    return <TableHeaderColumn  column={column}></TableHeaderColumn>
                                 }) : null
                             }
                         </div>) : null

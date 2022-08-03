@@ -150,6 +150,11 @@ export const tableSortChange = {
     type: Function as PropType<(col: Column, state: SortOrder) => void>,
 }
 
+// 表格拖拽
+export const tableDragChange = {
+    type: Function as PropType<(col: Column, size: number) => void>,
+}
+
 export default {
     checkbox,
     setting,
