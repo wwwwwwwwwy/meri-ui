@@ -12,7 +12,7 @@ sidebarDepth: 2
 <demo src="./test/line.vue" langue="vue"  title="Demo演示" desc="type为line状态下显示">
 </demo>
 
-### segment状态，自定义 item宽度
+### segment状态
 
 <demo src="./test/segment.vue" langue="vue"  title="Demo演示" desc="type为segment状态下显示">
 </demo>

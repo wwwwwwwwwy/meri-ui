@@ -1,11 +1,10 @@
 <template>
   <m-tabs :data="items" v-model="on" size="large"/>
-
   <div style="width: 100%"/>
   <m-tabs :data="items" v-model="on"></m-tabs>
-
+  <div style="width: 100%"/>
+  <m-tabs :data="items" :item-width="150" v-model="on" size="large"/>
 </template>
-
 
 <script lang="ts">
 import {defineComponent, ref, h} from "vue";
@@ -14,10 +13,6 @@ import MLogo from "../../logo";
 export default defineComponent({
   setup() {
 
-    const types = ref([
-      "medium",
-      "large"
-    ])
 
     const items = ref<any[]>([
       {
@@ -28,7 +23,7 @@ export default defineComponent({
       {
         id: "2",
         name: `标签二`,
-        disabled: false,
+        disabled: true,
       },
       {
         id: "3",
@@ -36,7 +31,6 @@ export default defineComponent({
         disabled: false,
         renderSlot: {
           html: `<div>(<span style="color: red">23</span>/100)</div>`,
-
         }
       },
       {
@@ -53,14 +47,13 @@ export default defineComponent({
       {
         id: "5",
         name: `标签五`,
-        disabled: true,
       },
     ]);
 
-    const on = ref("3");
+    const on = ref("1");
 
 
-    return {items, on, types};
+    return {items, on};
   },
 });
 </script>
