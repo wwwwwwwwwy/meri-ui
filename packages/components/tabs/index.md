@@ -1,6 +1,6 @@
 ---
 index: 0
-text: Tabs 页签
+text: 页签 Tabs
 componentIndex: 3
 sidebarDepth: 2
 ---
