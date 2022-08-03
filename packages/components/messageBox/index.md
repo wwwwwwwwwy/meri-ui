@@ -11,7 +11,7 @@ componentIndex: 2
 >
 > 
 >
-> 从设计上来说，`MessageBox` 的作用是美化系统自带的 `alert`、`confirm` ，因此适合展示较为简单的内容。 如果需要弹出较为复杂的内容，请使用 [Modal](/meri-plus/packages/components/modal/)。
+> 从设计上来说，`MessageBox` 的作用是美化系统自带的 `alert`、`confirm` ，因此适合展示较为简单的内容。 如果需要弹出较为复杂的内容，请使用 `Modal`。
 
 <demo src="./test/default.vue" langue="vue"  title="基础方法" desc="基础方法"></demo>
 

@@ -11,7 +11,7 @@ sidebarDepth: 2
 
 ### 基础用法
 
- `Popconfirm` 的属性与 `Popover` 很类似， 因此对于重复属性，请参考 [Popover](/meri-plus/packages/components/popover/) 的文档，在此文档中不做详尽解释。
+ `Popconfirm` 的属性与 `Popover` 很类似， 因此对于重复属性，请参考 `Popover` 的文档，在此文档中不做详尽解释。
 
 <demo src="./test/default.vue" langue="vue"  title="基础用法" desc="基础用法演示"></demo>
 
