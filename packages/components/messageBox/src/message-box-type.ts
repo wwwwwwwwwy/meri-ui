@@ -41,6 +41,8 @@ export interface MessageBoxProps {
 	icon?: string | Component
 
 	callback?: Callback
+
+	lockScroll?: boolean
 }
 
 export type ElMessageBoxShortcutMethod = ((options?: MessageBoxProps) => Promise<Action>) &
@@ -105,5 +107,6 @@ export const messageBoxProps = {
 	},
 	cancelButtonClass: String,
 	confirmButtonClass: String,
-	icon: [String, Object]
+	icon: [String, Object],
+	lockScroll: Boolean
 }

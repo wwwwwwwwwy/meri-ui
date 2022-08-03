@@ -41,13 +41,11 @@ export default defineComponent({
 			return isVNode(props.message)
 		})
 		const closeTsx = () => {
-			return (
-				props.showClose && (
-					<div class="m-messagebox__close" onClick={() => cancelButtonClick('close')}>
-						<IconMeriComponentClose></IconMeriComponentClose>
-					</div>
-				)
-			)
+			return props.showClose && props.field == 'confirm' ? (
+				<div class="m-messagebox__close" onClick={() => cancelButtonClick('close')}>
+					<IconMeriComponentClose></IconMeriComponentClose>
+				</div>
+			) : null
 		}
 		const iconDefaultTsx = () => {
 			return props.type === 'primary' ? (
@@ -101,9 +99,10 @@ export default defineComponent({
 		return () => (
 			<Teleport to="body">
 				<FixedOverlay
-					closeOnClickOverlay={props.closeOnClickModal}
+					closeOnClickOverlay={props.closeOnClickModal && props.field === 'confirm'}
 					v-model={visible.value}
 					style={{ 'z-index': zIndex.value }}
+					lockScroll={props.lockScroll}
 				>
 					<div class="m-messagebox" onClick={onClick}>
 						{closeTsx()}

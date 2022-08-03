@@ -13,8 +13,11 @@ componentIndex: 2
 >
 > 从设计上来说，`MessageBox` 的作用是美化系统自带的 `alert`、`confirm` ，因此适合展示较为简单的内容。 如果需要弹出较为复杂的内容，请使用 [Modal](/meri-plus/packages/components/modal/)。
 
-<demo src="./test/default.vue" langue="vue"  title="基础方法" desc="可以通过trigger来设置触发方式，默认hover。"></demo>
+<demo src="./test/default.vue" langue="vue"  title="基础方法" desc="基础方法"></demo>
 
+### 包含状态图标的消息弹出框
+
+<demo src="./test/icon.vue" langue="vue"  title="包含状态图标的消息弹出框" desc="包含状态图标的消息弹出框"></demo>
 ### Attributes
 
 | 名称        | 类型    | 可选值 | 默认值  | 说明                   |

@@ -1,5 +1,6 @@
 <template>
-	<m-button @click="open">点击打开message-box</m-button>
+	<m-button @click="open">点击打开confirm类型的message-box</m-button>
+	<m-button @click="openalert">点击打开alert类型的message-box</m-button>
 </template>
 
 <script lang="ts">
@@ -10,7 +11,6 @@ export default defineComponent({
 	setup() {
 		const open = () => {
 			MessageBox({
-				type: 'default',
 				title: '标题',
 				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
 			})
@@ -21,7 +21,19 @@ export default defineComponent({
 					$notify.success({ title: '点击取消或关闭', content: '点击取消或关闭' })
 				})
 		}
-		return { open }
+		const openalert = () => {
+			MessageBox.alert({
+				title: '标题',
+				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
+			})
+				.then(() => {
+					$notify.success({ title: '点击确定', content: '点击确定' })
+				})
+				.catch(() => {
+					$notify.success({ title: '点击取消或关闭', content: '点击取消或关闭' })
+				})
+		}
+		return { open, openalert }
 	}
 })
 </script>
