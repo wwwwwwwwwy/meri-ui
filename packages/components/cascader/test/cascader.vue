@@ -1,17 +1,14 @@
 <template>
   <div class="select">
     <section>
-      <div>单选级联选择</div>
+      <div>基础用法</div>
       <m-cascader
-          v-model="selectValue"
           :options="list"
-          :maxScrollHeight="500"
       ></m-cascader>
     </section>
     <section>
       <div>前置标签</div>
       <m-cascader
-          v-model="selectValue"
           :options="list"
           caption="标签:"
           clearable
@@ -19,13 +16,12 @@
       </m-cascader>
     </section>
     <section>
-      <div>禁用</div>
+      <div>带默认选中项</div>
       <m-cascader
           v-model="selectValue"
           :options="list"
           caption="标签:"
           clearable
-          disabled
       >
       </m-cascader>
     </section>
@@ -38,7 +34,7 @@
 >
 import {ref} from 'vue'
 
-const selectValue = ref()
+const selectValue = ref('1-1-1');
 
 const list = ref([
   {

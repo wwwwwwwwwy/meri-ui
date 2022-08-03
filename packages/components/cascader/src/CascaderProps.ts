@@ -72,8 +72,13 @@ const CascaderProps = {
     showSelectCount: {
         type: Boolean,
         default: true
+    },
+    // 是否允许清空选中项
+    clearable: {
+        type: Boolean,
+        default: true
     }
 }
 
-export default CascaderProps;
+export {CascaderProps,Trigger};
 

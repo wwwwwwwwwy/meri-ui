@@ -2,7 +2,7 @@
  * @Description: 级联选择器
  */
 import {defineComponent, h, PropType, ref, reactive, Teleport, Transition, computed, watch, nextTick} from 'vue';
-import CascaderProps from './CascaderProps';
+import {CascaderProps, Trigger} from './CascaderProps';
 import {usePopupStyle} from '../../select/src/usePopupStyle';
 import {templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn} from '@vueuse/core'
 import {
@@ -25,6 +25,7 @@ const Cascader = defineComponent({
         MCheckbox,
     },
     setup(props, {slots, attrs, emit}) {
+        console.log("级联选择：", props);
         // 绑定数据的平铺结构
         let optionFlatList: any = ref([]);
         // 帮助方法 - 处理数据
@@ -43,6 +44,7 @@ const Cascader = defineComponent({
         }
         helpGetTreeData(props.options, null);
 
+
         // 选中的数据
         let inputValue = ref('');
         // 当前选中的数据Id
@@ -56,7 +58,7 @@ const Cascader = defineComponent({
         // 是否Hover选中的input框
         let isHoverInput = ref(false);
 
-        // 计算属性
+        /*计算属性 -- start*/
         // 提示信息
         let placeholderText = computed(() => {
             return !(multipleSelected.value.length || inputValue.value.length) ? props.placeholder : '';
@@ -65,8 +67,9 @@ const Cascader = defineComponent({
         let isShowClearIcon = computed(() => {
             // 有选中、hover选中框
             const isHasSelect = props.multiple ? !!multipleSelected.value.length : !!inputValue.value.length;
-            return isHasSelect && isHoverInput.value;
+            return isHasSelect && isHoverInput.value && props.clearable;
         })
+        /*计算属性 - end*/
 
         // 帮助方法 - 拼接父级路径
         const helpGetFullPath = (data: any, result: any[]) => {
@@ -100,7 +103,7 @@ const Cascader = defineComponent({
         }
 
         // 帮助方法 - 更改所有父级的选中状态
-        const helpSetParentChecked = (treeData: any, parent: any) => {
+        const helpSetParentChecked = (treeData: any[], parent: any) => {
             // 取消选中(子集全部取消选中)、半选（子集有选中但未全选）、选中（子集全部选中）
             if (Array.isArray(treeData) && treeData.length) {
                 if (treeData.every(child => child.checked === 'uncheck')) {
@@ -190,16 +193,18 @@ const Cascader = defineComponent({
                 })
             } else {
                 // 1. 单选
-                selectParentIds.value = [];
                 inputValue.value = '';
             }
+            // 清空当前选中样式
+            selectParentIds.value = [];
             // 触发清空事件
             emit('clear', event);
         }
 
         // 事件 - input框鼠标移入事件
-        const handleInputMuouseenter = () => {
+        const handleInputMuouseenter = (event: Event) => {
             isHoverInput.value = true;
+            props.trigger === Trigger.HOVER && handleClickTrigger(event);
         }
 
         // 事件 - input框鼠标移出事件
@@ -226,14 +231,15 @@ const Cascader = defineComponent({
             }
         })
 
+        // 事件 - 选择框获取焦点
         const focus = () => {
             selfOpen.value = true
         }
-
+        // 事件 - 选择框失去焦点
         const blur = () => {
             selfOpen.value = false
         }
-
+        // 事件 - 显示下拉面板
         const handleClickTrigger = (event: Event) => {
             if (props.disabled) {
                 event.preventDefault()
@@ -245,6 +251,7 @@ const Cascader = defineComponent({
             emit('visibleChange', selfOpen.value, event);
         }
 
+        // 点击空白处隐藏下拉面板
         onClickOutside(
             target,
             event => {
@@ -252,6 +259,38 @@ const Cascader = defineComponent({
             },
             {ignore: [refPopup]}
         )
+
+        // 设置默认选中项
+        if (props.modelValue) {
+
+            if (props.multiple) {
+                // 多选
+                optionFlatList.value.forEach((o: any) => {
+                    if (Array.isArray(props.modelValue) && props.modelValue.includes(o.id)) {
+                        o.checked = 'checked';
+                        multipleSelected.value.push({id: o.id, name: o.name});
+                        o.parent && helpSetParentChecked(o.parent.children, o.parent);
+                    }
+                })
+
+            } else {
+                // 单选
+                const selectItem = optionFlatList.value.find((o: any) => o.id === props.modelValue);
+                if (selectItem) {
+                    // 1.input框数据回显
+                    let fullpath: any = [];
+                    helpGetFullPath(selectItem, fullpath);
+
+                    inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ');
+
+                    // 2. 设置选中状态
+                    selectParentIds.value = fullpath.map((o: any) => o.id);
+                    console.log("选中22222222：", fullpath, selectParentIds.value)
+                    // 3. 是否需要展开到选中项
+                }
+            }
+        }
+
 
         const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'})
 
@@ -399,7 +438,17 @@ const Cascader = defineComponent({
             )
         }
 
-        return {renderUI, itemList, selectParentIds, multipleSelected, selfOpen, focus, placeholderText, isHoverInput}
+        return {
+            renderUI,
+            itemList,
+            selectParentIds,
+            multipleSelected,
+            selfOpen,
+            focus,
+            placeholderText,
+            isHoverInput,
+            optionFlatList
+        }
     },
     render() {
         return this.renderUI();
