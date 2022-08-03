@@ -5,7 +5,7 @@
   <div style="width: 100%"/>
   <m-tabs :data="items" type="segment" v-model="on" size="small"></m-tabs>
   <div style="width: 100%"/>
-  <m-tabs :data="items" item-width="150" type="segment" v-model="on" size="small"></m-tabs>
+  <m-tabs :data="items" :item-width="150" type="segment" v-model="on" size="large"></m-tabs>
 </template>
 
 
@@ -14,11 +14,6 @@ import {defineComponent, ref} from "vue";
 
 export default defineComponent({
   setup() {
-
-    const types = ref([
-      "medium",
-      "large"
-    ])
 
     const items = ref<any[]>([
       {
@@ -48,10 +43,10 @@ export default defineComponent({
       },
     ]);
 
-    const on = ref("3");
+    const on = ref("1");
 
 
-    return {items, on, types};
+    return {items, on};
   },
 });
 </script>

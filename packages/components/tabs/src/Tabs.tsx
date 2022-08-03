@@ -4,7 +4,7 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType, ref, watch, nextTick,} from 'vue';
+import {defineComponent, h, PropType, ref, watch, nextTick, onUpdated,} from 'vue';
 import {Size} from '../../utils/types';
 import {useCurrentElement} from "@vueuse/core";
 
@@ -21,7 +21,7 @@ export const tabsProps = {
     },
     //宽度
     itemWidth: {
-        type: String as PropType<string>,
+        type: [String, Number],
     },
     // 选中的值
     modelValue: {
@@ -45,6 +45,7 @@ const Tabs = defineComponent({
     emits: ["update:modelValue", "change"],
 
     setup(props, {slots, attrs, emit}) {
+
 
         // 当前组件
         const el = useCurrentElement();
@@ -141,37 +142,16 @@ const Tabs = defineComponent({
             }
         }
 
-        // 获取item getClass
-        function getClass(item: any) {
-            const classNames = ["m-tab"];
-
-            // 如果是选中的
-            if (props?.modelValue === item.id) {
-                classNames.push("m-tab__active");
-            }
-
-            // 如果是禁用的
-            if (item?.disabled) {
-                classNames.push("m-tab__disabled");
-            }
-
-            if (item?.name.length > 4 || item?.renderSlot) {
-                classNames.push("m-tabs-padding");
-            }
-
-            return classNames
-        }
-
-        // 获取style
-        function getStyle() {
-            return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
-        }
-
 
         // 初始化bar left
         void nextTick(() => {
             updateBarStyle();
         })
+
+
+        // onUpdated(() => {
+        //     updateBarStyle();
+        // })
 
         //监听props.modelValue
         watch(() => props.modelValue, async (cb) => {
@@ -181,6 +161,34 @@ const Tabs = defineComponent({
 
 
         return () => {
+
+            // 获取style
+            function getStyle() {
+                return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
+            }
+
+            // 获取item getClass
+            function getClass(item: any) {
+                const classNames = ["m-tab"];
+
+                // 如果是选中的
+                if (props?.modelValue === item.id) {
+                    classNames.push("m-tab__active");
+                }
+
+                // 如果是禁用的
+                if (item?.disabled) {
+                    classNames.push("m-tab__disabled");
+                }
+
+                if (item?.name.length > 4 || item?.renderSlot) {
+                    classNames.push("m-tabs-padding");
+                }
+
+                return classNames
+            }
+
+
             return (
                 <div  {...tabsProps}>
                     <div class="m-tabs-content">
