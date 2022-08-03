@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-02 10:41:54
+ * @LastEditTime: 2022-08-02 16:58:47
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
 import Popover from '../../popover';
@@ -136,7 +136,6 @@ export default defineComponent({
         disabled={this.disabled}
         show-arrow={this.showArrow}
         offset={this.offset}
-        align={this.align}
         class={['d-popover__dropdown']}
         onShow={this.show}
         onHide={this.hide}
