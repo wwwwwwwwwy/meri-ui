@@ -89,7 +89,13 @@ export default defineComponent({
 			)
 		}
 		const isVNodeTextTsx = () => {
-			return isVNodeComputed.value ? props.message : textTsx()
+			return isVNodeComputed.value ? (
+				<div class="m-messagebox__main-text" v-ellipsis>
+					{props.message}
+				</div>
+			) : (
+				textTsx()
+			)
 		}
 		watch(visible, () => {
 			if (visible.value) {
