@@ -3,10 +3,10 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-08-01 16:44:55
+ * @LastEditTime: 2022-08-03 16:08:27
  */
 
-import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted } from 'vue'
+import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
 import { selectKey } from './token'
 import type { SelectContext } from './token'
 import Checkbox from '../../checkbox/src/Checkbox'
@@ -73,8 +73,14 @@ const Option = defineComponent({
 		}
 
 		onBeforeMount(() => {
-			if (props.notRequiredFilter) return
-			select.setCacheOptions(itemData.value)
+			if (!props.notRequiredFilter) {
+				select.setCacheOptions(itemData.value)
+			}
+		})
+		onBeforeUnmount(() => {
+			if (!props.notRequiredFilter) {
+				select.removeCacheOptions(itemData.value)
+			}
 		})
 
 		return () => {

@@ -58,9 +58,9 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 		// 获取其对应的定位和边距
 		switch (placement) {
 			case Flow.topLeft:
-				cssStyleVars.top = `${y - topOffset}px`
+				cssStyleVars.bottom = `${Math.floor(heightScreen - y + topOffset)}px`
 				cssStyleVars.left = `${left + leftOffset}px`
-				cssStyleVars.transform = 'translate(0,-100%)'
+				// cssStyleVars.transform = 'translate(0,-100%)'
 				cssStyleVars.paddingBottom = `${padding}px`
 				break
 			case Flow.topRight:

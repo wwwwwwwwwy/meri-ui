@@ -1,7 +1,7 @@
 <template>
   <div class="select">
     <section>
-      <div>基础多选tempalte风格</div>
+      <div>基础多选template风格</div>
       <m-select v-model="selectValue1" :options="list" multiple clearable searchable>
         <m-option v-for="item in list" :key="item.id" :value="item.id" :label="item.name">
           {{ `自定义${item.name}` }}
