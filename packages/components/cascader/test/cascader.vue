@@ -10,7 +10,7 @@
       <div>前置标签</div>
       <m-cascader
           :options="list"
-          caption="标签:"
+          caption="标签"
           clearable
       >
       </m-cascader>
@@ -20,7 +20,7 @@
       <m-cascader
           v-model="selectValue"
           :options="list"
-          caption="标签:"
+          caption="标签"
           clearable
       >
       </m-cascader>
