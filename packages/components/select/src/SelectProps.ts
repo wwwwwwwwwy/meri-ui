@@ -12,8 +12,8 @@ export const selectProps = {
 	},
 	// 下拉选项值
 	options: {
-		type: Array as PropType<ItemType[]>,
-		default: []
+		type: Array as PropType<ItemType[] | undefined>,
+		default: undefined
 	},
 	// 禁用
 	disabled: {

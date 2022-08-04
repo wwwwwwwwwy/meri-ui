@@ -16,7 +16,9 @@
 						<m-search @change="handleChange" width="216" immediate> </m-search>
 					</div>
 				</template>
-				<m-option v-for="item in searchList" :key="item.id"><span v-html="item.html"></span></m-option>
+				<m-option v-for="item in searchList" :value="item.id" :label="item.name" :key="item.id">
+					<span v-html="item.html || item.name"></span>
+				</m-option>
 			</m-select>
 		</section>
 	</div>
@@ -34,6 +36,7 @@ const handleChange = (val: string) => {
 }
 
 const searchList = computed(() => {
+	if (!searchVal.value) return list.value
 	const searchArr = list.value.filter(el => {
 		return el.name.includes(searchVal.value)
 	})
@@ -48,7 +51,8 @@ const searchList = computed(() => {
 const list = ref([
 	{
 		id: '123123',
-		name: '选项1-1'
+		name: '选项1-1',
+		html: ''
 	},
 	{
 		id: '22222',
