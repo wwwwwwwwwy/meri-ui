@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
+import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties, onBeforeUpdate } from 'vue';
 import { Column, SortOrder, tableDragChange, tableSortChange } from "./TableProps"
 import { GetStyleOfRect } from './utils';
 import { IconMeriActionTips } from "meri-icon";

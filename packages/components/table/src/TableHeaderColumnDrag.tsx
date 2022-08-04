@@ -17,19 +17,18 @@ const TableHeaderColumnDrag = defineComponent({
         // 鼠标移动的距离
         const { x } = useMouse()
 
-        watch(x, (newVal, oldVal) => {
+        watch([pressed, x], (newVal, oldVal) => {
 
-            if (props.column) {
-                if (pressed.value) {
-                    if (props.tableDragChange) {
-                        props.tableDragChange(props.column, newVal - oldVal)
-                    }
+            if (newVal[0]) {
+                if (props.column && props.column.width) {
+                    props.column.width += newVal[1] - oldVal[1];
                 }
+
             }
         })
 
         return () => {
-
+            console.log(pressed.value)
             return (
                 <div class="m-table-viewport-container-group-column-cell-title-drag" ref={el}></div>
             )

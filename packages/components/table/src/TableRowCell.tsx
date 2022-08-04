@@ -1,25 +1,46 @@
-import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties } from 'vue';
-import { cell } from "./TableProps"
+import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch } from 'vue';
+import { cell, Column, row } from "./TableProps"
 import { GetStyleOfRect } from './utils';
 
 
-const TableRow = defineComponent({
+const TableRowCell = defineComponent({
     name: "TableRowCell",
     props: {
-        cell
+        row,
+        column: {
+            type: Object as PropType<Column>
+        },
+        dataIndex: {
+            type: String as PropType<string>
+        }
     },
     emits: [],
     setup(props, { slots, attrs, emit }) {
 
+        let {
+            column
+        } = toRefs(props);
+
+        const title = computed(() => {
+            return "--";
+
+        })
+
+
+
+        const dataColumnMap = inject<Map<string, Column>>("dataColumnMap")
+
+        let col = dataColumnMap!.get(props.dataIndex!);
+        debugger;
         return () => {
-            const style = GetStyleOfRect(props.cell!);
+            const style = GetStyleOfRect(column.value!);
             return (
                 // 单元格
                 <div class="m-table-rows-group-row-column">
-                    <span class="m-table-rows-group-row-column-cell" style={style}>{props.cell?.text}</span>
+                    <span class="m-table-rows-group-row-column-cell" style={style}>{column.value?.width}</span>
                 </div>
             )
         }
     }
 })
-export default TableRow;
+export default TableRowCell;

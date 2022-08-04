@@ -31,14 +31,14 @@ const TableHeader = defineComponent({
 
             return (
 
-                <div class='m-table-viewport-container-group' {...attrs}>
+                <div class='m-table-viewport-container-group'>
                     {
                         props.checkbox ? (<div class="m-table-viewport-container-setting">
                             <CheckBox onClick={e => emit('CheckChange', e)} modelValue={props.checkboxStateValue}></CheckBox>
                         </div>) : null
                     }
                     {
-                        props.columns.map(column => <TableHeaderColumn tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn>)
+                        props.columns.map(column => <TableHeaderColumn key={column.dataIndex+column.title} tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn>)
                     }
                     {
                         props.setting ? (<div class="m-table-viewport-container-setting">

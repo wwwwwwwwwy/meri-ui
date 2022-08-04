@@ -38,7 +38,7 @@ export type Column = {
     // 列头显示文字
     title: string;
     // 列数据在数据项中对应的路径，支持通过数组查询嵌套路径
-    dataIndex: string | string[];
+    dataIndex: string;
     // 是否的进行排序
     sortOder?: boolean;
     // 默认排序顺序
@@ -53,6 +53,8 @@ export type Column = {
     children?: Column[];
     // 描述信息
     desc?: string;
+    // 父级
+    parent?: Column;
 } & Rect;
 
 /**
@@ -77,9 +79,11 @@ export const columns = {
     default: []
 } as const;
 
+export type dataItem = any & { id: string };
+
 // 默认传入的数据源
 export const dataSource = {
-    type: Array as PropType<(any & { id: string })[]>,
+    type: Array as PropType<Row[]>,
     default: []
 }
 
@@ -107,14 +111,17 @@ export type Row = {
     // 当前行Id
     id: string,
     // 当前行的单元行集合
-    cells: Cell[],
+    // cells: Cell[],
     // 子行
     children: Row[],
     // 当前行信息
-    obj: any,
+    // obj: any,
     // 是否已经被选中
     checked: CheckboxState,
-}
+
+    // 当前的列信息
+    cols: Column[],
+} & any;
 
 // 默认一个分组的数据
 export const row = {

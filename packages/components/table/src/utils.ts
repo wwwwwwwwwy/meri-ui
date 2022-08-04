@@ -103,11 +103,11 @@ export const DataSrouceItem2Row = (columns: Column[], data: any, checkeds: strin
             // 当前行ID
             id: "",
             // 当前行的单元格
-            cells: [],
+            // cells: [],
             // 当前的子行
             children: [],
             // 当前对象信息
-            obj: null,
+            // obj: null,
             // 当前行是否已经被选中
             checked: checkeds.includes(data.id) ? CheckboxState.checked : CheckboxState.uncheck
         }
@@ -123,11 +123,11 @@ export const DataSrouceItem2Row = (columns: Column[], data: any, checkeds: strin
             const cell = {
                 text: get(data, key),
                 // 绑定列中的信息
-                ...item
+                // ...item
             }
 
             // 保存当前行的列信息
-            row.cells.push(cell);
+            // row.cells.push(cell);
             // 保存当前行的对象信息
             row.obj = data;
             // 如果还有子行
@@ -194,5 +194,43 @@ export const initFixedValue = (value?: Fixed) => {
         return "right"
     } else {
         return "center";
+    }
+}
+
+/**
+ * 对表头数据进行格式化
+ */
+export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>) => {
+    // 格式化后的树形表头
+    let groupColumns: Column[] = [];
+    // 最末级表头集合
+    const lastLevelColumns: Column[] = [];
+    // 表头的索引平铺
+    columnMap.clear();
+
+    const deep = (cols: Column[], parent?: Column) => {
+
+        for (const item of cols) {
+            const col = { ...item, parent };
+
+            if (Array.isArray(col.children) && col.children.length) {
+                col.children = deep(col.children, col);
+            } else {
+                // 保存到字典中
+                columnMap.set(col.dataIndex, col);
+                // 保存到末级中
+                lastLevelColumns.push(col);
+            }
+        }
+
+        return cols;
+    }
+
+    groupColumns = deep(columns);
+
+    return {
+        groupColumns,
+        lastLevelColumns,
+        columnMap
     }
 }

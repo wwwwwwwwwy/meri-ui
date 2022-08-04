@@ -1,5 +1,5 @@
 import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties, inject, Ref } from 'vue';
-import { row, checkbox, fixed, checkChange } from "./TableProps"
+import { row, checkbox, fixed, checkChange, columns } from "./TableProps"
 import TableRowCell from "./TableRowCell"
 import CheckBox from "../../checkbox/index";
 import { initFixedValue } from './utils';
@@ -9,10 +9,11 @@ import { lineNumberOn } from './Hover';
 const TableRow = defineComponent({
     name: "TableRow",
     props: {
-        row,
         checkbox,
         fixed,
-        checkChange
+        checkChange,
+        columns,
+        row
     },
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
@@ -24,6 +25,8 @@ const TableRow = defineComponent({
                 lineNumberOnId.value = props.row.id;
             }
         }
+
+        {slots.default?.()}
 
         return () => {
 
@@ -40,7 +43,7 @@ const TableRow = defineComponent({
                         }
                         {/* 行中列信息 */}
                         {
-                            props.row.cells.filter(item => initFixedValue(item.fixed) === initFixedValue(props.fixed)).map(cell => <TableRowCell cell={cell}></TableRowCell>)
+                            slots.default?.()
                         }
                     </div>
                     {

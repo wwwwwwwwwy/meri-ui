@@ -29,25 +29,25 @@ export default defineComponent({
 			_.range(100).map(index => {
 				return {
 					id: `id-${index}`,
-					0: index,
-					1: `2222222222222222222222222222222222221-${index}`,
-					2: `22222222222222222222222222222222222212-${index}`,
-					3: `22222222222222222222222222222222222213-${index}`,
-					4: `4-${index}`,
-					5: `5-${index}`,
-					6: `6-${index}`,
-					7: `7-${index}`,
-					8: `8-${index}`,
-					9: `9-${index}`,
-					11: `11-${index}`,
-					12: `12-${index}`,
-					13: `13-${index}`,
-					14: `14-${index}`,
-					15: `15-${index}`,
-					16: `16-${index}`,
-					17: `17-${index}`,
-					18: `18-${index}`,
-					19: `19-${index}`
+					"0": index,
+					"1": `2222222222222222222222222222222222221-${index}`,
+					"2": `22222222222222222222222222222222222212-${index}`,
+					"3": `22222222222222222222222222222222222213-${index}`,
+					"4": `4-${index}`,
+					"5": `5-${index}`,
+					"6": `6-${index}`,
+					"7": `7-${index}`,
+					"8": `8-${index}`,
+					"9": `9-${index}`,
+					"11": `11-${index}`,
+					"12": `12-${index}`,
+					"13": `13-${index}`,
+					"14": `14-${index}`,
+					"15": `15-${index}`,
+					"16": `16-${index}`,
+					"17": `17-${index}`,
+					"18": `18-${index}`,
+					"19": `19-${index}`
 				}
 			})
 		)
@@ -55,15 +55,13 @@ export default defineComponent({
 		const list = ref(
 			_.range(10).map(index => ({
 				id: 0,
-				dataIndex: index,
+				dataIndex: index.toString(),
 				defaultSortOrder: index === 0 ? 'ascend' : null,
-				title:
-					index < 4
-						? `超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长超长标题${index}:`
-						: `标题${index}:`,
+				title: `标题${index}:`,
 				// fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
 				// flex: (index % 3) + 1,
 				minWidth: 50,
+				width: 200
 				// desc: '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息',
 				// ellipsis: true,
 				// // 当前是否支持排序
@@ -77,7 +75,7 @@ export default defineComponent({
 			console.log(item, state)
 
 			data.value.sort((a, b) => {
-				return ['ascend',void 0].includes(state) ? a['0'] - b['0'] : b['0'] - a['0']
+				return ['ascend', void 0].includes(state) ? a['0'] - b['0'] : b['0'] - a['0']
 			})
 		}
 
