@@ -127,6 +127,9 @@
       &.more {
         margin-top: 2px;
       }
+      &.IconOpen {
+        font-size: 12px;
+      }
 
       &.m-you {
         margin-left: 3px;
@@ -200,10 +203,11 @@
       }
 
       .m-input {
-        width: 60px;
-
+        width: 60px !important;
+        min-width: 60px;
         input {
           text-align: center;
+          color: var(--title-color)
         }
       }
     }
@@ -282,6 +286,9 @@
           background-color: var(--pagination-disabled-bg-color);
         }
       }
+    }
+    .m-page-item.page-item-disabled{
+      border-color: var(--gray-300);
     }
   }
 

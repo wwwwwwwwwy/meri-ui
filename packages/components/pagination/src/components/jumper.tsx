@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 12:56:08
+ * @LastEditTime: 2022-08-04 11:06:43
  */
 import { defineComponent, reactive, ref, watchEffect, h } from "vue";
 import { beInteger } from "../../../utils/tools";
@@ -47,7 +47,6 @@ export default defineComponent({
       <div class="m-page-jumper">
         {jumperText.prefix && <span class="page-text">{jumperText.prefix}</span>}
         <m-input
-          style={{ width: "60px" }}
           value={jumperValue.value}
           size={props.size}
           disabled={props.disabled}
