@@ -7,7 +7,7 @@ sidebarDepth: 2
 
 # 提示说明 Tips
 
- `Tips` 的属性与 `Popover` 很类似， 因此对于重复属性，请参考 `Popover` 的文档，在此文档中不做详尽解释。
+ `Tips` 的属性与 `Popover` 很类似， 因此对于重复属性，请参考 `Popover`  的文档，在此文档中不做详尽解释。
 ## 演示
 
 ### 主题

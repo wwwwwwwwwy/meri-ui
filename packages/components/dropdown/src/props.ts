@@ -2,11 +2,11 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:09
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-29 00:21:37
+ * @LastEditTime: 2022-08-02 16:58:43
  */
 import { Placement } from '@floating-ui/dom';
 import { PropType } from 'vue';
-import { Alignment, TriggerType } from '../../popover';
+import { TriggerType } from '../../popover';
 export interface OptionType {
   label: String;
   key: String;
@@ -56,10 +56,6 @@ export default {
   offset: {
     type: Number,
     default: 7
-  },
-  align: {
-    type: String as PropType<Alignment>,
-    default: ''
   },
   // 当前输入框的值
   modelValue: {

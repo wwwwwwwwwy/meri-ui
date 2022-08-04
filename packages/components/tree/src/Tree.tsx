@@ -12,7 +12,6 @@ const Tree = defineComponent({
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange"],
     setup(props, { slots, attrs, emit }) {
-        console.log(props.modelValue)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height

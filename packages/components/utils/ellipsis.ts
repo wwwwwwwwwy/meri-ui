@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 19:07:32
+ * @LastEditTime: 2022-08-03 15:22:07
  */
 import { Directive, ref, watch } from 'vue';
 import { getMouseCoordinate } from './tools';
@@ -118,9 +118,10 @@ function unbindScrollEvent() {
   scrollNode = [];
 }
 export const vEllipsis: Directive = {
+
   mounted(el, binding) {
-    if (el.scrollWidth > el.offsetWidth) {
-      el.addEventListener('mouseover', (e: MouseEvent) => {
+    if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+        el.addEventListener('mouseover', (e: MouseEvent) => {
         EllipsisOverFun(e, el, binding);
       });
       el.addEventListener('mouseout', (e: MouseEvent) => {
@@ -129,7 +130,7 @@ export const vEllipsis: Directive = {
     }
   },
   updated(el, binding) {
-    if (el.scrollWidth > el.offsetWidth) {
+    if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
       el.addEventListener('mouseover', (e: MouseEvent) => {
         EllipsisOverFun(e, el, binding);
       });
