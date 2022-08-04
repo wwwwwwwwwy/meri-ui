@@ -1,6 +1,7 @@
 ---
 index: 0
-text: Anchor 锚点
+text: 锚点 Anchor
+componentIndex: 3
 sidebarDepth: 2
 ---
 # 锚点 Anchor

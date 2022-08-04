@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 数字输入框 InputNumber
+componentIndex: 1
 sidebarDepth: 2
 ---
 

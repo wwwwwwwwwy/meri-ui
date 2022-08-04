@@ -1,18 +1,19 @@
 import { PropType } from 'vue'
 import { Flow } from '../../utils/types'
 import { Disabled, Item } from '../../utils/types'
+import type { ItemType } from './token'
 
 // 下拉框的属性
 export const selectProps = {
 	// 当前下拉框的值
 	modelValue: {
-		type: [String, Array] as PropType<string | string[]>,
+		type: [String, Number, Array] as PropType<string | number | (string | number)[]>,
 		default: ''
 	},
 	// 下拉选项值
 	options: {
-		type: Array as PropType<Item[]>,
-		default: []
+		type: Array as PropType<ItemType[] | undefined>,
+		default: undefined
 	},
 	// 禁用
 	disabled: {
@@ -70,7 +71,7 @@ export const selectProps = {
 	},
 	// 尺寸选择
 	menuSize: {
-		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
+		type: [String, Number] as PropType<number | 'min' | 'small' | 'medium' | 'large' | 'max' | 'auto'>,
 		default: 0
 	},
 
@@ -86,6 +87,11 @@ export const selectProps = {
 	},
 	// 最大显示的 tag 文本长度
 	maxTagTextLength: {
+		type: Number as PropType<number>,
+		default: 0
+	},
+	// 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
+	maxTagWidth: {
 		type: Number as PropType<number>,
 		default: 0
 	},

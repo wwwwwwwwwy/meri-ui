@@ -1,9 +1,11 @@
 <template>
-  <m-tabs :items="items" type="segment"  v-model="on" size="large"></m-tabs>  large
-  <div style="width: 100%" />
-  <m-tabs  :items="items" type="segment" v-model="on" size="medium"></m-tabs>  medium
-  <div style="width: 100%" />
-  <m-tabs  :items="items" type="segment" v-model="on" size="small"></m-tabs>  small
+  <m-tabs :data="items" type="segment" v-model="on" size="large"></m-tabs>
+  <div style="width: 100%"/>
+  <m-tabs :data="items" type="segment" v-model="on" size="medium"></m-tabs>
+  <div style="width: 100%"/>
+  <m-tabs :data="items" type="segment" v-model="on" size="small"></m-tabs>
+  <div style="width: 100%"/>
+  <m-tabs :data="items" :item-width="150" type="segment" v-model="on" size="large"></m-tabs>
 </template>
 
 
@@ -12,11 +14,6 @@ import {defineComponent, ref} from "vue";
 
 export default defineComponent({
   setup() {
-
-    const types = ref([
-      "medium",
-      "large"
-    ])
 
     const items = ref<any[]>([
       {
@@ -27,11 +24,11 @@ export default defineComponent({
       {
         id: "2",
         name: `标签二`,
-        disabled: false,
+        disabled: true,
       },
       {
         id: "3",
-        name: `标签三`,
+        name: `选项二二二二`,
         disabled: false,
       },
       {
@@ -43,14 +40,13 @@ export default defineComponent({
       {
         id: "5",
         name: `标签五`,
-        disabled: true,
       },
     ]);
 
-    const on = ref("3");
+    const on = ref("1");
 
 
-    return {items, on, types};
+    return {items, on};
   },
 });
 </script>

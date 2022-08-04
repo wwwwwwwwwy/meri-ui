@@ -1,12 +1,13 @@
-import { defineComponent, h, ref, Ref, computed, watch, watchEffect, Fragment } from 'vue'
+import { defineComponent, h, ref, computed } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
-import _, { isEqual } from 'lodash'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import type { ItemType } from '../../select/src/token'
 // @ts-ignore
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
+import Tips from '../../tips/src/Tips'
+import { useIsEllipsis } from '../../select/src/useIsEllipsis'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
@@ -50,10 +51,8 @@ const SelectHeader = defineComponent({
 			return props.searchable ? '搜索或选择内容' : '请选择'
 		})
 
-		const selectItems: Ref<ItemType[]> = ref([])
-
 		const getSelectItems = computed(() => {
-			return selectItems.value
+			return props.modelValue
 		})
 
 		const getSelectNames = computed(() => {
@@ -62,7 +61,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const countSize = (size: string | number): number => {
-			let width = 208
+			let width = 240
 			switch (size) {
 				case 'small':
 					width = 185
@@ -74,7 +73,7 @@ const SelectHeader = defineComponent({
 					width = 408
 					break
 				default:
-					width = typeof size === 'number' ? size : 208
+					width = typeof size === 'number' ? size : 240
 					break
 			}
 			return width
@@ -90,17 +89,19 @@ const SelectHeader = defineComponent({
 				: { width: `${getSize.value}px` }
 		})
 
-		const updateModelValue = () => {
-			emit('update:modelValue', getSelectItems.value)
+		const updateModelValue = (val: ItemType[]) => {
+			emit('update:modelValue', val)
 		}
 
-		watch(
-			() => props.modelValue,
-			newVal => {
-				if (isEqual(newVal, selectItems.value)) return
-				selectItems.value = newVal
-			}
-		)
+		const single = templateRef<HTMLElement>('single', null)
+		const isSingleTips = useIsEllipsis(single)
+		// watch(
+		// 	() => props.modelValue,
+		// 	newVal => {
+		// 		if (isEqual(newVal, selectItems.value)) return
+		// 		selectItems.value = newVal
+		// 	}
+		// )
 
 		const isShowValue = computed(() => {
 			return getSelectItems.value && getSelectItems.value.length > 0
@@ -110,39 +111,33 @@ const SelectHeader = defineComponent({
 			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
 		})
 
-		const getTagText = (text: string): string => {
-			if (props.maxTagTextLength && text.length > props.maxTagTextLength) {
-				return `${text.slice(0, props.maxTagTextLength)}...`
-			}
-			return text
-		}
-
 		const getHideNum = computed(() => {
 			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
 		})
 
 		const handleClickTrigger = (event: Event) => {
+			event.stopPropagation()
 			if (props.disabled) {
 				event.preventDefault()
-				emit('click')
+				emit('click', event)
 				return
 			}
 			isActive.value = true
 			focused.value = true
-			emit('click')
+			emit('click', event)
 		}
 
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
-			selectItems.value = []
-			updateModelValue()
+			updateModelValue([])
 			emit('clear')
 		}
 
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
-			const item = selectItems.value.splice(index, 1)
-			updateModelValue()
+			const arr = [...getSelectItems.value]
+			const item = arr.splice(index, 1)
+			updateModelValue(arr)
 			emit('remove', item)
 		}
 
@@ -172,40 +167,98 @@ const SelectHeader = defineComponent({
 			// 当前显示选中的内容
 			const valueRender = (mode: 'multiple' | 'tags' | 'default') => {
 				switch (mode) {
-					case 'tags':
+					case 'tags': {
 						const tags = (getSelectNames.value as unknown as string[])
 							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
 							.map((name, index) => {
 								return (
 									<Tag
+										maxTagWidth={props.maxTagWidth}
+										maxTagTextLength={props.maxTagTextLength}
+										content={name}
 										onClose={e => {
 											handleTagClose(e, index)
 										}}
-										onClick={handleClickTrigger}
-									>
-										{getTagText(name)}
-									</Tag>
+										onClick={e => {
+											handleClickTrigger(e)
+										}}
+									></Tag>
 								)
 							})
-						const endTag = getHideNum.value > 0 ? <Tag closable={false}>+{getHideNum.value}</Tag> : null
+						const tipsSlots = {
+							content: () => {
+								return (
+									<div class="m-select-inner-multiple-tips">
+										{(getSelectNames.value as unknown as string[])
+											.slice(props.maxTagCount)
+											.map(name => {
+												return (
+													<Tag closable={false} isShowTip={false}>
+														{name}
+													</Tag>
+												)
+											})}
+									</div>
+								)
+							},
+							default: () => {
+								return (
+									<span>
+										<Tag closable={false} isShowTip={false}>
+											+{getHideNum.value}
+										</Tag>
+									</span>
+								)
+							}
+						}
+						const endTag =
+							getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top" showArrow></Tips> : null
 						return (
-							<span class="m-select-inner-tags">
+							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
 								{endTag}
 							</span>
 						)
-					case 'multiple':
-						return (
-							<span class="m-select-inner-multiple">
-								已选择
-								<span class="m-select-inner-num">{getSelectItems.value.length}</span>项
-							</span>
-						)
+					}
+					case 'multiple': {
+						const tipsSlots = {
+							content: () => {
+								return (
+									<div class="m-select-inner-multiple-tips">
+										{(getSelectNames.value as unknown as string[]).map(name => {
+											return (
+												<Tag closable={false} isShowTip={false}>
+													{name}
+												</Tag>
+											)
+										})}
+									</div>
+								)
+							},
+							default: () => {
+								return (
+									<span searchable={props.searchable} class="m-select-inner-multiple">
+										已选择
+										<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
+									</span>
+								)
+							}
+						}
+
+						return <Tips v-slots={tipsSlots} placement="top" showArrow></Tips>
+					}
 					default:
 						return (
-							<span searchable={props.searchable} class="m-select-inner-value">
-								{getSelectNames.value}
-							</span>
+							<Tips
+								content={getSelectNames.value}
+								disabled={!isSingleTips.value}
+								placement="top"
+								showArrow
+							>
+								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
+									{getSelectNames.value}
+								</span>
+							</Tips>
 						)
 				}
 			}

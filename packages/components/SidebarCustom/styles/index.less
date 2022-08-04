@@ -1,13 +1,4 @@
-// Width variables (appears count calculates by raw css)
-@width7: 2px; // Appears 2 times
-
-// Height variables (appears count calculates by raw css)
-@height0: 100%; // Appears 6 times
-@blue-500: #0091ff;
-@grey-300: #414859;
-@white: #fff;
-@theme: #21262f;
-@box-shadow-right: (2px 0 10px rgba(24, 28, 34, 1));
+@import '../../../theme/styles/base.less';
 
 .p-SidebarCustomProps-box {
     height: 100vh;
@@ -16,7 +7,7 @@
     .p-dragAnddrop {
         position: absolute;
         left: 0px;
-        background: #fff;
+        background: var(--gray-100);
         width: 4px;
         height: 100%;
         z-index: 100;
@@ -28,7 +19,7 @@
     .p-dragAnddrop-hover {
         position: absolute;
         left: 0px;
-        background: #fff;
+        background: var(--gray-100);
         width: 4px;
         height: 100%;
         z-index: 101;
@@ -37,16 +28,16 @@
     }
 
     .p-dragAnddrop-hover:hover {
-        background: #246FE5;
+        background: var(--blue-500);
     }
 
     .backgroundClicko {
-        background: #fff;
+        background: var(--gray-100);
         cursor: e-resize;
     }
 
     .backgroundClick {
-        background: #246FE5;
+        background: var(--blue-500);
         cursor: e-resize;
     }
 
@@ -54,7 +45,7 @@
         // min-width: 240px;
         max-width: 680px;
         height: 100%;
-        background: #F1F4F6;
+        background: var(--gray-100);
         margin: 0 13px;
         position: relative;
 
@@ -94,7 +85,7 @@
     .icon-img-right>svg:hover {
 
         rect {
-            fill: #246FE5 !important;
+            fill: var(--blue-500) !important;
         }
 
         path {
@@ -105,7 +96,7 @@
     .icon-img-left>svg:hover {
 
         rect {
-            fill: #246FE5 !important;
+            fill: var(--blue-500) !important;
         }
 
         path {

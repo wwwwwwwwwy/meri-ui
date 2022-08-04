@@ -1,6 +1,9 @@
 @import '../../../theme/tools.less';
 
 // 素有按钮的标签
+.m-select-tag-wrap {
+	display: inline-block;
+}
 .m-select-tag {
 	box-sizing: border-box;
 	display: inline-flex;
@@ -13,7 +16,16 @@
 	min-height: 22px;
 	background-color: var(--gray-200);
 	border-radius: var(--small-radius);
-	line-height: var(--line-xl);
+	&-content {
+		line-height: var(--line-xl);
+		word-wrap: break-word;
+		word-break: break-all;
+		&[is-set-width='true'] {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
 	&-icon {
 		width: 16px;
 		height: 16px;

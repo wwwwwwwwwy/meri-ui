@@ -1,5 +1,6 @@
 import { defineComponent, h, ref, PropType, computed, reactive, watch, nextTick } from 'vue';
-import TransferProps, { TreeNode, selectIds } from "./TransferProps"
+import { TreeNode, selectIds } from "./TransferProps"
+import TransferProps from "./TransferProps"
 import { IconMeriComponentCancel } from 'meri-icon'
 
 const Transfer = defineComponent({
@@ -44,16 +45,18 @@ const Transfer = defineComponent({
          * @param row 当前选中的数据
          */
         const treeChange = (selected: any, row: TreeNode) => {
+            if(!row) return;
             if (props.linkage) {
                 // 联动
                 data.selectedData = setSelectedData([], props.data)
             } else {
                 // 不联动
                 // lastStage为true表示只能选择末级，处理方式与不联动一样
-                if (row.checked === 'checked') {
+                
+                if (row?.checked === 'checked') {
                     data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
                 } else {
-                    data.selectedData = data.selectedData.filter(d => d.id !== row.id);
+                    data.selectedData = data.selectedData.filter(d => d.id !== row?.id);
                 }
             }
             emit("change", row, data.selectedData)
@@ -244,7 +247,6 @@ const Transfer = defineComponent({
                 }
                 if (d.children && d.children.length) setSelectedData(data, d.children);
             });
-
             return data;
         }
 
@@ -270,11 +272,11 @@ const Transfer = defineComponent({
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch}></m-input>
+                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch} width="200"></m-input>
                 </section>
                 <section class={['m-transfer-left-content']} style="display: flex;     align-items: center;">
 
-                    {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} v-model={props.selectedIds} onChange={treeChange}></m-tree>
+                    {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} onChange={treeChange.bind(this)}></m-tree>
                         : <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration>}
 
                     {/* <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration> */}

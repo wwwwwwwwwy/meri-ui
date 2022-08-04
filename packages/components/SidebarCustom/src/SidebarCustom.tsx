@@ -8,11 +8,9 @@
 
 import { defineComponent, h, ref, reactive, PropType, StyleValue, computed, onMounted, watch } from 'vue';
 import { SidebarCustomProps } from './SidebarCustomProps'
-import doubleleft from '../styles/img/Group4.svg'
-import doubleright from '../styles/img/1.svg'
-import { template } from 'lodash';
 import Lefta from "./icon/lefta"
 import Righta from "./icon/righta"
+import 'meri-icon/lib/style.css'
 const typeObj = {
     lefta: <Lefta />,
     right: <Righta />
@@ -81,20 +79,20 @@ const SidebarCustom = defineComponent({
             if (num.value == 1) {
                 num.value = ev.clientX
             }
-                let ass = Number(props.width) + ev.clientX - num.value + 10
-                if (ass < 680 && ev.clientX > 0) {
+            let ass = Number(props.width) + ev.clientX - num.value + 10
+            if (ass < 680 && ev.clientX > 0) {
+                rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
+                if (ass < 240) {
+                    rightPonsition.value = 240
+                } else {
                     rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
-                    if (ass < 240) {
-                        rightPonsition.value = 240
-                    } else {
-                        rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
-                    }
-                } else if (ev.clientX > 680) {
-                    rightPonsition.value = 680
                 }
-                onMouns.clickDon = false
-                ifShowDivs.value = true
-                widthO.value = rightPonsition.value
+            } else if (ev.clientX > 680) {
+                rightPonsition.value = 680
+            }
+            onMouns.clickDon = false
+            ifShowDivs.value = true
+            widthO.value = rightPonsition.value
         }
 
         return () => {
@@ -111,13 +109,9 @@ const SidebarCustom = defineComponent({
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
             }
-
-            // const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <img class={'icon-img-right'} onClick={(onClickHideRight)} src={doubleright} /></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><img class={'icon-img-left'} onClick={(onClickHideRight)} src={doubleleft} style={'left:' + (Number(widthO.value) - 16) + 'px'} /></span></div>
-            const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <span class={'icon-img-right'} onClick={(onClickHideRight)}  >{typeObj.right}</span></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} >{typeObj.lefta}</span></span></div>
-
+            const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <span class={'icon-img-right'} onClick={(onClickHideRight)}  > <Righta /></span></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} > <Lefta /></span></span></div>
             //   切换 左右icon
             const ifShowDiv = ifButtonShow.value ? (<div class={['p-SidebarCustomProps',]} style={'width:' + widthO.value + 'px'}><div class={['p-content']}>{slots.default && slots.default()} </div> {iconRight}</div>) : iconRight
-
             return (
                 <div class={'p-SidebarCustomProps-box'} onDragenter={onMousedown} style={'width:' + boxWidth + '%'}>
                     {ifShowDiv}

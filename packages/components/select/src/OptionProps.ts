@@ -7,7 +7,7 @@ export const optionProps = {
 		default: false
 	},
 	value: {
-		type: [String] as PropType<string>,
+		type: [String, Number] as PropType<string | number>,
 		default: ''
 	},
 	label: {

@@ -16,6 +16,8 @@ componentIndex: 2
 | 名称 | 类型 | 可选值 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | title | string | '' | '' | 消息内容 |
+| type | string | success｜error｜Info｜default | customIcon | 消息类型 |
+| customIcon | string | '' | 支持meri-icon内的icon | 自定义icon名称，仅在消息类型为customIcon生效 |
 | showClose | boolean | -- | false | 是否显示关闭按钮 |
 | duration | number | -- | 2000 | 时长 |
 | className | string | -- | '' | 自定义类名 |

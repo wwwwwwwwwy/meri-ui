@@ -1,10 +1,15 @@
-import { Item } from '../../utils/types'
 import type { InjectionKey, Ref } from 'vue'
 
 interface SelectGroupContext {
 	disabled: boolean
 }
-export type ItemType = Item & { html?: string; showName?: string }
+export type ItemType = {
+	id: string | number
+	name: string
+	disabled?: boolean
+	html?: string
+	showName?: string
+}
 
 export interface SelectContext {
 	props: {
@@ -13,13 +18,14 @@ export interface SelectContext {
 		modelValue?: string | number | unknown | unknown[]
 	}
 	searchVal: string
-	getSelectIds: string | string[]
-	getSelectIdsArray: string[]
-	optionsArray: Item[]
+	getSelectIds: string | (string | number)[]
+	getSelectIdsArray: (string | number)[]
+	optionsArray: ItemType[]
 	getSearchOptions: ItemType[]
-	handleClickItem(event: MouseEvent, el: Item): void
-	handleCheckBoxClick(event: MouseEvent, el: Item): void
-	setCacheOptions(el: Item): void
+	handleClickItem(event: MouseEvent, el: ItemType): void
+	handleCheckBoxClick(event: MouseEvent, el: ItemType): void
+	setCacheOptions(el: ItemType): void
+	removeCacheOptions(el: ItemType): void
 }
 
 // For individual build sharing injection key, we had to make `Symbol` to string

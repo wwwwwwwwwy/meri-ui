@@ -7,7 +7,7 @@
 	&-menu {
 		box-sizing: border-box;
 		background-color: var(--gray-0);
-		box-shadow: var(--small-shadow);
+		box-shadow: var(--shadow-2);
 		border-radius: var(--big-radius);
 		user-select: none;
 		&-content {
@@ -26,7 +26,7 @@
 			height: 44px;
 			padding: 0 16px;
 			&[is-scroll='true'] {
-				box-shadow: var(--small-shadow);
+				box-shadow: var(--shadow-5);
 			}
 			> .m-button {
 				margin-right: 12px;
@@ -98,12 +98,15 @@
 
 .m-select-window {
 	transition: height 0.2s;
+	position: relative;
 }
 
-.m-select-zoom-enter-active > .m-select-menu,
-.m-select-zoom-leave-active > .m-select-menu {
-	opacity: 1;
-	transform: scaleY(1);
+// .m-select-zoom-leave-active {
+// 	display: block !important;
+// }
+
+.m-select-zoom-enter-active,
+.m-select-zoom-leave-active {
 	transition: transform 0.2s, opacity 0.2s;
 	transform-origin: center top;
 	&[placement^='top'] {
@@ -111,8 +114,14 @@
 	}
 }
 
-.m-select-zoom-enter-from > .m-select-menu,
-.m-select-zoom-leave-active > .m-select-menu {
+.m-select-zoom-enter-from,
+.m-select-zoom-leave-to {
 	opacity: 0;
 	transform: scaleY(0);
+}
+
+.m-select-zoom-enter-to,
+.m-select-zoom-leave-from {
+	opacity: 1;
+	transform: scaleY(1);
 }

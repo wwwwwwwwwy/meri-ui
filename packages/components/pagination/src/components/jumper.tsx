@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-21 14:28:43
+ * @LastEditTime: 2022-08-04 11:06:43
  */
 import { defineComponent, reactive, ref, watchEffect, h } from "vue";
 import { beInteger } from "../../../utils/tools";
@@ -29,7 +29,7 @@ export default defineComponent({
       val < 1 && (jumperValue.value = 1);
       val > props.pages && (jumperValue.value = props.pages);
       emit("change", "page", jumperValue.value);
-      jumperValue.value = "";
+      // jumperValue.value = "";
     };
 
     watchEffect(() => {
@@ -47,7 +47,6 @@ export default defineComponent({
       <div class="m-page-jumper">
         {jumperText.prefix && <span class="page-text">{jumperText.prefix}</span>}
         <m-input
-          style={{ width: "60px" }}
           value={jumperValue.value}
           size={props.size}
           disabled={props.disabled}

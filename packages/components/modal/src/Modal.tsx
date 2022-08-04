@@ -121,7 +121,7 @@ const Modal = defineComponent({
             }
             return (
                 <div class={classNames}>
-                    <div class='m-modal-bg'></div>
+                    {show.value?<div class='m-modal-bg'></div>:null}
                     {modalType()}
                 </div>
             )

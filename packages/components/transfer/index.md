@@ -1,10 +1,10 @@
 ---
 index: 0
-text: Transfer 穿梭框
+text: 穿梭框 Transfer 
 componentIndex: 1
 sidebarDepth: 2
 ---
-# Transfer 穿梭框
+# 穿梭框 Transfer
 ## 树父子联动
 
 <demo src="./test/linkage.vue" langue="vue"  title="默认树联动" desc="左侧可勾选父级 , 子级也跟着勾选 , 右侧只显示选中的末级数据"></demo>

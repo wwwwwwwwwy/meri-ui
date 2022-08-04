@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-14 15:17:27
+ * @LastEditTime: 2022-07-31 22:16:25
  */
 import { createApp } from "vue";
 import App from "./app.vue";

@@ -4,3 +4,4 @@ export const MsidebarCustom: SFCWithInstall<typeof SidebarCustom> = withInstall(
 export default MsidebarCustom;
 
 export * from './src/SidebarCustom'
+

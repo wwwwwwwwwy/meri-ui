@@ -11,7 +11,6 @@ const TreeSelect = defineComponent({
 	props: treeSelectProps,
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode'],
 	setup(props, { slots, attrs, emit, expose }) {
-
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
 		const source: Array<TreeNode> = _.clone(props.data)
@@ -24,7 +23,7 @@ const TreeSelect = defineComponent({
 			return flatten(source, null)
 		})
 
-		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size} = props
+		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size,maxTagTextLength,prefix} = props
 		hasConfirm = props.multiple?hasConfirm:false
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, parent: TreeNode | null) => {
@@ -93,6 +92,9 @@ const TreeSelect = defineComponent({
 			selectData,
 			() => {
 				treeData.value = selectData.value
+				if(!multiple){
+					select.value?.blur()
+				}
 				nextTick(() => {
 					updateData()
 				})
@@ -129,7 +131,9 @@ const TreeSelect = defineComponent({
 			maxTagCount,
 			placeholder,
 			autoClearSearch,
-			size
+			size,
+			maxTagTextLength,
+			prefix
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)

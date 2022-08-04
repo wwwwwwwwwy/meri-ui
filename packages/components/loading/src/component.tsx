@@ -12,7 +12,7 @@ import {
     Teleport,
     nextTick,
     inject,
-    Transition, onUnmounted,
+    Transition, onMounted, onUnmounted, watch,
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import plane from "../image/plane.gif";
@@ -24,6 +24,13 @@ import {Vue3Lottie} from "vue3-lottie"
 import "vue3-lottie/dist/style.css"
 import planeJson from "../json/plane.json"
 import ballJson from "../json/ball.json"
+import {
+    templateRef,
+    tryOnUnmounted, useActiveElement,
+    useCurrentElement, useElementVisibility,
+    useIntersectionObserver,
+    useMutationObserver
+} from "@vueuse/core";
 
 const animationDataMap = {
     plane: planeJson,
@@ -33,7 +40,6 @@ const animationDataMap = {
 const loadingProps = {
     //挂载对象
     target: {
-        type: [String, HTMLElement],
         default: "body"
     },
     // 是否全屏
@@ -96,9 +102,7 @@ export default defineComponent({
         Vue3Lottie
     },
     setup(props, ctx) {
-
-        // 0 加载  1 加载失败
-        const state = ref(0);
+        const state = ref(0); // 0 加载  1 加载失败
 
         const visible = ref(false); // 是否显示
 
@@ -182,7 +186,6 @@ export default defineComponent({
                 useTimeoutTimer();
                 if (props.progressBar) useProgressBarTimer();
             }
-
         }
 
 
@@ -232,7 +235,7 @@ export default defineComponent({
 
         void nextTick(() => {
             load();
-            destroyComponent();
+            if (props.callMethod === "service") destroyComponent();
         })
 
 
@@ -274,6 +277,7 @@ export default defineComponent({
                     <Transition name="m-loading-fade">
                         <Teleport to={props.target}>
                             <div
+                                ref="target"
                                 class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null, props.customClass ? props.customClass : null]}
                                 style={
                                     {

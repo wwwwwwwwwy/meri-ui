@@ -1,5 +1,13 @@
+<!--
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-07-27 22:37:50
+ * @LastEditTime: 2022-07-28 23:52:00
+ * @LastEditors: Devin
+ * @Reference: 
+-->
 <template>
-  <div><m-dropdown :options="options" text="Dropdown List"> </m-dropdown></div>
+  <div><m-dropdown :options="options" text="Dropdown List" trigger="click"> </m-dropdown></div>
 </template>
 
 <script lang="ts">
