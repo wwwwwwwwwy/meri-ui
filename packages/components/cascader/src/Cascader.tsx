@@ -7,7 +7,7 @@ import {usePopupStyle} from '../../select/src/usePopupStyle';
 import {templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn} from '@vueuse/core'
 import {
     IconMeriComponentArrowDown,
-    IconMeriComponentArrowRight,
+    IconMeriComponentChevronRight,
     IconMeriComponentClose,
     IconMeriComponentCancel
 } from 'meri-icon';
@@ -21,13 +21,12 @@ const Cascader = defineComponent({
     emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur'],
     components: {
         IconMeriComponentArrowDown,
-        IconMeriComponentArrowRight,
+        IconMeriComponentChevronRight,
         IconMeriComponentCancel,
         MCheckbox,
         MPopover,
     },
     setup(props, {slots, attrs, emit}) {
-        console.log("级联选择：", props);
         // 绑定数据的平铺结构
         let optionFlatList: any = ref([]);
         // 帮助方法 - 处理数据
@@ -45,7 +44,6 @@ const Cascader = defineComponent({
             })
         }
         helpGetTreeData(props.options, null);
-
 
         // 选中的数据
         let inputValue = ref('');
@@ -143,7 +141,28 @@ const Cascader = defineComponent({
                 }
                 // 获取当前选中项所有父级id列表
                 selectParentIds.value = fullpath.map((o: any) => o.id);
-                console.log("点击事件：", item.id, selectParentIds.value);
+            }
+        }
+
+        // 事件 - hover某一行
+        const handleRowMuouseenter = (item: any, level: number, event: Event) => {
+            // hover显示子集
+            if (props.trigger === Trigger.HOVER) {
+                // 判断是否已在选中列表中
+                const index = selectParentIds.value.findIndex((o: any) => o.id === item.id);
+                if (index < 0 || !selectParentIds.value.length) {
+                    // 1. 展开子节点
+                    if (Array.isArray(item.children) && item.children.length) {
+                        itemList.splice(level + 1)
+                        itemList.push(item.children)
+                        // 事件 - 展开子节点
+                        emit('expandChange', item, event);
+                    }
+                    let fullpath: any = [];
+                    helpGetFullPath(item, fullpath);
+                    // 获取当前选中项所有父级id列表
+                    selectParentIds.value = fullpath.map((o: any) => o.id);
+                }
             }
         }
 
@@ -151,7 +170,6 @@ const Cascader = defineComponent({
         const handleCheckChange = (item: any, event: Event) => {
             // 1. 非末级选中，更改所有子集的选中状态
             setTimeout(() => {
-                console.log("触发change事件：", item);
                 if (Array.isArray(item.children) && item.children.length) {
                     helpSetChildrenChecked(item.children, item.checked);
                 } else {
@@ -167,7 +185,6 @@ const Cascader = defineComponent({
 
         // 事件 - 多选删除
         const handleCheckClose = (item: any, event: Event) => {
-            console.log("执行删除：", item);
             const index = multipleSelected.value.findIndex((o: any) => o.id === item.id);
             multipleSelected.value.splice(index, 1);
             // 更改下拉框绑定数据的选中结果
@@ -206,12 +223,13 @@ const Cascader = defineComponent({
         // 事件 - input框鼠标移入事件
         const handleInputMuouseenter = (event: Event) => {
             isHoverInput.value = true;
-            props.trigger === Trigger.HOVER && handleClickTrigger(event);
+            // props.trigger === Trigger.HOVER && handleClickTrigger(event);
         }
 
         // 事件 - input框鼠标移出事件
-        const handleInputMouseleave = () => {
+        const handleInputMouseleave = (event: Event) => {
             isHoverInput.value = false;
+            // props.trigger === Trigger.HOVER && handleClickTrigger(event);
         }
 
         // 当前组件
@@ -286,7 +304,6 @@ const Cascader = defineComponent({
 
                     // 2. 设置选中状态
                     selectParentIds.value = fullpath.map((o: any) => o.id);
-                    console.log("选中22222222：", fullpath, selectParentIds.value)
                     // 3. 是否需要展开到选中项
                 }
             }
@@ -328,7 +345,7 @@ const Cascader = defineComponent({
                         onclick={handleClear}
                     /> : <IconMeriComponentArrowDown
                         color="#C4C9CF"
-                        class="arrow-icon"
+                        class={["arrow-icon", selfOpen.value && 'arrow-icon-up']}
                     />}
                 </div>
                 {/*多选选中的tags*/}
@@ -386,6 +403,9 @@ const Cascader = defineComponent({
                                                     onClick={(event) => {
                                                         handleClick(item, level, event)
                                                     }}
+                                                    onMouseenter={(event: Event) => {
+                                                        handleRowMuouseenter(item, level, event)
+                                                    }}
                                                 >
                                                     {
                                                         props.multiple && (<MCheckbox
@@ -397,7 +417,7 @@ const Cascader = defineComponent({
                                                         <span class='m-cascader__list_item-text'>{item.name}</span>
                                                         {/*有子集的显示右侧的展开箭头*/}
                                                         {Array.isArray(item.children) && item.children.length &&
-                                                        <IconMeriComponentArrowRight color="#8B949E"/>}
+                                                        <IconMeriComponentChevronRight color="#8B949E"/>}
                                                     </span>
                                                 </span>
                                             )
