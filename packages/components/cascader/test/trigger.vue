@@ -1,11 +1,11 @@
 <template>
   <div class="select">
     <section>
-      <div>hover触发下拉框</div>
+      <div>hover触发展开子集</div>
       <m-cascader
           v-model="selectValue"
           :options="list"
-          caption="标签:"
+          caption="标签"
           trigger="hover"
           :clearable="false"
       >
