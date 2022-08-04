@@ -13,6 +13,7 @@ import {
 } from 'meri-icon';
 import "meri-icon/lib/style.css";
 import MCheckbox from "../../checkbox";
+import MPopover from "../../popover";
 
 const Cascader = defineComponent({
     name: "Cascader",
@@ -23,6 +24,7 @@ const Cascader = defineComponent({
         IconMeriComponentArrowRight,
         IconMeriComponentCancel,
         MCheckbox,
+        MPopover,
     },
     setup(props, {slots, attrs, emit}) {
         console.log("级联选择：", props);
@@ -262,7 +264,6 @@ const Cascader = defineComponent({
 
         // 设置默认选中项
         if (props.modelValue) {
-
             if (props.multiple) {
                 // 多选
                 optionFlatList.value.forEach((o: any) => {
@@ -291,8 +292,16 @@ const Cascader = defineComponent({
             }
         }
 
+        const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'});
 
-        const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'})
+        // popver组件内容插槽
+        const popverSlot = {
+            content: () => {
+                return (<div class="select-count">
+                    {multipleSelected.value.map((o: any) => (<span>{o.name}</span>))}
+                </div>);
+            }
+        }
 
         const renderUI = () => {
             const inputUI = (<div
@@ -325,9 +334,17 @@ const Cascader = defineComponent({
                 {/*多选选中的tags*/}
                 {!!multipleSelected.value.length && (<div class='m-cascader__result_multiple'>
                     {props.showSelectCount ?
-                        (<div class='count'>
-                            已选择<span class='count__number'>{multipleSelected.value.length}</span>项
-                        </div>) : (
+                        (
+                            <div class='count'>
+                                已选择<span class='count__number'>
+                                    <MPopover
+                                        placement='top'
+                                        popover-class='cascader-popver'
+                                        v-slots={popverSlot}
+                                    >{multipleSelected.value.length}</MPopover>
+                                </span>项
+                            </div>
+                        ) : (
                             <div class='tags'>
                                 {multipleSelected.value.map((o: any, index: number) => {
                                     return (index < props.maxTagCount && (<span class="label">
@@ -340,12 +357,17 @@ const Cascader = defineComponent({
                             </span>))
                                 })}
                                 {multipleSelected.value.length > props.maxTagCount && (
-                                    <span class="label">+{multipleSelected.value.length - props.maxTagCount}</span>)}
+                                    <MPopover
+                                        placement='top'
+                                        popover-class='cascader-popver'
+                                        v-slots={popverSlot}
+                                    >
+                                        <span class="label">+{multipleSelected.value.length - props.maxTagCount}</span>
+                                    </MPopover>
+                                )}
                             </div>
                         )}
                 </div>)}
-
-
             </div>)
             const contentUI = (
                 <div>
