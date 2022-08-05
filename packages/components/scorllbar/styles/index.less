@@ -1,0 +1,94 @@
+.ohyeah-scroll-box {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  .ohyeah-scroll-body {
+    height: 100%;
+    width: 100%;
+    outline: none;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    * {
+      -ms-overflow-style: auto;
+    }
+    /* PC端时生效 隐藏默认滚动条 */
+    &.isPc {
+      -ms-overflow-style: none !important; // IE/Edge
+      scrollbar-width: none; // Firefox
+      // Chrome/Safari/Opera
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+    /* 移动端时生效 解决安卓默认不显示dom滚动条 */
+    &.isAndroid {
+      &::-webkit-scrollbar {
+        width: 2px;
+        height: 2px;
+        background-color: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: rgba(200, 200, 200, 0.4);
+      }
+    }
+
+    &.isSmooth {
+      scroll-behavior: smooth;
+    }
+  }
+
+  &:hover {
+    & > .ohyeah-scroll-vertical-track-h,
+    & > .ohyeah-scroll-vertical-track-w {
+      opacity: 1 !important;
+    }
+  }
+
+  .ohyeah-scroll-vertical-track-disabled {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ohyeah-scroll-vertical-track-h {
+    position: absolute;
+    box-sizing: border-box;
+    height: 100%;
+    right: 0;
+    top: 0;
+    z-index: 10;
+    padding: 2px;
+    cursor: pointer;
+    transition: opacity 200ms, width 200ms;
+    &.show {
+      opacity: 1 !important;
+    }
+    &.left {
+      left: 0;
+      right: auto;
+    }
+    & > div {
+      border-radius: 999px;
+    }
+  }
+  .ohyeah-scroll-vertical-track-w {
+    position: absolute;
+    box-sizing: border-box;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    padding: 2px;
+    cursor: pointer;
+    transition: opacity 200ms, height 200ms;
+    &.show {
+      opacity: 1 !important;
+    }
+    &.top {
+      top: 0;
+      bottom: auto;
+    }
+    & > div {
+      border-radius: 999px;
+    }
+  }
+}
