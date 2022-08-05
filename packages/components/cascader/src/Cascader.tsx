@@ -83,7 +83,13 @@ const Cascader = defineComponent({
         const helpSetTagsData = (item: any) => {
             const index = multipleSelected.value.findIndex((o: any) => o.id === item.id);
             if (item.checked === 'checked') {
-                index < 0 && (multipleSelected.value.push({id: item.id, name: item.name}));
+                let fullPath: [] = [];
+                helpGetFullPath(item, fullPath);
+                let fullPathText = fullPath.map((o: any) => o.name).reverse().join(' / ');
+                index < 0 && (multipleSelected.value.push({
+                    id: item.id,
+                    name: props.showAllLevels ? fullPathText : item.name
+                }));
             } else {
                 multipleSelected.value.splice(index, 1);
             }
@@ -131,7 +137,7 @@ const Cascader = defineComponent({
                 } else {
                     //2. 叶子节点，带着父级路径回显到input框中
                     if (!props.multiple) {
-                        inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ');
+                        props.showAllLevels ? (inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ')) : (inputValue.value = item.name);
                         // 关闭下拉框
                         selfOpen.value = false;
                         // 单选 - 触发选中事件
@@ -223,13 +229,11 @@ const Cascader = defineComponent({
         // 事件 - input框鼠标移入事件
         const handleInputMuouseenter = (event: Event) => {
             isHoverInput.value = true;
-            // props.trigger === Trigger.HOVER && handleClickTrigger(event);
         }
 
         // 事件 - input框鼠标移出事件
         const handleInputMouseleave = (event: Event) => {
             isHoverInput.value = false;
-            // props.trigger === Trigger.HOVER && handleClickTrigger(event);
         }
 
         // 当前组件
@@ -291,7 +295,6 @@ const Cascader = defineComponent({
                         o.parent && helpSetParentChecked(o.parent.children, o.parent);
                     }
                 })
-
             } else {
                 // 单选
                 const selectItem = optionFlatList.value.find((o: any) => o.id === props.modelValue);
@@ -332,7 +335,7 @@ const Cascader = defineComponent({
                     onMouseenter={handleInputMuouseenter}
                     onMouseleave={handleInputMouseleave}
                 >
-                    <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>
+                    {!multipleSelected.value.length && (<span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
                     <input
                         type="text"
                         placeholder={placeholderText.value}
@@ -350,6 +353,7 @@ const Cascader = defineComponent({
                 </div>
                 {/*多选选中的tags*/}
                 {!!multipleSelected.value.length && (<div class='m-cascader__result_multiple'>
+                    {props.caption && <span class='caption'>{props.caption ? `${props.caption}：` : ''}</span>}
                     {props.showSelectCount ?
                         (
                             <div class='count'>

@@ -22,6 +22,9 @@ sidebarDepth: 2
 <demo src="./test/clearable.vue" langue="vue"  title="关闭清空" desc="通过clearable为false设置是否允许清空选中项">
 </demo>
 
+<demo src="./test/showAllLevels.vue" langue="vue"  title="选中结果只显示最后一级" desc="通过showAllLevels为false设置选中项只显示最后一级的标签，而不是选中项所在的完整路径">
+</demo>
+
 ## 多选级联
 
 <demo src="./test/multiple.vue" langue="vue"  title="多种回显风格" desc="设置multiple属性开启多选模式">
