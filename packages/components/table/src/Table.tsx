@@ -2,7 +2,7 @@ import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref
 import tableProps, { Column, Fixed, Row } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { DataSrouceItem2Row, getGroupColumns, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue } from './utils';
+import { changeCheckState, DataSrouceItem2Row, getGroupColumns, getGroupRows, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue, linkageChangeCheckState } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementSize } from '@vueuse/core';
@@ -34,93 +34,65 @@ const Table = defineComponent({
         const tableSize = useElementSize(refTable)
         // 获取公用的变量
         const cssVars = GetStyleVarsBySize(props.size);
-
         // 当前实现固定的阴影
         const shadows = ref<(string | boolean)[]>([]);
-
         // 当前高亮的行
         const lineNumberOnId = ref<string>("");
-
         provide<Ref<string>>("lineNumberOnId", lineNumberOnId);
-
+        // 对列进行扁平化处理
         const dataColumnMap = reactive(new Map<string, Column>());
+        // 取最末级的列集合
         const lastLevelColumns = ref<Column[]>([]);
+        // 完善列信息
         const groupColumns = ref<Column[]>([]);
-
+        // 需要动态计算的单元格数量
+        const flexWidthNumber = ref(0);
+        // 当前的表格数据(对树形数据进行扁平化)
+        const dataSourceMap = ref<Map<string, Row>>(new Map())
+        // 监听传入的表头信息进行格式划分
         watch(
-            columns,
-            (columns: Column[]) => {
+            [columns, tableSize.width],
+            ([columns, tableWidth]) => {
+                if (!tableWidth) return;
+                console.log("columnsChange")
                 const result = getGroupColumns(
                     columns,
                     dataColumnMap
                 );
+
+                let usedWidth = 0;
+                let usedFlex = 0;
+                for (const col of result.lastLevelColumns) {
+                    if (col.width) {
+                        usedWidth += col.width;
+                    } else if (col.weight) {
+                        usedFlex += col.weight || 1;
+                    }
+                }
+
+                const avg = (tableWidth - usedWidth) / usedFlex;
+
+                for (const col of result.lastLevelColumns) {
+                    if (!col.width) {
+                        // 给出默认的最小值
+                        col.width = Math.max(props.colunmMinWidth, (col.weight || 1) * avg);
+                    }
+                }
+
                 lastLevelColumns.value = result.lastLevelColumns;
                 groupColumns.value = result.groupColumns;
+                flexWidthNumber.value = result.flexWidthNumber;
 
-                dataSource.value.forEach((item: Row) => item.cols = lastLevelColumns.value)
+
             },
             { immediate: true, deep: true }
         );
 
-        provide("dataColumnMap", dataColumnMap)
-
-
-
-        // 计算最小单元格的宽度
-        const columnWidth = computed(() => {
-            let totalFlexNumber = 0;
-            let totalWidthNumber = 0;
-            lastLevelColumns.value.forEach(item => {
-                if (item.width) {
-                    totalWidthNumber += item.width || 0;
-                } else {
-                    totalFlexNumber += item.flex || 1;
-                }
-            })
-
-            // 用表格的总长度减去 固定的宽度 算出每个相对单元格的宽度
-            return Math.max((tableSize.width.value - totalWidthNumber) / totalFlexNumber, props.colunmMinWidth);
-        })
-
-        // 计算补全表头的宽度信息
-        // const columns = computed(() => {
-
-        //     const deep = (column: Column) => {
-
-        //         // 对原有数据进行结构避免修改传入的数据
-        //         const col = { ...column };
-        //         // 如果有子集先对子级进行计算
-        //         if (Array.isArray(column.children) && column.children.length) {
-        //             // 先对子级进行计算
-        //             col.children = column.children.map(deep);
-        //             // 子集计算完成之后根据子集获取数据
-        //             col.width = col.children.reduce((total, item) => total + item.width!, 0)
-
-        //         } else {
-        //             // 如果最末级的宽度不存在则通过flex 进行计算
-        //             if (!col.width) {
-        //                 col.width = (col.flex || 1) * columnWidth.value;
-        //             }
-        //         }
-
-        //         return col;
-        //     }
-
-        //     return props.columns.map(deep);
-        // })
-
-        // 表格主体需要的信息
-        const groups = computed(() => {
-
-            const groups: Row[] = [];
-
-            for (const item of props.dataSource) {
-
-                groups.push(DataSrouceItem2Row(columns.value, item, props.defaultCheckeds));
-            }
-
-            return groups;
-        })
+        // 监听外部传入的表格数据对数据类型进行处理
+        watch(dataSource, (dataSource) => {
+            console.log("getGroupRows");
+            getGroupRows(dataSource, dataSourceMap.value);
+        }, { immediate: true, deep: true })
 
         // 表格按照固定列进行切分
         const segmentations = computed(() => {
@@ -138,14 +110,6 @@ const Table = defineComponent({
         const rows = computed(() => {
             // 所有行
             const rows: Row[] = [];
-
-            // const deep = (row: Row) => {
-            //     rows.push(row);
-            //     if (Array.isArray(row.children) && row.children.length) {
-            //         row.children.forEach(deep);
-            //     }
-            // }
-            // groups.value.forEach(deep);
 
             return rows;
         })
@@ -180,11 +144,11 @@ const Table = defineComponent({
         }
 
         // 表格体复选框改变
-        const bodyCheckChange = (row: Row) => {
-            const index = props.defaultCheckeds.indexOf(row.id);
-            index == -1 ? props.defaultCheckeds.push(row.id) : props.defaultCheckeds.splice(index, 1);
-            // 更改父级
-            emit('update:defaultCheckeds', props.defaultCheckeds);
+        const RowCheckChange = (row: Row) => {
+            // 上下级联动
+            linkageChangeCheckState(row);
+            // 点击当前行
+            // changeCheckState(row);
         }
 
         // 表格的排序改变
@@ -250,6 +214,8 @@ const Table = defineComponent({
 
         return () => {
 
+            console.log(dataSource.value)
+
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
                     {/* 表头 */}
@@ -261,8 +227,8 @@ const Table = defineComponent({
                                 {/* 循环切割的部分 */}
                                 {
                                     segmentations.value.map((float, index, content) => (
-                                        <div class={[`m-table-fix-${float}`, shadows.value.includes(float) ? 'shadow' : null]}>
-                                            <TableHeader setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={columns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
+                                        <div key={`m-table-fix-${float}`} class={[`m-table-fix-${float}`, 'shadow']}>
+                                            <TableHeader setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
                                         </div>
                                     ))
                                 }
@@ -277,26 +243,20 @@ const Table = defineComponent({
                             <div class="m-table-viewport-container">
                                 {/* 循环切割的部分 */}
                                 {
-                                    <div class={`m-table-fix-center`}>
-                                        {
-                                            dataSource.value.map(row =>
-                                                <div class="m-table-rows-group" key={row.id}>
-                                                    <div class="m-table-rows-group-row">
-                                                        {
-                                                            columns.value.map(col => (
-                                                                <TableRowCell dataIndex={col.dataIndex.toString()} column={col}  row={row}></TableRowCell>
-                                                            ))
-                                                        }
-                                                    </div>
-                                                </div>
-                                            )
-                                        }
-                                    </div>
+                                    segmentations.value.map((float, index, content) => (
+                                        <div key={`m-table-fix-${float}`} class={[`m-table-fix-${float}`, 'shadow']}>
+                                            {
+                                                dataSource.value.map(row =>
+                                                    <TableRow RowCheckChange={RowCheckChange} checkbox={props.checkbox && !index} fixed={float} key={row.id} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)} row={row}></TableRow>
+                                                )
+                                            }
+                                        </div>
+                                    ))
                                 }
                             </div>
                         </div>
                     </div>
-                </div>
+                </div >
             )
         }
     }

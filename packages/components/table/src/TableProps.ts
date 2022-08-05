@@ -27,7 +27,7 @@ export type Rect = {
     // 拖动列最大宽度，会受到表格自动调整分配宽度影响
     maxWidth?: number;
     // 按百分比进行划分
-    flex?: number;
+    weight?: number;
 }
 
 // 排序的状态类型
@@ -113,15 +113,18 @@ export type Row = {
     // 当前行的单元行集合
     // cells: Cell[],
     // 子行
-    children: Row[],
+    children?: Row[],
     // 当前行信息
     // obj: any,
     // 是否已经被选中
-    checked: CheckboxState,
-
-    // 当前的列信息
-    cols: Column[],
-} & any;
+    checked?: CheckboxState,
+    // 父级对象
+    parent?: Row,
+    // 当前行的层级（树形菜单需要使用）
+    level?: number,
+    // 其他业务数据的值
+    [propName: string]: any
+};
 
 // 默认一个分组的数据
 export const row = {
@@ -142,7 +145,7 @@ export const checkboxStateValue = {
 }
 
 // 复选框状态改变
-export const checkChange = {
+export const RowCheckChange = {
     type: Function as PropType<(row: Row) => void>,
 }
 

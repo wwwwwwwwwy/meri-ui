@@ -18,26 +18,22 @@ const TableRowCell = defineComponent({
     setup(props, { slots, attrs, emit }) {
 
         let {
+            row,
             column
         } = toRefs(props);
 
-        const title = computed(() => {
-            return "--";
+        const renderTitle = () => {
+            return (
+                <span>row.value?[column.value?.dataIndex]</span>
+            )
+        }
 
-        })
-
-
-
-        const dataColumnMap = inject<Map<string, Column>>("dataColumnMap")
-
-        let col = dataColumnMap!.get(props.dataIndex!);
-        debugger;
         return () => {
             const style = GetStyleOfRect(column.value!);
             return (
                 // 单元格
                 <div class="m-table-rows-group-row-column">
-                    <span class="m-table-rows-group-row-column-cell" style={style}>{column.value?.width}</span>
+                    <span class="m-table-rows-group-row-column-cell" style={style}>{row.value[column.value?.dataIndex!]}</span>
                 </div>
             )
         }

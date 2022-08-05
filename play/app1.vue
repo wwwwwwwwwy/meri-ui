@@ -26,28 +26,74 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(100).map(index => {
+			_.range(10).map(index => {
 				return {
 					id: `id-${index}`,
-					"0": index,
-					"1": `2222222222222222222222222222222222221-${index}`,
-					"2": `22222222222222222222222222222222222212-${index}`,
-					"3": `22222222222222222222222222222222222213-${index}`,
-					"4": `4-${index}`,
-					"5": `5-${index}`,
-					"6": `6-${index}`,
-					"7": `7-${index}`,
-					"8": `8-${index}`,
-					"9": `9-${index}`,
-					"11": `11-${index}`,
-					"12": `12-${index}`,
-					"13": `13-${index}`,
-					"14": `14-${index}`,
-					"15": `15-${index}`,
-					"16": `16-${index}`,
-					"17": `17-${index}`,
-					"18": `18-${index}`,
-					"19": `19-${index}`
+					'0': index,
+					'1': `内容-${index}`,
+					'2': `内容-${index}`,
+					'3': `内容-${index}`,
+					'4': `内容-${index}`,
+					'5': `内容-${index}`,
+					'6': `内容-${index}`,
+					'7': `内容-${index}`,
+					'8': `内容-${index}`,
+					'9': `内容-${index}`,
+					'11': `内容-${index}`,
+					'12': `内容-${index}`,
+					'13': `内容-${index}`,
+					'14': `内容-${index}`,
+					'15': `内容-${index}`,
+					'16': `内容-${index}`,
+					'17': `内容-${index}`,
+					'18': `内容-${index}`,
+					'19': `内容-${index}`,
+					children: [
+						{
+							id: `id-${index}-${index}`,
+							'0': index,
+							'1': `内容1-${index}-${index}`,
+							'2': `内容1-${index}-${index}`,
+							'3': `内容1-${index}-${index}`,
+							'4': `内容1-${index}-${index}`,
+							'5': `内容1-${index}-${index}`,
+							'6': `内容1-${index}-${index}`,
+							'7': `内容1-${index}-${index}`,
+							'8': `内容1-${index}-${index}`,
+							'9': `内容1-${index}-${index}`,
+							'11': `内容1-${index}-${index}`,
+							'12': `内容1-${index}-${index}`,
+							'13': `内容1-${index}-${index}`,
+							'14': `内容1-${index}-${index}`,
+							'15': `内容1-${index}-${index}`,
+							'16': `内容1-${index}-${index}`,
+							'17': `内容1-${index}-${index}`,
+							'18': `内容1-${index}-${index}`,
+							'19': `内容1-${index}-${index}`
+						},
+						{
+							id: `id2-${index}-${index}`,
+							'0': index,
+							'1': `内容2-${index}-${index}`,
+							'2': `内容2-${index}-${index}`,
+							'3': `内容2-${index}-${index}`,
+							'4': `内容2-${index}-${index}`,
+							'5': `内容2-${index}-${index}`,
+							'6': `内容2-${index}-${index}`,
+							'7': `内容2-${index}-${index}`,
+							'8': `内容2-${index}-${index}`,
+							'9': `内容2-${index}-${index}`,
+							'11': `内容2-${index}-${index}`,
+							'12': `内容2-${index}-${index}`,
+							'13': `内容2-${index}-${index}`,
+							'14': `内容2-${index}-${index}`,
+							'15': `内容2-${index}-${index}`,
+							'16': `内容2-${index}-${index}`,
+							'17': `内容2-${index}-${index}`,
+							'18': `内容2-${index}-${index}`,
+							'19': `内容2-${index}-${index}`
+						}
+					]
 				}
 			})
 		)
@@ -58,10 +104,11 @@ export default defineComponent({
 				dataIndex: index.toString(),
 				defaultSortOrder: index === 0 ? 'ascend' : null,
 				title: `标题${index}:`,
-				// fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
+				fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
 				// flex: (index % 3) + 1,
 				minWidth: 50,
-				width: 200
+				width: index % 2 === 0 ? 200 : void 0,
+				weight: index % 2 === 1 ? 1 : void 0
 				// desc: '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息',
 				// ellipsis: true,
 				// // 当前是否支持排序

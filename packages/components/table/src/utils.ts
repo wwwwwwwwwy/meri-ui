@@ -14,14 +14,13 @@ export const DefaultAlign = "left";
  */
 export const GetStyleOfRect = (rect: Rect) => {
     // 获取矩形配置
-    const { width, minWidth, maxWidth, align, ellipsis, flex } = rect;
+    const { width, minWidth, maxWidth, align, ellipsis, weight } = rect;
 
     const style: CSSProperties = {
         textAlign: align || DefaultAlign,
         width: width ? `${width}px` : void 0,
         minWidth: minWidth ? `${minWidth}px` : void 0,
         maxWidth: maxWidth ? `${maxWidth}px` : void 0,
-        flex
     };
 
     // 如果文字需要超出...
@@ -205,13 +204,19 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     let groupColumns: Column[] = [];
     // 最末级表头集合
     const lastLevelColumns: Column[] = [];
+    // 没有固定宽度的单元格数量
+    let flexWidthNumber = 0;
     // 表头的索引平铺
     columnMap.clear();
+    // 整体有多少个单元格
 
     const deep = (cols: Column[], parent?: Column) => {
 
+        const total = [];
+
         for (const item of cols) {
             const col = { ...item, parent };
+            total.push(col);
 
             if (Array.isArray(col.children) && col.children.length) {
                 col.children = deep(col.children, col);
@@ -220,10 +225,14 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
                 columnMap.set(col.dataIndex, col);
                 // 保存到末级中
                 lastLevelColumns.push(col);
+
+                if (!col.width) {
+                    flexWidthNumber++;
+                }
             }
         }
 
-        return cols;
+        return total;
     }
 
     groupColumns = deep(columns);
@@ -231,6 +240,192 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     return {
         groupColumns,
         lastLevelColumns,
-        columnMap
+        columnMap,
+        flexWidthNumber
     }
+}
+
+/**
+ * 对表格的数据进行格式化(会修改原始数据)
+ * @param rows 行集合
+ */
+export const getGroupRows = (rows: Row[], dataSourceMap: Map<string, Row>) => {
+    // 清空原有内容
+    dataSourceMap.clear();
+
+    const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
+
+        for (const row of rows) {
+            // 给当前行附加对应得行
+            row.level = level;
+            // 给当前行附加对应得父级
+            row.parent = parent;
+            // 
+            // 保存每行的数据
+            dataSourceMap.set(row.id, row);
+
+            if (Array.isArray(row.children) && row.children.length) {
+                // 如果当前行存在子行继续进行递归
+                deep(row.children, {
+                    level: level + 1,
+                    parent: row,
+                })
+            }
+        }
+        return rows;
+    }
+
+    return deep(rows, { level: 0 });
+}
+
+/**
+ * 推算获取当前行的选中状态
+ * @param row 当前行点击改变状态
+ * @returns 最新的状态值
+ */
+export const getChangeCheckState = (row: Row) => {
+
+    // 修改当前的行选中状态
+    if (row.checked === CheckboxState.checked) {
+        return CheckboxState.uncheck;
+    }
+
+    return CheckboxState.checked;
+}
+
+/**
+ * 根据子集计算当前行的状态
+ * @param rows 需要参与计算的行
+ * @param State 默认行为空的时候返回的状态
+ * @returns 计算出的状态
+ */
+export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.uncheck) => {
+    // 获取自己所有的状态
+    const combine = new Set(rows.map(row => row.checked || CheckboxState.uncheck));
+
+    if (combine.size === 0) {
+        // 自动为空的时候返回不选中
+        return State;
+    } else if (combine.size === 1) {
+        // 全部选中或者全部未选中直接返回相同对象
+        return combine.values()[1];
+    } else {
+        // 子集的状态不统一返回不为空
+        return CheckboxState.notNull;
+    }
+}
+
+/**
+ * 正向递归所有的子数据
+ * @param parent 当前行
+ * @param cb 对应得递归函数
+ * @param isBefore 在递归前执行
+ */
+export const DeepChildren = (parent: Row, children: Row[], cb: (parent: Row, item: Row) => void, isBefore = true) => {
+
+    if (children && children.length) {
+
+        for (const item of children) {
+
+            if (isBefore) {
+                cb(parent, item)
+            }
+
+            if (item.children && item.children.length) {
+                DeepChildren(item, item.children, cb);
+            }
+
+            if (!isBefore) {
+                cb(parent, item)
+            }
+        }
+    }
+}
+
+/**
+ * 正向递归所有的父数据
+ * @param item 当前行
+ * @param cb 对应得递归函数
+ * @param isBefore 在递归前执行
+ */
+export const DeepParent = (item: Row, cb: (parent: Row, item: Row) => void, isBefore = true) => {
+
+    if (item.parent) {
+
+        if (isBefore) {
+            cb(item.parent, item)
+        }
+
+        if (item.parent.parent) {
+            DeepParent(item.parent, cb);
+        }
+
+        if (!isBefore) {
+            cb(item.parent, item)
+        }
+    }
+}
+
+/**
+ * 联动修改父级及子集的状态
+ * @param row 当前行
+ */
+export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
+    // 获取当前的选中状态
+    const newCheckState = state || getChangeCheckState(row);
+    // 修改当前行的状态
+    row.checked = newCheckState;
+    // 修改子集的状态
+    if (row.children && row.children.length) {
+        DeepChildren(row, row.children, (parent, item) => {
+            item.checked = parent.checked;
+        })
+    }
+
+    // 重新计算所有父级得状态
+    DeepParent(row, (parent, item) => {
+        // 已经选中的数量
+        let checked = 0;
+        // 未被选中的数据
+        let unCheck = 0;
+        // 部分被选中的状态
+        let notNull = 0;
+
+        if (Array.isArray(parent.children)) {
+            // 统计所有的状态
+            for (const item of parent.children) {
+                switch (item.checked) {
+                    case CheckboxState.checked:
+                        checked++;
+                        break;
+                    case CheckboxState.notNull:
+                        notNull++;
+                        break;
+                    default:
+                        unCheck++;
+                        break;
+                }
+            }
+
+            if (checked === parent.children.length) {
+                parent.checked = CheckboxState.checked;
+            } else if (unCheck === parent.children.length) {
+                parent.checked = CheckboxState.uncheck;
+            } else {
+                parent.checked = CheckboxState.notNull;
+            }
+        }
+    })
+}
+
+/**
+ * 修改当前行的选中状态
+ * @param row 当前行
+ * @param state 需要修改的状态
+ */
+export const changeCheckState = (row: Row, state?: CheckboxState) => {
+    // 获取当前的选中状态
+    const newCheckState = state || getChangeCheckState(row);
+    // 修改当前行的状态
+    row.checked = newCheckState;
 }
