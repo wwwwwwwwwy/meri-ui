@@ -41,7 +41,7 @@ export default defineComponent({
       <>
         <PopperTrigger>{slots.default?.()}</PopperTrigger>
         <Teleport to="body">
-          <Transition name={showAnimation.value ? `m-popover--fade-${placement.value}` : ''}>
+          <Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement.value}` : ''}>
             <FlexibleOverlay
               v-model={visible.value}
               ref={popoverRef}

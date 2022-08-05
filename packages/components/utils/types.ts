@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-04 10:46:28
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-08-01 15:18:47
  */
 import { Ref } from "vue";
 
@@ -75,4 +75,14 @@ export type Item = {
     label?: string;
     disabled?: boolean;
     checked?: string;
+}
+
+// 单个对象
+export enum TimeType {
+    h= 'h',
+    m='m',
+    s='s',
+    hm='hm',
+    hms= 'hms',
+    ms='ms'
 }
