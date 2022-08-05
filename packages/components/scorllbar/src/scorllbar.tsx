@@ -50,8 +50,8 @@ export default defineComponent({
 					}}
 					style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
 					class={[
-						'ohyeah-scroll-vertical-track-h',
-						{ 'ohyeah-scroll-vertical-track-disabled': !isShowH },
+						'm-scorllbar-vertical-track-h',
+						{ 'm-scorllbar-vertical-track-disabled': !isShowH },
 						{ show: barHDown },
 						{ left: left }
 					]}
@@ -61,7 +61,7 @@ export default defineComponent({
 							e.stopPropagation()
 							onBarMousedown(e, 1)
 						}}
-						ref={el => (refs[`ohyeahbarh-${id}`] = el)}
+						ref={el => (refs[`m-scorllbar-barh-${id}`] = el)}
 						style={{
 							transition: 'width 250ms,height 250ms',
 							'background-color': thumbColor,
@@ -76,16 +76,16 @@ export default defineComponent({
 		}
 		return (
 			<div
-				ref={el => (refs[`ohyeahbox-${id}`] = el)}
+				ref={el => (refs[`m-scorllbar-box-${id}`] = el)}
 				style={{ width: theWidth, height: theHeight }}
-				class="ohyeah-scroll-box"
+				class="m-scorllbar-box"
 			>
 				{HScrollBarTsx()}
 				<div
-					ref={el => (refs[`ohyeahbody-${id}`] = el)}
+					ref={el => (refs[`m-scorllbar-body-${id}`] = el)}
 					class={[
 						scrollClass,
-						'ohyeah-scroll-body',
+						'm-scorllbar-body',
 						{ isPc: !isMobile },
 						{ isAndroid: isAndroid },
 						{ isSmooth: needSmooth }
@@ -96,7 +96,7 @@ export default defineComponent({
 					tabindex="9999"
 					onScroll={onScrollEvent}
 				>
-					<div class="ohyeah-scroll-content" ref={el => (refs[`ohyeahbodylistener-${id}`] = el)}>
+					<div class="m-scorllbar-content" ref={el => (refs[`m-scorllbar-bodylistener-${id}`] = el)}>
 						{this.$slots.default?.()}
 					</div>
 				</div>
@@ -132,10 +132,10 @@ export default defineComponent({
 			isBehavior: false // 是否支持原生平滑滚动
 		})
 		const refs: any = ref({
-			[`ohyeahbox-${props.id}`]: null,
-			[`ohyeahbarh-${props.id}`]: null,
-			[`ohyeahbody-${props.id}`]: null,
-			[`ohyeahbodylistener-${props.id}`]: null
+			[`m-scorllbar-box-${props.id}`]: null,
+			[`m-scorllbar-barh-${props.id}`]: null,
+			[`m-scorllbar-body-${props.id}`]: null,
+			[`m-scorllbar-bodylistener-${props.id}`]: null
 		})
 		onMounted(() => {
 			// 是否为移动端
@@ -175,7 +175,7 @@ export default defineComponent({
 		 * 这里不做节流，需要灵敏
 		 * */
 		function onScrollEvent() {
-			const dom = refs.value[`ohyeahbody-${props.id}`]
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			if (realShowH.value) {
 				data.barHScrollTop = dom.scrollTop / data.scaleH
 			}
@@ -188,12 +188,12 @@ export default defineComponent({
 			// 如果支持ResizeObserver就用这个
 			if (window.ResizeObserver) {
 				data.observer = new ResizeObserver(callback)
-				data.observer.observe(refs.value[`ohyeahbody-${props.id}`])
-				data.observer.observe(refs.value[`ohyeahbodylistener-${props.id}`])
+				data.observer.observe(refs.value[`m-scorllbar-body-${props.id}`])
+				data.observer.observe(refs.value[`m-scorllbar-bodylistener-${props.id}`])
 			} else {
 				data.observer = ElementResizeDetectorMaker(data.resizeObject ? null : { strategy: 'scroll' })
-				data.observer.listenTo(refs.value[`ohyeahbody-${props.id}`], callback())
-				data.observer.listenTo(refs.value[`ohyeahbodylistener-${props.id}`], callback())
+				data.observer.listenTo(refs.value[`m-scorllbar-body-${props.id}`], callback())
+				data.observer.listenTo(refs.value[`m-scorllbar-bodylistener-${props.id}`], callback())
 			}
 		}
 		/**
@@ -206,7 +206,7 @@ export default defineComponent({
 		 * */
 		function callback() {
 			nextTick(() => {
-				const dom = refs.value[`ohyeahbody-${props.id}`]
+				const dom = refs.value[`m-scorllbar-body-${props.id}`]
 				if (!dom) return
 				const b = dom.getBoundingClientRect() // boxbody大小
 				data.trickH = b.height - 4 // 轨道长度 = box高度 - 上下padding一共4px
@@ -255,7 +255,7 @@ export default defineComponent({
 		function onTrackMousedown(e: MouseEvent, type: number) {
 			e.preventDefault()
 			// data.needSmooth = false;
-			const dom = refs.value[`ohyeahbody-${props.id}`]
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			let temp: number
 			$nextTick(() => {
 				let targetNum
@@ -301,7 +301,7 @@ export default defineComponent({
 		 * @param e 拖动时的事件对象，为了实时获取鼠标位置
 		 * */
 		function onBarDragMove(e: MouseEvent) {
-			const dom = refs.value[`ohyeahbody-${props.id}`]
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 
 			if (data.barHDown) {
 				data.needSmooth = false
@@ -383,7 +383,7 @@ export default defineComponent({
 			() => props.noVer,
 			newV => {
 				if (newV) {
-					const dom = refs.value[`ohyeahbody-${props.id}`]
+					const dom = refs.value[`m-scorllbar-body-${props.id}`]
 					data.barHScrollTop = 0
 					data.scaleH = 0
 					dom.scrollTop = 0
@@ -396,7 +396,7 @@ export default defineComponent({
 			() => props.noHor,
 			newV => {
 				if (newV) {
-					const dom = refs.value[`ohyeahbody-${props.id}`]
+					const dom = refs.value[`m-scorllbar-body-${props.id}`]
 					data.barWScrollLeft = 0
 					data.scaleW = 0
 					dom.scrollLeft = 0
@@ -409,7 +409,7 @@ export default defineComponent({
 			if (newV < 0 || newV > data.trickH - data.barHTall) {
 				return
 			}
-			const dom = refs.value[`ohyeahbody-${props.id}`]
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			const p = {
 				offsetHeight: dom.offsetHeight,
 				offsetWidth: dom.offsetWidth,
@@ -437,7 +437,7 @@ export default defineComponent({
 			if (newV < 0 || newV > data.trickW - data.barWTall) {
 				return
 			}
-			const dom = refs.value[`ohyeahbody-${props.id}`]
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			const p = {
 				offsetHeight: dom.offsetHeight,
 				offsetWidth: dom.offsetWidth,
