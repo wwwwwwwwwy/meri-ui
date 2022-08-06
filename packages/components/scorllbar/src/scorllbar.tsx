@@ -289,7 +289,7 @@ export default defineComponent({
 			// data.needSmooth = false;
 			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			let temp: number
-			$nextTick(() => {
+			nextTick(() => {
 				let targetNum
 				if (type === 1) {
 					// 在上方点击 这里不能用temp
@@ -528,6 +528,3 @@ export default defineComponent({
 		}
 	}
 })
-function $nextTick(arg0: () => void) {
-	throw new Error('Function not implemented.')
-}
