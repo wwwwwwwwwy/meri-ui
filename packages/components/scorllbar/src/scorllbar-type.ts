@@ -6,7 +6,7 @@ const scorllbarProps = {
 	top: { type: Boolean, default: false }, // 横向滚动条是否依附于容器顶部
 	breadth: { type: Number, default: 6 }, // bar宽窄
 	trackColor: { type: String, default: 'transparent' }, // 轨道背景色
-	thumbColor: { type: String, default: '#C4C9CF' }, // 滑块背景色
+	thumbColor: { type: String, default: 'var(--border-color)' }, // 滑块背景色
 	autoHide: { type: Boolean, default: true }, // 是否自动隐藏滚动条
 	minLength: { type: Number, default: 20 }, // 滑块最小长度
 	width: { type: [Number, String], default: '100%' }, // ohyeah容器宽度

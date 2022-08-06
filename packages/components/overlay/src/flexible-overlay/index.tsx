@@ -20,18 +20,19 @@ export const FlexibleOverlay = defineComponent({
 				if (props.modelValue) zIndex.value = props.zIndex || useZIndex().nextZIndex()
 			}
 		)
-		return () => (
-			<div
-				ref={overlayRef}
-				class="m-flexible-overlay"
-				style={{ 'z-index': zIndex.value, display: props.modelValue ? 'block' : 'none' } as CSSProperties}
-				{...attrs}
-			>
-				{slots.default?.()}
-				{props.showArrow && (
-					<div ref={arrowRef} class="m-flexible-overlay__arrow" data-placement={placement.value}></div>
-				)}
-			</div>
-		)
+		return () =>
+			props.modelValue || props.displayDirective === 'show' ? (
+				<div
+					ref={overlayRef}
+					class="m-flexible-overlay"
+					style={{ 'z-index': zIndex.value, display: props.modelValue ? '' : 'none' } as CSSProperties}
+					{...attrs}
+				>
+					{slots.default?.()}
+					{props.showArrow && (
+						<div ref={arrowRef} class="m-flexible-overlay__arrow" data-placement={placement.value}></div>
+					)}
+				</div>
+			) : null
 	}
 })

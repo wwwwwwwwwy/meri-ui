@@ -1,4 +1,4 @@
-import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, VNodeRef, watch } from 'vue'
+import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue'
 import scorllbarProps from './scorllbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
 let canEmited: number | boolean = 1
@@ -17,24 +17,26 @@ export default defineComponent({
 			thumbColor,
 			breadth,
 			barHTall,
+			barWTall,
 			barHScrollTop,
+			barWScrollLeft,
 			autoHide,
 			noVer,
 			noHor,
-			isMobile,
 			refs,
 			onTrackMousedown,
 			onScrollEvent,
 			onBarMousedown,
-			isAndroid,
 			needSmooth,
+			isShowW,
+			barWDown,
 			scrollClass
 		} = this as any
 
 		//  纵向滚动条
 		const HScrollBarTsx = () => {
 			let { hoverH } = this as any
-			return !noVer && !isMobile ? (
+			return !noVer ? (
 				<div
 					onMousedown={e => {
 						e.stopPropagation()
@@ -74,6 +76,51 @@ export default defineComponent({
 				</div>
 			) : null
 		}
+		// 横向滚动条
+		const WScrollBarTsx = () => {
+			let { hoverW } = this as any
+			return (
+				!noHor && (
+					<div
+						onMousedown={e => {
+							e.stopPropagation()
+							onTrackMousedown(e, 2)
+						}}
+						onMouseenter={e => {
+							e.stopPropagation()
+							hoverW = true
+						}}
+						onMouseleave={e => {
+							e.stopPropagation()
+							hoverW = false
+						}}
+						style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
+						class={[
+							'm-scorllbar-vertical-track-w',
+							{ 'm-scorllbar-vertical-track-disabled': !isShowW },
+							{ show: barWDown },
+							{ top: top }
+						]}
+					>
+						<div
+							onMousedown={e => {
+								e.stopPropagation()
+								onBarMousedown(e, 2)
+							}}
+							ref={el => (refs[`m-scorllbar-barw-${id}`] = el)}
+							style={{
+								transition: 'width 250ms,height 250ms',
+								'background-color': thumbColor,
+								height: (hoverW || barWDown ? breadth + 4 : breadth) + 'px',
+								width: barWTall + 'px',
+								transform: `translateY(${barWScrollLeft}px)`,
+								'border-radius': breadth + 'px'
+							}}
+						></div>
+					</div>
+				)
+			)
+		}
 		return (
 			<div
 				ref={el => (refs[`m-scorllbar-box-${id}`] = el)}
@@ -81,15 +128,10 @@ export default defineComponent({
 				class="m-scorllbar-box"
 			>
 				{HScrollBarTsx()}
+				{WScrollBarTsx()}
 				<div
 					ref={el => (refs[`m-scorllbar-body-${id}`] = el)}
-					class={[
-						scrollClass,
-						'm-scorllbar-body',
-						{ isPc: !isMobile },
-						{ isAndroid: isAndroid },
-						{ isSmooth: needSmooth }
-					]}
+					class={[scrollClass, 'm-scorllbar-body', { isPc: true }, { isSmooth: needSmooth }]}
 					style={`${noVer ? 'height:100%;overflow-y:hidden;' : ''} ${
 						noHor ? 'width:100%;overflow-x:hidden;' : ''
 					}`}
@@ -105,8 +147,6 @@ export default defineComponent({
 	},
 	setup(props, { emit }) {
 		const data = reactive<any>({
-			isMobile: false,
-			isAndroid: false,
 			observer: null, // 监听变化
 			isShowH: false, // 是否显示垂直滚动条
 			isShowW: false, // 是否显示横向滚动条,
@@ -135,15 +175,10 @@ export default defineComponent({
 			[`m-scorllbar-box-${props.id}`]: null,
 			[`m-scorllbar-barh-${props.id}`]: null,
 			[`m-scorllbar-body-${props.id}`]: null,
-			[`m-scorllbar-bodylistener-${props.id}`]: null
+			[`m-scorllbar-bodylistener-${props.id}`]: null,
+			[`m-scorllbar-barw-${props.id}`]: null
 		})
 		onMounted(() => {
-			// 是否为移动端
-			data.isMobile = /(android)|(iphone)|(symbianos)|(windows phone)|(ipad)|(ipod)/.test(
-				navigator.userAgent.toLowerCase()
-			)
-			data.isAndroid = /android/.test(navigator.userAgent.toLowerCase())
-
 			// 是否支持原生平滑滚动,chrome/firefox/opera支持
 			data.isBehavior = 'scroll-behavior' in document.body.style
 
@@ -151,11 +186,9 @@ export default defineComponent({
 			callback()
 			listenResize()
 
-			if (!data.isMobile) {
-				// 监听鼠标拖动事件
-				document.addEventListener('mousemove', onBarDragMove, false)
-				document.addEventListener('mouseup', onMouseUp, false)
-			}
+			// 监听鼠标拖动事件
+			document.addEventListener('mousemove', onBarDragMove, false)
+			document.addEventListener('mouseup', onMouseUp, false)
 		})
 		const theWidth = computed(() => {
 			return Number(props.width) ? `${props.width}px` : props.width
@@ -209,8 +242,8 @@ export default defineComponent({
 				const dom = refs.value[`m-scorllbar-body-${props.id}`]
 				if (!dom) return
 				const b = dom.getBoundingClientRect() // boxbody大小
-				data.trickH = b.height - 4 // 轨道长度 = box高度 - 上下padding一共4px
-				data.trickW = b.width - 4
+				data.trickH = (b.height || dom.offsetHeight) - 4 // 轨道长度 = box高度 - 上下padding一共4px 再v-if情况下b.height有可能为0
+				data.trickW = (b.width || dom.offsetWidth) - 4
 
 				data.isShowH = dom.scrollHeight > dom.clientHeight // 真实内容高度 > 容器高度，就显示滚动条
 				data.isShowW = dom.scrollWidth > dom.clientWidth
@@ -224,7 +257,6 @@ export default defineComponent({
 					// 比例尺 = （真实高度 - 容器高度）/ （轨道高度 - 滚动条高度）
 
 					data.scaleH = (dom.scrollHeight - dom.clientHeight) / (data.trickH - data.barHTall)
-					console.log(data.scaleH)
 					data.barHScrollTop = Math.min(Math.max(dom.scrollTop / data.scaleH, 0), data.trickH - data.barHTall)
 				} else {
 					data.scaleH = 0
@@ -379,6 +411,24 @@ export default defineComponent({
 			data.startBarHScrollTop = data.barHDown && isTargetSmooth ? targetNum : data.barHScrollTop // 记录当前滚动条的位置
 			data.startBarWScrollLeft = data.barWDown && isTargetSmooth ? targetNum : data.barWScrollLeft
 		}
+		/**
+		 * 手动获取当前dom信息
+		 * */
+		function getScrollInfo() {
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
+			return {
+				height: dom.clientHeight,
+				width: dom.clientWidth,
+				clientHeight: dom.clientHeight,
+				clientWidth: dom.clientWidth,
+				offsetHeight: dom.offsetHeight,
+				offsetWidth: dom.offsetWidth,
+				scrollTop: dom.scrollTop,
+				scrollLeft: dom.scrollLeft,
+				scrollHeight: dom.scrollHeight,
+				scrollWidth: dom.scrollWidth
+			}
+		}
 		watch(
 			() => props.noVer,
 			newV => {
@@ -473,7 +523,8 @@ export default defineComponent({
 			smoothScrollTo,
 			onScrollEvent,
 			onBarMousedown,
-			listenResize
+			listenResize,
+			getScrollInfo
 		}
 	}
 })

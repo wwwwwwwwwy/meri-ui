@@ -76,7 +76,7 @@ export const popoverProps = {
 	transition: {
 		type: String as PropType<string>,
 		default: ''
-	}
+	},
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
