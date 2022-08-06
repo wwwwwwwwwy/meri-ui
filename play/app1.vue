@@ -17,9 +17,10 @@
 
 
 <script lang="ts">
-import { defineComponent, reactive, ref } from 'vue'
+import { defineComponent, h, reactive, ref } from 'vue'
 import _ from 'lodash'
 import { MTable } from '../packages/components'
+import { Column, Row } from '../packages/components/table/src/TableProps'
 export default defineComponent({
 	components: {
 		MTable
@@ -30,7 +31,7 @@ export default defineComponent({
 				return {
 					id: `id-${index}`,
 					'0': index,
-					'1': `内容-${index}`,
+					'1': 10 - index,
 					'2': `内容-${index}`,
 					'3': `内容-${index}`,
 					'4': `内容-${index}`,
@@ -100,19 +101,22 @@ export default defineComponent({
 
 		const list = ref(
 			_.range(10).map(index => ({
-				id: 0,
 				dataIndex: index.toString(),
+				sortOder: index === 0 || index === 1,
 				defaultSortOrder: index === 0 ? 'ascend' : null,
-				title: `标题${index}:`,
+				title: index === 3 ? '标题超级长标题超级长标题超级长标题超级长标题超级长标题超级长' : `标题${index}:`,
 				fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
-				// flex: (index % 3) + 1,
 				minWidth: 50,
 				width: index % 2 === 0 ? 200 : void 0,
-				weight: index % 2 === 1 ? 1 : void 0
-				// desc: '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息',
-				// ellipsis: true,
-				// // 当前是否支持排序
-				// sortOder: true
+				weight: index % 2 === 1 ? 1 : void 0,
+				ellipsis: index === 3,
+				desc: index === 4 ? '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息' : void 0,
+				render:
+					index === 6
+						? (col: Column, row: Row) => {
+								return h('span', {}, `render${row[col.dataIndex]}`)
+						  }
+						: void 0
 			}))
 		)
 

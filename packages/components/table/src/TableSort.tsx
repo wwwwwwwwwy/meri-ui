@@ -18,8 +18,6 @@ const TableSort = defineComponent({
         const onChange = (e: Event, state: SortOrder) => {
 
             e.stopPropagation();
-            // 相同的点击不进行处理
-            if (state === props.column?.defaultSortOrder) return;
 
             if (props.tableSortChange) {
                 if (props.column) {
@@ -34,12 +32,12 @@ const TableSort = defineComponent({
 
             return (
                 <div class="m-table-table-sort">
-                    <span onClick={(e) => onChange(e, 'ascend')} class={["m-table-table-sort-icon", props.column?.defaultSortOrder === 'ascend' ? 'on' : '']}>
+                    <span onClick={(e) => onChange(e, SortOrder.ascend)} class={["m-table-table-sort-icon", props.column?.sortOrder === 'ascend' ? 'on' : '']}>
                         {/* 向上箭头 */}
                         <IconMeriComponentArrowUp size={16} />
                     </span>
                     {/* 向下箭头 */}
-                    <span onClick={(e) => onChange(e, 'descend')} class={["m-table-table-sort-icon", props.column?.defaultSortOrder === 'descend' ? 'on' : '']}>
+                    <span onClick={(e) => onChange(e, SortOrder.descend)} class={["m-table-table-sort-icon", props.column?.sortOrder === 'descend' ? 'on' : '']}>
                         <IconMeriComponentArrowDown size={16} />
                     </span>
                 </div >

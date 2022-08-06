@@ -1,6 +1,6 @@
-import { defineComponent, h, ref, PropType, computed, reactive, CSSProperties, onBeforeUpdate } from 'vue';
+import { defineComponent, h, ref, PropType, toRefs } from 'vue';
 import { Column, SortOrder, tableDragChange, tableSortChange } from "./TableProps"
-import { GetStyleOfRect } from './utils';
+import { getSortState, GetStyleOfRect } from './utils';
 import { IconMeriActionTips } from "meri-icon";
 import Popover from "../../popover"
 import TableSort from "./TableSort";
@@ -16,26 +16,19 @@ const TableHeaderColumn = defineComponent({
     emits: [],
     setup(props, { slots, attrs, emit }) {
 
+        const { column } = toRefs(props);
+
         return () => {
 
-            const style = GetStyleOfRect(props.column!);
+            const style = GetStyleOfRect(column.value!);
 
             // 默认获取传入排序规则
             const onClick = () => {
 
-                const stateList: SortOrder[] = ['ascend', 'descend', undefined];
-
-                let index = stateList.indexOf(props.column?.defaultSortOrder);
-                if (index >= stateList.length - 1) {
-                    index = -1
-                }
-
-                if (props.column) {
-
-                    if (props.tableSortChange) {
-
-                        props.tableSortChange(props.column, stateList[index + 1])
-                    }
+                const sortOrderState = getSortState(column.value?.sortOrder)
+                // 调用父级得回调
+                if (props.tableSortChange) {
+                    props.tableSortChange(column.value!, sortOrderState)
                 }
             }
 
@@ -60,7 +53,7 @@ const TableHeaderColumn = defineComponent({
                             }
                             {/* 当前列是否支持排序 */}
                             {
-                                props.column?.sortOder ? <TableSort {...props}></TableSort> : null
+                                props.column?.sorter ? <TableSort {...props}></TableSort> : null
                             }
                             {
                                 <TableHeaderColumnDrag {...props}></TableHeaderColumnDrag>
@@ -72,7 +65,7 @@ const TableHeaderColumn = defineComponent({
                         props.column?.children ? (<div class="m-table-viewport-container-group">
                             {
                                 props.column?.children ? props.column?.children.map(column => {
-                                    return <TableHeaderColumn  column={column}></TableHeaderColumn>
+                                    return <TableHeaderColumn column={column}></TableHeaderColumn>
                                 }) : null
                             }
                         </div>) : null

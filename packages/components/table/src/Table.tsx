@@ -1,8 +1,8 @@
-import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive } from 'vue';
-import tableProps, { Column, Fixed, Row } from "./TableProps"
+import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive, VNode } from 'vue';
+import tableProps, { Column, Fixed, Row, SortOrder } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { changeCheckState, DataSrouceItem2Row, getGroupColumns, getGroupRows, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue, linkageChangeCheckState } from './utils';
+import { changeCheckState, computedCheckStateByRows, DataSrouceItem2Row, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue, linkageChangeCheckState } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementSize } from '@vueuse/core';
@@ -48,7 +48,9 @@ const Table = defineComponent({
         // 需要动态计算的单元格数量
         const flexWidthNumber = ref(0);
         // 当前的表格数据(对树形数据进行扁平化)
-        const dataSourceMap = ref<Map<string, Row>>(new Map())
+        const dataSourceMap = ref<Map<string, Row>>(new Map());
+        // 当前的表格数据
+        const tableDataSource = ref<Row[]>([]);
         // 监听传入的表头信息进行格式划分
         watch(
             [columns, tableSize.width],
@@ -91,7 +93,7 @@ const Table = defineComponent({
         // 监听外部传入的表格数据对数据类型进行处理
         watch(dataSource, (dataSource) => {
             console.log("getGroupRows");
-            getGroupRows(dataSource, dataSourceMap.value);
+            tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value));
         }, { immediate: true, deep: true })
 
         // 表格按照固定列进行切分
@@ -106,41 +108,22 @@ const Table = defineComponent({
             return segmentations;
         })
 
-        // 将树形数据扁平化
-        const rows = computed(() => {
-            // 所有行
-            const rows: Row[] = [];
-
-            return rows;
-        })
-
         // 计算当前表头是否为选中状态
         const headerCheckState = computed(() => {
+            // 根据子集计算全部的选中状态
+            const state = computedCheckStateByRows(tableDataSource.value);
 
-            // 获取当前选中ID和传入ID 的交集
-            const arr = intersection(props.defaultCheckeds, rows.value.map(item => item.id));
-            //  交集与传入数组相同则判断为全选
-            if (arr.length === rows.value.length) {
-                return CheckboxState.checked;
-            } else if (arr.length) {
-                // 有交集则判断为部分选中
-                return CheckboxState.notNull;
-            } else {
-                return CheckboxState.uncheck;
-            }
+            return state;
         })
 
         // 表头复选框改变
         const headerCheckChange = (e: CheckboxState) => {
-
-            // 全部选中
-            if (e === CheckboxState.checked) {
-                // 全选
-                emit('update:defaultCheckeds', rows.value.map(item => item.id));
-            } else {
-                // 全部取消
-                emit('update:defaultCheckeds', []);
-            }
+            // 计算新的状态
+            const state = getChangeCheckState(headerCheckState.value);
+            // 改变所有子集的状态
+            DeepChildren({} as Row, tableDataSource.value, (parent: Row, item: Row) => {
+                item.checked = state;
+            })
         }
 
         // 表格体复选框改变
@@ -152,19 +135,38 @@ const Table = defineComponent({
         }
 
         // 表格的排序改变
-        const tableSortChange = (col: Column, state?: 'ascend' | 'descend') => {
+        const tableSortChange = (col: Column, state: SortOrder) => {
+            // 无改变时不进行触发
+            if (col.sortOrder === state) return;
 
-            const list = GetLastLevelColumns(props.columns);
-            // 找到当前列
-            const item = list.find(item => item.dataIndex === col.dataIndex);
-
-            if (item) {
-                item.defaultSortOrder = state;
+            // 如果有传入对应得回调则进行对应得回调
+            if (col.sortCallBack) {
+                tableDataSource.value = col.sortCallBack(col, state, tableDataSource.value);
+            } else {
+                // 默认排序恢复当前的排序
+                if (state === SortOrder.default) {
+                    tableDataSource.value = Array.from(dataSource.value);
+                } else {
+                    // 进行排序
+                    tableDataSource.value = tableDataSource.value.sort((a, b) => {
+                        if (state === SortOrder.ascend) {
+                            return a[col.dataIndex] - b[col.dataIndex];
+                        } else {
+                            return b[col.dataIndex] - a[col.dataIndex];
+                        }
+                    });
+                }
             }
 
-            emit("orderChange", col, state);
-
-            emit("update:columns");
+            // 修改当前的排序状态
+            col.sortOrder = state;
+            // 清空其他的排序
+            lastLevelColumns.value.forEach(column => {
+                if (col !== column) {
+                    if (column.sortOrder === SortOrder.default) return;
+                    column.sortOrder = SortOrder.default;
+                }
+            })
         }
 
         // 表格宽度改变
@@ -211,10 +213,12 @@ const Table = defineComponent({
             }
         }
 
+        const aaa = ()=>(<h2>123</h2>)
+
+        console.log(aaa())
+
 
         return () => {
-
-            console.log(dataSource.value)
 
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
@@ -228,7 +232,7 @@ const Table = defineComponent({
                                 {
                                     segmentations.value.map((float, index, content) => (
                                         <div key={`m-table-fix-${float}`} class={[`m-table-fix-${float}`, 'shadow']}>
-                                            <TableHeader setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
+                                            <TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
                                         </div>
                                     ))
                                 }
@@ -246,7 +250,7 @@ const Table = defineComponent({
                                     segmentations.value.map((float, index, content) => (
                                         <div key={`m-table-fix-${float}`} class={[`m-table-fix-${float}`, 'shadow']}>
                                             {
-                                                dataSource.value.map(row =>
+                                                tableDataSource.value.map(row =>
                                                     <TableRow RowCheckChange={RowCheckChange} checkbox={props.checkbox && !index} fixed={float} key={row.id} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)} row={row}></TableRow>
                                                 )
                                             }

@@ -1,6 +1,6 @@
 import { CSSProperties } from "vue";
 import { get } from "lodash"
-import { Column, Fixed, Rect, Row } from "./TableProps";
+import { Column, Fixed, Rect, Row, SortOrder } from "./TableProps";
 import { Size } from '../../utils/types';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 
@@ -279,14 +279,34 @@ export const getGroupRows = (rows: Row[], dataSourceMap: Map<string, Row>) => {
 }
 
 /**
+ * 推算出当前的排序状态
+ * @param state 当前的排序状态
+ */
+export const getSortState = (state: SortOrder = SortOrder.default) => {
+
+    // 无序是需要改变为升序
+    switch (state) {
+        // 升序默认修改为降序
+        case SortOrder.ascend:
+            return SortOrder.descend
+        // 降序修改为无序
+        case SortOrder.descend:
+            return SortOrder.default;
+        // 无序修改为升序
+        default:
+            return SortOrder.ascend
+    }
+}
+
+/**
  * 推算获取当前行的选中状态
  * @param row 当前行点击改变状态
  * @returns 最新的状态值
  */
-export const getChangeCheckState = (row: Row) => {
+export const getChangeCheckState = (state?: CheckboxState) => {
 
     // 修改当前的行选中状态
-    if (row.checked === CheckboxState.checked) {
+    if (state === CheckboxState.checked) {
         return CheckboxState.uncheck;
     }
 
@@ -300,6 +320,7 @@ export const getChangeCheckState = (row: Row) => {
  * @returns 计算出的状态
  */
 export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.uncheck) => {
+
     // 获取自己所有的状态
     const combine = new Set(rows.map(row => row.checked || CheckboxState.uncheck));
 
@@ -308,7 +329,7 @@ export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.unch
         return State;
     } else if (combine.size === 1) {
         // 全部选中或者全部未选中直接返回相同对象
-        return combine.values()[1];
+        return Array.from(combine)[0];
     } else {
         // 子集的状态不统一返回不为空
         return CheckboxState.notNull;
@@ -372,7 +393,7 @@ export const DeepParent = (item: Row, cb: (parent: Row, item: Row) => void, isBe
  */
 export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
     // 获取当前的选中状态
-    const newCheckState = state || getChangeCheckState(row);
+    const newCheckState = state || getChangeCheckState(row.checked);
     // 修改当前行的状态
     row.checked = newCheckState;
     // 修改子集的状态
@@ -425,7 +446,7 @@ export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
  */
 export const changeCheckState = (row: Row, state?: CheckboxState) => {
     // 获取当前的选中状态
-    const newCheckState = state || getChangeCheckState(row);
+    const newCheckState = state || getChangeCheckState(row.checked);
     // 修改当前行的状态
     row.checked = newCheckState;
 }

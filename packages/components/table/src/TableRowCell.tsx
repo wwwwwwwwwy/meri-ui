@@ -23,9 +23,14 @@ const TableRowCell = defineComponent({
         } = toRefs(props);
 
         const renderTitle = () => {
-            return (
-                <span>row.value?[column.value?.dataIndex]</span>
-            )
+
+            if (column.value?.render) {
+                return column.value?.render(column.value, row.value);
+            } else if (column.value?.dataIndex && row.value[column.value?.dataIndex]) {
+                return row.value[column.value?.dataIndex];
+            }
+
+            return '--';
         }
 
         return () => {
@@ -33,7 +38,7 @@ const TableRowCell = defineComponent({
             return (
                 // 单元格
                 <div class="m-table-rows-group-row-column">
-                    <span class="m-table-rows-group-row-column-cell" style={style}>{row.value[column.value?.dataIndex!]}</span>
+                    <span class="m-table-rows-group-row-column-cell" style={style}>{renderTitle()}</span>
                 </div>
             )
         }
