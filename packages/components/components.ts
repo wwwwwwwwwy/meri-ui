@@ -2,8 +2,8 @@
  * @Description: 
  * @Author: Devin
  * @Date: 2022-07-30 21:34:21
- * @LastEditTime: 2022-08-04 16:20:28
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-08-05 17:55:59
+ * @LastEditors: Devin
  * @Reference: 
  */
 export * from './avatar'
@@ -51,3 +51,4 @@ export * from './SidebarCustom'
 export * from './messageBox'
 
 export * from './timepicker'
+export * from './scorllbar'

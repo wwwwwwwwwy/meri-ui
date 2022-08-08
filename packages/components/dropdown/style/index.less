@@ -1,5 +1,6 @@
 .m-popover.d-popover__dropdown{
   padding: 8px 0;
+  border-radius: 4px;
 }
 .m-dropdown {
   --svg-hover-color: var(--primary-color);
@@ -79,9 +80,10 @@
 // }
 .m-dropdown-menu {
   min-width: 96px;
-  max-height: 310px;
   max-width: 320px;
-  overflow-y: auto;
+  .m-dropdown-menu_warp {
+    max-height: 310px;
+  }
   .m-dropdown-item {
     height: 40px;
     padding: 9px 12px;

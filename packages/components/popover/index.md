@@ -62,6 +62,7 @@ sidebarDepth: 2
 | mouse-leave-delay | number                    | -                                                            | `100`      | 仅在 `trigger` 为 `hover` 的时候，设置鼠标移出后延时多久才隐藏 `popover`，单位是 `ms` |
 | disabled          | string                    | -                                                            | -          | `Popover` 是否可用                                           |
 | popover-class     | string \| array \| object | -                                                            | -          | 为 `Popover` 添加自定义类名                                  |
+| display-directive | string  | show \| if                                                            | if          | 条件渲染使用的指令，if 会让内容被使用 v-if 渲染，show 会让内容被使用 v-show 渲染                                 |
 
 ### Popover 插槽
 

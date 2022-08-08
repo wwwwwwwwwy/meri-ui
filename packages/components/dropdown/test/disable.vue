@@ -1,5 +1,5 @@
 <template>
-  <div><m-dropdown :options="options" text="Dropdown List"> </m-dropdown></div>
+  <div><m-dropdown :options="options" text="Dropdown List" trigger="click"> </m-dropdown></div>
 </template>
 
 <script lang="ts">
