@@ -3,6 +3,7 @@
 		<m-scrollbar scrollClass="demo-body">
 			<div class="flex">
 				<div class="demo-body-default">
+          <p><center>原生滚动条</center></p>
 					{{ list }}
 				</div>
 				<div class="flex-content">
