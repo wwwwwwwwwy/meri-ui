@@ -211,13 +211,10 @@ const Tree = defineComponent({
 
 
         // 失去焦点事件
-        useEventListener(mTree, 'blur', (e) => {
-            classNames.value.delete("focus");
-            emit("blur", e)
+        useEventListener(mTree, 'blur', () => {
         })
         // active
-        useEventListener(mTree, 'active', (e) => {
-            classNames.value.delete("active");
+        useEventListener(mTree, 'active', () => {
         })
 
 
@@ -438,7 +435,7 @@ const Tree = defineComponent({
             if(props.virtual){
                 tempList.forEach((i)=>i.visible = true)
                 nextTick(()=>{
-                    let index = (list.value.find(k=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
+                    let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
                     if(index*props.itemHeight>treeHeight){
                         scrollTo(index)
                     }
