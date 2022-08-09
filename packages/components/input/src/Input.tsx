@@ -79,7 +79,8 @@ const Input = defineComponent({
             let vericodeText = null;
             // 输入框的class
             let inputClassNames = ["input"];
-
+             let showWordLimit = null;
+            let message = null;
             // 前内容
             if (props.type !== "textarea") {
 
@@ -121,18 +122,37 @@ const Input = defineComponent({
                     </div>
                 }
             }
+            if(props.maxlength){
+                let totalClass=props.type=='textarea'?['total']:['error-total'];
+                if( typeof props.maxlength == "object"){
+                    if (props.modelValue.length / props.maxlength.length>1) {
+                        totalClass.push("over-color");
+                        // 报错信息
+                        message = props.maxlength.errorText ? <span class="message">{props.maxlength.errorText}</span> : null;
+                        classNamesInner.value.add("error");
+                    } else {
+                        classNamesInner.value.delete("error");
+                        message = null
+                    }
+                    showWordLimit =props.showWordLimit? <div  class={totalClass}>{props.modelValue.length}/{props.maxlength.length}</div> :null
+                }
+                if( typeof props.maxlength == "number"){
+                    showWordLimit =props.showWordLimit? <div class={totalClass}>{props.modelValue.length}/{props.maxlength}</div> :null;
+                    if (props.modelValue.length / props.maxlength>1) {
+                        showWordLimit =props.showWordLimit? <div class={totalClass}>{props.maxlength}/{props.maxlength}</div> :null;
 
+                    }
+                }
+            }else{
+                // 报错信息
+                message = props.errorText ? <span class="message">{props.errorText}</span> : null;
 
-            // 报错信息
-            const message = props.errorText ? <span class="message">{props.errorText}</span> : null;
-
-            if (props.errorText) {
-                classNamesInner.value.add("error");
-            } else {
-                classNamesInner.value.delete("error");
+                if (props.errorText) {
+                    classNamesInner.value.add("error");
+                } else {
+                    classNamesInner.value.delete("error");
+                }
             }
-
-
 
             const DomProps = {
                 ...attrs,
@@ -143,8 +163,6 @@ const Input = defineComponent({
             const inputAttrs = {
                 ...attrs,
                 class: inputClassNames,
-                // modelValue: props.modelValue,
-                // "update:modelValue": (e: any) => console.log(e)
             }
 
             // 输入框
@@ -159,19 +177,9 @@ const Input = defineComponent({
             } else if (props.type === "vericode") {
                 input = <input ref="input" value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
-                console.log(attrs)
-                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" />;
-                if (props.maxlength) {
-                    const totalClassList = ["total"];
-                    if (props.modelValue && props.modelValue?.length > props.maxlength) {
-                        totalClassList.push("over-color");
-                    }
-                    total = <span class={totalClassList}>{
-                        props.modelValue?.length ? <span class="init-color">{props.modelValue?.length}</span> : props.modelValue?.length
-                    }/{props.maxlength}</span>;
-                }
+                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object"?'':props.maxlength}/>;
             } else {
-                input = <input ref="input" value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} />;
+                input = <input ref="input" value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object"?'':props.maxlength}/>;
 
             }
             return (
@@ -186,6 +194,7 @@ const Input = defineComponent({
                         {showPsdIcon}
                         {message}
                         {vericodeText}
+                        {showWordLimit}
                     </div>
                     {suffixText}
 
