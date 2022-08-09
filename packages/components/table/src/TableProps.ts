@@ -181,6 +181,10 @@ export const SortCallBack = {
     type: Function as PropType<(col: Column, state: SortOrder, rows: Row[]) => Row[]>,
 }
 
+export type Children<T> = {
+    children?: T[]
+}
+
 export default {
     checkbox,
     setting,

@@ -21,7 +21,8 @@ const Table = defineComponent({
 
         let {
             columns,
-            dataSource
+            dataSource,
+            colunmMinWidth
         } = toRefs(props);
 
         // 表格容器
@@ -53,13 +54,15 @@ const Table = defineComponent({
         const tableDataSource = ref<Row[]>([]);
         // 监听传入的表头信息进行格式划分
         watch(
-            [columns, tableSize.width],
-            ([columns, tableWidth]) => {
+            [columns, tableSize.width, colunmMinWidth],
+            ([columns, tableWidth, colunmMinWidth]) => {
                 if (!tableWidth) return;
                 console.log("columnsChange")
                 const result = getGroupColumns(
                     columns,
-                    dataColumnMap
+                    dataColumnMap,
+                    tableWidth,
+                    colunmMinWidth
                 );
 
                 let usedWidth = 0;
@@ -121,7 +124,7 @@ const Table = defineComponent({
             // 计算新的状态
             const state = getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
-            DeepChildren({} as Row, tableDataSource.value, (parent: Row, item: Row) => {
+            DeepChildren(tableDataSource.value, (item: Row) => {
                 item.checked = state;
             })
         }
@@ -213,7 +216,7 @@ const Table = defineComponent({
             }
         }
 
-        const aaa = ()=>(<h2>123</h2>)
+        const aaa = () => (<h2>123</h2>)
 
         console.log(aaa())
 

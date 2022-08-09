@@ -1,6 +1,6 @@
 import { CSSProperties } from "vue";
 import { get } from "lodash"
-import { Column, Fixed, Rect, Row, SortOrder } from "./TableProps";
+import { Children, Column, Fixed, Rect, Row, SortOrder } from "./TableProps";
 import { Size } from '../../utils/types';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 
@@ -197,9 +197,20 @@ export const initFixedValue = (value?: Fixed) => {
 }
 
 /**
+ * 计算最末级的宽度（ width 已经存在的列不进行修改，修改剩余设置了 flex 值和宽度未设置的值）
+ * @param columns 当前需要计算的最末级列
+ * @param tableWidth 表格整体的宽度
+ * @param colunmMinWidth 当前列的宽度
+ * @returns 
+ */
+const SetLastLevelColumnWidth = (columns: Column[], tableWidth: number, colunmMinWidth: number) => {
+    return columns;
+}
+
+/**
  * 对表头数据进行格式化
  */
-export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>) => {
+export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>, tableWidth: number, colunmMinWidth: number) => {
     // 格式化后的树形表头
     let groupColumns: Column[] = [];
     // 最末级表头集合
@@ -208,8 +219,8 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     let flexWidthNumber = 0;
     // 表头的索引平铺
     columnMap.clear();
-    // 整体有多少个单元格
 
+    // 整体有多少个单元格
     const deep = (cols: Column[], parent?: Column) => {
 
         const total = [];
@@ -236,6 +247,42 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     }
 
     groupColumns = deep(columns);
+
+    const left = [];
+    const center = [];
+    const right = [];
+
+    for (const col of groupColumns) {
+        if (col.fixed == "left") {
+            left.push(col);
+        } else if (col.fixed == "right") {
+            right.push(col);
+        } else {
+            center.push(col);
+        }
+    }
+
+    groupColumns = [...left, ...center, ...right]
+
+    // 计算单个单元格的宽度
+    let usedWidth = 0;
+    let usedFlex = 0;
+    for (const col of lastLevelColumns) {
+        if (col.width) {
+            usedWidth += col.width;
+        } else if (col.weight) {
+            usedFlex += col.weight || 1;
+        }
+    }
+
+    const avg = (tableWidth - usedWidth) / usedFlex;
+
+    for (const col of lastLevelColumns) {
+        if (!col.width) {
+            // 给出默认的最小值
+            col.width = Math.max(colunmMinWidth, (col.weight || 1) * avg);
+        }
+    }
 
     return {
         groupColumns,
@@ -342,22 +389,22 @@ export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.unch
  * @param cb 对应得递归函数
  * @param isBefore 在递归前执行
  */
-export const DeepChildren = (parent: Row, children: Row[], cb: (parent: Row, item: Row) => void, isBefore = true) => {
+export const DeepChildren = <T,Children>(children: Children[], cb: (item: T, parent?: T) => void, parent?: T, isBefore = true) => {
 
     if (children && children.length) {
 
         for (const item of children) {
 
             if (isBefore) {
-                cb(parent, item)
+                cb(item, parent)
             }
 
             if (item.children && item.children.length) {
-                DeepChildren(item, item.children, cb);
+                DeepChildren(item.children, cb, item, isBefore);
             }
 
             if (!isBefore) {
-                cb(parent, item)
+                cb(item, parent)
             }
         }
     }
@@ -398,9 +445,11 @@ export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
     row.checked = newCheckState;
     // 修改子集的状态
     if (row.children && row.children.length) {
-        DeepChildren(row, row.children, (parent, item) => {
-            item.checked = parent.checked;
-        })
+        DeepChildren(row.children, (item, parent) => {
+            if (parent) {
+                item.checked = parent.checked;
+            }
+        }, row)
     }
 
     // 重新计算所有父级得状态
