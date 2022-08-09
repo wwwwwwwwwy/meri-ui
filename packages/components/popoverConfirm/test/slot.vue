@@ -1,11 +1,3 @@
-<!--
- * @Description: 
- * @Author: Devin
- * @Date: 2022-07-31 00:18:54
- * @LastEditTime: 2022-07-31 00:30:24
- * @LastEditors: Devin
- * @Reference: 
--->
 <template>
 	<m-popconfirm content="确定删除“工作日晴天夏季”？" @cancel="cancel" @confirm="confirm" :beforeCancel="beforeCancel">
 		<template #main="data">

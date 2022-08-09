@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-20 02:19:49
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-26 14:45:29
+ * @LastEditTime: 2022-08-08 10:59:35
  * @Description: vite 增量配置信息
  */
 import { defineConfig } from 'vite'
@@ -21,5 +21,5 @@ export default defineConfig({
 	},
 	server: {
 		port: 8020
-	}
+	},
 })

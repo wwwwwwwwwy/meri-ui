@@ -10,11 +10,9 @@ export interface MessageBoxProps {
 
 	customStyle?: CSSProperties
 
+	confirmButtonText?: string
+
 	cancelButtonText?: string
-
-	confirmBtnText?: string
-
-	cancelBtnText?: string
 
 	confirmButtonClass?: string
 

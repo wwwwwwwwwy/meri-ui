@@ -95,3 +95,20 @@ export const widthOrHeightOutOfRange = (type: "width" | "height", target: HTMLEl
   }
   return y >= windowSize.height / 2;
 };
+/**
+ * 计算数字
+ * @returns {Array}
+ */
+ export const countNumber = () => {
+  const countTime = (len:number) => {
+      const arr = [];
+      for (let i = 0; i < len; i++) {
+          arr.push({ time: i < 10 ? `0${i}` : `${i}`, disabled: false });
+      }
+      return arr;
+  };
+  const hours = countTime(24); const minutes = countTime(60),
+      seconds = countTime(60);
+
+  return [hours, minutes, seconds];
+};

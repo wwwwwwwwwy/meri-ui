@@ -160,7 +160,7 @@ const Input = defineComponent({
                 input = <input ref="input" value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
                 console.log(attrs)
-                input = <textarea auto-height="true" style={{ height: Number(props.height) - 2 + 'px', width: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" />;
+                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" />;
                 if (props.maxlength) {
                     const totalClassList = ["total"];
                     if (props.modelValue && props.modelValue?.length > props.maxlength) {

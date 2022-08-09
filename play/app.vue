@@ -2,78 +2,48 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-03 18:06:27
+ * @LastEditTime: 2022-08-05 18:58:04
 -->
 <template>
-	<div class="main">
-		<m-button @click="open">打开</m-button>
-		<m-button @click="openprimary">打开primary</m-button>
-		<m-button @click="opendanger">打开danger</m-button>
+	<div class="content">
+		<m-scorllbar>
+			<div class="text"></div>
+			<div class="text1"></div>
+			<div class="text2"></div>
+		</m-scorllbar>
 	</div>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, h, ref } from 'vue'
-import MessageBox from '../packages/components/messageBox/src/message'
-import { IconMeriComponentNotificationError } from 'meri-icon'
+import { defineComponent, reactive, ref, watch } from 'vue'
+
 export default defineComponent({
-	components: {},
-	setup() {
-		const modelValue = ref(false)
-		const open = () => {
-			MessageBox.confirm({
-				type: 'default',
-				title: '标题',
-				message: `<b>This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)</b>`,
-				useHtmlString: true,
-				callback(action, app) {
-					console.log(action)
-					console.log(app)
-				}
-			})
-				.then(() => {
-					console.log('confirm')
-				})
-				.catch(() => {
-					console.log('cancel')
-				})
-		}
-		const openprimary = () => {
-			MessageBox({
-				type: 'primary',
-				message: h('p', { style: { color: 'red' } }, '这是虚拟dom'),
-				icon: h(IconMeriComponentNotificationError, { size: 24 })
-			})
-				.then(() => {
-					console.log('confirm')
-				})
-				.catch(() => {
-					console.log('cancel')
-				})
-		}
-		const opendanger = () => {
-			MessageBox({
-				type: 'danger',
-				title: '危险',
-				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
-			})
-				.then(() => {
-					console.log('confirm')
-				})
-				.catch(() => {
-					console.log('cancel')
-				})
-		}
-		return { modelValue, open, openprimary, opendanger }
-	}
+	setup() {}
 })
 </script>
 
 <style lang="less">
 html,
 body,
-#app {
+#app,
+.content {
+  margin: 0;
 	height: 100%;
-	margin: 0;
+	width: 100%;
+}
+.content {
+	display: flex;
+	.text {
+		height: 100px;
+		background-color: aqua;
+	}
+  .text1 {
+    height: 1600px;
+		background-color: #111;
+  }
+  .text2 {
+    height: 100px;
+		background-color: bisque;
+  }
 }
 </style>

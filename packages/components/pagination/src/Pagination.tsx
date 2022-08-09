@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-28 14:44:20
+ * @LastEditTime: 2022-08-04 11:00:51
  */
 import { upperFirst } from 'lodash';
 import { computed, defineComponent, h } from 'vue';
@@ -32,11 +32,11 @@ export default defineComponent({
         '--pagination-active': activeColor,
         '--pagination-border-active': activeColor,
         '--pagination-bg-active': props.disabled ? 'var(--gray-300)' : 'var(--blue-100)',
-        '--pagination-text-color': props.disabled ? 'var(--disable-text-color)' : 'var(--gray-600)',
+        '--pagination-text-color': props.disabled ? 'var(--disable-text-color)' : 'var(--gray-500)',
         '--pagination-icon-color': 'var(--gray-500)',
         '--pagination-nobg-disabled-active': 'var(--disable-bg-color)',
         '--pagination-border-color': props.disabled ? 'var(--gray-300)' : 'var(--border-color)',
-        '--pagination-disabled-icon-color': 'var(--gray-200)',
+        '--pagination-disabled-icon-color': 'var(--gray-400)',
         '--pagination-disabled-bg-icon-color': 'var(--gray-400)',
         '--pagination-disabled-bg-color': 'var(--gray-200)',
         '--pagination-nobg-color-hover': 'var(--gray-100)'
