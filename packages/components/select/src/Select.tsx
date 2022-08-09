@@ -1,4 +1,17 @@
-import { defineComponent, h, ref, Ref, computed, Teleport, watch, Transition, nextTick, provide, reactive } from 'vue'
+import {
+	defineComponent,
+	h,
+	ref,
+	Ref,
+	computed,
+	Teleport,
+	watch,
+	Transition,
+	nextTick,
+	withModifiers,
+	provide,
+	reactive
+} from 'vue'
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
 import { escapeRegExp, isEqual, isNil } from 'lodash'
 
@@ -323,6 +336,7 @@ const Select = defineComponent({
 				refPopupContent.value.scrollTop = top
 			})
 		}
+
 		// 依赖注入
 		provide(
 			selectKey,
