@@ -44,7 +44,7 @@ const Drawer = defineComponent({
                                 </span>
                                 <IconMeriActionClose size={14} onclick={onCloseDrawer} color='#8B949E'/>
                             </div>
-                        <div className={`drawerContent ${slots.handle ? 'drawerContent_hasFooter' : 'drawerContentHeight'}`}>
+                        <div className={`drawerContent ${(slots.handle && !props.footNotFixed) ? 'drawerContent_hasFooter' : 'drawerContentHeight'}`}>
                             {slots.content ? slots.content() : ''}
                             { props.footNotFixed ? 
                                 <div class="contentFooter" >
