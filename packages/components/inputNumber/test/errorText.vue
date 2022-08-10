@@ -16,7 +16,11 @@
     controls="rightButton"
     :errorText="dataVal > 10 ? '输入数字不能大于10' : ''"
     v-model="dataVal"
-  ></m-input-number>
+  >
+        <template #suffix>
+        元
+      </template>
+  </m-input-number>
 </template>
 <script>
 export default {
