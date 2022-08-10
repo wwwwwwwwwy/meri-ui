@@ -2,43 +2,39 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-10 11:41:09
+ * @LastEditTime: 2022-08-10 14:51:14
  */
-import { Directive } from 'vue'
+import { Directive, ref } from 'vue'
 import { useZIndex } from './z-index'
 
-let EllipsisID: string = 'EllipsisID'
-let isRemoveElement = true
+const EllipsisID = ref<string>('EllipsisID')
+const isRemoveElement = ref<boolean>(true)
 let scrollNode: HTMLElement[] = []
-let isOut = false // 是否再延迟时间内移出元素
-let overTime = 0
-let outTime = 0
-let overTimer: string | number | NodeJS.Timeout | undefined = undefined
-let outTimer: string | number | NodeJS.Timeout | undefined = undefined
+const overTime = ref<number>(0)
+const outTime = ref<number>(0)
+const overTimer  = ref<string | number | NodeJS.Timeout | undefined>(undefined) 
+const outTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
+const isMounted = ref(false)
 function clearTime() {
-	outTime = 0
-	overTime = 0
-	clearTimeout(overTimer)
-	clearTimeout(outTimer)
+	outTime.value = 0
+	overTime.value = 0
+	clearTimeout(overTimer.value)
+	clearTimeout(outTimer.value)
 }
 function clearEllipsis() {
-	let box = document.querySelector('#' + EllipsisID)
+	let box = document.querySelector('#' + EllipsisID.value)
 	box?.remove()
 }
 const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, binding: any) => {
-	isOut = false
 	clearEllipsis()
 	clearTime()
-	isRemoveElement = false
+	isRemoveElement.value = true
 	// 获取鼠标进入元素的时间
-	overTime = new Date().getTime()
-	overTimer = setTimeout(() => {
-		// 如果鼠标未离开，或者
-		if (isOut) {
-			return
-		}
-		if (document.querySelector('#' + EllipsisID)) {
-			document.querySelector('#' + EllipsisID)?.remove()
+	overTime.value = new Date().getTime()
+  console.log(outTimer);
+	overTimer.value = setTimeout(() => {
+		if (document.querySelector('#' + EllipsisID.value)) {
+			document.querySelector('#' + EllipsisID.value)?.remove()
 		}
 		const Ellipsis: HTMLDivElement = document.createElement('div')
 
@@ -46,7 +42,7 @@ const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, b
 		if (binding.value?.theme) {
 			Ellipsis.classList.add(binding.value?.theme)
 		}
-		Ellipsis.id = EllipsisID
+		Ellipsis.id = EllipsisID.value
 		const maxWidth = 500
 		const EllipsisWidth = el.scrollWidth > maxWidth ? maxWidth : el.scrollWidth
 		if (EllipsisWidth === 0) {
@@ -72,7 +68,7 @@ const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, b
 		Ellipsis.innerHTML = binding.value?.title || el.innerHTML
 		if (binding.value?.enterable == undefined || binding.value?.enterable) {
 			Ellipsis.addEventListener('mouseover', () => {
-				isRemoveElement = false
+				isRemoveElement.value = false
 			})
 			Ellipsis.addEventListener('mouseout', () => {
 				Ellipsis.remove()
@@ -87,12 +83,13 @@ const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, b
 }
 const EllipsisOutFun: (...arg: any) => any = (e: MouseEvent, binding) => {
 	// 获取离开元素的时间
-	outTime = new Date().getTime()
-	if (outTime - overTime < 300) {
+	outTime.value = new Date().getTime()
+  
+	if (outTime.value - overTime.value < 300) {
 		clearTime()
 	} else {
-		outTimer = setTimeout(() => {
-			if (isRemoveElement) {
+		outTimer.value = setTimeout(() => {
+			if (isRemoveElement.value) {
 				clearEllipsis()
 				clearTime()
 			}
@@ -123,6 +120,7 @@ function unbindScrollEvent() {
 export const vEllipsis: Directive = {
 	mounted(el, binding) {
 		if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+      isMounted.value = true
 			el.addEventListener('mouseover', (e: MouseEvent) => {
 				EllipsisOverFun(e, el, binding)
 			})
@@ -132,13 +130,16 @@ export const vEllipsis: Directive = {
 		}
 	},
 	updated(el, binding) {
-		if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
-			el.addEventListener('mouseover', (e: MouseEvent) => {
-				EllipsisOverFun(e, el, binding)
-			})
-			el.addEventListener('mouseout', (e: MouseEvent) => {
-				EllipsisOutFun(e, binding)
-			})
-		}
+    if (!isMounted.value) {
+      if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+        el.addEventListener('mouseover', (e: MouseEvent) => {
+          EllipsisOverFun(e, el, binding)
+        })
+        el.addEventListener('mouseout', (e: MouseEvent) => {
+          EllipsisOutFun(e, binding)
+        })
+      }
+    }
+		
 	}
 }
