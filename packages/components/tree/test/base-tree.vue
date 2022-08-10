@@ -2,16 +2,18 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-07-29 15:31:52
+ * @LastEditTime: 2022-08-05 14:48:04
 -->
 <template>
-    <m-tree
+    <div style="width:240px;">
+			<m-tree
       :data="data"
       ref="tree"
       readonly
     >
 
     </m-tree>
+		</div>
 </template>
 
 <script lang="ts">
@@ -32,7 +34,7 @@ export default defineComponent({
 							{
 								id: 'SDCU',
 								obj_code: 'SDCU',
-								name: '强电人防控制模块'
+								name: '强电人防控制模块阿斯顿发大水发射点发生'
 							}
 						]
 					},

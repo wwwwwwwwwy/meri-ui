@@ -20,33 +20,55 @@ export default defineComponent({
 							{
 								id: 'SDCU',
 								obj_code: 'SDCU',
-								name: '强电人防控制模块'
-							}
-						]
-					},
-					{
-						id: 'SELT',
-						name: '照明系统',
-						children: [
-							{
-								id: 'LTCU',
-								obj_code: 'LTCU',
-								name: '照明控制模块'
-							},
-							{
-								id: 'LTLT',
-								obj_code: 'LTLT',
-								name: '照明灯具'
-							},
-							{
-								id: 'LTCC',
-								obj_code: 'LTCC',
-								name: '照明回路'
-							},
-							{
-								id: 'LTLG',
-								obj_code: 'LTLG',
-								name: '照明灯组'
+								name: '强电人防控制模块',
+								children: [
+									{
+										id: 'LTCU',
+										obj_code: 'LTCU',
+										name: '照明控制模块',
+										children: [
+											{
+												id: 'LTLT',
+												obj_code: 'LTLT',
+												name: '照明灯具',
+												children: [
+													{
+														id: 'LTCC',
+														obj_code: 'LTCC',
+														name: '照明回路',
+														children: [
+															{
+																id: 'NPPS',
+																obj_code: 'NPPS',
+																name: '巡更棒',
+																children: [
+																	{
+																		id: 'SPEG',
+																		name: '门禁系统',
+																		children: [
+																			{
+																				id: 'EGCR',
+																				obj_code: 'EGCR',
+																				name: '门禁读卡器',
+																				children: [
+																					{
+																						id: 'EGWT',
+																						obj_code: 'EGWT',
+																						name: '门禁对讲机'
+																					}
+																				]
+																			}
+																		]
+																	}
+																]
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
 							}
 						]
 					}
@@ -62,7 +84,7 @@ export default defineComponent({
 				name: '燃气专业',
 				children: []
 			},
-			
+
 			{
 				id: 'SP',
 				name: '安防专业',
@@ -75,11 +97,6 @@ export default defineComponent({
 								id: 'NPCU',
 								obj_code: 'NPCU',
 								name: '巡更控制模块'
-							},
-							{
-								id: 'NPPS',
-								obj_code: 'NPPS',
-								name: '巡更棒'
 							},
 							{
 								id: 'NPCP',
@@ -118,33 +135,7 @@ export default defineComponent({
 								name: '监控主机'
 							}
 						]
-					},
-					{
-						id: 'SPEG',
-						name: '门禁系统',
-						children: [
-							{
-								id: 'EGCR',
-								obj_code: 'EGCR',
-								name: '门禁读卡器'
-							},
-							{
-								id: 'EGWT',
-								obj_code: 'EGWT',
-								name: '门禁对讲机'
-							},
-							{
-								id: 'EGHT',
-								obj_code: 'EGHT',
-								name: '门禁主机'
-							},
-							{
-								id: 'EGCP',
-								obj_code: 'EGCP',
-								name: '门禁控制面板'
-							},
-						]
-					},
+					}
 				]
 			},
 			{
@@ -211,8 +202,7 @@ export default defineComponent({
 								id: 'XXUA',
 								obj_code: 'XXUA',
 								name: '无人机'
-							},
-							
+							}
 						]
 					}
 				]

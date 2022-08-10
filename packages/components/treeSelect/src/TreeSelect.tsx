@@ -53,7 +53,7 @@ const TreeSelect = defineComponent({
 		}
 
 		//下拉面板最大高度
-		const maxScrollHeight = 480
+		const maxScrollHeight = 308
 
 		const search = ref('')
 		const selectOpen = () => {
@@ -152,6 +152,7 @@ const TreeSelect = defineComponent({
 					>
 						<Tree
 							ref="tree"
+							class={props.menuSize==='auto'?'isMenuSize':''}
 							{...props}
 							v-model={treeData.value}
 							filterValue={search.value}

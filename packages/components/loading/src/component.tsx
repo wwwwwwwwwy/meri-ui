@@ -12,7 +12,7 @@ import {
     Teleport,
     nextTick,
     inject,
-    Transition, onMounted, onUnmounted, watch,
+    Transition,
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import plane from "../image/plane.gif";
@@ -22,19 +22,17 @@ import button from "../../button";
 import {isElement, random} from "lodash";
 import {Vue3Lottie} from "vue3-lottie"
 import "vue3-lottie/dist/style.css"
+// @ts-ignore
 import planeJson from "../json/plane.json"
+// @ts-ignore
 import ballJson from "../json/ball.json"
-import {
-    templateRef,
-    tryOnUnmounted, useActiveElement,
-    useCurrentElement, useElementVisibility,
-    useIntersectionObserver,
-    useMutationObserver
-} from "@vueuse/core";
+// @ts-ignore
+import circleJson from "../json/circle.json"
 
 const animationDataMap = {
     plane: planeJson,
     ball: ballJson,
+    circle: circleJson,
 };
 
 const loadingProps = {
@@ -69,7 +67,7 @@ const loadingProps = {
     },
     //lottieName
     lottieName: {
-        type: String as PropType<"plane" | "ball">,
+        type: String as PropType<"plane" | "ball" | "circle">,
         default: "plane",
     },
     failText: {
@@ -168,7 +166,7 @@ export default defineComponent({
                     close();
                 }
 
-            }, random(10, 150));
+            }, random(10, 50));
         }
 
         // 回去挂载对象
