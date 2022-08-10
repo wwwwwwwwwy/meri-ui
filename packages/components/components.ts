@@ -52,3 +52,5 @@ export * from './messageBox'
 
 export * from './timepicker'
 export * from './scorllbar'
+
+export * from './datePicker'

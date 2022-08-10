@@ -15,7 +15,7 @@ import "meri-icon/lib/style.css";
 import MCheckbox from "../../checkbox";
 import MPopover from "../../popover";
 
-const Cascader = defineComponent({
+const Cascader:any = defineComponent({
     name: "Cascader",
     props: CascaderProps,
     emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur'],

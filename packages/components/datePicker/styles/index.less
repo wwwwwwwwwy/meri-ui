@@ -1,0 +1,50 @@
+.m-date-picker {
+  &__result {
+    border: 1px solid var(--gray-400);
+    color: var(--gray-500);
+    height: 32px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    padding: 0 12px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--blue-500);
+    }
+  }
+
+  .m-date-panel {
+    &__content {
+      border: 1px solid red;
+      padding: 4px 16px;
+      width: 304px;
+
+      &_header {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        box-shadow: inset 0px -1px 0px #E4E6E7;
+        justify-content: center;
+        color: var(--gray-900);
+
+        &.date {
+          justify-content: space-between;
+        }
+
+        > div {
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+        }
+
+        .year, .month {
+          &__text {
+            margin: 0 6px;
+          }
+        }
+
+      }
+    }
+  }
+}
