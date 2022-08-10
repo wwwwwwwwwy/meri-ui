@@ -18,7 +18,7 @@ export interface LoadingOptions {
     duration?: number;
     lock?: boolean;
     loadButton?: () => void;
-    lottieName?: "plane" | "ball",
+    lottieName?: "plane" | "ball" | "circle",
     failText?: string,
 }
 
