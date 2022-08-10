@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-10 11:17:58
+ * @LastEditTime: 2022-08-10 16:29:45
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -13,13 +13,16 @@ export default defineComponent({
 	setup(props, { emit }) {
 		const state: any = reactive({
 			active: '',
-			markerID: lodash.uniqueId('anchor_'),
+			markerID: lodash.uniqueId('marker_'),
+			anchorID: lodash.uniqueId('anchor_'),
 			scrollDom: null,
 			anchorIDs: [],
 			markerShow: false,
 			fixeStyle: {},
 			offsetTop: 0,
-			isHashWeb: false
+			isHashWeb: false,
+			isOffset: false,
+      sizeTop: props.size === 'small' ? 5 : 10
 		})
 		const MAnchor = ref()
 		const activeLink = (data: any, $event: MouseEvent | { target: any }) => {
@@ -36,9 +39,9 @@ export default defineComponent({
 					state.active = '#' + (data.id || data.label)
 
 					if (props.showRail) {
-						const marker: any = document.querySelector(`#${state.markerID}.m-anchor-marker`)
+						const marker: any = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
 
-						marker.style.top = $event.target.offsetTop + (props.size === 'small' ? 5 : 8) + 'px'
+						marker.style.top = $event.target.offsetTop + state.sizeTop + 'px'
 					}
 				}
 			})
@@ -64,11 +67,12 @@ export default defineComponent({
 					if (state.isHashWeb) {
 						activeDomCss = `.m-anchor-item-label[hash-href="#${currentID}"]`
 					}
-					const activeDom: any = document.querySelector(activeDomCss)
+          
+					const activeDom: any =MAnchor.value.querySelector(activeDomCss) 
 
 					if (props.showRail) {
-						const marker: any = document.querySelector(`#${state.markerID}.m-anchor-marker`)
-						marker.style.top = activeDom.offsetTop + (props.size === 'small' ? 5 : 8) + 'px'
+						const marker: any = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
+						marker.style.top = activeDom.offsetTop + state.sizeTop + 'px'
 					}
 				})
 			} else {
@@ -115,11 +119,13 @@ export default defineComponent({
 		}
 		const setFixe = (type: any = false) => {
 			if (type) {
-				state.fixeStyle[props.position] = props.offset + 'px'
+				state.fixeStyle = { ...state.fixeStyle, ...props.position }
 				;(state.fixeStyle as any).position = 'fixed'
 				state.fixeStyle['z-index'] = props.zIndex
+				state.isOffset = true
 			} else {
 				state.fixeStyle = {}
+				state.isOffset = false
 			}
 		}
 		// 增加防抖函数
@@ -160,7 +166,7 @@ export default defineComponent({
 				'--m-anchor-text-color': ' var(--notes-color)',
 				'--m-anchor-margin-left': '8px',
 				'--m-anchor-margin-top': '5px',
-				'--m-anchor-children-padding-left': '16px',
+				'--m-anchor-children-padding-left': props.size === 'small' ? '24px' : '28px',
 				'--m-anchor-bg-color': 'rgba(0, 145, 255,0.2)'
 			}
 		})
@@ -175,10 +181,22 @@ export default defineComponent({
 		}
 	},
 	render() {
-		let { showBackground, markerShow, width, fixeStyle, markerID, active, showRail, sections, linkHref, cssVars } =
-			this as any
+		let {
+			showBackground,
+			markerShow,
+			width,
+			fixeStyle,
+			markerID,
+			active,
+			showRail,
+			sections,
+			linkHref,
+			cssVars,
+			isOffset,
+			anchorID
+		} = this as any
 		const classes = ['m-anchor', showBackground && markerShow ? 'showBackground' : '']
-		const style = { width, ...fixeStyle, ...cssVars }
+		const style = { width, ...cssVars }
 
 		const createNode = (node: any, index: number) => {
 			return (
@@ -191,7 +209,7 @@ export default defineComponent({
 						onClick={e => this.activeLink(node, e)}
 						{...this.isHashWebFun(node)}
 						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px' }}
-						v-ellipsis={{ theme: 'dark' }}
+						v-ellipsis={{ theme: this.ellipsisTheme }}
 					>
 						{node.label}
 					</a>
@@ -203,21 +221,30 @@ export default defineComponent({
 				</div>
 			)
 		}
-		return (
-			<div class={classes} style={style} ref="MAnchor">
-				{sections.map((node: any) => {
-					return createNode(node, 0)
-				})}
-				{showRail ? (
-					<div class="m-anchor-line">
-						<div
-							class="m-anchor-marker"
-							style={{ display: markerShow ? 'block' : 'none' }}
-							id={markerID}
-						></div>
-					</div>
-				) : null}
+		const manchor = () => {
+			return (
+				<div class={classes} style={style} ref="MAnchor" id={anchorID}>
+					{sections.map((node: any) => {
+						return createNode(node, 0)
+					})}
+					{showRail ? (
+						<div class="m-anchor-line">
+							<div
+								class="m-anchor-marker"
+								style={{ display: markerShow ? 'block' : 'none' }}
+								id={markerID}
+							></div>
+						</div>
+					) : null}
+				</div>
+			)
+		}
+		return isOffset ? (
+			<div class="isOffset" style={{ ...fixeStyle }}>
+				{manchor()}
 			</div>
+		) : (
+			manchor()
 		)
 	}
 })
