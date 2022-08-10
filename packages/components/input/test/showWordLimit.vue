@@ -4,7 +4,7 @@
  </section>
  <ol>
    <li>
-     <m-input  :clearable="true" v-model="value" :maxlength="{length:10,errorText:'文字超出了'}" show-word-limit> </m-input>
+     <m-input @keyup.enter="hh"  :clearable="true" v-model="value" :maxlength="{length:10,errorText:'文字超出了'}" show-word-limit> </m-input>
    </li>
    <li>
      <m-input  :clearable="true" v-model="value1" :maxlength="10" show-word-limit> </m-input>
@@ -46,7 +46,10 @@ export default defineComponent({
     const value1 = ref("");
     const value2 = ref("");
     const value3 = ref("");
-    return { value ,value1,value2,value3};
+    let hh=()=>{
+      console.log(1);
+    }
+    return { value ,value1,value2,value3,hh};
   },
 });
 </script>
