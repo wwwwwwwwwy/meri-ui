@@ -20,7 +20,7 @@ componentIndex: 2
 | width | string | -- | 240px | 可传入百分比/具体宽度 |
 | shadow | boolean | -- | false | 是否显示蒙层 |
 | shadowClick | boolean | -- | false | 点击蒙层是否关闭弹窗 |
-
+| footNotFixed | boolean | -- | false | 底部是否固定 |
 
 ### Events
 
