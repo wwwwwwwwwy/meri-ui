@@ -8,7 +8,7 @@ import "meri-icon/lib/style.css"
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
-    emits: ["input", "focus", "blur", "change", "update:modelValue"],
+    emits: ["input", "focus", "blur", "change", "keyup","update:modelValue"],
     setup(props, { slots, attrs, emit }) {
 
         const input = templateRef<HTMLElement>('input');
@@ -51,6 +51,10 @@ const Input = defineComponent({
             }
             classNamesInner.value.delete("focus");
             emit("blur", e)
+        })
+        // keyup
+        useEventListener(input, 'keyup', (e) => {
+            emit("keyup", e)
         })
         // active
         useEventListener(input, 'active', (e) => {
