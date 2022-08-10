@@ -102,17 +102,21 @@ export default defineComponent({
 		const list = ref(
 			_.range(10).map(index => ({
 				dataIndex: index.toString(),
-				title: `标题${index}:`,
+				sortOder: index === 0 || index === 1,
+				defaultSortOrder: index === 0 ? 'ascend' : null,
+				title: index === 3 ? '标题超级长标题超级长标题超级长标题超级长标题超级长标题超级长' : `标题${index}:`,
 				fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
+				minWidth: 50,
 				width: index % 2 === 0 ? 200 : void 0,
 				weight: index % 2 === 1 ? 1 : void 0,
-				children: _.range(2).map(i => ({
-					dataIndex: i + index.toString(),
-					title: `${i}-标题${index}:`,
-					fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
-					width: index % 2 === 0 ? 200 : void 0,
-					weight: index % 2 === 1 ? 1 : void 0,
-				}))
+				ellipsis: index === 3,
+				desc: index === 4 ? '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息' : void 0,
+				render:
+					index === 6
+						? (col: Column, row: Row) => {
+								return h('span', {}, `render${row[col.dataIndex]}`)
+						  }
+						: void 0,
 			}))
 		)
 

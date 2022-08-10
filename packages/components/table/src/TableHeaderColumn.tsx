@@ -22,6 +22,8 @@ const TableHeaderColumn = defineComponent({
 
             const style = GetStyleOfRect(column.value!);
 
+            console.log(style);
+
             // 默认获取传入排序规则
             const onClick = () => {
 
@@ -34,7 +36,7 @@ const TableHeaderColumn = defineComponent({
 
             return (
 
-                <div class="m-table-viewport-container-group-column" {...attrs} style={style}>
+                <div class={["m-table-viewport-container-group-column",`m-table-viewport-container-group-column-${column.value?.fixed}`]} {...attrs} style={style}>
 
                     <div onClick={onClick} class={["m-table-viewport-container-group-column-cell", "hover", !props.column?.children ? "last" : ""]}>
                         {/* 文字信息 */}
@@ -61,7 +63,7 @@ const TableHeaderColumn = defineComponent({
                         </span>
 
                     </div>
-                    {
+                    {/* {
                         props.column?.children ? (<div class="m-table-viewport-container-group">
                             {
                                 props.column?.children ? props.column?.children.map(column => {
@@ -69,7 +71,7 @@ const TableHeaderColumn = defineComponent({
                                 }) : null
                             }
                         </div>) : null
-                    }
+                    } */}
 
 
                 </div>

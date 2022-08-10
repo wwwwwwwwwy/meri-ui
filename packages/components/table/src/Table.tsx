@@ -22,7 +22,9 @@ const Table = defineComponent({
         let {
             columns,
             dataSource,
-            colunmMinWidth
+            colunmMinWidth,
+            checkbox,
+            setting,
         } = toRefs(props);
 
         // 表格容器
@@ -37,13 +39,12 @@ const Table = defineComponent({
         const cssVars = GetStyleVarsBySize(props.size);
         // 当前实现固定的阴影
         const shadows = ref<(string | boolean)[]>([]);
-        // 当前高亮的行
-        const lineNumberOnId = ref<string>("");
-        provide<Ref<string>>("lineNumberOnId", lineNumberOnId);
         // 对列进行扁平化处理
         const dataColumnMap = reactive(new Map<string, Column>());
         // 取最末级的列集合
         const lastLevelColumns = ref<Column[]>([]);
+        // 表格状的结合
+        const levelGroupColumns = ref<Column[][]>([]);
         // 完善列信息
         const groupColumns = ref<Column[]>([]);
         // 需要动态计算的单元格数量
@@ -54,15 +55,18 @@ const Table = defineComponent({
         const tableDataSource = ref<Row[]>([]);
         // 监听传入的表头信息进行格式划分
         watch(
-            [columns, tableSize.width, colunmMinWidth],
-            ([columns, tableWidth, colunmMinWidth]) => {
+            [columns, tableSize.width, colunmMinWidth, checkbox,
+                setting],
+            ([columns, tableWidth, colunmMinWidth, checkbox,
+                setting]) => {
                 if (!tableWidth) return;
-                console.log("columnsChange")
                 const result = getGroupColumns(
                     columns,
                     dataColumnMap,
                     tableWidth,
-                    colunmMinWidth
+                    colunmMinWidth,
+                    checkbox,
+                    setting,
                 );
 
                 let usedWidth = 0;
@@ -87,6 +91,7 @@ const Table = defineComponent({
                 lastLevelColumns.value = result.lastLevelColumns;
                 groupColumns.value = result.groupColumns;
                 flexWidthNumber.value = result.flexWidthNumber;
+                levelGroupColumns.value = result.levelGroupColumns;
 
 
             },
@@ -220,6 +225,7 @@ const Table = defineComponent({
             tableDataSource,
             {
                 itemHeight: 38,
+                overscan: 10
             },
         )
 
@@ -231,38 +237,29 @@ const Table = defineComponent({
                     {/* 表头 */}
                     <div class='m-table-header'>
                         {/* 表头窗口 */}
-                        <div class='m-table-viewport hiddenXScrollBar' ref={refHeader} onScroll={scrollX}>
+                        <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
                             {/* 整体宽度 */}
                             <div class="m-table-viewport-container">
-                                {/* 循环切割的部分 */}
+                                {/* 循环切割的部分 levelGroupColumns */}
                                 {
-                                    segmentations.value.map((float, index, content) => (
-                                        <div key={`m-table-fix-${float}`} class={[`m-table-fix-${float}`, 'shadow']}>
-                                            <TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting && index === content.length - 1} checkbox={props.checkbox && !index} checkboxStateValue={headerCheckState.value} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)}></TableHeader>
-                                        </div>
-                                    ))
+                                    levelGroupColumns.value.map(columns => (<TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
                                 }
                             </div>
-
                         </div>
                     </div>
 
                     {/* 表体 */}
                     <div class="m-table-body" >
-                        <div class='m-table-viewport' ref={refBody} onScroll={scrollX}>
-                            <div class="m-table-viewport-container">
-                                {/* 循环切割的部分 */}
-                                {
-                                    segmentations.value.map((float, index, content) => (
-                                        <div key={`m-table-fix-${float}`} class={[`m-table-fix-${float}`, 'shadow']}>
-                                            {
-                                                tableDataSource.value.map(row =>
-                                                    <TableRow RowCheckChange={RowCheckChange} checkbox={props.checkbox && !index} fixed={float} key={row.id} columns={groupColumns.value.filter(item => initFixedValue(item.fixed) === float)} row={row}></TableRow>
-                                                )
-                                            }
-                                        </div>
-                                    ))
-                                }
+                        <div class='m-table-viewport m-table-body-viewport' ref={refBody} onScroll={scrollX}>
+                            <div ref={containerProps.ref} onScroll={containerProps.onScroll} style={containerProps.style} class="m-table-viewport-container">
+                                <div style={wrapperProps.value.style}>
+                                    {/* 循环切割的部分 */}
+                                    {
+                                        list.value.map(item =>
+                                            <TableRow RowCheckChange={RowCheckChange} checkbox={props.checkbox} key={item.index} columns={lastLevelColumns.value} row={item.data}></TableRow>
+                                        )
+                                    }
+                                </div>
                             </div>
                         </div>
                     </div>

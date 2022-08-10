@@ -37,8 +37,8 @@ const TableRowCell = defineComponent({
             const style = GetStyleOfRect(column.value!);
             return (
                 // 单元格
-                <div class="m-table-rows-group-row-column">
-                    <span class="m-table-rows-group-row-column-cell" style={style}>{renderTitle()}</span>
+                <div class="m-table-rows-group-row-column" style={style}>
+                    <span class="m-table-rows-group-row-column-cell">{renderTitle()}</span>
                 </div>
             )
         }

@@ -27,7 +27,7 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(10).map(index => {
+			_.range(10000).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': index,
@@ -49,74 +49,69 @@ export default defineComponent({
 					'17': `内容-${index}`,
 					'18': `内容-${index}`,
 					'19': `内容-${index}`,
-					children: [
-						{
-							id: `id-${index}-${index}`,
-							'0': index,
-							'1': `内容1-${index}-${index}`,
-							'2': `内容1-${index}-${index}`,
-							'3': `内容1-${index}-${index}`,
-							'4': `内容1-${index}-${index}`,
-							'5': `内容1-${index}-${index}`,
-							'6': `内容1-${index}-${index}`,
-							'7': `内容1-${index}-${index}`,
-							'8': `内容1-${index}-${index}`,
-							'9': `内容1-${index}-${index}`,
-							'11': `内容1-${index}-${index}`,
-							'12': `内容1-${index}-${index}`,
-							'13': `内容1-${index}-${index}`,
-							'14': `内容1-${index}-${index}`,
-							'15': `内容1-${index}-${index}`,
-							'16': `内容1-${index}-${index}`,
-							'17': `内容1-${index}-${index}`,
-							'18': `内容1-${index}-${index}`,
-							'19': `内容1-${index}-${index}`
-						},
-						{
-							id: `id2-${index}-${index}`,
-							'0': index,
-							'1': `内容2-${index}-${index}`,
-							'2': `内容2-${index}-${index}`,
-							'3': `内容2-${index}-${index}`,
-							'4': `内容2-${index}-${index}`,
-							'5': `内容2-${index}-${index}`,
-							'6': `内容2-${index}-${index}`,
-							'7': `内容2-${index}-${index}`,
-							'8': `内容2-${index}-${index}`,
-							'9': `内容2-${index}-${index}`,
-							'11': `内容2-${index}-${index}`,
-							'12': `内容2-${index}-${index}`,
-							'13': `内容2-${index}-${index}`,
-							'14': `内容2-${index}-${index}`,
-							'15': `内容2-${index}-${index}`,
-							'16': `内容2-${index}-${index}`,
-							'17': `内容2-${index}-${index}`,
-							'18': `内容2-${index}-${index}`,
-							'19': `内容2-${index}-${index}`
-						}
-					]
+					// children: [
+					// 	{
+					// 		id: `id-${index}-${index}`,
+					// 		'0': index,
+					// 		'1': `内容1-${index}-${index}`,
+					// 		'2': `内容1-${index}-${index}`,
+					// 		'3': `内容1-${index}-${index}`,
+					// 		'4': `内容1-${index}-${index}`,
+					// 		'5': `内容1-${index}-${index}`,
+					// 		'6': `内容1-${index}-${index}`,
+					// 		'7': `内容1-${index}-${index}`,
+					// 		'8': `内容1-${index}-${index}`,
+					// 		'9': `内容1-${index}-${index}`,
+					// 		'11': `内容1-${index}-${index}`,
+					// 		'12': `内容1-${index}-${index}`,
+					// 		'13': `内容1-${index}-${index}`,
+					// 		'14': `内容1-${index}-${index}`,
+					// 		'15': `内容1-${index}-${index}`,
+					// 		'16': `内容1-${index}-${index}`,
+					// 		'17': `内容1-${index}-${index}`,
+					// 		'18': `内容1-${index}-${index}`,
+					// 		'19': `内容1-${index}-${index}`
+					// 	},
+					// 	{
+					// 		id: `id2-${index}-${index}`,
+					// 		'0': index,
+					// 		'1': `内容2-${index}-${index}`,
+					// 		'2': `内容2-${index}-${index}`,
+					// 		'3': `内容2-${index}-${index}`,
+					// 		'4': `内容2-${index}-${index}`,
+					// 		'5': `内容2-${index}-${index}`,
+					// 		'6': `内容2-${index}-${index}`,
+					// 		'7': `内容2-${index}-${index}`,
+					// 		'8': `内容2-${index}-${index}`,
+					// 		'9': `内容2-${index}-${index}`,
+					// 		'11': `内容2-${index}-${index}`,
+					// 		'12': `内容2-${index}-${index}`,
+					// 		'13': `内容2-${index}-${index}`,
+					// 		'14': `内容2-${index}-${index}`,
+					// 		'15': `内容2-${index}-${index}`,
+					// 		'16': `内容2-${index}-${index}`,
+					// 		'17': `内容2-${index}-${index}`,
+					// 		'18': `内容2-${index}-${index}`,
+					// 		'19': `内容2-${index}-${index}`
+					// 	}
+					// ]
 				}
 			})
 		)
 
 		const list = ref(
-			_.range(10).map(index => ({
+			_.range(4).map(index => ({
 				dataIndex: index.toString(),
-				sortOder: index === 0 || index === 1,
-				defaultSortOrder: index === 0 ? 'ascend' : null,
-				title: index === 3 ? '标题超级长标题超级长标题超级长标题超级长标题超级长标题超级长' : `标题${index}:`,
-				fixed: index < 2 ? 'left' : index > 7 ? 'right' : 'center',
-				minWidth: 50,
-				width: index % 2 === 0 ? 200 : void 0,
-				weight: index % 2 === 1 ? 1 : void 0,
-				ellipsis: index === 3,
-				desc: index === 4 ? '描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息描述的信息' : void 0,
-				render:
-					index === 6
-						? (col: Column, row: Row) => {
-								return h('span', {}, `render${row[col.dataIndex]}`)
-						  }
-						: void 0,
+				title: `标题${index}:`,
+				fixed: index == 0 ? 'left' : index == 3 ? 'right' : 'center',
+				// width: index % 2 === 0 ? 100 : void 0,
+				// weight: index % 2 === 1 ? 1 : void 0,
+				children: _.range(2).map(i => ({
+					dataIndex: i + index.toString(),
+					title: `${i}-标题${index}:`,
+					width: index % 2 === 0 ? 100 : void 0,
+					weight: index % 2 === 1 ? 1 : void 0
+				}))
 			}))
 		)
 

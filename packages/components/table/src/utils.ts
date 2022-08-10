@@ -12,9 +12,10 @@ export const DefaultAlign = "left";
  * 根据传入的配置返回文字的样式
  * @param rect 矩形配置信息
  */
-export const GetStyleOfRect = (rect: Rect) => {
+export const GetStyleOfRect = (rect: Column) => {
+    debugger;
     // 获取矩形配置
-    const { width, minWidth, maxWidth, align, ellipsis, weight } = rect;
+    const { width, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect;
 
     const style: CSSProperties = {
         textAlign: align || DefaultAlign,
@@ -22,6 +23,18 @@ export const GetStyleOfRect = (rect: Rect) => {
         minWidth: minWidth ? `${minWidth}px` : void 0,
         maxWidth: maxWidth ? `${maxWidth}px` : void 0,
     };
+
+    if (fixed) {
+        if (isNumber(left)) {
+            style.position = "sticky";
+            style.left = `${left}px`
+        }
+
+        if (isNumber(right)) {
+            style.position = "sticky";
+            style.right = `${right}px`
+        }
+    }
 
     // 如果文字需要超出...
     if (ellipsis) {
@@ -210,7 +223,7 @@ const SetLastLevelColumnWidth = (columns: Column[], tableWidth: number, colunmMi
 /**
  * 对表头数据进行格式化
  */
-export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>, tableWidth: number, colunmMinWidth: number) => {
+export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>, tableWidth: number, colunmMinWidth: number, checkbox: boolean, setting: boolean) => {
     // 格式化后的树形表头
     let groupColumns: Column[] = [];
     // 最末级表头集合
@@ -260,11 +273,14 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     }
 
     // 先对固定列进行排序
+    //  groupColumns = deep(columns);
+
+    // 先对固定列进行排序
     groupColumns = deep(columns.sort((a, b) => {
         const fixed = {
-            left: 100,
+            left: -100,
             center: 0,
-            right: -100
+            right: 1100
         }
 
         let aValue = fixed[initFixedValue(a.fixed)];
@@ -301,13 +317,14 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
     // 计算所有固定列的定位
     for (const groupColumns of levelGroupColumns) {
+
         groupColumns.filter(item => item.fixed === "left").forEach((item, index, content) => {
             // 前端一个的定位
             const before = content[index - 1];
             if (before) {
                 item.left = before.left! + before.width!;
             } else {
-                item.left = 0;
+                item.left = checkbox ? 48 : 0;
             }
         })
 
@@ -317,18 +334,17 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
             if (before) {
                 item.right = before.right! + before.width!;
             } else {
-                item.right = 0;
+                item.right = setting ? 48 : 0;
             }
         })
     }
-
-    console.log(levelGroupColumns);
 
     return {
         groupColumns,
         lastLevelColumns,
         columnMap,
-        flexWidthNumber
+        flexWidthNumber,
+        levelGroupColumns
     }
 }
 

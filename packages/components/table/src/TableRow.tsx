@@ -23,13 +23,6 @@ const TableRow = defineComponent({
             columns,
         } = toRefs(props);
 
-        const lineNumberOnId = inject<Ref<string>>("lineNumberOnId");
-
-        const hover = () => {
-            if (lineNumberOnId) {
-                lineNumberOnId.value = props.row.id;
-            }
-        }
 
         return () => {
 
@@ -37,16 +30,16 @@ const TableRow = defineComponent({
                 // 行分组
                 <div class="m-table-rows-group">
                     {/* 单行信息 */}
-                    <div class={["m-table-rows-group-row", props.row.id === lineNumberOnId?.value ? "on" : null]} onMousemove={hover}>
+                    <div class={["m-table-rows-group-row"]} >
                         {/* 复选信息 */}
                         {
-                            props.checkbox ? (<div class="m-table-rows-group-row-setting">
+                            props.checkbox ? (<div class="m-table-viewport-container-check">
                                 <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox>
                             </div>) : null
                         }
                         {/* 行中列信息 */}
                         {
-                            columns.value.map(column => <TableRowCell {...{ column, row:row.value }}></TableRowCell>)
+                            columns.value.map(column => <TableRowCell {...{ column, row: row.value }}></TableRowCell>)
                         }
                     </div>
                     {
