@@ -1,7 +1,7 @@
 <template>
   <div class="test">
     <div class="test1"></div>
-    <div v-loading="show" element-loading-lottiename="ball" class="test2"></div>
+    <div v-loading="show" element-loading-lottiename="circle" class="test2"></div>
   </div>
 </template>
 
@@ -13,12 +13,12 @@ import loading from "../index";
 const l = loading.service({
   target: ".test1",
   fullscreen: false,
-  duration: 50,
+  duration: 300,
+  lottieName: "ball",
 })
 
 
 const show = ref(true);
-
 
 
 </script>
@@ -29,14 +29,16 @@ const show = ref(true);
 .test {
   display: flex;
   width: 100%;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: space-between;
 
   div {
     width: 48%;
     height: 300px;
-    border: 1px solid #999;
+    border: 1px solid var(--gray-300);
+    overflow: hidden;
     margin: 10px;
+    border-radius: 5px;
   }
 }
 

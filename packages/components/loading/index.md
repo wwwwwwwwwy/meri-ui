@@ -48,16 +48,16 @@ setTimeout( () => {
 
 ### Options
 
-| 名称                                    | 类型       | 可选值          | 默认值                    | 说明                                                     |
-|:--------------------------------------|:---------|:-------------|:-----------------------|:-------------------------------------------------------|
-| target                                | string   | -            | document.body          | Loading 需要覆盖的 DOM 节点                                   |
-| fullscreen                            | boolean  | -            | true                   | 覆盖全屏                                                   |
-| lock                                  | boolean  | -            | false                  | 锁住页面禁止滚动                                               |
-| background                            | string   | -            | rgba(255, 255, 255, 1) | 加载背景颜色                                                 |
-| progressBar                           | boolean  | -            | false                  | 是否显示进度条，`只有在服务调用才生效`                                   | 
-| duration                              | number   | -            | 10                     | 加载超时时间 默认 10秒                                          | 
-| lottieName/element-loading-lottieName | string   | plane / ball | plane                  | 动画显示 服务调用使用：lottieName 指令使用：element-loading-lottieName | 
-| failText                              | string   | -            | 页面加载失败                 | 加载失败按钮下文案                                              | 
-| loadButton                            | Function | -            | ()=>void               | 加载失败按钮回调                                               | 
-| customClass                           | string   | -            | -                      | 自定义class                                               | 
-| reload                                | Function | -            | -                      | 重新加载                                                   | 
+| 名称                                    | 类型       | 可选值                   | 默认值                    | 说明                                                     |
+|:--------------------------------------|:---------|:----------------------|:-----------------------|:-------------------------------------------------------|
+| target                                | string   | -                     | document.body          | Loading 需要覆盖的 DOM 节点                                   |
+| fullscreen                            | boolean  | -                     | true                   | 覆盖全屏                                                   |
+| lock                                  | boolean  | -                     | false                  | 锁住页面禁止滚动                                               |
+| background                            | string   | -                     | rgba(255, 255, 255, 1) | 加载背景颜色                                                 |
+| progressBar                           | boolean  | -                     | false                  | 是否显示进度条，`只有在服务调用才生效`                                   | 
+| duration                              | number   | -                     | 10                     | 加载超时时间 默认 10秒                                          | 
+| lottieName/element-loading-lottieName | string   | plane / ball / circle | plane                  | 动画显示 服务调用使用：lottieName 指令使用：element-loading-lottieName | 
+| failText                              | string   | -                     | 页面加载失败                 | 加载失败按钮下文案                                              | 
+| loadButton                            | Function | -                     | ()=>void               | 加载失败按钮回调                                               | 
+| customClass                           | string   | -                     | -                      | 自定义class                                               | 
+| reload                                | Function | -                     | -                      | 重新加载                                                   | 
