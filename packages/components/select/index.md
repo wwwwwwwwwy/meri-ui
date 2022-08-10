@@ -81,6 +81,7 @@ sidebarDepth: 2
 | placement          | string               | Flow                                                                        | --                          | 设定下拉框的弹出方向                                                  |
 | virtual            | boolean              | --                                                                          | false                       | 是否开启虚拟列表                                                      |
 | isShowEmpty        | boolean              | --                                                                          | undefined                   | 自定义显示空插槽                                                      |
+| zIndex        | number              | --                                                                          | undefined                   | 设置下拉弹窗的z-index属性                                                      |
 
 ### Events
 

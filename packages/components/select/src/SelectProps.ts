@@ -110,6 +110,11 @@ export const selectProps = {
 		type: Boolean as PropType<boolean | undefined>,
 		default: undefined
 	},
+	// 设置下拉弹窗的z-index属性
+	zIndex: {
+		type: Number as PropType<number | undefined>,
+		default: undefined
+	},
 	// 树下拉选组件专用的一些特性
 	isTree: {
 		type: Boolean as PropType<boolean>,
