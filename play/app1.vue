@@ -116,7 +116,7 @@ export default defineComponent({
 						? (col: Column, row: Row) => {
 								return h('span', {}, `render${row[col.dataIndex]}`)
 						  }
-						: void 0
+						: void 0,
 			}))
 		)
 

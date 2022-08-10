@@ -5,7 +5,7 @@ import TableRow from './TableRow';
 import { changeCheckState, computedCheckStateByRows, DataSrouceItem2Row, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue, linkageChangeCheckState } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
-import { useElementSize } from '@vueuse/core';
+import { useElementSize, useVirtualList } from '@vueuse/core';
 import TableHeaderColumn from './TableHeaderColumn';
 import TableRowCell from './TableRowCell';
 
@@ -124,9 +124,9 @@ const Table = defineComponent({
             // 计算新的状态
             const state = getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
-            DeepChildren(tableDataSource.value, (item: Row) => {
+            DeepChildren((item: Row) => {
                 item.checked = state;
-            })
+            }, tableDataSource.value)
         }
 
         // 表格体复选框改变
@@ -216,9 +216,12 @@ const Table = defineComponent({
             }
         }
 
-        const aaa = () => (<h2>123</h2>)
-
-        console.log(aaa())
+        const { list, containerProps, wrapperProps } = useVirtualList(
+            tableDataSource,
+            {
+                itemHeight: 38,
+            },
+        )
 
 
         return () => {

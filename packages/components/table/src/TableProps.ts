@@ -66,6 +66,12 @@ export type Column = {
     parent?: Column;
     // 自定义渲染函数
     render?: (col: Column, row: Row) => VNode;
+    // 等级
+    level?: number;
+    // 左定位
+    left?: number;
+    // 右定位
+    right?: number;
 } & Rect;
 
 /**
@@ -181,8 +187,14 @@ export const SortCallBack = {
     type: Function as PropType<(col: Column, state: SortOrder, rows: Row[]) => Row[]>,
 }
 
+// 拥有子集
 export type Children<T> = {
     children?: T[]
+}
+
+// 拥有父级
+export type Parent<T> = {
+    parent?: T
 }
 
 export default {

@@ -1,6 +1,6 @@
 import { CSSProperties } from "vue";
-import { get } from "lodash"
-import { Children, Column, Fixed, Rect, Row, SortOrder } from "./TableProps";
+import { get, isArray, isNumber, isUndefined } from "lodash"
+import { Children, Column, Fixed, Parent, Rect, Row, SortOrder } from "./TableProps";
 import { Size } from '../../utils/types';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 
@@ -215,6 +215,8 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     let groupColumns: Column[] = [];
     // 最末级表头集合
     const lastLevelColumns: Column[] = [];
+    // 按照分组的集合
+    const levelGroupColumns: Column[][] = [];
     // 没有固定宽度的单元格数量
     let flexWidthNumber = 0;
     // 表头的索引平铺
@@ -226,11 +228,22 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
         const total = [];
 
         for (const item of cols) {
-            const col = { ...item, parent };
+            // 继承父级得层级和对应得定位
+            const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
+            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
+            const col = { level, fixed, parent, ...item };
+
+            // 按照层级进行划分
+            if (levelGroupColumns[col.level]) {
+                levelGroupColumns[col.level].push(col)
+            } else {
+                levelGroupColumns[col.level] = [col]
+            }
+
             total.push(col);
 
             if (Array.isArray(col.children) && col.children.length) {
-                col.children = deep(col.children, col);
+                col.children = deep(col.children, col)
             } else {
                 // 保存到字典中
                 columnMap.set(col.dataIndex, col);
@@ -246,23 +259,19 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
         return total;
     }
 
-    groupColumns = deep(columns);
-
-    const left = [];
-    const center = [];
-    const right = [];
-
-    for (const col of groupColumns) {
-        if (col.fixed == "left") {
-            left.push(col);
-        } else if (col.fixed == "right") {
-            right.push(col);
-        } else {
-            center.push(col);
+    // 先对固定列进行排序
+    groupColumns = deep(columns.sort((a, b) => {
+        const fixed = {
+            left: 100,
+            center: 0,
+            right: -100
         }
-    }
 
-    groupColumns = [...left, ...center, ...right]
+        let aValue = fixed[initFixedValue(a.fixed)];
+        let bValue = fixed[initFixedValue(b.fixed)];
+
+        return aValue - bValue;
+    }));
 
     // 计算单个单元格的宽度
     let usedWidth = 0;
@@ -277,12 +286,43 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
     const avg = (tableWidth - usedWidth) / usedFlex;
 
+    // 计算所有列的宽度
     for (const col of lastLevelColumns) {
+        // 先计算自身的宽度
         if (!col.width) {
             // 给出默认的最小值
             col.width = Math.max(colunmMinWidth, (col.weight || 1) * avg);
         }
+        // 对父级得宽度进行累加
+        DeepParent<Column>(col, (parent, item) => {
+            parent.width = (parent.width || 0) + item.width!
+        })
     }
+
+    // 计算所有固定列的定位
+    for (const groupColumns of levelGroupColumns) {
+        groupColumns.filter(item => item.fixed === "left").forEach((item, index, content) => {
+            // 前端一个的定位
+            const before = content[index - 1];
+            if (before) {
+                item.left = before.left! + before.width!;
+            } else {
+                item.left = 0;
+            }
+        })
+
+        groupColumns.filter(item => item.fixed === "right").reverse().forEach((item, index, content) => {
+            // 前端一个的定位
+            const before = content[index - 1];
+            if (before) {
+                item.right = before.right! + before.width!;
+            } else {
+                item.right = 0;
+            }
+        })
+    }
+
+    console.log(levelGroupColumns);
 
     return {
         groupColumns,
@@ -389,7 +429,7 @@ export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.unch
  * @param cb 对应得递归函数
  * @param isBefore 在递归前执行
  */
-export const DeepChildren = <T,Children>(children: Children[], cb: (item: T, parent?: T) => void, parent?: T, isBefore = true) => {
+export const DeepChildren = <T extends Children<T>>(cb: (item: T, parent?: T) => void, children?: T[], parent?: T, isBefore = true) => {
 
     if (children && children.length) {
 
@@ -400,7 +440,7 @@ export const DeepChildren = <T,Children>(children: Children[], cb: (item: T, par
             }
 
             if (item.children && item.children.length) {
-                DeepChildren(item.children, cb, item, isBefore);
+                DeepChildren(cb, item.children, item, isBefore);
             }
 
             if (!isBefore) {
@@ -416,7 +456,7 @@ export const DeepChildren = <T,Children>(children: Children[], cb: (item: T, par
  * @param cb 对应得递归函数
  * @param isBefore 在递归前执行
  */
-export const DeepParent = (item: Row, cb: (parent: Row, item: Row) => void, isBefore = true) => {
+export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T) => void, isBefore = true) => {
 
     if (item.parent) {
 
@@ -445,11 +485,11 @@ export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
     row.checked = newCheckState;
     // 修改子集的状态
     if (row.children && row.children.length) {
-        DeepChildren(row.children, (item, parent) => {
+        DeepChildren((item, parent) => {
             if (parent) {
                 item.checked = parent.checked;
             }
-        }, row)
+        }, row.children, row)
     }
 
     // 重新计算所有父级得状态
