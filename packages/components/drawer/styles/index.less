@@ -6,6 +6,7 @@
     z-index: 6000;
     background-color: #626C78;
     opacity: .5;
+    
 }
 .drawer_container{
     height: 100vh;
@@ -36,8 +37,15 @@
             cursor: pointer;
         }
     }
+    .m-button +.m-button{
+        margin-left:12px;
+    }
     .drawerContent_hasFooter{
         height: calc(100vh - 136px);
+    }
+    .contentFooter{
+        width: 100%;
+        padding: 32px;
     }
     .drawerContentHeight{
         height: calc(100vh - 56px);
@@ -51,9 +59,6 @@
         position: absolute;
         bottom: 0;
         left: 0;
-        >.m-button +.m-button{
-            margin-left:12px;
-        }
     }
 }
 .drawer {
