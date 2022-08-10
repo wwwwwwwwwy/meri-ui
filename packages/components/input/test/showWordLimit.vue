@@ -1,6 +1,6 @@
 <template>
  <section>
-   字数统计 maxlength 为对象的可以字数超出后仍可输入，切有文字提示；为number 类型超出后不可输入
+   字数统计 maxlength 为对象时字数超出后仍可输入，且有文字提示；为number 类型时超出后不可输入
  </section>
  <ol>
    <li>
@@ -8,6 +8,9 @@
    </li>
    <li>
      <m-input  :clearable="true" v-model="value1" :maxlength="10" show-word-limit> </m-input>
+   </li>
+   <li>
+     <m-input  :clearable="true" v-model="value1" :maxlength="10" > </m-input>
    </li>
    <li>
      <m-input
@@ -23,7 +26,7 @@
      <m-input
                :type="'textarea'"
                placeholder="请输ss入"
-               :maxlength="{length:10,errorText:'文字超出了'}"
+               :maxlength="{length:10,errorText:'最多输入10个字符'}"
                v-model="value3"
                :width="100" :height="100" show-word-limit
      >

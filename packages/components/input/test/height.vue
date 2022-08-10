@@ -18,8 +18,7 @@
             :type="'textarea'"
             placeholder="请输ss入"
             :maxlength="50"
-            :errorText="value.length > 50 ? '长度大于50报错提示文案' : ''"
-            v-model="value"
+            v-model="value"   :height="200"
   >
   </m-input>
 
