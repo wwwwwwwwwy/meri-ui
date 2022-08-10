@@ -9,6 +9,7 @@ const DrawerProps = {
     width: '', //宽度
     shadow: false, //蒙层是否显示
     shadowClick: false, //是否开启点击蒙层关闭
+    footNotFixed: false, //底部是否固定
 } as const;
 
 const Drawer = defineComponent({
@@ -39,15 +40,20 @@ const Drawer = defineComponent({
                     <div class="drawer_container" style={{width: props.width ? props.width : 'auto'}}>
                             <div className="drawerTitle">
                                 <span>
-                                    {slots.title ? slots.title() : '标题'}
+                                    { slots.title ? slots.title() : '标题'}
                                 </span>
-                                <IconMeriActionClose size={21} onclick={onCloseDrawer}/>
+                                <IconMeriActionClose size={14} onclick={onCloseDrawer} color='#8B949E'/>
                             </div>
                         <div className={`drawerContent ${slots.handle ? 'drawerContent_hasFooter' : 'drawerContentHeight'}`}>
                             {slots.content ? slots.content() : ''}
+                            { props.footNotFixed ? 
+                                <div class="contentFooter" >
+                                    {slots.handle ? slots.handle() : ''}
+                                </div> : ''
+                            }
                         </div>
                         {
-                            slots.handle ? 
+                            (slots.handle && !props.footNotFixed) ?
                             <div className='drawerFooter'>
                                 {slots.handle ? slots.handle() : ''}
                             </div> : ''

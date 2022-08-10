@@ -84,22 +84,22 @@ const Message = defineComponent({
                                         <li ref={el => {lisRef.value[index] = el}} style={{ opacity: 1 - (index * 0.2)}} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
                                             <span>
                                                 {
-                                                    item.type == 'success' ? <IconMeriComponentMessageSuccess size={20}/> : ''
+                                                    item.type == 'success' ? <IconMeriComponentMessageSuccess size={16}/> : ''
                                                     // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                     // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                                 }
                                                 {
-                                                    item.type == 'info' ? <IconMeriComponentMessageInfo size={20}/> : ''
+                                                    item.type == 'info' ? <IconMeriComponentMessageInfo size={16}/> : ''
                                                 }
                                                 {
-                                                    item.type == 'error' ? <IconMeriComponentMessageError size={20}/> : ''
+                                                    item.type == 'error' ? <IconMeriComponentMessageError size={16}/> : ''
                                                 }
                                                 {
-                                                    item.type == 'default' ? <IconMeriComponentMessageInfo size={20}/> : ''
+                                                    item.type == 'default' ? <IconMeriComponentMessageInfo size={16}/> : ''
                                                 }
                                                 {
                                                     item.type == 'customIcon' ? 
-                                                        <CurrenIcon size={20}/>
+                                                        <CurrenIcon size={16}/>
                                                      : ''
                                                 }
                                                 <p class='content'>{item.title}</p>
@@ -121,21 +121,21 @@ const Message = defineComponent({
                                             <div>
                                                 <span>
                                                    {
-                                                        item.type == 'success' ? <IconMeriComponentMessageSuccess size={20}/> : ''
+                                                        item.type == 'success' ? <IconMeriComponentMessageSuccess size={16}/> : ''
                                                         // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                         // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                                     }
                                                     {
-                                                         item.type == 'info' ? <IconMeriComponentMessageInfo size={20}/> : ''
+                                                         item.type == 'info' ? <IconMeriComponentMessageInfo size={16}/> : ''
                                                     }
                                                     {
-                                                        item.type == 'error' ? <IconMeriComponentMessageError size={20}/> : ''
+                                                        item.type == 'error' ? <IconMeriComponentMessageError size={16}/> : ''
                                                     }
                                                     {
-                                                        item.type == 'default' ? <IconMeriComponentMessageInfo size={20}/> : ''
+                                                        item.type == 'default' ? <IconMeriComponentMessageInfo size={16}/> : ''
                                                     }
                                                     {
-                                                        item.type == 'customIcon' ? <CurrenIcon size={20}/> : ''
+                                                        item.type == 'customIcon' ? <CurrenIcon size={16}/> : ''
                                                     } 
                                                     <p class='content'>{item.title}</p>
                                                 </span>
@@ -143,7 +143,7 @@ const Message = defineComponent({
                                                     !item.customIcon ? 
                                                     <span>
                                                         {
-                                                            item.showClose ? <IconMeriComponentClose  size={14} color='#FFFFFF' onClick={closeMessage.bind(this,index)} /> : ''
+                                                            item.showClose ? <IconMeriComponentClose  size={12} color='#FFFFFF' onClick={closeMessage.bind(this,index)} /> : ''
                                                         }
                                                     </span> : ''
                                                 }

@@ -7,7 +7,7 @@ import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 import Tips from '../../tips/src/Tips'
-import { useIsEllipsis } from '../../select/src/useIsEllipsis'
+import { useIsShowTips } from '../../select/src/useIsShowTips'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
@@ -94,7 +94,7 @@ const SelectHeader = defineComponent({
 		}
 
 		const single = templateRef<HTMLElement>('single', null)
-		const isSingleTips = useIsEllipsis(single)
+		const isSingleTips = useIsShowTips(single)
 		// watch(
 		// 	() => props.modelValue,
 		// 	newVal => {
@@ -251,7 +251,8 @@ const SelectHeader = defineComponent({
 						return (
 							<Tips
 								content={getSelectNames.value}
-								disabled={!isSingleTips.value}
+								trigger="manually"
+								isOpen={isSingleTips.value}
 								placement="top"
 								showArrow
 							>

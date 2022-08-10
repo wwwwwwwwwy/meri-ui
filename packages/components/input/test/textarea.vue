@@ -1,12 +1,10 @@
 <template>
   textarea设置宽高为最小宽高
-  <m-input  rows="10"
+  <m-input  :rows="5"
           :type="'textarea'"
           placeholder="请输ss入"
-          :maxlength="50"
-          :errorText="value.length > 50 ? '长度大于50报错提示文案' : ''"
           v-model="value"
-            width="500" height="500"
+            :width="200" :height="200"
   >
   </m-input>
 
@@ -14,9 +12,8 @@
     :type="'textarea'"
     placeholder="请输入"
     :disabled="true"
-    width="200"
-    maxlength="50"
-    :errorText="value.length > 50 ? '长度大于50报错提示文案' : ''"
+    :width="300"
+    :maxlength="10"
     v-model="value"
   >
   </m-input>

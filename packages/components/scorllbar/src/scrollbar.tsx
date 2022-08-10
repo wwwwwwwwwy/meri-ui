@@ -1,7 +1,6 @@
 import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue'
 import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
-import { floor } from 'lodash'
 let canEmited: number | boolean = 1
 export default defineComponent({
 	name: 'Scrollbar',

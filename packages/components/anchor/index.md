@@ -12,12 +12,6 @@ sidebarDepth: 2
 <demo src="./test/default.vue" langue="vue" >
 </demo>
 
-
-## 固定位置
-
-<demo src="./test/guding.vue" langue="vue" >
-</demo>
-
 ## 显示背景
 
 <demo src="./test/Bg.vue" langue="vue" >
@@ -28,6 +22,10 @@ sidebarDepth: 2
 <demo src="./test/norail.vue" langue="vue" >
 </demo>
 
+## 固定位置
+
+<demo src="./test/guding.vue" langue="vue" >
+</demo>
 
 ## 滚动到
 
@@ -50,7 +48,7 @@ sidebarDepth: 2
 | position | string | - | `top` | 元素出现的位置 |
 | zIndex | number | - | `100` | z-index |
 | width | string | - | `100%` | 元素宽度 |
-| size | string | - | `small` | 锚点大小 |
+| size | string | - | `default` | 锚点大小 |
 
 ### Anchor Methods
 

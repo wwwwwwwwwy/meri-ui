@@ -1,5 +1,5 @@
 <template>
-  <m-input type="vericode" :prefix-icon="'IconMeriActionLock'" clearable   height="40"  v-model="value" >
+  <m-input type="vericode" :prefix-icon="'IconMeriActionLock'" clearable   :height="40"  v-model="value" >
     <template #vericode>
       <div >发送验证码</div>
     </template>

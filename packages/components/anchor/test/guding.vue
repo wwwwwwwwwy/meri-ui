@@ -1,6 +1,6 @@
 <template>
   <div>
-    <m-anchor style="margin-left: 200px;" :sections="sections" :offset="120" width="200px"> </m-anchor>
+    <m-anchor style="margin-left: 400px;" :sections="sections" :offset="120" width="200px"> </m-anchor>
   </div>
 </template>
 
