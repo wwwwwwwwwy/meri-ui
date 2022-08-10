@@ -9,12 +9,14 @@ import DateTypePanel from "./component/DateTypePanel";
 const DatePicker = defineComponent({
     name: "DatePicker",
     props: DatePickerProps,
-    emits: [],
+    emits: ['change', 'update:modelValue'],
     components: {
         IconMeriActionLock,
         DateTypePanel
     },
     setup(props, {slots, attrs, emit}) {
+        // 输入框中的选中值
+        let inputValue = ref('');
         /*计算属性 - start*/
         // 是否包含选择"日"，用于header样式区分
         const isHasDateType = computed(() => {
@@ -24,6 +26,13 @@ const DatePicker = defineComponent({
         })
         /*计算属性 - end*/
 
+        /*事件 - 选中*/
+        const handleChange = (value: string, event: Event) => {
+            inputValue.value = value;
+            emit('change', value, event);
+            emit('update:modelValue', value);
+        }
+
         const renderUI = () => {
             // UI - 选中结果
             const resultUI = (<div
@@ -31,7 +40,7 @@ const DatePicker = defineComponent({
                 style={{width: `${props.width}px`}}
             >
                 <IconMeriActionLock color='#1B2129'/>
-                <span></span>
+                <span class='m-date-picker__result_text'>{inputValue.value}</span>
             </div>)
 
             return (
@@ -41,7 +50,9 @@ const DatePicker = defineComponent({
                     ]}
                 >
                     {resultUI}
-                    <DateTypePanel/>
+                    <DateTypePanel
+                        onChange={handleChange}
+                    />
                 </div>
             )
         }
