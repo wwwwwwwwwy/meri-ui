@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-02 15:45:30
+ * @LastEditTime: 2022-08-10 19:09:42
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
@@ -27,9 +27,9 @@ const Steps = defineComponent({
         })
         // item点击事件
         function itemChange(_item: any, _index: Number, e: any) {
+            if (props.readonly || props.modelValue == null) return
             // 将当前index赋值
             curIndex = _index
-            if (props.readonly) return
             emit("update:modelValue", _item.id);
             emit('change', _item, e)
         }

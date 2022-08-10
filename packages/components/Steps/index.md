@@ -7,25 +7,10 @@ sidebarDepth: 2
 
 # 步骤条 Steps
 
-常用的操作按钮
+常用的操作按钮 根据右侧下拉触发配置相应的属性
 
-## 演示
+<demo src="./test/steps.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、category指定分类。"></demo>
 
-### 方向
-
-<demo src="./test/layout.vue" langue="vue"  title="方向演示" desc=" 可以通过layout来指定方向。"></demo>
-
-### 尺寸
-
-<demo src="./test/size.vue" langue="vue"  title="尺寸演示" desc=" 可以通过size来指定尺寸，区别于标题文字大小。"></demo>
-
-### 间距
-
-<demo src="./test/space.vue" langue="vue"  title="间距演示" desc=" 可以通过space来指定间距。不填写将默认间距20"></demo>
-
-### 线条类型
-
-<demo src="./test/lineType.vue" langue="vue"  title="线条类型演示" desc=" 可以通过lineType来指定线条类型, 默认实线，可配置虚线。"></demo>
 
 ### 无序号
 
@@ -46,14 +31,16 @@ sidebarDepth: 2
 | 名称       | 类型   | 可选值            | 默认值  | 说明 | 必须 |
 | :--------- | :----- | :---------------- | :------ | :------------- | :------ |
 | v-model | String | null | null | 带交互时当前交互节点 | No
-| category | String | default/number/icon | default | 是否带序号，默认不带序号无交互 | No
+| size | String | medium \| small | medium | 每个 step 的间距，不填写将默认20。| No |
+| space | Number \| string | -| 20 | 当前步骤条标题文字大小| No |
+| layout | String | vertical | horizontal \| vertical | 当前步骤条显示方向 | No |
+| lineType | String | solid \| dashed | solid | 当前步骤条线条类型| No |
+| category | String | default \| number \| icon | default | 是否带序号，默认不带序号无交互 | No
+| defaultColor | Boolean | true \| false | true | 当前节点默认颜色（未单独展示，可参考类别）| No |
 | source | Array | [] | [] | 当前组件的数据数组 | Yes
-| layout | String | vertical/horizontal | vertical | 当前步骤条显示方向 | No |
-| readonly | String | false/true | false | 当前步骤条状态是否可编辑 | No |
-| size | String | medium/small | medium | 每个 step 的间距，不填写将默认20。| No |
-| space | Number/string | -| 20 | 当前步骤条标题文字大小| No |
-| lineType | String | solid/dashed | solid | 当前步骤条线条类型| No |
-| defaultColor | Boolean | true/false | true | 当前节点默认颜色（未单独展示，可参考类别）| No |
+| readonly | String | false \| true | false | 当前步骤条状态是否可编辑 | No |
+
+
 
 ### Node Attributes （单个对象中的属性）
 
