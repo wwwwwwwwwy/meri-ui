@@ -10,6 +10,7 @@
     confirm-button-text="删除"
     cancel-button-text="不要"
 		:beforeCancel="beforeCancel"
+		:shiftOffset="10"
 	>
 		<m-button>二次取消确认</m-button>
 	</m-popconfirm>
