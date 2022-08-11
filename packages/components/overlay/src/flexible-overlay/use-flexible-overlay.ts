@@ -90,7 +90,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		const middleware = [offset(props.offset), flip()]
 
 		props.showArrow && middleware.push(arrow({ element: arrowEl }))
-    // 判断是否溢出
+		// 判断是否溢出
 		const isDetectOverflow = ref<boolean>(false)
 		let placementDefault: Placement = props.placement
 		isDetectOverflow.value = detectOverflow(hostEl, placementDefault)?.isDetectOverflow
@@ -107,7 +107,8 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		})) as any
 		let applyX = x
 		let applyY = y
-		let { x: arrowX, y: arrowY } = middlewareData.arrow
+
+		let { x: arrowX, y: arrowY } = middlewareData?.arrow || { x: 0, y: 0 }
 		if (pushShift) {
 			const { x: shiftX, y: shiftY } = middlewareData.shift
 			shiftX < 0 && (applyX -= shiftOffset)
