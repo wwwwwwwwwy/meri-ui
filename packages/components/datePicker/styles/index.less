@@ -38,20 +38,38 @@
           justify-content: space-between;
         }
 
-        > div {
+        .year, .month {
           display: flex;
           align-items: center;
           cursor: pointer;
-        }
 
-        .year, .month {
-          &__text {
-            margin: 0 6px;
+          &__select {
+            > .select-item {
+              display: inline-block;
+              width: 60px;
+              height: 32px;
+              line-height: 32px;
+              border-radius: 4px;
+              text-align: center;
+
+              &:hover {
+                background: var(--gray-100);
+              }
+            }
           }
         }
 
+        .month .month__select {
+          > .select-item {
+            width: 38px;
+          }
+        }
       }
     }
+  }
+
+  table {
+    margin: 20px 0 0;
   }
 
   tr, td, th {
