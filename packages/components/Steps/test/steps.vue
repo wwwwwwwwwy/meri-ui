@@ -2,15 +2,20 @@
 	<div class='container'>
 		<m-steps
 			style='margin:0 auto'
-			:style='{marginTop:layoutValue=="horizontal"?"80px":""}'
+			v-model='model1'
+			:readonly='readonlyValue'
+			:style='{marginTop:layoutValue=="horizontal"?"100px":"50px"}'
 			:source='activities'
 			:size='sizeValue'
 			:layout='layoutValue'
 			:lineType='lineTypeValue'
 			:category='categoryValue'
 			:space='spaceValue'
+			:defaultColor='defaultColorValue'
+			@change='onCurChanged'
 		></m-steps>
 		<div class='btn'>
+            <b>配置项</b>
 			<p>
 				<b>size：</b>
 				<m-dropdown :options='sizeList' :text='sizeValue' type='button' trigger='click' @change='change' placement='bottom-end'></m-dropdown>
@@ -31,6 +36,14 @@
 				<b>category：</b>
 				<m-dropdown :options='categoryList' :text='categoryValue' type='button' trigger='click' @change='change2' placement='bottom-end'></m-dropdown>
 			</p>
+			<p>
+				<b>defaultColor：</b>
+				<m-dropdown :options='defaultColorList' :text='defaultColorValue' type='button' trigger='click' @change='change4' placement='bottom-end'></m-dropdown>
+			</p>
+			<p>
+				<b>readonly：</b>
+				<m-dropdown :options='readonlyList' :text='readonlyValue' type='button' trigger='click' @change='change5' placement='bottom-end'></m-dropdown>
+			</p>
 		</div>
 	</div>
 </template>
@@ -43,23 +56,27 @@ export default defineComponent({
 		const activities = ref([
 			{
 				id: '1',
-				tips: '提示文字',
+				tips: '提示文字提示文字提示文字提示文字提示文字提示文字',
 				title: '第一次验收第一次验收第一次验收',
-				icon: 'IconMeriActionLock'
+				icon: 'IconMeriActionLock',
+				color: '#AD82F7'
 			},
 			{
 				id: '2',
-				tips: '提示文字提示文字提示文字提示文字提示文字提示文字提示文字',
+				tips: '提示文字提示文字提示文字提示文字提示文字提示文字',
 				title: '第二次验收',
-				icon: 'IconMeriActionHelp'
+				icon: 'IconMeriActionHelp',
+				color: '#F1E05A'
 			},
 			{
 				id: '3',
-				tips: '提示文字提示文字提示文字提示文字提示文字提示文字提示文字提示文字',
+				tips: '提示文字提示文字提示文字提示文字提示文字提示文字',
 				title: '第三次验收',
-				icon: 'IconMeriActionCollect'
+				icon: 'IconMeriActionCollect',
+				color: '#1B2129'
 			}
 		])
+		const model1 = ref('1')
 		const spaceList = [
 			{
 				label: '20',
@@ -118,17 +135,41 @@ export default defineComponent({
 				key: 'icon'
 			}
 		]
+		const defaultColorList = [
+			{
+				label: 'true',
+				key: 'true'
+			},
+			{
+				label: 'false',
+				key: 'false'
+			}
+		]
+		const readonlyList = [
+			{
+				label: 'true',
+				key: 'true'
+			},
+			{
+				label: 'false',
+				key: 'false'
+			}
+		]
 		const sizeOptions = ref(sizeList)
 		const layoutOptions = ref(layoutList)
 		const spaceOptions = ref(spaceList)
 		const lineTypeOptions = ref(lineTypeList)
 		const categoryOptions = ref(categoryList)
+		const defaultColorOptions = ref(defaultColorList)
+		const readonlyOptions = ref(readonlyList)
 
 		let sizeValue = ref(sizeOptions.value[0].label)
 		let layoutValue = ref(layoutOptions.value[0].label)
 		let spaceValue = ref(spaceOptions.value[0].label)
 		let lineTypeValue = ref(lineTypeOptions.value[0].label)
 		let categoryValue = ref(categoryOptions.value[0].label)
+		let defaultColorValue = ref(defaultColorOptions.value[0].label)
+		let readonlyValue = ref(readonlyOptions.value[0].label)
 
 		const change = (data: string, obj: any) => {
 			sizeValue.value = obj.label
@@ -145,23 +186,40 @@ export default defineComponent({
 		const change3 = (data: string, obj: any) => {
 			spaceValue.value = obj.label
 		}
+		const change4 = (data: string, obj: any) => {
+			defaultColorValue.value = obj.label
+		}
+		const change5 = (data: string, obj: any) => {
+			readonlyValue.value = obj.label
+		}
+		const onCurChanged = (cur: any, e: any) => {
+			console.log(cur, e)
+		}
 		return {
 			activities,
+			model1,
 			sizeList,
 			spaceList,
 			layoutList,
 			lineTypeList,
 			categoryList,
+			defaultColorList,
+			readonlyList,
 			sizeValue,
 			layoutValue,
 			spaceValue,
 			lineTypeValue,
 			categoryValue,
+			defaultColorValue,
+			readonlyValue,
 			change,
 			change0,
 			change1,
 			change2,
-			change3
+			change3,
+			change4,
+			change5,
+			onCurChanged
 		}
 	}
 })

@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-10 19:09:42
+ * @LastEditTime: 2022-08-11 20:29:15
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
@@ -27,7 +27,7 @@ const Steps = defineComponent({
         })
         // item点击事件
         function itemChange(_item: any, _index: Number, e: any) {
-            if (props.readonly || props.modelValue == null) return
+            if (props.readonly == 'true' || props.modelValue == null) return
             // 将当前index赋值
             curIndex = _index
             emit("update:modelValue", _item.id);
@@ -46,8 +46,8 @@ const Steps = defineComponent({
         return () => {
             let { modelValue, category, source, layout, size, lineType, defaultColor, readonly, space } = props;
             let classNames = ['m-steps', `m-steps-${layout}`]
-            const wrapperClassName = ['m-steps-item-wrapper', `m-steps-${layout}-${category}`, `m-steps-${size}`]
-            if (!readonly && category != 'default') {
+            const wrapperClassName = ['m-steps-item-wrapper', `m-steps-${layout}-${size}-${category}`, `m-steps-${size}`]
+            if (readonly == 'false' && category != 'default') {
                 wrapperClassName.push('m-steps-item-wrapper-hover')
             }
             // 间距设置
@@ -63,15 +63,17 @@ const Steps = defineComponent({
                             CurrenIcon = components[_item.icon];
                         }
                         return <div key={_index} class={[`m-steps-item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)} style={{ "--padding-vertical": stylePadding.value["--padding-vertical"], '--padding-horizontal': stylePadding.value["--padding-horizontal"] } as any}>
-                            {_index != source.length - 1 ? <div class={['m-steps-item-tail', `m-steps-item-tail-${category}`, `m-steps-${lineType}`]}></div> : null}
-                            <div class={['m-steps-item', `m-steps-item-${category}`, `m-steps-item-${layout}-${category}`]} >
+                            {_index != source.length - 1 ? <div class={[`m-steps-item-${size}-tail-${category}`, `m-steps-${lineType}`]}></div> : null}
+                            <div class={['m-steps-item', `m-steps-item-${size}-${category}`, `m-steps-item-${layout}-${size}-${category}`]} >
                                 {
-                                    category == 'icon' ? <CurrenIcon size={16} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} /> :
-                                        (!defaultColor && category == 'default'
-                                            ? <div class={[`m-steps-item-${category}-content`, category == 'default' && _item.status && `m-steps-${_item.status}`]} style={{ backgroundColor: _item.color }}></div>
-                                            : <div class={[`m-steps-item-${category}-content`, category == 'default' && !_item.status && 'm-bg-default', category == 'default' && _item.status && `m-steps-${_item.status}`, modelValue == _item.id && "m-steps-item-active", _index < curIndex && "m-steps-item-success"]}>
+                                    category == 'icon' ?<CurrenIcon size={size == 'small' ? 16 : 20} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} />:
+                                        (defaultColor == 'false' && category == 'default' && _item.color
+                                            ? <div class={[`m-steps-item-${size}-${category}-content`, category == 'default' && _item.status && `m-steps-${_item.status}`]} style={{ backgroundColor: _item.color }}></div>
+                                            : <div class={[`m-steps-item-${size}-${category}-content`, category == 'default' && !_item.status && 'm-bg-default', category == 'default' && _item.status && `m-steps-${_item.status}`, modelValue == _item.id && "m-steps-item-active", _index < curIndex && "m-steps-item-success"]}>
                                                 {category == 'number'
-                                                    ? (_index < curIndex ? <IconMeriActionDone size={8} color={'#246FE5'}></IconMeriActionDone> : <span class={'m-steps-index'}>{_index + 1}</span>)
+                                                    ? (_index < curIndex ? <svg width={size == 'small' ? 8 : 10} height={size == 'small' ? 8 : 10} viewBox="0 0 9 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M7.9413 1.31435L3.31446 5.94119L1.00011 3.62684" stroke="#246FE5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg> : <span class={'m-steps-index'}>{_index + 1}</span>)
                                                     : null}</div>)
                                 }
                             </div>
