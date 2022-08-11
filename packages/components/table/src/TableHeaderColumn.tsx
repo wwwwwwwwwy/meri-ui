@@ -36,7 +36,13 @@ const TableHeaderColumn = defineComponent({
 
             return (
 
-                <div class={["m-table-viewport-container-group-column",`m-table-viewport-container-group-column-${column.value?.fixed}`]} {...attrs} style={style}>
+                <div class={[
+                    "m-table-viewport-container-group-column",
+                    `m-table-viewport-container-group-column-${column.value?.fixed}`,
+                    (column.value?.scrollLeft ? "m-table-scroll-left" : null),
+                    (column.value?.scrollRight ? "m-table-scroll-right" : null),
+                    column.value?.onReSize ? "m-table-resize" : null
+                ]} {...attrs} style={style}>
 
                     <div onClick={onClick} class={["m-table-viewport-container-group-column-cell", "hover", !props.column?.children ? "last" : ""]}>
                         {/* 文字信息 */}
@@ -58,7 +64,7 @@ const TableHeaderColumn = defineComponent({
                                 props.column?.sorter ? <TableSort {...props}></TableSort> : null
                             }
                             {
-                                <TableHeaderColumnDrag {...props}></TableHeaderColumnDrag>
+                                <TableHeaderColumnDrag column={props.column}></TableHeaderColumnDrag>
                             }
                         </span>
 

@@ -72,6 +72,12 @@ export type Column = {
     left?: number;
     // 右定位
     right?: number;
+    // 左边有滚动距离
+    scrollLeft?: boolean;
+    // 右边边有滚动距离
+    scrollRight?: boolean;
+    // 当前是否正在被拖拽
+    onReSize?: boolean;
 } & Rect;
 
 /**

@@ -79,6 +79,7 @@
         "less": "^4.1.2",
         "lodash": "^4.17.21",
         "meri-icon": "^1.0.99",
+        "vue-virtual-scroller": "2.0.0-alpha.1",
         "vue3-lottie": "^2.2.5"
     }
 }

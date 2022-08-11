@@ -1,4 +1,5 @@
 @import '../../../theme/tools.less';
+@import './virtual-scroller.less';
 
 
 .bordered {
@@ -18,6 +19,44 @@
     align-items: stretch;
     box-sizing: border-box;
     --border-x: .5px;
+
+    // 两边滚动的阴影
+    &-scroll-left {
+        &::after {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 10px;
+            transform: translate(-100%);
+            transition: box-shadow .1s cubic-bezier(0, 0, 1, 1);
+            content: " ";
+            pointer-events: none;
+            box-shadow: inset 6px 0 8px -3px #00000026;
+            right: 0;
+            left: unset;
+            transform: translate(100%);
+        }
+    }
+
+    &-scroll-right {
+        &::after {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 10px;
+            box-shadow: inset -6px 0 8px -3px #00000026;
+            transform: translate(-100%);
+            transition: box-shadow .1s cubic-bezier(0, 0, 1, 1);
+            content: "";
+            pointer-events: none;
+        }
+    }
+
+    // 整在被拖动的边线
+    &-resize {
+        border-right: 1px solid var(--blue-500);
+    }
 
     // 排序组件
     &-table-sort {
@@ -85,6 +124,7 @@
         &-container {
             display: flex;
             flex-flow: column nowrap;
+            flex: 1;
 
             // 列分组
             &-group {
@@ -177,6 +217,12 @@
                                 border-left: 1px solid red;
                                 border-right: 1px solid red;
                                 cursor: pointer;
+
+                                &::after {
+                                    position: absolute;
+                                    right: 0;
+                                    content: " ",
+                                }
                             }
                         }
 
@@ -197,6 +243,7 @@
                 align-items: center;
                 z-index: 1;
                 width: 48px;
+                height: 100%
             }
 
             //  设置列按钮
@@ -210,6 +257,7 @@
                 width: 48px;
                 .bordered();
                 background: var(--gray-100);
+                height: 100%
             }
         }
     }
@@ -236,6 +284,8 @@
         display: flex;
         flex: 1;
         height: 0;
+        background: var(--gray-0);
+        z-index: 1;
 
         &-viewport {
             overflow: overlay;
@@ -253,12 +303,29 @@
             display: flex;
             flex-flow: row nowrap;
             justify-content: flex-start;
-            align-items: center;
+            align-items: stretch;
             background: var(--gray-0);
+            .bordered();
 
             &:hover {
-                background: var(--gray-200);
                 border-radius: 4px;
+
+                .m-table-rows-group-row-column,
+                .m-table-rows-group-row-check,
+                .m-table-rows-group-row-setting {
+                    background: var(--gray-200);
+                }
+            }
+
+            //  设置列按钮
+            &-check {
+                position: sticky;
+                left: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1;
+                width: 48px;
             }
 
 
@@ -269,7 +336,6 @@
                 align-items: center;
                 text-align: center;
                 color: var(--gray-600);
-                .bordered();
                 height: var(--line-height);
                 min-width: 48px;
             }
@@ -283,7 +349,6 @@
 
                 &-cell {
                     display: inline-block;
-                    .bordered();
                     text-align: left;
                     height: var(--line-height);
                     line-height: var(--line-height);
@@ -293,6 +358,14 @@
                     white-space: nowrap;
                     text-overflow: ellipsis;
                 }
+            }
+
+            &-column-left,
+            &-column-right,
+            &-check {
+                background: var(--gray-0);
+                z-index: 1;
+
             }
         }
     }

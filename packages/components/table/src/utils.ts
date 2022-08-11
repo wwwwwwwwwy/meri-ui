@@ -13,7 +13,7 @@ export const DefaultAlign = "left";
  * @param rect 矩形配置信息
  */
 export const GetStyleOfRect = (rect: Column) => {
-    debugger;
+
     // 获取矩形配置
     const { width, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect;
 

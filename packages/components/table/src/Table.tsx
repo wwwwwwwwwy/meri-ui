@@ -5,9 +5,10 @@ import TableRow from './TableRow';
 import { changeCheckState, computedCheckStateByRows, DataSrouceItem2Row, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue, linkageChangeCheckState } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
-import { useElementSize, useVirtualList } from '@vueuse/core';
+import { useElementSize, useScroll, useVirtualList } from '@vueuse/core';
 import TableHeaderColumn from './TableHeaderColumn';
 import TableRowCell from './TableRowCell';
+import { RecycleScroller } from 'vue-virtual-scroller'
 
 // 当前高亮的行数
 export const lineNumberOn: InjectionKey<string> = Symbol()
@@ -104,17 +105,6 @@ const Table = defineComponent({
             tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value));
         }, { immediate: true, deep: true })
 
-        // 表格按照固定列进行切分
-        const segmentations = computed(() => {
-            // 保存切分的部分
-            const segmentations: Fixed[] = [];
-            const s = new Set(groupColumns.value.map(item => initFixedValue(item.fixed)));
-            if (s.has("left")) segmentations.push('left');
-            if (s.has("center")) segmentations.push('center');
-            if (s.has("right")) segmentations.push('right');
-
-            return segmentations;
-        })
 
         // 计算当前表头是否为选中状态
         const headerCheckState = computed(() => {
@@ -195,22 +185,26 @@ const Table = defineComponent({
             }
         }
 
+        const { arrivedState } = useScroll(refBody)
+
         const scrollX = (e: Event) => {
 
             if (e.target) {
-                const { scrollLeft, scrollWidth, offsetWidth } = e.target as HTMLInputElement;
 
-
+                console.log(arrivedState);
+                const { scrollLeft } = e.target as HTMLInputElement;
 
                 // 清空阴影
-                shadows.value = [];
-                if (scrollLeft) {
-                    shadows.value.push("left")
-                }
-                if ((scrollLeft + offsetWidth) % scrollWidth > 2) {
-                    shadows.value.push("right")
-                }
+                const left = lastLevelColumns.value.filter(col => col.fixed === "left").at(-1);
+                const right = lastLevelColumns.value.filter(col => col.fixed === "right").at(0);
 
+                if (left) {
+                    left.scrollLeft = !arrivedState.left;
+                }
+                if (right) {
+                    right.scrollRight = !arrivedState.right;
+                }
+                // 同步滚动条
                 if (refHeader.value) {
                     refHeader.value.scrollLeft = scrollLeft;
                 }
@@ -220,14 +214,6 @@ const Table = defineComponent({
                 }
             }
         }
-
-        const { list, containerProps, wrapperProps } = useVirtualList(
-            tableDataSource,
-            {
-                itemHeight: 38,
-                overscan: 10
-            },
-        )
 
 
         return () => {
@@ -250,17 +236,16 @@ const Table = defineComponent({
 
                     {/* 表体 */}
                     <div class="m-table-body" >
-                        <div class='m-table-viewport m-table-body-viewport' ref={refBody} onScroll={scrollX}>
-                            <div ref={containerProps.ref} onScroll={containerProps.onScroll} style={containerProps.style} class="m-table-viewport-container">
-                                <div style={wrapperProps.value.style}>
-                                    {/* 循环切割的部分 */}
-                                    {
-                                        list.value.map(item =>
-                                            <TableRow RowCheckChange={RowCheckChange} checkbox={props.checkbox} key={item.index} columns={lastLevelColumns.value} row={item.data}></TableRow>
-                                        )
-                                    }
+                        <div class='m-table-viewport m-table-body-viewport' >
+                            {
+                                <div class="m-table-viewport-container">
+                                    <RecycleScroller items={tableDataSource.value} ref={refBody} onScroll={scrollX} item-size={38} key-field="id">
+                                        {
+                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.index} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}></TableRow>
+                                        }
+                                    </RecycleScroller>
                                 </div>
-                            </div>
+                            }
                         </div>
                     </div>
                 </div >

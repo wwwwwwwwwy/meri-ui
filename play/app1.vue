@@ -27,7 +27,7 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(10000).map(index => {
+			_.range(20).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': index,
@@ -100,18 +100,18 @@ export default defineComponent({
 		)
 
 		const list = ref(
-			_.range(4).map(index => ({
+			_.range(8).map(index => ({
 				dataIndex: index.toString(),
 				title: `标题${index}:`,
-				fixed: index == 0 ? 'left' : index == 3 ? 'right' : 'center',
-				// width: index % 2 === 0 ? 100 : void 0,
-				// weight: index % 2 === 1 ? 1 : void 0,
-				children: _.range(2).map(i => ({
-					dataIndex: i + index.toString(),
-					title: `${i}-标题${index}:`,
-					width: index % 2 === 0 ? 100 : void 0,
-					weight: index % 2 === 1 ? 1 : void 0
-				}))
+				fixed: index == 0 ? 'left' : index == 7 ? 'right' : 'center',
+				width: index % 2 === 0 ? 100 : void 0,
+				weight: index % 2 === 1 ? 1 : void 0,
+				// children: _.range(2).map(i => ({
+				// 	dataIndex: i + index.toString(),
+				// 	title: `${i}-标题${index}:`,
+				// 	width: index % 2 === 0 ? 100 : void 0,
+				// 	weight: index % 2 === 1 ? 1 : void 0
+				// }))
 			}))
 		)
 
