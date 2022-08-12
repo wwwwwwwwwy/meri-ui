@@ -236,15 +236,13 @@ const SetLastLevelColumnWidth = (columns: Column[], tableWidth: number, colunmMi
 /**
  * 对表头数据进行格式化
  */
-export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>, tableWidth: number, colunmMinWidth: number, checkbox: boolean, setting: boolean) => {
+export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>) => {
     // 格式化后的树形表头
     let groupColumns: Column[] = [];
     // 最末级表头集合
     const lastLevelColumns: Column[] = [];
     // 按照分组的集合
     const levelGroupColumns: Column[][] = [];
-    // 没有固定宽度的单元格数量
-    let flexWidthNumber = 0;
     // 表头的索引平铺
     columnMap.clear();
 
@@ -254,10 +252,12 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
         const total = [];
 
         for (const item of cols) {
+
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
             const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
-            const col = { level, fixed, parent, ...item };
+            const show = parent && !isUndefined(parent.show) ? parent.show : isUndefined(item.show) ? true : item.show;
+            const col = { level, fixed, parent, show, ...item };
 
             // 按照层级进行划分
             if (levelGroupColumns[col.level]) {
@@ -275,10 +275,6 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
                 columnMap.set(col.dataIndex, col);
                 // 保存到末级中
                 lastLevelColumns.push(col);
-
-                if (!col.width) {
-                    flexWidthNumber++;
-                }
             }
         }
 
@@ -302,62 +298,94 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
         return aValue - bValue;
     }));
 
+    return {
+        groupColumns,
+        lastLevelColumns,
+        columnMap,
+        levelGroupColumns
+    }
+}
+
+/**
+ * 计算最小均分单位宽度
+ * @param columns 参与计算最小平分宽度的单元格
+ * @param tableWidth 表格的宽度
+ */
+export const computedAvgWidth = (columns: Column[], tableWidth: number) => {
     // 计算单个单元格的宽度
     let usedWidth = 0;
     let usedFlex = 0;
-    for (const col of lastLevelColumns) {
-        if (col.width) {
-            usedWidth += col.width;
-        } else if (col.weight) {
-            usedFlex += col.weight || 1;
+    for (const col of columns) {
+        // 如果该列进行展示则进行计算
+        if (col.show) {
+            if (col.width) {
+                usedWidth += col.width;
+            } else if (col.weight) {
+                usedFlex += col.weight || 1;
+            }
         }
     }
 
     const avg = (tableWidth - usedWidth) / usedFlex;
 
+    return avg;
+}
+
+/**
+ * 自动补齐单元格以及的宽度
+ * @param columns 需要设置的单元格
+ * @param avgWidth 平均默认的宽度
+ */
+export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number) => {
     // 计算所有列的宽度
-    for (const col of lastLevelColumns) {
-        // 先计算自身的宽度
-        if (!col.width) {
-            // 给出默认的最小值
-            col.width = Math.max(colunmMinWidth, (col.weight || 1) * avg);
+    for (const col of columns) {
+        if (col.show) {
+            // 先计算自身的宽度
+            if (!col.width) {
+                // 给出默认的最小值
+                col.width = Math.max(minWidth, (col.weight || 1) * avgWidth);
+            }
+            // 对父级得宽度进行累加
+            DeepParent<Column>(col, (parent, item) => {
+                parent.width = (parent.width || 0) + item.width!
+            })
+        } else {
+            col.width = 0;
         }
-        // 对父级得宽度进行累加
-        DeepParent<Column>(col, (parent, item) => {
-            parent.width = (parent.width || 0) + item.width!
-        })
+
     }
 
+    return columns;
+}
+
+/**
+ * 自动补齐单元格以及的定位信息
+ * @param columns 需要设置的单元格
+ * @param left 左边的偏移量
+ */
+export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
     // 计算所有固定列的定位
     for (const groupColumns of levelGroupColumns) {
 
-        groupColumns.filter(item => item.fixed === "left").forEach((item, index, content) => {
+        groupColumns.filter(item => item.fixed === "left" && item.show).forEach((item, index, content) => {
             // 前端一个的定位
             const before = content[index - 1];
             if (before) {
                 item.left = before.left! + before.width!;
             } else {
-                item.left = checkbox ? 48 : 0;
+                item.left = left;
             }
         })
 
-        groupColumns.filter(item => item.fixed === "right").reverse().forEach((item, index, content) => {
+        groupColumns.filter(item => item.fixed === "right" && item.show).reverse().forEach((item, index, content) => {
             // 前端一个的定位
             const before = content[index - 1];
             if (before) {
                 item.right = before.right! + before.width!;
             } else {
-                item.right = setting ? 48 : 0;
+                item.right = 0;
             }
         })
-    }
-
-    return {
-        groupColumns,
-        lastLevelColumns,
-        columnMap,
-        flexWidthNumber,
-        levelGroupColumns
     }
 }
 

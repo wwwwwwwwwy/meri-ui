@@ -25,6 +25,8 @@ const TableHeaderColumn = defineComponent({
             // 默认获取传入排序规则
             const onClick = () => {
 
+                if (!column.value?.sorter) return;
+
                 const sortOrderState = getSortState(column.value?.sortOrder)
                 // 调用父级得回调
                 if (props.tableSortChange) {

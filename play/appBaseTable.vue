@@ -7,7 +7,7 @@
 <template>
 	<h2>order</h2>
 	<div>
-		<m-table :columns="list" :checkbox="true" :dataSource="data"></m-table>
+		<m-table :columns="list" :checkbox="true" :dataSource="data" :setting="true"></m-table>
 	</div>
 </template>
 

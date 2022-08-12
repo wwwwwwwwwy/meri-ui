@@ -37,12 +37,8 @@ const TableRow = defineComponent({
                             </div>) : null
                         }
                         {/* 行中列信息 */}
-                        {/* {
-                            // columns.value.map(column => <TableRowCell {...{ column, row: row.value }} ></TableRowCell>)
-                            columns.value.map(column => <TableRowCell column={column} row={row.value} ></TableRowCell>)
-                        } */}
                         {
-                            columns.value.map((column: Column) => <div class={[
+                            columns.value.map((column: Column) => column.show ? <div class={[
                                 "m-table-rows-group-row-column",
                                 `m-table-rows-group-row-column-${column.fixed}`,
                                 (column.scrollLeft ? "m-table-scroll-left" : null),
@@ -51,7 +47,7 @@ const TableRow = defineComponent({
                             ]
                             } style={GetStyleOfRect(column)}>
                                 <span class="m-table-rows-group-row-column-cell">{row.value[column.dataIndex]}</span>
-                            </div>)
+                            </div> : null)
                         }
                     </div>
                     {

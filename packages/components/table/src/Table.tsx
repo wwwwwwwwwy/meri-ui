@@ -2,7 +2,7 @@ import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref
 import tableProps, { Column, Fixed, Row, SortOrder } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { changeCheckState, computedCheckStateByRows, DataSrouceItem2Row, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetLastLevelColumns, GetStyleVarsBySize, initFixedValue, linkageChangeCheckState } from './utils';
+import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementSize, useScroll, useVirtualList } from '@vueuse/core';
@@ -61,52 +61,30 @@ const Table = defineComponent({
         const levelGroupColumns = ref<Column[][]>([]);
         // 完善列信息
         const groupColumns = ref<Column[]>([]);
-        // 需要动态计算的单元格数量
-        const flexWidthNumber = ref(0);
         // 当前的表格数据(对树形数据进行扁平化)
         const dataSourceMap = ref<Map<string, Row>>(new Map());
         // 当前的表格数据
         const tableDataSource = ref<Row[]>([]);
         // 监听传入的表头信息进行格式划分
         watch(
-            [columns, tableSize.width, colunmMinWidth, checkbox,
-                setting],
-            ([columns, tableWidth, colunmMinWidth, checkbox,
-                setting]) => {
+            [columns, tableSize.width, colunmMinWidth, checkbox, lienHeight],
+            ([columns, tableWidth, colunmMinWidth, checkbox, lienHeight]) => {
                 if (!tableWidth) return;
-                const result = getGroupColumns(
+                let result = getGroupColumns(
                     columns,
-                    dataColumnMap,
-                    tableWidth,
-                    colunmMinWidth,
-                    checkbox,
-                    setting,
+                    dataColumnMap
                 );
 
-                let usedWidth = 0;
-                let usedFlex = 0;
-                for (const col of result.lastLevelColumns) {
-                    if (col.width) {
-                        usedWidth += col.width;
-                    } else if (col.weight) {
-                        usedFlex += col.weight || 1;
-                    }
-                }
-
-                const avg = (tableWidth - usedWidth) / usedFlex;
-
-                for (const col of result.lastLevelColumns) {
-                    if (!col.width) {
-                        // 给出默认的最小值
-                        col.width = Math.max(props.colunmMinWidth, (col.weight || 1) * avg);
-                    }
-                }
+                // 计算单个单元格的宽度
+                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth);
+                // 计算所有列的宽度
+                setColsWidth(result.lastLevelColumns, avg, colunmMinWidth);
+                // 计算所有固定列的定位
+                setColsFixed(result.levelGroupColumns, checkbox ? lienHeight : 0);
 
                 lastLevelColumns.value = result.lastLevelColumns;
                 groupColumns.value = result.groupColumns;
-                flexWidthNumber.value = result.flexWidthNumber;
                 levelGroupColumns.value = result.levelGroupColumns;
-
 
             },
             { immediate: true, deep: true }
@@ -118,6 +96,37 @@ const Table = defineComponent({
             tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value));
         }, { immediate: true, deep: true })
 
+        // 重新计算表头
+        const reInitTableHeaderColumns = (col: Column) => {
+
+            /**
+             * 获取对应的列
+             * 因为表格中所有的列进行都是通过props.colums 计算后克隆后得到的值，width 已经被修改过，不能当成计算的依据
+             * 只能通过修改外部的props 重新进行计算， 涉及到部分列的显隐，所以整体表格的宽度都要重新进行计算
+             */
+            const item = columns.value.find(item => item.dataIndex === col.dataIndex)
+
+            if (item) {
+                item.show = col.show;
+                let result = getGroupColumns(
+                    columns.value,
+                    dataColumnMap
+                );
+                // 计算单个单元格的宽度
+                const avg = computedAvgWidth(lastLevelColumns.value, tableSize.width.value);
+                // 计算所有列的宽度
+                setColsWidth(lastLevelColumns.value, avg, colunmMinWidth.value);
+                // 计算所有固定列的定位
+                setColsFixed(levelGroupColumns.value, checkbox.value ? lienHeight.value : 0);
+
+                lastLevelColumns.value = result.lastLevelColumns;
+                groupColumns.value = result.groupColumns;
+                levelGroupColumns.value = result.levelGroupColumns;
+            }
+
+        }
+
+        provide("reInitTableHeader", reInitTableHeaderColumns)
 
         // 计算当前表头是否为选中状态
         const headerCheckState = computed(() => {

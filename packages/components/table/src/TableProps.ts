@@ -78,6 +78,10 @@ export type Column = {
     scrollRight?: boolean;
     // 当前是否正在被拖拽
     onReSize?: boolean;
+    // 当前列是否展示
+    show?: boolean;
+    // 当前列必须展示
+    onlyShow?: boolean;
 } & Rect;
 
 /**

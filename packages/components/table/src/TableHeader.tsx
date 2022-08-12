@@ -4,6 +4,7 @@ import TableHeaderColumn from "./TableHeaderColumn";
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { lineNumberOn } from "./Table";
+import TableSetting from './TableSetting';
 
 
 
@@ -39,13 +40,11 @@ const TableHeader = defineComponent({
                     }
                     <div class='m-table-viewport-container-group-rows'>
                         {
-                            props.columns.map(column => <TableHeaderColumn key={column.dataIndex + column.title} tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn>)
+                            props.columns.map(column => column.show ? <TableHeaderColumn key={column.dataIndex + column.title} tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn> : null)
                         }
                     </div>
                     {
-                        props.setting ? (<div class="m-table-viewport-container-setting">
-                            设置
-                        </div>) : null
+                        props.setting ? (<TableSetting columns={props.columns}></TableSetting>) : null
                     }
                 </div>
             )
