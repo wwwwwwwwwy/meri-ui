@@ -13,7 +13,7 @@ export default defineComponent({
 		const open = () => {
 			MessageBox({
 				title: '标题',
-				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
+				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
 			})
 				.then(() => {
 					$notify.success({ title: '点击确定', content: '点击确定' })
@@ -25,14 +25,14 @@ export default defineComponent({
 		const openalert = () => {
 			MessageBox.alert({
 				title: '标题',
-				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
+				message: ``
 			})
 				.then(() => {})
 				.catch(() => {})
 		}
 		const openscorll = () => {
 			MessageBox({
-				title: '标题',
+				title: '',
 				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
 				lockScroll: true
 			})

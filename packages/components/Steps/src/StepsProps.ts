@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-19 20:00:21
+ * @LastEditTime: 2022-08-11 16:30:14
  * @Description:
  */
 import { PropType } from 'vue'
@@ -30,7 +30,7 @@ export const stepsProps = {
 		default: 'vertical'
 	},
 	readonly: {
-		type: Boolean as PropType<boolean>,
+		type: [String, Boolean] as PropType<string | boolean>,
 		default: false
 	},
 	size: {
@@ -46,7 +46,7 @@ export const stepsProps = {
 		default: true
 	},
 	reverse: {
-		type: Boolean as PropType<boolean>,
+		type: [String, Boolean] as PropType<string | boolean>,
 		default: true
 	},
 	change: {

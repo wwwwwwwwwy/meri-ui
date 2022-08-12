@@ -70,7 +70,7 @@ export default defineComponent({
 					) : null}
 					{props.showConfirmButton && (
 						<MButton
-							{...({ size: 'small', type: 'primary', class: props.confirmButtonClass } as any)}
+							{...({ size: 'small', type: props.type, class: props.confirmButtonClass } as any)}
 							onClick={confirmButtonClick}
 						>
 							{props.confirmButtonText}

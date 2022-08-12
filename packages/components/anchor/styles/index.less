@@ -23,7 +23,6 @@
 
     .m-anchor-item-label {
       position: relative;
-      width: 100%;
       height: var(--m-anchor-height);
       cursor: pointer;
       display: block;
@@ -84,7 +83,7 @@
 }
 
 .ellipsis-title {
-  padding: 8px 12px 8px 12px;
+  padding: 8px 12px;
   position: fixed;
   font-size: 12px;
   background-color: #fff;
@@ -92,4 +91,9 @@
   border-radius: 4px;
   z-index: 9999;
   word-break: break-all;
+}
+.ellipsis-title.dark {
+  background-color: var(--popover-bg-color);
+  color: #fff;
+  box-shadow: none;
 }

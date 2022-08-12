@@ -1,4 +1,17 @@
-import { defineComponent, h, ref, Ref, computed, Teleport, watch, Transition, nextTick, provide, reactive } from 'vue'
+import {
+	defineComponent,
+	h,
+	ref,
+	Ref,
+	computed,
+	Teleport,
+	watch,
+	Transition,
+	nextTick,
+	withModifiers,
+	provide,
+	reactive
+} from 'vue'
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
 import { escapeRegExp, isEqual, isNil } from 'lodash'
 
@@ -282,7 +295,12 @@ const Select = defineComponent({
 			{ ignore: [refPopup] }
 		)
 
-		const { windowStyle } = usePopupStyle(target, { topOffset: 10, align: props.placement, level: 'Left' })
+		const { windowStyle } = usePopupStyle(target, {
+			topOffset: 10,
+			align: props.placement,
+			level: 'Left'
+		})
+
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
@@ -319,10 +337,10 @@ const Select = defineComponent({
 				}
 				const el = refPopup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = (el?.offsetTop || 0) - 60
-				console.log('top', top)
 				refPopupContent.value.scrollTop = top
 			})
 		}
+
 		// 依赖注入
 		provide(
 			selectKey,
@@ -462,7 +480,8 @@ const Select = defineComponent({
 							placement={windowStyle.placement}
 							style={{
 								...(selfOpenDelay.value ? windowStyle : {}),
-								...getMenuSizeProp.value
+								...getMenuSizeProp.value,
+								...(props.zIndex ? { 'z-index': props.zIndex } : {})
 							}}
 						>
 							{popup}
