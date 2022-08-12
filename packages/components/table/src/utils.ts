@@ -18,11 +18,24 @@ export const GetStyleOfRect = (rect: Column) => {
     const { width, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect;
 
     const style: CSSProperties = {
-        textAlign: align || DefaultAlign,
         width: width ? `${width}px` : void 0,
         minWidth: minWidth ? `${minWidth}px` : void 0,
         maxWidth: maxWidth ? `${maxWidth}px` : void 0,
     };
+
+    if (align) {
+        switch (align) {
+            case "right":
+                style["justify-content"] = "flex-end";
+                break;
+            case "center":
+                style["justify-content"] = "center";
+                break;
+            default:
+                style["justify-content"] = "flex-start";
+                break;
+        }
+    }
 
     if (fixed) {
         if (isNumber(left)) {

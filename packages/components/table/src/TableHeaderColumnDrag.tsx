@@ -17,7 +17,9 @@ const TableHeaderColumnDrag = defineComponent({
         const { x } = useMouse()
 
         watch([pressed], ([pressed]) => {
-            props.column.onReSize = pressed;
+            if (props.column) {
+                props.column.onReSize = pressed;
+            }
         })
 
         watch([pressed, x], (newVal, oldVal) => {

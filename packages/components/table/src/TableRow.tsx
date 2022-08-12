@@ -1,5 +1,5 @@
 import { defineComponent, h, ref, toRefs, computed, reactive, CSSProperties, inject, Ref } from 'vue';
-import { row, checkbox, fixed, RowCheckChange, columns, Row } from "./TableProps"
+import { row, checkbox, fixed, RowCheckChange, columns, Row, Column } from "./TableProps"
 import TableRowCell from "./TableRowCell"
 import CheckBox from "../../checkbox/index";
 import { GetStyleOfRect, initFixedValue } from './utils';
@@ -42,7 +42,7 @@ const TableRow = defineComponent({
                             columns.value.map(column => <TableRowCell column={column} row={row.value} ></TableRowCell>)
                         } */}
                         {
-                            columns.value.map(column => <div class={[
+                            columns.value.map((column: Column) => <div class={[
                                 "m-table-rows-group-row-column",
                                 `m-table-rows-group-row-column-${column.fixed}`,
                                 (column.scrollLeft ? "m-table-scroll-left" : null),

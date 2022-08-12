@@ -30,16 +30,29 @@ const Table = defineComponent({
 
         // 表格容器
         const refTable = ref<HTMLDivElement>();
-        // 头部容器
+        // 头部视图
         const refHeader = ref<HTMLDivElement>();
+        // 头部容器
+        const refHeaderContainer = ref<HTMLDivElement>();
+        // 头部视图宽度
+        const { width: headerWidth } = useElementSize(refHeader);
+        // 头部容器宽度
+        const { width: headerContainerWidth } = useElementSize(refHeaderContainer);
+        // 排序的Key
+        const sortKey = ref("");
+
         // 内容容器
         const refBody = ref<HTMLDivElement>();
+        // 虚拟表格
+        const refVirtualScroll = ref<HTMLDivElement>();
         // 当前表格的尺寸
         const tableSize = useElementSize(refTable)
         // 获取公用的变量
         const cssVars = GetStyleVarsBySize(props.size);
-        // 当前实现固定的阴影
-        const shadows = ref<(string | boolean)[]>([]);
+        const lienHeight = computed(() => {
+            return props.size === "small" ? 28 : 38;
+        })
+
         // 对列进行扁平化处理
         const dataColumnMap = reactive(new Map<string, Column>());
         // 取最末级的列集合
@@ -134,6 +147,7 @@ const Table = defineComponent({
 
         // 表格的排序改变
         const tableSortChange = (col: Column, state: SortOrder) => {
+            debugger;
             // 无改变时不进行触发
             if (col.sortOrder === state) return;
 
@@ -156,6 +170,8 @@ const Table = defineComponent({
                 }
             }
 
+            sortKey.value = col?.dataIndex + state;
+
             // 修改当前的排序状态
             col.sortOrder = state;
             // 清空其他的排序
@@ -165,33 +181,16 @@ const Table = defineComponent({
                     column.sortOrder = SortOrder.default;
                 }
             })
+            console.log(refVirtualScroll);
         }
 
-        // 表格宽度改变
-        const tableDragChange = (col: Column, size: number) => {
 
-            console.log("tableDragChange");
-
-            const list = GetLastLevelColumns(props.columns);
-            // 找到当前列
-            const item = list.find(item => item.dataIndex === col.dataIndex);
-
-            if (item) {
-                if (col.width) {
-                    item.width = col.width + size;
-                }
-
-                emit("update:columns");
-            }
-        }
-
-        const { arrivedState } = useScroll(refBody)
+        const arrivedState = toRefs(useScroll(refVirtualScroll).arrivedState);
 
         const scrollX = (e: Event) => {
 
             if (e.target) {
 
-                console.log(arrivedState);
                 const { scrollLeft } = e.target as HTMLInputElement;
 
                 // 清空阴影
@@ -199,18 +198,18 @@ const Table = defineComponent({
                 const right = lastLevelColumns.value.filter(col => col.fixed === "right").at(0);
 
                 if (left) {
-                    left.scrollLeft = !arrivedState.left;
+                    left.scrollLeft = !arrivedState.left.value;
                 }
                 if (right) {
-                    right.scrollRight = !arrivedState.right;
+                    right.scrollRight = !arrivedState.right.value;
                 }
                 // 同步滚动条
                 if (refHeader.value) {
                     refHeader.value.scrollLeft = scrollLeft;
                 }
 
-                if (refBody.value) {
-                    refBody.value.scrollLeft = scrollLeft;
+                if (refVirtualScroll.value) {
+                    refVirtualScroll.value.scrollLeft = scrollLeft;
                 }
             }
         }
@@ -221,11 +220,11 @@ const Table = defineComponent({
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
                     {/* 表头 */}
-                    <div class='m-table-header'>
+                    <div class={['m-table-header', (headerContainerWidth.value > headerWidth.value) ? "hiddenXScrollBar" : null]}>
                         {/* 表头窗口 */}
                         <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
                             {/* 整体宽度 */}
-                            <div class="m-table-viewport-container">
+                            <div class="m-table-viewport-container" ref={refHeaderContainer}>
                                 {/* 循环切割的部分 levelGroupColumns */}
                                 {
                                     levelGroupColumns.value.map(columns => (<TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
@@ -235,13 +234,13 @@ const Table = defineComponent({
                     </div>
 
                     {/* 表体 */}
-                    <div class="m-table-body" >
+                    <div class="m-table-body" ref={refBody} >
                         <div class='m-table-viewport m-table-body-viewport' >
                             {
-                                <div class="m-table-viewport-container">
-                                    <RecycleScroller items={tableDataSource.value} ref={refBody} onScroll={scrollX} item-size={38} key-field="id">
+                                <div class="m-table-viewport-container" key={sortKey.value}>
+                                    <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} item-size={lienHeight.value + 1} key-field="id">
                                         {
-                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.index} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}></TableRow>
+                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}></TableRow>
                                         }
                                     </RecycleScroller>
                                 </div>

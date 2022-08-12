@@ -20,6 +20,10 @@
     box-sizing: border-box;
     --border-x: .5px;
 
+    .rect {
+        padding: 0 16px;
+    }
+
     // 两边滚动的阴影
     &-scroll-left {
         &::after {
@@ -98,14 +102,6 @@
         }
     }
 
-    &-center {
-        position: relative;
-        // flex: 1 1 auto;
-        min-height: 100%;
-        // 暂时做的超宽
-        // width: 2000px;
-    }
-
     // 隐藏横向滚动条
     .hiddenXScrollBar {
         margin-bottom: -8px;
@@ -147,11 +143,12 @@
                 // 列 （列中可包含列分组）
                 &-column {
                     display: flex;
-                    // min-width: 98px;
-                    flex-flow: column;
+                    flex-flow: row nowrap;
                     justify-content: flex-start;
-                    align-items: stretch;
+                    align-items: center;
                     background: var(--gray-100);
+                    height: var(--line-height);
+                    .rect();
 
                     &-left,
                     &-right {
@@ -181,19 +178,16 @@
 
                         // 格中的文字
                         &-title {
-                            display: inline-block;
-                            text-align: center;
-                            width: 100%;
+                            display: flex;
                             color: var(--gray-600);
                             font-size: var(--font-sm);
-                            display: flex;
                             justify-content: flex-start;
                             align-items: center;
                             position: relative;
+                            width:0;
+                            flex:1;
 
                             &-text {
-                                // width: 0;
-                                // flex: 1;
                                 white-space: nowrap;
                                 overflow: hidden;
                                 text-overflow: ellipsis;
@@ -267,11 +261,11 @@
         flex-grow: 0;
         flex-shrink: 0;
         width: 100%;
-        // 需要做判断
-        margin-bottom: -8px;
+
 
         &-viewport {
             overflow-x: auto;
+            overflow-y: hidden;
 
             .m-table-viewport-container-check {
                 background: var(--gray-100);
@@ -344,15 +338,15 @@
                 min-height: var(--line-height);
                 min-width: 98px;
                 display: flex;
-                justify-content: center;
+                justify-content: flex-start;
                 align-items: center;
+                .rect();
 
                 &-cell {
                     display: inline-block;
                     text-align: left;
                     height: var(--line-height);
                     line-height: var(--line-height);
-                    width: 100%;
                     color: var(--gray-900);
                     overflow: hidden;
                     white-space: nowrap;
