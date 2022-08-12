@@ -13,12 +13,12 @@ componentIndex: 2
 
 ### Type 类型 info/error
 
-<demo src="./test/type1.vue" langue="vue"  title="mode等于info或者error没有插槽" desc="宽度固定不用设置宽度">
+<demo src="./test/type1.vue" langue="vue"  title="type等于info和error是二次弹窗，可不要标题，也可以自定义底部" desc="宽度固定不用设置宽度">
 </demo>
 
 
-###  类型 full
-<demo src="./test/type2.vue" langue="vue"  title="自定义宽度" desc="自定义宽度">
+###  类型 deafult
+<demo src="./test/type2.vue" langue="vue"  title="第一个弹窗高度不固定,距离视图上下各60，第二个高度固定可设置距离顶部距离" desc="内容和底部都以插槽方式插入">
 </demo>
 
 ###  类型 deafult
@@ -32,11 +32,13 @@ componentIndex: 2
 
 | 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
-| type     | String  | info / error / warn                       | info  | 类型控制 |
+| type     | String  | info / error / deafult/full                       | info  | 类型控制 |
 | closeable     | Boolean  | true/false | false | 是否关闭按钮                                                   |
-| message | String | | ''   | 横幅内容                                                   |
-
-
+| v-model:visible  | Boolean |  true/false   |  默认关闭  |弹窗的打开和开起                                                 |
+|  title | String |  '' |  默认值为空 |弹窗标题|
+|  width | Number |  number | 640 |deafult类型弹窗的自定义宽度|
+|  content | String |  '' |  默认值为空 |二次弹窗内容|
+|  escable| Boolean| true/false|true|是否支持按键esc关闭
 ### 事件
 
 | 名称    | 参数       | 说明         |
