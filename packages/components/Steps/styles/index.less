@@ -17,50 +17,6 @@
         background-color: var(--green-500);
     }
 
-    &-vertical-medium-default {
-        margin-left: 16px;
-    }
-
-    &-vertical-medium-number,
-    &-vertical-medium-icon {
-        margin-left: 32px;
-    }
-
-    &-vertical-small-default {
-        margin-left: 16px;
-    }
-
-    &-vertical-small-number,
-    &-vertical-small-icon {
-        margin-left: 24px;
-    }
-
-    &-horizontal-medium-default {
-        margin-top: 20px;
-    }
-
-    &-horizontal-medium-number,
-    &-horizontal-medium-icon {
-        margin-top: 30px;
-    }
-
-    &-horizontal-small-default {
-        margin-top: 20px;
-    }
-
-    &-horizontal-small-number,
-    &-horizontal-small-icon {
-        margin-top: 30px;
-    }
-
-    &-medium {
-        font-size: 16px;
-    }
-
-    &-small {
-        font-size: 14px;
-    }
-
     &-index {
         font-family: 'Microsoft YaHei UI';
         font-style: normal;
@@ -68,7 +24,13 @@
         color: var(--gray-500);
     }
 
+    .is-medium {
+        font-size: 16px;
+    }
 
+    .is-small {
+        font-size: 14px;
+    }
 }
 
 .item-position(@left, @top) {
@@ -94,7 +56,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
 }
 
 .item-tips {
@@ -107,7 +68,7 @@
     margin-top: 2px;
 }
 
-.m-steps-vertical {
+.is-vertical {
     flex-direction: column;
 
     .m-steps-item-vertical {
@@ -158,62 +119,6 @@
             background: var(--gray-0);
         }
 
-        .m-steps-item-medium-default {
-            .node-status(12px, 12px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-small-default {
-            .node-status(10px, 10px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-vertical-medium-number,
-        .m-steps-item-vertical-medium-icon {
-            .node-status(24px, 24px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-vertical-small-number,
-        .m-steps-item-vertical-small-icon {
-            .node-status(18px, 18x);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-small-default-content {
-            width: 6px;
-            height: 6px;
-            border-radius: 90px;
-        }
-
-        .m-steps-item-medium-default-content {
-            width: 8px;
-            height: 8px;
-            border-radius: 90px;
-        }
-
-        .m-bg-default {
-            background-color: var(--gray-400);
-        }
-
-        .m-steps-item-medium-number-content,
-        .m-steps-item-medium-icon-content {
-            .node-status(20px, 20px);
-            line-height: 24px;
-            font-size: 12px;
-            border: 1px solid;
-            border-color: var(--gray-500);
-        }
-
-        .m-steps-item-small-number-content,
-        .m-steps-item-small-icon-content {
-            .node-status(14px, 14px);
-            line-height: 14px;
-            font-size: 10px;
-            border: 1px solid;
-            border-color: var(--gray-500);
-        }
-
         .m-steps-item-wrapper {
             position: relative;
             top: -4px;
@@ -231,14 +136,12 @@
     }
 }
 
-.m-steps-horizontal {
+.is-horizontal {
     .m-steps-item-horizontal {
-
         position: relative;
         --padding-horizontal: 0;
         padding-left: var(--padding-horizontal);
         padding-right: var(--padding-horizontal);
-
 
         .m-steps-item-medium-tail-default {
             position: absolute;
@@ -283,64 +186,6 @@
             background: var(--gray-0);
         }
 
-        .m-steps-item-medium-default {
-            .node-status(12px, 12px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-small-default {
-            .node-status(10px, 10px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-horizontal-medium-number,
-        .m-steps-item-horizontal-medium-icon {
-            .node-status(24px, 24px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-horizontal-small-number,
-        .m-steps-item-horizontal-small-icon {
-            .node-status(16px, 16px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-medium-default-content {
-            width: 8px;
-            height: 8px;
-            border-radius: 90px;
-
-        }
-
-        .m-steps-item-small-default-content {
-            width: 6px;
-            height: 6px;
-            border-radius: 90px;
-
-        }
-
-        .m-bg-default {
-            background-color: var(--gray-400);
-        }
-
-        .m-steps-item-medium-number-content,
-        .m-steps-item-medium-icon-content {
-            .node-status(20px, 20px);
-            line-height: 24px;
-            font-size: 12px;
-            border: 1px solid;
-            border-color: var(--gray-500);
-        }
-
-        .m-steps-item-small-number-content,
-        .m-steps-item-small-icon-content {
-            .node-status(16px, 16px);
-            line-height: 16px;
-            border: 1px solid;
-            font-size: 12px;
-            border-color: var(--gray-500);
-        }
-
         .m-steps-item-wrapper {
             position: relative;
             padding: 4px 8px;
@@ -360,6 +205,58 @@
 }
 
 .m-steps {
+    .m-steps-item-medium-default {
+        .node-status(12px, 12px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-small-default {
+        .node-status(10px, 10px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-medium-number,
+    .m-steps-item-medium-icon {
+        .node-status(24px, 24px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-small-number,
+    .m-steps-item-small-icon {
+        .node-status(16px, 16px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-medium-default-content {
+        width: 8px;
+        height: 8px;
+        border-radius: 90px;
+    }
+
+    .m-steps-item-small-default-content {
+        width: 6px;
+        height: 6px;
+        border-radius: 90px;
+    }
+
+    .m-steps-item-medium-number-content,
+    .m-steps-item-medium-icon-content {
+        .node-status(20px, 20px);
+        line-height: 24px;
+        font-size: 12px;
+        border: 1px solid;
+        border-color: var(--gray-500);
+    }
+
+    .m-steps-item-small-number-content,
+    .m-steps-item-small-icon-content {
+        .node-status(14px, 14px);
+        line-height: 14px;
+        font-size: 10px;
+        border: 1px solid;
+        border-color: var(--gray-500);
+    }
+
     .m-steps-item-active {
         border-color: var(--blue-500) !important;
         background-color: var(--blue-500);
@@ -375,6 +272,10 @@
         .m-steps-index {
             color: var(--gray-0);
         }
+    }
+
+    .m-bg-default {
+        background-color: var(--gray-400);
     }
 
     &-item-wrapper-hover {
