@@ -14,11 +14,12 @@ const TableSetting = defineComponent({
     },
     emits: [],
     setup(props, { slots, attrs, emit }) {
+        // 当前弹窗显示
+        const open = ref(false);
 
+        // 计算弹窗的定位信息
         const refIcon = ref<HTMLDivElement>()
-
         const { right, bottom } = useElementBounding(refIcon)
-
         const position = computed<CSSProperties>(() => {
             return {
                 top: `${bottom.value}px`,
@@ -27,6 +28,13 @@ const TableSetting = defineComponent({
         })
 
         const reInitTableHeader = inject<(col: Column) => void>('reInitTableHeader')
+
+        /**
+         * 点击图标切换
+         */
+        const onClick = () => {
+            open.value = !open.value;
+        }
 
         /**
          * 单个复现改变回调
@@ -52,17 +60,19 @@ const TableSetting = defineComponent({
             return (
                 // 单元格
                 <div class="m-table-viewport-container-setting" ref={refIcon}>
-                    <IconMeriActionSetting></IconMeriActionSetting>
-                    <Teleport to="body">
-                        <div style={position.value} class="m-table-setting-view">
-                            {
-                                columns.value.map(col => (<div class="column-item">
-                                    <CheckBox onChange={(state) => onChange(col, state)} modelValue={col.show ? CheckboxState.checked : CheckboxState.uncheck}></CheckBox>
-                                    <span class="column-item-title">{col.title}</span>
-                                </div>))
-                            }
-                        </div>
-                    </Teleport>
+                    <IconMeriActionSetting onClick={onClick}></IconMeriActionSetting>
+                    {
+                        open.value ? (<Teleport to="body">
+                            <div style={position.value} class="m-table-setting-view">
+                                {
+                                    columns.value.map((col: Column) => (<div class="column-item">
+                                        <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.onlyShow || col.show ? CheckboxState.checked : CheckboxState.uncheck}></CheckBox>
+                                        <span class="column-item-title">{col.title}</span>
+                                    </div>))
+                                }
+                            </div>
+                        </Teleport>) : null
+                    }
                 </div>
             )
         }

@@ -29,7 +29,7 @@ export default defineComponent({
 					'1': `内容1-${index}`,
 					'2': `内容2-${index}`,
 					'3': index,
-					'4': 1000-index,
+					'4': 1000 - index,
 					'5': `内容5-${index}`,
 					'6': `内容6-${index}`,
 					'7': `内容7-${index}`,
@@ -51,6 +51,7 @@ export default defineComponent({
 		const list = ref(
 			_.range(8).map(index => ({
 				dataIndex: index.toString(),
+				onlyShow: index == 0,
 				title:
 					index == 0
 						? '固定宽100px'

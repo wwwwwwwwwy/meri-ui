@@ -100,6 +100,14 @@ export const checkbox = {
     default: false
 }
 
+/**
+ * 表格允许对列进行排序
+ */
+export const dragColumn = {
+    type: Boolean as PropType<boolean>,
+    default: false
+}
+
 // 表头集合
 export const columns = {
     type: Array as PropType<Column[]>,
@@ -214,5 +222,6 @@ export default {
     dataSource,
     size,
     defaultCheckeds,
-    colunmMinWidth
+    colunmMinWidth,
+    dragColumn
 }

@@ -1,5 +1,5 @@
 import { defineComponent, h, computed, inject } from 'vue';
-import { columns, setting, checkbox, checkboxStateValue, tableSortChange, tableDragChange } from "./TableProps"
+import { columns, setting, checkbox, checkboxStateValue, tableSortChange, tableDragChange, dragColumn } from "./TableProps"
 import TableHeaderColumn from "./TableHeaderColumn";
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
@@ -22,7 +22,9 @@ const TableHeader = defineComponent({
         // 排序的回调
         tableSortChange,
         // 表格拖拽的回调
-        tableDragChange
+        tableDragChange,
+        // 允许对列进行拖拽排序
+        dragColumn
     },
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {

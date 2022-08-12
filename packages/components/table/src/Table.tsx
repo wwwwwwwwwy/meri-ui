@@ -26,6 +26,7 @@ const Table = defineComponent({
             colunmMinWidth,
             checkbox,
             setting,
+            dragColumn
         } = toRefs(props);
 
         // 表格容器
@@ -236,7 +237,7 @@ const Table = defineComponent({
                             <div class="m-table-viewport-container" ref={refHeaderContainer}>
                                 {/* 循环切割的部分 levelGroupColumns */}
                                 {
-                                    levelGroupColumns.value.map(columns => (<TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={props.setting} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
+                                    levelGroupColumns.value.map(columns => (<TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={setting.value} dragColumn={dragColumn.value} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
                                 }
                             </div>
                         </div>
