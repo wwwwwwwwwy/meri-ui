@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-21 17:29:26
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-08-12 09:57:29
  */
 export function getMouseCoordinate(event?: MouseEvent) {
   const e: undefined | MouseEvent = event || (window.event as MouseEvent);
@@ -96,19 +96,18 @@ export const widthOrHeightOutOfRange = (type: "width" | "height", target: HTMLEl
   return y >= windowSize.height / 2;
 };
 /**
- * 计算数字
+ * 计算时间返回
  * @returns {Array}
  */
- export const countNumber = () => {
-  const countTime = (len:number) => {
+ export const countNumber = (setpH:number,setpM:number,setpS:number) => {
+  const countTime = (len:number,step:number) => {
       const arr = [];
-      for (let i = 0; i < len; i++) {
+      for (let i = 0; i < len; i= i+Number(step)) {
           arr.push({ time: i < 10 ? `0${i}` : `${i}`, disabled: false });
       }
       return arr;
   };
-  const hours = countTime(24); const minutes = countTime(60),
-      seconds = countTime(60);
-
+  const hours = countTime(24,setpH); const minutes = countTime(60,setpM),
+      seconds = countTime(60,setpS);
   return [hours, minutes, seconds];
 };
