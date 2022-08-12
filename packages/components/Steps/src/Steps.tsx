@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-11 20:29:15
+ * @LastEditTime: 2022-08-12 17:27:31
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
@@ -45,8 +45,8 @@ const Steps = defineComponent({
         });
         return () => {
             let { modelValue, category, source, layout, size, lineType, defaultColor, readonly, space } = props;
-            let classNames = ['m-steps', `m-steps-${layout}`]
-            const wrapperClassName = ['m-steps-item-wrapper', `m-steps-${layout}-${size}-${category}`, `m-steps-${size}`]
+            let classNames = ['m-steps', `is-${layout}`]
+            const wrapperClassName = ['m-steps-item-wrapper', `is-${size}`]
             if (readonly == 'false' && category != 'default') {
                 wrapperClassName.push('m-steps-item-wrapper-hover')
             }
@@ -64,9 +64,9 @@ const Steps = defineComponent({
                         }
                         return <div key={_index} class={[`m-steps-item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)} style={{ "--padding-vertical": stylePadding.value["--padding-vertical"], '--padding-horizontal': stylePadding.value["--padding-horizontal"] } as any}>
                             {_index != source.length - 1 ? <div class={[`m-steps-item-${size}-tail-${category}`, `m-steps-${lineType}`]}></div> : null}
-                            <div class={['m-steps-item', `m-steps-item-${size}-${category}`, `m-steps-item-${layout}-${size}-${category}`]} >
+                            <div class={['m-steps-item', `m-steps-item-${size}-${category}`]} >
                                 {
-                                    category == 'icon' ?<CurrenIcon size={size == 'small' ? 16 : 20} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} />:
+                                    category == 'icon' ? <CurrenIcon size={size == 'small' ? 16 : 20} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} /> :
                                         (defaultColor == 'false' && category == 'default' && _item.color
                                             ? <div class={[`m-steps-item-${size}-${category}-content`, category == 'default' && _item.status && `m-steps-${_item.status}`]} style={{ backgroundColor: _item.color }}></div>
                                             : <div class={[`m-steps-item-${size}-${category}-content`, category == 'default' && !_item.status && 'm-bg-default', category == 'default' && _item.status && `m-steps-${_item.status}`, modelValue == _item.id && "m-steps-item-active", _index < curIndex && "m-steps-item-success"]}>
@@ -77,10 +77,10 @@ const Steps = defineComponent({
                                                     : null}</div>)
                                 }
                             </div>
-                            <div class={wrapperClassName}>
+                            <div class={wrapperClassName} style={{ marginLeft: layout == 'vertical' ? category == 'default' ? '16px' : size == 'medium' ? '32px' : '24px' : 0, marginTop: layout == 'horizontal' ? category == 'default' ? '20px' : '30px' : 0 }}>
                                 {_item.size >= 30 ? <m-tips content={_item.title} showArrow={false} placement={"top-start"}>
                                     <div class='m-steps-item-title' >{_item.title}</div>
-                                </m-tips> : <div class='m-steps-item-title' >{_item.title}</div>}
+                                </m-tips> : <div class='m-steps-item-title'>{_item.title}</div>}
                                 <div class='m-steps-item-prompt'>{_item.tips}</div>
                             </div>
                         </div>

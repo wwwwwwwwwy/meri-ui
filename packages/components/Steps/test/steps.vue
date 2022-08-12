@@ -15,7 +15,7 @@
 			@change='onCurChanged'
 		></m-steps>
 		<div class='btn'>
-            <b>配置项</b>
+			<b>配置项</b>
 			<p>
 				<b>size：</b>
 				<m-dropdown :options='sizeList' :text='sizeValue' type='button' trigger='click' @change='change' placement='bottom-end'></m-dropdown>
@@ -103,12 +103,12 @@ export default defineComponent({
 		]
 		const layoutList = [
 			{
-				label: 'vertical',
-				key: 'vertical'
-			},
-			{
 				label: 'horizontal',
 				key: 'horizontal'
+			},
+			{
+				label: 'vertical',
+				key: 'vertical'
 			}
 		]
 		const lineTypeList = [
