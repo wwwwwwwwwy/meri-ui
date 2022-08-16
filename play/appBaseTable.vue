@@ -22,7 +22,7 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(40).map(index => {
+			_.range(400).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': `内容0-${index}`,

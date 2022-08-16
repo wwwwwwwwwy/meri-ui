@@ -98,32 +98,26 @@ const Table = defineComponent({
         }, { immediate: true, deep: true })
 
         // 重新计算表头
-        const reInitTableHeaderColumns = (col: Column) => {
-
+        const reInitTableHeaderColumns = (columns: Column[]) => {
             /**
              * 获取对应的列
              * 因为表格中所有的列进行都是通过props.colums 计算后克隆后得到的值，width 已经被修改过，不能当成计算的依据
              * 只能通过修改外部的props 重新进行计算， 涉及到部分列的显隐，所以整体表格的宽度都要重新进行计算
              */
-            const item = columns.value.find(item => item.dataIndex === col.dataIndex)
+            let result = getGroupColumns(
+                columns,
+                dataColumnMap
+            );
+            // 计算单个单元格的宽度
+            const avg = computedAvgWidth(result.lastLevelColumns, tableSize.width.value);
+            // 计算所有列的宽度
+            setColsWidth(result.lastLevelColumns, avg, colunmMinWidth.value);
+            // 计算所有固定列的定位
+            setColsFixed(result.levelGroupColumns, checkbox.value ? lienHeight.value : 0);
 
-            if (item) {
-                item.show = col.show;
-                let result = getGroupColumns(
-                    columns.value,
-                    dataColumnMap
-                );
-                // 计算单个单元格的宽度
-                const avg = computedAvgWidth(lastLevelColumns.value, tableSize.width.value);
-                // 计算所有列的宽度
-                setColsWidth(lastLevelColumns.value, avg, colunmMinWidth.value);
-                // 计算所有固定列的定位
-                setColsFixed(levelGroupColumns.value, checkbox.value ? lienHeight.value : 0);
-
-                lastLevelColumns.value = result.lastLevelColumns;
-                groupColumns.value = result.groupColumns;
-                levelGroupColumns.value = result.levelGroupColumns;
-            }
+            lastLevelColumns.value = result.lastLevelColumns;
+            groupColumns.value = result.groupColumns;
+            levelGroupColumns.value = result.levelGroupColumns;
 
         }
 
@@ -157,7 +151,7 @@ const Table = defineComponent({
 
         // 表格的排序改变
         const tableSortChange = (col: Column, state: SortOrder) => {
-            debugger;
+
             // 无改变时不进行触发
             if (col.sortOrder === state) return;
 

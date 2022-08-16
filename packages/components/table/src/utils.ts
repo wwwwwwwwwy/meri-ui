@@ -318,10 +318,10 @@ export const computedAvgWidth = (columns: Column[], tableWidth: number) => {
     for (const col of columns) {
         // 如果该列进行展示则进行计算
         if (col.show) {
-            if (col.width) {
-                usedWidth += col.width;
-            } else if (col.weight) {
+            if (col.weight) {
                 usedFlex += col.weight || 1;
+            } else if (col.width) {
+                usedWidth += col.width;
             }
         }
     }
@@ -341,7 +341,7 @@ export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: numb
     for (const col of columns) {
         if (col.show) {
             // 先计算自身的宽度
-            if (!col.width) {
+            if (col.weight) {
                 // 给出默认的最小值
                 col.width = Math.max(minWidth, (col.weight || 1) * avgWidth);
             }
@@ -595,4 +595,27 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
     const newCheckState = state || getChangeCheckState(row.checked);
     // 修改当前行的状态
     row.checked = newCheckState;
+}
+
+/**
+ * 移动对象到指定位置
+ * @param item 当前需要移动的对象
+ * @param index 对象需要移动的位置
+ * @param arr 需要被操作的数组
+ * @returns 需要被操作的数组
+ */
+export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
+    debugger;
+    // 获取原有的位置
+    const oldIndex = arr.indexOf(item);
+
+    if (oldIndex === index) return arr;
+
+    index = oldIndex > index ? index : index - 1;
+    // 删除原有的对象
+    arr.splice(oldIndex, 1);
+    // 将对象插入到新的文字
+    arr.splice(index, 0, item);
+
+    return arr;
 }

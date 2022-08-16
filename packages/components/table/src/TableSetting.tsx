@@ -1,9 +1,11 @@
 import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport } from 'vue';
 import { Column, columns } from "./TableProps"
 import { IconMeriActionSetting } from "meri-icon"
-import { useElementBounding } from '@vueuse/core';
+import { useDropZone, useElementBounding } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
+import { round } from "lodash";
+import { arrMoveTo } from './utils';
 
 
 const TableSetting = defineComponent({
@@ -17,6 +19,39 @@ const TableSetting = defineComponent({
         // 当前弹窗显示
         const open = ref(false);
 
+        let {
+            columns
+        } = toRefs(props);
+
+        const clickVal = ref<Column>();
+        const moveVal = ref<Column>();
+        const endVal = ref<Column>();
+
+        const dragstart = (item: Column, e: Event): void => {
+            clickVal.value = item;
+            // e.preventDefault();
+        }
+        const dragenter = (item: Column, e: Event): void => {
+            moveVal.value = item;
+            e.preventDefault();
+        }
+        const dragend = (item: Column, e: any): void => {
+
+            // 当前鼠标的位置以及每个对象的高
+            const { layerY = 0, srcElement: { offsetHeight = 0 } } = e;
+            // 获取目标的索引
+            const targetIndex = round(layerY / offsetHeight);
+            // 处理对应的移动
+            arrMoveTo(item,targetIndex,columns.value);
+
+            e.preventDefault();
+            // 重新计算表头
+            if (reInitTableHeader) {
+                reInitTableHeader(columns.value)
+            }
+        }
+
+
         // 计算弹窗的定位信息
         const refIcon = ref<HTMLDivElement>()
         const { right, bottom } = useElementBounding(refIcon)
@@ -27,7 +62,7 @@ const TableSetting = defineComponent({
             }
         })
 
-        const reInitTableHeader = inject<(col: Column) => void>('reInitTableHeader')
+        const reInitTableHeader = inject<(items: Column[]) => void>('reInitTableHeader')
 
         /**
          * 点击图标切换
@@ -45,17 +80,16 @@ const TableSetting = defineComponent({
             if (item.onlyShow) return;
 
             item.show = state === CheckboxState.checked;
+
             // 重置表头
             if (reInitTableHeader) {
-                reInitTableHeader(item);
+                reInitTableHeader(columns.value);
             }
         }
 
-        let {
-            columns
-        } = toRefs(props);
-
         return () => {
+
+
 
             return (
                 // 单元格
@@ -65,7 +99,7 @@ const TableSetting = defineComponent({
                         open.value ? (<Teleport to="body">
                             <div style={position.value} class="m-table-setting-view">
                                 {
-                                    columns.value.map((col: Column) => (<div class="column-item">
+                                    columns.value.map((col: Column, index) => (<div key={col.dataIndex} onDragstart={(e) => dragstart(col, e)} onDragenter={(e) => dragenter(col, e)} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable="true" class="column-item">
                                         <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.onlyShow || col.show ? CheckboxState.checked : CheckboxState.uncheck}></CheckBox>
                                         <span class="column-item-title">{col.title}</span>
                                     </div>))
