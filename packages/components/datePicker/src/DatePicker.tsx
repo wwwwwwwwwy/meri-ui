@@ -5,6 +5,8 @@ import {defineComponent, h, PropType, computed, ref} from 'vue';
 import {DatePickerProps, typeList} from "./DatePickerProps";
 import {IconMeriActionLock} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
+import YearTypePanel from "./component/YearTypePanel";
+import MonthTypePanel from "./component/MonthTypePanel";
 
 const DatePicker = defineComponent({
     name: "DatePicker",
@@ -12,7 +14,9 @@ const DatePicker = defineComponent({
     emits: ['change', 'update:modelValue'],
     components: {
         IconMeriActionLock,
-        DateTypePanel
+        DateTypePanel,
+        YearTypePanel,
+        MonthTypePanel
     },
     setup(props, {slots, attrs, emit}) {
         // 输入框中的选中值
@@ -50,7 +54,13 @@ const DatePicker = defineComponent({
                     ]}
                 >
                     {resultUI}
-                    <DateTypePanel
+                    {/*<DateTypePanel*/}
+                    {/*    onChange={handleChange}*/}
+                    {/*/>*/}
+                    {/*<YearTypePanel*/}
+                    {/*    onChange={handleChange}*/}
+                    {/*/>*/}
+                    <MonthTypePanel
                         onChange={handleChange}
                     />
                 </div>

@@ -85,7 +85,7 @@
   }
 
   td {
-    .date-node {
+    .date-node, .year-node {
       cursor: pointer;
       display: inline-block;
       height: 32px;
@@ -113,6 +113,15 @@
       &.current {
         color: #fff;
         background: var(--blue-400);
+      }
+    }
+
+    .year-node {
+      width: 80px;
+      border-radius: 8px;
+
+      &__dot {
+        left: 36px;
       }
     }
   }
