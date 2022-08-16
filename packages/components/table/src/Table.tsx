@@ -1,11 +1,11 @@
-import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive, VNode } from 'vue';
+import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive, VNode, Teleport, CSSProperties } from 'vue';
 import tableProps, { Column, Fixed, Row, SortOrder } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
 import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
-import { useElementSize, useScroll, useVirtualList } from '@vueuse/core';
+import { useElementBounding, useElementSize, useScroll, useVirtualList } from '@vueuse/core';
 import TableHeaderColumn from './TableHeaderColumn';
 import TableRowCell from './TableRowCell';
 import { RecycleScroller } from 'vue-virtual-scroller'
@@ -47,7 +47,7 @@ const Table = defineComponent({
         // 虚拟表格
         const refVirtualScroll = ref<HTMLDivElement>();
         // 当前表格的尺寸
-        const tableSize = useElementSize(refTable)
+        const tableSize = useElementBounding(refTable)
         // 获取公用的变量
         const cssVars = GetStyleVarsBySize(props.size);
         const lienHeight = computed(() => {
@@ -66,6 +66,18 @@ const Table = defineComponent({
         const dataSourceMap = ref<Map<string, Row>>(new Map());
         // 当前的表格数据
         const tableDataSource = ref<Row[]>([]);
+        // 当前表格中已经被选中的对象
+        const checkeds = computed(() => {
+
+            const total = [];
+            for (const [id, row] of dataSourceMap.value.entries()) {
+
+                if (row.checked === CheckboxState.checked) {
+                    total.push(row)
+                }
+            }
+            return total;
+        })
         // 监听传入的表头信息进行格式划分
         watch(
             [columns, tableSize.width, colunmMinWidth, checkbox, lienHeight],
@@ -77,7 +89,7 @@ const Table = defineComponent({
                 );
 
                 // 计算单个单元格的宽度
-                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth,checkbox ? 48 : 0);
+                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth, checkbox ? 48 : 0);
                 // 计算所有列的宽度
                 setColsWidth(result.lastLevelColumns, avg, colunmMinWidth);
                 // 计算所有固定列的定位
@@ -92,9 +104,8 @@ const Table = defineComponent({
         );
 
         // 监听外部传入的表格数据对数据类型进行处理
-        watch(dataSource, (dataSource) => {
-            console.log("getGroupRows");
-            tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value));
+        watch([dataSource,lienHeight], ([dataSource,lienHeight]) => {
+            tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value,lienHeight));
         }, { immediate: true, deep: true })
 
         // 重新计算表头
@@ -132,9 +143,9 @@ const Table = defineComponent({
         })
 
         // 表头复选框改变
-        const headerCheckChange = (e: CheckboxState) => {
+        const headerCheckChange = (checkState: CheckboxState) => {
             // 计算新的状态
-            const state = getChangeCheckState(headerCheckState.value);
+            const state = checkState || getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
             DeepChildren((item: Row) => {
                 item.checked = state;
@@ -218,11 +229,36 @@ const Table = defineComponent({
             }
         }
 
+        // 复现的弹窗
+        const tooltips = () => {
+
+            const click = () => {
+                headerCheckChange(CheckboxState.uncheck);
+            }
+
+            const style: CSSProperties = {
+                top: `${tableSize.top.value}px`,
+                left: `${tableSize.left.value}px`,
+                width: `${tableSize.width.value}px`
+            }
+
+            return (<Teleport to="body" key={checkeds.value.length}>
+                <div style={style} class="m-table-tooltips">
+                    <span>
+                        {slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}
+                    </span>
+                    <span class="m-table-tooltips—cancel" onClick={click}>取消选择</span>
+                </div>
+            </Teleport>)
+        }
+
 
         return () => {
 
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
+                    {/* 复现的弹窗 */}
+                    {(checkeds.value.length && slots.tooltip) ? tooltips() : null}
                     {/* 表头 */}
                     <div class={['m-table-header', (headerContainerWidth.value > headerWidth.value) ? "hiddenXScrollBar" : null]}>
                         {/* 表头窗口 */}
@@ -242,9 +278,11 @@ const Table = defineComponent({
                         <div class='m-table-viewport m-table-body-viewport' >
                             {
                                 <div class="m-table-viewport-container" key={sortKey.value}>
-                                    <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} item-size={lienHeight.value + 1} key-field="id">
+                                    <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
                                         {
-                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}></TableRow>
+                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}>
+                                                {slots}
+                                            </TableRow>
                                         }
                                     </RecycleScroller>
                                 </div>

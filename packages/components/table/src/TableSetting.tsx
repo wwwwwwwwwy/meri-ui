@@ -98,8 +98,6 @@ const TableSetting = defineComponent({
 
         return () => {
 
-
-
             return (
                 // 单元格
                 <div class="m-table-viewport-container-setting" ref={refIcon}>

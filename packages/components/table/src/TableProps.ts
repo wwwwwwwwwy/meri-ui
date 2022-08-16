@@ -151,8 +151,14 @@ export type Row = {
     children?: Row[],
     // 当前行信息
     // obj: any,
+    // 外部传入的行高（当前行的，子集会自动计算）
+    height?: number,
+    // 给虚拟表格计算的高度
+    size?: number,
     // 是否已经被选中
     checked?: CheckboxState,
+    // 当前行是否展开
+    open?: boolean,
     // 父级对象
     parent?: Row,
     // 当前行的层级（树形菜单需要使用）

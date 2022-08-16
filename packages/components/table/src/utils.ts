@@ -393,30 +393,43 @@ export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
  * 对表格的数据进行格式化(会修改原始数据)
  * @param rows 行集合
  */
-export const getGroupRows = (rows: Row[], dataSourceMap: Map<string, Row>) => {
+export const getGroupRows = (rows: Row[], dataSourceMap: Map<string, Row>, lienHeight: number, borderWidth = 1) => {
     // 清空原有内容
     dataSourceMap.clear();
 
     const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
 
-        for (const row of rows) {
+        const total = [];
+
+        for (const item of rows) {
+            const row = { ...item };
             // 给当前行附加对应得行
             row.level = level;
             // 给当前行附加对应得父级
             row.parent = parent;
-            // 
+            // 给每行高以固定的值
+            row.height = row.height || (lienHeight + borderWidth);
+            // 给当前行添加高度
+            row.size = row.height;
+
+            total.push(row);
             // 保存每行的数据
             dataSourceMap.set(row.id, row);
 
             if (Array.isArray(row.children) && row.children.length) {
                 // 如果当前行存在子行继续进行递归
-                deep(row.children, {
+                row.children = deep(row.children, {
                     level: level + 1,
                     parent: row,
                 })
             }
+
+            // // 给父级添加高度
+            if (parent && parent.open && parent.size) {
+                parent.size += row.size;
+            }
         }
-        return rows;
+        return total;
     }
 
     return deep(rows, { level: 0 });
