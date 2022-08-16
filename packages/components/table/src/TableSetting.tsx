@@ -6,6 +6,7 @@ import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { round } from "lodash";
 import { arrMoveTo } from './utils';
+import dots from "../../../static/img/dots.png"
 
 
 const TableSetting = defineComponent({
@@ -18,6 +19,9 @@ const TableSetting = defineComponent({
     setup(props, { slots, attrs, emit }) {
         // 当前弹窗显示
         const open = ref(false);
+
+        // 当前列表
+        const list = ref<HTMLDivElement>();
 
         let {
             columns
@@ -40,9 +44,14 @@ const TableSetting = defineComponent({
             // 当前鼠标的位置以及每个对象的高
             const { layerY = 0, srcElement: { offsetHeight = 0 } } = e;
             // 获取目标的索引
-            const targetIndex = round(layerY / offsetHeight);
+            const targetIndex = round((layerY + list.value!.scrollTop) / offsetHeight);
+            // 获取原有的位置
+            const oldIndex = columns.value.indexOf(item);
+            // 
+            if (oldIndex === targetIndex) return;
+
             // 处理对应的移动
-            arrMoveTo(item,targetIndex,columns.value);
+            arrMoveTo(item, targetIndex, columns.value);
 
             e.preventDefault();
             // 重新计算表头
@@ -97,9 +106,10 @@ const TableSetting = defineComponent({
                     <IconMeriActionSetting onClick={onClick}></IconMeriActionSetting>
                     {
                         open.value ? (<Teleport to="body">
-                            <div style={position.value} class="m-table-setting-view">
+                            <div style={position.value} ref={list} class="m-table-setting-view">
                                 {
                                     columns.value.map((col: Column, index) => (<div key={col.dataIndex} onDragstart={(e) => dragstart(col, e)} onDragenter={(e) => dragenter(col, e)} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable="true" class="column-item">
+                                        <img draggable="false" class="column-item-img" src={dots} />
                                         <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.onlyShow || col.show ? CheckboxState.checked : CheckboxState.uncheck}></CheckBox>
                                         <span class="column-item-title">{col.title}</span>
                                     </div>))

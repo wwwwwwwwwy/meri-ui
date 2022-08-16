@@ -77,7 +77,7 @@ const Table = defineComponent({
                 );
 
                 // 计算单个单元格的宽度
-                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth);
+                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth,checkbox ? 48 : 0);
                 // 计算所有列的宽度
                 setColsWidth(result.lastLevelColumns, avg, colunmMinWidth);
                 // 计算所有固定列的定位
@@ -109,7 +109,7 @@ const Table = defineComponent({
                 dataColumnMap
             );
             // 计算单个单元格的宽度
-            const avg = computedAvgWidth(result.lastLevelColumns, tableSize.width.value);
+            const avg = computedAvgWidth(result.lastLevelColumns, tableSize.width.value, checkbox.value ? 48 : 0);
             // 计算所有列的宽度
             setColsWidth(result.lastLevelColumns, avg, colunmMinWidth.value);
             // 计算所有固定列的定位

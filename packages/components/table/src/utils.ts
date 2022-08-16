@@ -311,9 +311,9 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
  * @param columns 参与计算最小平分宽度的单元格
  * @param tableWidth 表格的宽度
  */
-export const computedAvgWidth = (columns: Column[], tableWidth: number) => {
+export const computedAvgWidth = (columns: Column[], tableWidth: number, ignoreWidth = 0) => {
     // 计算单个单元格的宽度
-    let usedWidth = 0;
+    let usedWidth = ignoreWidth;
     let usedFlex = 0;
     for (const col of columns) {
         // 如果该列进行展示则进行计算
