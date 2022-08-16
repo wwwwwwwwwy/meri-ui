@@ -1,7 +1,7 @@
 ---
 index: 0
 text: 横幅 Banner
-componentIndex: 4
+componentIndex: 2
 sidebarDepth: 2
 
 ---

@@ -9,16 +9,19 @@ import { defineComponent, h, ref, computed, onMounted, nextTick } from 'vue';
 import { ModalType } from "./ModalProps"
 import { templateRef, useEventListener } from '@vueuse/core';
 import InfoIcon from "./icon/InfoIcon";
-
+import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete } from 'meri-icon'
 import ModalProps from "./ModalProps"
 import CloseIcon from './icon/CloseIcon';
+import ErrorIcon from './icon/ErrorIcon';
+import MButton from '../../button/index'
 const iconRenderMap = {
     info: () => <InfoIcon />,
-    error: () => <InfoIcon />,
+    error: () => <ErrorIcon />,
 }
 const Modal = defineComponent({
     name: "Modal",
     props: ModalProps,
+    components: { MButton },
     emits: ['close',],
     setup(props, { slots, emit }) {
         const body = document.body
@@ -31,25 +34,24 @@ const Modal = defineComponent({
             footerHeight = 70
         }
         const limitHeight = window.innerHeight - footerHeight - 210;
-        const minHeight = window.innerHeight - footerHeight - 60
+        const minHeight = window.innerHeight - footerHeight - 60;
+       
         onMounted(() => {
-
             nextTick(() => {
-                if(content?.value?.clientHeight){
+                if (content?.value?.clientHeight) {
                     if (content.value.clientHeight >= limitHeight) {
                         isShadow.value = true
                     }
                 }
-                
+
             })
 
         })
-        const closeModal = () => {
-            console.log('woshifule')
-            emit('close');
-
-        }
+       
         return () => {
+            const closeModal = () => {
+                show.value = false
+            }
             // Modal 整体样式
             const classNames = ['m-modal'];
             if (props.visible === true) {
@@ -57,7 +59,6 @@ const Modal = defineComponent({
                 show.value = true
             }
             if (props.visible === false) {
-                console.log('jjjjbbbbb')
                 classNames.push('m-modal-opc')
                 setTimeout(() => {
                     show.value = false
@@ -71,13 +72,12 @@ const Modal = defineComponent({
                 full: 'full'
             }
 
-
             const modalType = () => {
-                console.log(props.type, show.value)
-                if (typeObj[props.type] == 'info' && show.value) {
+                console.log('rush')
+                if ((typeObj[props.type] == 'info' || typeObj[props.type] == 'error') && show.value) {
                     return <aside class='m-modal-main-type'>
                         <section class='m-modal-info-svg'>
-                            {iconRenderMap['info']()}
+                            {props.type == 'info' ? <IconMeriComponentDialogWarning size={24} /> : <IconMeriComponentDialogDelete size={24} />}
                         </section>
                         <div class="m-modal-title"><div class="m-title-text">{props.title}</div></div>
                         <div class='m-modal-content'>
@@ -85,9 +85,17 @@ const Modal = defineComponent({
                                 {props.content}
                             </section>
                         </div>
-                        <footer>
-                            {slots.footer?.()}
-                        </footer>
+                        {/* <footer class='footer'>
+                           {slots.footer?.()} 
+                        </footer> */}
+                       { slots.footer ? <footer class='footer'>
+                           {slots.footer()} 
+                        </footer>:
+                        <div class='footer'>
+                            <m-button  onClick={closeModal}>取消</m-button>
+                            <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} style="margin-left:20px">确定</m-button>
+                        </div>}
+                       
                     </aside>
                 } else if ((typeObj[props.type] == 'default') && show.value) {
 
@@ -121,8 +129,10 @@ const Modal = defineComponent({
             }
             return (
                 <div class={classNames}>
-                    {show.value?<div class='m-modal-bg'></div>:null}
-                    {modalType()}
+                    <div class={{ 'm-image-modal-status': show.value }}>{show.value?'ee':'33'}</div>
+                    <div onClick={closeModal}>eeeerrrr</div>
+                    {/* {show.value ? <div class='m-modal-bg' ></div> : null}
+                    {modalType()} */}
                 </div>
             )
         }

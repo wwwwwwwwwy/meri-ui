@@ -1,12 +1,20 @@
 <template>
   <div>
     <m-modal type='info' :visible='show' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'>
-		  <template #footer>
-        <m-button type="default" @click='closeModal'>close</m-button>
-        <m-button type="primary">primary</m-button>
+      <template #footer>
+        <m-button @click="closeModal">取消</m-button>
+        <m-button type="primary" @click="closeModal" style="margin-left:20px">确dd定</m-button>
       </template>
+
     </m-modal>
-     <m-button type="primary" @click="openModal">打开弹窗</m-button>
+
+    <m-modal type='error' :visible='shows' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'>
+    </m-modal>
+    <div style="display:flex;">
+      <m-button type="primary" @click="openModal">打开info弹窗</m-button>
+      <m-button type="primary" @click="openModals" style="margin-left:20px">打开error弹窗</m-button>
+    </div>
+
   </div>
 </template>
 <script lang="ts">
@@ -17,18 +25,26 @@ export default defineComponent({
 	components: { MButton },
 	setup() {
 		const show = ref(false)
+		const shows = ref(false)
 		const closeModal = () => {
-			console.log('nimama')
 			show.value = false
 		}
 		const close = () => {
 			show.value = false
 		}
 		const openModal = () => {
-			console.log('dddddd')
 			show.value = true
 		}
-		return { show, closeModal, close, openModal }
+		const closeModals = () => {
+			shows.value = false
+		}
+		const closes = () => {
+			shows.value = false
+		}
+		const openModals = () => {
+			shows.value = true
+		}
+		return { show, shows, closeModal, close, openModal, closeModals, closes, openModals }
 	}
 })
 </script>

@@ -6,11 +6,9 @@
 -->
 <template>
 	<div class="content">
-		<m-scorllbar>
-			<div class="text"></div>
-			<div class="text1"></div>
-			<div class="text2"></div>
-		</m-scorllbar>
+		<m-modal>
+		
+		</m-modal>
 	</div>
 </template>
 
