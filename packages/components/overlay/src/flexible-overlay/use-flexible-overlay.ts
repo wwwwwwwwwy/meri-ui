@@ -92,9 +92,9 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		props.showArrow && middleware.push(arrow({ element: arrowEl }))
 		// 判断是否溢出
 		const isDetectOverflow = ref<boolean>(false)
-		let placementDefault: Placement = props.placement
-		isDetectOverflow.value = detectOverflow(hostEl, placementDefault)?.isDetectOverflow
-		placementDefault = detectOverflow(hostEl, placementDefault)?.placement
+		let placementOverflow: Placement = props.placement // 元素溢出屏幕时的定位
+		isDetectOverflow.value = detectOverflow(hostEl, placementOverflow)?.isDetectOverflow
+		placementOverflow = detectOverflow(hostEl, placementOverflow)?.placement
 		const shiftOffset: any = props.shiftOffset as number
 		const pushShift = shiftOffset != false && !isDetectOverflow.value
 		pushShift && middleware.push(shift())
@@ -102,7 +102,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		// 该函数返回和 坐标以将浮动元素放置在给定参考元素旁边。
 		const { x, y, placement, middlewareData } = (await computePosition(hostEl, overlayEl, {
 			strategy: 'fixed',
-			placement: placementDefault,
+			placement: isDetectOverflow.value ? placementOverflow : props.placement,
 			middleware
 		})) as any
 		let applyX = x
