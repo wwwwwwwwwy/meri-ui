@@ -5,7 +5,6 @@
 	<div style="width: 250px" class="m-ellipsis" v-ellipsis="{ theme: 'dark' }">
 		{{ text }}
 	</div>
-	<m-button @click="add">增加字数</m-button>
 </template>
 
 <script lang="ts">
