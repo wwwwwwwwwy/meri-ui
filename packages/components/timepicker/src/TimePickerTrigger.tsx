@@ -2,7 +2,7 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-12 19:18:52
+ * @LastEditTime: 2022-08-17 10:27:40
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue, ref, Teleport, Transition, watch, computed, onMounted } from 'vue';
@@ -194,7 +194,7 @@ const TimePickerTrigger = defineComponent({
                                 </div>
 
                             </div>
-                       ) : null}}
+                       ) : null}
                     </Transition>
                 </Teleport>
             )
