@@ -5,13 +5,10 @@
 
     font-size: 14px;
     box-sizing: border-box;
+
     .m-fileUpload-base-content {
         background-color: #fff;
-        border: 1px solid #c3c7cb;
-        border-radius: 4px;
         cursor: pointer;
-        height: 32px;
-        padding: 0 10px;
         position: relative;
         transition: all .36s;
         width: fit-content;
@@ -51,6 +48,7 @@
         color: #1B2129;
         cursor: pointer;
         position: relative;
+        margin-bottom: 10px;
         .m-fileUpload-input {
             cursor: pointer;
             height: 100%;
@@ -60,13 +58,15 @@
             top: 0;
             width: 100%;
         }
+
         .m-drop-desc {
             display: flex;
             flex-direction: row;
             justify-content: center;
-
+             align-items: center;
             .m-drop-up-icon {
                 margin-right: 10px;
+                height:20px;
             }
         }
 
@@ -79,83 +79,130 @@
             text-overflow: ellipsis;
         }
     }
-    .m-fileUpload-drop-limit{
+
+    .m-fileUpload-drop-limit {
         background: #F1F4F6;
-        .m-drop-text{
+
+        .m-drop-text {
             color: #C4C9CF;
         }
-        .m-drop-max{
-            color: #C4C9CF; 
+
+        .m-drop-max {
+            color: #C4C9CF;
         }
     }
-    .m-fileUpload-hover:hover {
-        border: 1px solid var(--blue-600);
-        background: var(--blue-50);
-        color: var(--blue-600);
-    }
+
+    // .m-fileUpload-hover:hover {
+    //     border: 1px solid var(--blue-600);
+    //     background: var(--blue-50);
+    //     color: var(--blue-600);
+    // }
     .m-fileUpload-base-hover:hover {
         border: 1px dashed var(--blue-600);
         background: var(--blue-50);
-      
+
+    }
+    .drop-enter{
+        border: 1px dashed var(--blue-600);
+        background: var(--blue-50);
     }
 
-    .m-fileUpload-hover:hover .m-label {
-        color: var(--blue-600)
-    }
+    // .m-fileUpload-hover:hover .m-label {
+    //     color: var(--blue-600)
+    // }
 
-    .m-fileUpload-hover:hover .m-number {
-        color: var(--blue-600);
+    // .m-fileUpload-hover:hover .m-number {
+    //     color: var(--blue-600);
+    // }
+    .display-row{
+        flex-grow: row; 
+        margin-top: 10px;
+       .m-file-list{
+           margin-right: 10px;
+       }
     }
-
+    .display-column{
+        flex-direction: column;
+        .m-file-list{
+            margin-top: 10px;
+        }
+    }
     .m-file-content {
         display: flex;
-        flex-direction: column;
-        margin-top: 20px;
+        // flex-direction: column;
+     
         cursor: pointer;
 
         .m-common-file-box {
             position: relative;
-            width: 360px;
-             height:48px ;
+            width: 400px;
+            height: 48px;
             background: #FFFFFF;
             border: 1px solid #E1E5EB;
             border-radius: 8px;
-            padding: 12px 20px;
+            padding: 0px 16px;
             display: flex;
             direction: wrap;
             margin-bottom: 10px;
+            align-items: center;
+           justify-content: space-between;
+           .m-file-type-icon {
+            height: 29px;
+            width: 20px;
+            display: flex;
+            align-items: center;
+        }
+            .right-icon {
+                display: flex;
+                align-items: center;
+               padding-top: 4px;
+                .m-close-file {
 
-            .m-file-type-icon {
-                height: 24px;
-                width: 20px;
+                }
+                .m-repeat-icon {
+                    margin-right: 14px;
+                }
+
+                .m-icon-split {
+                    margin-right: 14px;
+                    width: 0px;
+                    height: 12px;
+                    border: 1px solid #E1E5EB;
+                }
+
             }
 
-            .m-close-file {
-                position: absolute;
-                right: 20px;
-                top: 17px;
-            }
+            // .m-file-type-icon {
+            //     height: 24px;
+            //     width: 20px;
+            // }
 
-            .m-repeat-icon {
-                position: absolute;
-                right: 60px;
-                top: 17px;
-            }
+            // .m-close-file {
+            //     position: absolute;
+            //     right: 20px;
+            //     top: 17px;
+            // }
 
-            .m-icon-split {
-                position: absolute;
-                right: 45px;
-                top: 18px;
-                width: 0px;
-                height: 12px;
-                border: 1px solid #E1E5EB;
-            }
+            // .m-repeat-icon {
+            //     position: absolute;
+            //     right: 60px;
+            //     top: 17px;
+            // }
+
+            // .m-icon-split {
+            //     position: absolute;
+            //     right: 45px;
+            //     top: 18px;
+            //     width: 0px;
+            //     height: 12px;
+            //     border: 1px solid #E1E5EB;
+            // }
 
             .m-file-text {
                 color: #1B2129;
                 line-height: 28px;
                 padding-left: 15px;
-                max-width: 240px;
+             
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
