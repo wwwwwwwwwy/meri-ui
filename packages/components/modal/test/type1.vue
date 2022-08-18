@@ -14,7 +14,6 @@
           </div>
         </div>
       </template>
-
     </m-modal>
 	 <m-modal type='error' v-model:visible='showError'  :title="'默认的警告弹窗'" :content='"底部样式可以自定义，标题可以没有，只有内容"'
       @close='close'>
@@ -41,6 +40,7 @@ export default defineComponent({
 			showError.value=true
 		}
 		const closeModal = () => {
+			console.log('nimama')
 			show.value = false
 		}
 		const closeModals = () => {
@@ -49,6 +49,7 @@ export default defineComponent({
 		}
 		const close = () => {}
 		const openModal = () => {
+			console.log('dddddd')
 			show.value = true
 		}
 		const openModals = () => {

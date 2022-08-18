@@ -151,10 +151,8 @@ const Modal = defineComponent({
             }
             return (
                 <div class={classNames}>
-                    <div class={{ 'm-image-modal-status': show.value }}>{show.value?'ee':'33'}</div>
-                    <div onClick={closeModal}>eeeerrrr</div>
-                    {/* {show.value ? <div class='m-modal-bg' ></div> : null}
-                    {modalType()} */}
+                    {show.value?<div class='m-modal-bg'></div>:null}
+                    {modalType()}
                 </div>
             )
         }
