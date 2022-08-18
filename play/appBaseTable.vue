@@ -72,13 +72,13 @@ export default defineComponent({
 				fixed: index === 0 ? 'left' : index === 7 ? 'right' : 'center',
 				resizable: index === 0 || index === 1,
 				title: `标题${index}:`,
-				width: 100,
+				// width: 100,
 				children: _.range(2).map(i => ({
 					dataIndex: (num++).toString(),
 					fixed: index === 0 ? 'left' : index === 7 ? 'right' : 'center',
 					resizable: index === 0 || index === 1,
 					title: `标题${index}-${i}:`,
-					width: 100
+					// width: 100
 				}))
 			}))
 		)

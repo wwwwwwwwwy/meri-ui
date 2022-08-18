@@ -2,7 +2,7 @@ import { defineComponent, h, ref, toRefs, computed, reactive, CSSProperties, inj
 import { row, checkbox, fixed, RowCheckChange, columns, Row, Column } from "./TableProps"
 import TableRowCell from "./TableRowCell"
 import CheckBox from "../../checkbox/index";
-import { DeepChildren, DeepParent, GetStyleOfRect, initFixedValue } from './utils';
+import { DeepChildren, DeepParent, GetStyleOfRect } from './utils';
 import { IconMeriComponentArrowRight, IconMeriComponentArrowDown } from "meri-icon";
 
 

@@ -87,7 +87,6 @@ const Table = defineComponent({
                     columns,
                     dataColumnMap
                 );
-
                 // 计算单个单元格的宽度
                 const avg = computedAvgWidth(result.lastLevelColumns, tableWidth, checkbox ? 48 : 0);
                 // 计算所有列的宽度

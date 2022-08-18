@@ -60,116 +60,6 @@ export const GetStyleOfRect = (rect: Column) => {
 }
 
 /**
- * 将树形表头扁平处理
- * @param columns 树形表头
- */
-export const ColumnsTree2List = (columns: Column[]) => {
-    // 获取最低级的列信息
-    const cols: Column[] = [];
-
-    // 递归获取信息
-    function deep(item: Column) {
-
-        cols.push(item);
-
-        if (Array.isArray(item.children) && item.children.length) {
-            item.children.forEach(deep);
-        }
-    };
-
-    columns.forEach(deep);
-
-    return cols;
-}
-
-/**
- * 递归获取最末级的树形表头
- * @param columns 树形表头
- * @returns 
- */
-export const GetLastLevelColumns = (columns: Column[]) => {
-    // 获取最低级的列信息
-    const cols: Column[] = [];
-
-    // 递归获取最末级节点
-    function deep(item: Column) {
-
-        if (Array.isArray(item.children) && item.children.length) {
-            item.children.forEach(deep);
-        } else {
-            cols.push(item);
-        }
-    };
-
-    columns.forEach(deep);
-
-    return cols;
-}
-
-/**
- * 将每行数据转换成为符合表格的行数据
- * @param columns 当前表头
- * @param data 当前数据
- * @param checkeds 已经选中的列
- */
-export const DataSrouceItem2Row = (columns: Column[], data: any, checkeds: string[] = []) => {
-
-    // 获取最低级的列信息
-    const cols = GetLastLevelColumns(columns);
-
-    /**
-     * 递归获取所有的行信息 
-     * @param cols 列信息
-     * @param data 单行信息
-     */
-    function deepRow(cols: Column[], data: any) {
-        // 创建单行的对象
-        let row: Row = {
-            // 当前行ID
-            id: "",
-            // 当前行的单元格
-            // cells: [],
-            // 当前的子行
-            children: [],
-            // 当前对象信息
-            // obj: null,
-            // 当前行是否已经被选中
-            checked: checkeds.includes(data.id) ? CheckboxState.checked : CheckboxState.uncheck
-        }
-
-        // 保存对应得行的ID
-        row.id = data.id;
-
-        // 循环表头的列获取每行的列信息
-        for (const item of cols) {
-
-            const key = Array.isArray(item.dataIndex) ? item.dataIndex.join(".") : item.dataIndex;
-
-            const cell = {
-                text: get(data, key),
-                // 绑定列中的信息
-                // ...item
-            }
-
-            // 保存当前行的列信息
-            // row.cells.push(cell);
-            // 保存当前行的对象信息
-            row.obj = data;
-            // 如果还有子行
-            if (Array.isArray(data.children)) {
-
-                row.children = data.children.map((item: any) => {
-                    return deepRow(cols, item);
-                })
-            }
-        }
-
-        return row;
-    }
-
-    return deepRow(cols, data);
-}
-/**
  * 通过Size 获取vars 变量
  * @param size 
  */
@@ -222,16 +112,6 @@ export const initFixedValue = (value?: Fixed) => {
     }
 }
 
-/**
- * 计算最末级的宽度（ width 已经存在的列不进行修改，修改剩余设置了 flex 值和宽度未设置的值）
- * @param columns 当前需要计算的最末级列
- * @param tableWidth 表格整体的宽度
- * @param colunmMinWidth 当前列的宽度
- * @returns 
- */
-const SetLastLevelColumnWidth = (columns: Column[], tableWidth: number, colunmMinWidth: number) => {
-    return columns;
-}
 
 /**
  * 对表头数据进行格式化
@@ -319,9 +199,11 @@ export const computedAvgWidth = (columns: Column[], tableWidth: number, ignoreWi
         // 如果该列进行展示则进行计算
         if (col.show) {
             if (col.weight) {
-                usedFlex += col.weight || 1;
+                usedFlex += col.weight;
             } else if (col.width) {
                 usedWidth += col.width;
+            } else {
+                usedFlex += 1;
             }
         }
     }
@@ -343,7 +225,11 @@ export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: numb
             // 先计算自身的宽度
             if (col.weight) {
                 // 给出默认的最小值
-                col.width = Math.max(minWidth, (col.weight || 1) * avgWidth);
+                col.width = Math.max(minWidth, (col.weight) * avgWidth);
+            } else if (col.width) {
+
+            } else {
+                col.width = Math.max(minWidth, 1 * avgWidth);
             }
             // 对父级得宽度进行累加
             DeepParent<Column>(col, (parent, item) => {
@@ -499,14 +385,14 @@ export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.unch
  * @param cb 对应得递归函数
  * @param isBefore 在递归前执行
  */
-export const DeepChildren = <T extends Children<T>>(cb: (item: T, parent?: T) => void, children?: T[], parent?: T, isBefore = true) => {
+export const DeepChildren = <T extends Children<T>>(cb: (item: T, parent?: T, index?: number) => void, children?: T[], parent?: T, isBefore = true) => {
 
     if (children && children.length) {
 
         for (const item of children) {
 
             if (isBefore) {
-                cb(item, parent)
+                cb(item, parent, children.indexOf(item))
             }
 
             if (item.children && item.children.length) {
@@ -514,7 +400,7 @@ export const DeepChildren = <T extends Children<T>>(cb: (item: T, parent?: T) =>
             }
 
             if (!isBefore) {
-                cb(item, parent)
+                cb(item, parent, children.indexOf(item))
             }
         }
     }
@@ -618,7 +504,7 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
  * @returns 需要被操作的数组
  */
 export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
-    debugger;
+
     // 获取原有的位置
     const oldIndex = arr.indexOf(item);
 
