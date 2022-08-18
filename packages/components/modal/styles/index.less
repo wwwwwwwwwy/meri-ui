@@ -2,6 +2,9 @@
 
 // 素有按钮的标签
 .m-modal {
+    * {
+        box-sizing: border-box;
+      }
     .m-modal-bg {
         position: fixed;
         z-index: 1000;
@@ -22,7 +25,7 @@
         width: 420px;
         background-color: #fff;
         box-shadow: 0 20px 30px rgb(31 35 41 / 15%);
-        // padding-bottom: 20px;
+        padding-top: 16px;
 
         .m-modal-info-svg {
             left: 32px;
@@ -34,20 +37,16 @@
             font-size: 16px;
             color: #1f2429;
             display: flex;
-            height: 56px;
             justify-content: space-between;
             padding-right: 28px;
             position: relative;
             width: 100%;
             padding-left: 72px;
             padding-top: 8px;
-            line-height: 56px;
-
             .m-modal-text {
                 color: #1f2429;
                 font-size: 16px;
                 font-weight: 600;
-
                 max-width: calc(100% - 80px);
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -62,17 +61,21 @@
         }
 
         .m-modal-content-main-text {
-            color: #646c73;
+            
+            color: #626C78;
             margin-top: 8px;
             line-height: 22px;
         }
 
-        footer {
+        .footer {
             font-size: 0;
             padding: 24px 32px 20px;
             text-align: right;
             width: 100%;
-
+            max-height: 70px;
+            .m-button{
+                padding: 0 24px ;
+            }
             button:first-child {
                 margin-right: 10px;
             }
@@ -91,10 +94,9 @@
         left: 50%;
 
         header {
-            height: 56px;
+            height: 60px;
             position: relative;
             border-bottom: 1px solid #EDF1F5;
-
             .m-modal-main-title {
                 font-weight: 700;
                 font-size: 16px;
@@ -114,6 +116,7 @@
         .m-modal-main-content {
             padding: 20px;
             overflow: auto;
+            max-height: calc(100vh - 250px);;
         }
 
         .m-main-handle {
@@ -138,7 +141,7 @@
     .m-modal-full {
         background: #FFFFFF;
         box-shadow: 0px 20px 30px rgba(31, 35, 41, 0.15);
-        border-radius: 8px;
+        // border-radius: 8px;
         width: 100vw;
         position: fixed;
         z-index: 5000;
@@ -190,5 +193,5 @@
 
 .m-modal-opc {
     opacity: 0;
-    transition: opacity .5s linear;
+    transition: opacity 0.3s linear;
 }

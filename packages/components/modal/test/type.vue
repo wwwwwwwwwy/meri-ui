@@ -1,6 +1,6 @@
 <template>
   <div>
-    <m-modal type='full' :visible='show' :title="'我是一个小弹窗'" @close='close'>
+    <m-modal type='full'  v-model:visible='show' :title="'我是一个小弹窗'" @close='close'>
    
 	  <template #content>
 		  <div style="height:99px">

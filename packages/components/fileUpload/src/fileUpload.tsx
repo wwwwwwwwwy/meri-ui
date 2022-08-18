@@ -62,20 +62,23 @@ const FileUpload = defineComponent({
     setup(props, { slots, emit }) {
         const imgList = reactive<imgItem[]>([]);
         const drag = templateRef<HTMLElement>('drag')
+        let dropState = true;
         let num = -1;
         const disableUpload = ref(true)
         const modalStatus = ref(true)
         const valueinput = ref(null)
         const itemSelect: any = reactive({ scale: 1, src: '', index: null });
-        const imageUploadProp: any = reactive({})
+        const imageUploadProp: any = reactive({});
+        const dropHover = ref(false)
         return () => {
             // 上传文件
-            const uploadImgApi = (file: any) => {
-
+            const uploadImgApi = (files: any) => {
+                const file = files
+                console.log(file, 'nifile')
                 if (file && file.length) {
-
                     const fileArray = [...file]
-                    for (let index = 0; index < fileArray.length; index++) {
+                    const max = file.length
+                    for (let index = 0; index < max; index++) {
                         if (maxLimit()) {
                             return
                         }
@@ -91,7 +94,6 @@ const FileUpload = defineComponent({
                     }
                     valueinput.value = null
                 }
-
             }
             //  上传文件接口处
             const uploadImgProcess = (formData: any, index: number) => {
@@ -121,6 +123,7 @@ const FileUpload = defineComponent({
                             }
                         })
                         urlList(imgList)
+                        dropState = true
                     }
                 }).catch(() => {
                     imgList.forEach((item, key) => {
@@ -131,6 +134,7 @@ const FileUpload = defineComponent({
                     })
                     maxLimit()
                     urlList(imgList)
+                    dropState = true
                 })
             }
             // 达到文件限制
@@ -195,86 +199,143 @@ const FileUpload = defineComponent({
                 uploadImgProcess(item.file, item.index)
             }
             // 拖拽
-            useEventListener(drag, 'dragente', (e:Event) => {
-                e.preventDefault();    
+            useEventListener(drag, 'dragenter', (e: Event) => {
+                e.preventDefault();
+                console.log('xixix')
+                dropHover.value = true
             })
-           
-            useEventListener(drag, 'dragover', (e:Event) => {
-                e.preventDefault();    
+
+            useEventListener(drag, 'dragover', (e: Event) => {
+                e.preventDefault();
+
             })
-          
-            useEventListener(drag, 'dragleave', (e:Event) => {
-                e.preventDefault();    
+
+            useEventListener(drag, 'dragleave', (e: Event) => {
+                e.preventDefault();
+                dropHover.value = false
             })
-            useEventListener(drag, 'drop', (e:any) => {
-                e.preventDefault(); 
-                if(e.dataTransfer.files){
+            useEventListener(drag, 'drop', (e: any) => {
+                e.preventDefault();
+
+                if (e.dataTransfer.files && dropState) {
+                    console.log(e.dataTransfer.files, 'memeda')
+                    // debugger
+                    dropState = false
                     uploadImgApi(e.dataTransfer.files)
-                }   
-                
+                }
+
             })
-            
+            // 下载
+            const downFile = (event: any, item: any) => {
+                console.log(item.src, 'nihaha')
+                fetch(item.src).then(res => {
+
+                    res.blob().then(blob => {
+                        let a = document.createElement('a')
+                        let url = window.URL.createObjectURL(blob)
+                        a.href = url
+                        a.download = item.name
+                        a.click()
+                        window.URL.revokeObjectURL(url)
+                    })
+                })
+
+            }
+            const { limit, type, disabled, keys, width, height, display, dropTitle, dropContent, dropHeight, dropWidth } = props
             // // banner 整体样式
             const classNames = ['m-fileUpload'];
+
+            const filelist = ['m-file-content']
+            if (display === 'row') {
+                filelist.push('display-row')
+            } else {
+                filelist.push('display-column')
+            }
             const contentBaseNames = ['m-fileUpload-base-content', disableUpload.value ? 'm-fileUpload-hover' : null]
-            const contentDropNames = ['m-fileUpload-drop-content', disableUpload.value ? 'm-fileUpload-base-hover' : 'm-fileUpload-drop-limit']
+            const contentDropNames = ['m-fileUpload-drop-content', disableUpload.value ? 'm-fileUpload-base-hover' : 'm-fileUpload-drop-limit', dropHover.value && 'drop-enter']
+            let textWidth = 260
+            if (width) {
+                textWidth = width - 110
+            }
+
             // 状态值切换
             const stateDom = (item: any) => {
                 if (item.status === 'error') {
                     return <div>
-                        <aside class={["m-file-error", 'm-common-file-box']}>
-                            <div class='m-file-type-icon'>{iconRenderMap(item.type)}</div>
-                            <div class='m-file-text'>{item.name}</div>
-                            <div class='m-icon-split'></div>
-                            <div class='m-repeat-icon' onClick={(event) => rushFile(event, item)}><IconMeriActionRefresh size={16} color='#1B2129' /></div>
-                            <div class='m-close-file' onClick={(event) => onClick(event, item)}><IconMeriComponentClose size={16} color='#1B2129' /></div>
+                        <aside class={["m-file-error", 'm-common-file-box']} style={{ width: width + 'px', height: height + 'px' }}>
+                            <div style='display:flex;flex:1;'>
+                                <div class='m-file-type-icon'>{iconRenderMap(item.type)}</div>
+                                <m-tips content={item.name} theme="darkTransparent">
+                                <div class='m-file-text' style={{ maxWidth: textWidth + 'px' }}>{item.name}</div>
+                                </m-tips>
+                            </div>
+                            <div class='right-icon'>
+                                <div class='m-repeat-icon' onClick={(event) => rushFile(event, item)}><IconMeriActionRefresh size={12} color='#1B2129' /></div>
+                                <div class='m-icon-split'></div>
+                                <div class='m-close-file' onClick={(event) => onClick(event, item)}><IconMeriComponentClose size={10} color='#1B2129' /></div>
+                            </div>
                         </aside>
                         <footer class='m-desc-error' >文件上传失败</footer>
                     </div>
                 }
                 if (item.status === 'sucess') {
-                    return <aside class={['m-common-file-box']}>
-                        <div class='m-file-type-icon'>{iconRenderMap(item.type)}</div>
-                        <div class='m-file-text'>{item.name}</div>
-                        <div class='m-icon-split'></div>
-                        <div class='m-repeat-icon'><a href={item.src} download={item.name}>
-                            <IconMeriActionDownload size={16} color='#1B2129' /></a></div>
-                        <div class='m-close-file' onClick={(event) => onClick(event, item)}><IconMeriComponentClose size={16} color='#1B2129' /></div>
+                    return <aside class={['m-common-file-box']} style={{ width: width + 'px', height: height + 'px' }}>
+                        <div style='display:flex;flex:1;'>
+                            <div class='m-file-type-icon'>{iconRenderMap(item.type)}</div>
+                            <m-tips content={item.name} theme="darkTransparent">
+                            <div class='m-file-text' style={{ maxWidth: textWidth + 'px' }}>{item.name}</div>
+                            </m-tips>
+                        </div>
+                        <div class='right-icon'>
+                            <div class='m-repeat-icon' onClick={(event) => downFile(event, item)}>
+                                <IconMeriActionDownload size={12} color='#1B2129' /></div>
+                            <div class='m-icon-split'></div>
+                            <div class='m-close-file' onClick={(event) => onClick(event, item)}><IconMeriComponentClose size={10} color='#1B2129' /></div>
+                        </div>
+
                     </aside>
                 }
                 if (item.status === 'process') {
-                    return <aside class={['m-common-file-box']}>
+                    return <aside class={['m-common-file-box']} style={{ width: width + 'px', height: height + 'px' }}>
                         <div class='m-file-type-icon'>{iconRenderMap(item.type)}</div>
-                        <div class='m-file-text'>{item.name}</div>
+                        <div class='m-file-text' style={{ maxWidth: textWidth + 'px' }}>{item.name}</div>
                         <div class='m-process-all'>
                             <div class='m-process-load' style={{ width: `${+item.width}%` }}></div>
                         </div>
-                        <div class='m-close-file' onClick={(event) => onClick(event, item)}><IconMeriComponentClose size={16} color='#1B2129' /></div>
+                        <div class='m-close-file' onClick={(event) => onClick(event, item)}><IconMeriComponentClose size={10} color='#1B2129' /></div>
                     </aside>
 
                 }
             }
+            const types = `class_button`
+
+            // 触发文件上传
+            const unloadOnClick = () => {
+                const button: any = document.querySelector(`.button_class_${keys}`);
+                button && button.click()
+            }
+
             if (props.multiple) {
                 imageUploadProp.multiple = 'multiple'
             }
             imageUploadProp.accept = props.accepts
-            const { limit } = props
-
             return (
                 <div class={classNames}>
-                    {props.type == 'base' ? <div class={contentBaseNames}>
-                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class="m-fileUpload-input" onChange={uploadChange} />
-                        <span class="m-label">点击上传</span> <span class="m-number">{imgList.length}/{limit}</span>
-                    </div> : <div class={contentDropNames}>
-                        <div class='m-drop-desc' ref='drag'>
-                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class="m-fileUpload-input" onChange={uploadChange} />
+                    {type !== 'drop' ? <div class={contentBaseNames}>
+                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class={['m-fileUpload-input', `button_class_${keys}`]} onChange={uploadChange} />
+                        {/* <span class="m-label">点击上传</span> <span class="m-number">{imgList.length}/{limit}</span> */}
+                        <m-button size={type} onClick={unloadOnClick} disabled={disabled || imgList.length == limit}>点击上传{imgList.length}/{limit}</m-button>
+
+                    </div> : <div class={contentDropNames} style={{ width: dropWidth + 'px', height: dropHeight + 'px' }}>
+                        <div class='m-drop-desc' ref='drag' >
+                            <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class="m-fileUpload-input" onChange={uploadChange} />
                             <div class='m-drop-up-icon'><DropIcon /></div>
-                            <div class='m-drop-text'>点击或将文件拖拽到此处上传({imgList.length}/{limit})</div>
+                            <div class='m-drop-text'>{dropTitle}({imgList.length}/{limit})</div>
                         </div>
-                        <div class={['m-drop-accept','m-drop-max']}>文件支持类型:{props.accepts}</div>
+                        <div class={['m-drop-accept', 'm-drop-max']}>{dropContent}</div>
                     </div>
                     }
-                    <aside class='m-file-content'>
+                    <aside class={filelist}>
                         {imgList.length ? imgList.map(item => <div class='m-file-list'>
                             {stateDom(item)}
                         </div>) : null}

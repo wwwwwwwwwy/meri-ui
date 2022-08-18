@@ -1,8 +1,9 @@
 <template>
   <div>
     <m-anchor :sections="sections" width="200px" ref="MAnchor"> </m-anchor>
-    <button @click="scrollTo('基础用法')">滚动到基础用法</button>
-    <button @click="scrollTo('固定位置')">滚动到固定位置</button>
+    <m-button @click="scrollTo('基础用法')" style="margin-right:20px">滚动到基础用法</m-button>
+    
+    <m-button @click="scrollTo('大小层级设置')">滚动到大小层级设置</m-button>
   </div>
 </template>
 
@@ -14,13 +15,15 @@ export default defineComponent({
     const state = reactive({
       sections: [
         {
-          label: "基础用法",
-          id: "基础用法",
-          children: [{ label: "显示背景" }, { label: "取消侧面的轨道" }],
-        },
-
-        { label: "固定位置" },
-        { label: "滚动到" },
+					label: '基础用法测试超出隐藏tip显示。。。。。',
+					id: '基础用法',
+				},
+				{ label: '大小层级设置' },
+				{ label: '悬浮主题设置' },
+				{ label: '显示背景' },
+				{ label: '取消侧面的轨道' },
+				{ label: '固定位置' },
+				{ label: '滚动到' }
       ],
     });
     const MAnchor = ref<any>();

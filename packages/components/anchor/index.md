@@ -7,34 +7,44 @@ sidebarDepth: 2
 # 锚点 Anchor
 永远照亮前方的灯塔。
 
-## 基础用法
+### 基础用法
 
 <demo src="./test/default.vue" langue="vue" >
 </demo>
 
-## 显示背景
+### 大小层级设置
+
+<demo src="./test/size.vue" langue="vue"  title="Demo演示" desc="可以通过size控制大小。默认为default">
+</demo>
+
+### 悬浮主题设置
+
+<demo src="./test/pop.vue" langue="vue" >
+</demo>
+
+### 显示背景
 
 <demo src="./test/Bg.vue" langue="vue" >
 </demo>
 
-## 取消侧面的轨道
+### 取消侧面的轨道
 
 <demo src="./test/norail.vue" langue="vue" >
 </demo>
 
-## 固定位置
+### 固定位置
 
 <demo src="./test/guding.vue" langue="vue" >
 </demo>
 
-## 滚动到
+### 滚动到
 
 <demo src="./test/gundongdao.vue" langue="vue" >
 </demo>
 
-## API
+### API
 
-### Anchor Props
+#### Anchor Props
 
 | **名称** | **类型** | **可选值**                                                   | **默认值**                    | **说明**     |
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
@@ -49,8 +59,9 @@ sidebarDepth: 2
 | zIndex | number | - | `100` | z-index |
 | width | string | - | `100%` | 元素宽度 |
 | size | string | - | `default` | 锚点大小 |
+| ellipsisTheme | string | - | '' | 文本溢出显示的tip主题 |
 
-### Anchor Methods
+#### Anchor Methods
 
 | 名称     | 类型                 | 说明                   |
 | -------- | -------------------- | ---------------------- |

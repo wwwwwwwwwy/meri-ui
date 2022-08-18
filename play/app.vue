@@ -1,49 +1,66 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-08-05 18:58:04
--->
 <template>
-	<div class="content">
-		<m-scorllbar>
-			<div class="text"></div>
-			<div class="text1"></div>
-			<div class="text2"></div>
-		</m-scorllbar>
-	</div>
+  <div style="margin:100px">
+    <m-fileUpload :limit='3' :multiple='true' host='http://120.53.206.130/api' action='https://gapmdev.persagy.com/api/uploads/fms'
+       @changList='changList' @change="change" type='small' ></m-fileUpload>
+  </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, reactive, ref, watch } from 'vue'
 
+<script lang="ts">
+import { log } from 'console'
+import { defineComponent, ref } from 'vue'
 export default defineComponent({
-	setup() {}
+	setup() {
+		const show = ref(false)
+		const closeModal = () => {
+			console.log('nimama')
+			show.value = false
+		}
+		const close = () => {
+			show.value = false
+		}
+		const openModal = () => {
+			console.log('dddddd')
+			show.value = true
+		}
+		return { show, closeModal, close, openModal }
+	}
 })
 </script>
-
-<style lang="less">
+<style>
 html,
 body,
-#app,
-.content {
-  margin: 0;
+#app {
 	height: 100%;
 	width: 100%;
+	margin: 0;
 }
-.content {
-	display: flex;
-	.text {
-		height: 100px;
-		background-color: aqua;
-	}
-  .text1 {
-    height: 1600px;
-		background-color: #111;
-  }
-  .text2 {
-    height: 100px;
-		background-color: bisque;
-  }
+* {
+	box-sizing: border-box;
+}
+.aaa {
+	width: 200px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+}
+/* .ssssss {
+  height: 100%;
+  width: 100%;
+  display: flex;
+} */
+.left {
+	flex: 1;
+	overflow: auto;
+	margin-right: 20px;
+}
+.left > div {
+	height: 200px;
+}
+.left > div:nth-of-type(even) {
+	background-color: bisque;
+}
+.right {
+	flex: 0 0 230px;
 }
 </style>

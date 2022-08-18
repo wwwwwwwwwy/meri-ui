@@ -1,5 +1,5 @@
 import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition, onMounted, nextTick, Ref } from 'vue';
-import { templateRef, onClickOutside, useElementBounding, useElementSize } from '@vueuse/core'
+import { templateRef, onClickOutside, useMouseInElement, useElementSize } from '@vueuse/core'
 import { IconMeriActionSearch, IconMeriComponentCancel } from "meri-icon";
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
@@ -36,8 +36,15 @@ const Search = defineComponent({
     const ellipsisStyles = reactive({ background: '#fff' })
     // 展开选项
     const openPopup = ref(false)
+    // 失焦状态下，显示清空icon
+    const { isOutside } = useMouseInElement(containerRef)
+
     // 显示清空icon
-    const hasClear = computed(() => !!modelValue.value?.length && props.clearable)
+    const hasClear = computed(() => {
+      const hasValue = !!modelValue.value?.length && props.clearable
+      const hasFocus = containerClassNames.value.has('focus')
+      return hasValue && (hasFocus || !isOutside.value)
+    })
     if (!props.border) containerClassNames.value.add('m-search-no-border')
     if (props.disabled) containerClassNames.value.add('disabled')
 
@@ -165,6 +172,7 @@ const Search = defineComponent({
     const clearInp = () => {
       modelValue.value = ''
       getSuggestions()
+      inputRef.value.focus()
       if (props.type === SearchType.REAL) {
         emit('change', modelValue.value)
       }

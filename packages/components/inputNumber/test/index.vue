@@ -13,7 +13,7 @@
 export default {
   data() {
     return {
-      dataVal: 0,
+      dataVal: 10,
     };
   },
   methods:{

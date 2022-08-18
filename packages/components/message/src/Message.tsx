@@ -37,39 +37,27 @@ const Message = defineComponent({
     emits: ['click', 'buttonClick'],
     setup(props, { slots, attrs, emit }) {
 
-        
+
         const lisRef = ref<HTMLElement>([])
         const classNames = ['m-message'];
 
         const varsStlye = {
             class: classNames
         }
-        watch(() => props.messageList, (value)=>{
-            nextTick( () => {
-                // console.log(lisRef.value[0]? );
-                if(!props.messageList.length) {
-                    return 
-                }
-                if(props.messageList[0].height) {
-                    return 
-                }
-                console.log(state.arr, lisRef.value[0]?.offsetHeight)
-                //如果state.arr无值，第一次创建，页面还未出现message
-                if(!state.arr.length){
+        watch(() => state.arr, (value) => {
+            nextTick(() => {
+                console.log('进入监听', state.arr.length, state.arr[0], value, value[0], lisRef.value[0]?.offsetHeight)
+                // debugger
+                if (!value.length || value[0] !== 0) {
+                    return
+                } else {
                     state.arr[0] = lisRef.value[0]?.offsetHeight
-                } 
-                //当state.arr长度小于messageList，说明有新增的message
-                else if(state.arr.length < props.messageList.length){
-                    state.arr.unshift(lisRef.value[0]?.offsetHeight)
-                } 
-                //当state.arr长度小于messageList，说明有message消失
-                else if(state.arr.length > props.messageList.length){
-                    state.arr.pop()
+                    console.log(state.arr, '成功更改')
                 }
             })
-            
-        }, {immediate: true,deep:true})
-        
+
+        }, { immediate: true, deep: true })
+
         return () => {
             // console.log(state.arr)
             return (
@@ -79,78 +67,78 @@ const Message = defineComponent({
                             props.messageList.map((item, index: any) => {
                                 let CurrenIcon = components[item.customIcon];
                                 return (
-                                    (!state.arr[index] || state.arr[index] <= 46) ? 
+                                    (!state.arr[index] || state.arr[index] <= 48) ?
                                         //单行文本
-                                        <li ref={el => {lisRef.value[index] = el}} style={{ opacity: 1 - (index * 0.2)}} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
+                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
                                             <span>
                                                 {
-                                                    item.type == 'success' ? <IconMeriComponentMessageSuccess size={16}/> : ''
+                                                    item.type == 'success' ? <IconMeriComponentMessageSuccess size={32} /> : ''
                                                     // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                     // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                                 }
                                                 {
-                                                    item.type == 'info' ? <IconMeriComponentMessageInfo size={16}/> : ''
+                                                    item.type == 'info' ? <IconMeriComponentMessageInfo size={32} /> : ''
                                                 }
                                                 {
-                                                    item.type == 'error' ? <IconMeriComponentMessageError size={16}/> : ''
+                                                    item.type == 'error' ? <IconMeriComponentMessageError size={32} /> : ''
                                                 }
                                                 {
-                                                    item.type == 'default' ? <IconMeriComponentMessageInfo size={16}/> : ''
+                                                    item.type == 'default' ? <IconMeriComponentMessageInfo size={32} /> : ''
                                                 }
                                                 {
-                                                    item.type == 'customIcon' ? 
-                                                        <CurrenIcon size={16}/>
-                                                     : ''
+                                                    item.type == 'customIcon' ?
+                                                        <CurrenIcon size={32} />
+                                                        : ''
                                                 }
                                                 <p class='content'>{item.title}</p>
                                             </span>
                                             {
-                                                !item.customIcon ? <span>
-                                                {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button>: ''}
-                                                {item.showClose ? <IconMeriComponentClose  size={14} color='#FFFFFF' onClick={closeMessage.bind(this,index)} /> : ''}
-                                            </span> : ''
+                                                !item.customIcon ? <span class="closeIcon">
+                                                    {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''}
+                                                    {item.showClose ? <IconMeriComponentClose size={18} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''}
+                                                </span> : ''
                                             }
                                             {/* {
                                                 (state.height > 41 && item.button) ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''
                                             } */}
-                                        </li> 
+                                        </li>
                                         :
 
                                         //多行文本
-                                        <li style={{ opacity: 1 - (index * 0.2)}} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
+                                        <li style={{ opacity: 1 - (index * 0.2) }} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
                                             <div>
                                                 <span>
-                                                   {
-                                                        item.type == 'success' ? <IconMeriComponentMessageSuccess size={16}/> : ''
+                                                    {
+                                                        item.type == 'success' ? <IconMeriComponentMessageSuccess size={24} /> : ''
                                                         // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                         // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                                     }
                                                     {
-                                                         item.type == 'info' ? <IconMeriComponentMessageInfo size={16}/> : ''
+                                                        item.type == 'info' ? <IconMeriComponentMessageInfo size={24} /> : ''
                                                     }
                                                     {
-                                                        item.type == 'error' ? <IconMeriComponentMessageError size={16}/> : ''
+                                                        item.type == 'error' ? <IconMeriComponentMessageError size={24} /> : ''
                                                     }
                                                     {
-                                                        item.type == 'default' ? <IconMeriComponentMessageInfo size={16}/> : ''
+                                                        item.type == 'default' ? <IconMeriComponentMessageInfo size={24} /> : ''
                                                     }
                                                     {
-                                                        item.type == 'customIcon' ? <CurrenIcon size={16}/> : ''
-                                                    } 
+                                                        item.type == 'customIcon' ? <CurrenIcon size={24} /> : ''
+                                                    }
                                                     <p class='content'>{item.title}</p>
                                                 </span>
                                                 {
-                                                    !item.customIcon ? 
-                                                    <span>
-                                                        {
-                                                            item.showClose ? <IconMeriComponentClose  size={12} color='#FFFFFF' onClick={closeMessage.bind(this,index)} /> : ''
-                                                        }
-                                                    </span> : ''
+                                                    !item.customIcon ?
+                                                        <span>
+                                                            {
+                                                                item.showClose ? <IconMeriComponentClose size={24} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''
+                                                            }
+                                                        </span> : ''
                                                 }
                                             </div>
                                             <div>
                                                 {
-                                                    item.button ? <m-button class="right_flex" type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button>: ''
+                                                    item.button ? <m-button class="right_flex" type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''
                                                 }
                                             </div>
                                         </li>
@@ -168,11 +156,19 @@ const Message = defineComponent({
 
 
 
-const closeMessage = (index:any)=>{
-    if(state.messageList.length){
-        console.log(state.arr, state.messageList)
-        state.messageList.splice(index, 1)
-        state.arr.splice(index, 1)
+const closeMessage = (index: any, id: string) => {
+    if (state.messageList.length) {
+        console.log(index, id, state.messageList)
+        if (id) {
+            let idx = state.messageList.findIndex(item => item.id == id)
+            if (idx == -1) return;
+            state.messageList.splice(idx, 1)
+            state.arr.splice(idx, 1)
+        } else {
+            console.log(state.arr, state.messageList)
+            state.messageList.splice(index, 1)
+            state.arr.splice(index, 1)
+        }
     }
     // 判断当前示例是否存在
     if (!instance.value) {
@@ -191,7 +187,14 @@ const closeMessage = (index:any)=>{
     }
 }
 
-
+//创建uuid，删除时根据uuid判断是哪条数据
+const create_uuid = function guid() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0,
+            v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+    });
+}
 // 消息显示时长
 const timer = ref<number>(2000);
 
@@ -201,12 +204,14 @@ const instance = ref<VNode>();
 // 处理数据
 function handleData(type: string, obj: Object): void {
     // 数据添加
-    if(state.messageList.length>=5)return;
-    state.messageList.unshift({ type, ...obj});
+    if (state.messageList.length >= 5) return;
+    let id = create_uuid()
+    state.arr.unshift(0)
+    state.messageList.unshift({ type, ...obj, id });
     // 数据删除
     setTimeout(() => {
         if (state.messageList.length > 0) {
-            state.messageList.pop();
+            closeMessage(0, id)
         }
     }, obj.duration || timer.value);
 
@@ -235,23 +240,23 @@ interface MessageImplements {
 class MessageClass implements MessageImplements {
     // 普通提示
     success(obj: object): void {
-        handleData('success', {...obj});
+        handleData('success', { ...obj });
     }
     // 错误提示
     error(obj: object): void {
-        handleData('error', {...obj});
+        handleData('error', { ...obj });
     }
 
     Info(obj: object): void {
-        handleData('info', {...obj});
+        handleData('info', { ...obj });
     }
 
     Default(obj: object): void {
-        handleData('default', {...obj});
+        handleData('default', { ...obj });
     }
 
     customIcon(obj: object): void {
-        handleData('customIcon', {...obj});
+        handleData('customIcon', { ...obj });
     }
 }
 
