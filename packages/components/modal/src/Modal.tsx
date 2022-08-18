@@ -111,7 +111,7 @@ const Modal = defineComponent({
                         { slots.footer ? <footer>
                            {slots.footer()} 
                         </footer>:
-                        <div class='footer'>
+                        <div class='m-modal-footer'>
                             <m-button  onClick={closeModal}>取消</m-button>
                             <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} style="margin-left:20px">确定</m-button>
                         </div>}
@@ -128,7 +128,7 @@ const Modal = defineComponent({
                         </div>
                         {slots.footer ? <footer class={['m-main-handle', isShadow.value ? 'm-main-handle-shadow' : null]} style='height:70px'>
                             {slots.footer?.()}
-                        </footer> :  <div class='footer'>
+                        </footer> :  <div class='m-modal-footer'>
                             <m-button  onClick={closeModal}>取消</m-button>
                             <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} style="margin-left:20px">确定</m-button>
                         </div>}
