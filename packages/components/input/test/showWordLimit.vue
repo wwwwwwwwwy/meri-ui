@@ -4,15 +4,19 @@
  </section>
  <ol>
    <li>
+     短文本：超过限制字数允许输入
      <m-input @keyup.enter="hh"  :clearable="true" v-model="value" :maxlength="{length:10,errorText:'文字超出了'}" show-word-limit> </m-input>
    </li>
    <li>
+     短文本：超过限制字数不允许输入
      <m-input  :clearable="true" v-model="value1" :maxlength="10" show-word-limit> </m-input>
    </li>
    <li>
+     短文本：超过限制字数允许输入，且不显示字数限制
      <m-input  :clearable="true" v-model="value1" :maxlength="10" > </m-input>
    </li>
    <li>
+     <div>长文本：超过限制字数不允许输入</div>
      <m-input
                :type="'textarea'"
                placeholder="请输ss入"
@@ -23,6 +27,7 @@
      </m-input>
    </li>
    <li>
+     <div>长文本：超过限制字数允许输入</div>
      <m-input
                :type="'textarea'"
                placeholder="请输ss入"
