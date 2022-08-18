@@ -58,7 +58,7 @@
     }
 
     // 整在被拖动的边线
-    &-resize {
+    .resize {
         border-right: 1px solid var(--blue-500);
     }
 
@@ -143,6 +143,7 @@
 
                 // 列 （列中可包含列分组）
                 &-column {
+                    position: relative;
                     display: flex;
                     flex-flow: row nowrap;
                     justify-content: flex-start;
@@ -228,6 +229,9 @@
                         }
                     }
 
+                    &.m-table-resize {
+                        .resize()
+                    }
 
                 }
             }
@@ -353,6 +357,10 @@
 
                 &:last-child {
                     border-right: none;
+                }
+
+                &.m-table-resize {
+                    .resize()
                 }
 
                 &-arrow {

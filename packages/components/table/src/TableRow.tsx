@@ -2,7 +2,7 @@ import { defineComponent, h, ref, toRefs, computed, reactive, CSSProperties, inj
 import { row, checkbox, fixed, RowCheckChange, columns, Row, Column } from "./TableProps"
 import TableRowCell from "./TableRowCell"
 import CheckBox from "../../checkbox/index";
-import { DeepChildren, GetStyleOfRect, initFixedValue } from './utils';
+import { DeepChildren, DeepParent, GetStyleOfRect, initFixedValue } from './utils';
 import { IconMeriComponentArrowRight, IconMeriComponentArrowDown } from "meri-icon";
 
 
@@ -17,18 +17,24 @@ const TableRow = defineComponent({
     },
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
-
+        console.log(slots);
         let {
             row,
             columns,
         } = toRefs(props);
+        // 树形列需要的样式
+        const style: CSSProperties = {};
+        if (row.value.level) {
+            style.paddingLeft = `${(row.value.level || 0) * 12 + 16}px`;
+        }
 
-
-
-        // 角标变化
+        // 展开收起变化
         const arrowChange = () => {
+
             row.value.open = !row.value.open;
-            debugger;
+
+            const oldSize = row.value.size!;
+            // 通过子级控制当前行的高度
             DeepChildren((item, parent) => {
 
                 item.size = item.height;
@@ -42,12 +48,62 @@ const TableRow = defineComponent({
                 }
 
             }, row.value.children, row.value, false);
-        }
 
+            // 计算出变化的差距
+            const changeLen = row.value.size! - oldSize;
+            // 修改父级对应得高度
+            DeepParent(row.value, (parent, item) => {
+
+                if (parent && parent.size) {
+                    // 减去之前的高度
+                    parent.size += changeLen;
+                }
+            });
+        }
+        // 展开手机图标
         const arrow = () => {
             return (
                 <div class="m-table-rows-group-row-column-arrow" onClick={arrowChange}>{row.value.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div>
             )
+        }
+
+        // 基础表格的复现框
+        const baseCheckBox = () => {
+            return props.checkbox ? (<div class="m-table-rows-group-row-check">
+                <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox>
+            </div>) : null
+        }
+
+        // 正常行信息
+        const renderRow = () => {
+            return columns.value.map((column: Column, index) => column.show ? <div class={[
+                "m-table-rows-group-row-column",
+                `m-table-rows-group-row-column-${column.fixed}`,
+                (column.scrollLeft ? "m-table-scroll-left" : null),
+                (column.scrollRight ? "m-table-scroll-right" : null),
+                column?.onReSize ? "m-table-resize" : null
+            ]
+            } style={!index ? Object.assign(GetStyleOfRect(column), style) : GetStyleOfRect(column)}>
+                {
+                    // 树形展开收起
+                    !index && row.value.children?.length ? arrow() : null
+                }
+                {
+                    !index && row.value.checkbox ? <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox> : null
+                }
+                {
+                    // 每个列信息的渲染
+                    slots[column.dataIndex] ? slots[column.dataIndex]!(row.value) : <span class="m-table-rows-group-row-column-cell">{row.value[column.dataIndex]}</span>
+                }
+            </div> : null)
+        }
+        // 自定义Slot 行信息
+        // const renderSlotRow = (row: Row) => {
+        //     debugger;
+        //     return row.slot && slots.row ? (<span>123</span>) : null;
+        // }
+        const renderSlotRow = (row: Row) => {
+            return slots.row ? slots.row({ row }) : null;
         }
 
         return () => {
@@ -56,34 +112,20 @@ const TableRow = defineComponent({
                 // 行分组
                 <div class="m-table-rows-group">
                     {/* 单行信息 */}
-                    <div class={["m-table-rows-group-row"]} >
-                        {/* 复选信息 */}
+                    <div class="m-table-rows-group-row" >
                         {
-                            props.checkbox ? (<div class="m-table-rows-group-row-check">
-                                <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox>
-                            </div>) : null
-                        }
-                        {/* 行中列信息 */}
-                        {
-                            columns.value.map((column: Column, index) => column.show ? <div class={[
-                                "m-table-rows-group-row-column",
-                                `m-table-rows-group-row-column-${column.fixed}`,
-                                (column.scrollLeft ? "m-table-scroll-left" : null),
-                                (column.scrollRight ? "m-table-scroll-right" : null),
-                                column?.onReSize ? "m-table-resize" : null
+                            row.value.slot ? renderSlotRow(row.value) : [
+                                // 复选信息
+                                baseCheckBox(),
+                                // 列信息
+                                renderRow()
                             ]
-                            } style={GetStyleOfRect(column)}>
-                                {
-                                    !index && row.value.children?.length ? arrow() : null
-                                }
-                                {
-                                    slots[column.dataIndex] ? slots[column.dataIndex]!(row.value) : <span class="m-table-rows-group-row-column-cell">{row.value[column.dataIndex]}</span>
-                                }
-                            </div> : null)
                         }
                     </div>
                     {
-                        Array.isArray(row.value.children) && row.value.open ? row.value.children.map((row: Row) => <TableRow key={row.id} {...props} row={row}></TableRow>) : null
+                        Array.isArray(row.value.children) && row.value.open ? row.value.children.map((row: Row) => <TableRow key={row.id} {...props} row={row}>
+                            {{ row: slots.row }}
+                        </TableRow>) : null
                     }
                 </div>
             )

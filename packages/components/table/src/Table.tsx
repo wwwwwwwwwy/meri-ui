@@ -104,8 +104,8 @@ const Table = defineComponent({
         );
 
         // 监听外部传入的表格数据对数据类型进行处理
-        watch([dataSource,lienHeight], ([dataSource,lienHeight]) => {
-            tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value,lienHeight));
+        watch([dataSource, lienHeight], ([dataSource, lienHeight]) => {
+            tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value, lienHeight));
         }, { immediate: true, deep: true })
 
         // 重新计算表头
@@ -172,19 +172,36 @@ const Table = defineComponent({
             } else {
                 // 默认排序恢复当前的排序
                 if (state === SortOrder.default) {
-                    tableDataSource.value = Array.from(dataSource.value);
+                    tableDataSource.value = Array.from(getGroupRows(dataSource.value, dataSourceMap.value, lienHeight.value));
                 } else {
-                    // 进行排序
-                    tableDataSource.value = tableDataSource.value.sort((a, b) => {
-                        if (state === SortOrder.ascend) {
-                            return a[col.dataIndex] - b[col.dataIndex];
-                        } else {
-                            return b[col.dataIndex] - a[col.dataIndex];
+
+                    const deepSort = (rows: Row[]) => {
+                        return rows.sort((a, b) => {
+                            if (state === SortOrder.ascend) {
+                                return a[col.dataIndex] - b[col.dataIndex];
+                            } else {
+                                return b[col.dataIndex] - a[col.dataIndex];
+                            }
+                        });
+                    }
+
+                    const deepMap = (rows: Row[]) => {
+
+                        for (const row of rows) {
+                            if (row.children) {
+                                row.children = deepMap(row.children);
+                            }
                         }
-                    });
+
+                        return deepSort(rows)
+                    }
+
+                    // 进行排序
+                    tableDataSource.value = deepMap(tableDataSource.value)
                 }
             }
 
+            // 强制更新对应得虚拟列表
             sortKey.value = col?.dataIndex + state;
 
             // 修改当前的排序状态
@@ -196,7 +213,6 @@ const Table = defineComponent({
                     column.sortOrder = SortOrder.default;
                 }
             })
-            console.log(refVirtualScroll);
         }
 
 
@@ -257,6 +273,7 @@ const Table = defineComponent({
 
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
+                    {slots.row && slots.row({ row: 123 })}
                     {/* 复现的弹窗 */}
                     {(checkeds.value.length && slots.tooltip) ? tooltips() : null}
                     {/* 表头 */}
@@ -281,7 +298,7 @@ const Table = defineComponent({
                                     <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
                                         {
                                             (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}>
-                                                {slots}
+                                                {{ row:slots.row }}
                                             </TableRow>
                                         }
                                     </RecycleScroller>

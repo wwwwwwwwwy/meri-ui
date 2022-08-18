@@ -157,8 +157,12 @@ export type Row = {
     size?: number,
     // 是否已经被选中
     checked?: CheckboxState,
+    // 行内复选框
+    checkbox?: boolean,
     // 当前行是否展开
     open?: boolean,
+    // 自定义行信息
+    slot?: boolean,
     // 父级对象
     parent?: Row,
     // 当前行的层级（树形菜单需要使用）

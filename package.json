@@ -33,7 +33,7 @@
         "build:docs": "vitepress build",
         "serve": "vitepress serve",
         "dev": "pnpm -C play dev",
-        "build": "gulp -f build/index.ts",
+        "build": "./node_modules/.bin/gulp -f build/index.ts",
         "push": "cd ./dist && npm publish",
         "make": "gulp -f build/make.ts"
     },
