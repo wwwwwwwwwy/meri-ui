@@ -15,10 +15,6 @@ const TableHeader = defineComponent({
         columns,
         // 是否允许设置
         setting,
-        // 是否允许勾选
-        checkbox,
-        // 当前的勾选状态
-        checkboxStateValue,
         // 排序的回调
         tableSortChange,
         // 表格拖拽的回调
@@ -28,7 +24,7 @@ const TableHeader = defineComponent({
         // 当前行使第几行
         index
     },
-    emits: ['CheckChange'],
+    emits: [],
     setup(props, { slots, attrs, emit }) {
 
         return () => {
@@ -36,21 +32,14 @@ const TableHeader = defineComponent({
 
             return (
 
-                <div class='m-table-viewport-container-group'>
+                <div class='m-table-header-row'>
                     {
-                        props.checkbox ? (<div class="m-table-viewport-container-check">
-                            <CheckBox onClick={e => emit('CheckChange', e)} modelValue={props.checkboxStateValue}></CheckBox>
-                        </div>) : null
-                    }
-                    <div class='m-table-viewport-container-group-rows'>
-                        {
-                            props.columns.map(column => column.show ? <TableHeaderColumn key={column.dataIndex + column.title} tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn> : null)
-                        }
-                    </div>
-                    {
-                        props.setting ? (<TableSetting columns={props.columns}></TableSetting>) : null
+                        props.columns.map(column => column.show ? <TableHeaderColumn key={column.dataIndex + column.title} tableDragChange={props.tableDragChange} tableSortChange={props.tableSortChange} column={column}></TableHeaderColumn> : null)
                     }
                 </div>
+                // {
+                //     props.setting ? (<TableSetting columns={props.columns}></TableSetting>) : null
+                // }
             )
         }
     }

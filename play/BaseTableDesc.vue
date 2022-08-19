@@ -6,7 +6,9 @@
 -->
 <template>
 	<h2>order</h2>
-	<m-table :columns="list" :dataSource="data"></m-table>
+	<div>
+		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"></m-table>
+	</div>
 </template>
 
 
@@ -20,28 +22,18 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(8).map(index => {
+			_.range(40).map(index => {
 				return {
 					id: `id-${index}`,
-					'0': `内容0-${index}`,
-					'1': `内容1-${index}`,
-					'2': `内容2-${index}`,
-					'3': `内容3-${index}`,
-					'4': `内容4-${index}`,
-					'5': `内容5-${index}`,
-					'6': `内容6-${index}`,
-					'7': `内容7-${index}`,
-					'8': `内容8-${index}`,
-					'9': `内容9-${index}`,
-					'11': `内容11-${index}`,
-					'12': `内容12-${index}`,
-					'13': `内容13-${index}`,
-					'14': `内容14-${index}`,
-					'15': `内容15-${index}`,
-					'16': `内容16-${index}`,
-					'17': `内容17-${index}`,
-					'18': `内容18-${index}`,
-					'19': `内容19-${index}`
+					'0': index,
+					'1': 100-index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
 				}
 			})
 		)
@@ -49,9 +41,10 @@ export default defineComponent({
 		const list = ref(
 			_.range(8).map(index => ({
 				dataIndex: index.toString(),
-				title: `${['左', '中', '右'][index % 3]}-${index}:`,
-				weight: 1,
-				align: ['left', 'center', 'right'][index % 3]
+				title: `占位标题${index}`,
+				sorter: !index || index===1,
+				desc:"功能说明功能说明功能说明功能说明功能说明功能说明",
+				weight: 1
 			}))
 		)
 

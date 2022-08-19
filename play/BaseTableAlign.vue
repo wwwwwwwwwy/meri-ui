@@ -6,9 +6,7 @@
 -->
 <template>
 	<h2>order</h2>
-	<div>
-		<m-table :columns="list" :checkbox="true" :dataSource="data" :setting="true"></m-table>
-	</div>
+	<m-table :columns="list" :dataSource="data"></m-table>
 </template>
 
 
@@ -22,14 +20,14 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(400).map(index => {
+			_.range(8).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': `内容0-${index}`,
 					'1': `内容1-${index}`,
 					'2': `内容2-${index}`,
-					'3': index,
-					'4': 1000 - index,
+					'3': `内容3-${index}`,
+					'4': `内容4-${index}`,
 					'5': `内容5-${index}`,
 					'6': `内容6-${index}`,
 					'7': `内容7-${index}`,
@@ -51,20 +49,8 @@ export default defineComponent({
 		const list = ref(
 			_.range(8).map(index => ({
 				dataIndex: index.toString(),
-				onlyShow: index == 0,
-				title:
-					index == 0
-						? '固定宽100px'
-						: index === 1
-						? '超出隐藏超出隐藏超出隐藏超出隐藏超出隐藏超出隐藏超出隐藏'
-						: index === 3 || index === 4
-						? '排序'
-						: `标题${index}:`,
-				width: index == 0 ? 100 : index == 1 ? 100 : void 0,
-				ellipsis: index == 1,
+				title: `标题${index}`,
 				weight: 1,
-				desc: index == 2 ? '这个的图标的描述这个的图标的描述' : void 0,
-				sorter: index === 3 || index === 4
 			}))
 		)
 

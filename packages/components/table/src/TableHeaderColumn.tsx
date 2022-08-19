@@ -37,23 +37,21 @@ const TableHeaderColumn = defineComponent({
             return (
 
                 <div class={[
-                    "m-table-viewport-container-group-column",
-                    `m-table-viewport-container-group-column-${column.value?.fixed}`,
+                    "m-table-header-column",
+                    `m-table-header-column-${column.value?.fixed}`,
                     (column.value?.scrollLeft ? "m-table-scroll-left" : null),
                     (column.value?.scrollRight ? "m-table-scroll-right" : null),
                     column.value?.onReSize ? "m-table-resize" : null
                 ]} onClick={onClick} style={style}>
-
-                    {/* <div onClick={onClick} class={["m-table-viewport-container-group-column-cell"]}> */}
                     {/* 文字信息 */}
-                    <span class="m-table-viewport-container-group-column-cell-title">
+                    <span class="m-table-header-column-cell-title">
                         {/* 文字信息 */}
-                        <span class="m-table-viewport-container-group-column-cell-title-text" v-ellipsis>
+                        <span class="m-table-header-column-cell-title-text" v-ellipsis>
                             {props.column?.title}
                         </span>
                         {/* 图标描述 */}
                         {
-                            props.column?.desc ? <p class="m-table-viewport-container-group-column-cell-title-icon">
+                            props.column?.desc ? <p class="m-table-header-column-cell-title-icon">
                                 <Popover content={props.column.desc}>
                                     <IconMeriActionTips></IconMeriActionTips>
                                 </Popover>

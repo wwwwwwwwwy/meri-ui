@@ -92,6 +92,14 @@ export const setting = {
     default: false
 }
 
+/**
+ * 可以设置对应的列展示
+ */
+ export const columnLine = {
+    type: Boolean as PropType<boolean>,
+    default: false
+}
+
 export const index = {
     type: Number as PropType<number>,
     default: 0

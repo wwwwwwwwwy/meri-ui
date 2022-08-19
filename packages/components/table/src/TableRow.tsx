@@ -17,7 +17,7 @@ const TableRow = defineComponent({
     },
     emits: ['CheckChange'],
     setup(props, { slots, attrs, emit }) {
-        console.log(slots);
+
         let {
             row,
             columns,
@@ -25,7 +25,14 @@ const TableRow = defineComponent({
         // 树形列需要的样式
         const style: CSSProperties = {};
         if (row.value.level) {
-            style.paddingLeft = `${(row.value.level || 0) * 12 + 16}px`;
+
+            let width = (row.value.level || 0) * 24 + 16;
+
+            if(row.value.level && (!row.value.children || !row.value.children.length)){
+                width+=20;
+            }
+
+            style.paddingLeft = `${width}px`;
         }
 
         // 展开收起变化
@@ -69,13 +76,20 @@ const TableRow = defineComponent({
 
         // 基础表格的复现框
         const baseCheckBox = () => {
-            return props.checkbox ? (<div class="m-table-rows-group-row-check">
+
+            const style: CSSProperties = {}
+            if (props.fixed) {
+                style.left = 0;
+            }
+
+            return props.checkbox ? (<div class="m-table-rows-group-row-check" style={style}>
                 <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox>
             </div>) : null
         }
 
         // 正常行信息
         const renderRow = () => {
+
             return columns.value.map((column: Column, index) => column.show ? <div class={[
                 "m-table-rows-group-row-column",
                 `m-table-rows-group-row-column-${column.fixed}`,
@@ -89,7 +103,7 @@ const TableRow = defineComponent({
                     !index && row.value.children?.length ? arrow() : null
                 }
                 {
-                    !index && row.value.checkbox ? <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox> : null
+                    !index && row.value.checkbox ? <div class="m-table-rows-group-row-column-checkbox"><CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox></div> : null
                 }
                 {
                     // 每个列信息的渲染
@@ -98,10 +112,6 @@ const TableRow = defineComponent({
             </div> : null)
         }
         // 自定义Slot 行信息
-        // const renderSlotRow = (row: Row) => {
-        //     debugger;
-        //     return row.slot && slots.row ? (<span>123</span>) : null;
-        // }
         const renderSlotRow = (row: Row) => {
             return slots.row ? slots.row({ row }) : null;
         }
@@ -124,7 +134,7 @@ const TableRow = defineComponent({
                     </div>
                     {
                         Array.isArray(row.value.children) && row.value.open ? row.value.children.map((row: Row) => <TableRow key={row.id} {...props} row={row}>
-                            {{ row: slots.row }}
+                            {{ ...slots }}
                         </TableRow>) : null
                     }
                 </div>

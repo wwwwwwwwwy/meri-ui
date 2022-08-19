@@ -1,7 +1,7 @@
-import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport } from 'vue';
+import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport, withModifiers } from 'vue';
 import { Column, columns } from "./TableProps"
 import { IconMeriActionSetting } from "meri-icon"
-import { useDropZone, useElementBounding } from '@vueuse/core';
+import { onClickOutside, useDropZone, useElementBounding } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { round } from "lodash";
@@ -27,32 +27,47 @@ const TableSetting = defineComponent({
             columns
         } = toRefs(props);
 
-        const clickVal = ref<Column>();
-        const moveVal = ref<Column>();
-        const endVal = ref<Column>();
 
-        const dragstart = (item: Column, e: Event): void => {
-            clickVal.value = item;
-            // e.preventDefault();
+        /**
+         * 点击图标切换
+         */
+        const onClick = () => {
+            open.value = !open.value;
         }
-        const dragenter = (item: Column, e: Event): void => {
-            moveVal.value = item;
-            e.preventDefault();
-        }
+
+        /**
+         * 点击区域外取消弹窗
+         */
+        onClickOutside(list, (event: any) => {
+
+            if (event.path && !event.path.includes(refIcon.value)) {
+                open.value = false
+            }
+        })
+
+        /**
+         * 
+         * @param item 当前选中的对象
+         * @param e 拖拽事件
+         * @returns 
+         */
         const dragend = (item: Column, e: any): void => {
 
             // 当前鼠标的位置以及每个对象的高
-            const { layerY = 0, srcElement: { offsetHeight = 0 } } = e;
-            // 获取目标的索引
-            const targetIndex = round((layerY + list.value!.scrollTop) / offsetHeight);
+            let { layerY, srcElement } = e;
+            // 计算移动的个位数
+            const len = round(layerY / srcElement.offsetHeight);
             // 获取原有的位置
             const oldIndex = columns.value.indexOf(item);
-            // 
+            // 获取目标的索引
+            const targetIndex = oldIndex + len;
+
+            // 如果与之前位置相同不进行移位
             if (oldIndex === targetIndex) return;
 
             // 处理对应的移动
             arrMoveTo(item, targetIndex, columns.value);
-
+            // 阻止拖拽后回落
             e.preventDefault();
             // 重新计算表头
             if (reInitTableHeader) {
@@ -74,13 +89,6 @@ const TableSetting = defineComponent({
         const reInitTableHeader = inject<(items: Column[]) => void>('reInitTableHeader')
 
         /**
-         * 点击图标切换
-         */
-        const onClick = () => {
-            open.value = !open.value;
-        }
-
-        /**
          * 单个复现改变回调
          * @param item 当前列
          * @param state 被修改后台的装填
@@ -100,13 +108,13 @@ const TableSetting = defineComponent({
 
             return (
                 // 单元格
-                <div class="m-table-viewport-container-setting" ref={refIcon}>
+                <div class="m-table-header-setting" ref={refIcon}>
                     <IconMeriActionSetting onClick={onClick}></IconMeriActionSetting>
                     {
                         open.value ? (<Teleport to="body">
                             <div style={position.value} ref={list} class="m-table-setting-view">
                                 {
-                                    columns.value.map((col: Column, index) => (<div key={col.dataIndex} onDragstart={(e) => dragstart(col, e)} onDragenter={(e) => dragenter(col, e)} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable="true" class="column-item">
+                                    columns.value.map((col: Column, index) => (<div key={col.dataIndex} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable="true" class="column-item">
                                         <img draggable="false" class="column-item-img" src={dots} />
                                         <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.onlyShow || col.show ? CheckboxState.checked : CheckboxState.uncheck}></CheckBox>
                                         <span class="column-item-title">{col.title}</span>

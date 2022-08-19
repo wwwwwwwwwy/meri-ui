@@ -10,6 +10,7 @@ import TableHeaderColumn from './TableHeaderColumn';
 import TableRowCell from './TableRowCell';
 import { RecycleScroller } from 'vue-virtual-scroller'
 import CheckBox from "../../checkbox/index";
+import TableSetting from './TableSetting';
 
 // 当前高亮的行数
 export const lineNumberOn: InjectionKey<string> = Symbol()
@@ -42,6 +43,8 @@ const Table = defineComponent({
         const { width: headerContainerWidth } = useElementSize(refHeaderContainer);
         // 排序的Key
         const sortKey = ref("");
+        // 计算有左边的固定列 （因为单靠样式无法根据后面判断前面的样式）
+        const hasFixedLeft = ref(false);
 
         // 内容容器
         const refBody = ref<HTMLDivElement>();
@@ -50,7 +53,8 @@ const Table = defineComponent({
         // 当前表格的尺寸
         const tableSize = useElementBounding(refTable)
         // 获取公用的变量
-        const cssVars = GetStyleVarsBySize(props.size);
+        const cssVars = GetStyleVarsBySize(props);
+
         const lienHeight = computed(() => {
             return props.size === "small" ? 28 : 38;
         })
@@ -93,11 +97,18 @@ const Table = defineComponent({
                 // 计算所有列的宽度
                 setColsWidth(result.lastLevelColumns, avg, colunmMinWidth);
                 // 计算所有固定列的定位
-                setColsFixed(result.levelGroupColumns, checkbox ? lienHeight : 0);
+                setColsFixed(result.levelGroupColumns, checkbox ? 48 : 0);
 
                 lastLevelColumns.value = result.lastLevelColumns;
                 groupColumns.value = result.groupColumns;
                 levelGroupColumns.value = result.levelGroupColumns;
+
+                // 根据最后一级计算是否有左边的锁定列
+                if (result.lastLevelColumns.find(item => item.fixed === "left" && item.show)) {
+                    hasFixedLeft.value = true;
+                } else {
+                    hasFixedLeft.value = false;
+                }
 
             },
             { immediate: true, deep: true }
@@ -129,6 +140,13 @@ const Table = defineComponent({
             lastLevelColumns.value = result.lastLevelColumns;
             groupColumns.value = result.groupColumns;
             levelGroupColumns.value = result.levelGroupColumns;
+
+            // 根据最后一级计算是否有左边的锁定列
+            if (result.lastLevelColumns.find(item => item.fixed === "left" && item.show)) {
+                hasFixedLeft.value = true;
+            } else {
+                hasFixedLeft.value = false;
+            }
 
         }
 
@@ -253,7 +271,7 @@ const Table = defineComponent({
             }
 
             const style: CSSProperties = {
-                top: `${tableSize.top.value}px`,
+                top: `${tableSize.top.value - 4}px`,
                 left: `${tableSize.left.value}px`,
                 width: `${tableSize.width.value}px`
             }
@@ -268,29 +286,49 @@ const Table = defineComponent({
             </Teleport>)
         }
 
+        // 表格头部的复选框
+        const headerCheckbox = () => {
+
+            const style: CSSProperties = {}
+            if (hasFixedLeft.value) {
+                style.left = 0;
+            }
+
+            return props.checkbox ? (<div style={style} class="m-table-header-check">
+                <CheckBox onClick={headerCheckChange} modelValue={headerCheckState.value}></CheckBox>
+            </div>) : null
+        }
+
+        // 表头的设置列
+        const headerSetting = () => {
+            return props.setting ? (<TableSetting columns={lastLevelColumns.value}></TableSetting>) : null;
+        }
+
 
         return () => {
 
             return (
                 <div class='m-table' style={cssVars} ref={refTable}>
-                    {slots.row && slots.row({ row: 123 })}
                     {/* 复现的弹窗 */}
                     {(checkeds.value.length && slots.tooltip) ? tooltips() : null}
                     {/* 表头 */}
-                    <div class={['m-table-header', (headerContainerWidth.value > headerWidth.value) ? "hiddenXScrollBar" : null]}>
+                    <div class={['m-table-header']}>
                         {/* 表头窗口 */}
                         <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
-
-                            <div class="m-table-viewport-container-check">
-                                <CheckBox></CheckBox>
-                            </div>
+                            {
+                                // 表头的复选框
+                                headerCheckbox()
+                            }
                             {/* 整体宽度 */}
                             <div class="m-table-viewport-container" ref={refHeaderContainer}>
                                 {/* 循环切割的部分 levelGroupColumns */}
                                 {
-                                    levelGroupColumns.value.map((columns, index) => (<TableHeader tableSortChange={tableSortChange} index={index} onCheckChange={headerCheckChange} setting={setting.value} dragColumn={dragColumn.value} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
+                                    levelGroupColumns.value.map((columns, index) => (<TableHeader tableSortChange={tableSortChange} index={index} setting={setting.value} dragColumn={dragColumn.value} columns={columns}></TableHeader>))
                                 }
                             </div>
+                            {
+                                headerSetting()
+                            }
                         </div>
                     </div>
 
@@ -301,8 +339,8 @@ const Table = defineComponent({
                                 <div class="m-table-viewport-container" key={sortKey.value}>
                                     <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
                                         {
-                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}>
-                                                {{ row: slots.row }}
+                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item.item}>
+                                                {{ ...slots }}
                                             </TableRow>
                                         }
                                     </RecycleScroller>

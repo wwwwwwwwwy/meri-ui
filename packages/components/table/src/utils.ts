@@ -63,7 +63,13 @@ export const GetStyleOfRect = (rect: Column) => {
  * 通过Size 获取vars 变量
  * @param size 
  */
-export const GetStyleVarsBySize = (size: Size = Size.medium) => {
+export const GetStyleVarsBySize = ({
+    size = Size.medium,
+    columnLine = false
+}: {
+    size?: Size,
+    columnLine?: boolean
+}) => {
 
     const vars = {};
 
@@ -71,6 +77,10 @@ export const GetStyleVarsBySize = (size: Size = Size.medium) => {
         vars['--line-height'] = "38px";
     } else {
         vars['--line-height'] = "28px";
+    }
+
+    if(columnLine){
+        vars['--border-x'] = ".5px";
     }
 
     return vars;
@@ -515,6 +525,7 @@ export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
     arr.splice(oldIndex, 1);
     // 将对象插入到新的文字
     arr.splice(index, 0, item);
+
 
     return arr;
 }

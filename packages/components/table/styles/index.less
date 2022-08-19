@@ -1,15 +1,11 @@
 @import '../../../theme/tools.less';
 @import './virtual-scroller.less';
 
+@table: m-table;
 
-.bordered {
-    // border-top: var(--border-x) solid var(--gray-300);
-    // border-bottom: var(--border-x) solid var(--gray-300);
-    // border-left: var(--border-y) solid var(--gray-300);
-    border-right: var(--border-x) solid var(--gray-300);
-}
+@table-header: m-table-header;
 
-.m-table {
+.@{table} {
     position: relative;
     display: flex;
     flex-flow: column nowrap;
@@ -18,11 +14,15 @@
     justify-content: flex-start;
     align-items: stretch;
     box-sizing: border-box;
-    --border-x: .5px;
 
     // 表头和表格的公用边距
     .rect {
         padding: 0 16px;
+    }
+
+    // 控制边线
+    .bordered {
+        border-right: var(--border-x) solid var(--gray-300);
     }
 
     // 表头和表格的公用被拖动的边线
@@ -214,8 +214,8 @@
                                 right: 0;
                                 height: 20px;
                                 width: 8px;
-                                border-left: 1px solid red;
-                                border-right: 1px solid red;
+                                border-left: 1px solid var(--gray-100);
+                                border-right: 1px solid var(--gray-100);
                                 cursor: pointer;
 
                                 &::after {
@@ -268,20 +268,167 @@
     }
 
     // 表头
-    .m-table-header {
+    .@{table-header} {
         flex-grow: 0;
         flex-shrink: 0;
         width: 100%;
 
+        // 列分组
+        &-row {
+            display: flex;
+            position: relative;
+            flex-flow: row nowrap;
+            justify-content: flex-start;
+            height: 100%;
+            min-height: var(--line-height);
+            border-bottom: 1px solid var(--gray-300);
+            background: var(--gray-100);
+        }
+
+        // 列 （列中可包含列分组）
+        &-column {
+            position: relative;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: flex-start;
+            align-items: center;
+            background: var(--gray-100);
+            height: var(--line-height);
+            .rect();
+            .bordered();
+
+            &.m-table-resize {
+                .resize();
+
+                .m-table-header-column-cell-title-drag {
+                    margin-right: -1px;
+                    border-right: 1px solid var(--blue-500);
+                }
+            }
+
+            &-left,
+            &-right {
+                position: sticky;
+                z-index: 1;
+            }
+
+            // 列中格
+            &-cell {
+                min-height: var(--line-height);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: var(--line-height);
+                .bordered();
+
+                &.hover :hover {
+                    background: var(--gray-200);
+                }
+
+                &.hover :visited {
+                    background: var(--red-300);
+                }
+
+                // 暂时设定
+                min-width: 98px;
+
+                // 格中的文字
+                &-title {
+                    display: flex;
+                    color: var(--gray-600);
+                    font-size: var(--font-sm);
+                    justify-content: flex-start;
+                    align-items: center;
+                    position: relative;
+                    max-width: 100%;
+                    flex: 0 0 auto;
+
+                    &-text {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    &-icon {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        margin: 0 4px;
+
+                        &:hover * {
+                            fill: var(--blue-500);
+                        }
+                    }
+
+                    &-drag {
+                        position: absolute;
+                        right: 0;
+                        height: 20px;
+                        width: 8px;
+                        border-left: 1px solid var(--gray-400);
+                        border-right: 1px solid var(--gray-400);
+                        cursor: pointer;
+
+                        &::after {
+                            position: absolute;
+                            right: 0;
+                            content: " ",
+                        }
+                    }
+                }
+
+                // 最后一级的列把高度铺满
+                &.last {
+                    height: 100%;
+                }
+            }
+        }
+
+        //  复选框
+        &-check {
+            position: sticky;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            flex: 0 0 48px;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            width: 48px;
+            background: var(--gray-100);
+            border-bottom: 1px solid var(--gray-300);
+            .bordered();
+        }
+
+        //  设置列
+        &-setting {
+            position: sticky;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            flex: 0 0 auto;
+            background: var(--gray-100);
+            border-bottom: 1px solid var(--gray-300);
+            cursor: pointer;
+            box-shadow: 0px -2px 8px rgba(31, 36, 41, 0.2);
+
+            &:hover * {
+                fill: var(--blue-500);
+            }
+        }
+
 
         &-viewport {
-            overflow-x: auto;
+            overflow-x: overlay;
             overflow-y: hidden;
             flex-flow: row nowrap;
-
-            .m-table-viewport-container-check {
-                background: var(--gray-100);
-            }
+            // 滚动条的高度
+            padding-bottom: 8px;
         }
     }
 
@@ -291,7 +438,9 @@
         flex: 1;
         height: 0;
         background: var(--gray-0);
-        z-index: 1;
+        z-index: 10;
+        // 滚动条的高度
+        margin-top: -8px;
 
         &-viewport {
             overflow: overlay;
@@ -309,6 +458,7 @@
             display: flex;
             flex-flow: row nowrap;
             justify-content: flex-start;
+            min-height: var(--line-height);
             align-items: stretch;
             background: var(--gray-0);
             border-bottom: 1px solid var(--gray-300);
@@ -369,7 +519,21 @@
                     justify-content: center;
                     align-items: center;
                     width: 16px;
-                    height: 10px;
+                    height: 16px;
+                    margin: 0 4px;
+                }
+
+                &-checkbox {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 16px;
+                    height: 16px;
+                    margin: 0 4px;
+
+                    .checkbox {
+                        margin-right: 0;
+                    }
                 }
 
                 &-cell {
