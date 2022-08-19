@@ -341,6 +341,10 @@ const Select = defineComponent({
 			})
 		}
 
+		const scrollToPos = (top: number) => {
+			refPopupContent.value && (refPopupContent.value.scrollTop = top)
+		}
+
 		// 依赖注入
 		provide(
 			selectKey,
@@ -498,7 +502,7 @@ const Select = defineComponent({
 				</div>
 			)
 		}
-		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray }
+		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray, scrollToPos }
 	},
 	render() {
 		return this.selectRender()
