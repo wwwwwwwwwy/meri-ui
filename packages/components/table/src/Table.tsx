@@ -344,7 +344,7 @@ const Table = defineComponent({
                     </div>
 
                     {/* 表体 */}
-                    <div class="m-table-body" ref={refBody} >
+                    <tbody class="m-table-body" ref={refBody} >
                         {
                             <div class="m-table-viewport-container" key={sortKey.value}>
                                 {/* <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
@@ -362,7 +362,7 @@ const Table = defineComponent({
                                 }
                             </div>
                         }
-                    </div>
+                    </tbody>
                 </ table>
             )
         }

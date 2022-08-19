@@ -97,7 +97,7 @@ const TableRow = defineComponent({
                 (column.scrollRight ? "m-table-scroll-right" : null),
                 column?.onReSize ? "m-table-resize" : null
             ]
-            } style={!index ? Object.assign(GetStyleOfRect(column), style) : GetStyleOfRect(column)}>
+            }>
                 {
                     // 树形展开收起
                     !index && row.value.children?.length ? arrow() : null
