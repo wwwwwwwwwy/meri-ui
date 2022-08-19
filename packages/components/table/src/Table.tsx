@@ -9,6 +9,7 @@ import { useElementBounding, useElementSize, useScroll, useVirtualList } from '@
 import TableHeaderColumn from './TableHeaderColumn';
 import TableRowCell from './TableRowCell';
 import { RecycleScroller } from 'vue-virtual-scroller'
+import CheckBox from "../../checkbox/index";
 
 // 当前高亮的行数
 export const lineNumberOn: InjectionKey<string> = Symbol()
@@ -279,11 +280,15 @@ const Table = defineComponent({
                     <div class={['m-table-header', (headerContainerWidth.value > headerWidth.value) ? "hiddenXScrollBar" : null]}>
                         {/* 表头窗口 */}
                         <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
+
+                            <div class="m-table-viewport-container-check">
+                                <CheckBox></CheckBox>
+                            </div>
                             {/* 整体宽度 */}
                             <div class="m-table-viewport-container" ref={refHeaderContainer}>
                                 {/* 循环切割的部分 levelGroupColumns */}
                                 {
-                                    levelGroupColumns.value.map(columns => (<TableHeader tableSortChange={tableSortChange} onCheckChange={headerCheckChange} setting={setting.value} dragColumn={dragColumn.value} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
+                                    levelGroupColumns.value.map((columns, index) => (<TableHeader tableSortChange={tableSortChange} index={index} onCheckChange={headerCheckChange} setting={setting.value} dragColumn={dragColumn.value} checkbox={props.checkbox} checkboxStateValue={headerCheckState.value} columns={columns}></TableHeader>))
                                 }
                             </div>
                         </div>
@@ -297,7 +302,7 @@ const Table = defineComponent({
                                     <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
                                         {
                                             (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} row={item.item}>
-                                                {{ row:slots.row }}
+                                                {{ row: slots.row }}
                                             </TableRow>
                                         }
                                     </RecycleScroller>

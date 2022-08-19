@@ -20,8 +20,14 @@
     box-sizing: border-box;
     --border-x: .5px;
 
+    // 表头和表格的公用边距
     .rect {
         padding: 0 16px;
+    }
+
+    // 表头和表格的公用被拖动的边线
+    .resize {
+        border-right: 1px solid var(--blue-500);
     }
 
     // 两边滚动的阴影
@@ -55,11 +61,6 @@
             content: "";
             pointer-events: none;
         }
-    }
-
-    // 整在被拖动的边线
-    .resize {
-        border-right: 1px solid var(--blue-500);
     }
 
     // 排序组件
@@ -109,8 +110,6 @@
 
     // 视图窗口
     &-viewport {
-        // overflow-x: auto;
-        // overflow: hidden;
         display: flex;
         position: relative;
         flex: 1 1 auto;
@@ -152,6 +151,10 @@
                     height: var(--line-height);
                     .rect();
                     .bordered();
+
+                    &.m-table-resize {
+                        .resize()
+                    }
 
                     &-left,
                     &-right {
@@ -228,11 +231,6 @@
                             height: 100%;
                         }
                     }
-
-                    &.m-table-resize {
-                        .resize()
-                    }
-
                 }
             }
 
@@ -279,6 +277,7 @@
         &-viewport {
             overflow-x: auto;
             overflow-y: hidden;
+            flex-flow: row nowrap;
 
             .m-table-viewport-container-check {
                 background: var(--gray-100);
@@ -354,6 +353,8 @@
                 display: flex;
                 justify-content: flex-start;
                 align-items: center;
+                .rect();
+                .bordered();
 
                 &:last-child {
                     border-right: none;
@@ -370,9 +371,6 @@
                     width: 16px;
                     height: 10px;
                 }
-
-                .rect();
-                .bordered();
 
                 &-cell {
                     display: inline-block;
@@ -398,6 +396,7 @@
 
 }
 
+// 设置的弹窗
 .m-table-setting-view {
     position: fixed;
     max-height: 176px;
@@ -407,7 +406,6 @@
     background: var(--gray-0);
     box-shadow: 0px 2px 10px rgba(31, 35, 41, 0.1);
     border-radius: 4px;
-
 
     .column-item {
         position: relative;
@@ -440,7 +438,7 @@
     }
 }
 
-// 复现的弹窗
+// 已经选中的弹窗
 .m-table-tooltips {
     position: fixed;
     transform: translateY(-100%);

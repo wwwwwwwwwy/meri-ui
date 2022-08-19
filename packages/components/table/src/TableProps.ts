@@ -92,6 +92,11 @@ export const setting = {
     default: false
 }
 
+export const index = {
+    type: Number as PropType<number>,
+    default: 0
+}
+
 /**
  * 表格允许复选
  */
