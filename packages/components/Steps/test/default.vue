@@ -3,13 +3,12 @@
 		<m-steps
 			style='margin:0 auto'
 			v-model='model1'
-			:readonly='readonlyValue'
-			:style='{marginTop:layoutValue=="horizontal"?"100px":"50px"}'
+			:style='{marginTop:layoutValue=="horizontal"?"100px":"0px"}'
 			:source='activities'
 			:size='sizeValue'
 			:layout='layoutValue'
 			:lineType='lineTypeValue'
-			:category='categoryValue'
+			:category='"default"'
 			:space='spaceValue'
 			:defaultColor='defaultColorValue'
 			@change='onCurChanged'
@@ -33,16 +32,8 @@
 				<m-dropdown :options='lineTypeList' :text='lineTypeValue' type='button' trigger='click' @change='change1' placement='bottom-end'></m-dropdown>
 			</p>
 			<p>
-				<b>category：</b>
-				<m-dropdown :options='categoryList' :text='categoryValue' type='button' trigger='click' @change='change2' placement='bottom-end'></m-dropdown>
-			</p>
-			<p>
 				<b>defaultColor：</b>
 				<m-dropdown :options='defaultColorList' :text='defaultColorValue' type='button' trigger='click' @change='change4' placement='bottom-end'></m-dropdown>
-			</p>
-			<p>
-				<b>readonly：</b>
-				<m-dropdown :options='readonlyList' :text='readonlyValue' type='button' trigger='click' @change='change5' placement='bottom-end'></m-dropdown>
 			</p>
 		</div>
 	</div>
@@ -121,31 +112,7 @@ export default defineComponent({
 				key: 'dashed'
 			}
 		]
-		const categoryList = [
-			{
-				label: 'default',
-				key: 'default'
-			},
-			{
-				label: 'number',
-				key: 'number'
-			},
-			{
-				label: 'icon',
-				key: 'icon'
-			}
-		]
 		const defaultColorList = [
-			{
-				label: 'true',
-				key: 'true'
-			},
-			{
-				label: 'false',
-				key: 'false'
-			}
-		]
-		const readonlyList = [
 			{
 				label: 'true',
 				key: 'true'
@@ -159,17 +126,13 @@ export default defineComponent({
 		const layoutOptions = ref(layoutList)
 		const spaceOptions = ref(spaceList)
 		const lineTypeOptions = ref(lineTypeList)
-		const categoryOptions = ref(categoryList)
 		const defaultColorOptions = ref(defaultColorList)
-		const readonlyOptions = ref(readonlyList)
 
 		let sizeValue = ref(sizeOptions.value[0].label)
 		let layoutValue = ref(layoutOptions.value[0].label)
 		let spaceValue = ref(spaceOptions.value[0].label)
 		let lineTypeValue = ref(lineTypeOptions.value[0].label)
-		let categoryValue = ref(categoryOptions.value[0].label)
 		let defaultColorValue = ref(defaultColorOptions.value[0].label)
-		let readonlyValue = ref(readonlyOptions.value[0].label)
 
 		const change = (data: string, obj: any) => {
 			sizeValue.value = obj.label
@@ -180,17 +143,11 @@ export default defineComponent({
 		const change1 = (data: string, obj: any) => {
 			lineTypeValue.value = obj.label
 		}
-		const change2 = (data: string, obj: any) => {
-			categoryValue.value = obj.label
-		}
 		const change3 = (data: string, obj: any) => {
 			spaceValue.value = obj.label
 		}
 		const change4 = (data: string, obj: any) => {
 			defaultColorValue.value = obj.label
-		}
-		const change5 = (data: string, obj: any) => {
-			readonlyValue.value = obj.label
 		}
 		const onCurChanged = (cur: any, e: any) => {
 			console.log(cur, e)
@@ -202,23 +159,17 @@ export default defineComponent({
 			spaceList,
 			layoutList,
 			lineTypeList,
-			categoryList,
 			defaultColorList,
-			readonlyList,
 			sizeValue,
 			layoutValue,
 			spaceValue,
 			lineTypeValue,
-			categoryValue,
 			defaultColorValue,
-			readonlyValue,
 			change,
 			change0,
 			change1,
-			change2,
 			change3,
 			change4,
-			change5,
 			onCurChanged
 		}
 	}
@@ -233,6 +184,7 @@ export default defineComponent({
 		justify-content: flex-end;
 		border-left: 1px solid #c4c9cf;
 		padding-left: 24px;
+		width: 210px;
 	}
 }
 </style>
