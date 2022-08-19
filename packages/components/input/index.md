@@ -94,4 +94,5 @@ sidebarDepth: 2
 | change                  | (currentValue) | 绑定值被改变时触发          |
 | blur                    | (event: Event) | 在组件 Input 失去焦点时触发 |
 | focus                   | (event: Event) | 在组件 Input 获得焦点时触发 |
-| 支持所有原生的Input事件 | (event: Event) | —                           | - | 支持所有原生的Input事件 |
+| clear                   | (event: Event) | 在组件 Input 点击清空触发 |
+| keyup                   | (event: Event) | 输入框keyup事件 |

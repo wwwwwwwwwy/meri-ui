@@ -8,7 +8,7 @@ import "meri-icon/lib/style.css"
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
-    emits: ["input", "focus", "blur", "change", "keyup","update:modelValue"],
+    emits: ["input", "focus", "blur", "change", "keyup","update:modelValue","clear"],
     setup(props, { slots, attrs, emit }) {
 
         const input = templateRef<HTMLElement>('input');
@@ -67,7 +67,10 @@ const Input = defineComponent({
         useEventListener(showPsd, 'click', (e) => {
             show.value = !show.value;
         })
-
+         let clear = ()=> {
+             emit("update:modelValue", "");
+             emit('clear', '');
+         }
 
         return () => {
 
@@ -100,7 +103,7 @@ const Input = defineComponent({
                 if (props.suffixIcon || slots.suffix || hasClear) {
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
-                    suffixIcon = <div class={["suffix-icon",slots.suffix ?'':'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={() => emit("update:modelValue", "")}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
+                    suffixIcon = <div class={["suffix-icon",slots.suffix ?'':'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={clear}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
                 }
 
                 // 前内容
