@@ -8,10 +8,18 @@ sidebarDepth: 2
 # 步骤条 Steps
 
 常用的操作按钮 根据右侧下拉触发配置相应的属性
+    
+### 不带序号-无交互
 
-### 带配置的
+<demo src="./test/default.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、defaultColor指定当前节点颜色是否为默认。"></demo>
 
-<demo src="./test/steps.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、category指定分类、defaultColor指定当前节点颜色是否为默认、readonly指定用户点击操作是否有交互。"></demo>
+### 带序号-可带交互也可不带
+
+<demo src="./test/number.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、readonly指定用户点击操作是否有交互。"></demo>
+
+### 带icon图标-可带交互也可不带
+
+<demo src="./test/icon.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、readonly指定用户点击操作是否有交互。"></demo>
 
 ### 带状态的
 
