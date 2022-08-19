@@ -65,7 +65,6 @@ const Select = defineComponent({
 					selfOpenDelay.value = selfOpen.value
 				}, 200)
 				refTrigger.value.blur()
-				handleCancel()
 				emit('blur')
 			}
 		})
@@ -290,7 +289,7 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				blur()
+				handleCancel()
 			},
 			{ ignore: [refPopup] }
 		)

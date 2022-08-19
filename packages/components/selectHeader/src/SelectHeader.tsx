@@ -22,21 +22,22 @@ const SelectHeader = defineComponent({
 		const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null)
 
 		const isActive = ref(false)
+		const { focused } = useFocus(refInput)
+		const isHovered = useElementHover(target)
 
 		const focus = () => {
 			isActive.value = true
+			focused.value = true
 		}
 
 		const blur = () => {
 			isActive.value = false
+			focused.value = false
 			if (props.autoClearSearch) {
 				searchVal.value = ''
 				emit('search', searchVal.value)
 			}
 		}
-
-		const { focused } = useFocus(refInput)
-		const isHovered = useElementHover(target)
 
 		const searchVal = ref<string>('')
 
@@ -141,14 +142,14 @@ const SelectHeader = defineComponent({
 			emit('remove', item)
 		}
 
-		onClickOutside(
-			target,
-			event => {
-				blur()
-				emit('clickOutSide')
-			},
-			{ ignore: [props.ignore] }
-		)
+		// onClickOutside(
+		// 	target,
+		// 	event => {
+		// 		blur()
+		// 		emit('clickOutSide')
+		// 	},
+		// 	{ ignore: [props.ignore] }
+		// )
 
 		const selectRender = () => {
 			// 获取按钮是Icon 合适对应得Select
