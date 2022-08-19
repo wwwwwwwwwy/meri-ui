@@ -2,7 +2,7 @@ import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref
 import tableProps, { Column, Fixed, Row, SortOrder } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed } from './utils';
+import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementBounding, useElementSize, useScroll, useVirtualList } from '@vueuse/core';
@@ -37,15 +37,10 @@ const Table = defineComponent({
         const refHeader = ref<HTMLDivElement>();
         // 头部容器
         const refHeaderContainer = ref<HTMLDivElement>();
-        // 头部视图宽度
-        const { width: headerWidth } = useElementSize(refHeader);
-        // 头部容器宽度
-        const { width: headerContainerWidth } = useElementSize(refHeaderContainer);
         // 排序的Key
         const sortKey = ref("");
         // 计算有左边的固定列 （因为单靠样式无法根据后面判断前面的样式）
         const hasFixedLeft = ref(false);
-
         // 内容容器
         const refBody = ref<HTMLDivElement>();
         // 虚拟表格
@@ -304,15 +299,31 @@ const Table = defineComponent({
             return props.setting ? (<TableSetting columns={lastLevelColumns.value}></TableSetting>) : null;
         }
 
+        const renderColGroup = () => {
+            // 获取对应得矩形
+            return (
+                <colgroup>
+                    {
+                        lastLevelColumns.value.map(col => <col style={GetStyleOfCol(col)}></col>)
+                    }
+                </colgroup>
+            )
+        }
+
 
         return () => {
 
             return (
-                <div class='m-table' style={cssVars} ref={refTable}>
+                <table class='m-table' style={cssVars} ref={refTable}>
                     {/* 复现的弹窗 */}
                     {(checkeds.value.length && slots.tooltip) ? tooltips() : null}
+
+                    {/* 渲染列宽信息 */}
+                    {
+                        renderColGroup()
+                    }
                     {/* 表头 */}
-                    <div class={['m-table-header']}>
+                    <div class='m-table-header'>
                         {/* 表头窗口 */}
                         <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
                             {
@@ -334,21 +345,25 @@ const Table = defineComponent({
 
                     {/* 表体 */}
                     <div class="m-table-body" ref={refBody} >
-                        <div class='m-table-viewport m-table-body-viewport' >
-                            {
-                                <div class="m-table-viewport-container" key={sortKey.value}>
-                                    <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
-                                        {
-                                            (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item.item}>
-                                                {{ ...slots }}
-                                            </TableRow>
-                                        }
-                                    </RecycleScroller>
-                                </div>
-                            }
-                        </div>
+                        {
+                            <div class="m-table-viewport-container" key={sortKey.value}>
+                                {/* <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
+                                    {
+                                        (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item.item}>
+                                            {{ ...slots }}
+                                        </TableRow>
+                                    }
+                                </RecycleScroller> */}
+
+                                {
+                                    tableDataSource.value.map(item => <TableRow key={item.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item}>
+                                        {{ ...slots }}
+                                    </TableRow>)
+                                }
+                            </div>
+                        }
                     </div>
-                </div >
+                </ table>
             )
         }
     }

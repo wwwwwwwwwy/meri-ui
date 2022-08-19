@@ -90,7 +90,7 @@ const TableRow = defineComponent({
         // 正常行信息
         const renderRow = () => {
 
-            return columns.value.map((column: Column, index) => column.show ? <div class={[
+            return columns.value.map((column: Column, index) => column.show ? <td class={[
                 "m-table-rows-group-row-column",
                 `m-table-rows-group-row-column-${column.fixed}`,
                 (column.scrollLeft ? "m-table-scroll-left" : null),
@@ -109,7 +109,7 @@ const TableRow = defineComponent({
                     // 每个列信息的渲染
                     slots[column.dataIndex] ? slots[column.dataIndex]!(row.value) : <span class="m-table-rows-group-row-column-cell">{row.value[column.dataIndex]}</span>
                 }
-            </div> : null)
+            </td> : null)
         }
         // 自定义Slot 行信息
         const renderSlotRow = (row: Row) => {
@@ -120,9 +120,9 @@ const TableRow = defineComponent({
 
             return (
                 // 行分组
-                <div class="m-table-rows-group">
+                <>
                     {/* 单行信息 */}
-                    <div class="m-table-rows-group-row" >
+                    <tr class="m-table-rows-group-row" >
                         {
                             row.value.slot ? renderSlotRow(row.value) : [
                                 // 复选信息
@@ -131,13 +131,13 @@ const TableRow = defineComponent({
                                 renderRow()
                             ]
                         }
-                    </div>
+                    </tr>
                     {
                         Array.isArray(row.value.children) && row.value.open ? row.value.children.map((row: Row) => <TableRow key={row.id} {...props} row={row}>
                             {{ ...slots }}
                         </TableRow>) : null
                     }
-                </div>
+                </>
             )
         }
     }

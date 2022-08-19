@@ -7,6 +7,23 @@ import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 // 默认文字朝向
 export const DefaultAlign = "left";
 
+/**
+ * 根据传入的配置返回文字的样式
+ * @param rect 矩形配置信息
+ */
+export const GetStyleOfCol = (rect: Column) => {
+
+    // 获取矩形配置
+    const { width, minWidth, maxWidth } = rect;
+
+    const style: CSSProperties = {
+        width: width ? `${width}px` : void 0,
+        minWidth: minWidth ? `${minWidth}px` : void 0,
+        maxWidth: maxWidth ? `${maxWidth}px` : void 0,
+    };
+
+    return style;
+}
 
 /**
  * 根据传入的配置返回文字的样式
@@ -79,7 +96,7 @@ export const GetStyleVarsBySize = ({
         vars['--line-height'] = "28px";
     }
 
-    if(columnLine){
+    if (columnLine) {
         vars['--border-x'] = ".5px";
     }
 
