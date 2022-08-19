@@ -12,7 +12,7 @@
 
     .message-item {
         display: inline-block;
-        padding: 8px 14px 8px 17px;
+        padding: 6px 14px 6px 17px;
         max-width: 600px;
         margin-top: 10px;
         width: auto;
@@ -22,7 +22,7 @@
         color: #007bff;
         text-align: left;
         box-shadow: 0 1px 1px 0 hsla(0, 0%, 80.4%, 0.5);
-        border-radius: 2px;
+        border-radius: 4px;
         cursor: default;
         display: flex;
         justify-content: space-between;
@@ -33,10 +33,9 @@
             align-items: center;
             margin-right: 20px;
             >svg{
-                margin-right:9px;
-                padding-top:5px;
+                margin-right: 8px;
                 display: inline-block;
-                opacity: 0.5;
+                // opacity: 0.5;
             }
             >p {
                 display: inline-block;
@@ -52,6 +51,11 @@
             cursor: pointer;
             >.m-button{
                 margin-right:10px;
+                &:hover {
+                    border: 1px solid #FFFFFF;
+                    border-radius: 4px;
+                    background: rgba(255, 255, 255, 0.2);
+                }
             }
         }
     }
@@ -60,7 +64,7 @@
     }
     .area-message-item{
         display: inline-block;
-        padding: 8px 14px 8px 17px;
+        padding: 12px 14px 12px 17px;
         text-align: center;
         max-width: 600px;
         margin-top: 10px;
@@ -70,7 +74,7 @@
         color: #007bff;
         text-align: left;
         box-shadow: 0 1px 1px 0 hsla(0, 0%, 80.4%, 0.5);
-        border-radius: 2px;
+        border-radius: 4px;
         cursor: default;
         >div{
             width: 100%;
@@ -84,8 +88,8 @@
                 display: flex;
                 margin-left: 0;
                 >svg {
-                    margin: 3px 8px 0 0;
-                    opacity: 0.5;
+                    margin: 0 8px 0 0;
+                    // opacity: 0.5;
                 }
                 .content{
                     flex: 1;
@@ -140,23 +144,33 @@
             margin-top: 0;
         }
     }
-
+    @keyframes hiddens {
+        0%{
+            opacity: 1;
+        }
+        50% {
+            opacity: .5;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
     /* 1. 声明过渡效果 */
     .move-move,
     .move-enter-active,
     .move-leave-active {
-        transition: all 0.3s;
+        transition: all .5s;
     }
 
     /* 2. 声明进入和离开的状态 */
     .move-enter-from,
     .move-leave-to {
-        transform:translateY(-100%);
+        animation: hiddens .5s;
     }
 
     /* 3. 确保离开的项目被移除出了布局流
         以便正确地计算移动时的动画效果。 */
     .move-leave-active {
-        position: absolute;
+        // position: absolute;
     }
 }
