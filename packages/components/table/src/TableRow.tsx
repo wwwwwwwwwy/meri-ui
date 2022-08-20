@@ -82,9 +82,9 @@ const TableRow = defineComponent({
                 style.left = 0;
             }
 
-            return props.checkbox ? (<div class="m-table-rows-group-row-check" style={style}>
+            return props.checkbox ? (<td class="m-table-rows-group-row-check" style={style}>
                 <CheckBox onChange={() => props.RowCheckChange && props.RowCheckChange(props.row)} modelValue={props.row.checked}></CheckBox>
-            </div>) : null
+            </td>) : null
         }
 
         // 正常行信息

@@ -2,7 +2,7 @@ import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref
 import tableProps, { Column, Fixed, Row, SortOrder } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol } from './utils';
+import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol, setRowSpan, setColSpan } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementBounding, useElementSize, useScroll, useVirtualList } from '@vueuse/core';
@@ -82,6 +82,7 @@ const Table = defineComponent({
         watch(
             [columns, tableSize.width, colunmMinWidth, checkbox, lienHeight],
             ([columns, tableWidth, colunmMinWidth, checkbox, lienHeight]) => {
+   
                 if (!tableWidth) return;
                 let result = getGroupColumns(
                     columns,
@@ -93,6 +94,10 @@ const Table = defineComponent({
                 setColsWidth(result.lastLevelColumns, avg, colunmMinWidth);
                 // 计算所有固定列的定位
                 setColsFixed(result.levelGroupColumns, checkbox ? 48 : 0);
+                // 计算所有的纵向合并
+                setRowSpan(result.levelGroupColumns);
+                // 计算所有的横向合并
+                setColSpan(result.levelGroupColumns);
 
                 lastLevelColumns.value = result.lastLevelColumns;
                 groupColumns.value = result.groupColumns;
@@ -299,7 +304,9 @@ const Table = defineComponent({
             return props.setting ? (<TableSetting columns={lastLevelColumns.value}></TableSetting>) : null;
         }
 
-        const renderColGroup = () => {
+
+        // 渲染每行的宽度
+        const colgroup = () => {
             // 获取对应得矩形
             return (
                 <colgroup>
@@ -310,62 +317,105 @@ const Table = defineComponent({
             )
         }
 
-
-        return () => {
-
-            return (
-                <table class='m-table' style={cssVars} ref={refTable}>
-                    {/* 复现的弹窗 */}
-                    {(checkeds.value.length && slots.tooltip) ? tooltips() : null}
-
-                    {/* 渲染列宽信息 */}
-                    {
-                        renderColGroup()
-                    }
-                    {/* 表头 */}
-                    <div class='m-table-header'>
-                        {/* 表头窗口 */}
-                        <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
-                            {
-                                // 表头的复选框
-                                headerCheckbox()
-                            }
-                            {/* 整体宽度 */}
-                            <div class="m-table-viewport-container" ref={refHeaderContainer}>
-                                {/* 循环切割的部分 levelGroupColumns */}
-                                {
-                                    levelGroupColumns.value.map((columns, index) => (<TableHeader tableSortChange={tableSortChange} index={index} setting={setting.value} dragColumn={dragColumn.value} columns={columns}></TableHeader>))
-                                }
-                            </div>
-                            {
-                                headerSetting()
-                            }
-                        </div>
-                    </div>
-
-                    {/* 表体 */}
-                    <tbody class="m-table-body" ref={refBody} >
+        // 渲染表头
+        const header = () => {
+            return (<div class="meri-table-header">
+                <table class="meri-table-element" cellpadding="0" cellspacing="0">
+                    {/* 渲染每行的宽 */}
+                    {colgroup()}
+                    <thead style="position: sticky; top: 0">
                         {
-                            <div class="m-table-viewport-container" key={sortKey.value}>
-                                {/* <RecycleScroller items={tableDataSource.value} ref={refVirtualScroll} onScroll={scrollX} key-field="id">
-                                    {
-                                        (item: { index: number; item: Row | undefined; }) => <TableRow key={item.item?.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item.item}>
-                                            {{ ...slots }}
-                                        </TableRow>
-                                    }
-                                </RecycleScroller> */}
-
+                            levelGroupColumns.value.map((rows, index) => <tr class="meri-table-element-tr" key={index}>
                                 {
-                                    tableDataSource.value.map(item => <TableRow key={item.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item}>
-                                        {{ ...slots }}
-                                    </TableRow>)
+                                    rows.map(col => <th class="meri-table-element-th" rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>  {col.title}</th>)
                                 }
-                            </div>
+                            </tr>)
+                        }
+                    </thead>
+                </table>
+            </div>)
+        }
+
+        const body = () => {
+            return (<div class="meri-table-body">
+                <table cellpadding="0" cellspacing="0">
+                    {/* 渲染每行的宽 */}
+                    {colgroup()}
+                    <tbody>
+                        {
+                            tableDataSource.value.map((row) => <tr key={row.id}>
+                                {
+                                    lastLevelColumns.value.map(col => <td key={col.dataIndex}>
+                                        123
+                                    </td>)
+                                }
+                            </tr>)
                         }
                     </tbody>
-                </ table>
+                </table>
+            </div>)
+        }
+
+        console.log(levelGroupColumns.value);
+
+        return () => {
+            return (
+                <div class="meri-table" ref={refTable}>
+                    {/* 渲染表头 */}
+                    {
+                        header()
+                    }
+                    {
+                        body()
+                    }
+                </div>
             )
         }
+
+
+        // return () => {
+
+        //     return (
+        //         <table class='m-table' style={cssVars} ref={refTable}>
+        //             {/* 复现的弹窗 */}
+        //             {(checkeds.value.length && slots.tooltip) ? tooltips() : null}
+
+        //             {/* 渲染列宽信息 */}
+        //             {
+        //                 renderColGroup()
+        //             }
+        //             {/* 表头 */}
+        //             <div class='m-table-header'>
+        //                 {/* 表头窗口 */}
+        //                 <div class='m-table-viewport m-table-header-viewport' ref={refHeader} onScroll={scrollX}>
+        //                     {
+        //                         // 表头的复选框
+        //                         headerCheckbox()
+        //                     }
+        //                     {/* 整体宽度 */}
+        //                     <div class="m-table-viewport-container" ref={refHeaderContainer}>
+        //                         {/* 循环切割的部分 levelGroupColumns */}
+        //                         {
+        //                             levelGroupColumns.value.map((columns, index) => (<TableHeader tableSortChange={tableSortChange} index={index} setting={setting.value} dragColumn={dragColumn.value} columns={columns}></TableHeader>))
+        //                         }
+        //                     </div>
+        //                     {
+        //                         headerSetting()
+        //                     }
+        //                 </div>
+        //             </div>
+
+        //             {/* 表体 */}
+        //             <tbody class="m-table-body" ref={refBody} >
+        //                 {
+        //                     tableDataSource.value.map(item => <TableRow key={item.id} RowCheckChange={RowCheckChange} checkbox={props.checkbox} columns={lastLevelColumns.value} fixed={hasFixedLeft.value} row={item}>
+        //                         {{ ...slots }}
+        //                     </TableRow>)
+        //                 }
+        //             </tbody>
+        //         </ table>
+        //     )
+        // }
     }
 })
 export default Table;

@@ -6,7 +6,7 @@
 -->
 <template>
 	<h2>order</h2>
-	<div>
+	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"></m-table>
 	</div>
 </template>
@@ -43,24 +43,24 @@ export default defineComponent({
 		const list = ref([
 			{
 				dataIndex: (num++).toString(),
-				title: `占位标题${num}`
+				title: `一级标题0`
 			},
 			..._.range(2).map(i => ({
 				dataIndex: i.toString(),
-				title: `占位标题${i}`,
+				title: `一级标题${i+1}`,
 				children: _.range(2).map(ii => ({
 					dataIndex: `${i}-${ii}`.toString(),
-					title: `占位标题${i}-${ii}`,
+					title: `二级标题${i}-${ii}`,
 					children: _.range(2).map(iii => ({
 						dataIndex: (num++).toString(),
-						title: `占位标题${num}`,
+						title: `三级标题${iii}-${num}`,
 						children: []
 					}))
 				}))
 			})),
 			{
 				dataIndex: (num++).toString(),
-				title: `占位标题${num}`
+				title: `一级标题3`
 			}
 		])
 
@@ -82,29 +82,9 @@ body,
 * {
 	box-sizing: border-box;
 }
-.aaa {
-	width: 200px;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-}
-.ssssss {
-	height: 100%;
-	width: 100%;
-	display: flex;
-}
-.left {
-	flex: 1;
-	overflow: auto;
-	margin-right: 20px;
-}
-.left > div {
-	height: 200px;
-}
-.left > div:nth-of-type(even) {
-	background-color: bisque;
-}
-.right {
-	flex: 0 0 230px;
+
+.container {
+	width: 80vw;
+	height: 600px;
 }
 </style>

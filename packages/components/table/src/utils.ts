@@ -3,6 +3,7 @@ import { get, isArray, isNumber, isUndefined } from "lodash"
 import { Children, Column, Fixed, Parent, Rect, Row, SortOrder } from "./TableProps";
 import { Size } from '../../utils/types';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
+import { row } from "./dist/TableProps";
 
 // 默认文字朝向
 export const DefaultAlign = "left";
@@ -175,11 +176,12 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
             total.push(col);
 
+            // 保存到字典中
+            columnMap.set(col.dataIndex, col);
+
             if (Array.isArray(col.children) && col.children.length) {
                 col.children = deep(col.children, col)
             } else {
-                // 保存到字典中
-                columnMap.set(col.dataIndex, col);
                 // 保存到末级中
                 lastLevelColumns.push(col);
             }
@@ -187,6 +189,8 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
         return total;
     }
+
+    console.log(columnMap);
 
     // 先对固定列进行排序
     //  groupColumns = deep(columns);
@@ -239,6 +243,54 @@ export const computedAvgWidth = (columns: Column[], tableWidth: number, ignoreWi
 
     return avg;
 }
+
+
+/**
+ * 从上往下计算纵向合并的列
+ * @param columns 最底层的列集合
+ */
+export const setRowSpan = (rows: Column[][]) => {
+    for (const columns of rows) {
+        for (const col of columns) {
+            // 如果是是最后一级则填充剩余所有的纵向列
+            if (isNumber(col.level)) {
+                debugger;
+                if (Array.isArray(col.children)) {
+                    if (col.children.length) {
+                        col.rowspan = 1;
+                    } else {
+                        col.rowspan = rows.length - col.level;
+                    }
+                } else {
+                    col.rowspan = rows.length - col.level;
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 从下往上执行计算对应得横向合并的列
+ * @param columns 最底层的列集合
+ */
+export const setColSpan = (rows: Column[][]) => {
+    for (const columns of [...rows].reverse()) {
+        for (const col of columns) {
+
+            if (Array.isArray(col.children)) {
+                if (col.children.length) {
+                    col.colspan = col.children.reduce((con, item) => con += (item.colspan || 0), 0);
+                } else {
+                    col.colspan = 1;
+                }
+            } else {
+                col.colspan = 1;
+            }
+        }
+    }
+}
+
+
 
 /**
  * 自动补齐单元格以及的宽度

@@ -82,6 +82,10 @@ export type Column = {
     show?: boolean;
     // 当前列必须展示
     onlyShow?: boolean;
+    // 横向合并的列
+    rowspan?: number;
+    // 纵向合并的列
+    colspan?: number;
 } & Rect;
 
 /**
@@ -95,7 +99,7 @@ export const setting = {
 /**
  * 可以设置对应的列展示
  */
- export const columnLine = {
+export const columnLine = {
     type: Boolean as PropType<boolean>,
     default: false
 }
