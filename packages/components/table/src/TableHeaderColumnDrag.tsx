@@ -17,24 +17,33 @@ const TableHeaderColumnDrag = defineComponent({
         // 鼠标移动的距离
         const { x } = useMouse()
 
+        // 递归最后一个子集
+        const deepLastChild = (col: Column, callback: (col: Column) => void) => {
+            if (col.children && col.children.length) {
+                const item = col.children.at(-1);
+                if (item) {
+                    callback(item);
+                    deepLastChild(item, callback);
+                }
+            }
+        }
+
         watch([pressed], ([pressed]) => {
             if (props.column) {
                 props.column.onReSize = pressed;
 
 
-                if (props.column.parent && props.column.parent.children?.at(-1) === props.column) {
-                    DeepParent(props.column, (parent) => {
-                        parent.onReSize = pressed;
-                    })
-                }
 
-                if (props.column.children) {
-                    DeepChildren((item, parent, index) => {
-                        if (index === parent!.children!.length - 1) {
-                            item.onReSize = pressed;
-                        }
-                    }, props.column.children, props.column)
-                }
+                DeepParent(props.column, (parent, item) => {
+                    if (parent && parent.children?.at(-1) === item && item.onReSize === pressed) {
+                        parent.onReSize = pressed;
+                    }
+                })
+
+
+                deepLastChild(props.column, (col) => {
+                    col.onReSize = pressed;
+                })
             }
         })
 
@@ -50,13 +59,19 @@ const TableHeaderColumnDrag = defineComponent({
                         }
                     })
 
-                    if (props.column.children) {
-                        DeepChildren((item, parent, index) => {
-                            if (item.width) {
-                                item.width += diff / (parent!.children!.length);
-                            }
-                        }, props.column.children, props.column)
-                    }
+                    deepLastChild(props.column, (col) => {
+                        if (col.width) {
+                            col.width += diff;
+                        }
+                    })
+
+                    // if (props.column.children) {
+                    //     DeepChildren((item, parent, index) => {
+                    //         if (item.width) {
+                    //             item.width += diff / (parent!.children!.length);
+                    //         }
+                    //     }, props.column.children, props.column)
+                    // }
                 }
             }
         })

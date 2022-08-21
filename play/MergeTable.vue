@@ -42,25 +42,32 @@ export default defineComponent({
 
 		const list = ref([
 			{
-				dataIndex: (num++).toString(),
-				title: `一级标题0`
+				dataIndex: (num++ + 5).toString(),
+				title: `一级标题0`,
+				fixed: "left",
+				resizable: true,
 			},
 			..._.range(2).map(i => ({
 				dataIndex: i.toString(),
-				title: `一级标题${i+1}`,
+				title: `一级标题${i + 1}`,
+				resizable: true,
 				children: _.range(2).map(ii => ({
 					dataIndex: `${i}-${ii}`.toString(),
 					title: `二级标题${i}-${ii}`,
+					resizable: true,
 					children: _.range(2).map(iii => ({
 						dataIndex: (num++).toString(),
 						title: `三级标题${iii}-${num}`,
+						resizable: true,
 						children: []
 					}))
 				}))
 			})),
 			{
-				dataIndex: (num++).toString(),
-				title: `一级标题3`
+				dataIndex: (num++ + 10).toString(),
+				title: `一级标题3`,
+				resizable: true,
+				fixed: "right"
 			}
 		])
 
@@ -79,6 +86,7 @@ body,
 	justify-content: center;
 	align-items: center;
 }
+
 * {
 	box-sizing: border-box;
 }

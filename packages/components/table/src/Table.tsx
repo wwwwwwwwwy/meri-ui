@@ -489,7 +489,7 @@ const Table = defineComponent({
 
         const renderBodyRow: (row: Row) => VNode = (row: Row) => {
             return <>
-                <tr class="meri-table-element-tr" key={row.id}>
+                <tr class="meri-table-element-tr meri-table-body-tr" key={row.id}>
                     {
                         // 第一行渲染复选框
                         checkbox.value ? renderBodyCheckBox(row) : null
