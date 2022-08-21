@@ -63,7 +63,7 @@ const TableHeaderColumnDrag = defineComponent({
 
         return () => {
             return (
-                <div class="m-table-header-column-cell-title-drag" ref={el}></div>
+                <div class="meri-table-header-drag" ref={el}></div>
             )
         }
     }

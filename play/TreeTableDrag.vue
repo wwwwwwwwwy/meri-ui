@@ -6,7 +6,7 @@
 -->
 <template>
 	<h2>order</h2>
-	<div>
+	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true"></m-table>
 	</div>
 </template>
@@ -104,29 +104,8 @@ body,
 * {
 	box-sizing: border-box;
 }
-.aaa {
-	width: 200px;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-}
-.ssssss {
-	height: 100%;
-	width: 100%;
-	display: flex;
-}
-.left {
-	flex: 1;
-	overflow: auto;
-	margin-right: 20px;
-}
-.left > div {
-	height: 200px;
-}
-.left > div:nth-of-type(even) {
-	background-color: bisque;
-}
-.right {
-	flex: 0 0 230px;
+.container {
+	width: 80vw;
+	height: 600px;
 }
 </style>

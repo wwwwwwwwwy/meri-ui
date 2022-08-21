@@ -108,7 +108,7 @@ const TableSetting = defineComponent({
 
             return (
                 // 单元格
-                <div class="m-table-header-setting" ref={refIcon}>
+                <div class="meri-table-header-setting" ref={refIcon}>
                     <IconMeriActionSetting onClick={onClick}></IconMeriActionSetting>
                     {
                         open.value ? (<Teleport to="body">

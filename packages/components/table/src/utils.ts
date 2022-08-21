@@ -3,10 +3,106 @@ import { get, isArray, isNumber, isUndefined } from "lodash"
 import { Children, Column, Fixed, Parent, Rect, Row, SortOrder } from "./TableProps";
 import { Size } from '../../utils/types';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
-import { row } from "./dist/TableProps";
 
 // 默认文字朝向
 export const DefaultAlign = "left";
+
+/**
+ * 获取树形表格的下拉之后的偏移量
+ * @param row 当前行
+ * @returns 
+ */
+export const GetTreePaddingLeftStyle = (row: Row) => {
+    const style: CSSProperties = {};
+    if (row.level) {
+
+        let width = (row.level || 0) * 24 + 16;
+
+        if (row.level && (!row.children || !row.children.length)) {
+            width += 20;
+        }
+
+        style.paddingLeft = `${width}px`;
+    }
+    return style;
+}
+
+/**
+ * 获取滚动条滚动后对应的样式类
+ * @param col 列信息
+ */
+export const GetScrollClass = (col: Column, classList: string[]) => {
+    const arr = classList || [];
+
+    if (col.scrollLeft) {
+        arr.push("scroll-left");
+    }
+    if (col.scrollRight) {
+        arr.push("scroll-right");
+    }
+    if (col.onReSize) {
+        arr.push("resize");
+    }
+
+    return arr;
+}
+
+/**
+ * 获取列的定位信息
+ * @param col 列信息
+ */
+export const GetPositionStyle = (col: Column) => {
+    // 获取每行的定位属性
+    const style: CSSProperties = {};
+    if (col.fixed === "left") {
+        style.left = `${col.left}px`;
+        style.zIndex = 1;
+    }
+    if (col.fixed === "right") {
+        style.right = `${col.right}px`;
+        style.zIndex = 1;
+    }
+
+    return style;
+}
+
+/**
+ * 获取列的文字方向信息
+ * @param col 列信息
+ */
+export const GetTextStyle = (col: Column) => {
+    const style: CSSProperties = {};
+
+    if (col.align) {
+        switch (col.align) {
+            case "right":
+                style["justify-content"] = "flex-end";
+                break;
+            case "center":
+                style["justify-content"] = "center";
+                break;
+            default:
+                style["justify-content"] = "flex-start";
+                break;
+        }
+    }
+
+    return style;
+}
+
+/**
+ * 根据传入的配置返回文字的样式
+ * @param rect 矩形配置信息
+ */
+export const GetStyleOfColWidth = (width = 48, minWidth?: number, maxWidth?: number) => {
+    const style: CSSProperties = {
+        width: `${width}px`,
+        minWidth: `${minWidth || width}px`,
+        maxWidth: `${maxWidth || width}px`,
+    };
+
+    return style;
+}
 
 /**
  * 根据传入的配置返回文字的样式
@@ -151,6 +247,14 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     const lastLevelColumns: Column[] = [];
     // 按照分组的集合
     const levelGroupColumns: Column[][] = [];
+
+    // 保存之前的历史值
+    let history: any = {};
+
+    for (const col of columnMap.values()) {
+        history[col.dataIndex] = col;
+    }
+
     // 表头的索引平铺
     columnMap.clear();
 
@@ -164,7 +268,12 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
             const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
-            const show = parent && !isUndefined(parent.show) ? parent.show : isUndefined(item.show) ? true : item.show;
+            // 优先取父级
+            const show = parent && !isUndefined(parent.show) ? parent.show :
+                // 优先取历史（用户可能操作过）
+                history[item.dataIndex] ? history[item.dataIndex].show :
+                    // 最后取自身设置
+                    isUndefined(item.show) ? true : item.show;
             const col = { level, fixed, parent, show, ...item };
 
             // 按照层级进行划分
@@ -190,8 +299,6 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
         return total;
     }
 
-    console.log(columnMap);
-
     // 先对固定列进行排序
     //  groupColumns = deep(columns);
 
@@ -208,6 +315,8 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
         return aValue - bValue;
     }));
+
+    history = undefined;
 
     return {
         groupColumns,

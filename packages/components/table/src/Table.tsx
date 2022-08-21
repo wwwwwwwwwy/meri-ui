@@ -1,8 +1,8 @@
-import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive, VNode, Teleport, CSSProperties } from 'vue';
-import tableProps, { Column, Fixed, Row, SortOrder } from "./TableProps"
+import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive, VNode, Teleport, CSSProperties, withModifiers, nextTick } from 'vue';
+import tableProps, { Column, Fixed, index, Row, SortOrder } from "./TableProps"
 import TableHeader from "./TableHeader"
 import TableRow from './TableRow';
-import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol, setRowSpan, setColSpan } from './utils';
+import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol, setRowSpan, setColSpan, GetStyleOfColWidth, getSortState, GetPositionStyle, GetTextStyle, GetScrollClass, DeepParent, GetTreePaddingLeftStyle } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { intersection } from "lodash";
 import { useElementBounding, useElementSize, useScroll, useVirtualList } from '@vueuse/core';
@@ -11,6 +11,9 @@ import TableRowCell from './TableRowCell';
 import { RecycleScroller } from 'vue-virtual-scroller'
 import CheckBox from "../../checkbox/index";
 import TableSetting from './TableSetting';
+import { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriActionTips, IconMeriComponentArrowRight } from "meri-icon";
+import Popover from '../../popover/src/popover';
+import TableHeaderColumnDrag from './TableHeaderColumnDrag';
 
 // 当前高亮的行数
 export const lineNumberOn: InjectionKey<string> = Symbol()
@@ -31,20 +34,18 @@ const Table = defineComponent({
             dragColumn
         } = toRefs(props);
 
+        const checkboxWidth = 48;
+
         // 表格容器
         const refTable = ref<HTMLDivElement>();
         // 头部视图
         const refHeader = ref<HTMLDivElement>();
-        // 头部容器
-        const refHeaderContainer = ref<HTMLDivElement>();
+        // 内容容器
+        const refBody = ref<HTMLDivElement>();
         // 排序的Key
         const sortKey = ref("");
         // 计算有左边的固定列 （因为单靠样式无法根据后面判断前面的样式）
         const hasFixedLeft = ref(false);
-        // 内容容器
-        const refBody = ref<HTMLDivElement>();
-        // 虚拟表格
-        const refVirtualScroll = ref<HTMLDivElement>();
         // 当前表格的尺寸
         const tableSize = useElementBounding(refTable)
         // 获取公用的变量
@@ -58,6 +59,8 @@ const Table = defineComponent({
         const dataColumnMap = reactive(new Map<string, Column>());
         // 取最末级的列集合
         const lastLevelColumns = ref<Column[]>([]);
+        // 展示的最后一行的列
+        const showlastLevelColumns = ref<Column[]>([]);
         // 表格状的结合
         const levelGroupColumns = ref<Column[][]>([]);
         // 完善列信息
@@ -82,7 +85,7 @@ const Table = defineComponent({
         watch(
             [columns, tableSize.width, colunmMinWidth, checkbox, lienHeight],
             ([columns, tableWidth, colunmMinWidth, checkbox, lienHeight]) => {
-   
+
                 if (!tableWidth) return;
                 let result = getGroupColumns(
                     columns,
@@ -102,9 +105,10 @@ const Table = defineComponent({
                 lastLevelColumns.value = result.lastLevelColumns;
                 groupColumns.value = result.groupColumns;
                 levelGroupColumns.value = result.levelGroupColumns;
+                showlastLevelColumns.value = result.lastLevelColumns.filter(item => item.show);
 
                 // 根据最后一级计算是否有左边的锁定列
-                if (result.lastLevelColumns.find(item => item.fixed === "left" && item.show)) {
+                if (showlastLevelColumns.value.find(item => item.fixed === "left" && item.show)) {
                     hasFixedLeft.value = true;
                 } else {
                     hasFixedLeft.value = false;
@@ -140,9 +144,10 @@ const Table = defineComponent({
             lastLevelColumns.value = result.lastLevelColumns;
             groupColumns.value = result.groupColumns;
             levelGroupColumns.value = result.levelGroupColumns;
+            showlastLevelColumns.value = result.lastLevelColumns.filter(item => item.show);
 
             // 根据最后一级计算是否有左边的锁定列
-            if (result.lastLevelColumns.find(item => item.fixed === "left" && item.show)) {
+            if (showlastLevelColumns.value.find(item => item.fixed === "left" && item.show)) {
                 hasFixedLeft.value = true;
             } else {
                 hasFixedLeft.value = false;
@@ -225,7 +230,7 @@ const Table = defineComponent({
             // 修改当前的排序状态
             col.sortOrder = state;
             // 清空其他的排序
-            lastLevelColumns.value.forEach(column => {
+            showlastLevelColumns.value.forEach(column => {
                 if (col !== column) {
                     if (column.sortOrder === SortOrder.default) return;
                     column.sortOrder = SortOrder.default;
@@ -233,38 +238,47 @@ const Table = defineComponent({
             })
         }
 
+        // 计算两边是否显示阴影
+        const computedSrollArrived = () => {
+            const el = refBody.value;
+            if (el) {
+                // 滚动至右边
+                const arriveRight = (el.scrollWidth - el.scrollLeft - el.clientWidth) >>> 0;
 
-        const arrivedState = toRefs(useScroll(refVirtualScroll).arrivedState);
+                const lastLeft = showlastLevelColumns.value.filter(col => col.fixed === "left").at(-1);
+                const firstRight = showlastLevelColumns.value.filter(col => col.fixed === "right").at(0);
 
-        const scrollX = (e: Event) => {
+                if (lastLeft) {
+                    lastLeft.scrollLeft = el.scrollLeft > 0;
+                }
+
+                if (firstRight) {
+                    firstRight.scrollRight = arriveRight > 0;
+                }
+            }
+        }
+
+        const scroll = (e: Event) => {
+
 
             if (e.target) {
 
                 const { scrollLeft } = e.target as HTMLInputElement;
-
-                // 清空阴影
-                const left = lastLevelColumns.value.filter(col => col.fixed === "left").at(-1);
-                const right = lastLevelColumns.value.filter(col => col.fixed === "right").at(0);
-
-                if (left) {
-                    left.scrollLeft = !arrivedState.left.value;
-                }
-                if (right) {
-                    right.scrollRight = !arrivedState.right.value;
-                }
                 // 同步滚动条
                 if (refHeader.value) {
                     refHeader.value.scrollLeft = scrollLeft;
                 }
 
-                if (refVirtualScroll.value) {
-                    refVirtualScroll.value.scrollLeft = scrollLeft;
+                if (refBody.value) {
+                    refBody.value.scrollLeft = scrollLeft;
                 }
+
+                computedSrollArrived();
             }
         }
 
         // 复现的弹窗
-        const tooltips = () => {
+        const renderTooltips = () => {
 
             const click = () => {
                 headerCheckChange(CheckboxState.uncheck);
@@ -277,96 +291,253 @@ const Table = defineComponent({
             }
 
             return (<Teleport to="body" key={checkeds.value.length}>
-                <div style={style} class="m-table-tooltips">
+                <div style={style} class="meri-table-tooltips">
                     <span>
                         {slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}
                     </span>
-                    <span class="m-table-tooltips—cancel" onClick={click}>取消选择</span>
+                    <span class="meri-table-tooltips—cancel" onClick={click}>取消选择</span>
                 </div>
             </Teleport>)
         }
 
-        // 表格头部的复选框
-        const headerCheckbox = () => {
-
-            const style: CSSProperties = {}
-            if (hasFixedLeft.value) {
-                style.left = 0;
-            }
-
-            return props.checkbox ? (<div style={style} class="m-table-header-check">
-                <CheckBox onClick={headerCheckChange} modelValue={headerCheckState.value}></CheckBox>
-            </div>) : null
-        }
-
-        // 表头的设置列
-        const headerSetting = () => {
-            return props.setting ? (<TableSetting columns={lastLevelColumns.value}></TableSetting>) : null;
-        }
-
-
-        // 渲染每行的宽度
+        /**
+         * 渲染表格列的宽度
+         * @param columns 最后的一列
+         * @param checkbox 是否需要设置复选框
+         * @returns 
+         */
         const colgroup = () => {
             // 获取对应得矩形
             return (
                 <colgroup>
+                    {/* 如果设置的复现需要额外渲染复选的格子 */}
                     {
-                        lastLevelColumns.value.map(col => <col style={GetStyleOfCol(col)}></col>)
+                        checkbox.value ? <col style={GetStyleOfColWidth()}></col> : null
+                    }
+                    {/* 正常渲染列 */}
+                    {
+                        showlastLevelColumns.value.map(col => <col style={GetStyleOfCol(col)}></col>)
                     }
                 </colgroup>
             )
         }
 
+        // 渲染表头中的复选框
+        const renderHeaderCheckBox = () => {
+            const style: CSSProperties = {}
+            if (hasFixedLeft.value) {
+                style.left = 0;
+            }
+
+            return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
+                <CheckBox onChange={headerCheckChange} modelValue={headerCheckState.value}></CheckBox>
+            </th>) : null
+        }
+
+        // 渲染表中的每一个数据列
+        const renderColumn = (col: Column) => {
+            // 点击一列进行排序
+            const sort = () => {
+                if (!col.sorter) return;
+
+                const sortOrderState = getSortState(col.sortOrder)
+                // 调用父级得回调
+                tableSortChange(col, sortOrderState)
+            }
+
+            const classList = [];
+
+            if (col.ellipsis) classList.push("text-overflow");
+
+            // 单元格上的样式
+            const thClassList = GetScrollClass(col, ["meri-table-element-th"]);
+
+
+            return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
+                <div class="meri-table-header-cell">
+                    <span class={classList} style={GetTextStyle(col)} v-ellipsis>
+                        {col.title}
+                    </span>
+                    {/* 标题描述 */}
+                    {
+                        col.desc ? <div class="meri-table-header-cell-icon">
+                            <Popover content={col.desc}>
+                                <IconMeriActionTips></IconMeriActionTips>
+                            </Popover>
+                        </div> : null
+                    }
+                    {/* 排序 */}
+                    {
+                        col.sorter ? <div class="meri-table-sort">
+                            <span onClick={withModifiers(() => tableSortChange(col, SortOrder.ascend), ['stop'])} class={["m-table-table-sort-icon", col.sortOrder === 'ascend' ? 'on' : '']}>
+                                <IconMeriComponentArrowUp size={16} />
+                            </span>
+                            <span onClick={withModifiers(() => tableSortChange(col, SortOrder.descend), ['stop'])} class={["m-table-table-sort-icon", col.sortOrder === 'descend' ? 'on' : '']}>
+                                <IconMeriComponentArrowDown size={16} />
+                            </span>
+                        </div> : null
+                    }
+                </div>
+                {/* 拖拽 */}
+                {
+                    col.resizable ? <TableHeaderColumnDrag column={col}></TableHeaderColumnDrag> : null
+                }
+            </th>
+        }
+
         // 渲染表头
-        const header = () => {
-            return (<div class="meri-table-header">
+        const renderHeader = () => {
+            return (<div class="meri-table-header" ref={refHeader} onScroll={scroll}>
                 <table class="meri-table-element" cellpadding="0" cellspacing="0">
                     {/* 渲染每行的宽 */}
                     {colgroup()}
                     <thead style="position: sticky; top: 0">
                         {
-                            levelGroupColumns.value.map((rows, index) => <tr class="meri-table-element-tr" key={index}>
+                            levelGroupColumns.value.map((rows, index) => <tr class="meri-table-element-tr meri-table-header-tr" key={index}>
                                 {
-                                    rows.map(col => <th class="meri-table-element-th" rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>  {col.title}</th>)
+                                    // 第一行渲染复选框
+                                    checkbox.value && !index ? renderHeaderCheckBox() : null
+                                }
+                                {
+                                    rows.map(col => col.show ? renderColumn(col) : null)
                                 }
                             </tr>)
                         }
                     </thead>
                 </table>
+                {setting.value ? <TableSetting columns={lastLevelColumns.value}></TableSetting> : null}
             </div>)
         }
 
-        const body = () => {
-            return (<div class="meri-table-body">
-                <table cellpadding="0" cellspacing="0">
+        // 渲染表格中的复选框
+        const renderBodyCheckBox = (row: Row) => {
+            const style: CSSProperties = {}
+            if (hasFixedLeft.value) {
+                style.left = 0;
+            }
+
+            return props.checkbox ? (<th style={style} class="meri-table-element-td meri-table-checkbox">
+                <CheckBox onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox>
+            </th>) : null
+        }
+
+
+        /**
+         * 渲染表格体中的单元格
+         * @param row 当前行
+         * @param col 当前列
+         * @param index 当前第几列
+         * @returns 单元格Vnode
+         */
+        const renderBodyRowCell = (row: Row, col: Column, index: number) => {
+
+            const style = index ? {} : GetTreePaddingLeftStyle(row);
+
+            return <td class={GetScrollClass(col, ["meri-table-element-td"])} style={GetPositionStyle(col)} key={col.dataIndex}>
+                <div class="meri-table-body-cell" style={style}>
+                    {/* 渲染对应的下拉 */}
+                    {!index && row.children && row.children.length ? renderBodyRowCellArrow(row) : null}
+                    {/* 渲染当行数据的复现框 */}
+                    {!index && row.checkbox ? <div class="m-table-rows-group-row-column-checkbox"><CheckBox onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox></div> : null}
+                    {
+                        // 每个列信息的渲染
+                        slots[col.dataIndex] ? slots[col.dataIndex]!(row) : <span class="m-table-rows-group-row-column-cell">{row[col.dataIndex]}</span>
+                    }
+                </div>
+            </td>;
+        }
+
+        // 渲染展开收齐图标
+        const renderBodyRowCellArrow = (row: Row) => {
+
+            // 展开收起变化
+            const arrowChange = () => {
+
+                row.open = !row.open;
+
+                const oldSize = row.size!;
+                // 通过子级控制当前行的高度
+                DeepChildren((item, parent) => {
+
+                    item.size = item.height;
+
+                    if (parent && parent.size) {
+                        if (row.value.open) {
+                            parent.size += item.height!;
+                        } else {
+                            parent.size -= item.height!;
+                        }
+                    }
+
+                }, row.children, row, false);
+
+                // 计算出变化的差距
+                const changeLen = row.size! - oldSize;
+                // 修改父级对应得高度
+                DeepParent(row, (parent, item) => {
+
+                    if (parent && parent.size) {
+                        // 减去之前的高度
+                        parent.size += changeLen;
+                    }
+                });
+            }
+            return (
+                <div class="meri-table-body-arrow" onClick={arrowChange}>{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div>
+            )
+        }
+
+        const renderBodyRow: (row: Row) => VNode = (row: Row) => {
+            return <>
+                <tr class="meri-table-element-tr" key={row.id}>
+                    {
+                        // 第一行渲染复选框
+                        checkbox.value ? renderBodyCheckBox(row) : null
+                    }
+                    {
+                        showlastLevelColumns.value.map((col, index) => renderBodyRowCell(row, col, index))
+                    }
+                </tr>
+                {
+                    Array.isArray(row.children) && row.open ? row.children.map((row: Row) => renderBodyRow(row)) : null
+                }
+            </>
+        }
+
+        console.log(tableDataSource.value);
+
+        // 渲染表格体
+        const renderBody = () => {
+            return (<div class="meri-table-body" ref={refBody} onScroll={scroll}>
+                <table class="meri-table-element" cellpadding="0" cellspacing="0">
                     {/* 渲染每行的宽 */}
                     {colgroup()}
                     <tbody>
                         {
-                            tableDataSource.value.map((row) => <tr key={row.id}>
-                                {
-                                    lastLevelColumns.value.map(col => <td key={col.dataIndex}>
-                                        123
-                                    </td>)
-                                }
-                            </tr>)
+                            tableDataSource.value.map((row) => renderBodyRow(row))
                         }
                     </tbody>
                 </table>
             </div>)
         }
 
-        console.log(levelGroupColumns.value);
-
         return () => {
+
+            nextTick(() => {
+                computedSrollArrived();
+            })
             return (
-                <div class="meri-table" ref={refTable}>
+                <div class="meri-table" style={cssVars} ref={refTable}>
+                    {/* 复现的弹窗 */}
+                    {(checkeds.value.length && slots.tooltip) ? renderTooltips() : null}
+
                     {/* 渲染表头 */}
                     {
-                        header()
+                        renderHeader()
                     }
+                    {/* 表格体 */}
                     {
-                        body()
+                        renderBody()
                     }
                 </div>
             )

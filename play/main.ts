@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-26 17:06:47
  */
 import { createApp } from "vue";
-import App from "./MergeTable.vue";
+import App from "./RreeTable.vue";
 import meri from "../packages/components";
 import overlay from "../packages/components/overlay";
 import popover from "../packages/components/popoverConfirm";

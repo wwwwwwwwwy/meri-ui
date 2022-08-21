@@ -6,8 +6,16 @@
 -->
 <template>
 	<h2>order</h2>
-	<div>
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"></m-table>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
+			<template #tooltip="{ checkeds }">
+				已选择 {{ checkeds.length }} 项目
+				(这块内容是插槽自己填写)
+				<m-button>下载</m-button>
+				<m-button>删除</m-button>
+				(这块内容是插槽自己填写)
+			</template>
+		</m-table>
 	</div>
 </template>
 
@@ -26,7 +34,7 @@ export default defineComponent({
 				return {
 					id: `id-${index}`,
 					'0': index,
-					'1': 100-index,
+					'1': 100 - index,
 					'2': `占位文字-${index}`,
 					'3': `占位文字-${index}`,
 					'4': `占位文字-${index}`,
@@ -41,8 +49,12 @@ export default defineComponent({
 		const list = ref(
 			_.range(8).map(index => ({
 				dataIndex: index.toString(),
-				title: `占位标题${index}`,
-				sorter: !index || index===1,
+				fixed: !index ? "left" : index === 7 ? "right" : "center",
+				title: `标题-${index}`,
+				sorter: !index || index === 1,
+				desc: index == 3 || index == 1 ? "描述描述描述描述描述描述" : null,
+				resizable: index === 2,
+				ellipsis: true,
 				weight: 1
 			}))
 		)
@@ -62,32 +74,13 @@ body,
 	justify-content: center;
 	align-items: center;
 }
+
 * {
 	box-sizing: border-box;
 }
-.aaa {
-	width: 200px;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-}
-.ssssss {
-	height: 100%;
-	width: 100%;
-	display: flex;
-}
-.left {
-	flex: 1;
-	overflow: auto;
-	margin-right: 20px;
-}
-.left > div {
-	height: 200px;
-}
-.left > div:nth-of-type(even) {
-	background-color: bisque;
-}
-.right {
-	flex: 0 0 230px;
+
+.container {
+	width: 80vw;
+	height: 600px;
 }
 </style>

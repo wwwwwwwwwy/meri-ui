@@ -32,8 +32,8 @@ const TableSort = defineComponent({
 
             return (
                 <div class="m-table-table-sort">
+                    {/* 向上箭头 */}
                     <span onClick={(e) => onChange(e, SortOrder.ascend)} class={["m-table-table-sort-icon", props.column?.sortOrder === 'ascend' ? 'on' : '']}>
-                        {/* 向上箭头 */}
                         <IconMeriComponentArrowUp size={16} />
                     </span>
                     {/* 向下箭头 */}
