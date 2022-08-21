@@ -27,7 +27,8 @@ const DatePickerProps = {
     type: {
         type: String,
         default: typeList.DATE,
-    }
+    },
+
 }
 
 export {DatePickerProps, typeList};

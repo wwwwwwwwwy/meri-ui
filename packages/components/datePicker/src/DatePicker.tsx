@@ -7,6 +7,7 @@ import {IconMeriActionLock} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
 import MonthTypePanel from "./component/MonthTypePanel";
+import DaterangePanel from "./component/DaterangePanel";
 
 const DatePicker = defineComponent({
     name: "DatePicker",
@@ -16,7 +17,8 @@ const DatePicker = defineComponent({
         IconMeriActionLock,
         DateTypePanel,
         YearTypePanel,
-        MonthTypePanel
+        MonthTypePanel,
+        DaterangePanel,
     },
     setup(props, {slots, attrs, emit}) {
         // 输入框中的选中值
@@ -60,9 +62,10 @@ const DatePicker = defineComponent({
                     {/*<YearTypePanel*/}
                     {/*    onChange={handleChange}*/}
                     {/*/>*/}
-                    <MonthTypePanel
-                        onChange={handleChange}
-                    />
+                    {/*<MonthTypePanel*/}
+                    {/*    onChange={handleChange}*/}
+                    {/*/>*/}
+                    <DaterangePanel/>
                 </div>
             )
         }

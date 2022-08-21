@@ -1,7 +1,7 @@
 /*
  * @Description: 日选择
  */
-import {defineComponent, h, PropType, computed, ref} from 'vue';
+import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import dayjs from 'dayjs';
 import _ from 'lodash';
@@ -9,7 +9,28 @@ import MSelect from "../../../select";
 
 const DateTypePanel = defineComponent({
     name: "DateTypePanel",
-    props: [],
+    props: {
+        // 是否是选择范围
+        isRange: {
+            type: Boolean,
+            default: false,
+        },
+        // 日期范围：开始时间/结束时间
+        rangeType: {
+            type: String,
+            default: ''
+        },
+        // hover时是否显示背景色
+        isShowHoverColor: {
+            type: Boolean,
+            default: false
+        },
+        // 最终的开始、结束时间
+        selectResult: {
+            type: Object,
+            default: () => ({})
+        }
+    },
     emits: ['change',],
     components: {
         IconMeriComponentArrowLeft,
@@ -17,6 +38,7 @@ const DateTypePanel = defineComponent({
         MSelect
     },
     setup(props, {slots, attrs, emit}) {
+        console.log("99999：", props);
         // 当前年
         const currentYear = new Date().getFullYear();
         // 当前月
@@ -31,8 +53,14 @@ const DateTypePanel = defineComponent({
         let selectedDate = ref();
         // 当前选中结果
         let selectedResult = ref('');
+        // 鼠标移入 - 最后一个日期
+        let hoverLastValue = ref('');
         // 周列表
         const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+        // 区间 - 开始时间选中结果
+        const startTimeResult = ref('');
+        // 区间 - 结束时间选中结果
+        const endTimeResult = ref('');
 
 
         // 帮助 - 是否是今天
@@ -44,7 +72,29 @@ const DateTypePanel = defineComponent({
         // 帮助 - 是否是当前选中天
         const helpGetIsCurrent = (day: string) => {
             const currentDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
-            return day && (selectedResult.value === currentDay);
+            if (!props.isRange) {
+                return day && (selectedResult.value === currentDay);
+            }
+            return day && (startTimeResult.value === currentDay || endTimeResult.value === currentDay);
+        }
+
+        // 帮助 - 当前是否在区间内
+        const helpGetIsRange = (day: string) => {
+            const selectedDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
+            const {startTime = '', endTime = ''} = props.selectResult || {};
+            const currentSelect = startTime || endTime;
+
+            if (!(hoverLastValue.value && currentSelect && day)) return false;
+            if (startTime && endTime) {
+                return selectedDay >= startTime && selectedDay <= endTime;
+            }
+
+            console.log("6666666：", selectedDay, currentSelect);
+            if (hoverLastValue.value <= currentSelect) {
+                return selectedDay >= hoverLastValue.value && selectedDay <= currentSelect;
+            } else {
+                return selectedDay >= currentSelect && selectedDay <= hoverLastValue.value;
+            }
         }
 
         /*计算属性 - start*/
@@ -86,15 +136,51 @@ const DateTypePanel = defineComponent({
 
         /*计算属性 - end*/
 
+        // 监听绑定值的变化
+        watch(() => attrs.modelValue, (newValue: any, oldValue: any) => {
+            selectedResult.value = newValue;
+        })
+
+        // 监听开始、结束时间
+        watch(() => attrs.selectTime, (newValue: any, oldValue: any) => {
+            startTimeResult.value = newValue.startTime;
+            endTimeResult.value = newValue.endTime;
+        }, {deep: true})
+
         /*事件 - 开始*/
         // 事件 - 天选中事件
         const handleDayClick = (day: string, event: Event) => {
-            console.log("点击：", day);
             selectedDate.value = day;
             const selectValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
-            selectedResult.value = selectValue;
-            // 触发选中事件
-            emit('change', selectValue, event);
+            if (!props.isRange) {
+                // 1. 单选
+                selectedResult.value = selectValue;
+                emit('change', selectValue, event);
+            } else {
+                // 2. 时间区间
+                if (!startTimeResult.value && !endTimeResult.value) {// (1)开始时间、结束时间都未选择
+                    startTimeResult.value = selectValue;
+                } else if (startTimeResult.value && endTimeResult.value) {// (2)开始时间、结束时间都已被选择
+                    // 替换结束时间
+                    if (endTimeResult.value <= selectValue) {
+                        endTimeResult.value = selectValue;
+                    } else {
+                        // 替换开始时间
+                        startTimeResult.value = selectValue;
+                    }
+                } else {
+                    // (3)开始时间已被选择/(4)结束时间已被选择
+                    const originalTime = startTimeResult.value || endTimeResult.value;
+                    if (originalTime > selectValue) {
+                        startTimeResult.value = selectValue;
+                        endTimeResult.value = originalTime;
+                    } else {
+                        startTimeResult.value = originalTime;
+                        endTimeResult.value = selectValue;
+                    }
+                }
+                emit('change', {startTime: startTimeResult.value, endTime: endTimeResult.value}, selectValue);
+            }
         }
         // 事件 - 年份切换
         const handleYearChange = (type: string) => {
@@ -113,6 +199,12 @@ const DateTypePanel = defineComponent({
             if (type === 'add' && selectedMonth.value < 12) {
                 selectedMonth.value += 1;
             }
+        }
+
+        // 事件 - 单元格鼠标移入事件
+        const handleDayMouseenter = (day: string) => {
+            day && (hoverLastValue.value = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD'));
+            // console.log("鼠标移入：", hoverLastValue.value);
         }
 
         /*事件 - 结束*/
@@ -213,7 +305,7 @@ const DateTypePanel = defineComponent({
                                 rows.value.map(o => {
                                     return (
                                         <tr>
-                                            {o.map(tdItem => (<td>
+                                            {o.map(tdItem => (<td class={helpGetIsRange(tdItem) && 'range'}>
                                                 <div
                                                     class={['date-node',
                                                         helpGetIsToday(tdItem) && 'today',
@@ -221,6 +313,9 @@ const DateTypePanel = defineComponent({
                                                     ]}
                                                     onClick={(event: Event) => {
                                                         handleDayClick(tdItem, event)
+                                                    }}
+                                                    onMouseenter={() => {
+                                                        handleDayMouseenter(tdItem)
                                                     }}
                                                 >
                                                     {tdItem}
