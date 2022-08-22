@@ -11,11 +11,14 @@ componentIndex: 2
 
 ## 演示
 
-### Type 类型 info/error
+### Type 类型 info/error 标题和内容
 
 <demo src="./test/type1.vue" langue="vue"  title="type等于info和error是二次弹窗，可不要标题，也可以自定义底部" desc="宽度固定不用设置宽度">
 </demo>
 
+###   底部插槽用法以及esc按键的支持
+<demo src="./test/type4.vue" langue="vue"  title="底部也是完全开放式的插槽" desc="底部内容自己插入">
+</demo>
 
 ###  类型 deafult
 <demo src="./test/type2.vue" langue="vue"  title="第一个弹窗高度不固定,距离视图上下各60，第二个高度固定可设置距离顶部距离" desc="内容和底部都以插槽方式插入">

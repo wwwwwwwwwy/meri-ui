@@ -59,6 +59,7 @@ const Modal = defineComponent({
             if (props.visible === true) {
                  
                 body.style.overflow = 'hidden'
+                classNames.push('m-modal-fade')
                 show.value = true
                 nextTick(() => {
                     console.log(content,'modal')
@@ -121,14 +122,14 @@ const Modal = defineComponent({
                     return <aside class='m-modal-main' style={{ marginLeft: -(props.width / 2) + 'px', width: props.width + 'px',top:topValue.value||'60px' }} ref='modal'>
                         <header>
                             <div class='m-modal-main-title'>{props.title}</div>
-                            {props.closeable?<div class='m-modal-main-svg' onClick={closeModal}><IconMeriComponentClose size={16}/></div>:null}
+                            {props.closeable?<div class='m-modal-main-svg' onClick={closeModal}><IconMeriComponentClose size={24}/></div>:null}
                         </header>
                         <div class='m-modal-main-content' ref='content' >
                             {slots.content?.()}
                         </div>
-                        {slots.footer ? <footer class={['m-main-handle', isShadow.value ? 'm-main-handle-shadow' : null]} style='height:70px'>
+                        {slots.footer ? <div class={['m-main-handle', isShadow.value ? 'm-main-handle-shadow' : null]} style='height:70px'>
                             {slots.footer?.()}
-                        </footer> :  <div class='m-modal-footer'>
+                        </div> :  <div class='m-modal-footer'>
                             <m-button  onClick={closeModal}>取消</m-button>
                             <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} style="margin-left:20px">确定</m-button>
                         </div>}
@@ -138,7 +139,7 @@ const Modal = defineComponent({
                     return <aside class='m-modal-full' >
                         <header>
                             <div class='m-modal-full-title'>{props.title}</div>
-                            <div class='m-modal-full-svg' onClick={closeModal}><IconMeriComponentClose size={16} /></div>
+                            <div class='m-modal-full-svg' onClick={closeModal}><IconMeriComponentClose size={24} /></div>
                         </header>
                         <div class='m-modal-full-content' ref='content' style={{ minHeight: minHeight + 'px' }}>
                             {slots.content?.()}
