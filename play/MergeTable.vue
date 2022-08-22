@@ -7,7 +7,14 @@
 <template>
 	<h2>order</h2>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"></m-table>
+		<m-table
+			:columns="list"
+			:mergeMethod="mergeMethod"
+			:dataSource="data"
+			:setting="true"
+			:checkbox="true"
+			:columnLine="true"
+		></m-table>
 	</div>
 </template>
 
@@ -16,6 +23,7 @@
 import { defineComponent, h, reactive, ref } from 'vue'
 import _ from 'lodash'
 import { MTable } from '../packages/components'
+import { Column, Row } from '../packages/components/table/src/TableProps'
 export default defineComponent({
 	components: {
 		MTable
@@ -40,12 +48,33 @@ export default defineComponent({
 
 		let num = 0
 
+		const mergeMethod = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
+			// if (rowIndex == 0 && (colIndex == 0 || colIndex == 2)) {
+			// 	return {
+			// 		rowspan: 3,
+			// 		colspan: 1
+			// 	}
+			// }
+
+			// if ((rowIndex == 1 || rowIndex == 2) && (colIndex == 0 || colIndex == 2)) {
+			// 	return {
+			// 		rowspan: 0
+			// 	}
+			// }
+
+
+			return {
+				rowspan: 1,
+				colspan: 1
+			}
+		}
+
 		const list = ref([
 			{
 				dataIndex: (num++ + 5).toString(),
 				title: `一级标题0`,
-				fixed: "left",
-				resizable: true,
+				fixed: 'left',
+				resizable: true
 			},
 			..._.range(2).map(i => ({
 				dataIndex: i.toString(),
@@ -67,11 +96,11 @@ export default defineComponent({
 				dataIndex: (num++ + 10).toString(),
 				title: `一级标题3`,
 				resizable: true,
-				fixed: "right"
+				fixed: 'right'
 			}
 		])
 
-		return { list, data }
+		return { list, data, mergeMethod }
 	}
 })
 </script>

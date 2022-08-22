@@ -1,11 +1,41 @@
 import { CSSProperties } from "vue";
 import { get, isArray, isNumber, isUndefined } from "lodash"
-import { Children, Column, Fixed, Parent, Rect, Row, SortOrder } from "./TableProps";
+import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from "./TableProps";
 import { Size } from '../../utils/types';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 
 // 默认文字朝向
 export const DefaultAlign = "left";
+
+// 根据当前列的选中状态判断其是否已经显示
+export const GetShowOfColumn = (col: Column) => {
+    if (col.onlyShow) return true;
+
+    if (col.checked === CheckboxState.checked) return true;
+
+    if (col.checked === CheckboxState.notNull) return true;
+
+    if (col.checked === CheckboxState.uncheck) return false;
+}
+
+// 计算单元格合并
+export const GetMergeAttrs = (row: Row, col: Column, rowIndex: number, colIndex: number, callback?: (row: Row, col: Column, rowIndex: number, colIndex: number) => TypeAttrs) => {
+
+    let merge = {
+        rowspan: 1,
+        colspan: 1
+    }
+
+    if (callback) {
+
+        const result = callback(row, col, rowIndex, colIndex);
+
+        merge.rowspan = isUndefined(result.rowspan) ? 1 : result.rowspan;
+        merge.colspan = isUndefined(result.colspan) ? 1 : result.colspan;
+    }
+
+    return merge;
+}
 
 /**
  * 获取树形表格的下拉之后的偏移量
@@ -111,10 +141,10 @@ export const GetStyleOfColWidth = (width = 48, minWidth?: number, maxWidth?: num
 export const GetStyleOfCol = (rect: Column) => {
 
     // 获取矩形配置
-    const { width, minWidth, maxWidth } = rect;
+    const { colWidth, minWidth, maxWidth } = rect;
 
     const style: CSSProperties = {
-        width: width ? `${width}px` : void 0,
+        width: colWidth ? `${colWidth}px` : void 0,
         minWidth: minWidth ? `${minWidth}px` : void 0,
         maxWidth: maxWidth ? `${maxWidth}px` : void 0,
     };
@@ -129,10 +159,10 @@ export const GetStyleOfCol = (rect: Column) => {
 export const GetStyleOfRect = (rect: Column) => {
 
     // 获取矩形配置
-    const { width, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect;
+    const { colWidth, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect;
 
     const style: CSSProperties = {
-        width: width ? `${width}px` : void 0,
+        width: colWidth ? `${colWidth}px` : void 0,
         minWidth: minWidth ? `${minWidth}px` : void 0,
         maxWidth: maxWidth ? `${maxWidth}px` : void 0,
     };
@@ -247,14 +277,6 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
     const lastLevelColumns: Column[] = [];
     // 按照分组的集合
     const levelGroupColumns: Column[][] = [];
-
-    // 保存之前的历史值
-    let history: any = {};
-
-    for (const col of columnMap.values()) {
-        history[col.dataIndex] = col;
-    }
-
     // 表头的索引平铺
     columnMap.clear();
 
@@ -268,13 +290,8 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
             const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
-            // 优先取父级
-            const show = parent && !isUndefined(parent.show) ? parent.show :
-                // 优先取历史（用户可能操作过）
-                history[item.dataIndex] ? history[item.dataIndex].show :
-                    // 最后取自身设置
-                    isUndefined(item.show) ? true : item.show;
-            const col = { level, fixed, parent, show, ...item };
+
+            const col = { level, fixed, parent, ...item };
 
             // 按照层级进行划分
             if (levelGroupColumns[col.level]) {
@@ -316,8 +333,6 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
         return aValue - bValue;
     }));
 
-    history = undefined;
-
     return {
         groupColumns,
         lastLevelColumns,
@@ -337,7 +352,7 @@ export const computedAvgWidth = (columns: Column[], tableWidth: number, ignoreWi
     let usedFlex = 0;
     for (const col of columns) {
         // 如果该列进行展示则进行计算
-        if (col.show) {
+        if (GetShowOfColumn(col)) {
             if (col.weight) {
                 usedFlex += col.weight;
             } else if (col.width) {
@@ -363,7 +378,7 @@ export const setRowSpan = (rows: Column[][]) => {
         for (const col of columns) {
             // 如果是是最后一级则填充剩余所有的纵向列
             if (isNumber(col.level)) {
-                debugger;
+
                 if (Array.isArray(col.children)) {
                     if (col.children.length) {
                         col.rowspan = 1;
@@ -382,19 +397,31 @@ export const setRowSpan = (rows: Column[][]) => {
  * 从下往上执行计算对应得横向合并的列
  * @param columns 最底层的列集合
  */
-export const setColSpan = (rows: Column[][]) => {
-    for (const columns of [...rows].reverse()) {
+export const setColSpan = (cols: Column[][]) => {
+    for (const columns of [...cols].reverse()) {
         for (const col of columns) {
-
+            debugger;
             if (Array.isArray(col.children)) {
                 if (col.children.length) {
-                    col.colspan = col.children.reduce((con, item) => con += (item.colspan || 0), 0);
+                    col.colspan = col.children.reduce((con, item) => con += GetShowOfColumn(item) ? (item.colspan || 0) : 0, 0);
                 } else {
                     col.colspan = 1;
                 }
             } else {
                 col.colspan = 1;
             }
+        }
+    }
+}
+
+/**
+ * 设置所有表头显示的勾选状态
+ * @param cols 表头集合
+ */
+export const setChecked = (cols: Column[][]) => {
+    for (const columns of [...cols].reverse()) {
+        for (const col of columns) {
+            col.checked = getCheckStateFromChildren(col, CheckboxState.checked);
         }
     }
 }
@@ -409,22 +436,22 @@ export const setColSpan = (rows: Column[][]) => {
 export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number) => {
     // 计算所有列的宽度
     for (const col of columns) {
-        if (col.show) {
+        if (GetShowOfColumn(col)) {
             // 先计算自身的宽度
             if (col.weight) {
                 // 给出默认的最小值
-                col.width = Math.max(minWidth, (col.weight) * avgWidth);
+                col.colWidth = Math.max(minWidth, (col.weight) * avgWidth);
             } else if (col.width) {
-
+                col.colWidth = col.width;
             } else {
-                col.width = Math.max(minWidth, 1 * avgWidth);
+                col.colWidth = Math.max(minWidth, 1 * avgWidth);
             }
             // 对父级得宽度进行累加
             DeepParent<Column>(col, (parent, item) => {
-                parent.width = (parent.width || 0) + item.width!
+                parent.colWidth = (parent.colWidth || 0) + item.colWidth!
             })
         } else {
-            col.width = 0;
+            col.colWidth = 0;
         }
 
     }
@@ -441,21 +468,21 @@ export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
     // 计算所有固定列的定位
     for (const groupColumns of levelGroupColumns) {
 
-        groupColumns.filter(item => item.fixed === "left" && item.show).forEach((item, index, content) => {
+        groupColumns.filter(item => item.fixed === "left" && GetShowOfColumn(item)).forEach((item, index, content) => {
             // 前端一个的定位
             const before = content[index - 1];
             if (before) {
-                item.left = before.left! + before.width!;
+                item.left = before.left! + before.colWidth!;
             } else {
                 item.left = left;
             }
         })
 
-        groupColumns.filter(item => item.fixed === "right" && item.show).reverse().forEach((item, index, content) => {
+        groupColumns.filter(item => item.fixed === "right" && GetShowOfColumn(item)).reverse().forEach((item, index, content) => {
             // 前端一个的定位
             const before = content[index - 1];
             if (before) {
-                item.right = before.right! + before.width!;
+                item.right = before.right! + before.colWidth!;
             } else {
                 item.right = 0;
             }
@@ -622,7 +649,7 @@ export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T
  * 联动修改父级及子集的状态
  * @param row 当前行
  */
-export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
+export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState) => {
     // 获取当前的选中状态
     const newCheckState = state || getChangeCheckState(row.checked);
     // 修改当前行的状态
@@ -638,38 +665,50 @@ export const linkageChangeCheckState = (row: Row, state?: CheckboxState) => {
 
     // 重新计算所有父级得状态
     DeepParent(row, (parent, item) => {
-        // 已经选中的数量
-        let checked = 0;
-        // 未被选中的数据
-        let unCheck = 0;
-        // 部分被选中的状态
-        let notNull = 0;
 
-        if (Array.isArray(parent.children)) {
-            // 统计所有的状态
-            for (const item of parent.children) {
-                switch (item.checked) {
-                    case CheckboxState.checked:
-                        checked++;
-                        break;
-                    case CheckboxState.notNull:
-                        notNull++;
-                        break;
-                    default:
-                        unCheck++;
-                        break;
-                }
-            }
+        parent.checked = getCheckStateFromChildren(parent, CheckboxState.checked);
+    })
+}
 
-            if (checked === parent.children.length) {
-                parent.checked = CheckboxState.checked;
-            } else if (unCheck === parent.children.length) {
-                parent.checked = CheckboxState.uncheck;
-            } else {
-                parent.checked = CheckboxState.notNull;
+/**
+ * 根据子行的选中状态获取当前行的选中状态
+ * @param col 当前行或列
+ * @param state 默认的状态
+ */
+export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxState.checked) => {
+    // 已经选中的数量
+    let checked = 0;
+    // 未被选中的数据
+    let unCheck = 0;
+    // 部分被选中的状态
+    let notNull = 0;
+
+    if (Array.isArray(col.children)) {
+        // 统计所有的状态
+        for (const item of col.children) {
+            switch (item.checked) {
+                case CheckboxState.checked:
+                    checked++;
+                    break;
+                case CheckboxState.notNull:
+                    notNull++;
+                    break;
+                default:
+                    unCheck++;
+                    break;
             }
         }
-    })
+
+        if (checked === col.children.length) {
+            return CheckboxState.checked;
+        } else if (unCheck === col.children.length) {
+            return CheckboxState.uncheck;
+        } else {
+            return CheckboxState.notNull;
+        }
+    }
+
+    return state;
 }
 
 /**

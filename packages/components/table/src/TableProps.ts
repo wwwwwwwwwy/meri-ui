@@ -14,6 +14,14 @@ export const fixed = {
     default: false
 }
 
+// 合并单元格的对象
+export type TypeAttrs = {
+    // 合并行 0 为不显示
+    rowspan: number,
+    // 合并列
+    colspan: number
+}
+
 // 矩形样式
 export type Rect = {
     // 对其方式
@@ -79,13 +87,17 @@ export type Column = {
     // 当前是否正在被拖拽
     onReSize?: boolean;
     // 当前列是否展示
-    show?: boolean;
+    // show?: boolean;
     // 当前列必须展示
     onlyShow?: boolean;
     // 横向合并的列
     rowspan?: number;
     // 纵向合并的列
     colspan?: number;
+    // 当前列是否被选中
+    checked?: CheckboxState;
+    // 当前单元格的宽
+    colWidth?: number;
 } & Rect;
 
 /**
@@ -232,6 +244,16 @@ export const SortCallBack = {
     type: Function as PropType<(col: Column, state: SortOrder, rows: Row[]) => Row[]>,
 }
 
+// 合并单元格的方法
+export const mergeMethod = {
+    type: Function as PropType<(row: Row, col: Column, rowIndex: number, colIndex: number) => TypeAttrs>,
+}
+
+// 是否可以拖拽改变列的排序
+export const resizable = {
+    type: Boolean as PropType<boolean>
+}
+
 // 拥有子集
 export type Children<T> = {
     children?: T[]
@@ -250,5 +272,8 @@ export default {
     size,
     defaultCheckeds,
     colunmMinWidth,
-    dragColumn
+    dragColumn,
+    mergeMethod,
+    columnLine,
+    resizable
 }

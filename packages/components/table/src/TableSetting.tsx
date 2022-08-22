@@ -1,17 +1,18 @@
-import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport, withModifiers } from 'vue';
-import { Column, columns } from "./TableProps"
+import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport, withModifiers, VNode } from 'vue';
+import { Column, columns, resizable } from "./TableProps"
 import { IconMeriActionSetting } from "meri-icon"
 import { onClickOutside, useDropZone, useElementBounding } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { round } from "lodash";
-import { arrMoveTo } from './utils';
+import { arrMoveTo, linkageChangeCheckState } from './utils';
 import dots from "../../../static/img/dots.png"
 
 
 const TableSetting = defineComponent({
     name: "TableSetting",
     props: {
+        resizable,
         // 当前表头
         columns,
     },
@@ -94,14 +95,35 @@ const TableSetting = defineComponent({
          * @param state 被修改后台的装填
          */
         const onChange = (item: Column, state: CheckboxState) => {
+
             if (item.onlyShow) return;
 
-            item.show = state === CheckboxState.checked;
+            linkageChangeCheckState(item, state)
 
             // 重置表头
             if (reInitTableHeader) {
                 reInitTableHeader(columns.value);
             }
+        }
+
+        const renderColums: (col: Column) => VNode = (col: Column) => {
+
+            const style: CSSProperties = {};
+
+            if (col.level) {
+                style.paddingLeft = `${col.level * 20 + 16}px`
+            }
+
+            return <>
+                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable} class="column-item">
+                    {props.resizable ? <img draggable="false" class="column-item-img" src={dots} /> : null}
+                    <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
+                    <span class="column-item-title">{col.title}</span>
+                </div>
+                {
+                    col.children && col.children.length ? col.children.map(col => renderColums(col)) : null
+                }
+            </>
         }
 
         return () => {
@@ -114,11 +136,7 @@ const TableSetting = defineComponent({
                         open.value ? (<Teleport to="body">
                             <div style={position.value} ref={list} class="m-table-setting-view">
                                 {
-                                    columns.value.map((col: Column, index) => (<div key={col.dataIndex} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable="true" class="column-item">
-                                        <img draggable="false" class="column-item-img" src={dots} />
-                                        <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.onlyShow || col.show ? CheckboxState.checked : CheckboxState.uncheck}></CheckBox>
-                                        <span class="column-item-title">{col.title}</span>
-                                    </div>))
+                                    columns.value.map((col: Column) => renderColums(col))
                                 }
                             </div>
                         </Teleport>) : null

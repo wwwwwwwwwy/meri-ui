@@ -636,6 +636,14 @@
     --line-height: 38px;
     // 滚动条宽度
     --scroll-width: @scroll-width ;
+
+    &.x-line {
+        --border-x: 1px;
+
+        .@{meri-table-header}-drag {
+            border: none !important;
+        }
+    }
 }
 
 // 表头
@@ -677,6 +685,13 @@
         }
     }
 
+    &:hover {
+        .@{meri-table-header}-drag {
+            border-left: 1px solid var(--gray-400);
+            border-right: 1px solid var(--gray-400);
+        }
+    }
+
     &-drag {
         position: absolute;
         right: 0;
@@ -684,9 +699,7 @@
         width: 8px;
         top: 50%;
         transform: translateY(-50%);
-        border-left: 1px solid var(--gray-400);
-        border-right: 1px solid var(--gray-400);
-        cursor: pointer;
+        cursor: col-resize;
 
         &::after {
             position: absolute;
@@ -749,6 +762,19 @@
         display: flex;
         // justify-content: center;
         align-items: center;
+
+        &-checkbox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 16px;
+            height: 16px;
+            margin: 0 4px;
+
+            .checkbox {
+                margin-right: 0;
+            }
+        }
     }
 
     &-tr:hover {
@@ -778,6 +804,8 @@
             box-sizing: border-box;
             padding: 0 16px;
             border-bottom: 1px solid var(--gray-300);
+            border-right: var(--border-x) solid var(--gray-300);
+
             // border: .5px solid lightblue;
 
             // 两边滚动的阴影
