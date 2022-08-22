@@ -420,34 +420,38 @@ const Tree = defineComponent({
         }
         //判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
         const scrollToSelected = (node?:TreeNode)=>{
-            currentNode.value = null
-            let firstNode = Array.from(selected.value).find(i=>!i[nodeChildren]?.length)
-            let current = node || firstNode
-            if(!current){
-                return
-            }
-            let tempList:Array<TreeNode> = []
-            while (current?.parent) {
-                current.parent.open = true
-                tempList = [...tempList,...current.parent[nodeChildren]]
-                current = current.parent
-            }
-            if(props.virtual){
-                tempList.forEach((i)=>i.visible = true)
-                nextTick(()=>{
-                    let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
-                    if(index*props.itemHeight>treeHeight){
-                        scrollTo(index)
-                    }
-                })
-            }else{
-                nextTick(()=>{
-                    let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]].offsetTop
-                    if(top>treeHeight){
-                        mTree.value.scrollTo(0,top)
-                    }
-                })
-            }
+            return new Promise((resolve,reject)=>{
+                currentNode.value = null
+                let firstNode = Array.from(selected.value).find(i=>!i[nodeChildren]?.length)
+                let current = node || firstNode
+                if(!current){
+                    return
+                }
+                let tempList:Array<TreeNode> = []
+                while (current?.parent) {
+                    current.parent.open = true
+                    tempList = [...tempList,...current.parent[nodeChildren]]
+                    current = current.parent
+                }
+                if(props.virtual){
+                    tempList.forEach((i)=>i.visible = true)
+                    nextTick(()=>{
+                        let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
+                        if(index*props.itemHeight>treeHeight){
+                            scrollTo(index)
+                            resolve(index*props.itemHeight)
+                        }
+                    })
+                }else{
+                    nextTick(()=>{
+                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]].offsetTop
+                        if(top>treeHeight){
+                            mTree.value.scrollTo(0,top)
+                            resolve(top)
+                        }
+                    })
+                }
+            })
 
         }
 
@@ -470,7 +474,7 @@ const Tree = defineComponent({
             //icon 展开图标
             const icon = (node:TreeNode)=>(
                 node[nodeChildren]?.length?
-                <span class={['icon icon-arrow',node.open?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
+                <span class={['icon icon-arrow',node.open?'icon-open':'',(props.detachHoverAction && (!props.multiple || props.lastStage))?'icon-arrow-unset':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
                     <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
                 </span>
                 :<span class="icon"></span>

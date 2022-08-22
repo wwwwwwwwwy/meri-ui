@@ -65,7 +65,6 @@ const Select = defineComponent({
 					selfOpenDelay.value = selfOpen.value
 				}, 200)
 				refTrigger.value.blur()
-				handleCancel()
 				emit('blur')
 			}
 		})
@@ -290,7 +289,7 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				blur()
+				handleCancel()
 			},
 			{ ignore: [refPopup] }
 		)
@@ -339,6 +338,10 @@ const Select = defineComponent({
 				const top = (el?.offsetTop || 0) - 60
 				refPopupContent.value.scrollTop = top
 			})
+		}
+
+		const scrollToPos = (top: number) => {
+			refPopupContent.value && (refPopupContent.value.scrollTop = top)
 		}
 
 		// 依赖注入
@@ -498,7 +501,7 @@ const Select = defineComponent({
 				</div>
 			)
 		}
-		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray }
+		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray, scrollToPos }
 	},
 	render() {
 		return this.selectRender()

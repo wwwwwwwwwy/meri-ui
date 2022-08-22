@@ -33,13 +33,15 @@ const Tag = defineComponent({
 
 		const isEllipsis = useIsShowTips(content)
 
+		const isMouseEnter = useIsShowTips(content, false)
+
 		const getIsShowTip = computed((): boolean => {
 			if (props.isShowTip === false) return false
 			if (props.maxTagWidth) {
 				return isEllipsis.value
 			}
 			if (props.maxTagTextLength) {
-				return props.content.length > props.maxTagTextLength
+				return props.content.length > props.maxTagTextLength ? isMouseEnter.value : false
 			}
 			return false
 		})

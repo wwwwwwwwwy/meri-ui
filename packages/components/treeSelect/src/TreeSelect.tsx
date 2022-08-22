@@ -56,16 +56,17 @@ const TreeSelect = defineComponent({
 		const maxScrollHeight = 308
 
 		const search = ref('')
-		const selectOpen = () => {
-			setTimeout(() => {
-				tree.value!.scrollToSelected()
-			}, 0);
+		const selectOpen = async() => {
+			let top = await tree.value!.scrollToSelected()
+			setTimeout(()=>{
+				nextTick(()=>{
+					select.value?.scrollToPos(top as number)
+				})
+			},100)
 		}
 		watch(()=>search.value,(newVal,oldVal)=>{
 			if(props.searchable && !isEqual(newVal,oldVal) && newVal===''){
-				setTimeout(() => {
-					tree.value!.scrollToSelected()
-				}, 0);
+				selectOpen()
 			}
 		})
 		const selectData: Ref<selectIds[]> = ref([])
