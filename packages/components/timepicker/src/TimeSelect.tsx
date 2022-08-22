@@ -2,7 +2,7 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-12 18:50:53
+ * @LastEditTime: 2022-08-22 20:27:22
  * @Description: 时间组件
  */
 import {  CSSProperties, defineComponent, h, } from 'vue';
@@ -19,7 +19,7 @@ import { onMounted } from 'vue';
 const TimeSelect = defineComponent({
     name: "TimeSelect",
     props: TimePickerTriggerProps,
-    emits: ['update:modelValue'],
+    emits: ['update:modelValue','change'],
     setup(props, { slots, attrs, emit }) {
         const [hours, minutes, seconds] = countNumber(props.stepH,props.stepM,props.stepS);
         const refH = templateRef<any>('refH', null);
@@ -60,7 +60,7 @@ const TimeSelect = defineComponent({
                     // if(hours.filter( i => Number(i.time) == defaultH).length){
                     //     setTime(refH, defaultH,'',props.stepH)
                     // }else{
-                        debugger
+                        // debugger
                         const defa:any = hours.find( i => Number(i.time)>=defaultH);
                         setTime(refH, Number(defa.time),'',props.stepH)
                     // }
@@ -108,7 +108,6 @@ const TimeSelect = defineComponent({
             const setpType = v=='refM'?props.stepM:v=="refH"?props.stepH:props.stepS;
             const st = Math.ceil(target.scrollTop / 34)*Number(setpType);
             const cust = st < 10 ? '0' + st : st.toString();
-            debugger
             if (v == 'refM') {
                 //如果滚动到disbled，不触发emit
                 if (!isDisabledM(cust)) {
@@ -142,9 +141,11 @@ const TimeSelect = defineComponent({
                         }
                     }
                     if (props.format == 'ms') {
-                        emit('update:modelValue', toggleStr(0, 2, props.modelValue, st, props.format))
+                        // emit('update:modelValue', toggleStr(0, 2, props.modelValue, st, props.format))
+                        emitList(toggleStr(0, 2, props.modelValue, st, props.format))
                     } else {
-                        emit('update:modelValue', toggleStr(3, 5, props.modelValue, st, props.format))
+                        // emit('update:modelValue', toggleStr(3, 5, props.modelValue, st, props.format))
+                        emitList(toggleStr(3, 5, props.modelValue, st, props.format))
                     }
                 }
 
@@ -172,16 +173,19 @@ const TimeSelect = defineComponent({
                         //判断当前秒是否可选，如果可选状态，直接滚动秒为props.modelValue 的秒
                         setTime(refS, queryDefaultTime(6, 8, props.modelValue),'',props.stepS)
                     }
-                    emit('update:modelValue', toggleStr(0, 2, props.modelValue, st, props.format))
+                    // emit('update:modelValue', toggleStr(0, 2, props.modelValue, st, props.format))
+                    emitList(toggleStr(0, 2, props.modelValue, st, props.format))
                 }
 
             } else {
                 //如果滚动到disbled，不触发emit
                 if (!isDisabledS(cust)) {
                     if (props.format == 'ms') {
-                        emit('update:modelValue', toggleStr(3, 5, props.modelValue, st, props.format))
+                        // emit('update:modelValue', toggleStr(3, 5, props.modelValue, st, props.format))
+                        emitList(toggleStr(3, 5, props.modelValue, st, props.format))
                     } else {
-                        emit('update:modelValue', toggleStr(6, 8, props.modelValue, st, props.format))
+                        // emit('update:modelValue', toggleStr(6, 8, props.modelValue, st, props.format))
+                        emitList(toggleStr(6, 8, props.modelValue, st, props.format))
                     }
                 }
 
@@ -194,6 +198,10 @@ const TimeSelect = defineComponent({
                 htimer = null;
             }, 40);
         }, 60)
+        const emitList = (v:string) => {
+            emit('update:modelValue',v)
+            emit('change')
+        }
         //选中时刻
         const setTime = (target: any, i: number, type?: string,step?:number) => {
             // const setpType = target=='refM'?props.stepM:target=="refH"?props.stepH:props.stepS;

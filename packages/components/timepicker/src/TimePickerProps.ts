@@ -3,7 +3,7 @@
  * @Author: zhangjiaqi
  * @Date: 2022-08-04 16:50:11
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-12 17:49:35
+ * @LastEditTime: 2022-08-22 20:09:10
  * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion: 
  */
@@ -110,6 +110,48 @@ export const TimePickerProps = {
 	},
 	errorText:{
 		type: String as PropType<string>,//是否隐藏删除icon
+		default: ''
+	},
+	stepH:{
+		type: Number as PropType<number>,//是否隐藏删除icon
+		default: 1
+	},
+	stepS:{
+		type: Number as PropType<number>,//是否隐藏删除icon
+		default: 1
+	},
+	stepM:{
+		type: Number as PropType<number>,//是否隐藏删除icon
+		default: 1
+	}
+} as const
+export const TimePickerPanelProps = {
+	time: {
+		type: String as PropType<string>,
+		default: ''
+	},
+	format: {
+		type: String as unknown as PropType<TimeType>,
+		default: 'hms'
+	},
+	range: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	modelValue:{
+		type: String as PropType<string>,
+		default: ''
+	},
+	disabled: {
+		type: Boolean as PropType<Disabled>,
+		default: false
+	},
+	currentTime:{
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	scopeTime:{
+		type: String as PropType<string>,
 		default: ''
 	},
 	stepH:{
