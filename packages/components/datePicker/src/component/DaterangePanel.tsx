@@ -15,20 +15,26 @@ const DaterangePanel = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         // 选中类型：1. 全部在开始面板；2. 全部在结束面板；3. 一个在开始面板、一个在结束面板
-        let firstPanel = ref({});
-        let secondPanel = ref({});
+        let firstPanel = ref({startTime: '', endTime: ''});
+        let secondPanel = ref({startTime: '', endTime: ''});
+        // 鼠标hover的最后一个时间点
+        let hoverLastValue = ref('');
 
         /*计算属性 - start*/
+        // 最终的选中结果
         const selectResult = computed(() => {
             const fStart = firstPanel.value.startTime;
             const fEnd = firstPanel.value.endTime;
             const sStart = secondPanel.value.startTime;
             const sEnd = secondPanel.value.endTime;
-            const startTime = fStart ? fStart : sStart;
-            const endTime = startTime ? (fEnd ? fEnd : (sStart ? sStart : sEnd)) : '';
+            const resultList = [fStart, fEnd, sStart, sEnd].filter(o => o.length);
+            const startTime = resultList.length ? resultList[0] : '';
+            const endTime = resultList.length > 1 ? resultList[1] : '';
             return {
                 startTime,
-                endTime
+                endTime,
+                // 开始、结束时间都已被选中时， "allFirst"：选中项都在第一个面板；'allSecond'：选中项都在第二个面板
+                type: (startTime && endTime) ? (fStart && fEnd ? 'allFirst' : (sStart && sEnd ? 'allSecond' : '')) : '',
             }
         })
         /*计算属性 - end*/
@@ -60,6 +66,12 @@ const DaterangePanel = defineComponent({
             }
         }
 
+        // 事件 - 时间mouseenter
+        const handleMouseenter = (value: string) => {
+            console.log("hover：", value);
+            hoverLastValue.value = value;
+        }
+
         // 事件 - 确定
         const handleConfim = () => {
 
@@ -76,19 +88,21 @@ const DaterangePanel = defineComponent({
                             key='1'
                             rangeType="start"
                             isRange={true}
-                            isShowHoverColor={helpGetSelectCount(1)}
                             selectTime={firstPanel.value}
                             selectResult={selectResult.value}
+                            hoverLastValue={hoverLastValue.value}
                             onChange={handleFirstPanelChange}
+                            onHandleMouseenter={handleMouseenter}
                         />
                         <DateTypePanel
                             key='2'
                             rangeType="end"
                             isRange={true}
-                            isShowHoverColor={helpGetSelectCount(1)}
                             selectTime={secondPanel.value}
                             selectResult={selectResult.value}
+                            hoverLastValue={hoverLastValue.value}
                             onChange={handleSecondPanelChange}
+                            onHandleMouseenter={handleMouseenter}
                         />
                     </div>
                     <div class='m-date-range-panel__btn'>

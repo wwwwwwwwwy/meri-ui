@@ -20,25 +20,24 @@ const DateTypePanel = defineComponent({
             type: String,
             default: ''
         },
-        // hover时是否显示背景色
-        isShowHoverColor: {
-            type: Boolean,
-            default: false
-        },
         // 最终的开始、结束时间
         selectResult: {
             type: Object,
             default: () => ({})
+        },
+        // 最后一个Hover的时间
+        hoverLastValue: {
+            type: String,
+            default: ''
         }
     },
-    emits: ['change',],
+    emits: ['change', 'handleMouseenter'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
         MSelect
     },
     setup(props, {slots, attrs, emit}) {
-        console.log("99999：", props);
         // 当前年
         const currentYear = new Date().getFullYear();
         // 当前月
@@ -53,8 +52,6 @@ const DateTypePanel = defineComponent({
         let selectedDate = ref();
         // 当前选中结果
         let selectedResult = ref('');
-        // 鼠标移入 - 最后一个日期
-        let hoverLastValue = ref('');
         // 周列表
         const weeks = ['日', '一', '二', '三', '四', '五', '六'];
         // 区间 - 开始时间选中结果
@@ -81,19 +78,26 @@ const DateTypePanel = defineComponent({
         // 帮助 - 当前是否在区间内
         const helpGetIsRange = (day: string) => {
             const selectedDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
-            const {startTime = '', endTime = ''} = props.selectResult || {};
+            const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
             const currentSelect = startTime || endTime;
+            const hoverLastValue = props.hoverLastValue || ''
+            console.log("6666666：", startTime, endTime, props.rangeType, type);
 
-            if (!(hoverLastValue.value && currentSelect && day)) return false;
+            if (!(hoverLastValue && currentSelect && day)) return false;
+            // 开始时间、结束时间都已选中
             if (startTime && endTime) {
-                return selectedDay >= startTime && selectedDay <= endTime;
+                // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
+                if (!type || (props.rangeType === 'start' && type === 'allFirst') || (props.rangeType === 'end' && type === 'allSecond')) {
+                    return selectedDay >= startTime && selectedDay <= endTime;
+                }
+                return false;
             }
 
-            console.log("6666666：", selectedDay, currentSelect);
-            if (hoverLastValue.value <= currentSelect) {
-                return selectedDay >= hoverLastValue.value && selectedDay <= currentSelect;
+            // 仅仅选择了一个时间，hover时需更改背景色
+            if (hoverLastValue <= currentSelect) {
+                return selectedDay >= hoverLastValue && selectedDay <= currentSelect;
             } else {
-                return selectedDay >= currentSelect && selectedDay <= hoverLastValue.value;
+                return selectedDay >= currentSelect && selectedDay <= hoverLastValue;
             }
         }
 
@@ -203,8 +207,10 @@ const DateTypePanel = defineComponent({
 
         // 事件 - 单元格鼠标移入事件
         const handleDayMouseenter = (day: string) => {
-            day && (hoverLastValue.value = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD'));
-            // console.log("鼠标移入：", hoverLastValue.value);
+            if (day) {
+                let hoverLastValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
+                emit('handleMouseenter', hoverLastValue)
+            }
         }
 
         /*事件 - 结束*/
