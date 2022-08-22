@@ -4,16 +4,9 @@
     <m-modal type='info' v-model:visible='show' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'
       @close='close'>
     </m-modal>
-    <m-modal type='error' v-model:visible='shows'  :content='"底部样式可以自定义，标题可以没有，只有内容"'
+    <m-modal type='info' v-model:visible='shows'  :content='"这个弹窗没有标题，只有内容。也可以没有有内容只有标题"'
       @close='close'>
-      <template #footer>
-        <div>
-          <div class='footer'>
-            <m-button @click="closeModals">cancle</m-button>
-            <m-button @click="closeModals">sure</m-button>
-          </div>
-        </div>
-      </template>
+      
     </m-modal>
 	 <m-modal type='error' v-model:visible='showError'  :title="'默认的警告弹窗'" :content='"底部样式可以自定义，标题可以没有，只有内容"'
       @close='close'>
@@ -22,7 +15,7 @@
 	<div>
     <m-button type="primary" @click="openModal">打开默认info弹窗</m-button>
 	<m-button type="primary" @click="openModalError" style="margin-left:20px">打开默认error弹窗</m-button>
-	<m-button type="primary" @click="openModals" style="margin-left:20px">打开自定义弹窗</m-button>
+	<m-button type="primary" @click="openModals" style="margin-left:20px">二次弹窗没有标题，只有内容</m-button>
 	</div>
 
   </div>
@@ -83,6 +76,10 @@ body,
 	.text2 {
 		height: 100px;
 		background-color: bisque;
+	}
+	.footers{
+		padding: 20px;
+		text-align: right;
 	}
 }
 </style>
