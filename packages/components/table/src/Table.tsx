@@ -6,7 +6,7 @@ import { useElementBounding, useVirtualList } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import TableSetting from './TableSetting';
 import { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriActionTips, IconMeriComponentArrowRight } from "meri-icon";
-import Popover from '../../popover/src/popover';
+import Popover from "../../popover/src/Popover";
 import TableHeaderColumnDrag from './TableHeaderColumnDrag';
 
 
