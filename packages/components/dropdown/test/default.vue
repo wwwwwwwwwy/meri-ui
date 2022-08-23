@@ -1,7 +1,7 @@
 <template>
   <div><m-dropdown :options="options" text="Dropdown List"> </m-dropdown></div>
   <div>
-    <m-dropdown :options="options" text="Dropdown List" type="button" trigger="click" @change="change"> </m-dropdown>
+    <m-dropdown :options="options" text="Dropdown List" type="button" trigger="click" @change="change" placement="bottom-end"> </m-dropdown>
   </div>
 </template>
 
@@ -14,7 +14,7 @@ export default defineComponent({
     const state = reactive({
       options: [
         {
-          label: '他知',
+          label: '他知，大海无量。',
           key: 'marina bay sands'
         },
         {
@@ -30,7 +30,7 @@ export default defineComponent({
           key: 'the beverly hills hotel, los angeles'
         },
         {
-          label: '他知',
+          label: '他知，大海无量',
           key: 'marina bay sands2'
         },
         {
@@ -44,6 +44,38 @@ export default defineComponent({
         {
           label: '只有',
           key: 'the beverly hills hotel, los angeles2'
+        },
+        {
+          label: '他知，大海无量',
+          key: 'marina bay sands3'
+        },
+        {
+          label: '流年',
+          key: "brown's hotel, london23"
+        },
+        {
+          label: '袭月',
+          key: 'atlantis nahamas, nassau23'
+        },
+        {
+          label: '只有',
+          key: 'the beverly hills hotel, los angeles23'
+        },
+        {
+          label: '他知，大海无量',
+          key: 'marina bay sands24'
+        },
+        {
+          label: '流年',
+          key: "brown's hotel, london24"
+        },
+        {
+          label: '袭月',
+          key: 'atlantis nahamas, nassau24'
+        },
+        {
+          label: '只有',
+          key: 'the beverly hills hotel, los angeles24'
         }
       ]
     });

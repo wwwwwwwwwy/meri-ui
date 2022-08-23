@@ -21,7 +21,7 @@
 
         </template>
         <template #content>
-            <div class="content-box">我是自定义描述<a>查看详情</a></div>
+            <div class="content-box">我是自定义描述<a class="link-text">查看详情</a></div>
         </template>
         <template #footer>
             <m-button type="primary" >按钮</m-button>
@@ -43,5 +43,9 @@ export default defineComponent({
 .title-box{
     font-size: 14px;
     line-height: 17px;
+}
+.link-text{
+    cursor: pointer;
+    margin-left: 5px;
 }
 </style>

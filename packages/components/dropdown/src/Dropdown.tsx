@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-07-29 00:28:09
+ * @LastEditTime: 2022-08-08 17:01:44
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
 import Popover from '../../popover';
@@ -64,7 +64,7 @@ export default defineComponent({
     // icon的属性值
     const iconAttrs = computed(() => {
       return {
-        color: showDropdown.value ? 'var(--primary-color)' : isHover.value ? 'var(--primary-color)' : 'var(--gray-500)'
+        color: showDropdown.value ? 'var(--primary-color)' : isHover.value ? 'var(--primary-color)' : 'var(--gray-400)'
       };
     });
     // 更新搜索字段
@@ -136,10 +136,11 @@ export default defineComponent({
         disabled={this.disabled}
         show-arrow={this.showArrow}
         offset={this.offset}
-        align={this.align}
         class={['d-popover__dropdown']}
         onShow={this.show}
         onHide={this.hide}
+        transition="m-select-zoom"
+        display-directive="if"
         {...this.$attrs}
       >
         {{

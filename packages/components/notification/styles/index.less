@@ -45,7 +45,6 @@
     margin-bottom: var(--padding-5);
     padding: 0 var(--padding-5);
     transition: transform 0.3s, opacity 0.3s;
-
     &:first-child {
       margin-top: var(--padding-5);
     }
@@ -135,7 +134,7 @@
     padding-left: 30px;
   }
   &__footer {
-    padding: 0 0px;
+    padding-right: 16px;
     box-sizing: border-box;
     display: flex;
     justify-content: flex-end;
@@ -187,7 +186,7 @@
     opacity: 0;
     transform: translateX(100%);
   }
-  &-fade-leave-to, &-fade-leave-active {
+  &-fade-leave-to, &-fade-leave-active, &-fade-right-leave-to {
     animation: NotificationFadeOut 0.3s ease-in-out;
   }
 

@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 搜索 Search
+componentIndex: 1
 sidebarDepth: 2
 ---
 

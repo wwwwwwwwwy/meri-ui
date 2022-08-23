@@ -25,6 +25,7 @@ export interface SelectContext {
 	handleClickItem(event: MouseEvent, el: ItemType): void
 	handleCheckBoxClick(event: MouseEvent, el: ItemType): void
 	setCacheOptions(el: ItemType): void
+	removeCacheOptions(el: ItemType): void
 }
 
 // For individual build sharing injection key, we had to make `Symbol` to string

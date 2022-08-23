@@ -21,7 +21,7 @@ export const usePopPosition = (refpop: MaybeElementRef | Readonly<Ref<HTMLElemen
     const { left:offsetLeft, top:offsetTop, height:clientHeight,width:clientWidth } = (slotsDom as any)[0].el.getBoundingClientRect();
     const customLeft = offsetLeft + deviationLeft;
     const customTop = offsetTop + deviationTop;
-    debugger
+
     // 计算弹窗位置
     const useGuideStyle: CSSProperties = {};
     // 计算三角位置

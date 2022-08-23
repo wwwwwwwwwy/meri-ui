@@ -3,15 +3,18 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-29 17:06:41
+ * @LastEditTime: 2022-08-09 14:34:45
  */
 
-import { h, computed, defineComponent, inject, onBeforeMount } from 'vue'
+import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
 import { selectKey } from './token'
 import type { SelectContext } from './token'
 import Checkbox from '../../checkbox/src/Checkbox'
 import { State } from '../../checkbox/src/CheckboxProps'
 import { optionProps, optionSlots, optionEmits } from './OptionProps'
+import { templateRef } from '@vueuse/core'
+import Tips from '../../tips/src/Tips'
+import { useIsShowTips } from './useIsShowTips'
 
 const Option = defineComponent({
 	name: 'Option',
@@ -20,6 +23,10 @@ const Option = defineComponent({
 	emits: optionEmits,
 	setup(props, { slots }) {
 		const select = inject(selectKey) as SelectContext
+
+		const content = templateRef<HTMLElement>('content', null)
+
+		const isShowTip = useIsShowTips(content)
 
 		const itemData = computed(() => {
 			return {
@@ -66,11 +73,53 @@ const Option = defineComponent({
 		}
 
 		onBeforeMount(() => {
-			if (props.notRequiredFilter) return
-			select.setCacheOptions(itemData.value)
+			if (!props.notRequiredFilter) {
+				select.setCacheOptions(itemData.value)
+			}
+		})
+		onBeforeUnmount(() => {
+			if (!props.notRequiredFilter) {
+				select.removeCacheOptions(itemData.value)
+			}
 		})
 
 		return () => {
+			const checkBox = (
+				<Checkbox
+					modelValue={getIsCheck.value}
+					disabled={props.disabled}
+					onClick={(value, event) => {
+						handleCheckBoxClick(event)
+					}}
+				></Checkbox>
+			)
+
+			const slotsRender = (
+				<span ref="content" class="m-select-menu-item-name">
+					{slots.default?.()}
+				</span>
+			)
+
+			const normalRender = (
+				<span
+					ref="content"
+					v-html={getHtml.value || props.label || props.value}
+					class="m-select-menu-item-name"
+				>
+					{props.label || props.value}
+				</span>
+			)
+
+			const content = () => {
+				return slots.default?.() || <span>{itemData.value.name}</span>
+			}
+
+			const tips = (
+				<Tips v-slots={{ content }} trigger="manually" isOpen={isShowTip.value} placement="top" showArrow>
+					{slots.default ? slotsRender : normalRender}
+				</Tips>
+			)
+
 			const item = (
 				<span
 					v-show={getIsShow.value}
@@ -82,22 +131,8 @@ const Option = defineComponent({
 						handleClickOption(event)
 					}}
 				>
-					{select.props.multiple ? (
-						<Checkbox
-							modelValue={getIsCheck.value}
-							disabled={props.disabled}
-							onClick={(value, event) => {
-								handleCheckBoxClick(event)
-							}}
-						></Checkbox>
-					) : null}
-					{slots.default ? (
-						<span class="m-select-menu-item-name">{slots.default?.()}</span>
-					) : (
-						<span v-html={getHtml.value || props.label || props.value} class="m-select-menu-item-name">
-							{props.label || props.value}
-						</span>
-					)}
+					{select.props.multiple ? checkBox : null}
+					{tips}
 				</span>
 			)
 			return item

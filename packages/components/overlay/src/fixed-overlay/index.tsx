@@ -12,9 +12,10 @@ export const FixedOverlay = defineComponent({
     const { modelValue } = toRefs(props);
     const { onClick } = useFixedOverlay(props, ctx);
     return () => (
+      
       <Transition name="m-fixed-overlay--fade">
         {modelValue.value && (
-          <div class="m-flexible-overlay" {...ctx.attrs} onClick={onClick}>
+          <div class="m-fixed-overlay" {...ctx.attrs} onClick={onClick}>
             {ctx.slots.default?.()}
           </div>
         )}

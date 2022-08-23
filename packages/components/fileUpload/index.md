@@ -1,6 +1,7 @@
 ---
 index: 0
 text: 上传文件 fileUpload
+componentIndex: 1
 sidebarDepth: 2
 ---
 

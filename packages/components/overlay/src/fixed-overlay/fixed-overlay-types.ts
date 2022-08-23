@@ -7,7 +7,7 @@ export const fixedOverlayProps = {
   },
   lockScroll: {
     type: Boolean,
-    default: true,
+    default: false,
   },
   closeOnClickOverlay: {
     type: Boolean,

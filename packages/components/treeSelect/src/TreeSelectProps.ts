@@ -53,7 +53,7 @@ const treeSelectProps = {
     //水平缩进长度
     indent:{
         type:Number as PropType<number>,
-        default:14
+        default:24
     },
     //仅末级可选
     lastStage:{
@@ -98,7 +98,7 @@ const treeSelectProps = {
     //树容器高度
     height:{
         type:Number as PropType<number>,
-        default:300
+        default:0
     },
     modelValue:{
         type:Array as PropType<selectIds[]>,

@@ -11,11 +11,11 @@ export enum Size {
 
 const inputProps = {
     width: {
-        type: String as PropType<string | number>,
+        type:  [ Number,String] as PropType<number | string>,
         default:200
     },
     height: {
-        type: String as PropType<string | number>,
+        type: [ Number,String] as PropType<number | string>,
     },
     // 当前输入框的值
     modelValue: {
@@ -35,7 +35,10 @@ const inputProps = {
         default: "text"
     },
     maxlength: {
-        type: Number as PropType<number>,
+        type: [ Number,Object] as PropType<number | object>
+    },
+    showWordLimit: {
+        type: Boolean as PropType<boolean>,
     },
     clearable: {
         type: Boolean as PropType<boolean>,
@@ -44,7 +47,7 @@ const inputProps = {
         type: Boolean as PropType<boolean>,
     },
     rows: {
-        type: Number as PropType<number>,
+        type: [ Number,String] as PropType<number | string>,
         default: 4
     },
     showPassword: {

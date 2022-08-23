@@ -1,7 +1,7 @@
 ---
 index: 0
 text: 插画 Illustrator
-componentIndex: 4
+componentIndex: 0
 sidebarDepth: 2
 ---
 
@@ -32,7 +32,7 @@ sidebarDepth: 2
 | size     | string  |      small / normal           | normal| 否  |插画大小 |
 | type     | string  |      noContent / noAccess / noMessage / networkDisconnected / noSearchResult / noData / pageLoadFailure /  success          |  — | 否  |插画类型 |
 | title     | string  |      —            |  — | 是  |标题 |
-| content     | string  |      —            |  — | 否  |通知栏正文内容 |
+| content     | string  |      —            |  — | 否  |插画描述内容 |
 
 
 ### 插槽
