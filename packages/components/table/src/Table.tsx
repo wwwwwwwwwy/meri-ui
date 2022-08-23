@@ -1,22 +1,13 @@
-import { defineComponent, h, ref, PropType, computed, provide, InjectionKey, Ref, toRefs, watch, reactive, VNode, Teleport, CSSProperties, withModifiers, nextTick } from 'vue';
-import tableProps, { Column, Fixed, index, Row, SortOrder } from "./TableProps"
-import TableHeader from "./TableHeader"
-import TableRow from './TableRow';
+import { defineComponent, h, ref, computed, provide, toRefs, watch, reactive, VNode, Teleport, CSSProperties, withModifiers, nextTick } from 'vue';
+import tableProps, { Column, index, Row, SortOrder } from "./TableProps"
 import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol, setRowSpan, setColSpan, GetStyleOfColWidth, getSortState, GetPositionStyle, GetTextStyle, GetScrollClass, DeepParent, GetTreePaddingLeftStyle, GetMergeAttrs, setChecked, GetShowOfColumn } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
-import { intersection, isNumber } from "lodash";
-import { useElementBounding, useElementSize, useScroll, useVirtualList } from '@vueuse/core';
-import TableHeaderColumn from './TableHeaderColumn';
-import TableRowCell from './TableRowCell';
-import { RecycleScroller } from 'vue-virtual-scroller'
+import { useElementBounding, useVirtualList } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import TableSetting from './TableSetting';
 import { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriActionTips, IconMeriComponentArrowRight } from "meri-icon";
 import Popover from '../../popover/src/popover';
 import TableHeaderColumnDrag from './TableHeaderColumnDrag';
-
-// 当前高亮的行数
-export const lineNumberOn: InjectionKey<string> = Symbol()
 
 
 const Table = defineComponent({
@@ -89,8 +80,8 @@ const Table = defineComponent({
         })
         // 监听传入的表头信息进行格式划分
         watch(
-            [columns, tableSize.width, colunmMinWidth, checkbox, lienHeight],
-            ([columns, tableWidth, colunmMinWidth, checkbox, lienHeight]) => {
+            [columns, tableSize.width, colunmMinWidth, checkbox],
+            ([columns, tableWidth, colunmMinWidth, checkbox]) => {
 
                 if (!tableWidth) return;
                 let result = getGroupColumns(
@@ -101,11 +92,11 @@ const Table = defineComponent({
                 // 设置表头的显示选中状态
                 setChecked(result.levelGroupColumns);
                 // 计算单个单元格的宽度
-                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth, checkbox ? 48 : 0);
+                const avg = computedAvgWidth(result.lastLevelColumns, tableWidth, checkbox ? checkboxWidth : 0);
                 // 计算所有列的宽度
                 setColsWidth(result.lastLevelColumns, avg, colunmMinWidth);
                 // 计算所有固定列的定位
-                setColsFixed(result.levelGroupColumns, checkbox ? 48 : 0);
+                setColsFixed(result.levelGroupColumns, checkbox ? checkboxWidth : 0);
                 // 计算所有的纵向合并
                 setRowSpan(result.levelGroupColumns);
                 // 计算所有的横向合并
@@ -525,8 +516,27 @@ const Table = defineComponent({
             </>
         }
 
+        // const { list, containerProps, wrapperProps } = useVirtualList(
+        //     tableDataSource.value,
+        //     {
+        //         itemHeight: 38,
+        //     },
+        // )
+
         // 渲染表格体
         const renderBody = () => {
+            // return (<div class="meri-table-body" ref={containerProps.ref} style={containerProps.style} onScroll={containerProps.onScroll}>
+            //     <table class="meri-table-element" cellpadding="0" cellspacing="0" style={wrapperProps.value.style}>
+            //         {/* 渲染每行的宽 */}
+            //         {colgroup()}
+            //         <tbody>
+            //             {
+            //                 list.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))
+            //             }
+            //         </tbody>
+            //     </table>
+            // </div>)
+
             return (<div class="meri-table-body" ref={refBody} onScroll={scroll}>
                 <table class="meri-table-element" cellpadding="0" cellspacing="0">
                     {/* 渲染每行的宽 */}

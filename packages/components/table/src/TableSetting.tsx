@@ -134,7 +134,7 @@ const TableSetting = defineComponent({
                     <IconMeriActionSetting onClick={onClick}></IconMeriActionSetting>
                     {
                         open.value ? (<Teleport to="body">
-                            <div style={position.value} ref={list} class="m-table-setting-view">
+                            <div style={position.value} ref={list} class="meri-table-setting-view">
                                 {
                                     columns.value.map((col: Column) => renderColums(col))
                                 }
