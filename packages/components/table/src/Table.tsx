@@ -291,21 +291,23 @@ const Table = defineComponent({
                 headerCheckChange(CheckboxState.uncheck);
             }
 
-            const style: CSSProperties = {
-                top: `${tableSize.top.value - 4}px`,
-                left: `${tableSize.left.value}px`,
-                width: `${tableSize.width.value}px`
-            }
 
 
-            return (<Teleport to="body" key={checkeds.value.length}>
-                <div style={style} class="meri-table-tooltips">
-                    <span>
-                        {slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}
-                    </span>
-                    <span class="meri-table-tooltips—cancel" onClick={click}>取消选择</span>
-                </div>
-            </Teleport>)
+            return (<div key={checkeds.value.length} class="meri-table-tooltips">
+                <span>
+                    {slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}
+                </span>
+                <span class="meri-table-tooltips—cancel" onClick={click}>取消选择</span>
+            </div>)
+
+            // return (<Teleport to="body" key={checkeds.value.length}>
+            //     <div style={style} class="meri-table-tooltips">
+            //         <span>
+            //             {slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}
+            //         </span>
+            //         <span class="meri-table-tooltips—cancel" onClick={click}>取消选择</span>
+            //     </div>
+            // </Teleport>)
         }
 
         /**
