@@ -657,12 +657,20 @@
     top: 0;
     left: 0;
     right: 0;
-    overflow: overlay;
-    // 额外预留滚动条高度
-    padding-bottom: @scroll-width;
     font-size: 12px;
     // 为了给设置按钮做定位
     display: flex;
+    overflow: hidden;
+
+    &-scroll {
+        position: relative;
+        top: 0;
+        left: 0;
+        right: 0;
+        overflow: overlay;
+        // 额外预留滚动条高度
+        padding-bottom: @scroll-width;
+    }
 
     &-tr {
         background: var(--gray-100);
@@ -714,10 +722,10 @@
     }
 
     &-setting {
-        position: sticky;
+        position: absolute;
         display: flex;
         top: 0;
-        bottom: 0;
+        bottom: @scroll-width;
         right: 0;
         justify-content: center;
         align-items: center;

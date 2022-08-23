@@ -395,24 +395,26 @@ const Table = defineComponent({
 
         // 渲染表头
         const renderHeader = () => {
-            return (<div class="meri-table-header" ref={refHeader} onScroll={scroll}>
-                <table class="meri-table-element" cellpadding="0" cellspacing="0">
-                    {/* 渲染每行的宽 */}
-                    {colgroup()}
-                    <thead style="position: sticky; top: 0">
-                        {
-                            levelGroupColumns.value.map((rows, index) => <tr class="meri-table-element-tr meri-table-header-tr" key={index}>
-                                {
-                                    // 第一行渲染复选框
-                                    checkbox.value && !index ? renderHeaderCheckBox() : null
-                                }
-                                {
-                                    rows.map(col => GetShowOfColumn(col) ? renderColumn(col) : null)
-                                }
-                            </tr>)
-                        }
-                    </thead>
-                </table>
+            return (<div class="meri-table-header">
+                <div class="meri-table-header-scroll" ref={refHeader} onScroll={scroll}>
+                    <table class="meri-table-element" cellpadding="0" cellspacing="0">
+                        {/* 渲染每行的宽 */}
+                        {colgroup()}
+                        <thead style="position: sticky; top: 0">
+                            {
+                                levelGroupColumns.value.map((rows, index) => <tr class="meri-table-element-tr meri-table-header-tr" key={index}>
+                                    {
+                                        // 第一行渲染复选框
+                                        checkbox.value && !index ? renderHeaderCheckBox() : null
+                                    }
+                                    {
+                                        rows.map(col => GetShowOfColumn(col) ? renderColumn(col) : null)
+                                    }
+                                </tr>)
+                            }
+                        </thead>
+                    </table>
+                </div>
                 {setting.value ? <TableSetting resizable={props.resizable} columns={groupColumns.value}></TableSetting> : null}
             </div>)
         }
