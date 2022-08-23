@@ -30,18 +30,22 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(400).map(index => {
+			_.range(40).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': index,
 					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
+					'2': index * 2,
+					'3': index * 3,
+					'4': index * 4,
+					'5': index * 5,
+					'6': index * 6,
+					'7': index * 7,
+					'8': `占位文字-${index}`,
+					'9': `占位文字-${index}`,
+					'10': `占位文字-${index}`,
+					'11': `占位文字-${index}`,
+					'12': `占位文字-${index}`
 				}
 			})
 		)
@@ -62,7 +66,6 @@ export default defineComponent({
 			// 	}
 			// }
 
-
 			return {
 				rowspan: 1,
 				colspan: 1
@@ -71,31 +74,110 @@ export default defineComponent({
 
 		const list = ref([
 			{
-				dataIndex: (num++ + 5).toString(),
-				title: `一级标题0`,
-				fixed: 'left',
+				dataIndex: '1',
+				title: '一级标题1',
+				sorter: true,
 				resizable: true
 			},
-			..._.range(2).map(i => ({
-				dataIndex: i.toString(),
-				title: `一级标题${i + 1}`,
-				resizable: true,
-				children: _.range(2).map(ii => ({
-					dataIndex: `${i}-${ii}`.toString(),
-					title: `二级标题${i}-${ii}`,
-					resizable: true,
-					children: _.range(2).map(iii => ({
-						dataIndex: (num++).toString(),
-						title: `三级标题${iii}-${num}`,
-						resizable: true,
-						children: []
-					}))
-				}))
-			})),
 			{
-				dataIndex: (num++ + 10).toString(),
-				title: `一级标题3`,
+				dataIndex: '11',
+				title: '一级标题2',
 				resizable: true,
+				children: [
+					{
+						dataIndex: '12',
+						title: '二级标题2-1',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '2',
+								title: '三级标题2-1-1',
+								sorter: true,
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '3',
+								title: '三级标题2-1-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					},
+					{
+						dataIndex: '13',
+						title: '二级标题2-2',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '4',
+								title: '三级标题2-2-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '5',
+								title: '三级标题2-2-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					}
+				]
+			},
+			{
+				dataIndex: '14',
+				title: '一级标题3',
+				resizable: true,
+				children: [
+					{
+						dataIndex: '15',
+						title: '二级标题3-1',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '6',
+								title: '三级标题3-1-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '7',
+								title: '三级标题3-1-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					},
+					{
+						dataIndex: '16',
+						title: '二级标题3-2',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '8',
+								title: '三级标题3-2-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '9',
+								title: '三级标题3-2-2',
+								resizable: true,
+								children: []
+							}
+						]
+					}
+				]
+			},
+			{
+				dataIndex: '10',
+				title: '一级标题4',
+				width: 200,
+				resizable: false,
 				fixed: 'right'
 			}
 		])

@@ -66,6 +66,8 @@ const Table = defineComponent({
         const dataSourceMap = ref<Map<string, Row>>(new Map());
         // 当前的表格数据
         const tableDataSource = ref<Row[]>([]);
+        // 每次计算完成时候的表格数据进行备份（用于还原默认排序）
+        const tableDataSourceBak = ref<Row[]>([]);
         // 当前表格中已经被选中的对象
         const checkeds = computed(() => {
 
@@ -78,6 +80,10 @@ const Table = defineComponent({
             }
             return total;
         })
+
+        // 当前渲染tbody 的 key
+        const tbodyKey = ref(0);
+
         // 监听传入的表头信息进行格式划分
         watch(
             [columns, tableSize.width, colunmMinWidth, checkbox],
@@ -121,16 +127,24 @@ const Table = defineComponent({
         // 监听外部传入的表格数据对数据类型进行处理
         watch([dataSource, lienHeight], ([dataSource, lienHeight]) => {
             tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value, lienHeight));
+            // 对计算完后的数据进行备份（用于还原默认排序）
+            tableDataSourceBak.value = [...tableDataSource.value];
         }, { immediate: true, deep: true })
 
         // 重新计算表头
         const reInitTableHeaderColumns = () => {
+
+            // 单行表格改变表头列排序的时候需要统一
+            if (levelGroupColumns.value.length === 1) {
+                lastLevelColumns.value = groupColumns.value;
+                levelGroupColumns.value[0] = lastLevelColumns.value;
+            }
             // 计算单个单元格的宽度
             const avg = computedAvgWidth(lastLevelColumns.value, tableSize.width.value, checkbox.value ? 48 : 0);
             // 计算所有列的宽度
             setColsWidth(lastLevelColumns.value, avg, colunmMinWidth.value);
             // 计算所有固定列的定位
-            setColsFixed(levelGroupColumns.value, checkbox ? 48 : 0);
+            setColsFixed(levelGroupColumns.value, checkbox.value ? 48 : 0);
             // 计算所有的纵向合并
             setRowSpan(levelGroupColumns.value);
             // 计算所有的横向合并
@@ -144,6 +158,8 @@ const Table = defineComponent({
             } else {
                 hasFixedLeft.value = false;
             }
+
+            tbodyKey.value++;
         }
 
         provide("reInitTableHeader", reInitTableHeaderColumns)
@@ -186,7 +202,7 @@ const Table = defineComponent({
             } else {
                 // 默认排序恢复当前的排序
                 if (state === SortOrder.default) {
-                    tableDataSource.value = Array.from(getGroupRows(dataSource.value, dataSourceMap.value, lienHeight.value));
+                    tableDataSource.value = [...tableDataSourceBak.value];
                 } else {
 
                     const deepSort = (rows: Row[]) => {
@@ -281,6 +297,7 @@ const Table = defineComponent({
                 width: `${tableSize.width.value}px`
             }
 
+
             return (<Teleport to="body" key={checkeds.value.length}>
                 <div style={style} class="meri-table-tooltips">
                     <span>
@@ -345,14 +362,14 @@ const Table = defineComponent({
 
 
             return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
-                <div class="meri-table-header-cell">
-                    <span class={classList} style={GetTextStyle(col)} v-ellipsis>
+                <div class="meri-table-header-cell" style={GetTextStyle(col)}>
+                    <span class={classList} v-ellipsis={"{theme:'dark'}"}>
                         {col.title}
                     </span>
                     {/* 标题描述 */}
                     {
                         col.desc ? <div class="meri-table-header-cell-icon">
-                            <Popover content={col.desc}>
+                            <Popover content={col.desc} theme="dark">
                                 <IconMeriActionTips></IconMeriActionTips>
                             </Popover>
                         </div> : null
@@ -396,7 +413,7 @@ const Table = defineComponent({
                         }
                     </thead>
                 </table>
-                {setting.value ? <TableSetting resizable={props.resizable} columns={levelGroupColumns.value[0]}></TableSetting> : null}
+                {setting.value ? <TableSetting resizable={props.resizable} columns={groupColumns.value}></TableSetting> : null}
             </div>)
         }
 
@@ -435,7 +452,11 @@ const Table = defineComponent({
          */
         const renderBodyRowCell = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
 
-            const style = index ? {} : GetTreePaddingLeftStyle(row);
+            const textStyle = GetTextStyle(col);
+
+            const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row);
+
+            const style = Object.assign(textStyle, paddingLeftStyle);
 
             const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod);
 
@@ -448,66 +469,70 @@ const Table = defineComponent({
             return <td rowspan={rowspan} colspan={colspan} class={GetScrollClass(col, ["meri-table-element-td"])} style={GetPositionStyle(col)} key={col.dataIndex}>
                 <div class="meri-table-body-cell" style={style}>
                     {/* 渲染对应的下拉 */}
-                    {!index && row.children && row.children.length ? renderBodyRowCellArrow(row) : null}
+                    {!colIndex && row.children && row.children.length ? renderBodyRowCellArrow(row) : null}
                     {/* 渲染当行数据的复现框 */}
-                    {!index && row.checkbox ? <div class="meri-table-body-cell-checkbox"><CheckBox onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox></div> : null}
+                    {!colIndex && row.checkbox ? <div class="meri-table-body-cell-checkbox"><CheckBox onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox></div> : null}
                     {
                         // 每个列信息的渲染
-                        slots[col.dataIndex] ? slots[col.dataIndex]!(row) : row[col.dataIndex]
+                        slots[col.dataIndex] ? slots[col.dataIndex]!(row) : <div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>{row[col.dataIndex]}</div>
                     }
                 </div>
             </td>;
         }
 
+        // 展开收起变化
+        const arrowChange = (row: Row) => {
+
+            row.open = !row.open;
+
+            const oldSize = row.size!;
+            // 通过子级控制当前行的高度
+            DeepChildren((item, parent) => {
+
+                item.size = item.height;
+
+                if (parent && parent.size) {
+                    if (row.open) {
+                        parent.size += item.height!;
+                    } else {
+                        parent.size -= item.height!;
+                    }
+                }
+
+            }, row.children, row, false);
+
+            // 计算出变化的差距
+            const changeLen = row.size! - oldSize;
+            // 修改父级对应得高度
+            DeepParent(row, (parent, item) => {
+
+                if (parent && parent.size) {
+                    // 减去之前的高度
+                    parent.size += changeLen;
+                }
+            });
+        }
+
         // 渲染展开收齐图标
         const renderBodyRowCellArrow = (row: Row) => {
 
-            // 展开收起变化
-            const arrowChange = () => {
-
-                row.open = !row.open;
-
-                const oldSize = row.size!;
-                // 通过子级控制当前行的高度
-                DeepChildren((item, parent) => {
-
-                    item.size = item.height;
-
-                    if (parent && parent.size) {
-                        if (row.value.open) {
-                            parent.size += item.height!;
-                        } else {
-                            parent.size -= item.height!;
-                        }
-                    }
-
-                }, row.children, row, false);
-
-                // 计算出变化的差距
-                const changeLen = row.size! - oldSize;
-                // 修改父级对应得高度
-                DeepParent(row, (parent, item) => {
-
-                    if (parent && parent.size) {
-                        // 减去之前的高度
-                        parent.size += changeLen;
-                    }
-                });
-            }
             return (
-                <div class="meri-table-body-arrow" onClick={arrowChange}>{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div>
+                <div class="meri-table-body-arrow">{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div>
             )
         }
 
         const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
             return <>
-                <tr class="meri-table-element-tr meri-table-body-tr" key={row.id}>
+                <tr class="meri-table-element-tr meri-table-body-tr" key={row.id} onClick={() => arrowChange(row)}>
                     {
-                        // 第一行渲染复选框
-                        checkbox.value ? renderBodyCheckBox(row, rowIndex) : null
-                    }
-                    {
-                        showlastLevelColumns.value.map((col, colIndex) => renderBodyRowCell(row, col, rowIndex, colIndex))
+                        (row.slot && slots.row) ? slots.row({ row, index: rowIndex }) : <>
+                            {// 第一行渲染复选框
+                                checkbox.value ? renderBodyCheckBox(row, rowIndex) : null
+                            }
+                            {
+                                showlastLevelColumns.value.map((col, colIndex) => renderBodyRowCell(row, col, rowIndex, colIndex))
+                            }
+                        </>
                     }
                 </tr>
                 {
@@ -541,7 +566,7 @@ const Table = defineComponent({
                 <table class="meri-table-element" cellpadding="0" cellspacing="0">
                     {/* 渲染每行的宽 */}
                     {colgroup()}
-                    <tbody>
+                    <tbody key={tbodyKey.value}>
                         {
                             tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))
                         }

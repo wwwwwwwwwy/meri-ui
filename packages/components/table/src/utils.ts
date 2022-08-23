@@ -289,9 +289,15 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
-            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
+            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center"
+
 
             const col = { level, fixed, parent, ...item };
+
+            // 如果没有传宽也没有传比例则默认比例为1
+            if (!col.weight && !col.width) {
+                col.weight = 1;
+            }
 
             // 按照层级进行划分
             if (levelGroupColumns[col.level]) {
@@ -400,7 +406,7 @@ export const setRowSpan = (rows: Column[][]) => {
 export const setColSpan = (cols: Column[][]) => {
     for (const columns of [...cols].reverse()) {
         for (const col of columns) {
-            debugger;
+
             if (Array.isArray(col.children)) {
                 if (col.children.length) {
                     col.colspan = col.children.reduce((con, item) => con += GetShowOfColumn(item) ? (item.colspan || 0) : 0, 0);

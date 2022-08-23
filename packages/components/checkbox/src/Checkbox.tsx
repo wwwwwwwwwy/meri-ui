@@ -37,6 +37,8 @@ const Checkbox = defineComponent({
                     event.preventDefault();
                     return;
                 }
+
+                event.stopPropagation();
                 emit('click', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('change', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
