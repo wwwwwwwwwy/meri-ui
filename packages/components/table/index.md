@@ -108,3 +108,67 @@ sidebarDepth: 2
 ### 多层级表头多选弹窗
 <demo src="./test/MergeTableTooltips.vue" langue="vue"  title="可配置功能项" desc="可配置功能「表头设置」、「固定列设置」、「自定义列宽」、「分割线」、「表格尺寸」功能可供配置，具体规则同基础表格">
 </demo>
+
+
+## API
+
+### Table Attr
+
+| 名称           | 类型                                                                                                | 可选值/示例                          | 默认值    | 说明                                                     |
+| :------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------- | :-------- | :------------------------------------------------------- |
+| checkbox       | Boolean                                                                                             |                                      | false     | 表格允许复选                                             |
+| setting        | Boolean                                                                                             |                                      | false     | 设置对应的列展示                                         |
+| columns        | Column[]                                                                                            | 例如：`{dataIndex:"1",title:"标题"}` | {}        | 列信息                                                   |
+| dataSource     | Row                                                                                                 | 例如：`{id:"1"}`                     | {}        | 节点唯一标识                                             |
+| size           | string                                                                                              | medium / small                       | medium    | 表格尺寸                                                 |
+| colunmMinWidth | number                                                                                              | 100                                  | 89        | 最小宽                                                   |
+| mergeMethod    | `(row: Row, col: Column, rowIndex: number, colIndex: number) => { rowspan: number,colspan: number}` |                                      | undefined | 合并行的回调                                             |
+| columnLine     | Boolean                                                                                             | true/ false                          | false     | 是否显示列的竖线                                         |
+| resizable      | Boolean                                                                                             | true/ false                          | false     | 是否可以通过设置面板拖拽列的排序（合并表头的情况下无效） |
+
+
+### Column Attr
+
+| 名称      | 类型            | 可选值/示例                          | 默认值  | 说明                                                                                                         |
+| :-------- | :-------------- | :----------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------- |
+| title     | string          |                                      |         | （必填）列头显示文字                                                                                         |
+| dataIndex | string          |                                      |         | （必填）列数据在数据项中对应的Key                                                                            |
+| sorter    | boolean         |                                      | false   | 是否的进行排序                                                                                               |
+| sortOrder | string          | ascend\|descend\|default             | default | 默认排序顺序                                                                                                 |
+| fixed     | string\|boolean | left \ center \ right \ true \ false | false   | 列是否固定,可选 true(等效于 left) 'left' 'right'                                                             |
+| resizable | boolean         | false                                | false   | 是否可拖动调整宽度，此时                                                                                     |
+| children  | Column[]        | []                                   | []      | 子列，合并表头时进行使用                                                                                     |
+| desc      | string          |                                      | false   | 描述信息                                                                                                     |
+| onlyShow  | boolean         | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                           |
+| checked   | string          | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                     |
+| align     | string          | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                 |
+| ellipsis  | boolean         | true/ false                          | false   | 超过宽度将自动省略。                                                                                         |
+| width     | number          |                                      | 0       | 列宽度                                                                                                       |
+| minWidth  | number          |                                      | 89      | 拖动列最小宽度，会受到表格自动调整分配宽度影响                                                               |
+| maxWidth  | number          |                                      |         | 拖动列最大宽度                                                                                               |
+| weight    | number          |                                      | 1       | 按照权重进行列宽度进行划分(相对于其他列的宽度进行比较，weight 和width同时设置时，weight 优先级更高，默认为1) |
+
+
+### Row Attr
+
+| 名称               | 类型     | 可选值/示例  | 默认值 | 说明                                                                                                      |
+| :----------------- | :------- | :----------- | :----- | :-------------------------------------------------------------------------------------------------------- |
+| id                 | string   |              |        | （必填）当前行Id                                                                                          |
+| children           | Row[]    |              |        | 树形表格使用                                                                                              |
+| checked            | boolean  |              | false  | 当前行是否被选中(设置复现框的时候可以附加默认值)                                                          |
+| checkbox           | boolean  |              | false  | 在第一列的表格中显示复选框（树形菜单使用）                                                                |
+| open               | boolean  | true \ false | false  | 当前行是否展开（树形菜单使用）                                                                            |
+| slot               | boolean  | true \ false | true   | 是否通过row:slot 插槽对该行信息的渲染                                                                     |
+| children           | Column[] | []           | []     | 子行，树形菜单使用                                                                                        |
+| [propName: string] | any      |              | false  | 在Colum 的 dataIndex 都必须包含在该行信息中（合并表头的单元格最末级列的dataIndex 必须包含在当前的表格中） |
+
+
+### Slots
+
+
+| 名称          | 类型                          | 可选值/示例 | 默认值 | 说明                                      |
+| :------------ | :---------------------------- | :---------- | :----- | :---------------------------------------- |
+| tooltip       | `({checkeds:Row[]}) => Vnode` |             | null   | 选中后头部弹窗的插槽                      |
+| col.dataIndex | `(Row) => Vnode`              |             | null   | 表格数据中 col.dataIndex 对应列的渲染插槽 |
+| row           | `({ Row, Index })=>Vnode`     |             | null   | 当Row.slot 为true 时会通过该插槽进行渲染  |
+

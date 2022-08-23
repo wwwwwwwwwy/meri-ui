@@ -22,7 +22,6 @@ const Table = defineComponent({
             colunmMinWidth,
             checkbox,
             setting,
-            dragColumn
         } = toRefs(props);
 
         const checkboxWidth = 48;

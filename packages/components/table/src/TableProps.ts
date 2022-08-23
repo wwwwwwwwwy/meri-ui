@@ -60,20 +60,16 @@ export type Column = {
     sortOrder?: SortOrder;
     // 列是否固定，可选 true(等效于 left) 'left' 'right'
     fixed?: Fixed;
-    // Vue 需要的 key，如果已经设置了唯一的 dataIndex，可以忽略这个属性
-    key?: string;
-    // 排序的回调
-    sortCallBack?: (col: Column, state: SortOrder, rows: Row[]) => Row[];
     // 是否可拖动调整宽度，此时 width 必须是 number 类型, 仅支持叶子结点
     resizable?: boolean;
+    // 排序的回调
+    sortCallBack?: (col: Column, state: SortOrder, rows: Row[]) => Row[];
     // 子集
     children?: Column[];
     // 描述信息
     desc?: string;
     // 父级
     parent?: Column;
-    // 自定义渲染函数
-    render?: (col: Column, row: Row) => VNode;
     // 等级
     level?: number;
     // 左定位
@@ -86,8 +82,6 @@ export type Column = {
     scrollRight?: boolean;
     // 当前是否正在被拖拽
     onReSize?: boolean;
-    // 当前列是否展示
-    // show?: boolean;
     // 当前列必须展示
     onlyShow?: boolean;
     // 横向合并的列
@@ -109,7 +103,7 @@ export const setting = {
 }
 
 /**
- * 可以设置对应的列展示
+ * 是否显示列的竖线
  */
 export const columnLine = {
     type: Boolean as PropType<boolean>,

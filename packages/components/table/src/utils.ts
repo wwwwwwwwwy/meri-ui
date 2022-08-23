@@ -439,7 +439,7 @@ export const setChecked = (cols: Column[][]) => {
  * @param columns 需要设置的单元格
  * @param avgWidth 平均默认的宽度
  */
-export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number) => {
+export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number = 89) => {
     // 计算所有列的宽度
     for (const col of columns) {
         if (GetShowOfColumn(col)) {
