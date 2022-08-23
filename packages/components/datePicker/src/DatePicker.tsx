@@ -1,18 +1,20 @@
 /*
  * @Description: 日期选择器
  */
-import {defineComponent, h, PropType, computed, ref} from 'vue';
+import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition} from 'vue';
 import {DatePickerProps, typeList} from "./DatePickerProps";
 import {IconMeriActionLock} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
 import MonthTypePanel from "./component/MonthTypePanel";
 import DaterangePanel from "./component/DaterangePanel";
+import {onClickOutside, templateRef} from "@vueuse/core";
+import {usePopupStyle} from '../../select/src/usePopupStyle';
 
 const DatePicker = defineComponent({
     name: "DatePicker",
     props: DatePickerProps,
-    emits: ['change', 'update:modelValue'],
+    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur'],
     components: {
         IconMeriActionLock,
         DateTypePanel,
@@ -22,19 +24,77 @@ const DatePicker = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         // 输入框中的选中值
-        let inputValue = ref('');
+        let inputValue = ref(props.modelValue);
+
+        /*下拉框 - start*/
+        // 当前组件
+        const target = templateRef<HTMLElement>('target', null);
+        const refTrigger = templateRef<HTMLElement>('trigger', null)
+        // 当前显示的弹窗
+        const refPopup = templateRef<HTMLElement>('popup', null)
+
+        // 私有的展开收齐状态
+        const selfOpen = ref(false)
+
+        watch(selfOpen, () => {
+            if (selfOpen.value) {
+                refTrigger.value.focus()
+                emit('focus')
+            } else {
+                refTrigger.value.blur()
+                emit('blur')
+            }
+        })
+
+        // 事件 - 选择框获取焦点
+        const focus = () => {
+            selfOpen.value = true
+        }
+        // 事件 - 选择框失去焦点
+        const blur = () => {
+            selfOpen.value = false
+        }
+        // 事件 - 显示下拉面板
+        const handleClickTrigger = (event: Event) => {
+            // if (props.disabled) {
+            //     event.preventDefault()
+            //     return
+            // }
+            refTrigger.value.focus()
+            selfOpen.value = !selfOpen.value
+            // 触发下拉框出现/隐藏事件
+            emit('visibleChange', selfOpen.value, event);
+        }
+
+        // 点击空白处隐藏下拉面板
+        onClickOutside(
+            target,
+            event => {
+                blur()
+            },
+            {ignore: [refPopup]}
+        )
+
+        const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'});
+        /*下拉框 - end*/
+
         /*计算属性 - start*/
         // 是否包含选择"日"，用于header样式区分
-        const isHasDateType = computed(() => {
-            // ts:标明数组类型
-            const list: string[] = [typeList.DATE, typeList.DATERANGE, typeList.DATETIMERANGE];
-            return list.includes(props.type);
+        const dateType = computed(() => {
+            const dateType = {
+                [typeList.DATE]: DateTypePanel,
+                [typeList.YEAR]: YearTypePanel,
+                [typeList.MONTH]: MonthTypePanel,
+                [typeList.DATERANGE]: DaterangePanel
+            }
+            return dateType[props.type];
         })
         /*计算属性 - end*/
 
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
             inputValue.value = value;
+            selfOpen.value = false;
             emit('change', value, event);
             emit('update:modelValue', value);
         }
@@ -42,35 +102,71 @@ const DatePicker = defineComponent({
         const renderUI = () => {
             // UI - 选中结果
             const resultUI = (<div
+                ref="trigger"
                 class='m-date-picker__result'
                 style={{width: `${props.width}px`}}
+                onClick={handleClickTrigger}
             >
                 <IconMeriActionLock color='#1B2129'/>
-                <span class='m-date-picker__result_text'>{inputValue.value}</span>
+                <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
             </div>)
+
+            // 滚动条区域
+            const popup = (
+                <div
+                    ref="popup"
+                    class="m-select-menu"
+                    placement={windowStyle.placement}
+                >
+                    {slots.panelHeader?.()}
+                    {slots.default ? (
+                        <section
+                            ref="content"
+                            class="m-select-menu-content"
+                        >
+                            {slots.default?.()}
+                        </section>
+                    ) : (
+                        h(dateType.value, {
+                            modelValue: props.modelValue || '',
+                            onChange: handleChange
+                        })
+                    )}
+                </div>
+            )
+
+            // window
+            const window = (
+                <Teleport to="body">
+                    <Transition name="m-select-zoom">
+                        {selfOpen.value ? (
+                            <div
+                                class="m-select-window"
+                                style={{...windowStyle}}
+                                v-show={selfOpen.value}
+                            >
+                                {popup}
+                            </div>
+                        ) : null}
+                    </Transition>
+                </Teleport>
+            )
 
             return (
                 <div
+                    ref="target"
                     class={[
                         'm-date-picker',
                     ]}
                 >
                     {resultUI}
-                    {/*<DateTypePanel*/}
-                    {/*    onChange={handleChange}*/}
-                    {/*/>*/}
-                    {/*<YearTypePanel*/}
-                    {/*    onChange={handleChange}*/}
-                    {/*/>*/}
-                    {/*<MonthTypePanel*/}
-                    {/*    onChange={handleChange}*/}
-                    {/*/>*/}
-                    <DaterangePanel/>
+                    {window}
                 </div>
             )
         }
         return {
             renderUI,
+            dateType
         }
     },
     render() {

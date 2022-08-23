@@ -68,7 +68,6 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 时间mouseenter
         const handleMouseenter = (value: string) => {
-            console.log("hover：", value);
             hoverLastValue.value = value;
         }
 

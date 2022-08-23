@@ -37,7 +37,7 @@ const DateTypePanel = defineComponent({
         IconMeriComponentArrowRight,
         MSelect
     },
-    setup(props, {slots, attrs, emit}) {
+    setup: function (props, {slots, attrs, emit}) {
         // 当前年
         const currentYear = new Date().getFullYear();
         // 当前月
@@ -59,6 +59,15 @@ const DateTypePanel = defineComponent({
         // 区间 - 结束时间选中结果
         const endTimeResult = ref('');
 
+        // 设置默认选中项
+        const modelValue = attrs.modelValue || '';
+        const selectTime = dayjs(modelValue as string);
+        if (modelValue && selectTime.isValid()) {
+            selectedYear.value = selectTime.year();
+            selectedMonth.value = selectTime.month() + 1;
+            selectedDate.value = selectTime.date();
+            selectedResult.value = selectTime.format('YYYY.MM.DD');
+        }
 
         // 帮助 - 是否是今天
         const helpGetIsToday = (day: string) => {
@@ -81,7 +90,7 @@ const DateTypePanel = defineComponent({
             const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
             const currentSelect = startTime || endTime;
             const hoverLastValue = props.hoverLastValue || ''
-            console.log("6666666：", startTime, endTime, props.rangeType, type);
+            // console.log("6666666：", startTime, endTime, props.rangeType, type);
 
             if (!(hoverLastValue && currentSelect && day)) return false;
             // 开始时间、结束时间都已选中
@@ -137,7 +146,6 @@ const DateTypePanel = defineComponent({
             // 修改为二维数组
             return _.chunk(list, 7);
         });
-
         /*计算属性 - end*/
 
         // 监听绑定值的变化
@@ -304,9 +312,7 @@ const DateTypePanel = defineComponent({
                     </div>
                     <div class='m-date-panel__content_body'>
                         <table>
-                            <tr>
-                                {weeks.map(o => (<th>{o}</th>))}
-                            </tr>
+                            {weeks.map(o => (<th>{o}</th>))}
                             {
                                 rows.value.map(o => {
                                     return (

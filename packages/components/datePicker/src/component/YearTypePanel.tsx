@@ -23,6 +23,14 @@ const YearTypePanel = defineComponent({
         // 当前选中结果
         let selectedResult = ref();
 
+        // 设置默认选中项
+        const modelValue = parseInt(attrs.modelValue) || 0;
+        if (modelValue) {
+            selectedYear.value = modelValue;
+            selectedResult.value = modelValue;
+        }
+
+
         /*计算属性 - start*/
         // 年份列表
         let years = computed(() => {

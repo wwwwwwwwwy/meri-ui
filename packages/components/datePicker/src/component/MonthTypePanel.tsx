@@ -28,6 +28,15 @@ const MonthTypePanel = defineComponent({
         // 当前选中结果
         let selectedResult = ref();
 
+        // 设置默认选中项
+        const modelValue = attrs.modelValue || '';
+        const selectTime = dayjs(modelValue as string);
+        if (modelValue && selectTime.isValid()) {
+            selectedYear.value = selectTime.year();
+            selectedMonth.value = selectTime.month() + 1;
+            selectedResult.value = selectTime.format('YYYY.MM');
+        }
+
         // 帮助 - 是否是当前月
         const helpIsCurrentMonth = (month: number) => {
             const current = dayjs(`${currentYear}.${currentMonth}.01`).format('YYYY.MM');

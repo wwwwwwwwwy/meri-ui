@@ -8,7 +8,19 @@ sidebarDepth: 2
 
 ## 基础用法
 
-### size大小
-<demo src="./test/datePicker.vue" langue="vue"  title="大小演示" desc="可以通过size来设置switch大小">
+### 选择某一天
+<demo src="./test/datePicker.vue" langue="vue"  title="" desc="以'天'为基本单位，基础的日期选择控件，通过type设置时间类型">
 </demo>
 
+
+### 选择某一月
+<demo src="./test/monthType.vue" langue="vue"  title="" desc="选择月">
+</demo>
+
+### 选择某一年
+<demo src="./test/yearType.vue" langue="vue"  title="" desc="选择年">
+</demo>
+
+### 选择范围（天）
+<demo src="./test/dateRange.vue" langue="vue"  title="" desc="以'天'为基本单位，选择范围">
+</demo>

@@ -19,133 +19,133 @@
       padding-left: 12px;
     }
   }
+}
 
-  .m-date-panel {
-    &__content {
-      //border: 1px solid red;
-      padding: 4px 16px;
-      width: 304px;
+.m-date-panel {
+  &__content {
+    //border: 1px solid red;
+    padding: 4px 16px;
+    width: 304px;
 
-      &_header {
-        height: 48px;
+    &_header {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      box-shadow: inset 0px -1px 0px #E4E6E7;
+      justify-content: center;
+      color: var(--gray-900);
+
+      &.date {
+        justify-content: space-between;
+      }
+
+      .year, .month {
         display: flex;
         align-items: center;
-        box-shadow: inset 0px -1px 0px #E4E6E7;
-        justify-content: center;
-        color: var(--gray-900);
+        cursor: pointer;
 
-        &.date {
-          justify-content: space-between;
-        }
+        &__select {
+          > .select-item {
+            display: inline-block;
+            width: 60px;
+            height: 32px;
+            line-height: 32px;
+            border-radius: 4px;
+            text-align: center;
 
-        .year, .month {
-          display: flex;
-          align-items: center;
-          cursor: pointer;
-
-          &__select {
-            > .select-item {
-              display: inline-block;
-              width: 60px;
-              height: 32px;
-              line-height: 32px;
-              border-radius: 4px;
-              text-align: center;
-
-              &:hover {
-                background: var(--gray-100);
-              }
+            &:hover {
+              background: var(--gray-100);
             }
           }
         }
+      }
 
-        .month .month__select {
-          > .select-item {
-            width: 38px;
-          }
+      .month .month__select {
+        > .select-item {
+          width: 38px;
         }
       }
     }
   }
+}
 
-  table {
-    margin: 20px 0 0;
+table {
+  margin: 20px 0 0;
+}
+
+.m-date-range-panel {
+  &__content {
+    display: flex;
   }
 
-  .m-date-range-panel {
-    &__content {
-      display: flex;
+  &__btn {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    margin: 0 16px;
+    box-shadow: inset 0 1px 0 #E4E6E7;
+    justify-content: end;
+
+    button {
+      margin-left: 12px;
     }
+  }
+}
 
-    &__btn {
-      display: flex;
-      align-items: center;
-      height: 48px;
-      margin: 0 16px;
-      box-shadow: inset 0 1px 0 #E4E6E7;
-      justify-content: end;
+tr, td, th {
+  border: none;
+  background: #fff;
+  text-align: center;
+  padding: 0;
+}
 
-      button {
-        margin-left: 12px;
-      }
-    }
+th {
+  color: var(--gray-500);
+  padding-bottom: 10px;
+}
+
+td {
+  &.range {
+    background: var(--blue-100);
   }
 
-  tr, td, th {
-    border: none;
-    background: #fff;
-    text-align: center;
-    padding: 0;
-  }
+  .date-node, .year-node {
+    cursor: pointer;
+    display: inline-block;
+    height: 32px;
+    width: 32px;
+    line-height: 32px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    position: relative;
 
-  th {
-    color: var(--gray-500);
-    padding-bottom: 10px;
-  }
-
-  td {
-    &.range {
-      background: var(--blue-100);
-    }
-
-    .date-node, .year-node {
-      cursor: pointer;
+    &__dot {
+      position: absolute;
       display: inline-block;
-      height: 32px;
-      width: 32px;
-      line-height: 32px;
-      margin-bottom: 10px;
-      border-radius: 8px;
-      position: relative;
-
-      &__dot {
-        position: absolute;
-        display: inline-block;
-        width: 4px;
-        height: 4px;
-        border-radius: 4px;
-        background: var(--blue-500);
-        bottom: 0;
-        left: 15px;
-      }
-
-      &.today {
-        color: var(--blue-500);
-      }
-
-      &.current {
-        color: #fff;
-        background: var(--blue-400);
-      }
+      width: 4px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--blue-500);
+      bottom: 0;
+      left: 15px;
     }
 
-    .year-node {
-      width: 80px;
-      border-radius: 8px;
+    &.today {
+      color: var(--blue-500);
+    }
 
-      &__dot {
-        left: 36px;
-      }
+    &.current {
+      color: #fff;
+      background: var(--blue-400);
+    }
+  }
+
+  .year-node {
+    width: 80px;
+    border-radius: 8px;
+
+    &__dot {
+      left: 36px;
     }
   }
 }
