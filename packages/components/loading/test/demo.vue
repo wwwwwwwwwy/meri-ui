@@ -59,11 +59,9 @@ export default defineComponent({
         background: "rgba(255, 255, 255, 0.8)",
         duration: 1,
         loadButton: () => {
-          l.reload();
+          // l.reload();
 
-          setTimeout(() => {
-            l.destroy();
-          }, 1000)
+          l.destroy();
         }
       })
     }
