@@ -25,7 +25,7 @@ const ModalProps = {
         default: null
     },
     visible:{
-        type: Boolean as PropType<Boolean>,
+        type: Boolean as PropType<boolean>,
         default: false
     },
      title:{
@@ -39,6 +39,18 @@ const ModalProps = {
      content:{
         type: String as PropType<String>,
         default: null
+     },
+     closeable:{
+        type: Boolean as PropType<boolean>,
+        default: true  
+     },
+     escable:{
+        type: Boolean as PropType<boolean>,
+        default: true  
+     },
+     topY:{
+        type: String as PropType<string>,
+        default:0 
      }
     
 } as const;

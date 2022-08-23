@@ -12,6 +12,19 @@ const scorllbarProps = {
 	width: { type: [Number, String], default: '100%' }, // ohyeah容器宽度
 	height: { type: [Number, String], default: '100%' }, // ohyeah容器高度
 	resizeObject: { type: Boolean, default: false }, // resize模式，默认scroll
-	scrollClass: { type: String, default: '' }
+	scrollClass: { type: String, default: '' }, // 设置滚动盒子的class
+	scrollOffset: { type: Number, default: 1 } // 滚动到底部的误差值
+}
+export interface ScrollInfoType {
+	height?: Number
+	width?: Number
+	clientHeight?: Number
+	clientWidth?: Number
+	offsetHeight?: Number
+	offsetWidth?: Number
+	scrollTop?: Number
+	scrollLeft?: Number
+	scrollHeight?: Number
+	scrollWidth?: Number
 }
 export default scorllbarProps

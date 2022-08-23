@@ -1,3 +1,12 @@
+/*
+ * @FilePath: usePopupStyle.ts
+ * @Author: zhangjiaqi
+ * @Date: 2022-08-04 16:50:11
+ * @LastEditors: 
+ * @LastEditTime: 2022-08-12 18:34:14
+ * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
+ * @Descripttion: 
+ */
 import { useElementBounding, useWindowSize, reactiveComputed } from '@vueuse/core'
 import { CSSProperties, Ref, ref, reactive, onUpdated, computed } from 'vue'
 import { Flow } from '../../utils/types'
@@ -49,7 +58,7 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 			'z-index': nextZIndex as unknown as number,
 			placement
 		})
-
+        
 		// 当前矩形的宽高
 		// 获取其对应的定位和边距
 		switch (placement) {

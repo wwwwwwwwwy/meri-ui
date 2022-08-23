@@ -31,7 +31,43 @@ const fileUploadProps = {
     type: {
         type: String as PropType<String>,
         default: 'base'
-    }
+    },
+    disabled:{
+        type: Boolean as PropType<Boolean>,
+        default: false
+    },
+    keys:{
+        type: String as PropType<String>,
+        default: 'deeeed'
+    },
+    width:{
+        type: Number as PropType<number>,
+        default: 360
+    },
+    height:{
+        type: Number as PropType<Number>,
+        default: 48
+    },
+    display:{
+        type: String as PropType<String>,
+        default: 'row'
+    },
+    dropTitle:{
+        type: String as PropType<String>,
+        default: '点击或将文件拖拽到此处上传' 
+    },
+    dropContent:{
+        type: String as PropType<String>,
+        default: '' 
+    },
+    dropWidth:{
+        type: Number as PropType<number>,
+        default: 400
+    },
+    dropHeight:{
+        type: Number as PropType<Number>,
+        default: 96
+    },
 } as const;
 
 export default fileUploadProps;

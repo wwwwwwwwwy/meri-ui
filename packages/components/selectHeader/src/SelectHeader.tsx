@@ -7,7 +7,7 @@ import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 import Tips from '../../tips/src/Tips'
-import { useIsEllipsis } from '../../select/src/useIsEllipsis'
+import { useIsShowTips } from '../../select/src/useIsShowTips'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
@@ -22,21 +22,22 @@ const SelectHeader = defineComponent({
 		const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null)
 
 		const isActive = ref(false)
+		const { focused } = useFocus(refInput)
+		const isHovered = useElementHover(target)
 
 		const focus = () => {
 			isActive.value = true
+			focused.value = true
 		}
 
 		const blur = () => {
 			isActive.value = false
+			focused.value = false
 			if (props.autoClearSearch) {
 				searchVal.value = ''
 				emit('search', searchVal.value)
 			}
 		}
-
-		const { focused } = useFocus(refInput)
-		const isHovered = useElementHover(target)
 
 		const searchVal = ref<string>('')
 
@@ -94,7 +95,7 @@ const SelectHeader = defineComponent({
 		}
 
 		const single = templateRef<HTMLElement>('single', null)
-		const isSingleTips = useIsEllipsis(single)
+		const isSingleTips = useIsShowTips(single)
 		// watch(
 		// 	() => props.modelValue,
 		// 	newVal => {
@@ -141,14 +142,14 @@ const SelectHeader = defineComponent({
 			emit('remove', item)
 		}
 
-		onClickOutside(
-			target,
-			event => {
-				blur()
-				emit('clickOutSide')
-			},
-			{ ignore: [props.ignore] }
-		)
+		// onClickOutside(
+		// 	target,
+		// 	event => {
+		// 		blur()
+		// 		emit('clickOutSide')
+		// 	},
+		// 	{ ignore: [props.ignore] }
+		// )
 
 		const selectRender = () => {
 			// 获取按钮是Icon 合适对应得Select
@@ -251,7 +252,8 @@ const SelectHeader = defineComponent({
 						return (
 							<Tips
 								content={getSelectNames.value}
-								disabled={!isSingleTips.value}
+								trigger="manually"
+								isOpen={isSingleTips.value}
 								placement="top"
 								showArrow
 							>

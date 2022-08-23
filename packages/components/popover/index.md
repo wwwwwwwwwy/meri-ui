@@ -21,7 +21,7 @@ sidebarDepth: 2
 
 <demo src="./test/theme.vue" langue="vue"  title="主题" desc="显示和隐藏的事件"></demo>
 
-### 自定义内容
+### 自定义内容、优先采用传入的弹出框位置再计算最优位置
 
  通过`content`可以设置`popover`中的内容
 

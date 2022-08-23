@@ -56,7 +56,8 @@ export const flexibleOverlayProps = {
 		default: 8
 	},
 	shiftOffset: {
-		type: Number
+		type: [Number, Boolean],
+		default: 2
 	},
 	showArrow: {
 		type: Boolean,

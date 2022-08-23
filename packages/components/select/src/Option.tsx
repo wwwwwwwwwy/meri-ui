@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-08-03 16:08:27
+ * @LastEditTime: 2022-08-09 14:34:45
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -14,7 +14,7 @@ import { State } from '../../checkbox/src/CheckboxProps'
 import { optionProps, optionSlots, optionEmits } from './OptionProps'
 import { templateRef } from '@vueuse/core'
 import Tips from '../../tips/src/Tips'
-import { useIsEllipsis } from './useIsEllipsis'
+import { useIsShowTips } from './useIsShowTips'
 
 const Option = defineComponent({
 	name: 'Option',
@@ -26,7 +26,7 @@ const Option = defineComponent({
 
 		const content = templateRef<HTMLElement>('content', null)
 
-		const isShowTip = useIsEllipsis(content)
+		const isShowTip = useIsShowTips(content)
 
 		const itemData = computed(() => {
 			return {
@@ -115,7 +115,7 @@ const Option = defineComponent({
 			}
 
 			const tips = (
-				<Tips v-slots={{ content }} disabled={!isShowTip.value} placement="top" showArrow>
+				<Tips v-slots={{ content }} trigger="manually" isOpen={isShowTip.value} placement="top" showArrow>
 					{slots.default ? slotsRender : normalRender}
 				</Tips>
 			)

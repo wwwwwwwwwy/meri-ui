@@ -61,7 +61,7 @@ const treeProps = {
     //水平缩进长度
     indent:{
         type:Number as PropType<number>,
-        default:14
+        default:24
     },
     //仅末级可选
     lastStage:{
@@ -124,6 +124,10 @@ const treeProps = {
 		type: String as PropType<string>,
 		default: ''
 	},
+    widthAuto:{
+        type:Boolean as PropType<boolean>,
+        default:true
+    }
 
 };
 

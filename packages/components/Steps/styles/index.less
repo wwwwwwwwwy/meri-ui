@@ -17,41 +17,20 @@
         background-color: var(--green-500);
     }
 
-    &-vertical-default {
-        margin-left: 21px;
-    }
-
-    &-vertical-number,
-    &-vertical-icon {
-        margin-left: 23px;
-    }
-
-    &-horizontal-default {
-        margin-top: 20px;
-    }
-
-    &-horizontal-number,
-    &-horizontal-icon {
-        margin-top: 30px;
-    }
-
-    &-medium {
-        font-size: 16px;
-    }
-
-    &-small {
-        font-size: 14px;
-    }
-
     &-index {
         font-family: 'Microsoft YaHei UI';
         font-style: normal;
         font-weight: 400;
-        font-size: 10px;
         color: var(--gray-500);
     }
 
+    .is-medium {
+        font-size: 16px;
+    }
 
+    .is-small {
+        font-size: 14px;
+    }
 }
 
 .item-position(@left, @top) {
@@ -77,7 +56,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
 }
 
 .item-tips {
@@ -87,9 +65,10 @@
     color: var(--gray-500);
     max-width: 160px;
     word-break: break-all;
+    margin-top: 2px;
 }
 
-.m-steps-vertical {
+.is-vertical {
     flex-direction: column;
 
     .m-steps-item-vertical {
@@ -97,18 +76,30 @@
         --padding-vertical: 0;
         padding-bottom: var(--padding-vertical);
 
-        .m-steps-item-tail {
+        .m-steps-item-medium-tail-default {
             position: absolute;
             height: 100%;
+            .item-position(6px, 4px);
         }
 
-        .m-steps-item-tail-default {
-            .item-position(6px, 4px)
+        .m-steps-item-medium-tail-number,
+        .m-steps-item-medium-tail-icon {
+            position: absolute;
+            height: 100%;
+            .item-position(12px, 4px);
         }
 
-        .m-steps-item-tail-number,
-        .m-steps-item-tail-icon {
-            .item-position(10px, 4px)
+        .m-steps-item-small-tail-default {
+            position: absolute;
+            height: 100%;
+            .item-position(5px, 4px);
+        }
+
+        .m-steps-item-small-tail-number,
+        .m-steps-item-small-tail-icon {
+            position: absolute;
+            height: calc(100% - 2px);
+            .item-position(9px, 4px);
         }
 
         .m-steps-dashed {
@@ -126,50 +117,16 @@
             left: 0px;
             top: 4px;
             background: var(--gray-0);
-            border-radius: 90px;
         }
-
-        .m-steps-item-default {
-            .node-status(12px, 12px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-number,
-        .m-steps-item-icon Ï {
-            .node-status(20px, 20px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-default-content {
-            width: 8px;
-            height: 8px;
-            border-radius: 90px;
-        }
-
-        .m-bg-default {
-            background-color: var(--gray-400);
-        }
-
-        .m-steps-item-number-content,
-        .m-steps-item-icon-content {
-            .node-status(14px, 14px);
-            line-height: 14px;
-            border: 1px solid;
-            border-color: var(--gray-500);
-        }
-
-
 
         .m-steps-item-wrapper {
             position: relative;
-            // max-width: 160px;
             top: -4px;
             padding: 4px 8px;
             border-radius: 4px;
 
             .m-steps-item-title {
                 .item-content();
-
             }
 
             .m-steps-item-prompt {
@@ -179,27 +136,37 @@
     }
 }
 
-.m-steps-horizontal {
-
+.is-horizontal {
     .m-steps-item-horizontal {
-
         position: relative;
         --padding-horizontal: 0;
         padding-left: var(--padding-horizontal);
         padding-right: var(--padding-horizontal);
 
-        .m-steps-item-tail {
+        .m-steps-item-medium-tail-default {
             position: absolute;
             width: 100%;
+            .item-position(calc(50% - 16px), 6px);
         }
 
-        .m-steps-item-tail-default {
-            .item-position(calc(50% - 18px), 9px)
+        .m-steps-item-medium-tail-number,
+        .m-steps-item-medium-tail-icon {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 18px), 12px);
         }
 
-        .m-steps-item-tail-number,
-        .m-steps-item-tail-icon {
-            .item-position(calc(50% - 22px), 11px)
+        .m-steps-item-small-tail-default {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 10px), 5px);
+        }
+
+        .m-steps-item-small-tail-number,
+        .m-steps-item-small-tail-icon {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 18px), 8px);
         }
 
         .m-steps-dashed {
@@ -215,92 +182,100 @@
         .m-steps-item {
             position: absolute;
             top: 0;
-            left: 0;
-            background: var(--gray-0);
-            border-radius: 90px;
-        }
-
-        .m-steps-item-default {
-            .node-status(18px, 18px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-number,
-        .m-steps-item-icon {
-            .node-status(22px, 22px);
-            background-color: var(--gray-0);
-        }
-
-        .m-steps-item-horizontal-default {
             left: calc(50% - 18px);
-        }
-
-        .m-steps-item-horizontal-number,
-        .m-steps-item-horizontal-icon {
-            left: calc(50% - 22px);
-        }
-
-        .m-steps-item-default-content {
-            width: 8px;
-            height: 8px;
-            border-radius: 90px;
-
-        }
-
-        .m-bg-default {
-            background-color: var(--gray-400);
-        }
-
-        .m-steps-item-number-content,
-        .m-steps-item-icon-content {
-            .node-status(16px, 16px);
-            line-height: 16px;
-            border: 1px solid;
-            border-color: var(--gray-500);
+            background: var(--gray-0);
         }
 
         .m-steps-item-wrapper {
             position: relative;
-            // max-width: 160px;
             padding: 4px 8px;
             border-radius: 4px;
 
             .m-steps-item-title {
                 .item-content();
                 text-align: center;
-
             }
 
             .m-steps-item-prompt {
                 .item-tips();
                 text-align: center;
             }
-
-
         }
-
-
-
-
     }
 }
 
 .m-steps {
+    .m-steps-item-medium-default {
+        .node-status(12px, 12px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-small-default {
+        .node-status(10px, 10px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-medium-number,
+    .m-steps-item-medium-icon {
+        .node-status(24px, 24px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-small-number,
+    .m-steps-item-small-icon {
+        .node-status(16px, 16px);
+        background-color: var(--gray-0);
+    }
+
+    .m-steps-item-medium-default-content {
+        width: 8px;
+        height: 8px;
+        border-radius: 90px;
+    }
+
+    .m-steps-item-small-default-content {
+        width: 6px;
+        height: 6px;
+        border-radius: 90px;
+    }
+
+    .m-steps-item-medium-number-content,
+    .m-steps-item-medium-icon-content {
+        .node-status(20px, 20px);
+        line-height: 24px;
+        font-size: 12px;
+        border: 1px solid;
+        border-color: var(--gray-500);
+    }
+
+    .m-steps-item-small-number-content,
+    .m-steps-item-small-icon-content {
+        .node-status(14px, 14px);
+        line-height: 14px;
+        font-size: 10px;
+        border: 1px solid;
+        border-color: var(--gray-500);
+    }
+
     .m-steps-item-active {
-        border-color: var(--blue-500);
+        border-color: var(--blue-500) !important;
         background-color: var(--blue-500);
 
         .m-steps-index {
-            color: var(--gray-0)
+            color: var(--gray-0);
         }
     }
 
     .m-steps-item-success {
-        border-color: var(--blue-500);
+        border-color: var(--blue-500) !important;
 
         .m-steps-index {
-            color: var(--gray-0)
+            color: var(--gray-0);
         }
+    }
+
+    .m-bg-default {
+        background-color: var(--gray-400);
     }
 
     &-item-wrapper-hover {

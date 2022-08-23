@@ -1,7 +1,6 @@
 import { SFCWithInstall, withInstall } from "../utils/with-intall";
-import Scorllbar from "./src/scorllbar";
+import Scrollbar from "./src/scrollbar";
 
-export const MScorllbar: SFCWithInstall<typeof Scorllbar> = withInstall(Scorllbar);
-export default MScorllbar;
-
-export * from './src/scorllbar-type';
+export const MScrollbar: SFCWithInstall<typeof Scrollbar> = withInstall(Scrollbar);
+export default MScrollbar;
+export * from './src/scrollbar-type';

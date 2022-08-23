@@ -4,7 +4,7 @@ import { templateRef } from '@vueuse/core'
 import { tagProps, tagEmits, tagSlots } from './TagProps'
 // @ts-ignore
 import { IconMeriComponentClose } from 'meri-icon'
-import { useIsEllipsis } from '../../select/src/useIsEllipsis'
+import { useIsShowTips } from '../../select/src/useIsShowTips'
 import 'meri-icon/lib/style.css'
 import Tips from '../../tips/src/Tips'
 
@@ -31,7 +31,9 @@ const Tag = defineComponent({
 			return props.maxTagWidth !== 0
 		})
 
-		const isEllipsis = useIsEllipsis(content)
+		const isEllipsis = useIsShowTips(content)
+
+		const isMouseEnter = useIsShowTips(content, false)
 
 		const getIsShowTip = computed((): boolean => {
 			if (props.isShowTip === false) return false
@@ -39,7 +41,7 @@ const Tag = defineComponent({
 				return isEllipsis.value
 			}
 			if (props.maxTagTextLength) {
-				return props.content.length > props.maxTagTextLength
+				return props.content.length > props.maxTagTextLength ? isMouseEnter.value : false
 			}
 			return false
 		})
@@ -89,7 +91,7 @@ const Tag = defineComponent({
 			}
 			// 渲染内容
 			return (
-				<Tips v-slots={tipsSlots} disabled={!getIsShowTip.value} placement="top" showArrow>
+				<Tips v-slots={tipsSlots} trigger="manually" isOpen={getIsShowTip.value} placement="top" showArrow>
 					{tag}
 				</Tips>
 			)

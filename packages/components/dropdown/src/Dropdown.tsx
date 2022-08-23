@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-06 14:45:19
+ * @LastEditTime: 2022-08-08 17:01:44
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
 import Popover from '../../popover';
@@ -140,7 +140,7 @@ export default defineComponent({
         onShow={this.show}
         onHide={this.hide}
         transition="m-select-zoom"
-        display-directive="show"
+        display-directive="if"
         {...this.$attrs}
       >
         {{

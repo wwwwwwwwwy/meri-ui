@@ -1,9 +1,9 @@
 import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue'
-import scorllbarProps from './scorllbar-type'
+import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
 let canEmited: number | boolean = 1
 export default defineComponent({
-	name: 'Scorllbar',
+	name: 'Scrollbar',
 	props: scorllbarProps,
 	render() {
 		const {
@@ -13,6 +13,7 @@ export default defineComponent({
 			isShowH,
 			barHDown,
 			left,
+			top,
 			trackColor,
 			thumbColor,
 			breadth,
@@ -35,7 +36,6 @@ export default defineComponent({
 
 		//  纵向滚动条
 		const HScrollBarTsx = () => {
-			let { hoverH } = this as any
 			return !noVer ? (
 				<div
 					onMousedown={e => {
@@ -44,11 +44,11 @@ export default defineComponent({
 					}}
 					onMouseenter={e => {
 						e.stopPropagation()
-						hoverH = true
+						;(this as any).hoverH = true
 					}}
 					onMouseleave={e => {
 						e.stopPropagation()
-						hoverH = false
+						;(this as any).hoverH = false
 					}}
 					style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
 					class={[
@@ -67,7 +67,7 @@ export default defineComponent({
 						style={{
 							transition: 'width 250ms,height 250ms',
 							'background-color': thumbColor,
-							width: (hoverH || barHDown ? breadth + 4 : breadth) + 'px',
+							width: ((this as any).hoverH || barHDown ? breadth + 4 : breadth) + 'px',
 							height: barHTall + 'px',
 							transform: `translateY(${barHScrollTop}px)`,
 							'border-radius': breadth + 'px'
@@ -78,7 +78,6 @@ export default defineComponent({
 		}
 		// 横向滚动条
 		const WScrollBarTsx = () => {
-			let { hoverW } = this as any
 			return (
 				!noHor && (
 					<div
@@ -88,11 +87,11 @@ export default defineComponent({
 						}}
 						onMouseenter={e => {
 							e.stopPropagation()
-							hoverW = true
+							;(this as any).hoverW = true
 						}}
 						onMouseleave={e => {
 							e.stopPropagation()
-							hoverW = false
+							;(this as any).hoverW = false
 						}}
 						style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
 						class={[
@@ -111,9 +110,9 @@ export default defineComponent({
 							style={{
 								transition: 'width 250ms,height 250ms',
 								'background-color': thumbColor,
-								height: (hoverW || barWDown ? breadth + 4 : breadth) + 'px',
+								height: ((this as any).hoverW || barWDown ? breadth + 4 : breadth) + 'px',
 								width: barWTall + 'px',
-								transform: `translateY(${barWScrollLeft}px)`,
+								transform: `translateX(${barWScrollLeft}px)`,
 								'border-radius': breadth + 'px'
 							}}
 						></div>
@@ -145,8 +144,9 @@ export default defineComponent({
 			</div>
 		)
 	},
-	setup(props, { emit }) {
-		const data = reactive<any>({
+	emits: ['onHStart', 'onHEnd', 'onScroll', 'onWStart', 'onWEnd'],
+	setup(props, { emit, slots, expose }) {
+		const data: any = reactive({
 			observer: null, // 监听变化
 			isShowH: false, // 是否显示垂直滚动条
 			isShowW: false, // 是否显示横向滚动条,
@@ -247,7 +247,6 @@ export default defineComponent({
 
 				data.isShowH = dom.scrollHeight > dom.clientHeight // 真实内容高度 > 容器高度，就显示滚动条
 				data.isShowW = dom.scrollWidth > dom.clientWidth
-
 				if (realShowH.value) {
 					// 滚动条的高度 = 真实容器可见高度/真实总高度 * 轨道高度
 					data.barHTall = Math.max(
@@ -412,9 +411,34 @@ export default defineComponent({
 			data.startBarWScrollLeft = data.barWDown && isTargetSmooth ? targetNum : data.barWScrollLeft
 		}
 		/**
+		 * 滚动到指定位置
+		 * @param x 水平真实滚动距离，null保持不变/'end'滚到底
+		 * @param y 垂直真实滚动距离，null保持不变/'end'滚到底
+		 * @param smooth 是否平滑滚动
+		 * */
+		function scrollTo(x: number | string, y: number | string, smooth: boolean) {
+			const dom = refs.value[`m-scorllbar-body-${props.id}`]
+			const s_y = y === 'end' ? dom.scrollHeight - dom.clientHeight : y && data.scaleH > 0 ? y : 0
+			const s_x = x === 'end' ? dom.scrollWidth - dom.clientWidth : x && data.scaleW > 0 ? x : 0
+			data.needSmooth = !!smooth
+			
+			nextTick(() => {
+				if (realShowH.value && (y || y === 0)) {
+					dom.scrollTop = s_y
+				}
+				if (realShowW.value && (x || x === 0)) {
+					dom.scrollLeft = s_x
+				}
+				// firefox 设置scrollTop不会触发scroll事件,手动触发一下
+				if (!smooth) {
+					onScrollEvent()
+				}
+			})
+		}
+		/**
 		 * 手动获取当前dom信息
 		 * */
-		function getScrollInfo() {
+		function getScrollInfo(): ScrollInfoType {
 			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			return {
 				height: dom.clientHeight,
@@ -429,6 +453,7 @@ export default defineComponent({
 				scrollWidth: dom.scrollWidth
 			}
 		}
+		expose({ scrollTo, getScrollInfo })
 		watch(
 			() => props.noVer,
 			newV => {
@@ -455,63 +480,73 @@ export default defineComponent({
 				}
 			}
 		)
-		watch(data.barHScrollTop, (newV: number) => {
-			if (newV < 0 || newV > data.trickH - data.barHTall) {
-				return
-			}
-			const dom = refs.value[`m-scorllbar-body-${props.id}`]
-			const p = {
-				offsetHeight: dom.offsetHeight,
-				offsetWidth: dom.offsetWidth,
-				clientHeight: dom.clientHeight,
-				clientWidth: dom.clientWidth,
-				scrollHeight: dom.scrollHeight,
-				scrollWidth: dom.scrollWidth,
-				scrollTop: dom.scrollTop,
-				scrollLeft: dom.scrollLeft
-			}
-			if (canEmited) {
-				if (newV === 0) {
-					canEmited = false
-					emit('onVerStart', p, dom)
-				} else if (newV === data.trickH - data.barHTall) {
-					emit('onVerEnd', p, dom)
-					canEmited = false
+		watch(
+			() => data.barHScrollTop,
+			(newV: number) => {
+				if (newV < 0 || newV > data.trickH - data.barHTall) {
+					return
 				}
-			} else {
-				canEmited = true
-			}
-			emit('onScroll', p, dom)
-		})
-		watch(data.barWScrollLeft, (newV: number) => {
-			if (newV < 0 || newV > data.trickW - data.barWTall) {
-				return
-			}
-			const dom = refs.value[`m-scorllbar-body-${props.id}`]
-			const p = {
-				offsetHeight: dom.offsetHeight,
-				offsetWidth: dom.offsetWidth,
-				clientHeight: dom.clientHeight,
-				clientWidth: dom.clientWidth,
-				scrollHeight: dom.scrollHeight,
-				scrollWidth: dom.scrollWidth,
-				scrollTop: dom.scrollTop,
-				scrollLeft: dom.scrollLeft
-			}
-			if (canEmited) {
-				if (newV === 0) {
-					canEmited = false
-					emit('onHorStart', p, dom)
-				} else if (newV === data.trickW - data.barWTall) {
-					canEmited = false
-					emit('onHorEnd', p, dom)
+				const dom: HTMLElement = refs.value[`m-scorllbar-body-${props.id}`]
+				const p: ScrollInfoType = {
+					offsetHeight: dom.offsetHeight,
+					offsetWidth: dom.offsetWidth,
+					clientHeight: dom.clientHeight,
+					clientWidth: dom.clientWidth,
+					scrollHeight: dom.scrollHeight,
+					scrollWidth: dom.scrollWidth,
+					scrollTop: dom.scrollTop,
+					scrollLeft: dom.scrollLeft
 				}
-			} else {
-				canEmited = true
+				if (canEmited) {
+					if (newV === 0) {
+						canEmited = false
+						emit('onHStart', p, dom)
+					} else if (data.trickH - data.barHTall - newV <= props.scrollOffset) {
+						emit('onHEnd', p, dom)
+						canEmited = false
+					}
+				} else {
+					if (!(data.trickH - data.barHTall - newV <= props.scrollOffset)) {
+						canEmited = true
+					}
+				}
+				emit('onScroll', p, dom)
 			}
+		)
+		watch(
+			() => data.barWScrollLeft,
+			(newV: number) => {
+				if (newV < 0 || newV > data.trickW - data.barWTall) {
+					return
+				}
+				const dom: HTMLElement = refs.value[`m-scorllbar-body-${props.id}`]
+				const p: ScrollInfoType = {
+					offsetHeight: dom.offsetHeight,
+					offsetWidth: dom.offsetWidth,
+					clientHeight: dom.clientHeight,
+					clientWidth: dom.clientWidth,
+					scrollHeight: dom.scrollHeight,
+					scrollWidth: dom.scrollWidth,
+					scrollTop: dom.scrollTop,
+					scrollLeft: dom.scrollLeft
+				}
+				if (canEmited) {
+					if (newV === 0) {
+						canEmited = false
+						emit('onWStart', p, dom)
+					} else if (data.trickW - data.barWTall - newV <= props.scrollOffset) {
+						canEmited = false
+						emit('onWEnd', p, dom)
+					}
+				} else {
+					if (!(data.trickW - data.barWTall - newV <= props.scrollOffset)) {
+						canEmited = true
+					}
+				}
 
-			emit('onScroll', p, dom)
-		})
+				emit('onScroll', p, dom)
+			}
+		)
 		return {
 			...toRefs(data),
 			theWidth,
@@ -524,7 +559,8 @@ export default defineComponent({
 			onScrollEvent,
 			onBarMousedown,
 			listenResize,
-			getScrollInfo
+			getScrollInfo,
+			scrollTo
 		}
 	}
 })

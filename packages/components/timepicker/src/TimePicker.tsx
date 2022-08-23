@@ -2,7 +2,7 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-03 15:01:32
+ * @LastEditTime: 2022-08-10 15:20:57
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue } from 'vue';
@@ -27,11 +27,6 @@ const TimePicker = defineComponent({
             return (
                 <div ref="target" class={classNames}>
 					<TimePickerTrigger v-model={props.modelValue} {...props} onChange={change}></TimePickerTrigger>
-                    {/* <div class="m-time-picker-main" style={{...dropWidth.value}}>
-                        <TimeSelect></TimeSelect>
-                        {driver}
-                        {props.range?<TimeSelect></TimeSelect>:null}
-                    </div> */}
 				</div>
             )
         }

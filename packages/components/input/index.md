@@ -52,6 +52,12 @@ sidebarDepth: 2
 <demo src="./test/textarea.vue" langue="vue"  title="图标演示" desc="支持原生的rows属性">
 </demo>
 
+
+# 字数统计
+
+<demo src="./test/showWordLimit.vue" langue="vue"  title="字数统计演示" desc="">
+</demo>
+
 ## API
 
 ### Attributes
@@ -66,8 +72,10 @@ sidebarDepth: 2
 | suffixIcon              | string              |                |        | 后图标          |
 | clearable              | boolean              |    true/false     |           |  清空 输入框
 | rows              | number              |        |            4     |  输入框行数，仅 type 为 'textarea' 时有效
-| height              | number /string             |        |            32     |  输入框高度，当 type 为 'textarea' 时有效，优先级高于rows
-| width              | number /string             |        |            200    |  输入框宽度
+| height              | number /string             |        |            32     |  输入框高度，当 type 为 'textarea' 时有效，优先级高于rows且为最小高度
+| width              | number /string             |        |            200    |  输入框宽度 当 type 为 'textarea' 时为最小宽度，
+| show-word-limit              | Boolean             |        |                |  是否显示字数
+| maxlength              | number/object             |        |                |  最大字数：类型为number 超出后不能再输入；为object可以继续输入也可设置错误文案 例 maxlength="{length:10,errorText:'文字超出了'}"
 | 支持所有原生的Input属性 |                    | —              | -      | 原生的Input属性例如readonly |
 
 ### Slot
@@ -86,4 +94,5 @@ sidebarDepth: 2
 | change                  | (currentValue) | 绑定值被改变时触发          |
 | blur                    | (event: Event) | 在组件 Input 失去焦点时触发 |
 | focus                   | (event: Event) | 在组件 Input 获得焦点时触发 |
-| 支持所有原生的Input事件 | (event: Event) | —                           | - | 支持所有原生的Input事件 |
+| clear                   | (event: Event) | 在组件 Input 点击清空触发 |
+| keyup                   | (event: Event) | 输入框keyup事件 |

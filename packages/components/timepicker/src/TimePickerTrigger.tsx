@@ -2,7 +2,7 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-04 16:12:05
+ * @LastEditTime: 2022-08-17 10:27:40
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue, ref, Teleport, Transition, watch, computed, onMounted } from 'vue';
@@ -39,16 +39,18 @@ const TimePickerTrigger = defineComponent({
                 }
             } else {
                 if (props.range) {
-                    initStartTime.value = usePreTime(props.format, props.range,props.currentTime).starttime;
-                    initEndtTime.value = usePreTime(props.format, props.range,props.currentTime).endtime;
+                    initStartTime.value = usePreTime(props.format, props.range, props.currentTime, props.scopeTime,props.stepH,props.stepM,props.stepS).starttime;
+                    initEndtTime.value = usePreTime(props.format, props.range, props.currentTime, props.scopeTime,props.stepH,props.stepM,props.stepS).endtime;
                 } else {
-                    initStartTime.value = usePreTime(props.format, props.range,props.currentTime).starttime;
+                    initStartTime.value = usePreTime(props.format, props.range, props.currentTime, props.scopeTime,props.stepH,props.stepM,props.stepS).starttime;
                 }
             }
+
         }
         watch(selfOpen, () => {
             if (selfOpen.value) {
-                // console.log(initTime.value);
+                // emit()
+                
 
             } else {
                 // refTrigger.value.blur()
@@ -59,7 +61,6 @@ const TimePickerTrigger = defineComponent({
         watch(
             () => props.modelValue,
             () => {
-                console.log(props.modelValue);
                 initTime()
             }, {
             immediate: true
@@ -69,35 +70,32 @@ const TimePickerTrigger = defineComponent({
         onClickOutside(
             target,
             event => {
-                // blur()
                 selfOpen.value = false;
                 initTime()
             },
             { ignore: [refPopup] }
         )
-       
+
         const handleClickTrigger = (event: Event) => {
             if (props.disabled) {
                 event.preventDefault()
                 return
             }
-            // refTrigger.value.focus()
             selfOpen.value = !selfOpen.value
-            console.log(selfOpen.value);
 
         }
         //确认事件
         const handleConfirm = () => {
-            // console.log(initTime.value);
-            const time = props.range?initStartTime.value+'-'+initEndtTime.value:initStartTime.value
+            const time = props.range ? initStartTime.value + '-' + initEndtTime.value : initStartTime.value
             emit('change', time)
-            emit('update:modelValue',time)
+            emit('update:modelValue', time)
             selfOpen.value = false;
         }
         // 取消事件
         const handleCancel = () => {
             selfOpen.value = false;
             initTime()
+            // emit('cancel')
         }
 
         //清空事件
@@ -107,16 +105,28 @@ const TimePickerTrigger = defineComponent({
             emit('update:modelValue', '')
             selfOpen.value = false;
         }
-        const { windowStyle } = usePopupStyle(target, { topOffset: 8, level: 'Left' })
-        const classNames = ['m-time-picker-trigger']
-        const disabled = props.disabled
-        if (disabled) classNames.push('disabled')
-         //时间初始化
-         
+        const { windowStyle } = usePopupStyle(target, { topOffset: 8,align: props.placement, level: 'Left' })
+        const classNames = ref(new Set(['m-time-picker-trigger']));
+
+
         return () => {
+            if (props.disabled) {
+                classNames.value.add('disabled')
+            } else {
+                classNames.value.delete('disabled')
+            }
+            if (props.errorText) {
+                classNames.value.add('errortext')
+            } else {
+                classNames.value.delete('errortext')
+            }
             const showClearIcon = () => {
-                if (props.hideClear || !props.modelValue) return
-                clearStatus.value = true;
+                if (props.modelValue && !props.hideClear) {
+                    clearStatus.value = true;
+                } else {
+                    clearStatus.value = false;
+                }
+
             }
             const hiddenClearIcon = () => {
                 clearStatus.value = false;
@@ -128,8 +138,12 @@ const TimePickerTrigger = defineComponent({
             )
             const content = (
                 <div class="m-time-picker-trigger-center" >
-                   {props.modelValue || selfOpen.value? <div class="m-time-picker-trigger-center" style={{color:selfOpen.value?`var(--gray-500)`:`var(--gray-900)`}}>{initStartTime.value}{props.range?(<span class="">-</span>):null}{initEndtTime.value}</div>
-                    :null} 
+                    {props.modelValue || selfOpen.value ? 
+                    <div class="m-time-picker-trigger-center" style={{ color: selfOpen.value ? `var(--gray-500)` : `var(--gray-900)` }}>
+                        {initStartTime.value}
+                        {props.range ? (<span class="">-</span>) : null}
+                        {initEndtTime.value}
+                    </div>: props.placeholder?(<span class="m-time-picker-trigger-place">{props.placeholder}</span>):null}
                 </div>
             )
             const righticon = props.hideClear || props.disabled ? null : (
@@ -151,6 +165,8 @@ const TimePickerTrigger = defineComponent({
             })
             //时间段展示分割线
             const driver = props.range ? <div class="m-time-picker-driver"></div> : null
+            // 报错信息
+            const message = props.errorText ? <span class="message">{props.errorText}</span> : null;
             // window
             const window = (
                 <Teleport to="body">
@@ -159,6 +175,7 @@ const TimePickerTrigger = defineComponent({
                             <div
                                 class="m-timepicker-window"
                                 style={{ ...windowStyle }}
+                                placement={windowStyle.placement}
                             >
                                 <div ref="popup" class="m-time-picker-main m-timepicker-menu" style={{ ...dropWidth.value }}>
                                     <div class="m-time-picker-main-content">
@@ -177,15 +194,16 @@ const TimePickerTrigger = defineComponent({
                                 </div>
 
                             </div>
-                        ) : null}
+                       ) : null}
                     </Transition>
                 </Teleport>
             )
             return (
-                <div ref="target" onClick={handleClickTrigger} onMouseenter={showClearIcon} onMouseleave={hiddenClearIcon} class={classNames}>
+                <div ref="target" onClick={handleClickTrigger} onMouseenter={showClearIcon} onMouseleave={hiddenClearIcon} class={Array.from(classNames.value)}>
                     {lefticon}
                     {content}
                     {righticon}
+                    {message}
                     {window}
                 </div>
             )

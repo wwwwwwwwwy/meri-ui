@@ -235,7 +235,6 @@ export default defineComponent({
 		]
     const selected = ref([])
     watch(selected,()=>{
-      console.log(selected.value)
     })
 
 		const treeSelect = ref<InstanceType<typeof TreeSelect>>()
