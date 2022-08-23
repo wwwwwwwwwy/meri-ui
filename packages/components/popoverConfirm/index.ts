@@ -1,13 +1,14 @@
 /*
- * @Author: guoxiaohuan
- * @Date: 2022-06-23 18:11:17
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-07-21 18:21:11
- * @Description:
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-07-30 21:34:21
+ * @LastEditTime: 2022-07-30 21:40:25
+ * @LastEditors: Devin
+ * @Reference: 
  */
 import { withInstall, SFCWithInstall } from '../utils/with-intall'
-import Popover from './src/Popover'
-export const MBPopover: SFCWithInstall<typeof Popover> = withInstall(Popover)
-export default MBPopover
+import PopConfirm from './src/popover-confirm'
+export const MPopConfirm: SFCWithInstall<typeof PopConfirm> = withInstall(PopConfirm)
+export default MPopConfirm
 
-export * from './src/Popover'
+export * from './src/popover-confirm-types'

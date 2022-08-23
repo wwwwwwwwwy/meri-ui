@@ -236,6 +236,7 @@ const Select = defineComponent({
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
 			// refTrigger.value.focus()
 			// debugger
+			event.stopPropagation()
 			if (el.disabled) {
 				event.stopPropagation()
 				return
@@ -258,9 +259,8 @@ const Select = defineComponent({
 			if (!props.hasConfirm) {
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
+				emit('change', getSelectIds.value)
 			}
-
-			emit('change', getSelectIds.value)
 		}
 
 		const handleClear = (event: MouseEvent) => {

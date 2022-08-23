@@ -1,17 +1,14 @@
 <template>
-  <m-tabs :data="items" v-model="on"></m-tabs>
-  medium
-  <div style="width: 100%"/>
-  <m-tabs :data="items" v-model="on" size="large">
+  <m-tabs :data="items" v-model="on" size="large"/>
 
-  </m-tabs>
-  large
+  <div style="width: 100%"/>
+  <m-tabs :data="items" v-model="on"></m-tabs>
 
 </template>
 
 
 <script lang="ts">
-import {createVNode, defineComponent, ref, h} from "vue";
+import {defineComponent, ref, h} from "vue";
 import MLogo from "../../logo";
 
 export default defineComponent({

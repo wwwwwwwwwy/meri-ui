@@ -1,5 +1,5 @@
 import { SFCWithInstall, withInstall } from "../utils/with-intall";
-import Popover from "./src/popover";
+import Popover from "./src/Popover";
 
 export const MPopover: SFCWithInstall<typeof Popover> = withInstall(Popover);
 export default MPopover;

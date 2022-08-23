@@ -30,8 +30,8 @@
     ],
     "scripts": {
         "doc:dev": "vitepress dev --host",
-        "build:docs": "vitepress build",
-        "serve": "vitepress serve",
+        "build:docs": "./node_modules/.bin/vitepress build",
+        "serve": "./node_modules/.bin/vitepress serve",
         "dev": "pnpm -C play dev",
         "build": "./node_modules/.bin/gulp -f build/index.ts",
         "push": "cd ./dist && npm publish",
@@ -79,7 +79,6 @@
         "less": "^4.1.2",
         "lodash": "^4.17.21",
         "meri-icon": "^1.0.99",
-        "vue-virtual-scroller": "2.0.0-alpha.1",
         "vue3-lottie": "^2.2.5"
     }
 }
