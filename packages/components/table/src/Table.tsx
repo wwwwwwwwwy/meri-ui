@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, computed, provide, toRefs, watch, reactive, VNode, Teleport, CSSProperties, withModifiers, nextTick } from 'vue';
+import { defineComponent, h, ref, computed, provide, toRefs, watch, reactive, VNode, Teleport, CSSProperties, withModifiers, nextTick, defineExpose } from 'vue';
 import tableProps, { Column, index, Row, SortOrder } from "./TableProps"
 import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol, setRowSpan, setColSpan, GetStyleOfColWidth, getSortState, GetPositionStyle, GetTextStyle, GetScrollClass, DeepParent, GetTreePaddingLeftStyle, GetMergeAttrs, setChecked, GetShowOfColumn } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
@@ -13,8 +13,8 @@ import TableHeaderColumnDrag from './TableHeaderColumnDrag';
 const Table = defineComponent({
     name: "Table",
     props: tableProps,
-    emits: ["update:defaultCheckeds", "update:columns", "orderChange"],
-    setup(props, { slots, attrs, emit }) {
+    emits: ["checkedChange", "sortChange"],
+    setup(props, { slots, attrs, emit, expose }) {
 
         let {
             columns,
@@ -130,6 +130,21 @@ const Table = defineComponent({
             tableDataSourceBak.value = [...tableDataSource.value];
         }, { immediate: true, deep: true })
 
+        // 选中事件的触发
+        const emitCheckedChange = (items: Row[]) => {
+
+            const res = {
+                // 当前操作的行
+                items,
+                // 已经选中的行
+                selecteds: Array.from(dataSourceMap.value.values()).filter(item => item.checked === CheckboxState.checked)
+            }
+
+            emit("checkedChange", res)
+
+            return res
+        }
+
         // 重新计算表头
         const reInitTableHeaderColumns = () => {
 
@@ -179,18 +194,29 @@ const Table = defineComponent({
             DeepChildren((item: Row) => {
                 item.checked = state;
             }, tableDataSource.value)
+
+
+            emitCheckedChange(Array.from(dataSourceMap.value.values()))
         }
 
         // 表格体复选框改变
         const RowCheckChange = (row: Row) => {
             // 上下级联动
-            linkageChangeCheckState(row);
+            const items = linkageChangeCheckState(row);
             // 点击当前行
             // changeCheckState(row);
+
+            emitCheckedChange(items as Row[])
+
         }
 
         // 表格的排序改变
         const tableSortChange = (col: Column, state: SortOrder) => {
+
+            emit("sortChange", {
+                col,
+                state
+            })
 
             // 无改变时不进行触发
             if (col.sortOrder === state) return;
@@ -544,26 +570,9 @@ const Table = defineComponent({
             </>
         }
 
-        // const { list, containerProps, wrapperProps } = useVirtualList(
-        //     tableDataSource.value,
-        //     {
-        //         itemHeight: 38,
-        //     },
-        // )
 
         // 渲染表格体
         const renderBody = () => {
-            // return (<div class="meri-table-body" ref={containerProps.ref} style={containerProps.style} onScroll={containerProps.onScroll}>
-            //     <table class="meri-table-element" cellpadding="0" cellspacing="0" style={wrapperProps.value.style}>
-            //         {/* 渲染每行的宽 */}
-            //         {colgroup()}
-            //         <tbody>
-            //             {
-            //                 list.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))
-            //             }
-            //         </tbody>
-            //     </table>
-            // </div>)
 
             return (<div class="meri-table-body" ref={refBody} onScroll={scroll}>
                 <table class="meri-table-element" cellpadding="0" cellspacing="0">
@@ -577,6 +586,22 @@ const Table = defineComponent({
                 </table>
             </div>)
         }
+
+        // 对外暴露的对象
+        expose({
+            lastLevelColumns,
+            showlastLevelColumns,
+            levelGroupColumns,
+            groupColumns,
+            dataSourceMap,
+            tableDataSource,
+            checkeds,
+            headerCheckState,
+            headerCheckChange,
+            RowCheckChange,
+            tableSortChange,
+            arrowChange
+        })
 
         return () => {
 
