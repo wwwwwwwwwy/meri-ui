@@ -701,6 +701,11 @@ export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T
  * @param row 当前行
  */
 export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState) => {
+
+    const changes: (Row | Column)[] = []
+
+    changes.push(row)
+
     // 获取当前的选中状态
     const newCheckState = state || getChangeCheckState(row.checked);
     // 修改当前行的状态
@@ -708,6 +713,7 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
     // 修改子集的状态
     if (row.children && row.children.length) {
         DeepChildren((item, parent) => {
+            changes.push(item)
             if (parent) {
                 item.checked = parent.checked;
             }
@@ -716,9 +722,11 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
 
     // 重新计算所有父级得状态
     DeepParent(row, (parent, item) => {
-
+        changes.push(parent)
         parent.checked = getCheckStateFromChildren(parent, CheckboxState.checked);
     })
+
+    return changes;
 }
 
 /**
