@@ -1,5 +1,6 @@
 <template>
-	<div style="width: 250px" class="m-ellipsis" v-ellipsis>
+	<m-button @click="disabled = !disabled">{{ !disabled ? '关闭' : '开启' }}tooltip</m-button>
+	<div style="width: 250px" class="m-ellipsis" v-ellipsis="{ disabled: disabled }">
 		{{ text }}
 	</div>
 	<div style="width: 250px; height: 70px" class="m-ellipsis1" v-ellipsis>
@@ -9,7 +10,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, toRefs } from 'vue'
+import { defineComponent, reactive, ref, toRefs } from 'vue'
 
 export default defineComponent({
 	setup() {
@@ -19,7 +20,7 @@ export default defineComponent({
 		const add = () => {
 			state.text += '且随疾风前行,身后亦需留心。'
 		}
-		return { ...toRefs(state), add }
+		return { ...toRefs(state), add, disabled: ref(false) }
 	}
 })
 </script>

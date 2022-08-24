@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-10 16:29:45
+ * @LastEditTime: 2022-08-24 18:50:36
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -22,7 +22,7 @@ export default defineComponent({
 			offsetTop: 0,
 			isHashWeb: false,
 			isOffset: false,
-      sizeTop: props.size === 'small' ? 5 : 10
+			sizeTop: props.size === 'small' ? 5 : 10
 		})
 		const MAnchor = ref()
 		const activeLink = (data: any, $event: MouseEvent | { target: any }) => {
@@ -41,7 +41,8 @@ export default defineComponent({
 					if (props.showRail) {
 						const marker: any = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
 
-						marker.style.top = $event.target.offsetTop + state.sizeTop + 'px'
+						marker.style.top =
+							$event.target.offsetTop + $event.target.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 					}
 				}
 			})
@@ -67,12 +68,13 @@ export default defineComponent({
 					if (state.isHashWeb) {
 						activeDomCss = `.m-anchor-item-label[hash-href="#${currentID}"]`
 					}
-          
-					const activeDom: any =MAnchor.value.querySelector(activeDomCss) 
+
+					const activeDom: any = MAnchor.value.querySelector(activeDomCss)
 
 					if (props.showRail) {
 						const marker: any = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
-						marker.style.top = activeDom.offsetTop + state.sizeTop + 'px'
+						marker.style.top =
+							activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 					}
 				})
 			} else {
@@ -195,7 +197,12 @@ export default defineComponent({
 			isOffset,
 			anchorID
 		} = this as any
-		const classes = ['m-anchor', showBackground && markerShow ? 'showBackground' : '']
+
+		const classes = [
+			'm-anchor',
+			showBackground && markerShow ? 'showBackground' : '',
+			{ 'show-overflow-tooltip': this.showOverflowTooltip }
+		]
 		const style = { width, ...cssVars }
 
 		const createNode = (node: any, index: number) => {
@@ -204,12 +211,13 @@ export default defineComponent({
 					<a
 						class={{
 							'm-anchor-item-label': true,
-							active: active === linkHref(node) && markerShow
+							active: active === linkHref(node) && markerShow,
+							'm-ellipsis': this.showOverflowTooltip
 						}}
 						onClick={e => this.activeLink(node, e)}
 						{...this.isHashWebFun(node)}
 						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px' }}
-						v-ellipsis={{ theme: this.ellipsisTheme }}
+						v-ellipsis={{ theme: this.ellipsisTheme, disabled: this.showOverflowTooltip }}
 					>
 						{node.label}
 					</a>
