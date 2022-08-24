@@ -1,6 +1,6 @@
 import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport, withModifiers, VNode } from 'vue';
 import { Column, columns, resizable } from "./TableProps"
-import { IconMeriActionSetting } from "meri-icon"
+import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from "meri-icon"
 import { onClickOutside, useDropZone, useElementBounding } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
@@ -118,10 +118,13 @@ const TableSetting = defineComponent({
                 <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable} class="column-item">
                     {props.resizable ? <img draggable="false" class="column-item-img" src={dots} /> : null}
                     <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
+
+                    {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : null}
+
                     <span class="column-item-title">{col.title}</span>
                 </div>
                 {
-                    col.children && col.children.length ? col.children.map(col => renderColums(col)) : null
+                    col.children && col.children.length && col.setViewOpen ? col.children.map(col => renderColums(col)) : null
                 }
             </>
         }

@@ -266,6 +266,53 @@ export const initFixedValue = (value?: Fixed) => {
     }
 }
 
+/**
+ * 对列进行初始化
+ * @param col 列对象
+ */
+export const defineColumn = (col: Column) => {
+    const newCol = { ...col };
+    if (isUndefined(newCol.sorter)) {
+        newCol.sorter = false;
+    }
+    if (isUndefined(newCol.fixed)) {
+        newCol.fixed = "center";
+    }
+    if (isUndefined(newCol.children)) {
+        newCol.children = [];
+    }
+    if (isUndefined(newCol.onReSize)) {
+        newCol.onReSize = false;
+    }
+
+    if (isUndefined(newCol.checked)) {
+        newCol.checked = CheckboxState.checked;
+    }
+
+    if (isUndefined(newCol.setViewOpen)) {
+        newCol.setViewOpen = true;
+    }
+
+    if (isUndefined(newCol.minWidth)) {
+        newCol.minWidth = 98;
+    }
+
+    if (isUndefined(newCol.ellipsis)) {
+        newCol.ellipsis = false;
+    }
+
+    if (isUndefined(newCol.align)) {
+        newCol.align = "left";
+    }
+
+    // 如果没有传宽也没有传比例则默认比例为1
+    if (isUndefined(col.weight) && isUndefined(col.width)) {
+        col.weight = 1;
+    }
+
+    return newCol;
+
+}
 
 /**
  * 对表头数据进行格式化
@@ -289,15 +336,10 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
-            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center"
+            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
 
 
-            const col = { level, fixed, parent, ...item };
-
-            // 如果没有传宽也没有传比例则默认比例为1
-            if (!col.weight && !col.width) {
-                col.weight = 1;
-            }
+            const col = { level, fixed, parent, ...defineColumn(item) };
 
             // 按照层级进行划分
             if (levelGroupColumns[col.level]) {
@@ -439,18 +481,21 @@ export const setChecked = (cols: Column[][]) => {
  * @param columns 需要设置的单元格
  * @param avgWidth 平均默认的宽度
  */
-export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number = 89) => {
+export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number = 98) => {
     // 计算所有列的宽度
     for (const col of columns) {
         if (GetShowOfColumn(col)) {
+
+            const mWidth = col.minWidth || minWidth;
+
             // 先计算自身的宽度
             if (col.weight) {
                 // 给出默认的最小值
-                col.colWidth = Math.max(minWidth, (col.weight) * avgWidth);
+                col.colWidth = Math.max(mWidth, (col.weight) * avgWidth);
             } else if (col.width) {
-                col.colWidth = col.width;
+                col.colWidth = Math.max(mWidth, col.width);
             } else {
-                col.colWidth = Math.max(minWidth, 1 * avgWidth);
+                col.colWidth = Math.max(mWidth, 1 * avgWidth);
             }
             // 对父级得宽度进行累加
             DeepParent<Column>(col, (parent, item) => {
@@ -656,6 +701,11 @@ export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T
  * @param row 当前行
  */
 export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState) => {
+
+    const changes: (Row | Column)[] = []
+
+    changes.push(row)
+
     // 获取当前的选中状态
     const newCheckState = state || getChangeCheckState(row.checked);
     // 修改当前行的状态
@@ -663,6 +713,7 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
     // 修改子集的状态
     if (row.children && row.children.length) {
         DeepChildren((item, parent) => {
+            changes.push(item)
             if (parent) {
                 item.checked = parent.checked;
             }
@@ -671,9 +722,11 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
 
     // 重新计算所有父级得状态
     DeepParent(row, (parent, item) => {
-
+        changes.push(parent)
         parent.checked = getCheckStateFromChildren(parent, CheckboxState.checked);
     })
+
+    return changes;
 }
 
 /**

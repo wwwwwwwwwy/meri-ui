@@ -8,19 +8,22 @@
 	<h2>order</h2>
 	<div class="container">
 		<m-table
+			ref="el"
 			:columns="list"
 			:mergeMethod="mergeMethod"
 			:dataSource="data"
+			@checkedChange="checkedChange"
+			@sortChange="sortChange"
 			:setting="true"
 			:checkbox="true"
-			:columnLine="true"
+			:columnLine="false"
 		></m-table>
 	</div>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
+import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import _ from 'lodash'
 import { MTable } from '../packages/components'
 import { Column, Row } from '../packages/components/table/src/TableProps'
@@ -29,6 +32,7 @@ export default defineComponent({
 		MTable
 	},
 	setup() {
+		const el = ref()
 		const data = ref(
 			_.range(40).map(index => {
 				return {
@@ -77,7 +81,9 @@ export default defineComponent({
 				dataIndex: '1',
 				title: '一级标题1',
 				sorter: true,
-				resizable: true
+				resizable: true,
+				minWidth: 200,
+				maxWidth: 400
 			},
 			{
 				dataIndex: '11',
@@ -94,6 +100,8 @@ export default defineComponent({
 								title: '三级标题2-1-1',
 								sorter: true,
 								resizable: true,
+								minWidth: 200,
+								maxWidth: 400,
 								children: []
 							},
 							{
@@ -182,7 +190,19 @@ export default defineComponent({
 			}
 		])
 
-		return { list, data, mergeMethod }
+		const checkedChange = (...argu: any) => {
+			console.log(argu)
+		}
+
+		const sortChange = (...argu: any) => {
+			console.log(argu)
+		}
+
+		nextTick(() => {
+			console.log(el.value)
+		})
+
+		return { list, data, el, mergeMethod, checkedChange, sortChange }
 	}
 })
 </script>

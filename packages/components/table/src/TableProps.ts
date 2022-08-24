@@ -92,6 +92,8 @@ export type Column = {
     checked?: CheckboxState;
     // 当前单元格的宽
     colWidth?: number;
+    // 当前列在设置看板中是否展开
+    setViewOpen?:boolean;
 } & Rect;
 
 /**
