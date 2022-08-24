@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-10 15:24:32
+ * @LastEditTime: 2022-08-24 18:43:23
  */
 import { Directive, ref } from 'vue'
 import { useZIndex } from './z-index'
@@ -14,7 +14,6 @@ const overTime = ref<number>(0)
 const outTime = ref<number>(0)
 const overTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
 const outTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
-const isMounted = ref(false)
 function clearTime() {
 	outTime.value = 0
 	overTime.value = 0
@@ -25,9 +24,10 @@ function clearEllipsis() {
 	let box = document.querySelector('#' + EllipsisID.value)
 	box?.remove()
 }
-const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, binding: any) => {
+const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, binding: any, disabled) => {
 	clearEllipsis()
 	clearTime()
+	if (disabled) return
 	isRemoveElement.value = true
 	// 获取鼠标进入元素的时间
 	overTime.value = new Date().getTime()
@@ -118,6 +118,7 @@ function unbindScrollEvent() {
 }
 export const vEllipsis: Directive = {
 	mounted(el, binding) {
+		if (binding.value?.disabled) return
 		el.addEventListener('mouseover', (e: MouseEvent) => {
 			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
 				EllipsisOverFun(e, el, binding)
@@ -126,6 +127,13 @@ export const vEllipsis: Directive = {
 		el.addEventListener('mouseout', (e: MouseEvent) => {
 			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
 				EllipsisOutFun(e, binding)
+			}
+		})
+	},
+	updated(el, binding) {
+		el.addEventListener('mouseover', (e: MouseEvent) => {
+			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+				EllipsisOverFun(e, el, binding, binding.value?.disabled)
 			}
 		})
 	}
