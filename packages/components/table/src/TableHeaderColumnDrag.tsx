@@ -1,4 +1,4 @@
-import { defineComponent, h, nextTick, PropType, ref, watch } from 'vue';
+import { defineComponent, h, nextTick, PropType, ref, watch, toRefs } from 'vue';
 import { Column, tableDragChange } from "./TableProps"
 import { useElementBounding, useMouse, useMouseInElement, useMousePressed } from '@vueuse/core';
 import { DeepChildren, DeepParent } from './utils';
@@ -12,11 +12,10 @@ const TableHeaderColumnDrag = defineComponent({
     setup(props, { slots, attrs, emit }) {
 
         const el = ref();
-        // 当前鼠标是否被按下
-        const { pressed } = useMousePressed({ target: el })
-        // 鼠标移动的距离
-        const { x } = useMouse();
-
+        // 获取当前列
+        let {
+            column,
+        } = toRefs(props);
 
         // 递归最后一个子集
         const deepLastChild = (col: Column, callback: (col: Column) => void) => {
@@ -28,6 +27,29 @@ const TableHeaderColumnDrag = defineComponent({
                 }
             }
         }
+
+        // 用于保存所有纵向相关联的列
+        const cols: Column[] = [];
+
+        if (column.value) {
+            // 添加父级
+            DeepParent(column.value, (parent) => {
+                cols.push(parent);
+            })
+            // 添加自身
+            cols.push(column.value);
+            // 添加最后的子集
+            deepLastChild(column.value, (col) => cols.push(col));
+        }
+
+
+        // 当前鼠标是否被按下
+        const { pressed } = useMousePressed({ target: el })
+        // 鼠标移动的距离
+        const { x } = useMouse();
+
+
+
 
         watch([pressed], ([pressed]) => {
             if (props.column) {
@@ -51,26 +73,32 @@ const TableHeaderColumnDrag = defineComponent({
         watch([pressed, x], (newVal, oldVal) => {
             const diff = newVal[1] - oldVal[1];
 
-
             if (newVal[0]) {
 
-                
+                console.log(diff);
+                console.log(cols);
 
-                if (props.column && props.column.colWidth) {
+                const lastCol = cols.at(-1);
 
-                    props.column.colWidth += diff;
+                if (lastCol && lastCol.colWidth) {
+                    // 改变之后的结果
+                    const result = lastCol.colWidth + diff;
 
-                    DeepParent(props.column, (parent) => {
-                        if (parent.colWidth) {
-                            parent.colWidth += diff;
-                        }
-                    })
+                    console.log(lastCol.minWidth && result < lastCol.minWidth)
+                    console.log(lastCol.maxWidth && result > lastCol.maxWidth)
+                    if(!(lastCol.maxWidth && result > lastCol.maxWidth)){
+                        debugger;
+                    }
+                   
+                    if (lastCol.minWidth && result < lastCol.minWidth) return;
 
-                    deepLastChild(props.column, (col) => {
+                    if (lastCol.maxWidth && result > lastCol.maxWidth) return;
+
+                    for (const col of cols) {
                         if (col.colWidth) {
                             col.colWidth += diff;
                         }
-                    })
+                    }
                 }
             }
         })

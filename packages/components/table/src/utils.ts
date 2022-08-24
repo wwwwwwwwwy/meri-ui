@@ -289,10 +289,11 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
-            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center"
+            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
+            const minWidth = item.minWidth || 98;
 
 
-            const col = { level, fixed, parent, ...item };
+            const col = { level, fixed, parent, minWidth, ...item };
 
             // 如果没有传宽也没有传比例则默认比例为1
             if (!col.weight && !col.width) {
@@ -439,18 +440,21 @@ export const setChecked = (cols: Column[][]) => {
  * @param columns 需要设置的单元格
  * @param avgWidth 平均默认的宽度
  */
-export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number = 89) => {
+export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number = 98) => {
     // 计算所有列的宽度
     for (const col of columns) {
         if (GetShowOfColumn(col)) {
+
+            const mWidth = col.minWidth || minWidth;
+
             // 先计算自身的宽度
             if (col.weight) {
                 // 给出默认的最小值
-                col.colWidth = Math.max(minWidth, (col.weight) * avgWidth);
+                col.colWidth = Math.max(mWidth, (col.weight) * avgWidth);
             } else if (col.width) {
-                col.colWidth = col.width;
+                col.colWidth = Math.max(mWidth, col.width);
             } else {
-                col.colWidth = Math.max(minWidth, 1 * avgWidth);
+                col.colWidth = Math.max(mWidth, 1 * avgWidth);
             }
             // 对父级得宽度进行累加
             DeepParent<Column>(col, (parent, item) => {

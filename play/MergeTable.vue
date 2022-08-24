@@ -13,7 +13,7 @@
 			:dataSource="data"
 			:setting="true"
 			:checkbox="true"
-			:columnLine="true"
+			:columnLine="false"
 		></m-table>
 	</div>
 </template>
@@ -77,7 +77,9 @@ export default defineComponent({
 				dataIndex: '1',
 				title: '一级标题1',
 				sorter: true,
-				resizable: true
+				resizable: true,
+				minWidth: 200,
+				maxWidth: 400
 			},
 			{
 				dataIndex: '11',
@@ -94,6 +96,8 @@ export default defineComponent({
 								title: '三级标题2-1-1',
 								sorter: true,
 								resizable: true,
+								minWidth: 200,
+								maxWidth: 400,
 								children: []
 							},
 							{
