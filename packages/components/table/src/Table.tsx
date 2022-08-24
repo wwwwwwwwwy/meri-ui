@@ -390,7 +390,7 @@ const Table = defineComponent({
 
             return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
                 <div class="meri-table-header-cell" style={GetTextStyle(col)}>
-                    <span class={classList} v-ellipsis={"{theme:'dark'}"}>
+                    <span class={classList} v-ellipsis={{theme:'dark'}}>
                         {col.title}
                     </span>
                     {/* 标题描述 */}

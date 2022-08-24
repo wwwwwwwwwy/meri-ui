@@ -18,7 +18,7 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(40).map(index => {
+			_.range(20).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': `占位文字-${index}`,

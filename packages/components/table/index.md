@@ -129,24 +129,25 @@ sidebarDepth: 2
 
 ### Column Attr
 
-| 名称      | 类型            | 可选值/示例                          | 默认值  | 说明                                                                                                         |
-| :-------- | :-------------- | :----------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------- |
-| title     | string          |                                      |         | （必填）列头显示文字                                                                                         |
-| dataIndex | string          |                                      |         | （必填）列数据在数据项中对应的Key                                                                            |
-| sorter    | boolean         |                                      | false   | 是否的进行排序                                                                                               |
-| sortOrder | string          | ascend\|descend\|default             | default | 默认排序顺序                                                                                                 |
-| fixed     | string\|boolean | left \ center \ right \ true \ false | false   | 列是否固定,可选 true(等效于 left) 'left' 'right'                                                             |
-| resizable | boolean         | false                                | false   | 是否可拖动调整宽度，此时                                                                                     |
-| children  | Column[]        | []                                   | []      | 子列，合并表头时进行使用                                                                                     |
-| desc      | string          |                                      | false   | 描述信息                                                                                                     |
-| onlyShow  | boolean         | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                           |
-| checked   | string          | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                     |
-| align     | string          | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                 |
-| ellipsis  | boolean         | true/ false                          | false   | 超过宽度将自动省略。                                                                                         |
-| width     | number          |                                      | 0       | 列宽度                                                                                                       |
-| minWidth  | number          |                                      | 89      | 拖动列最小宽度，会受到表格自动调整分配宽度影响                                                               |
-| maxWidth  | number          |                                      |         | 拖动列最大宽度                                                                                               |
-| weight    | number          |                                      | 1       | 按照权重进行列宽度进行划分(相对于其他列的宽度进行比较，weight 和width同时设置时，weight 优先级更高，默认为1) |
+| 名称         | 类型                                                  | 可选值/示例                          | 默认值  | 说明                                                                                                         |
+| :----------- | :---------------------------------------------------- | :----------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------- |
+| title        | string                                                |                                      |         | （必填）列头显示文字                                                                                         |
+| dataIndex    | string                                                |                                      |         | （必填）列数据在数据项中对应的Key                                                                            |
+| sorter       | boolean                                               |                                      | false   | 是否的进行排序                                                                                               |
+| sortOrder    | string                                                | ascend\|descend\|default             | default | 默认排序顺序                                                                                                 |
+| fixed        | string\|boolean                                       | left \ center \ right \ true \ false | false   | 列是否固定,可选 true(等效于 left) 'left' 'right'                                                             |
+| resizable    | boolean                                               | false                                | false   | 是否可拖动调整宽度，此时                                                                                     |
+| children     | Column[]                                              | []                                   | []      | 子列，合并表头时进行使用                                                                                     |
+| desc         | string                                                |                                      | false   | 描述信息                                                                                                     |
+| onlyShow     | boolean                                               | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                           |
+| checked      | string                                                | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                     |
+| align        | string                                                | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                 |
+| ellipsis     | boolean                                               | true/ false                          | false   | 超过宽度将自动省略。                                                                                         |
+| width        | number                                                |                                      | 0       | 列宽度                                                                                                       |
+| minWidth     | number                                                |                                      | 89      | 拖动列最小宽度，会受到表格自动调整分配宽度影响                                                               |
+| maxWidth     | number                                                |                                      |         | 拖动列最大宽度                                                                                               |
+| weight       | number                                                |                                      | 1       | 按照权重进行列宽度进行划分(相对于其他列的宽度进行比较，weight 和width同时设置时，weight 优先级更高，默认为1) |
+| sortCallBack | (col: Column, state: SortOrder, rows: Row[]) => Row[] |                                      |         | 当前列的排序方法（只需要排序相同级，树形菜单会进行递归调用）                                                 |
 
 
 ### Row Attr
@@ -171,4 +172,12 @@ sidebarDepth: 2
 | tooltip       | `({checkeds:Row[]}) => Vnode` |             | null   | 选中后头部弹窗的插槽                      |
 | col.dataIndex | `(Row) => Vnode`              |             | null   | 表格数据中 col.dataIndex 对应列的渲染插槽 |
 | row           | `({ Row, Index })=>Vnode`     |             | null   | 当Row.slot 为true 时会通过该插槽进行渲染  |
+
+
+### Event
+
+| 名称          | 类型                                      | 可选值/示例 | 默认值 | 说明                                                                                                                |
+| :------------ | :---------------------------------------- | :---------- | :----- | :------------------------------------------------------------------------------------------------------------------ |
+| checkedChange | `({items:Row[],selecteds:Row[]}) => void` |             | null   | items 当前操作的行，以及影响的行例如：树形菜单取消选中第二级会把第一级和其子集都返回，selecteds当前列表已经选中的行 |
+| sortChange    | `({col:Column,state:string}) => void`     |             | null   | 排序点击事件                                                                                                        |
 
