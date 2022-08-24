@@ -266,6 +266,53 @@ export const initFixedValue = (value?: Fixed) => {
     }
 }
 
+/**
+ * 对列进行初始化
+ * @param col 列对象
+ */
+export const defineColumn = (col: Column) => {
+    const newCol = { ...col };
+    if (isUndefined(newCol.sorter)) {
+        newCol.sorter = false;
+    }
+    if (isUndefined(newCol.fixed)) {
+        newCol.fixed = "center";
+    }
+    if (isUndefined(newCol.children)) {
+        newCol.children = [];
+    }
+    if (isUndefined(newCol.onReSize)) {
+        newCol.onReSize = false;
+    }
+
+    if (isUndefined(newCol.checked)) {
+        newCol.checked = CheckboxState.checked;
+    }
+
+    if (isUndefined(newCol.setViewOpen)) {
+        newCol.setViewOpen = true;
+    }
+
+    if (isUndefined(newCol.minWidth)) {
+        newCol.minWidth = 98;
+    }
+
+    if (isUndefined(newCol.ellipsis)) {
+        newCol.ellipsis = false;
+    }
+
+    if (isUndefined(newCol.align)) {
+        newCol.align = "left";
+    }
+
+    // 如果没有传宽也没有传比例则默认比例为1
+    if (isUndefined(col.weight) && isUndefined(col.width)) {
+        col.weight = 1;
+    }
+
+    return newCol;
+
+}
 
 /**
  * 对表头数据进行格式化
@@ -290,15 +337,9 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
             // 继承父级得层级和对应得定位
             const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
             const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
-            const minWidth = item.minWidth || 98;
 
 
-            const col = { level, fixed, parent, minWidth, ...item };
-
-            // 如果没有传宽也没有传比例则默认比例为1
-            if (!col.weight && !col.width) {
-                col.weight = 1;
-            }
+            const col = { level, fixed, parent, ...defineColumn(item) };
 
             // 按照层级进行划分
             if (levelGroupColumns[col.level]) {

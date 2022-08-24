@@ -75,20 +75,11 @@ const TableHeaderColumnDrag = defineComponent({
 
             if (newVal[0]) {
 
-                console.log(diff);
-                console.log(cols);
-
                 const lastCol = cols.at(-1);
 
                 if (lastCol && lastCol.colWidth) {
                     // 改变之后的结果
                     const result = lastCol.colWidth + diff;
-
-                    console.log(lastCol.minWidth && result < lastCol.minWidth)
-                    console.log(lastCol.maxWidth && result > lastCol.maxWidth)
-                    if(!(lastCol.maxWidth && result > lastCol.maxWidth)){
-                        debugger;
-                    }
                    
                     if (lastCol.minWidth && result < lastCol.minWidth) return;
 
