@@ -54,7 +54,7 @@ const ImageUpload = defineComponent({
                         let formData = new FormData()
                         formData.append("file", file[index])
                         let indexs = ++num
-                        imgList.push({ status: 'process', src: ``, index: indexs, width: '0', scale: 0 })
+                        imgList.push({ status: 'process', src: ``, index: indexs, width: '0', scale: 1 })
                         uploadImgProcess(formData, indexs)
                     }
                     valueinput.value = null
@@ -68,7 +68,7 @@ const ImageUpload = defineComponent({
                     onUploadProgress: (e) => {
                         imgList.forEach((item, key) => {
                             if (item.index == index) {
-                                imgList[key] = { status: 'process', src: ``, index, width: ((e.loaded / e.total) * 100).toFixed(2), scale: 0 }
+                                imgList[key] = { status: 'process', src: ``, index, width: ((e.loaded / e.total) * 100).toFixed(2), scale: 1 }
                             }
                         })
                     },
@@ -78,14 +78,14 @@ const ImageUpload = defineComponent({
                         const url = res.data?.url
                         imgList.forEach((item, key) => {
                             if (item.index == index) {
-                                imgList[key] = { status: 'sucess', src: `${props.host}${url}`, width: '', index, scale: 0 }
+                                imgList[key] = { status: 'sucess', src: `${props.host}${url}`, width: '', index, scale: 1 }
                                 maxLimit()
                             }
                         })
                         urlList(imgList)
                     }
                 }).catch(() => {
-                    imgList[num] = { status: 'error', src: '', index: num, width: '', scale: 0 }
+                    imgList[num] = { status: 'error', src: '', index: num, width: '', scale: 1}
                     maxLimit()
                     urlList(imgList)
                 })
@@ -151,27 +151,19 @@ const ImageUpload = defineComponent({
                     itemSelect.index = item.index
                 }
             }
-            // 缩放图片
-            const wheelImg = (event: any) => {
-                let delta = (event.wheelDelta && (event.wheelDelta > 0 ? 1 : -1))
-
-                if (delta > 0) {//放大
-                    itemSelect.scale < 2 && (itemSelect.scale += 0.1)
-
-                } else {
-                    itemSelect.scale > 0.4 && (itemSelect.scale -= 0.1)
-                }
-            }
+            const imgClass=['m-max-height']
+          
             // 按钮缩放图片
             const scaleChange = (str: string) => {
                 if (str == 'reduce') {
-                    itemSelect.scale > 0.4 && (itemSelect.scale -= 0.1)
+                    itemSelect.scale > 0.4 && (itemSelect.scale -= 0.2)
                 }
                 else if (str == 'orgin') {
                     itemSelect.scale = 1
                 }
                 else {
-                    itemSelect.scale < 2 && (itemSelect.scale += 0.1)
+                     imgClass.pop()
+                    itemSelect.scale < 2 && (itemSelect.scale += 0.2)
                 }
             }
             // 切换图片
@@ -209,6 +201,34 @@ const ImageUpload = defineComponent({
             // // banner 整体样式
             const classNames = ['m-imageUpload', 'm-imageUpload-hover'];
             const contentNames = ['m-imageUpload-content', disableUpload.value ? 'm-imageUpload-hover' : null]
+            // 拖拽
+            const mouseDown=(e:any)=>{
+                const  ev = e || event;
+                const oBox:any= document.getElementById('mImgWrap')
+                let  Y = ev.clientY;
+                let  X = ev.clientX;
+                let  ToTop =oBox?.scrollTop;
+                let  Toleft =oBox?.scrollLeft;
+                oBox.onmousemove = function(ev:any) {
+                    	ev.stopPropagation()
+                    const  subY = ev.clientY - Y;
+                    const  subX = ev.clientX - X;
+                    Y = ev.clientY;
+                    X = ev.clientX;
+                    ToTop -= (subY);
+                    Toleft -= (subX);
+                   oBox.scrollTop = ToTop;
+                   oBox.scrollLeft = Toleft;
+                    console.log(Toleft);
+                    return false;
+                }
+            }
+            const mouseUp=()=>{
+                console.log('jj')
+                const oBox:any= document.getElementById('mImgWrap')
+                oBox.onmousemove=null
+
+            }
             // 状态值切换
             const stateDom = (item: any) => {
                 if (item.status === 'error') {
@@ -234,7 +254,6 @@ const ImageUpload = defineComponent({
                 }
 
             }
-
             if (props.multiple) {
                 imageUploadProp.multiple = 'multiple'
             }
@@ -252,14 +271,16 @@ const ImageUpload = defineComponent({
                         {stateDom(item)}
                     </div>) : null}
                     <aside class={{ 'm-image-modal': true, 'm-image-modal-status': modalStatus.value }}>
-                        <div class='m-img-content' onWheel={(event) => wheelImg(event)}>
-                            <div  draggable="true">
-                            <img src={itemSelect.src} alt="" style={{ transform: `scale(${itemSelect.scale || 1})` }}/>
+                        <div class='m-img-content' >
+                            <div class='m-img-wrap' id='mImgWrap'>
+                             <div class='m-img-box' onMousedown={mouseDown} id='m-img-box' onMouseup={mouseUp}>
+                            <img src={itemSelect.src} alt="" style={{ zoom: `${itemSelect.scale || 1}`, }} class={imgClass}/>
+                            </div>
                             </div>
                            
                         </div>
                         <div class='m-close-img-modal' onClick={closeModal}>
-                            <IconMeriComponentCancel size={36} color='#606468' />
+                            <IconMeriComponentCancel size={32} color='#606468' />
                         </div>
                         <div class={['m-turn-left-btn', 'm-turn-btn']} onClick={() => imgTurn('left')}>
                             <BtnIcon />
