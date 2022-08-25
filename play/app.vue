@@ -1,92 +1,22 @@
-
 <template>
-  <div class="content">
-    <m-modal type='info' v-model:visible='show' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'
-      @close='close'>
-    </m-modal>
-    <m-modal type='error' v-model:visible='shows'  :content='"这个弹窗没有标题，只有内容，底部是自定义dom，插入自己的dom"'
-      @close='close'>
-      <template #footer>
-        <div>
-          <div class='footers'>
-            <m-button @click="closeModals"  type="primary">关闭弹窗</m-button>
-           
-          </div>
-        </div>
-      </template>
-    </m-modal>
-	 <m-modal type='error' v-model:visible='showError'  :title="'默认的警告弹窗'" :content='"底部样式可以自定义，标题可以没有，只有内容"'
-      @close='close'>
-      
-    </m-modal>
-	<div>
-    <m-button type="primary" @click="openModal">打开默认info弹窗</m-button>
-	<m-button type="primary" @click="openModalError" style="margin-left:20px">打开默认error弹窗</m-button>
-	<m-button type="primary" @click="openModals" style="margin-left:20px">打开自定义弹窗</m-button>
-	</div>
-
-  </div>
+  <m-imageUpload :limit='3' :multiple='true' host='https://gapmdev.persagy.com/api/' action='https://gapmdev.persagy.com/api/upload/fms'
+    accepts=".gjf,.jpeg,.jpe,.jpg,.png" @changList='changList' @change="change"></m-imageUpload>
+ 
+  
 </template>
-
+ 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
+import { defineComponent, reactive } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const show = ref(false)
-		const shows = ref(false)
-		const showError=ref(false)
-		const openModalError=()=>{
-			showError.value=true
+		const change = (file: any) => {
+			console.log(file, 'file')
 		}
-		const closeModal = () => {
-			console.log('nimama')
-			show.value = false
+		const changList = (arrs: Array<string>) => {
+			console.log(arrs, 'urllist')
 		}
-		const closeModals = () => {
-			console.log('nimama')
-			shows.value = false
-		}
-		const close = () => {}
-		const openModal = () => {
-			console.log('dddddd')
-			show.value = true
-		}
-		const openModals = () => {
-			console.log('dddddd')
-			shows.value = true
-		}
-		return { showError,openModalError,show, shows,openModals,closeModal,closeModals, close, openModal }
+		return { changList, change }
 	}
 })
 </script>
-
-<style lang="less" scoped>
-html,
-body,
-#app,
-.content {
-	margin: 0;
-	height: 100%;
-	width: 100%;
-}
-.content {
-	display: flex;
-	.text {
-		height: 100px;
-		background-color: aqua;
-	}
-	.text1 {
-		height: 1600px;
-		background-color: #111;
-	}
-	.text2 {
-		height: 100px;
-		background-color: bisque;
-	}
-	.footers{
-		padding: 20px;
-		text-align: right;
-	}
-}
-</style>
