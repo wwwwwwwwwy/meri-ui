@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-24 18:50:36
+ * @LastEditTime: 2022-08-25 08:48:31
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -217,7 +217,7 @@ export default defineComponent({
 						onClick={e => this.activeLink(node, e)}
 						{...this.isHashWebFun(node)}
 						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px' }}
-						v-ellipsis={{ theme: this.ellipsisTheme, disabled: this.showOverflowTooltip }}
+						v-ellipsis={{ theme: this.ellipsisTheme, disabled: !this.showOverflowTooltip }}
 					>
 						{node.label}
 					</a>
