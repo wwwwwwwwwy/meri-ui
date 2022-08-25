@@ -210,6 +210,7 @@ const ImageUpload = defineComponent({
                 let  ToTop =oBox?.scrollTop;
                 let  Toleft =oBox?.scrollLeft;
                 oBox.onmousemove = function(ev:any) {
+                    	ev.stopPropagation()
                     const  subY = ev.clientY - Y;
                     const  subX = ev.clientX - X;
                     Y = ev.clientY;
@@ -219,13 +220,14 @@ const ImageUpload = defineComponent({
                    oBox.scrollTop = ToTop;
                    oBox.scrollLeft = Toleft;
                     console.log(Toleft);
+                    return false;
                 }
             }
             const mouseUp=()=>{
+                console.log('jj')
                 const oBox:any= document.getElementById('mImgWrap')
-                oBox.onmousemove = function() {
-                   return false
-                }
+                oBox.onmousemove=null
+
             }
             // 状态值切换
             const stateDom = (item: any) => {
