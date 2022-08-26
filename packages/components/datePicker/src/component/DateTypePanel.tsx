@@ -155,8 +155,10 @@ const DateTypePanel = defineComponent({
 
         // 监听开始、结束时间
         watch(() => attrs.selectTime, (newValue: any, oldValue: any) => {
-            startTimeResult.value = newValue.startTime;
-            endTimeResult.value = newValue.endTime;
+            if (props.isRange) {
+                startTimeResult.value = newValue.startTime;
+                endTimeResult.value = newValue.endTime;
+            }
         }, {deep: true})
 
         /*事件 - 开始*/

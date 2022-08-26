@@ -12,7 +12,6 @@ sidebarDepth: 2
 <demo src="./test/datePicker.vue" langue="vue"  title="" desc="以'天'为基本单位，基础的日期选择控件，通过type设置时间类型">
 </demo>
 
-
 ### 选择某一月
 <demo src="./test/monthType.vue" langue="vue"  title="" desc="选择月">
 </demo>
@@ -23,4 +22,16 @@ sidebarDepth: 2
 
 ### 选择范围（天）
 <demo src="./test/dateRange.vue" langue="vue"  title="" desc="以'天'为基本单位，选择范围">
+</demo>
+
+### 选择范围（月）
+<demo src="./test/monthRange.vue" langue="vue"  title="" desc="以'月'为基本单位，选择范围">
+</demo>
+
+### 选择范围（年）
+<demo src="./test/yearRange.vue" langue="vue"  title="" desc="以'年'为基本单位，选择范围">
+</demo>
+
+### 选择日+时间点
+<demo src="./test/dateTime.vue" langue="vue"  title="" desc="选择年月日+时间点">
 </demo>

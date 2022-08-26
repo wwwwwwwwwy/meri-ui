@@ -8,6 +8,7 @@ import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
 import MonthTypePanel from "./component/MonthTypePanel";
 import DaterangePanel from "./component/DaterangePanel";
+import DatetimePanel from "./component/DatetimePanel";
 import {onClickOutside, templateRef} from "@vueuse/core";
 import {usePopupStyle} from '../../select/src/usePopupStyle';
 
@@ -21,6 +22,7 @@ const DatePicker = defineComponent({
         YearTypePanel,
         MonthTypePanel,
         DaterangePanel,
+        DatetimePanel,
     },
     setup(props, {slots, attrs, emit}) {
         // 输入框中的选中值
@@ -85,7 +87,8 @@ const DatePicker = defineComponent({
                 [typeList.DATE]: DateTypePanel,
                 [typeList.YEAR]: YearTypePanel,
                 [typeList.MONTH]: MonthTypePanel,
-                [typeList.DATERANGE]: DaterangePanel
+                [typeList.DATERANGE]: DaterangePanel,
+                [typeList.DATETIME]:DatetimePanel,
             }
             return dateType[props.type];
         })
@@ -93,6 +96,7 @@ const DatePicker = defineComponent({
 
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
+            console.log("最终的选中事件：",value);
             inputValue.value = value;
             selfOpen.value = false;
             emit('change', value, event);

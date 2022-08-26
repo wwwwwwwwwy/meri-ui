@@ -69,6 +69,38 @@
   }
 }
 
+.m-date-time-panel {
+  padding: 0 16px 4px;
+
+  &__content {
+    display: flex;
+
+    .time-picker {
+      padding: 4px 0 0 16px;
+      border-left: 1px solid var(--gray-200);
+
+      &__banner {
+        height: 48px;
+        line-height: 48px;
+        text-align: center;
+        box-shadow: inset 0px -1px 0px #E4E6E7;
+      }
+    }
+  }
+
+  &__btn {
+    display: flex;
+    justify-content: end;
+    height: 48px;
+    align-items: center;
+    border-top: 1px solid var(--gray-300);
+
+    &_cancel {
+      margin-right: 12px;
+    }
+  }
+}
+
 table {
   margin: 20px 0 0;
 }

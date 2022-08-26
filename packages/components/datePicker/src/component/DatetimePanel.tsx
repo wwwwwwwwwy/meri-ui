@@ -1,0 +1,89 @@
+/*
+ * @Description: 日、时间点组件
+ */
+import {defineComponent, h, PropType, computed, ref} from 'vue';
+import DateTypePanel from "./DateTypePanel";
+import MButton from '../../../button';
+import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
+import dayjs from "dayjs";
+
+const DatetimePanel = defineComponent({
+    name: "DatetimePanel",
+    props: [],
+    emits: ['change'],
+    components: {
+        DateTypePanel,
+        MButton,
+        TimePickerPanel,
+    },
+    setup(props, {slots, attrs, emit}) {
+        // 当前选中的时间点
+        const timeResult = ref('');
+        // 当前选中的日期
+        const dateResult = ref('00:00');
+
+        // 事件 - 时间点变更
+        const handleTimeChange = (value: string) => {
+            timeResult.value = value;
+        }
+
+        // 设置默认选中项
+        const modelValue = attrs.modelValue || '';
+        if (modelValue && dayjs(modelValue).isValid()) {
+            dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
+            timeResult.value = dayjs(modelValue).format('HH:mm');
+            console.log("时间点默认选中：", timeResult.value, dateResult.value)
+        }
+
+        // 事件 - 日期变更
+        const handleDateChange = (value: string) => {
+            console.log("日期变更：", value);
+            dateResult.value = value;
+        }
+        // 事件 - 确定
+        const handleConfim = (event: Event) => {
+            if (!timeResult.value) return;
+            emit('change', `${dateResult.value} ${timeResult.value}`, event);
+        }
+        const renderUI = () => {
+            return (
+                <div
+                    class={[
+                        'm-date-time-panel',
+                    ]}
+                >
+                    <div class='m-date-time-panel__content'>
+                        <DateTypePanel
+                            v-model={dateResult.value}
+                            onChange={handleDateChange}
+                        />
+                        <div class='time-picker'>
+                            <div class='time-picker__banner'>选择时间</div>
+                            <TimePickerPanel
+                                v-model={timeResult.value}
+                                format='hm'
+                                onChange={handleTimeChange}
+                            />
+                        </div>
+                    </div>
+                    <div class='m-date-time-panel__btn'>
+                        <MButton class='m-date-time-panel__btn_cancel'>取消</MButton>
+                        <MButton
+                            type="primary"
+                            onClick={(event: Event) => {
+                                handleConfim(event)
+                            }}
+                        >确定</MButton>
+                    </div>
+                </div>
+            )
+        }
+        return {
+            renderUI,
+        }
+    },
+    render() {
+        return this.renderUI();
+    }
+})
+export default DatetimePanel;
