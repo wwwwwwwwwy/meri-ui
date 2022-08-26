@@ -29,6 +29,11 @@ const DateTypePanel = defineComponent({
         hoverLastValue: {
             type: String,
             default: ''
+        },
+        // 时间范围 - 当前面板选中的开始、结束时间
+        selectTime: {
+            type: Object,
+            default: () => ({})
         }
     },
     emits: ['change', 'handleMouseenter'],
@@ -59,15 +64,45 @@ const DateTypePanel = defineComponent({
         // 区间 - 结束时间选中结果
         const endTimeResult = ref('');
 
-        // 设置默认选中项
-        const modelValue = attrs.modelValue || '';
-        const selectTime = dayjs(modelValue as string);
-        if (modelValue && selectTime.isValid()) {
-            selectedYear.value = selectTime.year();
-            selectedMonth.value = selectTime.month() + 1;
-            selectedDate.value = selectTime.date();
-            selectedResult.value = selectTime.format('YYYY.MM.DD');
+        // 范围 - 结束日期年、月下拉框选中项
+        if (props.isRange && props.rangeType === 'end') {
+            selectedMonth.value = currentMonth + 1;
         }
+
+        // 设置默认选中项
+        if (!props.isRange) {
+            // 1. 单选
+            const modelValue = attrs.modelValue || '';
+            const selectModelValue = dayjs(modelValue as string);
+            if (modelValue && selectModelValue.isValid()) {
+                selectedYear.value = selectModelValue.year();
+                selectedMonth.value = selectModelValue.month() + 1;
+                selectedDate.value = selectModelValue.date();
+                selectedResult.value = selectModelValue.format('YYYY.MM.DD');
+            }
+        } else {
+            // 2. 范围
+            const {startTime, endTime} = props.selectTime;
+            //1. 开始时间在当前面板上
+            if (startTime) {
+                selectedYear.value = dayjs(startTime).year();
+                selectedMonth.value = dayjs(startTime).month() + 1;
+                startTimeResult.value = startTime;
+            }
+
+            //2. 结束时间都在当前面板上
+            if (startTime && endTime) {
+                endTimeResult.value = endTime;
+            }
+
+            //3. 开始、结束时间都未在当前面板上，但有选中项，默认选中第一个面板选中的下一个月
+            if (!(startTime || endTime) && props.selectResult.startTime) {
+                selectedYear.value = dayjs(props.selectResult.startTime).year();
+                selectedMonth.value = dayjs(props.selectResult.startTime).month() + 2;
+
+            }
+        }
+
 
         // 帮助 - 是否是今天
         const helpGetIsToday = (day: string) => {
@@ -90,9 +125,8 @@ const DateTypePanel = defineComponent({
             const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
             const currentSelect = startTime || endTime;
             const hoverLastValue = props.hoverLastValue || ''
-            // console.log("6666666：", startTime, endTime, props.rangeType, type);
 
-            if (!(hoverLastValue && currentSelect && day)) return false;
+            if (!(currentSelect && day) || (!hoverLastValue && startTime && !endTime)) return false;
             // 开始时间、结束时间都已选中
             if (startTime && endTime) {
                 // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
@@ -154,7 +188,7 @@ const DateTypePanel = defineComponent({
         })
 
         // 监听开始、结束时间
-        watch(() => attrs.selectTime, (newValue: any, oldValue: any) => {
+        watch(() => props.selectTime, (newValue: any, oldValue: any) => {
             if (props.isRange) {
                 startTimeResult.value = newValue.startTime;
                 endTimeResult.value = newValue.endTime;
@@ -217,6 +251,9 @@ const DateTypePanel = defineComponent({
 
         // 事件 - 单元格鼠标移入事件
         const handleDayMouseenter = (day: string) => {
+            const { startTime,endTime } = props.selectResult || {};
+            if(!props.isRange || (startTime && endTime))return;
+
             if (day) {
                 let hoverLastValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
                 emit('handleMouseenter', hoverLastValue)

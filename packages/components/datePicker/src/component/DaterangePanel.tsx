@@ -4,6 +4,7 @@
 import {defineComponent, h, PropType, computed, ref} from 'vue';
 import DateTypePanel from "./DateTypePanel";
 import MButton from '../../../button';
+import dayjs from "dayjs";
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -39,7 +40,27 @@ const DaterangePanel = defineComponent({
         })
         /*计算属性 - end*/
 
-        // 开始时间、结束时间选中数量
+        // 设置默认选中项
+        const modelValue = attrs.modelValue || '';
+        const timeList = modelValue.split('-');
+        const startTime = timeList.length ? timeList[0] : '';
+        const endTime = timeList.length > 1 ? timeList[1] : '';
+        if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
+            const startMonth = dayjs(startTime).format('YYYY.MM');
+            const endMonth = dayjs(endTime).format('YYYY.MM');
+            console.log("00000：",startMonth,endMonth);
+            // 1. 选中项在同一个看板上：年、月相同
+            if (startMonth === endMonth) {
+                firstPanel.value = {startTime, endTime}
+            } else {
+                // 2. 选中项在两个不同的看板上，年月不同
+                firstPanel.value = {startTime, endTime: ''};
+                secondPanel.value = {startTime: endTime, endTime: ''};
+            }
+        }
+
+
+        // 帮助方法 - 开始时间、结束时间选中数量
         const helpGetSelectCount = (count: number) => {
             const resultList = [firstPanel.value.startTime, firstPanel.value.endTime, secondPanel.value.startTime, secondPanel.value.endTime];
             return resultList.filter(o => o && o.length).length === count;
@@ -72,8 +93,11 @@ const DaterangePanel = defineComponent({
         }
 
         // 事件 - 确定
-        const handleConfim = () => {
-
+        const handleConfim = (event: Event) => {
+            const {startTime, endTime} = selectResult.value;
+            if (startTime && endTime) {
+                emit('change', `${startTime}-${endTime}`, event);
+            }
         }
         const renderUI = () => {
             return (
@@ -108,7 +132,9 @@ const DaterangePanel = defineComponent({
                         <MButton>取消</MButton>
                         <MButton
                             type="primary"
-                            onClick={handleConfim}
+                            onClick={(event: Event) => {
+                                handleConfim(event)
+                            }}
                         >确定</MButton>
                     </div>
                 </div>
