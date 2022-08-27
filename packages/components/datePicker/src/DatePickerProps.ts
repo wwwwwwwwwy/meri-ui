@@ -28,7 +28,16 @@ const DatePickerProps = {
         type: String,
         default: typeList.DATE,
     },
-
+    // 禁用
+    disabled: {
+        type: Boolean,
+        default: false,
+    },
+    // 是否允许清空
+    clearable: {
+        type: Boolean,
+        default: true
+    }
 }
 
 export {DatePickerProps, typeList};

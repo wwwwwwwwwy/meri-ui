@@ -20,6 +20,10 @@ sidebarDepth: 2
 <demo src="./test/yearType.vue" langue="vue"  title="" desc="选择年">
 </demo>
 
+### 禁用清空选中项
+<demo src="./test/clearable.vue" langue="vue"  title="去掉清空按钮" desc="通过设置clearable为false，去掉清空按钮">
+</demo>
+
 ### 选择范围（天）
 <demo src="./test/dateRange.vue" langue="vue"  title="" desc="以'天'为基本单位，选择范围">
 </demo>

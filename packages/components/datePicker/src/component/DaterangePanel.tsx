@@ -9,7 +9,7 @@ import dayjs from "dayjs";
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
     props: [],
-    emits: ['change'],
+    emits: ['change','cancle'],
     components: {
         DateTypePanel,
         MButton,
@@ -48,7 +48,7 @@ const DaterangePanel = defineComponent({
         if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
             const startMonth = dayjs(startTime).format('YYYY.MM');
             const endMonth = dayjs(endTime).format('YYYY.MM');
-            console.log("00000：",startMonth,endMonth);
+            console.log("00000：", startMonth, endMonth);
             // 1. 选中项在同一个看板上：年、月相同
             if (startMonth === endMonth) {
                 firstPanel.value = {startTime, endTime}
@@ -99,6 +99,11 @@ const DaterangePanel = defineComponent({
                 emit('change', `${startTime}-${endTime}`, event);
             }
         }
+
+        // 事件 - 取消
+        const handleCancle = () => {
+            emit('cancle');
+        }
         const renderUI = () => {
             return (
                 <div
@@ -129,7 +134,7 @@ const DaterangePanel = defineComponent({
                         />
                     </div>
                     <div class='m-date-range-panel__btn'>
-                        <MButton>取消</MButton>
+                        <MButton onClick={handleCancle}>取消</MButton>
                         <MButton
                             type="primary"
                             onClick={(event: Event) => {

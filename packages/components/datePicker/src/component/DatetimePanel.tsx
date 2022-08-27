@@ -10,7 +10,7 @@ import dayjs from "dayjs";
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
     props: [],
-    emits: ['change'],
+    emits: ['change', 'cancle'],
     components: {
         DateTypePanel,
         MButton,
@@ -45,6 +45,10 @@ const DatetimePanel = defineComponent({
             if (!timeResult.value) return;
             emit('change', `${dateResult.value} ${timeResult.value}`, event);
         }
+        // 事件 - 取消
+        const handleCancle = () => {
+            emit('cancle');
+        }
         const renderUI = () => {
             return (
                 <div
@@ -67,7 +71,10 @@ const DatetimePanel = defineComponent({
                         </div>
                     </div>
                     <div class='m-date-time-panel__btn'>
-                        <MButton class='m-date-time-panel__btn_cancel'>取消</MButton>
+                        <MButton
+                            class='m-date-time-panel__btn_cancel'
+                            onClick={handleCancle}
+                        >取消</MButton>
                         <MButton
                             type="primary"
                             onClick={(event: Event) => {

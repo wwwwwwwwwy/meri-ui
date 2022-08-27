@@ -3,7 +3,7 @@
  */
 import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition} from 'vue';
 import {DatePickerProps, typeList} from "./DatePickerProps";
-import {IconMeriActionLock} from "meri-icon";
+import {IconMeriActionLock, IconMeriComponentTagCanceled} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
 import MonthTypePanel from "./component/MonthTypePanel";
@@ -15,9 +15,10 @@ import {usePopupStyle} from '../../select/src/usePopupStyle';
 const DatePicker = defineComponent({
     name: "DatePicker",
     props: DatePickerProps,
-    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur'],
+    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear'],
     components: {
         IconMeriActionLock,
+        IconMeriComponentTagCanceled,
         DateTypePanel,
         YearTypePanel,
         MonthTypePanel,
@@ -58,10 +59,10 @@ const DatePicker = defineComponent({
         }
         // 事件 - 显示下拉面板
         const handleClickTrigger = (event: Event) => {
-            // if (props.disabled) {
-            //     event.preventDefault()
-            //     return
-            // }
+            if (props.disabled) {
+                event.preventDefault()
+                return
+            }
             refTrigger.value.focus()
             selfOpen.value = !selfOpen.value
             // 触发下拉框出现/隐藏事件
@@ -88,31 +89,47 @@ const DatePicker = defineComponent({
                 [typeList.YEAR]: YearTypePanel,
                 [typeList.MONTH]: MonthTypePanel,
                 [typeList.DATERANGE]: DaterangePanel,
-                [typeList.DATETIME]:DatetimePanel,
+                [typeList.DATETIME]: DatetimePanel,
             }
             return dateType[props.type];
+        })
+        // 是否显示clear图标
+        const isShowClearIcon = computed(() => {
+            return !props.disabled && props.clearable && inputValue.value;
         })
         /*计算属性 - end*/
 
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
-            console.log("最终的选中事件：",value);
+            console.log("最终的选中事件：", value);
             inputValue.value = value;
             selfOpen.value = false;
             emit('change', value, event);
             emit('update:modelValue', value);
+        }
+        // 事件 - 清空
+        const handleClear = (event: Event) => {
+            event.stopPropagation();
+            inputValue.value = '';
+            emit('clear', event);
+            emit('change', '', event);
+            emit('update:modelValue', '');
         }
 
         const renderUI = () => {
             // UI - 选中结果
             const resultUI = (<div
                 ref="trigger"
-                class='m-date-picker__result'
+                class={['m-date-picker__result', props.disabled && 'disabled']}
                 style={{width: `${props.width}px`}}
                 onClick={handleClickTrigger}
             >
                 <IconMeriActionLock color='#1B2129'/>
                 <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
+                {isShowClearIcon.value && <IconMeriComponentTagCanceled
+                    class='clear-icon'
+                    onClick={handleClear}
+                />}
             </div>)
 
             // 滚动条区域
@@ -133,7 +150,8 @@ const DatePicker = defineComponent({
                     ) : (
                         h(dateType.value, {
                             modelValue: props.modelValue || '',
-                            onChange: handleChange
+                            onChange: handleChange,
+                            onCancle: blur,
                         })
                     )}
                 </div>

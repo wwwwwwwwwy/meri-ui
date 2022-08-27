@@ -8,14 +8,14 @@
           @change="handleChange"
       ></m-date-picker>
     </section>
-    <section>
-      <div>带默认值</div>
-      <m-date-picker
-          type="daterange"
-          v-model="selectValue2"
-          @change="handleChange"
-      ></m-date-picker>
-    </section>
+    <!--<section>-->
+    <!--  <div>带默认值</div>-->
+    <!--  <m-date-picker-->
+    <!--      type="daterange"-->
+    <!--      v-model="selectValue2"-->
+    <!--      @change="handleChange"-->
+    <!--  ></m-date-picker>-->
+    <!--</section>-->
     <section>
       <div>带默认值</div>
       <m-date-picker

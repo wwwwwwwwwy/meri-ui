@@ -1,6 +1,7 @@
 .m-date-picker {
   font-size: 14px;
 
+
   &__result {
     border: 1px solid var(--gray-400);
     color: var(--gray-500);
@@ -10,14 +11,37 @@
     border-radius: 4px;
     padding: 0 12px;
     cursor: pointer;
+    position: relative;
 
-    &:hover {
-      border-color: var(--blue-500);
-    }
 
     &_text {
       padding-left: 12px;
     }
+
+    .clear-icon {
+      position: absolute;
+      top: 7px;
+      right: 12px;
+      display: none;
+    }
+
+    &:hover {
+      border-color: var(--blue-500);
+
+      .clear-icon {
+        display: block;
+      }
+    }
+
+    &.disabled {
+      cursor: not-allowed;
+      background: var(--gray-200);
+
+      &:hover {
+        border: 1px solid var(--gray-400);
+      }
+    }
+
   }
 }
 
