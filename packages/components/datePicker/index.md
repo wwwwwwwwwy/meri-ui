@@ -20,7 +20,11 @@ sidebarDepth: 2
 <demo src="./test/yearType.vue" langue="vue"  title="" desc="选择年">
 </demo>
 
-### 禁用清空选中项
+### 禁用
+<demo src="./test/disabled.vue" langue="vue"  title="禁用" desc="通过设置disabled属性，禁用选择器">
+</demo>
+
+### 关闭清空选中项
 <demo src="./test/clearable.vue" langue="vue"  title="去掉清空按钮" desc="通过设置clearable为false，去掉清空按钮">
 </demo>
 

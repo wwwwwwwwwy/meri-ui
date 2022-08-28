@@ -3,7 +3,7 @@
     <section>
       <div>基础用法</div>
       <m-date-picker
-          type="daterange"
+          type="yearrange"
           v-model="selectValue1"
           @change="handleChange"
       ></m-date-picker>
@@ -11,7 +11,7 @@
     <section>
       <div>带默认值</div>
       <m-date-picker
-          type="daterange"
+          type="yearrange"
           v-model="selectValue2"
           @change="handleChange"
       ></m-date-picker>
@@ -27,7 +27,7 @@ export default defineComponent({
   data() {
     return {
       selectValue1: '',
-      selectValue2: '2021-2022',
+      selectValue2: '2021-2025',
     }
   },
   methods: {

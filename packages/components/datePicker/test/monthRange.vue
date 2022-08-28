@@ -3,7 +3,7 @@
     <section>
       <div>基础用法</div>
       <m-date-picker
-          type="daterange"
+          type="monthrange"
           v-model="selectValue1"
           @change="handleChange"
       ></m-date-picker>
@@ -11,7 +11,7 @@
     <section>
       <div>带默认值</div>
       <m-date-picker
-          type="daterange"
+          type="monthrange"
           v-model="selectValue2"
           @change="handleChange"
       ></m-date-picker>

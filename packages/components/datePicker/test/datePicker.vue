@@ -14,14 +14,6 @@
           @change="handleChange"
       ></m-date-picker>
     </section>
-    <section>
-      <div>禁用</div>
-      <m-date-picker
-          disabled
-          v-model="selectValue2"
-          @change="handleChange"
-      ></m-date-picker>
-    </section>
   </div>
 
 </template>

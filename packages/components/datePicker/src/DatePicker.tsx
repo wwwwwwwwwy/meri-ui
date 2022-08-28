@@ -82,13 +82,15 @@ const DatePicker = defineComponent({
         /*下拉框 - end*/
 
         /*计算属性 - start*/
-        // 是否包含选择"日"，用于header样式区分
+        // 日期类型
         const dateType = computed(() => {
             const dateType = {
                 [typeList.DATE]: DateTypePanel,
                 [typeList.YEAR]: YearTypePanel,
                 [typeList.MONTH]: MonthTypePanel,
                 [typeList.DATERANGE]: DaterangePanel,
+                [typeList.MONTHRANGE]:DaterangePanel,
+                [typeList.YEARRANGE]:DaterangePanel,
                 [typeList.DATETIME]: DatetimePanel,
             }
             return dateType[props.type];
@@ -149,6 +151,7 @@ const DatePicker = defineComponent({
                         </section>
                     ) : (
                         h(dateType.value, {
+                            type: props.type,
                             modelValue: props.modelValue || '',
                             onChange: handleChange,
                             onCancle: blur,

@@ -1,18 +1,30 @@
 /*
  * @Description: 日期选择器
  */
-import {defineComponent, h, PropType, computed, ref} from 'vue';
-import DateTypePanel from "./DateTypePanel";
-import MButton from '../../../button';
 import dayjs from "dayjs";
+import {defineComponent, h, PropType, computed, ref} from 'vue';
+import MButton from '../../../button';
+import DateTypePanel from "./DateTypePanel";
+import MonthTypePanel from "./MonthTypePanel";
+import YearTypePanel from "./YearTypePanel";
+import {typeList} from "../DatePickerProps";
+import _ from "lodash";
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
-    props: [],
-    emits: ['change','cancle'],
+    props: {
+        // 日期范围类型
+        type: {
+            type: String,
+            default: 'date'
+        }
+    },
+    emits: ['change', 'cancle'],
     components: {
-        DateTypePanel,
         MButton,
+        DateTypePanel,
+        MonthTypePanel,
+        YearTypePanel
     },
     setup(props, {slots, attrs, emit}) {
         // 选中类型：1. 全部在开始面板；2. 全部在结束面板；3. 一个在开始面板、一个在结束面板
@@ -28,7 +40,7 @@ const DaterangePanel = defineComponent({
             const fEnd = firstPanel.value.endTime;
             const sStart = secondPanel.value.startTime;
             const sEnd = secondPanel.value.endTime;
-            const resultList = [fStart, fEnd, sStart, sEnd].filter(o => o.length);
+            const resultList = [fStart, fEnd, sStart, sEnd].filter(o => o && o.length);
             const startTime = resultList.length ? resultList[0] : '';
             const endTime = resultList.length > 1 ? resultList[1] : '';
             return {
@@ -38,6 +50,30 @@ const DaterangePanel = defineComponent({
                 type: (startTime && endTime) ? (fStart && fEnd ? 'allFirst' : (sStart && sEnd ? 'allSecond' : '')) : '',
             }
         })
+
+        // 日期范围类型
+        const dateType = computed(() => {
+            let type = '';
+            switch (props.type) {
+                case typeList.DATERANGE:
+                    type = typeList.DATE;
+                    break;
+                case typeList.MONTHRANGE:
+                    type = typeList.MONTH;
+                    break;
+                case typeList.YEARRANGE:
+                    type = typeList.YEAR;
+                    break;
+                default:
+                    return;
+            }
+            const dateType = {
+                [typeList.DATE]: DateTypePanel,
+                [typeList.YEAR]: YearTypePanel,
+                [typeList.MONTH]: MonthTypePanel,
+            }
+            return dateType[type];
+        })
         /*计算属性 - end*/
 
         // 设置默认选中项
@@ -46,17 +82,28 @@ const DaterangePanel = defineComponent({
         const startTime = timeList.length ? timeList[0] : '';
         const endTime = timeList.length > 1 ? timeList[1] : '';
         if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
-            const startMonth = dayjs(startTime).format('YYYY.MM');
-            const endMonth = dayjs(endTime).format('YYYY.MM');
-            console.log("00000：", startMonth, endMonth);
+            let start = '';
+            let end = '';
+            // 1. 年
+            if (props.type === typeList.YEARRANGE) {
+                start = _.floor(parseInt(startTime), -1).toString();
+                end = _.floor(parseInt(endTime), -1).toString();
+            } else {
+                // 2. 日、月
+                let formatType = 'YYYY.MM';
+                props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
+                start = dayjs(startTime).format(formatType);
+                end = dayjs(endTime).format(formatType);
+            }
             // 1. 选中项在同一个看板上：年、月相同
-            if (startMonth === endMonth) {
+            if (start === end) {
                 firstPanel.value = {startTime, endTime}
             } else {
                 // 2. 选中项在两个不同的看板上，年月不同
                 firstPanel.value = {startTime, endTime: ''};
                 secondPanel.value = {startTime: endTime, endTime: ''};
             }
+
         }
 
 
@@ -112,26 +159,50 @@ const DaterangePanel = defineComponent({
                     ]}
                 >
                     <div class='m-date-range-panel__content'>
-                        <DateTypePanel
-                            key='1'
-                            rangeType="start"
-                            isRange={true}
-                            selectTime={firstPanel.value}
-                            selectResult={selectResult.value}
-                            hoverLastValue={hoverLastValue.value}
-                            onChange={handleFirstPanelChange}
-                            onHandleMouseenter={handleMouseenter}
-                        />
-                        <DateTypePanel
-                            key='2'
-                            rangeType="end"
-                            isRange={true}
-                            selectTime={secondPanel.value}
-                            selectResult={selectResult.value}
-                            hoverLastValue={hoverLastValue.value}
-                            onChange={handleSecondPanelChange}
-                            onHandleMouseenter={handleMouseenter}
-                        />
+                        {
+                            h(dateType.value, {
+                                key: '1',
+                                rangeType: 'start',
+                                isRange: true,
+                                selectTime: firstPanel.value,
+                                selectResult: selectResult.value,
+                                hoverLastValue: hoverLastValue.value,
+                                onChange: handleFirstPanelChange,
+                                onHandleMouseenter: handleMouseenter,
+                            })
+                        }
+                        {
+                            h(dateType.value, {
+                                key: '2',
+                                rangeType: 'end',
+                                isRange: true,
+                                selectTime: secondPanel.value,
+                                selectResult: selectResult.value,
+                                hoverLastValue: hoverLastValue.value,
+                                onChange: handleSecondPanelChange,
+                                onHandleMouseenter: handleMouseenter,
+                            })
+                        }
+                        {/*<DateTypePanel*/}
+                        {/*    key='1'*/}
+                        {/*    rangeType="start"*/}
+                        {/*    isRange={true}*/}
+                        {/*    selectTime={firstPanel.value}*/}
+                        {/*    selectResult={selectResult.value}*/}
+                        {/*    hoverLastValue={hoverLastValue.value}*/}
+                        {/*    onChange={handleFirstPanelChange}*/}
+                        {/*    onHandleMouseenter={handleMouseenter}*/}
+                        {/*/>*/}
+                        {/*<DateTypePanel*/}
+                        {/*    key='2'*/}
+                        {/*    rangeType="end"*/}
+                        {/*    isRange={true}*/}
+                        {/*    selectTime={secondPanel.value}*/}
+                        {/*    selectResult={selectResult.value}*/}
+                        {/*    hoverLastValue={hoverLastValue.value}*/}
+                        {/*    onChange={handleSecondPanelChange}*/}
+                        {/*    onHandleMouseenter={handleMouseenter}*/}
+                        {/*/>*/}
                     </div>
                     <div class='m-date-range-panel__btn'>
                         <MButton onClick={handleCancle}>取消</MButton>
@@ -147,7 +218,8 @@ const DaterangePanel = defineComponent({
         }
         return {
             renderUI,
-            selectResult
+            selectResult,
+            dateType
         }
     },
     render() {
