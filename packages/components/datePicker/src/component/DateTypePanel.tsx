@@ -267,7 +267,7 @@ const DateTypePanel = defineComponent({
             const yearSelectSlot = {
                 trigger: (scope: any) => {
                     return (
-                        <div class='year__select'>
+                        <div ref='yearSelect' class='year__select'>
                             {scope.list.map((o: any) => {
                                 return (<span
                                     key={o.id}
@@ -283,7 +283,7 @@ const DateTypePanel = defineComponent({
             const monthSelectSlot = {
                 trigger: (scope: any) => {
                     return (
-                        <div class='month__select'>
+                        <div ref='monthSelect' class='month__select'>
                             {scope.list.map((o: any) => {
                                 return (<span
                                     key={o.id}

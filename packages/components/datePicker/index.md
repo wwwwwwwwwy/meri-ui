@@ -28,6 +28,10 @@ sidebarDepth: 2
 <demo src="./test/clearable.vue" langue="vue"  title="去掉清空按钮" desc="通过设置clearable为false，去掉清空按钮">
 </demo>
 
+### 自定义宽度
+<demo src="./test/width.vue" langue="vue"  title="触发器宽度" desc="通过设置width属性设置触发器宽度">
+</demo>
+
 ### 选择范围（天）
 <demo src="./test/dateRange.vue" langue="vue"  title="" desc="以'天'为基本单位，选择范围">
 </demo>

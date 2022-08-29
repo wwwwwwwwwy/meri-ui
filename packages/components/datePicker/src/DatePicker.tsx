@@ -3,7 +3,7 @@
  */
 import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition} from 'vue';
 import {DatePickerProps, typeList} from "./DatePickerProps";
-import {IconMeriActionLock, IconMeriComponentTagCanceled} from "meri-icon";
+import {IconMeriActionCalendar, IconMeriComponentTagCanceled} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
 import MonthTypePanel from "./component/MonthTypePanel";
@@ -17,7 +17,7 @@ const DatePicker = defineComponent({
     props: DatePickerProps,
     emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear'],
     components: {
-        IconMeriActionLock,
+        IconMeriActionCalendar,
         IconMeriComponentTagCanceled,
         DateTypePanel,
         YearTypePanel,
@@ -73,9 +73,10 @@ const DatePicker = defineComponent({
         onClickOutside(
             target,
             event => {
+                if (event.target.className === 'm-select-menu-item-name') return;
                 blur()
             },
-            {ignore: [refPopup]}
+            {ignore: [refPopup], capture: false}
         )
 
         const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'});
@@ -127,7 +128,7 @@ const DatePicker = defineComponent({
                 style={{width: `${props.width}px`}}
                 onClick={handleClickTrigger}
             >
-                <IconMeriActionLock color='#1B2129'/>
+                <IconMeriActionCalendar color='#1B2129'/>
                 <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
                 {isShowClearIcon.value && <IconMeriComponentTagCanceled
                     class='clear-icon'
