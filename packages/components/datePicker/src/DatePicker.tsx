@@ -89,9 +89,10 @@ const DatePicker = defineComponent({
                 [typeList.YEAR]: YearTypePanel,
                 [typeList.MONTH]: MonthTypePanel,
                 [typeList.DATERANGE]: DaterangePanel,
-                [typeList.MONTHRANGE]:DaterangePanel,
-                [typeList.YEARRANGE]:DaterangePanel,
+                [typeList.MONTHRANGE]: DaterangePanel,
+                [typeList.YEARRANGE]: DaterangePanel,
                 [typeList.DATETIME]: DatetimePanel,
+                [typeList.DATETIMERANGE]: DaterangePanel,
             }
             return dateType[props.type];
         })

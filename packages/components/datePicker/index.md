@@ -43,3 +43,7 @@ sidebarDepth: 2
 ### 选择日+时间点
 <demo src="./test/dateTime.vue" langue="vue"  title="" desc="选择年月日+时间点">
 </demo>
+
+### 选择范围（时间点）
+<demo src="./test/datetimerange.vue" langue="vue"  title="" desc="时间点+区间">
+</demo>
