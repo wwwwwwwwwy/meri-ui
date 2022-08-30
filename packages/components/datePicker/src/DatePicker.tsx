@@ -131,7 +131,7 @@ const DatePicker = defineComponent({
                 style={{width: `${props.width}px`}}
                 onClick={handleClickTrigger}
             >
-                <IconMeriActionCalendar color='#1B2129'/>
+                <IconMeriActionCalendar color='#1B2129' class='date-icon'/>
                 {props.caption && <span>{props.caption}</span>}
                 <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
                 {isShowClearIcon.value && <IconMeriComponentTagCanceled

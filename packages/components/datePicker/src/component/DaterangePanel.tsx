@@ -100,11 +100,7 @@ const DaterangePanel = defineComponent({
         if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
             let start = '';
             let end = '';
-            // 1. 年
-            if (props.type === typeList.YEARRANGE) {
-                start = _.floor(parseInt(startTime), -1).toString();
-                end = _.floor(parseInt(endTime), -1).toString();
-            } else if (props.type === typeList.DATETIMERANGE) {
+            if (props.type === typeList.DATETIMERANGE) {
                 // 3. 天 + 时间点
                 const sList = startTime.split(' ');
                 const eList = endTime.split(' ');
@@ -122,11 +118,17 @@ const DaterangePanel = defineComponent({
                     secondPanel.value = {startTime: ed, endTime: ''};
                 }
             } else {
-                // 2. 日、月
-                let formatType = 'YYYY.MM';
-                props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
-                start = dayjs(startTime).format(formatType);
-                end = dayjs(endTime).format(formatType);
+                // 1. 年
+                if (props.type === typeList.YEARRANGE) {
+                    start = _.floor(parseInt(startTime), -1).toString();
+                    end = _.floor(parseInt(endTime), -1).toString();
+                } else {
+                    // 2. 日、月
+                    let formatType = 'YYYY.MM';
+                    props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
+                    start = dayjs(startTime).format(formatType);
+                    end = dayjs(endTime).format(formatType);
+                }
                 // 1. 选中项在同一个看板上：年、月相同
                 if (start === end) {
                     firstPanel.value = {startTime, endTime}
@@ -174,7 +176,10 @@ const DaterangePanel = defineComponent({
         // 事件 - 确定
         const handleConfim = (event: Event) => {
             const {startTime, endTime} = selectResult.value;
+            let startResult = startTime;
+            let endResult = endTime;
             if (startTime && endTime) {
+                // 时间点拼接
                 if (props.type === typeList.DATETIMERANGE) {
                     let start = startTime;
                     let end = endTime;
@@ -192,11 +197,14 @@ const DaterangePanel = defineComponent({
                     } else if (props.timeFormat === 'h') {
                         format = 'YYYY.MM.DD HH';
                     }
-                    const startResult = dayjs(start).format(format);
-                    const endResult = dayjs(end).format(format);
-                    emit('change', `${startResult}-${endResult}`, event);
+                    startResult = dayjs(start).format(format);
+                    endResult = dayjs(end).format(format);
+                }
+                // 开始时间>结束时间，调换选中结果
+                if (startResult > endResult) {
+                    emit('change', `${endResult}-${startResult}`, event);
                 } else {
-                    emit('change', `${startTime}-${endTime}`, event);
+                    emit('change', `${startResult}-${endResult}`, event);
                 }
             }
         }

@@ -6,6 +6,7 @@ import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon
 import dayjs from 'dayjs';
 import _ from 'lodash';
 import MSelect from "../../../select";
+import {helpGetIsRange} from './dateTool';
 
 const DateTypePanel = defineComponent({
     name: "DateTypePanel",
@@ -119,30 +120,30 @@ const DateTypePanel = defineComponent({
             return day && (startTimeResult.value === currentDay || endTimeResult.value === currentDay);
         }
 
-        // 帮助 - 当前是否在区间内
-        const helpGetIsRange = (day: string) => {
-            const selectedDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
-            const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
-            const currentSelect = startTime || endTime;
-            const hoverLastValue = props.hoverLastValue || ''
-
-            if (!(currentSelect && day) || (!hoverLastValue && startTime && !endTime)) return false;
-            // 开始时间、结束时间都已选中
-            if (startTime && endTime) {
-                // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
-                if (!type || (props.rangeType === 'start' && type === 'allFirst') || (props.rangeType === 'end' && type === 'allSecond')) {
-                    return selectedDay >= startTime && selectedDay <= endTime;
-                }
-                return false;
-            }
-
-            // 仅仅选择了一个时间，hover时需更改背景色
-            if (hoverLastValue <= currentSelect) {
-                return selectedDay >= hoverLastValue && selectedDay <= currentSelect;
-            } else {
-                return selectedDay >= currentSelect && selectedDay <= hoverLastValue;
-            }
-        }
+        // 帮助 - 当前是否在区间内(待删除)
+        // const helpGetIsRange = (day: string) => {
+        //     const selectedDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
+        //     const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
+        //     const currentSelect = startTime || endTime;
+        //     const hoverLastValue = props.hoverLastValue || ''
+        //
+        //     if (!(currentSelect && day) || (!hoverLastValue && startTime && !endTime)) return false;
+        //     // 开始时间、结束时间都已选中
+        //     if (startTime && endTime) {
+        //         // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
+        //         if (!type || (props.rangeType === 'start' && type === 'allFirst') || (props.rangeType === 'end' && type === 'allSecond')) {
+        //             return selectedDay >= startTime && selectedDay <= endTime;
+        //         }
+        //         return false;
+        //     }
+        //
+        //     // 仅仅选择了一个时间，hover时需更改背景色
+        //     if (hoverLastValue <= currentSelect) {
+        //         return selectedDay >= hoverLastValue && selectedDay <= currentSelect;
+        //     } else {
+        //         return selectedDay >= currentSelect && selectedDay <= hoverLastValue;
+        //     }
+        // }
 
         /*计算属性 - start*/
         // 年份列表
@@ -251,8 +252,8 @@ const DateTypePanel = defineComponent({
 
         // 事件 - 单元格鼠标移入事件
         const handleDayMouseenter = (day: string) => {
-            const { startTime,endTime } = props.selectResult || {};
-            if(!props.isRange || (startTime && endTime))return;
+            const {startTime, endTime} = props.selectResult || {};
+            if (!props.isRange || (startTime && endTime)) return;
 
             if (day) {
                 let hoverLastValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
@@ -267,7 +268,10 @@ const DateTypePanel = defineComponent({
             const yearSelectSlot = {
                 trigger: (scope: any) => {
                     return (
-                        <div ref='yearSelect' class='year__select'>
+                        <div
+                            ref='yearSelect'
+                            class='year__select'
+                        >
                             {scope.list.map((o: any) => {
                                 return (<span
                                     key={o.id}
@@ -283,7 +287,10 @@ const DateTypePanel = defineComponent({
             const monthSelectSlot = {
                 trigger: (scope: any) => {
                     return (
-                        <div ref='monthSelect' class='month__select'>
+                        <div
+                            ref='monthSelect'
+                            class='month__select'
+                        >
                             {scope.list.map((o: any) => {
                                 return (<span
                                     key={o.id}
@@ -356,7 +363,15 @@ const DateTypePanel = defineComponent({
                                 rows.value.map(o => {
                                     return (
                                         <tr>
-                                            {o.map(tdItem => (<td class={helpGetIsRange(tdItem) && 'range'}>
+                                            {o.map(tdItem => (<td
+                                                class={helpGetIsRange(
+                                                    tdItem ? `${selectedYear.value}.${selectedMonth.value}.${tdItem}` : "",
+                                                    props.selectResult,
+                                                    props.hoverLastValue,
+                                                    props.rangeType,
+                                                    'YYYY.MM.DD'
+                                                ) && 'range'}
+                                            >
                                                 <div
                                                     class={['date-node',
                                                         helpGetIsToday(tdItem) && 'today',

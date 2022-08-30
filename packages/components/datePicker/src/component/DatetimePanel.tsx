@@ -37,12 +37,10 @@ const DatetimePanel = defineComponent({
         if (modelValue && dayjs(modelValue).isValid()) {
             dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
             timeResult.value = dayjs(modelValue).format('HH:mm');
-            console.log("时间点默认选中：", timeResult.value, dateResult.value)
         }
 
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
-            console.log("日期变更：", value);
             dateResult.value = value;
         }
         // 事件 - 确定

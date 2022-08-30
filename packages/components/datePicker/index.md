@@ -55,3 +55,28 @@ sidebarDepth: 2
 ### 选择范围（时间点）
 <demo src="./test/datetimerange.vue" langue="vue"  title="" desc="时间点+区间">
 </demo>
+
+## API
+
+### Attributes
+
+| 名称               | 类型                 | 可选值                                               | 默认值                      | 说明                                                                  |
+| ------------------ | -------------------- | ---------------------------------------------------- | --------------------------- | --------------------------------------------------------------------- |
+| modelValue/v-model | string              | --                                                   | ''                          | 绑定值                                |
+| width              | number              | --                                                   | 240                         | 触发器宽度 |
+| disabled           | boolean              | --                                                   | false                       | 禁用整个组件                                                          |
+| caption             | string               | --                                                   | ''                          | 前置标签                                                              |
+| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          | 
+| type               | string              |year/month/date/datetime/yearrange/monthrange/daterange/datetimerange | date         | 日期类型                                                              |
+| timeFormat         | string               |hms/hm/h                                           | hms                     | 带有时间点选择类型的时间点格式                           |
+| placeholder        | string               | --                                                    |选择日期              | 提示文案                                                  |
+
+### Events
+
+| 名称    | 回调参数                       | 说明                                   |
+| ------- | ------------------------------ | -------------------------------------- |
+| change  | (value: string) | 绑定值变化时触发                       |
+| clear   | event                            | clear 事件                             |
+| blur    | event                             | 使选择器的输入框失去焦点, 并隐藏下拉框                              |
+| focus   | event                             | 使选择器的输入框获取焦点, 并打开下拉框                             |
+

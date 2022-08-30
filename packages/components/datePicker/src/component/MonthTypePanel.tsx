@@ -6,6 +6,7 @@ import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon
 import MSelect from "../../../select";
 import _ from 'lodash';
 import dayjs from "dayjs";
+import {helpGetIsRange} from './dateTool'
 
 const MonthTypePanel = defineComponent({
     name: "MonthTypePanel",
@@ -108,30 +109,32 @@ const MonthTypePanel = defineComponent({
             return startTimeResult.value === item || endTimeResult.value === item;
         }
 
-        // 帮助 - 当前是否在区间内
-        const helpGetIsRange = (value: string) => {
-            const selectedDay = dayjs(`${selectedYear.value}.${value}`).format('YYYY.MM');
-            const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
-            const currentSelect = startTime || endTime;
-            const hoverLastValue = props.hoverLastValue || ''
-
-            if (!(currentSelect && value) || (!hoverLastValue && startTime && !endTime)) return false;
-            // 开始时间、结束时间都已选中
-            if (startTime && endTime) {
-                // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
-                if (!type || (props.rangeType === 'start' && type === 'allFirst') || (props.rangeType === 'end' && type === 'allSecond')) {
-                    return selectedDay >= startTime && selectedDay <= endTime;
-                }
-                return false;
-            }
-
-            // 仅仅选择了一个时间，hover时需更改背景色
-            if (hoverLastValue <= currentSelect) {
-                return selectedDay >= hoverLastValue && selectedDay <= currentSelect;
-            } else {
-                return selectedDay >= currentSelect && selectedDay <= hoverLastValue;
-            }
-        }
+        // 帮助 - 当前是否在区间内(待删除)
+        // const helpGetIsRange = (value: string) => {
+        //     const selectedDay = dayjs(`${selectedYear.value}.${value}`).format('YYYY.MM');
+        //     const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
+        //     const currentSelect = startTime || endTime;
+        //     const hoverLastValue = props.hoverLastValue || ''
+        //
+        //     console.log("选中项：",props.selectResult,hoverLastValue);
+        //
+        //     if (!(currentSelect && value) || (!hoverLastValue && startTime && !endTime)) return false;
+        //     // 开始时间、结束时间都已选中
+        //     if (startTime && endTime) {
+        //         // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
+        //         if (!type || (props.rangeType === 'start' && type === 'allFirst') || (props.rangeType === 'end' && type === 'allSecond')) {
+        //             return selectedDay >= startTime && selectedDay <= endTime;
+        //         }
+        //         return false;
+        //     }
+        //
+        //     // 仅仅选择了一个时间，hover时需更改背景色
+        //     if (hoverLastValue <= currentSelect) {
+        //         return selectedDay >= hoverLastValue && selectedDay <= currentSelect;
+        //     } else {
+        //         return selectedDay >= currentSelect && selectedDay <= hoverLastValue;
+        //     }
+        // }
 
         /*计算属性 - start*/
         // 年份列表
@@ -171,10 +174,10 @@ const MonthTypePanel = defineComponent({
         /*事件 - 开始*/
         // 事件 - 年份切换
         const handleYearChange = (type: string) => {
-            if (type === 'minus' && selectedYear.value > 1900) {
+            if (type === 'minus' && parseInt(selectedYear.value) > 1900) {
                 selectedYear.value = (parseInt(selectedYear.value) - 1).toString();
             }
-            if (type === 'add' && selectedYear.value < 2049) {
+            if (type === 'add' && parseInt(selectedYear.value) < 2049) {
                 selectedYear.value = (parseInt(selectedYear.value) + 1).toString();
             }
         }
@@ -213,12 +216,12 @@ const MonthTypePanel = defineComponent({
         }
 
         // 事件 - 单元格鼠标移入事件
-        const handleDayMouseenter = (day: string) => {
+        const handleDayMouseenter = (value: string) => {
             const {startTime, endTime} = props.selectResult || {};
             if (!props.isRange || (startTime && endTime)) return;
 
-            if (day) {
-                let hoverLastValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
+            if (value) {
+                let hoverLastValue = dayjs(`${selectedYear.value}.${value}`).format('YYYY.MM');
                 emit('handleMouseenter', hoverLastValue)
             }
         }
@@ -276,24 +279,32 @@ const MonthTypePanel = defineComponent({
                                 rows.value.map(o => {
                                     return (
                                         <tr>
-                                            {o.map(tdItem => (<td class={helpGetIsRange(tdItem.id) && 'range'}>
-                                                <div
-                                                    class={['year-node',
-                                                        helpIsCurrentMonth(tdItem.id) && 'today',
-                                                        helpIsSelectMonth(tdItem.id) && 'current'
-                                                    ]}
-                                                    onClick={() => {
-                                                        handleMonthClick(tdItem.id)
-                                                    }}
-                                                    onMouseenter={() => {
-                                                        handleDayMouseenter(tdItem.id)
-                                                    }}
+                                            {o.map(tdItem => (
+                                                <td
+                                                    class={helpGetIsRange(
+                                                        tdItem.id ? `${selectedYear.value}.${tdItem.id}` : "",
+                                                        props.selectResult,
+                                                        props.hoverLastValue,
+                                                        props.rangeType,
+                                                        'YYYY.MM') && 'range'}
                                                 >
-                                                    <span>{tdItem.name}</span>
-                                                    {helpIsCurrentMonth(tdItem.id) &&
-                                                    <span class='year-node__dot'></span>}
-                                                </div>
-                                            </td>))}
+                                                    <div
+                                                        class={['year-node',
+                                                            helpIsCurrentMonth(tdItem.id) && 'today',
+                                                            helpIsSelectMonth(tdItem.id) && 'current'
+                                                        ]}
+                                                        onClick={() => {
+                                                            handleMonthClick(tdItem.id)
+                                                        }}
+                                                        onMouseenter={() => {
+                                                            handleDayMouseenter(tdItem.id)
+                                                        }}
+                                                    >
+                                                        <span>{tdItem.name}</span>
+                                                        {helpIsCurrentMonth(tdItem.id) &&
+                                                        <span class='year-node__dot'></span>}
+                                                    </div>
+                                                </td>))}
                                         </tr>
                                     )
                                 })
