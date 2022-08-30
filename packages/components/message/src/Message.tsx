@@ -49,13 +49,10 @@ const Message = defineComponent({
         }
         watch(() => state.arr, (value) => {
             nextTick(() => {
-                console.log('进入监听', state.arr.length, state.arr[0], value, value[0], lisRef.value[0]?.offsetHeight)
-                // debugger
                 if (!value.length || value[0] !== 0) {
                     return
                 } else {
                     state.arr[0] = lisRef.value[0]?.offsetHeight
-                    console.log(state.arr, '成功更改')
                 }
             })
 
@@ -72,7 +69,7 @@ const Message = defineComponent({
                                 return (
                                     (!state.arr[index] || state.arr[index] <= 48) ?
                                         //单行文本
-                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
+                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''} ${!item.button  ? 'oneButton' : ''}`}>
                                             <span>
                                                 {
                                                     item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
@@ -96,10 +93,14 @@ const Message = defineComponent({
                                                 <p class='content'>{item.title}</p>
                                             </span>
                                             {
-                                                !item.customIcon ? <span class="closeIcon">
+                                                // !item.customIcon ? : ''
+                                                <span class="closeIcon">
                                                     {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''}
-                                                    {item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''}
-                                                </span> : ''
+                                                    <span class='button_container'>
+                                                        {item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}
+                                                    </span>
+                                                    
+                                                </span>
                                             }
                                             {/* {
                                                 (state.height > 41 && item.button) ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''
@@ -131,12 +132,12 @@ const Message = defineComponent({
                                                     <p class='content'>{item.title}</p>
                                                 </span>
                                                 {
-                                                    !item.customIcon ?
-                                                        <span>
+                                                    // !item.customIcon ?: ''
+                                                        <span class="button_container">
                                                             {
                                                                 item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''
                                                             }
-                                                        </span> : ''
+                                                        </span>
                                                 }
                                             </div>
                                             <div>
@@ -199,7 +200,7 @@ const create_uuid = function guid() {
     });
 }
 // 消息显示时长
-const timer = ref<number>(2000);
+const timer = ref<number>(3000);
 
 // 创建的示例
 const instance = ref<VNode>();
