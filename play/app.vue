@@ -37,9 +37,9 @@
     <m-time-picker-panel v-model="time" range @change="change" format="hm"></m-time-picker-panel>
   </div>
 </template>
- 
+
 <script lang="ts">
-import { defineComponent, reactive } from 'vue'
+import { defineComponent, ref } from 'vue'
 
 export default defineComponent({
 	setup() {
@@ -51,3 +51,33 @@ export default defineComponent({
 	}
 })
 </script>
+
+<style lang="less" scoped>
+html,
+body,
+#app,
+.content {
+	margin: 0;
+	height: 100%;
+	width: 100%;
+}
+.content {
+	display: flex;
+	.text {
+		height: 100px;
+		background-color: aqua;
+	}
+	.text1 {
+		height: 1600px;
+		background-color: #111;
+	}
+	.text2 {
+		height: 100px;
+		background-color: bisque;
+	}
+	.footers{
+		padding: 20px;
+		text-align: right;
+	}
+}
+</style>
