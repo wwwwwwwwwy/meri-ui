@@ -2,10 +2,10 @@
 import { defineComponent, h, ref, PropType, computed, TransitionGroup, createApp, Teleport, createVNode, render, VNode, watch, watchEffect } from 'vue';
 import { } from '../../utils/types';
 import { reactive, nextTick } from 'vue';
-// import { IconMeriComponentClose, IconMeriComponentMessageSuccess, IconMeriComponentMessageError, IconMeriComponentMessageInfo } from 'meri-icon';
-import { IconMeriComponentClose} from 'meri-icon';
-import SuccessIcon from './success';
-import ErrorIcon from './error';
+import { IconMeriComponentClose, IconMeriComponentMessageSuccess, IconMeriComponentMessageError, IconMeriComponentMessageInfo } from 'meri-icon';
+// import { IconMeriComponentClose} from 'meri-icon';
+// import SuccessIcon from './success';
+// import ErrorIcon from './error';
 import MButton from '../../button/index';
 import * as components from "meri-icon";
 interface MessageList {
@@ -34,7 +34,7 @@ const state = reactive({
 
 // ]);
 const Message = defineComponent({
-    components: { IconMeriComponentClose, MButton, },
+    components: { IconMeriComponentClose, MButton,},
     name: "Message",
     props: messageProps,
     emits: ['click', 'buttonClick'],
@@ -72,10 +72,10 @@ const Message = defineComponent({
                                 return (
                                     (!state.arr[index] || state.arr[index] <= 48) ?
                                         //单行文本
-                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
+                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''}`}>
                                             <span>
                                                 {
-                                                    item.type == 'success' ? <SuccessIcon size={16} /> : ''
+                                                    item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
                                                     // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                     // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                                 }
@@ -83,7 +83,7 @@ const Message = defineComponent({
                                                     item.type == 'info' ? <IconMeriComponentMessageInfo size={16} /> : ''
                                                 }
                                                 {
-                                                    item.type == 'error' ? <ErrorIcon size={16} /> : ''
+                                                    item.type == 'error' ? <IconMeriComponentMessageError size={16} /> : ''
                                                 }
                                                 {
                                                     item.type == 'default' ? <IconMeriComponentMessageInfo size={16} /> : ''
@@ -108,11 +108,11 @@ const Message = defineComponent({
                                         :
 
                                         //多行文本
-                                        <li style={{ opacity: 1 - (index * 0.2) }} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
+                                        <li style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
                                             <div>
                                                 <span>
                                                     {
-                                                        item.type == 'success' ? <SuccessIcon size={16} /> : ''
+                                                        item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
                                                         // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
                                                         // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
                                                     }
@@ -120,7 +120,7 @@ const Message = defineComponent({
                                                         item.type == 'info' ? <IconMeriComponentMessageInfo size={16} /> : ''
                                                     }
                                                     {
-                                                        item.type == 'error' ? <ErrorIcon size={16} /> : ''
+                                                        item.type == 'error' ? <IconMeriComponentMessageError size={16} /> : ''
                                                     }
                                                     {
                                                         item.type == 'default' ? <IconMeriComponentMessageInfo size={16} /> : ''
