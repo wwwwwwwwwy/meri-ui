@@ -20,8 +20,8 @@ export default defineComponent({
       $Message.customIcon({
         title: '成功信息提示，',
         showClose: true,
-        duration: 50000,
-        customIcon: 'IconMeriComponentMessageInfo',
+        duration: 2000,
+        customIcon: 'IconMeriComponentShow',
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
@@ -33,8 +33,8 @@ export default defineComponent({
       $Message.customIcon({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
-        duration: 20000,
-        customIcon: 'IconMeriComponentMessageInfo',
+        duration: 2000,
+        customIcon: 'IconMeriComponentShow',
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
@@ -46,7 +46,7 @@ export default defineComponent({
       $Message.Default({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
-        duration: 20000,
+        duration: 2000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
@@ -58,7 +58,7 @@ export default defineComponent({
       $Message.error({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
-        duration: 20000,
+        duration: 2000,
         className: 'message_custom',
         button: 'error',
         buttonClick: ()=>{
@@ -70,7 +70,7 @@ export default defineComponent({
       $Message.Default({
         title: '成功信息提示',
         showClose: true,
-        duration: 200000,
+        duration: 2000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
@@ -82,7 +82,7 @@ export default defineComponent({
       $Message.Info({
         title: '成功信息提示',
         showClose: true,
-        duration: 200000,
+        duration: 2000,
         className: 'message_custom',
         // button: 'default',
         // buttonClick: ()=>{
@@ -94,7 +94,7 @@ export default defineComponent({
       $Message.success({
         title: '成功信息提示',
         showClose: true,
-        duration: 200000,
+        duration: 2000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
@@ -106,7 +106,7 @@ export default defineComponent({
     const error= ()=>{
       $Message.error({
         title: '错误信息提示',
-        duration: 200000,
+        duration: 2000,
         showClose: true,
         button: 'default',
         // buttonClick: ()=>{
