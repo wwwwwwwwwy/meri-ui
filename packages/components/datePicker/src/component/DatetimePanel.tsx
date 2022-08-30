@@ -9,7 +9,12 @@ import dayjs from "dayjs";
 
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
-    props: [],
+    props: {
+        timeFormat: {
+            type: String,
+            default: 'hms'
+        }
+    },
     emits: ['change', 'cancle'],
     components: {
         DateTypePanel,
@@ -65,7 +70,7 @@ const DatetimePanel = defineComponent({
                             <div class='time-picker__banner'>选择时间</div>
                             <TimePickerPanel
                                 v-model={timeResult.value}
-                                format='hm'
+                                format={props.timeFormat}
                                 onChange={handleTimeChange}
                             />
                         </div>

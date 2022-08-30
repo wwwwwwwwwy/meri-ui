@@ -36,7 +36,7 @@ const MonthTypePanel = defineComponent({
             default: () => ({})
         }
     },
-    emits: ['change','handleMouseenter'],
+    emits: ['change', 'handleMouseenter'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
@@ -160,7 +160,6 @@ const MonthTypePanel = defineComponent({
             selectedResult.value = newValue;
         })
 
-
         // 监听开始、结束时间
         watch(() => props.selectTime, (newValue: any, oldValue: any) => {
             if (props.isRange) {
@@ -173,10 +172,10 @@ const MonthTypePanel = defineComponent({
         // 事件 - 年份切换
         const handleYearChange = (type: string) => {
             if (type === 'minus' && selectedYear.value > 1900) {
-                selectedYear.value -= 1;
+                selectedYear.value = (parseInt(selectedYear.value) - 1).toString();
             }
             if (type === 'add' && selectedYear.value < 2049) {
-                selectedYear.value += 1;
+                selectedYear.value = (parseInt(selectedYear.value) + 1).toString();
             }
         }
         // 事件 - 月点击
@@ -215,8 +214,8 @@ const MonthTypePanel = defineComponent({
 
         // 事件 - 单元格鼠标移入事件
         const handleDayMouseenter = (day: string) => {
-            const { startTime,endTime } = props.selectResult || {};
-            if(!props.isRange || (startTime && endTime))return;
+            const {startTime, endTime} = props.selectResult || {};
+            if (!props.isRange || (startTime && endTime)) return;
 
             if (day) {
                 let hoverLastValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');

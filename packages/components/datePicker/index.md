@@ -32,6 +32,10 @@ sidebarDepth: 2
 <demo src="./test/width.vue" langue="vue"  title="触发器宽度" desc="通过设置width属性设置触发器宽度">
 </demo>
 
+### 自定义提示文案
+<demo src="./test/caption.vue" langue="vue"  title="提示文案" desc="通过设置placeholder和caption属性，设置提示文案">
+</demo>
+
 ### 选择范围（天）
 <demo src="./test/dateRange.vue" langue="vue"  title="" desc="以'天'为基本单位，选择范围">
 </demo>

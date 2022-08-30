@@ -16,6 +16,11 @@ const DatePickerProps = {
         type: String,
         default: '选择日期'
     },
+    // 前面的标题
+    caption: {
+        type: String,
+        default: ''
+    },
     // 选中项的绑定值
     modelValue: {},
     // 宽度，默认为240px
@@ -37,6 +42,11 @@ const DatePickerProps = {
     clearable: {
         type: Boolean,
         default: true
+    },
+    // 时间选择格式
+    timeFormat:{
+        type:String,
+        default:'hms'
     }
 }
 

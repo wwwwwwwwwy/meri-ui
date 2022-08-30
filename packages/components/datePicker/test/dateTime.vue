@@ -12,7 +12,16 @@
       <div>带默认值</div>
       <m-date-picker
           type="datetime"
+          timeFormat="hm"
           v-model="selectValue2"
+          @change="handleChange"
+      ></m-date-picker>
+    </section>
+    <section>
+      <div>时间格式类型</div>
+      <m-date-picker
+          type="datetime"
+          timeFormat="h"
           @change="handleChange"
       ></m-date-picker>
     </section>

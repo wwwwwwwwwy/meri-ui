@@ -18,6 +18,11 @@ const DaterangePanel = defineComponent({
         type: {
             type: String,
             default: 'date'
+        },
+        // 时间点格式类型
+        timeFormat: {
+            type: String,
+            default: 'hms'
         }
     },
     emits: ['change', 'cancle'],
@@ -29,7 +34,6 @@ const DaterangePanel = defineComponent({
         TimePickerPanel
     },
     setup(props, {slots, attrs, emit}) {
-        console.log('22222222：', props)
         // 选中类型：1. 全部在开始面板；2. 全部在结束面板；3. 一个在开始面板、一个在结束面板
         let firstPanel = ref({startTime: '', endTime: ''});
         let secondPanel = ref({startTime: '', endTime: ''});
@@ -172,13 +176,25 @@ const DaterangePanel = defineComponent({
             const {startTime, endTime} = selectResult.value;
             if (startTime && endTime) {
                 if (props.type === typeList.DATETIMERANGE) {
-                    let st = '00:00:00';
-                    let et = '00:00:00';
+                    let start = startTime;
+                    let end = endTime;
+                    // 是否选择了时间点
                     if (timeValue.value && timeValue.value.split('-').length > 1) {
-                        st = timeValue.value.split('-')[0];
-                        et = timeValue.value.split('-')[1];
+                        let st = timeValue.value.split('-')[0];
+                        let et = timeValue.value.split('-')[1];
+                        start = `${startTime} ${st}`;
+                        end = `${endTime} ${et}`;
                     }
-                    emit('change', `${startTime} ${st}-${endTime} ${et}`, event);
+                    const {timeFormat} = props;
+                    let format = 'YYYY.MM.DD HH:mm:ss';
+                    if (timeFormat === 'hm') {
+                        format = 'YYYY.MM.DD HH:mm'
+                    } else if (props.timeFormat === 'h') {
+                        format = 'YYYY.MM.DD HH';
+                    }
+                    const startResult = dayjs(start).format(format);
+                    const endResult = dayjs(end).format(format);
+                    emit('change', `${startResult}-${endResult}`, event);
                 } else {
                     emit('change', `${startTime}-${endTime}`, event);
                 }
@@ -203,11 +219,11 @@ const DaterangePanel = defineComponent({
                     ]}
                 >
                     {isShowTimePicker.value ? (<div class='m-date-range-panel__content'>
-                            <TimePickerPanel
-                                range
-                                format="hms"
-                                v-model={timeValue.value}
-                            />
+                            (<TimePickerPanel
+                            range
+                            format={props.timeFormat}
+                            v-model={timeValue.value}
+                        />)
                         </div>) :
                         (<div class='m-date-range-panel__content'>
                             {

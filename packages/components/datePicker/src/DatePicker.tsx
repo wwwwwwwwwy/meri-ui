@@ -107,7 +107,10 @@ const DatePicker = defineComponent({
         const handleChange = (value: string, event: Event) => {
             console.log("最终的选中事件：", value);
             inputValue.value = value;
-            selfOpen.value = false;
+            // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
+            setTimeout(() => {
+                selfOpen.value = false;
+            }, 50)
             emit('change', value, event);
             emit('update:modelValue', value);
         }
@@ -129,6 +132,7 @@ const DatePicker = defineComponent({
                 onClick={handleClickTrigger}
             >
                 <IconMeriActionCalendar color='#1B2129'/>
+                {props.caption && <span>{props.caption}</span>}
                 <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
                 {isShowClearIcon.value && <IconMeriComponentTagCanceled
                     class='clear-icon'
@@ -155,6 +159,7 @@ const DatePicker = defineComponent({
                         h(dateType.value, {
                             type: props.type,
                             modelValue: props.modelValue || '',
+                            timeFormat:props.timeFormat,
                             onChange: handleChange,
                             onCancle: blur,
                         })
