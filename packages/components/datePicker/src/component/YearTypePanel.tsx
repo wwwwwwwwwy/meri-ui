@@ -6,7 +6,7 @@ import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
 import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult} from './dateTool';
-import { DaterangePanelProps } from './DaterangePanelProps'
+import {DaterangePanelProps} from './DaterangePanelProps'
 
 const YearTypePanel = defineComponent({
     name: "YearTypePanel",
@@ -20,7 +20,7 @@ const YearTypePanel = defineComponent({
     setup(props, {slots, attrs, emit}) {
         // 当前年
         const currentYear = new Date().getFullYear();
-        let lastNumber = parseInt([...(currentYear.toString())].pop() as string) ;
+        let lastNumber = parseInt([...(currentYear.toString())].pop() as string);
         // 顶部选中的年份 - 默认选中当前年
         let bannerSelectedYear = ref(currentYear);
         // 看板选中年份 - 默认选中当前年
@@ -34,7 +34,7 @@ const YearTypePanel = defineComponent({
 
         // 范围 - 结束日期年、月下拉框选中项
         if (props.isRange && props.rangeType === 'end') {
-            selectedYear.value = (parseInt(selectedYear.value) + 10).toString();
+            bannerSelectedYear.value = bannerSelectedYear.value + 10;
         }
 
         // 设置默认选中项
@@ -119,7 +119,7 @@ const YearTypePanel = defineComponent({
                 emit('change', value);
             } else {
                 // 2. 时间区间
-                const {startTime,endTime} = helpGetRangeSelectResult(startTimeResult.value,endTimeResult.value,value)
+                const {startTime, endTime} = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, value)
                 emit('change', {startTime, endTime}, value);
             }
         }
