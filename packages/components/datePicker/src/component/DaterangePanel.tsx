@@ -9,7 +9,7 @@ import DateTypePanel from "./DateTypePanel";
 import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
-import {typeList} from "../DatePickerProps";
+import {typeList,IRangeSelectTime} from "../DatePickerProps";
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -81,7 +81,6 @@ const DaterangePanel = defineComponent({
                 default:
                     return;
             }
-            console.log('99999:', type);
             const dateType = {
                 [typeList.DATE]: DateTypePanel,
                 [typeList.YEAR]: YearTypePanel,
@@ -93,7 +92,7 @@ const DaterangePanel = defineComponent({
         /*计算属性 - end*/
 
         // 设置默认选中项
-        const modelValue = attrs.modelValue || '';
+        const modelValue = (attrs.modelValue || '') as string;
         const timeList = modelValue.split('-');
         const startTime = timeList.length ? timeList[0] : '';
         const endTime = timeList.length > 1 ? timeList[1] : '';
@@ -149,13 +148,14 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 第一个面板选中
         const handleFirstPanelChange = (value: object, selectValue: string) => {
-            console.log("第一个面板选中：", value)
             if (helpGetSelectCount(2)) {
                 // 清空第二个面板选中项
                 secondPanel.value = {startTime: '', endTime: ''};
                 firstPanel.value = {startTime: selectValue, endTime: ''};
+                // 重置hover值
+                hoverLastValue.value = '';
             } else {
-                firstPanel.value = value;
+                firstPanel.value = value as IRangeSelectTime;
             }
         }
         // 事件 - 第二个面板选中
@@ -163,8 +163,10 @@ const DaterangePanel = defineComponent({
             if (helpGetSelectCount(2)) {
                 firstPanel.value = {startTime: '', endTime: ''};
                 secondPanel.value = {startTime: selectValue, endTime: ''};
+                // 重置hover值
+                hoverLastValue.value = '';
             } else {
-                secondPanel.value = value;
+                secondPanel.value = value as IRangeSelectTime;
             }
         }
 

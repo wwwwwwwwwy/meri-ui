@@ -1,41 +1,16 @@
 /*
  * @Description: 年选择
  */
+import _ from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import _ from 'lodash';
-import {helpGetIsRange} from './dateTool'
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult} from './dateTool';
+import { DaterangePanelProps } from './DaterangePanelProps'
 
 const YearTypePanel = defineComponent({
     name: "YearTypePanel",
-    props: {
-        // 是否是选择范围
-        isRange: {
-            type: Boolean,
-            default: false,
-        },
-        // 日期范围：开始时间/结束时间
-        rangeType: {
-            type: String,
-            default: ''
-        },
-        // 最终的开始、结束时间
-        selectResult: {
-            type: Object,
-            default: () => ({})
-        },
-        // 最后一个Hover的时间
-        hoverLastValue: {
-            type: String,
-            default: ''
-        },
-        // 时间范围 - 当前面板选中的开始、结束时间
-        selectTime: {
-            type: Object,
-            default: () => ({})
-        }
-    },
+    props: DaterangePanelProps,
     emits: ['change', 'handleMouseenter'],
     components: {
         IconMeriComponentArrowLeft,
@@ -43,9 +18,11 @@ const YearTypePanel = defineComponent({
         MSelect
     },
     setup(props, {slots, attrs, emit}) {
-        console.log('porps：', props)
         // 当前年
         const currentYear = new Date().getFullYear();
+        let lastNumber = parseInt([...(currentYear.toString())].pop() as string) ;
+        // 顶部选中的年份 - 默认选中当前年
+        let bannerSelectedYear = ref(currentYear);
         // 看板选中年份 - 默认选中当前年
         let selectedYear = ref(currentYear.toString());
         // 当前选中结果
@@ -61,33 +38,23 @@ const YearTypePanel = defineComponent({
         }
 
         // 设置默认选中项
-        if (!props.isRange) {
-            const modelValue = attrs.modelValue || '';
-            if (modelValue) {
-                selectedYear.value = modelValue;
-                selectedResult.value = modelValue;
-            }
+        let {
+            year,
+            singleResult,
+            start,
+            end,
+        } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY');
+
+        year && (selectedYear.value = year);
+        if (props.isRange) {
+            startTimeResult.value = start;
+            endTimeResult.value = end;
         } else {
-            // 2. 范围
-            const {startTime, endTime} = props.selectTime;
-            //1. 开始时间在当前面板上
-            if (startTime) {
-                selectedYear.value = startTime
-                startTimeResult.value = startTime;
-            }
-
-            //2. 结束时间都在当前面板上
-            if (startTime && endTime) {
-                endTimeResult.value = endTime;
-            }
-
-            //3. 开始、结束时间都未在当前面板上，但有选中项，默认选中第一个面板选中的下个十年
-            const startResult = props.selectResult.startTime;
-            if (!(startTime || endTime) && startResult) {
-                selectedYear.value = (_.floor(parseInt(startResult), -1) + 10).toString();
-            }
+            selectedResult.value = singleResult;
         }
 
+        // 设置顶部年份显示 - 由当前选中项决定
+        year && (bannerSelectedYear.value = _.floor(parseInt(year), -1) + lastNumber);
 
         /*计算属性 - start*/
         // 年份列表
@@ -100,7 +67,7 @@ const YearTypePanel = defineComponent({
         })
         // 行数据，展示10年，如（2020-2029年）
         let rows = computed(() => {
-            let startYear = _.floor(parseInt(selectedYear.value), -1);
+            let startYear = _.floor(bannerSelectedYear.value, -1);
             let endYear = startYear + 9;
             let list = [];
             for (let i = startYear; i <= endYear; i++) {
@@ -132,74 +99,28 @@ const YearTypePanel = defineComponent({
             }
         }
 
-        // 帮助 - 当前是否在区间内 (待删除)
-        // const helpGetIsRange = (value: string) => {
-        //     const {startTime = '', endTime = '', type = ''} = props.selectResult || {};
-        //     const currentSelect = startTime || endTime;
-        //     const hoverLastValue = props.hoverLastValue || ''
-        //
-        //     if (!(currentSelect && value) || (!hoverLastValue && startTime && !endTime)) return false;
-        //     // 开始时间、结束时间都已选中
-        //     if (startTime && endTime) {
-        //         // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
-        //         if (!type || (props.rangeType === 'start' && type === 'allFirst') || (props.rangeType === 'end' && type === 'allSecond')) {
-        //             return value >= startTime && value <= endTime;
-        //         }
-        //         return false;
-        //     }
-        //
-        //     // 仅仅选择了一个时间，hover时需更改背景色
-        //     if (hoverLastValue <= currentSelect) {
-        //         return value >= hoverLastValue && value <= currentSelect;
-        //     } else {
-        //         return value >= currentSelect && value <= hoverLastValue;
-        //     }
-        // }
-
         /*事件 - 开始*/
         // 事件 - 年份切换
         const handleYearChange = (type: string) => {
-            let startYear = _.floor(parseInt(selectedYear.value), -1);
+            let startYear = _.floor(bannerSelectedYear.value, -1);
             let endYear = startYear + 9;
             if (type === 'minus' && startYear > 1900) {
-                selectedYear.value = (parseInt(selectedYear.value) - 10).toString();
+                bannerSelectedYear.value = bannerSelectedYear.value - 10;
             }
             if (type === 'add' && endYear < 2049) {
-                selectedYear.value = (parseInt(selectedYear.value) + 10).toString();
+                bannerSelectedYear.value = bannerSelectedYear.value + 10;
             }
         }
         // 事件 - 年点击
         const handleYearClick = (value: string) => {
-            console.log("年点击：", value);
             // 1. 单选
             if (!props.isRange) {
                 selectedResult.value = value;
                 emit('change', value);
             } else {
                 // 2. 时间区间
-                if (!startTimeResult.value && !endTimeResult.value) {// (1)开始时间、结束时间都未选择
-                    startTimeResult.value = value;
-                } else if (startTimeResult.value && endTimeResult.value) {// (2)开始时间、结束时间都已被选择
-                    // 替换结束时间
-                    if (endTimeResult.value <= value) {
-                        endTimeResult.value = value;
-                    } else {
-                        // 替换开始时间
-                        startTimeResult.value = value;
-                    }
-                } else {
-                    // (3)开始时间已被选择/(4)结束时间已被选择
-                    const originalTime = startTimeResult.value || endTimeResult.value;
-                    if (originalTime > value) {
-                        startTimeResult.value = value;
-                        endTimeResult.value = originalTime;
-                    } else {
-                        startTimeResult.value = originalTime;
-                        endTimeResult.value = value;
-                    }
-                }
-                console.log('开始/结束时间：', startTimeResult.value, endTimeResult.value);
-                emit('change', {startTime: startTimeResult.value, endTime: endTimeResult.value}, value);
+                const {startTime,endTime} = helpGetRangeSelectResult(startTimeResult.value,endTimeResult.value,value)
+                emit('change', {startTime, endTime}, value);
             }
         }
         // 事件 - 单元格鼠标移入事件
@@ -244,12 +165,13 @@ const YearTypePanel = defineComponent({
                                     handleYearChange('minus')
                                 }}
                             />
-                            <MSelect
-                                menuSize="min"
-                                v-slots={yearSelectSlot}
-                                v-model={selectedYear.value}
-                                options={years.value}
-                            />
+                            {/*<MSelect*/}
+                            {/*    menuSize="min"*/}
+                            {/*    v-slots={yearSelectSlot}*/}
+                            {/*    v-model={selectedYear.value}*/}
+                            {/*    options={years.value}*/}
+                            {/*/>*/}
+                            <span>{bannerSelectedYear.value} 年</span>
                             <IconMeriComponentArrowRight
                                 color='#8B949E'
                                 hoverColor='#246FE5'
@@ -274,19 +196,20 @@ const YearTypePanel = defineComponent({
                                                         props.rangeType,
                                                         'YYYY') && 'range'}
                                                 >
-                                                    <div
-                                                        class={['year-node',
-                                                            (tdItem && tdItem.id === currentYear.toString()) && 'today',
-                                                            (tdItem && helpGetIsCurrent(tdItem.id)) && 'current'
-                                                        ]}
-                                                        onClick={() => {
-                                                            handleYearClick(tdItem.id)
-                                                        }}
-                                                        onMouseenter={() => {
-                                                            handleDayMouseenter(tdItem.id)
-                                                        }}
-                                                    >
-                                                        <span>{tdItem.name}</span>
+                                                    <div class={['year-node']}>
+                                                        <span
+                                                            class={[
+                                                                'year-node__text',
+                                                                (tdItem && tdItem.id === currentYear.toString()) && 'today',
+                                                                (tdItem && helpGetIsCurrent(tdItem.id)) && 'current'
+                                                            ]}
+                                                            onClick={() => {
+                                                                handleYearClick(tdItem.id)
+                                                            }}
+                                                            onMouseenter={() => {
+                                                                handleDayMouseenter(tdItem.id)
+                                                            }}
+                                                        >{tdItem.name}</span>
                                                         {tdItem && tdItem.id === currentYear.toString() &&
                                                         <span class='year-node__dot'></span>}
                                                     </div>

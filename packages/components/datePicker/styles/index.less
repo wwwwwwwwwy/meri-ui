@@ -89,6 +89,10 @@
         }
       }
     }
+
+    &_body {
+      padding-bottom: 23px;
+    }
   }
 }
 
@@ -126,6 +130,8 @@
 
 table {
   margin: 20px 0 0;
+  border-spacing: 0;
+  border-collapse: collapse;
 }
 
 .m-date-range-panel {
@@ -167,22 +173,12 @@ tr, td, th {
 
 th {
   color: var(--gray-500);
-  padding-bottom: 10px;
+  padding-bottom: 22px;
 }
 
 td {
-  &.range {
-    background: var(--blue-100);
-  }
-
   .date-node, .year-node {
-    cursor: pointer;
-    display: inline-block;
-    height: 32px;
-    width: 32px;
-    line-height: 32px;
     margin-bottom: 10px;
-    border-radius: 8px;
     position: relative;
 
     &__dot {
@@ -196,22 +192,44 @@ td {
       left: 15px;
     }
 
-    &.today {
-      color: var(--blue-500);
-    }
+    &__text {
+      cursor: pointer;
+      display: inline-block;
+      height: 32px;
+      width: 32px;
+      line-height: 32px;
+      border-radius: 8px;
 
-    &.current {
-      color: #fff;
-      background: var(--blue-400);
+      &.today {
+        color: var(--blue-500);
+      }
+
+      &.current {
+        color: #fff;
+        background: var(--blue-400);
+      }
     }
   }
 
+  &.range .date-node,
+  &.range .year-node {
+    background: var(--blue-100);
+  }
+
+
   .year-node {
-    width: 80px;
-    border-radius: 8px;
+    &__text {
+      width: 80px;
+    }
 
     &__dot {
       left: 36px;
     }
+  }
+}
+
+tr:last-child td {
+  .date-node, .year-node {
+    margin-bottom: 0;
   }
 }

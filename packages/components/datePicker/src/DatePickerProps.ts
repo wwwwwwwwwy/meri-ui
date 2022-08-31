@@ -10,6 +10,12 @@ enum typeList {
     DATETIMERANGE = 'datetimerange',// 时间点 + 区间
 }
 
+export interface IRangeSelectTime {
+    startTime: string,
+    endTime: string,
+    type?: string
+}
+
 const DatePickerProps = {
     // 为空时的文案提示
     placeholder: {
@@ -44,9 +50,9 @@ const DatePickerProps = {
         default: true
     },
     // 时间选择格式
-    timeFormat:{
-        type:String,
-        default:'hms'
+    timeFormat: {
+        type: String,
+        default: 'hms'
     }
 }
 
