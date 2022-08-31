@@ -51,6 +51,7 @@
     "@vitejs/plugin-vue": "^1.9.4",
     "@vitejs/plugin-vue-jsx": "^1.2.0",
     "autoprefixer": "^10.3.7",
+    "element-resize-detector": "^1.2.4",
     "fast-glob": "^3.2.7",
     "gulp": "^4.0.2",
     "gulp-autoprefixer": "^8.0.0",
@@ -65,7 +66,7 @@
     "sucrase": "^3.20.3",
     "typescript": "^4.3.5",
     "vite": "^2.6.14",
-    "vitepress-demoblock": "^0.1.3",
+    "vitepress-demoblock": "^0.1.20",
     "vue": "^3.2.22",
     "vue-router": "4.0.2"
   },
@@ -78,9 +79,9 @@
     "dayjs": "1.8.21",
     "element-resize-detector": "^1.2.4",
     "gray-matter": "^4.0.3",
-    "less": "^4.1.2",
     "lodash": "^4.17.21",
-    "meri-icon": "^1.1.0",
+    "less": "^4.1.2",
+    "meri-icon": "^1.1.1",
     "vue3-lottie": "^2.2.5"
   }
 }

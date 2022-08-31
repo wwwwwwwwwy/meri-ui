@@ -19,7 +19,7 @@ componentIndex: 2
 | type | string | success｜error｜Info｜default | customIcon | 消息类型 |
 | customIcon | string | '' | 支持meri-icon内的icon | 自定义icon名称，仅在消息类型为customIcon生效 |
 | showClose | boolean | -- | false | 是否显示关闭按钮 |
-| duration | number | -- | 2000 | 时长 |
+| duration | number | -- | 3000 | 时长 |
 | className | string | -- | '' | 自定义类名 |
 | shadowClick | boolean | -- | false | 点击蒙层是否关闭弹窗 |
 | button | string | -- | default | 显示按钮、按钮显示名称 |

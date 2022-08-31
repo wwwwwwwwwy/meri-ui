@@ -120,7 +120,6 @@
         }
 
         .m-main-handle {
-       
             display: flex;
             height: 80px;
             padding-right: 24px;
@@ -190,14 +189,43 @@
         }
     }
 }
-
 .m-modal-opc {
     z-index:1000;
     opacity: 0;
     transition: opacity 0.3s linear;
 }
+
 .m-modal-fade {
-    z-index:1000;
-    opacity: 1;
-    transition: opacity 0.5s linear;
+    &-enter-active {
+        animation: bounceInUi 0.3s ease-out;
+    }
+    &-leave-active {
+        animation: bounceOutUi 0.3s ease-in;
+    }
+    @keyframes bounceInUi{
+        from{
+            opacity:0;
+            transform :translate3d(0, 24px, 0)
+        }
+      to{
+        opacity:1;
+        transform :translate3d(0, 0, 0)
+      }
+        
+    }
+    @keyframes bounceOutUi{
+
+  
+  from{
+    opacity :1;
+    transform :translate3d(0, 0, 0)
+  }
+   
+  to{
+    opacity: 0;
+    transform :translate3d(0, 24px, 0)
+  }
+    
+} 
+   
 }

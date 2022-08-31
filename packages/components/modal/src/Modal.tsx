@@ -5,7 +5,7 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, watch, onMounted, nextTick,toRefs } from 'vue';
+import { defineComponent, h, ref, Transition, onMounted, nextTick,toRefs } from 'vue';
 import { ModalType } from "./ModalProps"
 import { templateRef, useEventListener } from '@vueuse/core';
 import InfoIcon from "./icon/InfoIcon";
@@ -86,7 +86,7 @@ const Modal = defineComponent({
                 setTimeout(() => {
                     show.value = false
                     body.style.overflow = 'overlay'
-                }, 1000)
+                }, 0)
             }
             // Modal 整体样式
             const typeObj = {
@@ -153,7 +153,10 @@ const Modal = defineComponent({
             return (
                 <div class={classNames}>
                     {show.value?<div class='m-modal-bg'></div>:null}
+                    <Transition name='m-modal-fade'>
                     {modalType()}
+                    </Transition>
+                    
                 </div>
             )
         }

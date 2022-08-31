@@ -64,8 +64,8 @@ const Banner = defineComponent({
                 <div class={[...classNames, !show.value ? "m-banner-none" : null]}>
                     <div class="m-banner-icon" >{iconRenderMap[props.type]()}</div>
                     {closable}
-                    <div class="m-banner-message">{props.message}</div>
-                    {slots.default?.()}
+                    <div class="m-banner-message">{props.message} {slots.line?.()}</div>
+                    {slots.footer?.()}
                 </div>
             )
         }

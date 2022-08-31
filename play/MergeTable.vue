@@ -1,0 +1,229 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
+<template>
+	<h2>order</h2>
+	<div class="container">
+		<m-table
+			ref="el"
+			:columns="list"
+			:mergeMethod="mergeMethod"
+			:dataSource="data"
+			@checkedChange="checkedChange"
+			@sortChange="sortChange"
+			:setting="true"
+			:checkbox="true"
+			:columnLine="false"
+		></m-table>
+	</div>
+</template>
+
+
+<script lang="ts">
+import { defineComponent, h, nextTick, reactive, ref } from 'vue'
+import _ from 'lodash'
+import { MTable } from '../packages/components'
+import { Column, Row } from '../packages/components/table/src/TableProps'
+export default defineComponent({
+	components: {
+		MTable
+	},
+	setup() {
+		const el = ref()
+		const data = ref(
+			_.range(40).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': index * 2,
+					'3': index * 3,
+					'4': index * 4,
+					'5': index * 5,
+					'6': index * 6,
+					'7': index * 7,
+					'8': `占位文字-${index}`,
+					'9': `占位文字-${index}`,
+					'10': `占位文字-${index}`,
+					'11': `占位文字-${index}`,
+					'12': `占位文字-${index}`
+				}
+			})
+		)
+
+		let num = 0
+
+		const mergeMethod = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
+			// if (rowIndex == 0 && (colIndex == 0 || colIndex == 2)) {
+			// 	return {
+			// 		rowspan: 3,
+			// 		colspan: 1
+			// 	}
+			// }
+
+			// if ((rowIndex == 1 || rowIndex == 2) && (colIndex == 0 || colIndex == 2)) {
+			// 	return {
+			// 		rowspan: 0
+			// 	}
+			// }
+
+			return {
+				rowspan: 1,
+				colspan: 1
+			}
+		}
+
+		const list = ref([
+			{
+				dataIndex: '1',
+				title: '一级标题1',
+				sorter: true,
+				resizable: true,
+				minWidth: 200,
+				maxWidth: 400
+			},
+			{
+				dataIndex: '11',
+				title: '一级标题2',
+				resizable: true,
+				children: [
+					{
+						dataIndex: '12',
+						title: '二级标题2-1',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '2',
+								title: '三级标题2-1-1',
+								sorter: true,
+								resizable: true,
+								minWidth: 200,
+								maxWidth: 400,
+								children: []
+							},
+							{
+								dataIndex: '3',
+								title: '三级标题2-1-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					},
+					{
+						dataIndex: '13',
+						title: '二级标题2-2',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '4',
+								title: '三级标题2-2-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '5',
+								title: '三级标题2-2-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					}
+				]
+			},
+			{
+				dataIndex: '14',
+				title: '一级标题3',
+				resizable: true,
+				children: [
+					{
+						dataIndex: '15',
+						title: '二级标题3-1',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '6',
+								title: '三级标题3-1-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '7',
+								title: '三级标题3-1-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					},
+					{
+						dataIndex: '16',
+						title: '二级标题3-2',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '8',
+								title: '三级标题3-2-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '9',
+								title: '三级标题3-2-2',
+								resizable: true,
+								children: []
+							}
+						]
+					}
+				]
+			},
+			{
+				dataIndex: '10',
+				title: '一级标题4',
+				width: 200,
+				resizable: false,
+				fixed: 'right'
+			}
+		])
+
+		const checkedChange = (...argu: any) => {
+			console.log(argu)
+		}
+
+		const sortChange = (...argu: any) => {
+			console.log(argu)
+		}
+
+		nextTick(() => {
+			console.log(el.value)
+		})
+
+		return { list, data, el, mergeMethod, checkedChange, sortChange }
+	}
+})
+</script>
+<style>
+html,
+body,
+#app {
+	height: 100%;
+	width: 100%;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.container {
+	width: 80vw;
+	height: 600px;
+}
+</style>
