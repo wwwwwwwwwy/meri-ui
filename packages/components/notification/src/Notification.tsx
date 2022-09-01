@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @Description:  notification 组件
  * @author: Xiao'Hong

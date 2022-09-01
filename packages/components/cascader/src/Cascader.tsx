@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * @Description: 级联选择器
  */

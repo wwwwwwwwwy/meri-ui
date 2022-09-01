@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
 

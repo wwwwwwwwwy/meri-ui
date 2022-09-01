@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * @Description: 日期选择器
  */

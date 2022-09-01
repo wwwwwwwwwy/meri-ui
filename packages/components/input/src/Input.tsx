@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { templateRef, useEventListener } from '@vueuse/core';
 import { defineComponent, h, ref } from 'vue';
 import inputProps from "./InputProps"

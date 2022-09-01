@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { defineComponent, h, ref, computed } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'

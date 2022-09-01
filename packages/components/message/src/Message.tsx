@@ -1,4 +1,4 @@
-
+// @ts-nocheck
 import { defineComponent, h, ref, PropType, computed, TransitionGroup, createApp, Teleport, createVNode, render, VNode, watch, watchEffect } from 'vue';
 import { } from '../../utils/types';
 import { reactive, nextTick } from 'vue';

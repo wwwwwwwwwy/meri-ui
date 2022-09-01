@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * @Descripttion: option组件
  * @Author: yuanxiongfeng

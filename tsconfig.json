@@ -20,6 +20,7 @@
         "composite": true,
         "allowSyntheticDefaultImports": true,
         "removeComments": true, // 删除注释
+        "skipLibCheck": true,
         "lib": [
             "ESNext",
             "DOM"

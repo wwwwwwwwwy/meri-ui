@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { defineComponent, h, PropType } from 'vue';
 import { useElementSize, templateRef } from '@vueuse/core';
 

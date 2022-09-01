@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07

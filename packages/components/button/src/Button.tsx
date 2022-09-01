@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { defineComponent, h } from 'vue'
 import {ButtonType} from "./ButtonProps";
 import buttonProps from "./ButtonProps"

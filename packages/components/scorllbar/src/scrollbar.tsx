@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue'
 import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'

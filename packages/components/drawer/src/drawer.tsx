@@ -1,4 +1,4 @@
-
+// @ts-nocheck
 import { defineComponent, h, ref, PropType, computed, TransitionGroup, createApp, Teleport, createVNode, render, VNode } from 'vue';
 import MButton from '../../button/index';
 import { IconMeriActionClose } from 'meri-icon'

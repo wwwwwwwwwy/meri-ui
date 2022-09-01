@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * @Description: 日、时间点组件
  */
