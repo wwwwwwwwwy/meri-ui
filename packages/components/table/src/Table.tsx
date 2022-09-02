@@ -385,7 +385,7 @@ const Table = defineComponent({
             if (col.ellipsis) classList.push("text-overflow");
 
             // 单元格上的样式
-            const thClassList = GetScrollClass(col, ["meri-table-element-th"]);
+            const thClassList = GetScrollClass(col, ["meri-table-element-th",col.sorter ? 'operate':'']);
 
 
             return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
@@ -405,10 +405,10 @@ const Table = defineComponent({
                     {
                         col.sorter ? <div class="meri-table-sort">
                             <span onClick={withModifiers(() => tableSortChange(col, SortOrder.ascend), ['stop'])} class={["meri-table-sort-icon", col.sortOrder === 'ascend' ? 'on' : '']}>
-                                <IconMeriComponentArrowUp size={16} />
+                                <IconMeriComponentArrowUp size={13} />
                             </span>
                             <span onClick={withModifiers(() => tableSortChange(col, SortOrder.descend), ['stop'])} class={["meri-table-sort-icon", col.sortOrder === 'descend' ? 'on' : '']}>
-                                <IconMeriComponentArrowDown size={16} />
+                                <IconMeriComponentArrowDown size={13} />
                             </span>
                         </div> : null
                     }

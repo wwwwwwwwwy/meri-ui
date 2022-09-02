@@ -54,6 +54,7 @@
             width: 6px;
             height: 11px;
             z-index: 0;
+            display: none;
         }
 
         &-title {
@@ -65,6 +66,10 @@
 
         &:hover {
             background: var(--gray-200);
+
+            .column-item-img {
+                display: block;
+            }
         }
     }
 }
@@ -267,6 +272,7 @@
             border-bottom: 1px solid var(--gray-300);
             border-right: var(--border-x) solid var(--gray-300);
 
+
             // border: .5px solid lightblue;
 
             // 两边滚动的阴影
@@ -305,6 +311,7 @@
             &.resize {
                 border-right: 1px solid var(--blue-500);
             }
+
         }
 
         .@{meri-element}-td {
@@ -313,6 +320,12 @@
 
         .@{meri-element}-th {
             background: var(--gray-100);
+
+            &.operate {
+                &:hover{
+                    background: var(--gray-200);
+                }
+            }
         }
     }
 }
@@ -341,9 +354,10 @@
     height: 24px;
 
     &-icon {
-
-        height: 16px;
-        width: 16px;
+        height: 13px;
+        width: 13px;
+        cursor: pointer;
+        margin-left:4px;
 
         &:first-child {
             display: flex;
