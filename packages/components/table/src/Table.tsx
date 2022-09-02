@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, computed, provide, toRefs, watch, reactive, VNode, Teleport, CSSProperties, withModifiers, nextTick, defineExpose } from 'vue';
+import { defineComponent, h, ref, computed, provide, toRefs, watch, reactive, VNode, Fragment, CSSProperties, withModifiers, nextTick, defineExpose } from 'vue';
 import tableProps, { Column, index, Row, SortOrder } from "./TableProps"
 import { computedCheckStateByRows, DeepChildren, getChangeCheckState, getGroupColumns, getGroupRows, GetStyleVarsBySize, linkageChangeCheckState, computedAvgWidth, setColsWidth, setColsFixed, GetStyleOfCol, setRowSpan, setColSpan, GetStyleOfColWidth, getSortState, GetPositionStyle, GetTextStyle, GetScrollClass, DeepParent, GetTreePaddingLeftStyle, GetMergeAttrs, setChecked, GetShowOfColumn } from './utils';
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
