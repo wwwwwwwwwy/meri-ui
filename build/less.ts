@@ -21,10 +21,12 @@ function every() {
         .pipe(less())
         .pipe(autoprefixer())
         .pipe(cleanCss())
-        .pipe(rename(p => ({
-            ...p,
-            dirname: `m-${path.join(p.dirname, '..')}`
-        })))
+        .pipe(rename(p => {
+            return ({
+                ...p,
+                dirname: `m${path.join(p.dirname, '..')}`
+            });
+        }))
         .pipe(dest(path.resolve(outStyleSrc)));
 }
 
