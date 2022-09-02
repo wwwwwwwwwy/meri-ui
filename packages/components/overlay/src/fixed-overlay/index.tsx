@@ -1,7 +1,7 @@
 import { defineComponent, SetupContext, toRefs, Transition } from 'vue';
 import { fixedOverlayProps, FixedOverlayProps } from './fixed-overlay-types';
 import { useFixedOverlay } from './use-fixed-overlay';
-import './fixed-overlay.less';
+// import './fixed-overlay.less';
 
 export const FixedOverlay = defineComponent({
   name: 'MFixedOverlay',

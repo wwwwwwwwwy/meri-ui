@@ -1,7 +1,7 @@
 import { CSSProperties, defineComponent, ref, watch } from 'vue'
 import { flexibleOverlayProps, FlexibleOverlayProps } from './flexible-overlay-types'
 import { useOverlay } from './use-flexible-overlay'
-import './flexible-overlay.less'
+// import './flexible-overlay.less'
 import { useZIndex } from '../../../utils/z-index'
 
 export const FlexibleOverlay = defineComponent({

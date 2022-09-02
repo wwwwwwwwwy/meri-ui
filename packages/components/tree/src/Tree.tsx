@@ -2,7 +2,7 @@ import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElem
 import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect } from 'vue';
 import { MIcon } from "../../components";
 import treeProps, {selectIds, TreeNode} from "./TreeProps"
-import '../styles/index.less'
+// import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
 import {IconMeriComponentArrowDown} from 'meri-icon'

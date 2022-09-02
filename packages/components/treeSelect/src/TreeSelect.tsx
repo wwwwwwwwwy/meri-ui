@@ -1,7 +1,7 @@
 import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick } from 'vue'
 import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
-import '../styles/index.less'
+// import '../styles/index.less'
 import _, { isEqual } from 'lodash'
 import Tree from '../../tree/src/Tree'
 import Select from '../../select/src/Select'

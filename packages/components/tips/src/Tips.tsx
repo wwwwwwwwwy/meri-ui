@@ -6,7 +6,7 @@
  * @LastEditors: Devin
  * @Reference:
  */
-import { defineComponent } from 'vue'
+import { defineComponent,h } from 'vue'
 import Popover from '../../popover'
 export default defineComponent({
 	name: 'Tips',

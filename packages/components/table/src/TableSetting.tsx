@@ -1,7 +1,7 @@
-import { defineComponent, h, toRefs, PropType, computed, reactive, CSSProperties, inject, Ref, watch, ref, Teleport, withModifiers, VNode } from 'vue';
+import { defineComponent, h, toRefs, computed, CSSProperties, inject, ref, Teleport, VNode } from 'vue';
 import { Column, columns, resizable } from "./TableProps"
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from "meri-icon"
-import { onClickOutside, useDropZone, useElementBounding } from '@vueuse/core';
+import { onClickOutside, useElementBounding } from '@vueuse/core';
 import CheckBox from "../../checkbox/index";
 import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { round } from "lodash";

@@ -15,19 +15,19 @@ import {
     Transition,
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
-import plane from "../image/plane.gif";
-import ball from "../image/ball.gif";
+import plane from "../../../static/image/plane.gif";
+import ball from "../../../static/image/ball.gif";
 import illustration from '../../illustration'
 import button from "../../button";
 import {isElement, random} from "lodash";
 import {Vue3Lottie} from "vue3-lottie"
 import "vue3-lottie/dist/style.css"
 // @ts-ignore
-import planeJson from "../json/plane.json"
+import planeJson from "../../../static/json/plane.json"
 // @ts-ignore
-import ballJson from "../json/ball.json"
+import ballJson from "../../../static/json/ball.json"
 // @ts-ignore
-import circleJson from "../json/circle.json"
+import circleJson from "../../../static/json/circle.json"
 
 const animationDataMap = {
     plane: planeJson,
