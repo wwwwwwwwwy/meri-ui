@@ -10,7 +10,7 @@ import DropdownDivider from './DropdownDivider'
 import DropdownItem from './DropdownItem'
 import MInput from '../../input'
 import { OptionType } from './props'
-import Scorllbar from '../../scorllbar'
+import Scorllbar from '../../scrollbar'
 export default defineComponent({
 	props: {
 		options: {
