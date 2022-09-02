@@ -1,4 +1,4 @@
-import { defineComponent, toRefs, ref, Teleport, Transition, watch, provide, withModifiers } from 'vue';
+import { defineComponent, toRefs, ref, Teleport, Transition, watch, provide, withModifiers,h } from 'vue';
 import { FlexibleOverlay } from '../../overlay';
 import { PopperTrigger } from './popper-trigger';
 import { popoverProps, PopoverProps } from './popover-types';
