@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue'
+import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch, h } from 'vue'
 import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
 let canEmited: number | boolean = 1
@@ -45,11 +45,11 @@ export default defineComponent({
 					}}
 					onMouseenter={e => {
 						e.stopPropagation()
-						;(this as any).hoverH = true
+							; (this as any).hoverH = true
 					}}
 					onMouseleave={e => {
 						e.stopPropagation()
-						;(this as any).hoverH = false
+							; (this as any).hoverH = false
 					}}
 					style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
 					class={[
@@ -88,11 +88,11 @@ export default defineComponent({
 						}}
 						onMouseenter={e => {
 							e.stopPropagation()
-							;(this as any).hoverW = true
+								; (this as any).hoverW = true
 						}}
 						onMouseleave={e => {
 							e.stopPropagation()
-							;(this as any).hoverW = false
+								; (this as any).hoverW = false
 						}}
 						style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
 						class={[
@@ -132,9 +132,8 @@ export default defineComponent({
 				<div
 					ref={el => (refs[`m-scorllbar-body-${id}`] = el)}
 					class={[scrollClass, 'm-scorllbar-body', { isPc: true }, { isSmooth: needSmooth }]}
-					style={`${noVer ? 'height:100%;overflow-y:hidden;' : ''} ${
-						noHor ? 'width:100%;overflow-x:hidden;' : ''
-					}`}
+					style={`${noVer ? 'height:100%;overflow-y:hidden;' : ''} ${noHor ? 'width:100%;overflow-x:hidden;' : ''
+						}`}
 					tabindex="9999"
 					onScroll={onScrollEvent}
 				>
@@ -422,7 +421,7 @@ export default defineComponent({
 			const s_y = y === 'end' ? dom.scrollHeight - dom.clientHeight : y && data.scaleH > 0 ? y : 0
 			const s_x = x === 'end' ? dom.scrollWidth - dom.clientWidth : x && data.scaleW > 0 ? x : 0
 			data.needSmooth = !!smooth
-			
+
 			nextTick(() => {
 				if (realShowH.value && (y || y === 0)) {
 					dom.scrollTop = s_y

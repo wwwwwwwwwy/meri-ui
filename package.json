@@ -79,8 +79,8 @@
     "dayjs": "1.8.21",
     "element-resize-detector": "^1.2.4",
     "gray-matter": "^4.0.3",
-    "lodash": "^4.17.21",
     "less": "^4.1.2",
+    "lodash": "^4.17.21",
     "meri-icon": "^1.1.1",
     "vue3-lottie": "^2.2.5"
   }
