@@ -53,6 +53,7 @@
     line-height: 24px;
     color: var(--gray-900);
     max-width: 160px;
+    min-width: 160px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -282,6 +283,24 @@
         &:hover {
             cursor: pointer;
             background-color: var(--gray-200);
+        }
+    }
+
+    &-item-wrapper-not {
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
+
+    &-item-label-not {
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
+
+    &-item-label-hover {
+        &:hover {
+            cursor: pointer;
         }
     }
 }
