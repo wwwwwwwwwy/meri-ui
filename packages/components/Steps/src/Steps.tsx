@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-12 17:27:31
+ * @LastEditTime: 2022-09-03 15:31:31
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
@@ -47,9 +47,14 @@ const Steps = defineComponent({
             let { modelValue, category, source, layout, size, lineType, defaultColor, readonly, space } = props;
             let classNames = ['m-steps', `is-${layout}`]
             const wrapperClassName = ['m-steps-item-wrapper', `is-${size}`]
-            if (readonly == 'false' && category != 'default') {
-                wrapperClassName.push('m-steps-item-wrapper-hover')
+            if (category != 'default') {
+                if (readonly == 'false') {
+                    wrapperClassName.push('m-steps-item-wrapper-hover')
+                } else {
+                    wrapperClassName.push('m-steps-item-wrapper-not')
+                }
             }
+
             // 间距设置
             const stepsProps = {
                 ...attrs,
@@ -64,7 +69,7 @@ const Steps = defineComponent({
                         }
                         return <div key={_index} class={[`m-steps-item-${layout}`]} onClick={(e) => itemChange(_item, _index, e?.target)} style={{ "--padding-vertical": stylePadding.value["--padding-vertical"], '--padding-horizontal': stylePadding.value["--padding-horizontal"] } as any}>
                             {_index != source.length - 1 ? <div class={[`m-steps-item-${size}-tail-${category}`, `m-steps-${lineType}`]}></div> : null}
-                            <div class={['m-steps-item', `m-steps-item-${size}-${category}`]} >
+                            <div class={['m-steps-item', `m-steps-item-${size}-${category}`, category != 'default' && readonly == 'true' && 'm-steps-item-label-not', category != 'default' && readonly == 'false' && 'm-steps-item-label-hover']} >
                                 {
                                     category == 'icon' ? <CurrenIcon size={size == 'small' ? 16 : 20} color={modelValue == _item.id || _index < curIndex ? '#246FE5' : ''} /> :
                                         (defaultColor == 'false' && category == 'default' && _item.color
