@@ -54,5 +54,4 @@ export * from './messageBox'
 
 export * from './timepicker'
 export * from './scrollbar'
-
-// export * from './datePicker'
+export * from './datePicker'
