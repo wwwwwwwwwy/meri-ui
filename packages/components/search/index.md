@@ -8,7 +8,7 @@ sidebarDepth: 2
 # Search
 
 ##  基础用法
-<demo src="./test/search.vue" langue="vue"  title="类型演示" desc="基础search组件">
+<demo src="./test/search.vue" langue="vue"  title="类型演示" desc="基础search组件，使用无边框模式时，如未设置尺寸时，元素的宽度为内容长度">
 </demo>
 
 ## 自定义尺寸
