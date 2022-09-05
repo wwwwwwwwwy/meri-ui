@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-07-29 15:38:21
+ * @LastEditTime: 2022-09-05 16:45:44
 -->
 <template>
     <m-tree
@@ -11,7 +11,8 @@
 			lastStage
     >
 		<template v-slot:nodePrefix="node">
-				<m-tag v-if="!node.children || node.children.length===0" type="rejected" size="small" dot/>
+			 <span v-if="!node.children || node.children.length===0" style="display:inline-block;height: 6px;width: 6px;border-radius: 3px;margin-right: 8px;background-color: #FFB800;vertical-align: middle"></span>
+				<!-- <m-tag v-if="!node.children || node.children.length===0" type="rejected" size="small" dot/> -->
 		</template>
 		<template v-slot:nodeSuffix="node">
 			<m-tag v-if="!node.children || node.children.length===0" color="#AA7803">工程</m-tag>
@@ -24,6 +25,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
+import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
 		const data:Ref<TreeNode[]> = ref([])

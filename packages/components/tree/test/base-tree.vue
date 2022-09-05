@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
  * @LastEditors: gaoming
- * @LastEditTime: 2022-08-05 14:48:04
+ * @LastEditTime: 2022-09-05 16:39:58
 -->
 <template>
     <div style="width:240px;">
@@ -34,7 +34,7 @@ export default defineComponent({
 							{
 								id: 'SDCU',
 								obj_code: 'SDCU',
-								name: '强电人防控制模块阿斯顿发大水发射点发生'
+								name: '强电人防控制模块'
 							}
 						]
 					},
