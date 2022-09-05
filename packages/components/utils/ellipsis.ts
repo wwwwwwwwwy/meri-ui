@@ -2,9 +2,10 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: Devin
- * @LastEditTime: 2022-09-05 17:11:26
+ * @LastEditTime: 2022-09-05 20:05:17
  */
 import { Directive, ref } from 'vue'
+import { getScrollParent } from '../overlay/src/flexible-overlay/utils'
 import { useZIndex } from './z-index'
 
 const EllipsisID = ref<string>('EllipsisID')
@@ -14,6 +15,7 @@ const overTime = ref<number>(0)
 const outTime = ref<number>(0)
 const overTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
 const outTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
+const originParent = ref()
 function clearTime() {
 	outTime.value = 0
 	overTime.value = 0
@@ -98,23 +100,11 @@ const EllipsisOutFun: (...arg: any) => any = (e: MouseEvent, binding) => {
 // 当滚动事件触发后移除元素
 function onScrollEvent() {
 	clearEllipsis()
-	unbindScrollEvent()
 }
 // 获取绑定元素的父级元素的滚动事件
 function bindScrollEvent(e: HTMLElement) {
-	if (scrollNode.length) return
-	let node = e
-	while (node.parentElement) {
-		node = node.parentElement
-		node.addEventListener('scroll', onScrollEvent)
-		scrollNode.push(node)
-	}
-}
-function unbindScrollEvent() {
-	for (const node of scrollNode) {
-		node.removeEventListener('scroll', onScrollEvent)
-	}
-	scrollNode = []
+	originParent.value = getScrollParent(e)
+	originParent.value.addEventListener('scroll', onScrollEvent)
 }
 export const vEllipsis: Directive = {
 	mounted(el, binding) {
@@ -131,6 +121,7 @@ export const vEllipsis: Directive = {
 		})
 	},
 	updated(el, binding) {
+		clearEllipsis()
 		el.addEventListener('mouseover', (e: MouseEvent) => {
 			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
 				EllipsisOverFun(e, el, binding, binding.value?.disabled)
