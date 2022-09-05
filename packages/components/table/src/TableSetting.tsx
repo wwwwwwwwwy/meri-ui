@@ -76,6 +76,9 @@ const TableSetting = defineComponent({
             }
         }
 
+        // 能否被拖拽
+        const draggable = ref(false);
+
 
         // 计算弹窗的定位信息
         const refIcon = ref<HTMLDivElement>()
@@ -115,8 +118,8 @@ const TableSetting = defineComponent({
             }
 
             return <>
-                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable} class="column-item">
-                    {props.resizable ? <img draggable="false" class="column-item-img" src={dots} /> : null}
+                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable && draggable.value} class="column-item">
+                    {props.resizable ? <img draggable="false" onMouseenter={()=>draggable.value=true} onMouseout={()=>draggable.value=false} class="column-item-img" src={dots} /> : null}
                     <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
 
                     {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : null}
