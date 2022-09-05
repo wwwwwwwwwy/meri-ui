@@ -1,4 +1,4 @@
-import { defineComponent, SetupContext, toRefs, Transition } from 'vue';
+import { defineComponent, SetupContext, toRefs, Transition ,h} from 'vue';
 import { fixedOverlayProps, FixedOverlayProps } from './fixed-overlay-types';
 import { useFixedOverlay } from './use-fixed-overlay';
 // import './fixed-overlay.less';

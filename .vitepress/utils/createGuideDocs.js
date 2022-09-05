@@ -17,7 +17,7 @@ let guideNav = { text: '指引', link: '/guide/', activeMatch: '^/guide/' };
 
 let guideSidebar = [
     {
-        text: '介绍',
+        text: '基础',
         children: []
     }, {
         text: '快速上手',

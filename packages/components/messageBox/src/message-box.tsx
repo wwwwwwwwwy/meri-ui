@@ -1,4 +1,4 @@
-import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch } from 'vue'
+import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch,h } from 'vue'
 import { FixedOverlay } from '../../overlay'
 import { useZIndex } from '../../utils/z-index'
 import { Action, messageBoxProps } from './message-box-type'

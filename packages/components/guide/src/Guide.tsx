@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-21 10:10:57
  * @Description: 头像组件
  */
-import { CSSProperties, defineComponent, h, Teleport, Transition, watchEffect, reactive, } from 'vue';
+import { CSSProperties, defineComponent, h, Teleport, Transition, watchEffect, reactive,Fragment } from 'vue';
 import { usePopPosition } from '../../utils/usePopPosition'
 import guideProps from "./GuideProps"
 import Button from '../../button/src/Button';

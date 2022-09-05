@@ -53,6 +53,6 @@ export * from './SidebarCustom'
 export * from './messageBox'
 
 export * from './timepicker'
-export * from './scorllbar'
+export * from './scrollbar'
 
 export * from './datePicker'
