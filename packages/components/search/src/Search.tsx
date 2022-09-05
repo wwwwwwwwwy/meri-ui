@@ -204,7 +204,7 @@ const Search = defineComponent({
 
       const ellipsis = showEllipsis.value ? <span class={'m-search-ellipsis'} style={ellipsisStyles}>...</span> : null
 
-      const clearIcon = hasClear.value ? <span class={'m-search-icon clear'} onClick={clearInp}><IconMeriComponentCancel size={16} hoverColor={'#0091FF'} /></span> : null
+      const clearIcon = hasClear.value ? <span class={'m-search-icon clear'} onClick={clearInp}><IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} /></span> : null
 
       const suggestion = (item: any) => {
         return slots.default
