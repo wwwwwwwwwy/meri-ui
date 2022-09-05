@@ -36,8 +36,74 @@
 							<td>三班</td>
 						</tr>
 					</table>
+					<table>
+						<tr>
+							<td>姓名</td>
+							<td>年级</td>
+							<td>班级</td>
+						</tr>
+						<tr>
+							<td>王五</td>
+							<td>18</td>
+							<td>一班</td>
+						</tr>
+						<tr>
+							<td>王五五</td>
+							<td>28</td>
+							<td>二班</td>
+						</tr>
+						<tr>
+							<td>王五五五</td>
+							<td>38</td>
+							<td>三班</td>
+						</tr>
+					</table>
+					<table>
+						<tr>
+							<td>姓名</td>
+							<td>年级</td>
+							<td>班级</td>
+						</tr>
+						<tr>
+							<td>王五</td>
+							<td>18</td>
+							<td>一班</td>
+						</tr>
+						<tr>
+							<td>王五五</td>
+							<td>28</td>
+							<td>二班</td>
+						</tr>
+						<tr>
+							<td>王五五五</td>
+							<td>38</td>
+							<td>三班</td>
+						</tr>
+					</table>
+					<table>
+						<tr>
+							<td>姓名</td>
+							<td>年级</td>
+							<td>班级</td>
+						</tr>
+						<tr>
+							<td>王五</td>
+							<td>18</td>
+							<td>一班</td>
+						</tr>
+						<tr>
+							<td>王五五</td>
+							<td>28</td>
+							<td>二班</td>
+						</tr>
+						<tr>
+							<td>王五五五</td>
+							<td>38</td>
+							<td>三班</td>
+						</tr>
+					</table>
 				</template>
-				<m-button style="margin-left:50px">table</m-button>
+				<m-button style="margin-left: 50px">table</m-button>
 			</m-popover>
 		</div>
 	</div>
@@ -55,9 +121,9 @@ export default defineComponent({
 <style lang="less" scoped>
 .one {
 	overflow-y: auto;
-  .two{
-    display: flex;
-    margin-left: 70%;
-  }
+	.two {
+		display: flex;
+		margin-left: 70%;
+	}
 }
 </style>
