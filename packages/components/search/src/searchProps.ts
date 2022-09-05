@@ -17,10 +17,10 @@ const searchProps = {
     default: false
   },
   width: {
-    type: String as PropType<string | number>
+    type: [Number,String] as PropType<string | number>
   },
   height: {
-    type: String as PropType<string | number>,
+    type: [Number,String] as PropType<string | number>,
     default: ''
   },
   placeholder: {
@@ -30,6 +30,9 @@ const searchProps = {
   border: {
     type: Boolean as PropType<boolean>,
     default: true
+  },
+  defaultWidth: {
+    type: [Number,String] as PropType<string | number>
   },
   disabled: {
     type: Boolean as PropType<boolean>,
