@@ -80,10 +80,14 @@ const TableHeaderColumnDrag = defineComponent({
                 if (lastCol && lastCol.colWidth) {
                     // 改变之后的结果
                     const result = lastCol.colWidth + diff;
-                   
-                    if (lastCol.minWidth && result < lastCol.minWidth) return;
 
-                    if (lastCol.maxWidth && result > lastCol.maxWidth) return;
+                    if (diff) {
+                        if (lastCol.maxWidth && result > lastCol.maxWidth) return;
+                    } else {
+                        if (lastCol.minWidth && result < lastCol.minWidth) return;
+                    }
+
+
 
                     for (const col of cols) {
                         if (col.colWidth) {
