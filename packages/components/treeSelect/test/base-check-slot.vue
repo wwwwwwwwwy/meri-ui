@@ -4,6 +4,7 @@
     :data="data"
     v-model="selected"
 		multiple
+		size="large"
 		ref="treeSelect"
   >
 		<template v-slot:panelHeader>
@@ -17,10 +18,10 @@
 			</div>
 		</template>
 		<template v-slot:nodePrefix="node">
-				<m-tag v-if="node.children.length===0" type="rejected" size="small" dot/>
+				<m-tag v-if="node.children && node.children.length===0" type="rejected" size="small" dot/>
 		</template>
 		<template v-slot:nodeSuffix="node">
-			<m-tag v-if="node.children.length===0" color="#AA7803">工程</m-tag>
+			<m-tag v-if="node.children && node.children.length===0" color="#AA7803">工程</m-tag>
 		</template>
 		<template v-slot:rowSuffix="node">
 			<m-icon type="IconBasicPlus"></m-icon>
