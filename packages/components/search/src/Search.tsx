@@ -51,6 +51,10 @@ const Search = defineComponent({
     const normalizeAttr = (attr: string | number) => {
       return `${attr}`.includes('px') ? `${attr}` : `${attr}px`
     }
+    if (props.defaultWidth) {
+      containerStyles.width = normalizeAttr(props.defaultWidth)
+    }
+    // width 替代 defaultWidth
     if (props.width) {
       containerStyles.width = normalizeAttr(props.width)
     }

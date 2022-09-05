@@ -25,8 +25,9 @@ sidebarDepth: 2
 | 名称 | 类型   | 可选值                                  | 默认值  | 说明     |
 | :--- | :----- | :-------------------------------------- | :------ | :------- |
 | defaultValue | string | 无 | 无  | 输入框默认值 |
+| defaultWidth | string/number | 无 | 无  | 搜索框默认宽度，最小值100px；设置defaultWidth后，无边框模式伸缩不受影响；设置width后 defaultWidth 失效 |
 | immediate | boolean | true/false |  false | 是否立即触发一次回调 |
-| width | string/number | 无 | 无  | 搜索框宽度，最小值96px |
+| width | string/number | 无 | 无  | 搜索框宽度，最小值100px；设置width后，无边框模式伸缩将失效 |
 | height | string/number | 无 | 无 | 搜索框高度,最小值20px |
 | placeholder | string | 无 | 搜索  | 提示语 |
 | border | boolean | true/false |  true | 是否有边框 |
