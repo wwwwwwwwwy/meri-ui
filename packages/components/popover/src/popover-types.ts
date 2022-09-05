@@ -82,7 +82,7 @@ export const popoverProps = {
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
 
 export interface UsePopoverEvent {
-	placement: Ref<Placement>
+	placement: string
 	handlePositionChange: (pos: Placement) => void
 	onMouseenter: () => void
 	onMouseleave: () => void

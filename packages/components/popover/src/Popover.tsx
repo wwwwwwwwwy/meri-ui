@@ -1,7 +1,15 @@
+/*
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-09-05 17:35:57
+ * @LastEditTime: 2022-09-05 19:33:29
+ * @LastEditors: Devin
+ * @Reference: 
+ */
 import { defineComponent, toRefs, ref, Teleport, Transition, watch, provide, withModifiers,h,Fragment } from 'vue';
 import { FlexibleOverlay } from '../../overlay';
 import { PopperTrigger } from './popper-trigger';
-import { popoverProps, PopoverProps } from './popover-types';
+import { Placement, popoverProps, PopoverProps } from './popover-types';
 import { POPPER_TRIGGER_TOKEN } from './popper-trigger/src/popper-trigger-types';
 import { usePopover, usePopoverEvent } from './use-popover';
 
@@ -22,7 +30,7 @@ export default defineComponent({
       origin
     );
 
-    const { overlayStyles, popoverClass } = usePopover(props, visible, placement, origin, popoverRef);
+    const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef);
     expose({ manuallyHide, popoverRef });
     // 将ortgin放到PopperTrigger组件进行赋值
     provide(POPPER_TRIGGER_TOKEN, origin);
@@ -41,12 +49,12 @@ export default defineComponent({
       <>
         <PopperTrigger>{slots.default?.()}</PopperTrigger>
         <Teleport to="body">
-          <Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement.value}` : ''}>
+          <Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}>
             <FlexibleOverlay
               v-model={visible.value}
               ref={popoverRef}
               origin={origin.value}
-              placement={placement.value}
+              placement={placement as any}
               offset={offset.value}
               class={popoverClass}
               is-arrow-center={false}
