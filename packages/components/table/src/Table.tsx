@@ -385,12 +385,12 @@ const Table = defineComponent({
             if (col.ellipsis) classList.push("text-overflow");
 
             // 单元格上的样式
-            const thClassList = GetScrollClass(col, ["meri-table-element-th",col.sorter ? 'operate':'']);
+            const thClassList = GetScrollClass(col, ["meri-table-element-th", col.sorter ? 'operate' : '']);
 
 
             return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
                 <div class="meri-table-header-cell" style={GetTextStyle(col)}>
-                    <span class={classList} v-ellipsis={{theme:'dark'}}>
+                    <span class={classList} v-ellipsis={{ theme: 'dark' }}>
                         {col.title}
                     </span>
                     {/* 标题描述 */}
@@ -506,6 +506,9 @@ const Table = defineComponent({
                         slots[col.dataIndex] ? slots[col.dataIndex]!(row) : <div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>{row[col.dataIndex]}</div>
                     }
                 </div>
+                {
+                    col.resizable && props.columnLine ? <TableHeaderColumnDrag column={col}></TableHeaderColumnDrag> : null
+                }
             </td>;
         }
 
