@@ -14,7 +14,7 @@ import Checkbox from '../../checkbox/src/Checkbox'
 import { State } from '../../checkbox/src/CheckboxProps'
 import { optionProps, optionSlots, optionEmits } from './OptionProps'
 import { templateRef } from '@vueuse/core'
-import Tips from '../../tips/src/Tips'
+import Tips from '../../popover/src/Popover'
 import { useIsShowTips } from './useIsShowTips'
 
 const Option = defineComponent({
