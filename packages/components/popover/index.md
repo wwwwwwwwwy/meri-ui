@@ -46,6 +46,26 @@ sidebarDepth: 2
 ### 事件
 
 <demo src="./test/methods.vue" langue="vue"  title="事件" desc="显示和隐藏的事件"></demo>
+
+### 自定义大小
+
+<demo src="./test/auto.vue" langue="vue" title="自定义大小">
+</demo>
+
+### 是否显示箭头
+
+<demo src="./test/showArrow.vue" langue="vue" title="是否显示箭头">
+</demo>
+
+### 文本溢出基础用法
+
+<demo src="./test/ellipsisdefault.vue" langue="vue" title="文本溢出基础用法">
+</demo>
+
+### 文本溢出不同主题
+
+<demo src="./test/ellipsistheme.vue" langue="vue" title="文本溢出不同主题">
+</demo>
 ## API
 
 ### Popover Props
@@ -63,6 +83,8 @@ sidebarDepth: 2
 | disabled          | string                    | -                                                            | -          | `Popover` 是否可用                                           |
 | popover-class     | string \| array \| object | -                                                            | -          | 为 `Popover` 添加自定义类名                                  |
 | display-directive | string  | show \| if                                                            | if          | 条件渲染使用的指令，if 会让内容被使用 v-if 渲染，show 会让内容被使用 v-show 渲染                                 |
+| show-arrow | boolean  | true \| false                                                            | true          | 是否显示箭头                                 |
+| width | string  | -                                                            |      -     | 自定义宽度                                 |
 
 ### Popover 插槽
 
