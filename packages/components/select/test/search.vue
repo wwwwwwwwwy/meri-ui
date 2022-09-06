@@ -64,6 +64,6 @@ const list = ref(testList)
 	}
 }
 .search {
-	padding: 4px 12px;
+	padding: 12px 12px 4px;
 }
 </style>
