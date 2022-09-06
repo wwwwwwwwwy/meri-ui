@@ -1,7 +1,7 @@
 ---
 index: 0
 text: 图标 icon
-componentIndex: 0
+componentIndex: 6
 sidebarDepth: 2
 ---
 
