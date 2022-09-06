@@ -392,7 +392,7 @@ const Cascader:any = defineComponent({
                 </div>)}
             </div>)
             const contentUI = (
-                <div>
+                <div style='font-size:0;'>
                     <div class='m-cascader__list-box'>
                         {
                             itemList.map((o: any, level: number) => {

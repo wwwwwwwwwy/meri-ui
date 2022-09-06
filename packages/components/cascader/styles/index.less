@@ -107,6 +107,7 @@
   &__list-box {
     display: inline-block;
     border-radius: 4px;
+    font-size: 14px;
     //box-shadow: 0 2px 10px rgba(31, 36, 41, 0.1);
 
     .m-cascader__list {
@@ -119,14 +120,14 @@
       overflow: auto;
 
       &:not(:first-child) {
-        box-shadow: inset 1px 0 0 #E4E6E7;
+        border-left: 1px solid #E4E6E7;
       }
 
       &_item {
         cursor: pointer;
         display: flex;
         height: 40px;
-        padding: 0 12px;
+        padding: 0 8px 0 12px;
         align-items: center;
         width: 100%;
 
@@ -136,7 +137,7 @@
 
         &.active {
           background: var(--blue-100);
-          color: #0091FF;
+          color: var(--blue-600);
         }
 
         &-text {
