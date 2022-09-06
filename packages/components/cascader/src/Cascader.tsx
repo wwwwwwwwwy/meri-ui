@@ -16,7 +16,7 @@ import "meri-icon/lib/style.css";
 import MCheckbox from "../../checkbox";
 import MPopover from "../../popover";
 
-const Cascader:any = defineComponent({
+const Cascader: any = defineComponent({
     name: "Cascader",
     props: CascaderProps,
     emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur'],
@@ -129,9 +129,9 @@ const Cascader:any = defineComponent({
             if (Array.isArray(itemList)) {
                 let fullpath: any = [];
                 helpGetFullPath(item, fullpath);
+                itemList.splice(level + 1);
                 // 1. 展开子节点
                 if (Array.isArray(item.children) && item.children.length) {
-                    itemList.splice(level + 1)
                     itemList.push(item.children)
                     // 事件 - 展开子节点
                     emit('expandChange', item, event);
@@ -336,7 +336,8 @@ const Cascader:any = defineComponent({
                     onMouseenter={handleInputMuouseenter}
                     onMouseleave={handleInputMouseleave}
                 >
-                    {!multipleSelected.value.length && (<span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
+                    {!multipleSelected.value.length && (
+                        <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
                     <input
                         type="text"
                         placeholder={placeholderText.value}
