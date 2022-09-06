@@ -9,6 +9,7 @@ import { h, computed, defineComponent, PropType } from "vue";
 import avatarDefault from "../../../static/img/avatar_humen_default.png";
 import MIcon from "../../icon";
 import { isNumber } from "lodash";
+import color from "../../utils/color";
 const avatarProps = {
   type: {
     type: String as PropType<"image" | "logo" | "text">,

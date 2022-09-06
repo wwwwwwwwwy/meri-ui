@@ -1,6 +1,6 @@
 ---
 index: 0
-text: MessageBox 消息弹出框
+text: 消息弹出框 MessageBox
 sidebarDepth: 2
 componentIndex: 2
 ---

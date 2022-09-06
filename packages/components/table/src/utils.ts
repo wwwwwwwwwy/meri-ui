@@ -138,7 +138,7 @@ export const GetStyleOfColWidth = (width = 48, minWidth?: number, maxWidth?: num
  * 根据传入的配置返回文字的样式
  * @param rect 矩形配置信息
  */
-export const GetStyleOfCol = (rect: Column) => {
+export const GetStyleOfCol = (rect: Column,last=false) => {
 
     // 获取矩形配置
     const { colWidth, minWidth, maxWidth } = rect;
@@ -148,6 +148,10 @@ export const GetStyleOfCol = (rect: Column) => {
         minWidth: minWidth ? `${minWidth}px` : void 0,
         maxWidth: maxWidth ? `${maxWidth}px` : void 0,
     };
+
+    if(last){
+        style.width = "auto";
+    }
 
     return style;
 }

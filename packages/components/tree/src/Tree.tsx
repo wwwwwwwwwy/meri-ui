@@ -319,7 +319,7 @@ const Tree = defineComponent({
 
         //pre处理
         const pre = (str:string)=>{
-            return `m-tree-node__${str} ${str}`
+            return `m-tree-node__${str}`
         };
 
         //节点class名处理

@@ -7,7 +7,7 @@ import { tagProps, tagEmits, tagSlots } from './TagProps'
 import { IconMeriComponentClose } from 'meri-icon'
 import { useIsShowTips } from '../../select/src/useIsShowTips'
 import 'meri-icon/lib/style.css'
-import Tips from '../../tips/src/Tips'
+import Tips from '../../popover/src/Popover'
 
 const Tag = defineComponent({
 	components: {},

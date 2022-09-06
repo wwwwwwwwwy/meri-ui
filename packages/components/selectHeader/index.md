@@ -1,7 +1,7 @@
 ---
 index: 0
 text: 选择器输入框 SelectHeader
-componentIndex: 4
+componentIndex: 6
 sidebarDepth: 2
 ---
 
