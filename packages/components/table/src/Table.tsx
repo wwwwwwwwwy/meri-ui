@@ -86,9 +86,15 @@ const Table = defineComponent({
         // 监听传入的表头信息进行格式划分
         watch(
             [columns, tableSize.width, colunmMinWidth, checkbox],
-            ([columns, tableWidth, colunmMinWidth, checkbox]) => {
+            ([columns, tableWidth, colunmMinWidth, checkbox],[newcolumns, newtableWidth, newcolunmMinWidth, newcheckbox]) => {
 
                 if (!tableWidth) return;
+
+                console.log(`tableWidth:${tableWidth===newtableWidth}`)
+                console.log(tableWidth,newtableWidth);
+                console.log(`colunmMinWidth:${colunmMinWidth===newcolunmMinWidth}`)
+                console.log(`checkbox:${checkbox===newcheckbox}`)
+
                 let result = getGroupColumns(
                     columns,
                     dataColumnMap
@@ -147,6 +153,8 @@ const Table = defineComponent({
 
         // 重新计算表头
         const reInitTableHeaderColumns = () => {
+
+            console.log("watch2")
 
             // 单行表格改变表头列排序的时候需要统一
             if (levelGroupColumns.value.length === 1) {

@@ -1,4 +1,4 @@
-import type {App, Plugin} from "vue"; // 只导入类型 而不是导入值
+import type {App, Component, Plugin} from "vue"; // 只导入类型 而不是导入值
 import {NOOP} from '@vue/shared'
 import directive from "../loading/src/directive";
 
@@ -7,7 +7,7 @@ export type SFCWithInstall<T> = T & Plugin;
 
 export const withInstall = <T, E extends Record<string, any>>(comp: T, extra?: E) => {
     (comp as SFCWithInstall<T>).install = function (app: App, prefix: string = 'M') {
-        app.component(`${prefix.toUpperCase()}${(comp as any).name}`, comp);
+        app.component(`${prefix.toUpperCase()}${(comp as any).name}`, comp as Component);
         //指令注册
         if ((comp as any).directive) {
             app.directive(`${(comp as any).name.toLowerCase()}`, (comp as any).directive);
