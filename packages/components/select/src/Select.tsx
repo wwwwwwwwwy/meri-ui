@@ -57,7 +57,6 @@ const Select = defineComponent({
 				selfOpenDelay.value = selfOpen.value
 				// refTrigger.value.focus()
 				emit('focus')
-				nextTick(updateIsScroll)
 				setTimeout(() => {
 					scrollToChecked()
 				}, 0)
@@ -121,10 +120,6 @@ const Select = defineComponent({
 				newEl.html = el.name.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
 				return newEl
 			})
-		})
-
-		watch(getSearchOptions, () => {
-			nextTick(updateIsScroll)
 		})
 
 		// 展示空
@@ -196,7 +191,7 @@ const Select = defineComponent({
 
 		const getVirtualProp = computed(() => {
 			if (getIsEmpty.value) return { height: '0px' }
-			return { height: `${props.maxScrollHeight || 308}px` }
+			return { height: `${props.maxScrollHeight || 308}px`, padding: '6px' }
 		})
 
 		const updateModelValue = () => {
@@ -296,7 +291,7 @@ const Select = defineComponent({
 		)
 
 		const { windowStyle } = usePopupStyle(target, {
-			topOffset: 10,
+			topOffset: 8,
 			align: props.placement,
 			level: 'Left'
 		})
@@ -308,18 +303,6 @@ const Select = defineComponent({
 		})
 
 		// const refVirtual = templateRef<HTMLElement>(containerProps.ref.value, null)
-
-		const isScroll = ref(false)
-
-		const updateIsScroll = () => {
-			const el = props.virtual ? containerProps.ref.value : refPopupContent.value
-			if (el) {
-				const { scrollHeight, clientHeight } = el
-				isScroll.value = scrollHeight > clientHeight
-			} else {
-				isScroll.value = false
-			}
-		}
 
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
@@ -444,7 +427,7 @@ const Select = defineComponent({
 
 			// footer
 			const footer = props.hasConfirm ? (
-				<section v-show={!getIsEmpty.value} is-scroll={isScroll.value} class="m-select-menu-footer">
+				<section v-show={!getIsEmpty.value} class="m-select-menu-footer">
 					<Button type={ButtonType.default} size={Size.small} onClick={handleCancel}>
 						取消
 					</Button>
