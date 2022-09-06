@@ -6,9 +6,9 @@
  * @Description: 横幅组件
  */
 import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, ref, reactive, computed, toRef, } from 'vue';
+import { defineComponent, h, ref, reactive,onMounted,nextTick, computed, toRef, } from 'vue';
 import axios from 'axios';
-import { IconMeriComponentCancel, IconMeriActionScan, IconMeriActionAdd, IconMeriActionMinus } from 'meri-icon'
+import { IconMeriComponentCancel, IconMeriActionAdd, IconMeriActionMinus } from 'meri-icon'
 import "meri-icon/lib/style.css"
 // import { BannerType } from "./ImageUploadProps"
 import imageUploadProps from "./ImageUploadProps"
@@ -16,6 +16,8 @@ import AddIcon from "./icon/addIcon";
 import ImgError from './icon/imgError';
 import CloseIcon from './icon/closeIcon';
 import BtnIcon from './icon/btnIcon';
+import RepeatIcon from './icon/repeatIcon';
+// import orginIcon  from './icon/dist/orginIcon';
 import { cloneDeep } from 'lodash'
 const iconRenderMap = {
     add: () => <AddIcon />,
@@ -41,6 +43,22 @@ const ImageUpload = defineComponent({
         const valueinput = ref(null)
         const itemSelect: any = reactive({ scale: 1, src: '', index: null });
         const imageUploadProp: any = reactive({})
+        onMounted(() => {
+            nextTick(() => {
+             
+              
+                    document.addEventListener('keydown', (e)=> {
+                        //此处填写你的业务逻辑即可
+                        if(e.code=='Escape'){
+                            document.body.style.overflow='auto'
+                            modalStatus.value = true
+                        }
+                    });
+                
+               
+            })
+
+        })
         return () => {
             // 上传图片
             const uploadImgApi = (file: any) => {
@@ -140,11 +158,13 @@ const ImageUpload = defineComponent({
             }
             // 关闭图片框
             const closeModal = () => {
+                document.body.style.overflow='auto'
                 modalStatus.value = true
             }
             // 打开图片框
             const openModal = (e: Event, item: imgItem) => {
                 modalStatus.value = false
+                document.body.style.overflow='hidden'
                 if (item.status == 'sucess') {
                     itemSelect.src = item.src
                     itemSelect.scale = item.scale
@@ -199,8 +219,9 @@ const ImageUpload = defineComponent({
             }
             // 打开图片框
             // // banner 整体样式
+            console.log(props.disabled,'toolbool')
             const classNames = ['m-imageUpload', 'm-imageUpload-hover'];
-            const contentNames = ['m-imageUpload-content', disableUpload.value ? 'm-imageUpload-hover' : null]
+            const contentNames = ['m-imageUpload-content', disableUpload.value&&!props.disabled ? 'm-imageUpload-hover' : null,props.disabled&&'m-img-disable']
             // 拖拽
             const mouseDown=(e:any)=>{
                 const  ev = e || event;
@@ -241,7 +262,7 @@ const ImageUpload = defineComponent({
                 if (item.status === 'sucess') {
                     return <aside class={['m-img-sucess', 'm-common-box']} onClick={(event) => openModal(event, item)}>
                         <div class='m-close-icon' onClick={(event) => onClick(event, item)}><IconMeriComponentCancel size={18} color='#69788e' hoverColor='#246FE5' /></div>
-                        <img src={item.src} alt="" />
+                        <img src={item.src} alt="" class='m-list-image'/>
                     </aside>
                 }
                 if (item.status === 'process') {
@@ -262,11 +283,11 @@ const ImageUpload = defineComponent({
 
             return (
                 <div class={classNames}>
-                    <div class={contentNames}>
+                    {imgList.length==limit?null:<div class={contentNames}>
                         <div>{iconRenderMap.add()}</div>
-                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class="m-imageUpload-input" onChange={uploadChange} />
+                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class={["m-imageUpload-input",props.disabled&&'m-img-disable']} onChange={uploadChange} disabled={props.disabled}/>
                         <span class="m-label">添加图片</span> <span class="m-number">{imgList.length}/{limit}</span>
-                    </div>
+                    </div>}
                     {imgList.length ? imgList.map(item => <div class='m-img-list'>
                         {stateDom(item)}
                     </div>) : null}
@@ -289,7 +310,10 @@ const ImageUpload = defineComponent({
                             <BtnIcon />
                         </div>
                         <footer class='m-footer-oprate-box'>
-                            <IconMeriActionScan size={12} onClick={() => scaleChange('orgin')} />
+                            <span onClick={() => scaleChange('orgin')}>
+                            <RepeatIcon  />
+                            </span>
+                          
                             <span class='m-spline-mark'></span>
                             <IconMeriActionMinus size={12} onClick={() => scaleChange('reduce')} />
                             <span class='m-spline-mark'></span>

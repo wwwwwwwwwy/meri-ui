@@ -37,7 +37,8 @@ sidebarDepth: 2
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
 | type     | String  | info / error / warn                       | info  | 类型控制 |
 | closeable     | Boolean  | true/false | false | 是否关闭按钮                                                   |
-| message | String | | ''   | 横幅内容                                                   |
+| message | String | | ''   | 横幅内容       
+| width | Number | | 232  | 宽度                                              |
 
 
 ### 事件
