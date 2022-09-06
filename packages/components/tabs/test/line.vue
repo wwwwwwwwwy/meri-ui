@@ -40,7 +40,7 @@ export default defineComponent({
         tip: 4,
         renderSlot: {
           component: h(MLogo, {count: 10}),
-          style: "margin: 0 0px 4px 8px"
+          style: "margin: -2px 0px 4px 8px"
         },
       },
       {
