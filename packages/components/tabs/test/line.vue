@@ -3,7 +3,7 @@
   <div style="width: 100%"/>
   <m-tabs :data="items" v-model="on"></m-tabs>
   <div style="width: 100%"/>
-  <m-tabs :data="items" :item-width="150" v-model="on" size="large"/>
+  <m-tabs :data="items" :item-width="158" v-model="on" size="large"/>
 </template>
 
 <script lang="ts">
@@ -40,9 +40,8 @@ export default defineComponent({
         tip: 4,
         renderSlot: {
           component: h(MLogo, {count: 10}),
-          style: "margin: 0 0px 4px 8px"
+          style: "margin: -2px 0px 4px 8px"
         },
-
       },
       {
         id: "5",
