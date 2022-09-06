@@ -15,7 +15,7 @@
 			max-height: 308px;
 			overflow-y: auto;
 			overscroll-behavior-y: contain;
-			padding: 4px 0;
+			padding: 6px;
 			&[isEmpty='true'] {
 				display: none;
 			}
@@ -26,11 +26,13 @@
 			justify-content: flex-end;
 			height: 44px;
 			padding: 0 16px;
-			&[is-scroll='true'] {
-				box-shadow: var(--shadow-5);
-			}
+			box-shadow: var(--shadow-5);
 			> .m-button {
-				margin-right: 12px;
+				width: 56px;
+				height: 28px;
+				&:first-child {
+					margin-right: 12px;
+				}
 			}
 		}
 		&-empty {
@@ -71,6 +73,7 @@
 			font-size: var(--font-m);
 			font-weight: 400;
 			color: var(--title-color);
+			border-radius: 4px;
 			&-name {
 				width: 100%;
 				overflow: hidden;
@@ -86,7 +89,7 @@
 				color: var(--primary-color);
 			}
 			&[disabled='true'] {
-				background: var(--gray-200);
+				// background: var(--gray-200);
 				color: var(--disable-title);
 				cursor: not-allowed;
 			}

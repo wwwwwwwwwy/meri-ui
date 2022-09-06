@@ -368,8 +368,8 @@ const Table = defineComponent({
                 style.left = 0;
             }
 
-            return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
-                <CheckBox onChange={headerCheckChange} modelValue={headerCheckState.value}></CheckBox>
+            return props.checkbox ? (<th onClick={()=>headerCheckChange()} style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
+                <CheckBox modelValue={headerCheckState.value}></CheckBox>
             </th>) : null
         }
 
