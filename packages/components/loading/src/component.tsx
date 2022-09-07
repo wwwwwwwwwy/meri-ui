@@ -14,7 +14,6 @@ import {
     inject,
     Transition,
     watch,
-    vShow
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import illustration from '../../illustration'
