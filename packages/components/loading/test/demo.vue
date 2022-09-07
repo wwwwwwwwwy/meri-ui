@@ -36,9 +36,8 @@ export default defineComponent({
 
     const t3 = loading.service({
       target: ".t3",
-      duration: 2,
+      duration: 10,
       fullscreen: false,
-      lottieName:"ball",
       loadButton: () => {
         t3.reload();
       }

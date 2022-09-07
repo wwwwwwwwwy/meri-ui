@@ -5,18 +5,21 @@
  * @fileName: lottie
  */
 import {defineComponent, h} from 'vue'
-import {Vue3Lottie} from "vue3-lottie"
+import {Vue3Lottie} from 'vue3-lottie'
 import "vue3-lottie/dist/style.css"
 
 export default defineComponent({
     name: 'Lottie',
+    components: {
+        Vue3Lottie,
+    },
     props: {
         animationData: {
             default: {}
         }
     },
     render() {
-        console.log(1111,this.$props.animationData,this.$el);
+        console.log(1111, this.$props.animationData, this.$el);
         return (
             <Vue3Lottie
                 class="m-loading-animation--lottie"
