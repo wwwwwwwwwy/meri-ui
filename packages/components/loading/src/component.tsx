@@ -15,8 +15,6 @@ import {
     Transition,
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
-import plane from "../../../static/image/plane.gif";
-import ball from "../../../static/image/ball.gif";
 import illustration from '../../illustration'
 import button from "../../button";
 import {isElement, random} from "lodash";
@@ -145,8 +143,8 @@ export default defineComponent({
 
         // 超时
         function useTimeoutTimer() {
+            clearTimeout(timeoutTimer); // 清除定时器
             timeoutTimer = setTimeout(() => {
-                clearTimeout(timeoutTimer); // 清除定时器
                 state.value = 1; // 设置状态
                 if (props.progressBar) progress.value = 0; // 设置进度
             }, 1000 * props.duration);
