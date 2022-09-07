@@ -13,6 +13,7 @@ import {
     nextTick,
     inject,
     Transition,
+    watch
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import illustration from '../../illustration'
@@ -229,6 +230,10 @@ export default defineComponent({
         }
 
 
+        watch(state, (ste) => {
+            console.log('ste', ste);
+        });
+
         void nextTick(() => {
             load();
             if (props.callMethod === "service") destroyComponent();
@@ -240,40 +245,31 @@ export default defineComponent({
             destroy,
         })
 
-        function getLottie() {
-            let x = (<lottie animationData={animationDataMap[props.lottieName]}/>)
-            console.log(x);
-            return x;
-        }
-
-
         return () => {
             const loadNode = (
-                <div class="m-loading-animation">
-                    {/*<Vue3Lottie*/}
-                    {/*    class="m-loading-animation--lottie"*/}
-                    {/*    animationData={animationDataMap[props.lottieName]}*/}
-                    {/*    height="220px"*/}
-                    {/*    width="220px"/>*/}
-                    <lottie animationData={animationDataMap[props.lottieName]}/>
+                <div class="m-loading-load">
+                    <div class="m-loading-animation">
+                        <lottie animationData={animationDataMap[props.lottieName]}/>
+                    </div>
                 </div>
             );
 
-
             const failNode = (
-                <m-illustration
-                    v-slots={{
-                        footer: () =>
-                            <m-button
-                                size="small"
-                                onClick={props.loadButton}
-                                type="primary">重新加载
-                            </m-button>
-                    }}
-                    type="pageLoadFailure"
-                    size="small"
-                    title={props.failText}>
-                </m-illustration>
+                <div class="m-loading-fail">
+                    <m-illustration
+                        v-slots={{
+                            footer: () =>
+                                <m-button
+                                    size="small"
+                                    onClick={props.loadButton}
+                                    type="primary">重新加载
+                                </m-button>
+                        }}
+                        type="pageLoadFailure"
+                        size="small"
+                        title={props.failText}>
+                    </m-illustration>
+                </div>
             );
 
             return (
