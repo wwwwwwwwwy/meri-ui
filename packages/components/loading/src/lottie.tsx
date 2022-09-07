@@ -21,6 +21,7 @@ export default defineComponent({
             <Vue3Lottie
                 class="m-loading-animation--lottie"
                 animationData={this.$props.animationData}
+                loop={true}
                 height="220px"
                 width="220px"/>
         );
