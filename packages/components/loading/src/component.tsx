@@ -21,11 +21,12 @@ import {isElement, random} from "lodash";
 import {Vue3Lottie} from "vue3-lottie"
 import "vue3-lottie/dist/style.css"
 // @ts-ignore
-import planeJson from "../../../static/json/plane.json"
+import planeJson from "@/static/json/plane.json"
 // @ts-ignore
-import ballJson from "../../../static/json/ball.json"
+import ballJson from "@/static/json/ball.json"
 // @ts-ignore
-import circleJson from "../../../static/json/circle.json"
+import circleJson from "@/static/json/circle.json"
+
 
 const animationDataMap = {
     plane: planeJson,
@@ -194,7 +195,6 @@ export default defineComponent({
 
             state.value = 0; // 设置状态
             useTimeoutTimer();
-            console.log(animationDataMap[props.lottieName]);
         }
 
         //关闭
@@ -252,6 +252,7 @@ export default defineComponent({
                         width="220px"/>
                 </div>
             );
+
 
             const failNode = (
                 <m-illustration
