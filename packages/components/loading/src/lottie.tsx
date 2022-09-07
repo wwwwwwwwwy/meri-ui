@@ -16,7 +16,7 @@ export default defineComponent({
         }
     },
     render() {
-        console.log(1111,this.$props.animationData);
+        console.log(1111,this.$props.animationData,this.$el);
         return (
             <Vue3Lottie
                 class="m-loading-animation--lottie"
