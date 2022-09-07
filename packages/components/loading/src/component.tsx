@@ -246,32 +246,6 @@ export default defineComponent({
         })
 
         return () => {
-            const loadNode = (
-                <div class="m-loading-load">
-                    <div class="m-loading-animation">
-                        <lottie animationData={animationDataMap[props.lottieName]}/>
-                    </div>
-                </div>
-            );
-
-            const failNode = (
-                <div class="m-loading-fail">
-                    <m-illustration
-                        v-slots={{
-                            footer: () =>
-                                <m-button
-                                    size="small"
-                                    onClick={props.loadButton}
-                                    type="primary">重新加载
-                                </m-button>
-                        }}
-                        type="pageLoadFailure"
-                        size="small"
-                        title={props.failText}>
-                    </m-illustration>
-                </div>
-            );
-
             return (
                 visible.value ?
                     <Transition name="m-loading-fade">
@@ -286,16 +260,15 @@ export default defineComponent({
                                 }
                             >
                                 <div class="m-loading-spinner">
-                                    {/*{*/}
-                                    {/*    state.value === 0 ? loadNode : failNode*/}
-                                    {/*}*/}
 
+                                    {/*加载中状态*/}
                                     <div v-Show={state.value === 0} class="m-loading-load">
                                         <div class="m-loading-animation">
                                             <lottie animationData={animationDataMap[props.lottieName]}/>
                                         </div>
                                     </div>
 
+                                    {/*加载失败状态*/}
                                     <div v-Show={state.value === 1} class="m-loading-fail">
                                         <m-illustration
                                             v-slots={{

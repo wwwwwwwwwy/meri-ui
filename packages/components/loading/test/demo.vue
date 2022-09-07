@@ -36,7 +36,7 @@ export default defineComponent({
 
     const t3 = loading.service({
       target: ".t3",
-      duration: 10,
+      duration: 2,
       fullscreen: false,
       loadButton: () => {
         t3.reload();
