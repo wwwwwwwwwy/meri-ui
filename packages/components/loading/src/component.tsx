@@ -143,8 +143,8 @@ export default defineComponent({
 
         // 超时
         function useTimeoutTimer() {
-            clearTimeout(timeoutTimer); // 清除定时器
             timeoutTimer = setTimeout(() => {
+                clearTimeout(timeoutTimer); // 清除定时器
                 state.value = 1; // 设置状态
                 if (props.progressBar) progress.value = 0; // 设置进度
             }, 1000 * props.duration);
@@ -192,8 +192,9 @@ export default defineComponent({
                 useProgressBarTimer();
             }
 
-            useTimeoutTimer();
             state.value = 0; // 设置状态
+            useTimeoutTimer();
+            console.log(animationDataMap[props.lottieName]);
         }
 
         //关闭
