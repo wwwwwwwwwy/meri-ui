@@ -7,7 +7,8 @@ import type { ItemType } from '../../select/src/token'
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
-import Tips from '../../tips/src/Tips'
+import Tips from '../../popover/src/Popover'
+
 import { useIsShowTips } from '../../select/src/useIsShowTips'
 
 const SelectHeader = defineComponent({

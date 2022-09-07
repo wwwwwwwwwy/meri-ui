@@ -1,6 +1,6 @@
 ---
 index: 0
-text: Message 全局消息
+text: 全局消息 Message
 sidebarDepth: 2
 componentIndex: 2
 ---
