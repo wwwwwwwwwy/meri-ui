@@ -18,8 +18,7 @@ import {useZIndex} from "../../utils/z-index";
 import illustration from '../../illustration'
 import button from "../../button";
 import {isElement, random} from "lodash";
-import {Vue3Lottie} from "vue3-lottie"
-import "vue3-lottie/dist/style.css"
+import lottie from './lottie'
 // @ts-ignore
 import planeJson from "@/static/json/plane.json"
 // @ts-ignore
@@ -96,7 +95,7 @@ export default defineComponent({
     components: {
         MIllustration: illustration,
         MButton: button,
-        Vue3Lottie
+        lottie
     },
     setup(props, ctx) {
         const state = ref(0); // 0 加载  1 加载失败
@@ -245,11 +244,14 @@ export default defineComponent({
         return () => {
             const loadNode = (
                 <div class="m-loading-animation">
-                    <Vue3Lottie
-                        class="m-loading-animation--lottie"
+                    {/*<Vue3Lottie*/}
+                    {/*    class="m-loading-animation--lottie"*/}
+                    {/*    animationData={animationDataMap[props.lottieName]}*/}
+                    {/*    height="220px"*/}
+                    {/*    width="220px"/>*/}
+                    <lottie
                         animationData={animationDataMap[props.lottieName]}
-                        height="220px"
-                        width="220px"/>
+                    />
                 </div>
             );
 
