@@ -240,6 +240,12 @@ export default defineComponent({
             destroy,
         })
 
+        function getLottie() {
+            let x = (<lottie animationData={animationDataMap[props.lottieName]}/>)
+            console.log(x);
+            return x;
+        }
+
 
         return () => {
             const loadNode = (
@@ -249,9 +255,7 @@ export default defineComponent({
                     {/*    animationData={animationDataMap[props.lottieName]}*/}
                     {/*    height="220px"*/}
                     {/*    width="220px"/>*/}
-                    <lottie
-                        animationData={animationDataMap[props.lottieName]}
-                    />
+                    <lottie animationData={animationDataMap[props.lottieName]}/>
                 </div>
             );
 

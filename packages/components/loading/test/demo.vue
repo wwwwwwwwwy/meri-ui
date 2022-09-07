@@ -38,6 +38,7 @@ export default defineComponent({
       target: ".t3",
       duration: 2,
       fullscreen: false,
+      lottieName:"ball",
       loadButton: () => {
         t3.reload();
       }
