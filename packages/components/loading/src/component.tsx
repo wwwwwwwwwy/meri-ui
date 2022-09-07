@@ -13,7 +13,8 @@ import {
     nextTick,
     inject,
     Transition,
-    watch
+    watch,
+    vShow
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import illustration from '../../illustration'
@@ -286,11 +287,33 @@ export default defineComponent({
                                 }
                             >
                                 <div class="m-loading-spinner">
-                                    {
-                                        state.value === 0 ? loadNode : failNode
-                                    }
-                                    {/* 如果有进度条*/}
-                                    {
+                                    {/*{*/}
+                                    {/*    state.value === 0 ? loadNode : failNode*/}
+                                    {/*}*/}
+
+                                    <div v-Show={state.value === 0} class="m-loading-load">
+                                        <div class="m-loading-animation">
+                                            <lottie animationData={animationDataMap[props.lottieName]}/>
+                                        </div>
+                                    </div>
+
+                                    <div v-Show={state.value === 1} class="m-loading-fail">
+                                        <m-illustration
+                                            v-slots={{
+                                                footer: () =>
+                                                    <m-button
+                                                        size="small"
+                                                        onClick={props.loadButton}
+                                                        type="primary">重新加载
+                                                    </m-button>
+                                            }}
+                                            type="pageLoadFailure"
+                                            size="small"
+                                            title={props.failText}>
+                                        </m-illustration>
+                                    </div>
+
+                                    {/* 如果有进度条*/
                                         state.value === 0 && props.progressBar ?
                                             <div class="m-loading-bar"></div> : null
                                     }
