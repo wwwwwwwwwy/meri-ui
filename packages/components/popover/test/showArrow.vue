@@ -1,24 +1,32 @@
+<!--
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-09-06 18:17:55
+ * @LastEditTime: 2022-09-08 17:03:12
+ * @LastEditors: Devin
+ * @Reference: 
+-->
 <template>
 	<m-popover :show-arrow="false" class="m-popover__tips">
 		<template #content>
 			<div class="tip-pop">
-				<div class="title">空调</div>
-				<div class="main">
-					<div class="left">
-						<div class="left-item">
-							<div class="left-item-text">已发布策略</div>
-							<div class="left-item-number">54</div>
+				<div class="popover-title">空调</div>
+				<div class="popover-main">
+					<div class="popover-left">
+						<div class="popover-left-item">
+							<div class="popover-left-item-text">已发布策略</div>
+							<div class="popover-left-item-number">54</div>
 						</div>
 						<div>
-							<div class="left-item-text">已发布策略</div>
-							<div class="left-item-number">54</div>
+							<div class="popover-left-item-text">已发布策略</div>
+							<div class="popover-left-item-number">54</div>
 						</div>
 					</div>
-					<div class="right">
-						<div class="right-item">品质优先&nbsp;36</div>
-						<div class="right-item">品质优先&nbsp;36</div>
-						<div class="right-item">品质优先&nbsp;36</div>
-						<div class="right-item">品质优先&nbsp;36</div>
+					<div class="popover-right">
+						<div class="popover-right-item">品质优先&nbsp;36</div>
+						<div class="popover-right-item">品质优先&nbsp;36</div>
+						<div class="popover-right-item">品质优先&nbsp;36</div>
+						<div class="popover-right-item">品质优先&nbsp;36</div>
 					</div>
 				</div>
 			</div>
@@ -36,23 +44,23 @@
 	<m-popover theme="darkTransparent" :show-arrow="false" placement="right-start" class="m-popover__tips" trigger="click">
 		<template #content>
 			<div class="tip-pop">
-				<div class="title">空调</div>
-				<div class="main">
-					<div class="left">
-						<div class="left-item">
-							<div class="left-item-text">已发布策略</div>
-							<div class="left-item-number">54</div>
+				<div class="popover-title">空调</div>
+				<div class="popover-main">
+					<div class="popover-left">
+						<div class="popover-left-item">
+							<div class="popover-left-item-text">已发布策略</div>
+							<div class="popover-left-item-number">54</div>
 						</div>
 						<div>
-							<div class="left-item-text">已发布策略</div>
-							<div class="left-item-number">54</div>
+							<div class="popover-left-item-text">已发布策略</div>
+							<div class="popover-left-item-number">54</div>
 						</div>
 					</div>
-					<div class="right">
-						<div class="right-item">品质优先&nbsp;36</div>
-						<div class="right-item">品质优先&nbsp;36</div>
-						<div class="right-item">品质优先&nbsp;36</div>
-						<div class="right-item">品质优先&nbsp;36</div>
+					<div class="popover-right">
+						<div class="popover-right-item">品质优先&nbsp;36</div>
+						<div class="popover-right-item">品质优先&nbsp;36</div>
+						<div class="popover-right-item">品质优先&nbsp;36</div>
+						<div class="popover-right-item">品质优先&nbsp;36</div>
 					</div>
 				</div>
 			</div>
@@ -72,12 +80,12 @@ export default defineComponent({
 </script>
 <style lang="less" scoped>
 .tip-pop {
-	.title {
+	.popover-title {
 		font-weight: 700;
 	}
-	.main {
+	.popover-main {
 		display: flex;
-		.left {
+		.popover-left {
 			margin-right: 20px;
 		}
 	}
