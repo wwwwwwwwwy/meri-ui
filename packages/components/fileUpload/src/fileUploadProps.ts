@@ -1,73 +1,109 @@
 import { PropType } from "vue";
+import { Size } from "../../utils/types";
 
 
+// 文件的排列方式
+export type DisplayType = "row" | "column";
 
+// 文件上传的方式
+export type UploadType = "drop" | "button";
+
+// 当前已经上传的文件集合
+export type FileType = {
+    // 文件服务器对应得Key
+    key: string,
+    // 文件的完成路径
+    src: string,
+    // 文件名称
+    name: string,
+    // 文件的体积
+    size: string,
+    // 文件的后缀
+    suffix: string,
+}
 
 const fileUploadProps = {
-
     // 上传数量限制
     limit: {
-        type: Number as PropType<Number>,
+        type: Number as PropType<number>,
         default: 1
     },
     // 是否支持多选
     multiple: {
-        type: Boolean as PropType<Boolean>,
+        type: Boolean as PropType<boolean>,
         default: false
     },
+    // 上传的Host
     host: {
-        type: String as PropType<String>,
+        type: String as PropType<string>,
         default: false
     },
+    // 支持上传的文件格式
     accepts: {
-        type: String as PropType<String>,
+        type: String as PropType<string>,
         default: `3gpp,ac3,asf,au,mp2,mp3,aac,adpcm,amr,dsd,mp1,pcm,wma,wax,mp4,mpeg,mpg,avi,flv,m3u8,asf,wmv,mkv,mov,ts,webm,3gp,css,csv,doc,dot,dtd,pdf,pot,pps,ppt,rtf,txt,
         wps,xlc,xlm,xls,xlsm,xlsx,docx,pptx,odt,xlsb,one,onetoc2,ppsm,ppsx,pptm,docm,dotm,dotx,ods,gif,jp2,jpe,jpeg,jpg,png,svf,tif,tiff,bmp,ai,psd,eps,zip,rar,dwg,dxf,dwt,dws,step,stp,part`
     },
+    // 长传的地址
     action: {
-        type: String as PropType<String>,
+        type: String as PropType<string>,
         default: false
     },
+    // 按钮的尺寸
+    size: {
+        type: String as PropType<Size>,
+        default: Size.medium
+    },
+    // 文件上传的类型
     type: {
-        type: String as PropType<String>,
-        default: 'base'
+        type: String as PropType<UploadType>,
+        default: Size.medium
     },
-    disabled:{
-        type: Boolean as PropType<Boolean>,
+    // 当前组件是否禁用
+    disabled: {
+        type: Boolean as PropType<boolean>,
         default: false
     },
-    keys:{
-        type: String as PropType<String>,
-        default: 'deeeed'
-    },
-    width:{
+    // 文件卡片宽度
+    width: {
         type: Number as PropType<number>,
         default: 360
     },
-    height:{
-        type: Number as PropType<Number>,
+    // 文件卡片高度
+    height: {
+        type: Number as PropType<number>,
         default: 48
     },
-    display:{
-        type: String as PropType<String>,
+    // 卡片排列
+    display: {
+        type: String as PropType<DisplayType>,
         default: 'row'
     },
-    dropTitle:{
-        type: String as PropType<String>,
-        default: '点击或将文件拖拽到此处上传' 
+    // 拖拽区域文字标题
+    dropTitle: {
+        type: String as PropType<string>,
+        default: '点击或将文件拖拽到此处上传'
     },
-    dropContent:{
-        type: String as PropType<String>,
-        default: '' 
+    // 拖拽区域内容文字
+    dropContent: {
+        type: String as PropType<string>,
+        default: ''
     },
-    dropWidth:{
+    // 拖拽区域宽度
+    dropWidth: {
         type: Number as PropType<number>,
         default: 400
     },
-    dropHeight:{
-        type: Number as PropType<Number>,
+    // 拖拽区域高度
+    dropHeight: {
+        type: Number as PropType<number>,
         default: 96
     },
+    // 已经长传的文件集合
+    files: {
+        type: Array as PropType<FileType[]>,
+        default: []
+    }
 } as const;
 
 export default fileUploadProps;

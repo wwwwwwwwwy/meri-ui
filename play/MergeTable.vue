@@ -6,8 +6,7 @@
 -->
 <template>
 	<div class="container">
-		123
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"> </m-table>
+		<m-file-upload :multiple="true" :limit="9"> </m-file-upload>
 	</div>
 </template>
 
