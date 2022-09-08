@@ -98,7 +98,7 @@
         </div>
       </template>
       <template #footer>
-          <div class="deafult-button">自定义样式</div>
+          
          <m-button @click="closeModal"  type="danger">关闭弹窗</m-button>
       </template>
     </m-modal>

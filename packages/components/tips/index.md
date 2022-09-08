@@ -1,7 +1,7 @@
 ---
 index: 0
 text: 提示说明 Tips
-componentIndex: 4
+componentIndex: 6
 sidebarDepth: 2
 ---
 

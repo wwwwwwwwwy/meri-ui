@@ -8,7 +8,7 @@
 import { templateRef, useEventListener } from '@vueuse/core';
 import { defineComponent, h, ref, reactive, computed, toRef, } from 'vue';
 import axios from 'axios';
-import { IconMeriActionRefresh, IconMeriActionDownload, IconMeriComponentClose, IconMeriActionMinus } from 'meri-icon'
+import { IconMeriActionRefresh, IconMeriActionDownload, IconMeriComponentClose, IconMeriComponentCancel, IconMeriActionAdd, IconMeriActionMinus  } from 'meri-icon'
 import "meri-icon/lib/style.css"
 // import { BannerType } from "./ImageUploadProps"
 import fileUploadProps from "./fileUploadProps"
@@ -23,6 +23,16 @@ import UnknowIcon from './icon/unknowIcon'
 import WordIcon from './icon/wordIcon'
 import ZipIcon from './icon/zipIcon'
 import DropIcon from './icon/dropIcon'
+
+import "meri-icon/lib/style.css"
+// import { BannerType } from "./ImageUploadProps"
+
+import AddIcon from "./icon/addIcon";
+import ImgError from './icon/imgError';
+import CloseIcon from './icon/closeIcon';
+import BtnIcon from './icon/btnIcon';
+import RepeatIcon from './icon/repeatIcon';
+// import orginIcon  from './icon/dist/orginIco
 import { cloneDeep, divide } from 'lodash'
 const typeObj = {
     cad: <CadIcon />,
@@ -40,6 +50,7 @@ const typeObj = {
 
 }
 const iconRenderMap = (type: string) => {
+    console.log(type,'type')
     if (typeObj[type]) {
         return typeObj[type]
     } else {
@@ -183,10 +194,7 @@ const FileUpload = defineComponent({
                     emit('changList', []);
                 }
             }
-            // 关闭文件框
-            const closeModal = () => {
-                modalStatus.value = true
-            }
+            
             // 赋值问题
             const itemSelectProps = (src: string, scale: number, index: number) => {
                 itemSelect.src = src
@@ -279,7 +287,7 @@ const FileUpload = defineComponent({
                     </div>
                 }
                 if (item.status === 'sucess') {
-                    return <aside class={['m-common-file-box']} style={{ width: width + 'px', height: height + 'px' }}>
+                    return <aside class={['m-common-file-box','m-file-hover']} style={{ width: width + 'px', height: height + 'px' }} onClick={(event) => openModal(event, item)}>
                         <div style='display:flex;flex:1;'>
                             <div class='m-file-type-icon'>{iconRenderMap(item.type)}</div>
                             <m-tips content={item.name} theme="darkTransparent">
@@ -314,7 +322,72 @@ const FileUpload = defineComponent({
                 const button: any = document.querySelector(`.button_class_${keys}`);
                 button && button.click()
             }
+            const mouseDown=(e:any)=>{
+                const  ev = e || event;
+                const oBox:any= document.getElementById('mImgWraps')
+                let  Y = ev.clientY;
+                let  X = ev.clientX;
+                let  ToTop =oBox?.scrollTop;
+                let  Toleft =oBox?.scrollLeft;
+                oBox.onmousemove = function(ev:any) {
+                    	ev.stopPropagation()
+                    const  subY = ev.clientY - Y;
+                    const  subX = ev.clientX - X;
+                    Y = ev.clientY;
+                    X = ev.clientX;
+                    ToTop -= (subY);
+                    Toleft -= (subX);
+                   oBox.scrollTop = ToTop;
+                   oBox.scrollLeft = Toleft;
+                    console.log(Toleft);
+                    return false;
+                }
+            }
+            const mouseUp=()=>{
+                console.log('jj')
+                const oBox:any= document.getElementById('mImgWraps')
+                oBox.onmousemove=null
 
+            }
+            const imgClass=['m-max-height']
+          
+            // 按钮缩放图片
+            const scaleChange = (str: string) => {
+                if (str == 'reduce') {
+                    itemSelect.scale > 0.4 && (itemSelect.scale -= 0.2)
+                }
+                else if (str == 'orgin') {
+                    itemSelect.scale = 1
+                }
+                else {
+                     imgClass.pop()
+                    itemSelect.scale < 2 && (itemSelect.scale += 0.2)
+                }
+            }
+            const closeModal = () => {
+                document.body.style.overflow='auto'
+                modalStatus.value = true
+            }
+            // 打开图片框
+            const openModal = (e: Event, item: any) => {
+                if(item.type=='png'||item.type=='jpg'){
+                    modalStatus.value = false
+                    document.body.style.overflow='hidden'
+                    if (item.status == 'sucess') {
+                        itemSelect.src = item.src
+                        itemSelect.scale = item.scale||1
+                       
+                    }
+                }
+                if(item.type=='pdf'){
+                    let a = document.createElement('a')
+                    a.href = item.src
+                    a.download = item.name
+                    a.target="_blank"
+                    a.click()
+                }
+              
+            }
             if (props.multiple) {
                 imageUploadProp.multiple = 'multiple'
             }
@@ -325,7 +398,8 @@ const FileUpload = defineComponent({
                         <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class={['m-fileUpload-input', `button_class_${keys}`]} onChange={uploadChange} />
                         {/* <span class="m-label">点击上传</span> <span class="m-number">{imgList.length}/{limit}</span> */}
                         <m-button size={type} onClick={unloadOnClick} disabled={disabled || imgList.length == limit}>点击上传{imgList.length}/{limit}</m-button>
-
+                      
+                     
                     </div> : <div class={contentDropNames} style={{ width: dropWidth + 'px', height: dropHeight + 'px' }}>
                         <div class='m-drop-desc' ref='drag' >
                             <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class="m-fileUpload-input" onChange={uploadChange} />
@@ -336,9 +410,34 @@ const FileUpload = defineComponent({
                     </div>
                     }
                     <aside class={filelist}>
-                        {imgList.length ? imgList.map(item => <div class='m-file-list'>
+                        {imgList.length ? imgList.map(item => <div class={['m-file-list']}>
                             {stateDom(item)}
                         </div>) : null}
+                    </aside>
+                    {/* 查看图片 */}
+                    <aside class={{ 'm-image-modal': true, 'm-image-modal-status': modalStatus.value }}>
+                        <div class='m-img-content' >
+                            <div class='m-img-wrap' id='mImgWraps'>
+                             <div class='m-img-box' onMousedown={mouseDown} id='m-img-box' onMouseup={mouseUp}>
+                            <img src={itemSelect.src} alt="" style={{ zoom: `${itemSelect.scale || 1}`, }} class={imgClass}/>
+                            </div>
+                            </div>
+                           
+                        </div>
+                        <div class='m-close-img-modal' onClick={closeModal}>
+                            <IconMeriComponentCancel size={32} color='#606468' />
+                        </div>
+                        
+                        <footer class='m-footer-oprate-box'>
+                            <span onClick={() => scaleChange('orgin')}>
+                            <RepeatIcon  />
+                            </span>
+                          
+                            <span class='m-spline-mark'></span>
+                            <IconMeriActionMinus size={12} onClick={() => scaleChange('reduce')} />
+                            <span class='m-spline-mark'></span>
+                            <IconMeriActionAdd size={12} onClick={() => scaleChange('')} />
+                        </footer>
                     </aside>
                 </div>
 

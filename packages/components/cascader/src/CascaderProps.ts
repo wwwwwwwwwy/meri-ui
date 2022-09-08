@@ -1,4 +1,5 @@
 import type {PropType} from 'vue'
+import number from "../../Steps/test/number.vue";
 
 type CascaderNodeValue = string | number;
 type CascaderNodePathValue = CascaderNodeValue[]
@@ -77,8 +78,18 @@ const CascaderProps = {
     clearable: {
         type: Boolean,
         default: true
+    },
+    // 多选时tag最大宽度
+    maxTagWidth: {
+        type: Number,
+        default: 0
+    },
+    // 是否带确定、取消按钮
+    hasConfirm: {
+        type: Boolean,
+        default: false
     }
 }
 
-export {CascaderProps,Trigger};
+export {CascaderProps, Trigger};
 

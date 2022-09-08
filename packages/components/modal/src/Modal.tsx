@@ -114,7 +114,7 @@ const Modal = defineComponent({
                         </footer>:
                         <div class='m-modal-footer'>
                             <m-button  onClick={closeModal}>取消</m-button>
-                            <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} style="margin-left:20px">确定</m-button>
+                            <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} >确定</m-button>
                         </div>}
                     </aside>
                 } else if ((typeObj[props.type] == 'default') && show.value) {
@@ -131,7 +131,7 @@ const Modal = defineComponent({
                             {slots.footer?.()}
                         </div> :  <div class='m-modal-footer'>
                             <m-button  onClick={closeModal}>取消</m-button>
-                            <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal} style="margin-left:20px">确定</m-button>
+                            <m-button type={props.type=='error'?'danger':'primary'} onClick={closeModal}>确定</m-button>
                         </div>}
                     </aside>
                 }

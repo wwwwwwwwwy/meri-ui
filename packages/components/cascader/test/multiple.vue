@@ -9,12 +9,13 @@
       ></m-cascader>
     </section>
     <section>
-      <div>回显tag模式</div>
+      <div>回显tag模式(可自定义标签宽度)</div>
       <m-cascader
           :options="list1"
           multiple
           clearable
           :showSelectCount="false"
+          :maxTagWidth="90"
       >
       </m-cascader>
     </section>

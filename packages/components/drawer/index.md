@@ -1,6 +1,6 @@
 ---
 index: 0
-text: Drawer 侧弹窗
+text: 侧弹窗 Drawer
 sidebarDepth: 2
 componentIndex: 2
 ---

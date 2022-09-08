@@ -15,6 +15,7 @@ import {
 import "meri-icon/lib/style.css";
 import MCheckbox from "../../checkbox";
 import MPopover from "../../popover";
+import MButton from "../../button";
 
 const Cascader: any = defineComponent({
     name: "Cascader",
@@ -26,6 +27,7 @@ const Cascader: any = defineComponent({
         IconMeriComponentCancel,
         MCheckbox,
         MPopover,
+        MButton,
     },
     setup(props, {slots, attrs, emit}) {
         // 绑定数据的平铺结构
@@ -370,13 +372,18 @@ const Cascader: any = defineComponent({
                         ) : (
                             <div class='tags'>
                                 {multipleSelected.value.map((o: any, index: number) => {
-                                    return (index < props.maxTagCount && (<span class="label">
-                                {o.name}
-                                        <IconMeriComponentClose
+                                    return (index < props.maxTagCount && (<span
+                                        class="label"
+                                        style={{maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'}}
+                                    >
+                                        <span class='label__text'>{o.name}</span>
+                                        <span class='label__icon'>
+                                            <IconMeriComponentClose
+                                            width={16}
                                             onclick={(event: Event) => {
                                                 handleCheckClose(o, event)
                                             }}
-                                        />
+                                        /></span>
                             </span>))
                                 })}
                                 {multipleSelected.value.length > props.maxTagCount && (
@@ -413,25 +420,28 @@ const Cascader: any = defineComponent({
                                                         handleRowMuouseenter(item, level, event)
                                                     }}
                                                 >
-                                                    {
-                                                        props.multiple && (<MCheckbox
-                                                            v-model={item.checked}
-                                                            onClick={(event: Event) => handleCheckChange(item, event)}
-                                                        />)
-                                                    }
+                                {
+                                    props.multiple && (<MCheckbox
+                                        v-model={item.checked}
+                                        onClick={(event: Event) => handleCheckChange(item, event)}
+                                    />)
+                                }
                                                     <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
-                                                        <span class='m-cascader__list_item-text'>{item.name}</span>
+                                    <span class='m-cascader__list_item-text'>{item.name}</span>
                                                         {/*有子集的显示右侧的展开箭头*/}
                                                         {Array.isArray(item.children) && item.children.length &&
                                                         <IconMeriComponentChevronRight color="#8B949E"/>}
-                                                    </span>
-                                                </span>
+                                    </span>
+                                    </span>
                                             )
                                         })
                                     }
                                 </div>)
                             })
+
                         }
+
+                        {/*{(props.multiple && <div><MButton>取消</MButton><MButton type='primary'>确定</MButton></div>)}*/}
                     </div>
 
                 </div>

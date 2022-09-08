@@ -42,10 +42,10 @@ let packagesSidebar = [
     text: "加载",
     children: [],
   }, 
-  {
-    text: "未分类",
-    children: [],
-  }, 
+  // {
+  //   text: "未分类",
+  //   children: [],
+  // }, 
 ];
 // let components = ''; // 需要导出的组件库字符串
 // 遍历处理函数
@@ -55,6 +55,8 @@ packagesDocs.forEach((docs) => {
     // 设置文档slideBar
     if (fs.existsSync(docPath)) {
       const { componentIndex = 6, text,} = matter.read(docPath).data;
+      // 未分类的不进行显示
+      if(componentIndex===6)return;
       console.log(matter.read(docPath).data);
       packagesSidebar[componentIndex].children.push({
         text,
