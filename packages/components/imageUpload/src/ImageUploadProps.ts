@@ -26,6 +26,10 @@ const imageUploadProps = {
     action:{
         type: String as PropType<String>,
         default: false
+    },
+    disabled:{
+        type: String as PropType<String>,
+        default: false 
     }
     
 } as const;

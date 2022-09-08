@@ -89,6 +89,7 @@ const Table = defineComponent({
             ([columns, tableWidth, colunmMinWidth, checkbox]) => {
 
                 if (!tableWidth) return;
+
                 let result = getGroupColumns(
                     columns,
                     dataColumnMap
@@ -147,6 +148,8 @@ const Table = defineComponent({
 
         // 重新计算表头
         const reInitTableHeaderColumns = () => {
+
+            console.log("watch2")
 
             // 单行表格改变表头列排序的时候需要统一
             if (levelGroupColumns.value.length === 1) {
@@ -342,6 +345,7 @@ const Table = defineComponent({
          * @returns 
          */
         const colgroup = () => {
+
             // 获取对应得矩形
             return (
                 <colgroup>
@@ -351,7 +355,7 @@ const Table = defineComponent({
                     }
                     {/* 正常渲染列 */}
                     {
-                        showlastLevelColumns.value.map(col => <col style={GetStyleOfCol(col)}></col>)
+                        showlastLevelColumns.value.map((col, index, content) => <col style={GetStyleOfCol(col, index === (content.length - 1))}></col>)
                     }
                 </colgroup>
             )
@@ -364,8 +368,8 @@ const Table = defineComponent({
                 style.left = 0;
             }
 
-            return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
-                <CheckBox onChange={headerCheckChange} modelValue={headerCheckState.value}></CheckBox>
+            return props.checkbox ? (<th onClick={()=>headerCheckChange()} style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
+                <CheckBox modelValue={headerCheckState.value}></CheckBox>
             </th>) : null
         }
 
@@ -397,7 +401,7 @@ const Table = defineComponent({
                     {
                         col.desc ? <div class="meri-table-header-cell-icon">
                             <Popover content={col.desc} theme="dark">
-                                <IconMeriActionTips></IconMeriActionTips>
+                                <IconMeriActionTips size={14}></IconMeriActionTips>
                             </Popover>
                         </div> : null
                     }
@@ -405,10 +409,10 @@ const Table = defineComponent({
                     {
                         col.sorter ? <div class="meri-table-sort">
                             <span onClick={withModifiers(() => tableSortChange(col, SortOrder.ascend), ['stop'])} class={["meri-table-sort-icon", col.sortOrder === 'ascend' ? 'on' : '']}>
-                                <IconMeriComponentArrowUp size={13} />
+                                <IconMeriComponentArrowUp size={12} />
                             </span>
                             <span onClick={withModifiers(() => tableSortChange(col, SortOrder.descend), ['stop'])} class={["meri-table-sort-icon", col.sortOrder === 'descend' ? 'on' : '']}>
-                                <IconMeriComponentArrowDown size={13} />
+                                <IconMeriComponentArrowDown size={12} />
                             </span>
                         </div> : null
                     }

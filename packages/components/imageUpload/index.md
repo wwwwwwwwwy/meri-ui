@@ -28,6 +28,7 @@ sidebarDepth: 2
 | multiple    | Boolean | true/false              | false   |   上传是否可以选择多个               |
 | accept  | String | 无             | ".gjf,.jpeg,.jpe,.jpg,.png" | 可接受文件类型               |
 | limit | Number |  无                                          | 9       | 可上传文件数                 |
+| disabled | Boolean |  无                                          | false     | 是否禁用               |
 
 
 ### Events

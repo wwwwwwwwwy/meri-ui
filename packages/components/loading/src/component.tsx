@@ -13,21 +13,20 @@ import {
     nextTick,
     inject,
     Transition,
+    watch,
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
-import plane from "../../../static/image/plane.gif";
-import ball from "../../../static/image/ball.gif";
 import illustration from '../../illustration'
 import button from "../../button";
 import {isElement, random} from "lodash";
-import {Vue3Lottie} from "vue3-lottie"
-import "vue3-lottie/dist/style.css"
+import lottie from './lottie'
 // @ts-ignore
-import planeJson from "../../../static/json/plane.json"
+import planeJson from "@/static/json/plane.json"
 // @ts-ignore
-import ballJson from "../../../static/json/ball.json"
+import ballJson from "@/static/json/ball.json"
 // @ts-ignore
-import circleJson from "../../../static/json/circle.json"
+import circleJson from "@/static/json/circle.json"
+
 
 const animationDataMap = {
     plane: planeJson,
@@ -97,7 +96,7 @@ export default defineComponent({
     components: {
         MIllustration: illustration,
         MButton: button,
-        Vue3Lottie
+        lottie
     },
     setup(props, ctx) {
         const state = ref(0); // 0 加载  1 加载失败
@@ -194,8 +193,8 @@ export default defineComponent({
                 useProgressBarTimer();
             }
 
-            useTimeoutTimer();
             state.value = 0; // 设置状态
+            useTimeoutTimer();
         }
 
         //关闭
@@ -231,6 +230,10 @@ export default defineComponent({
         }
 
 
+        watch(state, (ste) => {
+            console.log('ste', ste);
+        });
+
         void nextTick(() => {
             load();
             if (props.callMethod === "service") destroyComponent();
@@ -242,34 +245,7 @@ export default defineComponent({
             destroy,
         })
 
-
         return () => {
-            const loadNode = (
-                <div class="m-loading-animation">
-                    <Vue3Lottie
-                        class="m-loading-animation--lottie"
-                        animationData={animationDataMap[props.lottieName]}
-                        height="220px"
-                        width="220px"/>
-                </div>
-            );
-
-            const failNode = (
-                <m-illustration
-                    v-slots={{
-                        footer: () =>
-                            <m-button
-                                size="small"
-                                onClick={props.loadButton}
-                                type="primary">重新加载
-                            </m-button>
-                    }}
-                    type="pageLoadFailure"
-                    size="small"
-                    title={props.failText}>
-                </m-illustration>
-            );
-
             return (
                 visible.value ?
                     <Transition name="m-loading-fade">
@@ -284,11 +260,32 @@ export default defineComponent({
                                 }
                             >
                                 <div class="m-loading-spinner">
-                                    {
-                                        state.value === 0 ? loadNode : failNode
-                                    }
-                                    {/* 如果有进度条*/}
-                                    {
+
+                                    {/*加载中状态*/}
+                                    <div v-Show={state.value === 0} class="m-loading-load">
+                                        <div class="m-loading-animation">
+                                            <lottie animationData={animationDataMap[props.lottieName]}/>
+                                        </div>
+                                    </div>
+
+                                    {/*加载失败状态*/}
+                                    <div v-Show={state.value === 1} class="m-loading-fail">
+                                        <m-illustration
+                                            v-slots={{
+                                                footer: () =>
+                                                    <m-button
+                                                        size="small"
+                                                        onClick={props.loadButton}
+                                                        type="primary">重新加载
+                                                    </m-button>
+                                            }}
+                                            type="pageLoadFailure"
+                                            size="small"
+                                            title={props.failText}>
+                                        </m-illustration>
+                                    </div>
+
+                                    {/* 如果有进度条*/
                                         state.value === 0 && props.progressBar ?
                                             <div class="m-loading-bar"></div> : null
                                     }

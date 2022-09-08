@@ -61,11 +61,21 @@ const Banner = defineComponent({
             const closable = props.closable ? <div class="m-banner-close" onClick={onClick}>{iconRenderMap.close()}</div> : null;
             // if (!isShow) return null;
             return (
-                <div class={[...classNames, !show.value ? "m-banner-none" : null]}>
-                    <div class="m-banner-icon" >{iconRenderMap[props.type]()}</div>
+                <div class={[...classNames, !show.value ? "m-banner-none" : null,props.closable?'m-banner-left':null]} style={{maxWidth:props.width+'px'}}>
+                    <aside  class={['m-banner-content', props.closable?'m-banner-left':null]}>
+                 
                     {closable}
-                    <div class="m-banner-message">{props.message} {slots.line?.()}</div>
+                    <div class='m-icon-message'>
+                    <div class="m-banner-icon" >{iconRenderMap[props.type]()}</div>
+                    <div class="m-banner-message">{props.message} </div>
+                    </div>
+                  
+                     <div>{slots.line?.()}</div>
+                    </aside>
+                    <div class='m-banner-footer'>
                     {slots.footer?.()}
+                    </div>
+                  
                 </div>
             )
         }

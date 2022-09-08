@@ -28,28 +28,13 @@ const TableHeaderColumnDrag = defineComponent({
             }
         }
 
-        // 用于保存所有纵向相关联的列
-        const cols: Column[] = [];
 
-        if (column.value) {
-            // 添加父级
-            DeepParent(column.value, (parent) => {
-                cols.push(parent);
-            })
-            // 添加自身
-            cols.push(column.value);
-            // 添加最后的子集
-            deepLastChild(column.value, (col) => cols.push(col));
-        }
 
 
         // 当前鼠标是否被按下
         const { pressed } = useMousePressed({ target: el })
         // 鼠标移动的距离
         const { x } = useMouse();
-
-
-
 
         watch([pressed], ([pressed]) => {
             if (props.column) {
@@ -75,19 +60,35 @@ const TableHeaderColumnDrag = defineComponent({
 
             if (newVal[0]) {
 
+                // 用于保存所有纵向相关联的列
+                const cols: Column[] = [];
+
+                if (column.value) {
+                    // 添加父级
+                    DeepParent(column.value, (parent) => {
+                        cols.push(parent);
+                    })
+                    // 添加自身
+                    cols.push(column.value);
+                    // 添加最后的子集
+                    deepLastChild(column.value, (col) => cols.push(col));
+                }
+
                 const lastCol = cols.at(-1);
 
                 if (lastCol && lastCol.colWidth) {
                     // 改变之后的结果
                     const result = lastCol.colWidth + diff;
 
+                    console.log(diff);
+
                     if (diff) {
+                        if (lastCol.maxWidth && result > lastCol.maxWidth) console.log(">")
                         if (lastCol.maxWidth && result > lastCol.maxWidth) return;
                     } else {
+                        if (lastCol.maxWidth && result > lastCol.maxWidth) console.log("<")
                         if (lastCol.minWidth && result < lastCol.minWidth) return;
                     }
-
-
 
                     for (const col of cols) {
                         if (col.colWidth) {

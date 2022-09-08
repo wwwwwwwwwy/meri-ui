@@ -64,6 +64,7 @@ export const popoverProps = {
 		default: true
 	},
 	width: String,
+	height: String,
 	zIndex: Number,
 	popoverClass: {
 		type: [String, Array, Object] as PropType<PopoverClass>,
@@ -76,7 +77,7 @@ export const popoverProps = {
 	transition: {
 		type: String as PropType<string>,
 		default: ''
-	},
+	}
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>

@@ -1,6 +1,14 @@
+<!--
+ * @Description: 
+ * @Author: Devin
+ * @Date: 2022-09-06 18:18:59
+ * @LastEditTime: 2022-09-06 18:20:29
+ * @LastEditors: Devin
+ * @Reference: 
+-->
 
 <template>
-	<m-button @click="disabled = !disabled">{{ !disabled ? '关闭' : '开启' }}tooltip</m-button>
+	<m-button @click="disabled = !disabled">{{ !disabled ? '关闭' : '开启' }}</m-button>
 	<div style="width: 250px;line-height: normal;cursor: default;" class="m-ellipsis" v-ellipsis="{ disabled: disabled }">
 		{{ text }}
 	</div>

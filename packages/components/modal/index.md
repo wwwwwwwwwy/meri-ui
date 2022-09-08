@@ -41,7 +41,8 @@ componentIndex: 2
 |  title | String |  '' |  默认值为空 |弹窗标题|
 |  width | Number |  number | 640 |deafult类型弹窗的自定义宽度|
 |  content | String |  '' |  默认值为空 |二次弹窗内容|
-|  escable| Boolean| true/false|true|是否支持按键esc关闭
+|  escable| Boolean| true/false|true|是否支持按键esc关闭  
+|  topY| Number|0|true|距离顶部距离
 ### 事件
 
 | 名称    | 参数       | 说明         |
