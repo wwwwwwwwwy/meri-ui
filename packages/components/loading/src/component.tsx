@@ -21,11 +21,11 @@ import button from "../../button";
 import {isElement, random} from "lodash";
 import lottie from './lottie'
 // @ts-ignore
-import planeJson from "@/static/json/plane.json"
+import planeJson from "../../../static/json/plane.json"
 // @ts-ignore
-import ballJson from "@/static/json/ball.json"
+import ballJson from "../../../static/json/ball.json"
 // @ts-ignore
-import circleJson from "@/static/json/circle.json"
+import circleJson from "../../../static/json/circle.json"
 
 
 const animationDataMap = {
