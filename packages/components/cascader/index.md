@@ -25,9 +25,16 @@ sidebarDepth: 2
 <demo src="./test/showAllLevels.vue" langue="vue"  title="选中结果只显示最后一级" desc="通过showAllLevels为false设置选中项只显示最后一级的标签，而不是选中项所在的完整路径">
 </demo>
 
+
+
 ## 多选级联
 
 <demo src="./test/multiple.vue" langue="vue"  title="多种回显风格" desc="设置multiple属性开启多选模式">
+</demo>
+
+## 配置支持搜索
+
+<demo src="./test/filterable.vue" langue="vue"  title="是否支持搜索" desc="通过filterable为true支持搜索">
 </demo>
 
 ## API

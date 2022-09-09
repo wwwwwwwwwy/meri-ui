@@ -84,6 +84,11 @@ const CascaderProps = {
         type: Number,
         default: 0
     },
+    // 是否支持搜索
+    filterable: {
+        type: Boolean,
+        default: false,
+    },
     // 是否带确定、取消按钮
     hasConfirm: {
         type: Boolean,

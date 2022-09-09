@@ -16,6 +16,7 @@ import "meri-icon/lib/style.css";
 import MCheckbox from "../../checkbox";
 import MPopover from "../../popover";
 import MButton from "../../button";
+import _ from 'lodash';
 
 const Cascader: any = defineComponent({
     name: "Cascader",
@@ -60,6 +61,10 @@ const Cascader: any = defineComponent({
         let multipleSelected: any = ref([]);
         // 是否Hover选中的input框
         let isHoverInput = ref(false);
+        // 搜索结果列表
+        let searchResult = ref([]);
+        // 输入的搜索值
+        let searchInputValue = ref('');
 
         /*计算属性 -- start*/
         // 提示信息
@@ -79,6 +84,16 @@ const Cascader: any = defineComponent({
             result.push({id: data.id, name: data.name});
             if (data.parent) {
                 helpGetFullPath(data.parent, result);
+            }
+        }
+
+        // 帮助方法 - 获取父节点所有子集
+        const helpGetChildrenNodes = (data: any, result: any[]) => {
+            if (Array.isArray(data.children) && data.children.length) {
+                result.push(data.children);
+            }
+            if (data.parent) {
+                helpGetChildrenNodes(data.parent, result);
             }
         }
 
@@ -131,9 +146,9 @@ const Cascader: any = defineComponent({
             if (Array.isArray(itemList)) {
                 let fullpath: any = [];
                 helpGetFullPath(item, fullpath);
-                itemList.splice(level + 1);
+                level > -1 && itemList.splice(level + 1);
                 // 1. 展开子节点
-                if (Array.isArray(item.children) && item.children.length) {
+                if (level > -1 && Array.isArray(item.children) && item.children.length) {
                     itemList.push(item.children)
                     // 事件 - 展开子节点
                     emit('expandChange', item, event);
@@ -253,7 +268,10 @@ const Cascader: any = defineComponent({
                 refTrigger.value.focus()
                 emit('focus')
             } else {
-                refTrigger.value.blur()
+                refTrigger.value.blur();
+                // 清空搜索
+                searchInputValue.value = '';
+                searchResult.value = [];
                 emit('blur')
             }
         })
@@ -276,6 +294,52 @@ const Cascader: any = defineComponent({
             selfOpen.value = !selfOpen.value
             // 触发下拉框出现/隐藏事件
             emit('visibleChange', selfOpen.value, event);
+        }
+
+        // 事件 - 搜索框的输入事件
+        const handleSearchInput = (event: Event) => {
+            const searchValue = event.target.value;
+            let searchList = _.cloneDeep(optionFlatList.value.filter(o => o.name.includes(searchValue) && !(o.children && o.children.length)));
+            searchList = searchList.map(o => {
+                const regName = new RegExp(searchValue, 'g');
+                let fullPath = []
+                o.name = o.name.replace(regName, `<span class="active">${searchValue}</span>`)
+                helpGetFullPath(o, fullPath);
+                fullPath = fullPath.map(o => o.name).reverse().join(' / ');
+                return {
+                    id: o.id,
+                    name: o.name,
+                    fullPath,
+                    checked: 'uncheck'
+                }
+            })
+            searchResult.value = searchList;
+            searchInputValue.value = searchValue;
+            console.log("input框输入事件：", event.target.value, searchList);
+        }
+        // 事件 - 搜索 - 单选选中
+        const handleSearchClick = (id: string, event: Event) => {
+            console.log(id, event);
+            // 1. 设置选中项
+            selectId.value = id;
+            // 2. 清空搜索项
+            searchInputValue.value = '';
+            // 3.触发选中事件
+            const item = optionFlatList.value.find(o => o.id === id);
+            handleClick(item, -1, event);
+            // 4. 展开到选中项
+            let resultList = [];
+            helpGetChildrenNodes(item, resultList);
+            resultList.reverse()
+            itemList = itemList.concat(resultList);
+        }
+        // 事件 - 搜索 - 多选选中
+        const handleSearchMultipleChange = (searchItem: any, event: Event) => {
+            const item = optionFlatList.value.find(o => o.id === searchItem.id);
+            setTimeout(() => {
+                item.checked = searchItem.checked;
+                handleCheckChange(item, event);
+            }, 50)
         }
 
         // 点击空白处隐藏下拉面板
@@ -310,10 +374,15 @@ const Cascader: any = defineComponent({
 
                     // 2. 设置选中状态
                     selectParentIds.value = fullpath.map((o: any) => o.id);
-                    // 3. 是否需要展开到选中项
+                    // 3. 展开到选中项
+                    let resultList = [];
+                    helpGetChildrenNodes(selectItem, resultList);
+                    resultList.reverse()
+                    itemList = itemList.concat(resultList);
                 }
             }
         }
+
 
         const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'});
 
@@ -328,7 +397,6 @@ const Cascader: any = defineComponent({
 
         const renderUI = () => {
             const inputUI = (<div
-                ref="trigger"
                 class={['m-cascader__result', props.disabled && 'disabled']}
                 style={{width: `${props.width}px`}}
             >
@@ -341,11 +409,13 @@ const Cascader: any = defineComponent({
                     {!multipleSelected.value.length && (
                         <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
                     <input
+                        ref="trigger"
                         type="text"
                         placeholder={placeholderText.value}
-                        value={inputValue.value}
+                        value={props.filterable && searchInputValue.value.length ? searchInputValue.value : inputValue.value}
                         disabled={props.disabled}
-                        // readonly
+                        readonly={!props.filterable}
+                        onInput={handleSearchInput}
                     />
                     {isShowClearIcon.value ? <IconMeriComponentCancel
                         class="cancel-icon"
@@ -379,11 +449,11 @@ const Cascader: any = defineComponent({
                                         <span class='label__text'>{o.name}</span>
                                         <span class='label__icon'>
                                             <IconMeriComponentClose
-                                            width={16}
-                                            onclick={(event: Event) => {
-                                                handleCheckClose(o, event)
-                                            }}
-                                        /></span>
+                                                width={16}
+                                                onclick={(event: Event) => {
+                                                    handleCheckClose(o, event)
+                                                }}
+                                            /></span>
                             </span>))
                                 })}
                                 {multipleSelected.value.length > props.maxTagCount && (
@@ -401,48 +471,76 @@ const Cascader: any = defineComponent({
             </div>)
             const contentUI = (
                 <div style='font-size:0;'>
-                    <div class='m-cascader__list-box'>
-                        {
-                            itemList.map((o: any, level: number) => {
-                                return (<div
-                                    class='m-cascader__list'
-                                    style={{width: `${props.width / 2}px`}}
-                                >
-                                    {
-                                        o.map((item: any) => {
-                                            return (
-                                                <span
-                                                    class={['m-cascader__list_item', selectParentIds.value.includes(item.id) && 'active']}
-                                                    onClick={(event) => {
-                                                        handleClick(item, level, event)
-                                                    }}
-                                                    onMouseenter={(event: Event) => {
-                                                        handleRowMuouseenter(item, level, event)
-                                                    }}
-                                                >
-                                {
-                                    props.multiple && (<MCheckbox
-                                        v-model={item.checked}
-                                        onClick={(event: Event) => handleCheckChange(item, event)}
-                                    />)
-                                }
-                                                    <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
-                                    <span class='m-cascader__list_item-text'>{item.name}</span>
-                                                        {/*有子集的显示右侧的展开箭头*/}
-                                                        {Array.isArray(item.children) && item.children.length &&
-                                                        <IconMeriComponentChevronRight color="#8B949E"/>}
-                                    </span>
-                                    </span>
-                                            )
-                                        })
-                                    }
-                                </div>)
-                            })
+                    {/*搜索列表*/}
+                    {props.filterable && searchInputValue.value.length ? (<div
+                            class='m-cascader__search-box'
+                            style={{width: `${props.width}px`}}
+                        >
+                            {searchResult.value.length ?
+                                <div class='search-list'>
+                                    {searchResult.value.map(o => (
+                                        <div
+                                            class='search-item'
+                                            onclick={(event: Event) => {
+                                                handleSearchClick(o.id, event)
+                                            }}
+                                        >
+                                            {props.multiple && <MCheckbox
+                                                v-model={o.checked}
+                                                onClick={(event: Event) => {
+                                                    handleSearchMultipleChange(o, event)
+                                                }}
+                                            />}
+                                            <span v-html={o.fullPath}></span>
+                                        </div>
+                                    ))}
+                                </div> :
+                                <div class='no-data'>暂无数据</div>
+                            }
+                        </div>) :
+                        <div class='m-cascader__list-box'>
+                            {
+                                itemList.map((o: any, level: number) => {
+                                    return (<div
+                                        class='m-cascader__list'
+                                        style={{width: `${props.width / 2}px`}}
+                                    >
+                                        {
+                                            o.map((item: any) => {
+                                                return (
+                                                    <span
+                                                        class={['m-cascader__list_item', selectParentIds.value.includes(item.id) && 'active']}
+                                                        onClick={(event) => {
+                                                            handleClick(item, level, event)
+                                                        }}
+                                                        onMouseenter={(event: Event) => {
+                                                            handleRowMuouseenter(item, level, event)
+                                                        }}
+                                                    >
+                                                        {
+                                                            props.multiple && (<MCheckbox
+                                                                v-model={item.checked}
+                                                                onClick={(event: Event) => handleCheckChange(item, event)}
+                                                            />)
+                                                        }
+                                                        <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
+                                                            <span class='m-cascader__list_item-text'>{item.name}</span>
+                                                            {/*有子集的显示右侧的展开箭头*/}
+                                                            {Array.isArray(item.children) && item.children.length &&
+                                                            <IconMeriComponentChevronRight color="#8B949E"/>}
+                                                        </span>
+                                                    </span>
+                                                )
+                                            })
+                                        }
+                                    </div>)
+                                })
 
-                        }
+                            }
 
-                        {/*{(props.multiple && <div><MButton>取消</MButton><MButton type='primary'>确定</MButton></div>)}*/}
-                    </div>
+                            {/*{(props.multiple && <div><MButton>取消</MButton><MButton type='primary'>确定</MButton></div>)}*/}
+                        </div>
+                    }
 
                 </div>
             )
