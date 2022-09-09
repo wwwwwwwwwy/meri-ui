@@ -230,6 +230,8 @@ const FileUpload = defineComponent({
             // 下载
             const downFile = (event: any, item: any) => {
                 console.log(item.src, 'nihaha')
+
+                
                 fetch(item.src).then(res => {
 
                     res.blob().then(blob => {

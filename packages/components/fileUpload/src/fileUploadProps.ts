@@ -11,15 +11,23 @@ export type UploadType = "drop" | "button";
 // 当前已经上传的文件集合
 export type FileType = {
     // 文件服务器对应得Key
-    key: string,
+    key?: string,
     // 文件的完成路径
-    src: string,
+    src?: string,
     // 文件名称
     name: string,
     // 文件的体积
-    size: string,
+    size?: number,
+    // 文件类型
+    type?: string,
     // 文件的后缀
-    suffix: string,
+    suffix?: string,
+    // 当前文件对象
+    file?: File,
+    // 状态
+    state: "wait" | "pending" | "resolve" | "reject",
+    // 进度
+    progress?: number
 }
 
 const fileUploadProps = {
@@ -48,6 +56,10 @@ const fileUploadProps = {
     action: {
         type: String as PropType<string>,
         default: false
+    },
+    fileSize: {
+        type: Number as PropType<number>,
+        default: 5242880
     },
     // 按钮的尺寸
     size: {
@@ -103,6 +115,10 @@ const fileUploadProps = {
     files: {
         type: Array as PropType<FileType[]>,
         default: []
+    },
+    // 自定义的上传方法
+    upload: {
+        type: Function as PropType<(item: FileType) => void>
     }
 } as const;
 

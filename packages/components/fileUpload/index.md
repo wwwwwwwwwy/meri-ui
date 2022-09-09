@@ -11,11 +11,32 @@ sidebarDepth: 2
 
 ## 演示
 
-### 大小
+### 文件格式
 
-<demo src="./test/test.vue" langue="vue"  title="Demo演示" desc="图片上传
+<demo src="./test/accepts.vue" langue="vue"  title="文件格式" desc="可上传单个或多个文件，文件夹不可上传，其中上传文件类型可参考HTML标准">
+</demo>
+
+### 数量限制
+
+<demo src="./test/limit.vue" langue="vue"  title="尺寸" desc="点击按钮上传时，可按住shift多选文件，选择数量超过剩余可以上传文件数量时，无法进行上传">
+</demo>
+
+### 文件大小限制
+
+<demo src="./test/fileSize.vue" langue="vue"  title="尺寸" desc="点击按钮上传时，可按住shift多选文件，选择的文件体积大于限制体积是，文件在文件列表中展示，但是不会进行上传，列表中的状态为长传失败">
+</demo>
+
+### 自定义触发上传事件
+
+<demo src="./test/dispatch.vue" langue="vue"  title="自定义触发上传事件" desc="上传文件的触发器支持自定义
 ">
 </demo>
+
+### 尺寸
+
+<demo src="./test/size.vue" langue="vue"  title="尺寸" desc="按钮上传的尺寸遵循按钮规范，则可以根据场景采用small、medium、large">
+</demo>
+
 ### 拖拽上传相关
 
 <demo src="./test/test1.vue" langue="vue"  title="Demo演示" desc="图片上传

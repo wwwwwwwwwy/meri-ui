@@ -6,12 +6,11 @@
  * @Description: 横幅组件
  */
 import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, ref, reactive, computed, toRef, toRefs, } from 'vue';
+import { defineComponent, h, ref, reactive, computed, toRef, toRefs, watch, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriActionRefresh, IconMeriActionDownload, IconMeriComponentClose, IconMeriComponentCancel, IconMeriActionAdd, IconMeriActionMinus } from 'meri-icon'
-import "meri-icon/lib/style.css"
-import fileUploadProps from "./fileUploadProps"
+import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
+import fileUploadProps, { FileType } from "./fileUploadProps"
 import CadIcon from "./icon/cadIcon";
 import ExcleIcon from './icon/excleIcon';
 import ImgIcon from './icon/imgIcon'
@@ -24,34 +23,10 @@ import WordIcon from './icon/wordIcon'
 import ZipIcon from './icon/zipIcon'
 import DropIcon from './icon/dropIcon'
 
-import "meri-icon/lib/style.css"
-
 import RepeatIcon from './icon/repeatIcon';
 
 import { cloneDeep, divide } from 'lodash'
-const typeObj = {
-    cad: <CadIcon />,
-    xlsx: <ExcleIcon />,
-    jpg: <ImgIcon />,
-    png: <ImgIcon />,
-    gif: <ImgIcon />,
-    mov: <MovIcon />,
-    mp3: <Mp3Icon />,
-    pdf: <PdfIcon />,
-    ppt: <PptIcon />,
-    unknow: <UnknowIcon />,
-    word: <WordIcon />,
-    zip: <ZipIcon />
 
-}
-const iconRenderMap = (type: string) => {
-    console.log(type, 'type')
-    if (typeObj[type]) {
-        return typeObj[type]
-    } else {
-        return <UnknowIcon />
-    }
-}
 const FileUpload = defineComponent({
     name: "FileUpload",
     props: fileUploadProps,
@@ -70,6 +45,7 @@ const FileUpload = defineComponent({
             size,
             type,
             disabled,
+            fileSize,
             width,
             height,
             display,
@@ -77,18 +53,148 @@ const FileUpload = defineComponent({
             dropContent,
             dropWidth,
             dropHeight,
-            files
+            files: propsFiles
         } = toRefs(props);
 
+        // 文件上传的DOM
         const refFile = ref<HTMLInputElement>();
+        // 当前的文件列表
+        const files = reactive<FileType[]>([]);
 
-        const fileChange = (...argu:any)=>{
-            if(refFile.value && refFile.value.files){
-                const files = Array.from(refFile.value.files);
+        watch([propsFiles], ([propsFiles]) => {
+
+            files = propsFiles.map(item => {
+
+                let { name, key = "", src = "", size = 0, suffix, type } = item;
+
+                return {
+                    name,
+                    key,
+                    src,
+                    size,
+                    type,
+                    suffix: suffix ? suffix : getSuffixByName(name),
+                    state: "resolve",
+                    progress: 100
+                }
+            })
+        })
+
+        // 上传方法
+        const upload = async (item: FileType) => {
+
+            if (action.value && item.file) {
+
+                if (fileSize.value) {
+                    if (item.file.size > fileSize.value) {
+                        return;
+                    }
+                }
+
+                // 创建表单
+                const formData = new FormData();
+                formData.append("file", item.file);
+                // 修改状态
+                item.state = "pending";
+
+                try {
+                    // 进行上传
+                    const res = await axios(action.value, {
+                        method: "post",
+                        data: formData,
+                        headers: { 'Content-Type': 'multipart/form-data' },
+                        onUploadProgress(e) {
+                            item.progress = ((e.loaded / e.total) * 100) >>> 0;
+                        }
+                    })
+                    // 下载完成
+                    item.state = "resolve";
+
+                } catch (error) {
+                    // 上传失败
+                    item.state = "reject";
+                }
+            }
+        }
+
+        // 进行下载
+        const download = async (item: FileType) => {
+
+            let href;
+
+            if (item.file) {
+                let aTag = document.createElement('a');
+                aTag.download = item.name;
+                let href = URL.createObjectURL(item.file);//获取url
+                aTag.href = href;
+                aTag.click();
+                URL.revokeObjectURL(href);//释放url
+            } else if (item.src) {
+                href = item.src;
+            } else if (item.key) {
+                href = `${props.host}${item.key}`;
+            }
+
+            if (href) {
+                let aTag = document.createElement('a');
+                aTag.download = item.name;
+                aTag.href = href;
+                aTag.click();
+                URL.revokeObjectURL(href);//释放url
+            }
+        }
+
+        /**
+         * 通过文件名称获取对应的后缀
+         * @param name 文件名称
+         */
+        const getSuffixByName = (name: string) => {
+            const res = /\.\w+$/.exec(name);
+            return res ? res[0] : "";
+        }
+
+        // 文件改变的回调
+        const fileChange = (...argu: any) => {
+            if (refFile.value && refFile.value.files) {
+                const fileList = Array.from(refFile.value.files).map(file => {
+                    const item: FileType = {
+                        name: file.name,
+                        size: file.size,
+                        state: "wait",
+                        progress: 0,
+                        type: file.type,
+                        suffix: getSuffixByName(file.name),
+                        file
+                    }
+                    return reactive(item);
+                });
+                debugger;
+                // 判断文件超出数量限制
+                if (limit.value) {
+                    // 剩余可以上传的数量
+                    const residue = limit.value - files.length;
+                    // 上传的数量超过剩余的数量则不可以进行上传
+                    if (fileList.length > residue) {
+                        return;
+                    }
+                }
+
+                // 判断文件大小超过文件大小限制
+                if (fileSize.value) {
+                    fileList.forEach(item => {
+                        if (item.size > fileSize.value) {
+                            item.state = "reject";
+                        }
+                    });
+                }
+
                 // 清空当前的文件
-                refFile.value.value= "";
+                refFile.value.value = "";
                 // 返回当前的文件集合
-                console.log(files);
+                fileList.forEach(file => {
+                    files.push(file);
+                    props.upload ? props.upload(file) : upload(file);
+                });
             }
         }
 
@@ -100,11 +206,11 @@ const FileUpload = defineComponent({
 
             // 展示按钮的上传
             const renderButtonUpload = () => {
-                return <Button>
+                return <Button size={size.value}>
                     <div class="m-file-upload-btn">
                         点击上传
                         <span class="desc">
-                            {`${files.value.length || 0}/${limit.value || 1}`}
+                            {`${files.length || 0}/${limit.value || 1}`}
                         </span>
                         {renderUploadInput()}
                     </div>
@@ -121,13 +227,112 @@ const FileUpload = defineComponent({
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>
                         </span>
-                        {`点击或将文件拖拽到此处上传 ${files.value.length || 0}/${limit.value || 1}`}
+                        {`点击或将文件拖拽到此处上传 ${files.length || 0}/${limit.value || 1}`}
                     </div>
                     <div class="m-file-upload-drag-desc" title={desc}>
                         {dropContent.value || accepts.value ? desc : ""}
                     </div>
                     {renderUploadInput()}
                 </div>
+            }
+
+            const renderProgress = (item: FileType) => {
+                console.log(item);
+                if (item.state !== "pending") {
+                    return null
+                }
+
+                const style = {
+                    width: `${item.progress}%`
+                }
+
+                return <div class="m-file-upload-list-item-file-progress">
+                    <div style={style} class="m-file-upload-list-item-file-progress-rate"></div>
+                </div>
+            }
+
+            // 渲染下载的集合
+            const renderFileList = (items: FileType[]) => {
+                // 删除下载项
+                const remove = (item: FileType) => {
+                    const index = items.indexOf(item);
+                    if (index != -1) {
+                        items.splice(index, 1);
+                    }
+                }
+
+                return <div class="m-file-upload-list">
+                    {
+                        items.map(item => <div class="m-file-upload-list-item">
+                            <div class="m-file-upload-list-item-icon">
+                                {renderFileIcon(item)}
+                            </div>
+                            <div class="m-file-upload-list-item-file">
+                                {/* 文件名称 */}
+                                <div class="m-file-upload-list-item-file-name" title={item.name}>
+                                    {item.name}
+                                </div>
+                                {
+                                    item.state !== "pending" ? <div class="m-file-upload-list-item-file-operate">
+                                        {
+                                            renderOperateIcon(item)
+                                        }
+                                    </div> : null
+                                }
+
+                                <div class="m-file-upload-list-item-file-delete" onClick={() => remove(item)}>
+                                    <IconMeriActionClose size={10}></IconMeriActionClose>
+                                </div>
+
+                                {/* 渲染进度条 */}
+                                {
+                                    renderProgress(item)
+                                }
+                            </div>
+                        </div>)
+                    }
+                </div>
+            }
+
+            // 渲染文件icon
+            const renderFileIcon = (item: FileType) => {
+                if (item.suffix) {
+                    // CAD
+                    if (/\.cad$/.test(item.suffix)) return <IconMeriComponentFileTypeCad width={20} height={24} />
+
+                    if (/\.(xlsx|xls)$/.test(item.suffix)) return <IconMeriComponentFileTypeExcel width={20} height={24} />
+
+                    if (/\.(jpg|png|gif)$/.test(item.suffix)) return <IconMeriComponentFileTypePngjpggif width={20} height={24} />
+
+                    if (/\.(mov)$/.test(item.suffix)) return <IconMeriComponentFileTypeMov width={20} height={24} />
+
+                    if (/\.(mp3)$/.test(item.suffix)) return <IconMeriComponentFileTypeMp3 width={20} height={24} />
+
+                    if (/\.(pdf)$/.test(item.suffix)) return <IconMeriComponentFileTypePdf width={20} height={24} />
+
+                    if (/\.(ppt|pptx)$/.test(item.suffix)) return <IconMeriComponentFileTypePpt width={20} height={24} />
+
+                    if (/\.(docx|doc)$/.test(item.suffix)) return <IconMeriComponentFileTypeWord width={20} height={24} />
+
+                    if (/\.(zip|rar)$/.test(item.suffix)) return <IconMeriComponentFileTypeZip width={20} height={24} />
+                }
+
+                return <IconMeriComponentFileTypeUnknown width={20} height={24}/>
+            }
+
+            // 渲染操作图标
+            const renderOperateIcon = (item: FileType) => {
+
+                // 失败或者等待时可以进行上传
+                if (item.state === "wait" || item.state === "reject") {
+                    return <span onClick={() => upload(item)}><IconMeriActionRefresh size={10}></IconMeriActionRefresh></span>
+                }
+                // 已经上传成功后进行下载
+                if (item.state === "resolve") {
+                    return <span onClick={() => download(item)}><IconMeriActionDownload size={10}></IconMeriActionDownload></span>
+                }
+
+                return null;
             }
 
             return (
@@ -137,6 +342,9 @@ const FileUpload = defineComponent({
                             renderButtonUpload()
                         }
                     </div>
+                    {
+                        renderFileList(files)
+                    }
                 </div>
             )
         }

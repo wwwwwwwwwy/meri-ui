@@ -6,7 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-file-upload :multiple="true" :limit="9"> </m-file-upload>
+		<m-file-upload :multiple="true" :action="'/api/upload/meos'" :limit="9"> </m-file-upload>
 	</div>
 </template>
 
