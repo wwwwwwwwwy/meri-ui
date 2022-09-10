@@ -41,7 +41,7 @@ const fileUploadProps = {
     // 上传数量限制
     limit: {
         type: Number as PropType<number>,
-        default: 1
+        default: 9
     },
     // 是否支持多选
     multiple: {
@@ -98,21 +98,6 @@ const fileUploadProps = {
         type: Object as PropType<CSSProperties>,
         default: () => ({})
     },
-    // 文件卡片宽度
-    width: {
-        type: Number as PropType<number>,
-        default: 360
-    },
-    // 文件卡片高度
-    height: {
-        type: Number as PropType<number>,
-        default: 48
-    },
-    // 卡片排列
-    display: {
-        type: String as PropType<DisplayType>,
-        default: 'row'
-    },
     // 拖拽区域文字标题
     dropTitle: {
         type: String as PropType<string>,
@@ -122,16 +107,6 @@ const fileUploadProps = {
     dropContent: {
         type: String as PropType<string>,
         default: ''
-    },
-    // 拖拽区域宽度
-    dropWidth: {
-        type: Number as PropType<number>,
-        default: 400
-    },
-    // 拖拽区域高度
-    dropHeight: {
-        type: Number as PropType<number>,
-        default: 96
     },
     // 已经长传的文件集合
     files: {

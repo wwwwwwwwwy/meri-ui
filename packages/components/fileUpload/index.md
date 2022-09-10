@@ -58,29 +58,69 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称     | 类型   | 可选值                                     | 默认值    | 说明                           |
-| :------- | :----- | :----------------------------------------- | :-------- | :----------------------------- |
-| host     | String | 无                       |   无   | 图片请求服务根地址             |
-| action | String |  无                       |   无   | 图片上传请求的接口             |
-| multiple    | Boolean | true/false              | false   |   上传是否可以选择多个               |
-| accept  | String | 无             |  | 自定义文件类型               |
-| limit | Number |  无                                          | 9       | 可上传文数 
-| disabled    | Boolean | true/false              | false   |   是否禁用上传文件               |      
-| width    | Number | 无            | 400   |   文件卡片宽度               |   
-| height    | Number | 无            | 48   |   文件卡片高度               |     
-| display    | String | row/column            | column  |   卡片排列               | 
-| dropTitle    | String |无            | 无  |   拖拽区域文字               |    
-| dropContent    | String |无            | 无  |   拖拽区域内容文字               |        
-| dropWidth    | Number | 无            | 400   |   拖拽区域宽度               |  
-| dropHeight    | Number | 无            | 400   |   拖拽区域高度               |     
+| 名称          | 类型                       | 可选值             | 默认值           | 说明                                                                     |
+| :------------ | :------------------------- | :----------------- | :--------------- | :----------------------------------------------------------------------- |
+| host          | String                     | 无                 | 无               | 文件请求服务根地址 需要满足host+FileType 能访问到                        |
+| action        | String                     | 无                 | 无               | 文件上传请求的接口                                                       |
+| fileSize      | Number                     | Number             | 5242880          | 文件最大上传的字节数                                                     |
+| multiple      | Boolean                    | true/false         | false            | 上传是否可以选择多个                                                     |
+| accepts       | String                     | 无                 | 全类型           | 自定义文件类型                                                           |
+| limit         | Number                     | 无                 | 9                | 可上传文数                                                               |
+| size          | Size                       | large/medium/small | medium           | 文件上传按钮的大小                                                       |
+| type          | String                     | "drop"/"button"    | button           | 上传的展示形式，是拖拽上传，还是按钮上传（只是外观不同，本身都支持拖拽） |
+| disabled      | Boolean                    | true/false         | false            | 是否禁用上传文件                                                         |
+| uplaodStlye   | Object                     | 无                 | 上传按钮的样式   | 上传按钮的样式                                                           |
+| fileListStyle | Object                     | 无                 | 已上传列表的样式 | 已上传列表的样式                                                         |
+| fileItemStyle | Object                     | 无                 | 已上传文件的样式 | 已上传文件的样式                                                         |
+| dropTitle     | String                     | 无                 | 无               | 拖拽区域文字                                                             |
+| dropContent   | String                     | 无                 | 无               | 拖拽区域内容文字                                                         |
+| files         | FileType[]                 | 无                 | []               | 已经上传的文件集合                                                       |
+| upload        | (item: FileType) => void   | 无                 | 无               | 自定义上传的方法度                                                       |
+| valite        | (item: FileType) => string | void               | 无               | 自定义校验方法，校验完成后可以将错误提示信息返回                         |
         
 
+### FileType 
+
+```typescript
+// 当前已经上传的文件集合
+export type FileType = {
+    // 文件服务器对应得Key
+    key?: string,
+    // 文件的完成路径
+    src?: string,
+    // 文件名称
+    name: string,
+    // 文件的体积
+    size?: number,
+    // 文件类型(标准文件类型)
+    type?: string,
+    // 文件的后缀
+    suffix?: string,
+    // 当前文件对象
+    file?: File,
+    // 状态
+    state: "wait" | "pending" | "resolve" | "reject",
+    // 进度
+    progress?: number,
+    // 校验失败的信息
+    message?: string,
+}
+```
+
+### expose
+
+| 名称  | 类型       | 说明                    |
+| :---- | :--------- | :---------------------- |
+|       |
+| files | FileType[] | 当前组件中的的所有文件  |
+| input | input:file | 组件中的input:file 对象 |
 
 ### Events
 
-| 名称    | 参数       | 说明                     |
-| :------ | :--------- | :----------------------- |
-|
-| changList  | (list: Array) | 已上传成功或者删除后的一个回调 |
+| 名称   | 参数                                 | 说明                                                 |
+| :----- | :----------------------------------- | :--------------------------------------------------- |
+|        |
+| delete | (files:FileType[], item:FileType)    | 删除后的回调，files删除后剩余文件，item:被删除的文件 |
+| uploda | (files:FileType[], items:FileType[]) | 上传后的回调，files上传后所有文件，item:被上传的文件 |
 
 

@@ -38,7 +38,7 @@ const imageUploadProps = {
     // 上传数量限制
     limit: {
         type: Number as PropType<number>,
-        default: 1
+        default: 9
     },
     // 是否支持多选
     multiple: {
@@ -62,22 +62,12 @@ const imageUploadProps = {
     },
     fileSize: {
         type: Number as PropType<number>,
-        default: 5242880
+        default: Number.MAX_SAFE_INTEGER
     },
     // 当前组件是否禁用
     disabled: {
         type: Boolean as PropType<boolean>,
         default: false
-    },
-    // 文件卡片宽度
-    width: {
-        type: Number as PropType<number>,
-        default: 360
-    },
-    // 文件卡片高度
-    height: {
-        type: Number as PropType<number>,
-        default: 48
     },
     // 拖拽区域文字标题
     dropTitle: {

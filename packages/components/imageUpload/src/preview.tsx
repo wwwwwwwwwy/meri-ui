@@ -8,7 +8,7 @@
 import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, PropType, CSSProperties, computed, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriActionAdd, IconMeriActionMinus, IconFrame48097332, IconMeriComponentCancel, IconMeriComponentChevronLeft, IconMeriComponentChevronRight } from 'meri-icon'
+import { IconMeriActionAdd, IconMeriActionMinus, IconFrame48097332, IconMeriComponentClose, IconMeriComponentChevronLeft, IconMeriComponentChevronRight } from 'meri-icon'
 import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
 import color from "../../utils/color";
 import { useDraggable } from '@vueuse/core';
@@ -20,119 +20,171 @@ const Preview = defineComponent({
         // 上传数量限制
         index: {
             type: Number as PropType<number>,
-            default: 0
+            default: -1
         },
         // 上传数量限制
         files: {
             type: Array as PropType<FileType[]>,
             default: []
         },
+        // 上传的Host
+        host: {
+            type: String as PropType<string>,
+            default: false
+        },
+        modelValue: {
+            type: Boolean as PropType<boolean>,
+            default: false
+        }
     },
+    emits: ["update:modelValue"],
     setup(props, { slots, emit, expose }) {
 
         let {
-            index,
             files,
         } = toRefs(props);
+
+        const index = ref(props.index);
 
         let image = ref<HTMLElement>();
         let img = ref<HTMLImageElement>();
 
-        // 用户保存图片的真实大小
-        let imgWidth = ref(0);
-        let imgHeight = ref(0);
-        // 放大缩小的比例
-        let scale = ref(1);
-        // 图片的宽高样式用于被放大缩小
-        const scaleStyle = reactive<CSSProperties>({
+        // 当前加载的图片地址
+        let src = ref<string>();
+
+        //  获取图片地址
+        const getSrc = (i: number) => {
+
+            console.log(index.value);
+
+            // i = i || index.value;
+
+            const item = files.value[i];
+            // 如果找不到则为空
+            if (!item) return "";
+
+            if (item.src) {
+                src.value = item.src;
+            }
+
+            if (item.key && props.host) {
+                src.value = `${props.host}${item.key}`;
+            }
+
+            if (item.file) {
+                src.value = URL.createObjectURL(item.file);
+            }
+
+            return "";
+        }
+
+        // 左侧换控制
+        const showLeft = computed(() => {
+            return index.value !== 0;
+        })
+        // 右切换控制
+        const showRight = computed(() => {
+            return index.value < files.value.length - 1;
         })
 
-        // 拖动定位
-        const { x, y } = useDraggable(image, {
-            initialValue: { x: 40, y: 40 },
-        })
+        // 对应的定位信息
+        let top = ref(0);
+        let left = ref(0);
+        // 放大缩小的比例
+        let scale = ref(1);
 
         const style = computed<CSSProperties>(() => {
             return {
-                transform: `translate(${x.value}px, ${y.value}px)`
+                transform: `translate(${left.value}px, ${top.value}px)`
             }
         })
 
-        const setScaleStyle = () => {
-
-            if (imgWidth.value === 0) {
-                return
-            } else if (img.value && img.value.width && img.value.height) {
-
-                // 保存新的宽高
-                const newWidth = imgWidth.value * scale.value;
-                const newHeight = imgHeight.value * scale.value;
-                // 计算位移的距离
-                const moveX = (newWidth - img.value.width) / 2;
-                const moveY = (newHeight - img.value.height) / 2;
-                // 改变当前的体积
-                scaleStyle.width = `${imgWidth.value * scale.value}px`;
-                scaleStyle.height = `${imgHeight.value * scale.value}px`;
-
-
-                // console.log(x.value);
-                // console.log(y.value);
+        // 图片的宽高样式用于被放大缩小
+        const scaleStyle = computed<CSSProperties>(() => {
+            return {
+                scale: scale.value || 1
             }
-        }
+        })
+
+        // 拖动定位
+        useDraggable(image, {
+            initialValue: { x: 40, y: 40 },
+            onMove(x, e) {
+                left.value += e.movementX * (1 / scale.value);
+                top.value += e.movementY * (1 / scale.value);
+            },
+        })
 
 
         // 恢复比例
         const scaleInit = () => {
             scale.value = 1;
-            setScaleStyle();
         }
 
         // 放大
         const scaleAdd = () => {
             if (scale.value < 2) {
                 scale.value += 0.2;
-                scale.value = round(scale.value, 1);
+                scale.value = Math.min(round(scale.value, 1), 2);
             }
-            setScaleStyle();
         }
 
         // 缩小
         const scaleSubtract = () => {
             if (scale.value > 0) {
                 scale.value -= 0.2;
-                scale.value = round(scale.value, 1);
+                scale.value = Math.max(round(scale.value, 1), 0.2);
             }
-            setScaleStyle();
         }
 
         const onLoad = () => {
             if (img.value) {
-                imgWidth.value = img.value.width;
-                imgHeight.value = img.value.height;
-
-                setScaleStyle();
-                console.log(img.value.width)
-                console.log(img.value.height)
+                left.value = (document.documentElement.clientWidth - img.value.width) / 2;
+                top.value = (document.documentElement.clientHeight - img.value.height) / 2;
+                // 重置比例
+                scaleInit();
             }
         }
+
+        const cancel = () => {
+            emit("update:modelValue", false);
+        }
+
+
+        getSrc(index.value);
 
         return () => {
 
             return (
                 <Teleport to="body">
                     <div class="m-image-preview">
+                        {/* 遮罩层 */}
+                        <div class="m-image-preview-mask"></div>
+
                         {/* 预览的图片 */}
-                        <div class="m-image-preview-image" style={[style.value, scaleStyle]} ref={image} >
-                            <div class="m-image-preview-image-mask" style={scaleStyle}></div>
-                            <img ref={img} onLoad={onLoad} style={scaleStyle} src="https://gapmdev.persagy.com/api//upload/fms/1662794931423业务认识.png" alt="" />
-                        </div>
+                        {
+                            src.value ? <div class="m-image-preview-image" style={[style.value, scaleStyle.value]} ref={image} >
+                                <div class="m-image-preview-image-mask"></div>
+                                <img ref={img} onLoad={onLoad} src={src.value} />
+                            </div> : null
+                        }
+
 
                         {/* 左右切换按钮 */}
-                        <div class="m-image-preview-btn m-image-preview-btn-left">
-                            <IconMeriComponentChevronLeft></IconMeriComponentChevronLeft>
-                        </div>
-                        <div class="m-image-preview-btn m-image-preview-btn-right">
-                            <IconMeriComponentChevronRight></IconMeriComponentChevronRight>
+                        {
+                            showLeft.value ? <div class="m-image-preview-btn m-image-preview-btn-left" onClick={() => getSrc(--index.value)}>
+                                <IconMeriComponentChevronLeft></IconMeriComponentChevronLeft>
+                            </div> : null
+                        }
+                        {
+                            showRight.value ? <div class="m-image-preview-btn m-image-preview-btn-right" onClick={() => getSrc(++index.value)}>
+                                <IconMeriComponentChevronRight></IconMeriComponentChevronRight>
+                            </div> : null
+                        }
+
+                        {/* 取消弹窗按钮 */}
+                        <div class="m-image-preview-cancel" onClick={cancel}>
+                            <IconMeriComponentClose size={32}></IconMeriComponentClose>
                         </div>
 
                         {/* 放大缩小 */}

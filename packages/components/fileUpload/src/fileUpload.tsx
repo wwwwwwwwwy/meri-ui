@@ -11,11 +11,12 @@ import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
 import fileUploadProps, { FileType, FileMessage } from "./fileUploadProps"
 import DropIcon from './icon/dropIcon';
+import Preview from "../../imageUpload/src/preview";
 
 const FileUpload = defineComponent({
     name: "FileUpload",
     props: fileUploadProps,
-    emits: ['change', 'changList'],
+    emits: ['delete', 'upload'],
     components: {
         Button,
     },
@@ -39,12 +40,13 @@ const FileUpload = defineComponent({
             uplaodStlye
         } = toRefs(props);
 
-        console.log(fileListStyle);
-
         // 文件上传的DOM
         const refFile = ref<HTMLInputElement>();
         // 当前的文件列表
         let files = reactive<FileType[]>([]);
+
+        let showFiles = reactive<FileType[]>([]);
+        let showPreview = ref(false);
 
         watch([propsFiles], ([propsFiles]) => {
 
@@ -102,23 +104,29 @@ const FileUpload = defineComponent({
             }
         }
 
+        const getSrc = (item: FileType) => {
+
+            let src = "";
+
+            if (item.src) {
+                src = item.src;
+            }
+
+            if (item.key && props.host) {
+                src = `${props.host}${item.key}`;
+            }
+
+            if (item.file) {
+                src = URL.createObjectURL(item.file);
+            }
+
+            return src;
+        }
+
         // 进行下载
         const download = async (item: FileType) => {
 
-            let href;
-
-            if (item.file) {
-                let aTag = document.createElement('a');
-                aTag.download = item.name;
-                let href = URL.createObjectURL(item.file);//获取url
-                aTag.href = href;
-                aTag.click();
-                URL.revokeObjectURL(href);//释放url
-            } else if (item.src) {
-                href = item.src;
-            } else if (item.key) {
-                href = `${props.host}${item.key}`;
-            }
+            let href = getSrc(item);
 
             if (href) {
                 let aTag = document.createElement('a');
@@ -190,6 +198,8 @@ const FileUpload = defineComponent({
                     files.push(file);
                     props.upload ? props.upload(file) : upload(file);
                 });
+
+                emit("upload", files, fileList);
             }
         }
 
@@ -237,7 +247,7 @@ const FileUpload = defineComponent({
             }
 
             const renderProgress = (item: FileType) => {
-           
+
                 if (item.state !== "pending") {
                     return null
                 }
@@ -251,6 +261,51 @@ const FileUpload = defineComponent({
                 </div>
             }
 
+            // 预览当前图片
+            const previewImage = (item: FileType) => {
+                console.log(item);
+
+                if (isPdfByType(item)) {
+                    const href = getSrc(item);
+                    window.open(href);
+                    // console.log(getSrc(item));
+                }
+
+                if (!isImageByType(item)) return;
+                showFiles = [item];
+                showPreview.value = true;
+            }
+
+            const isPdfByType = (item: FileType) => {
+
+                if (!item.type && !item.suffix) return false;
+
+                if (item.type) {
+                    return /application\/pdf/.test(item.type);
+                }
+
+                if (item.suffix) {
+                    return /\.(pdf)$/.test(item.suffix);
+                }
+
+                return false;
+            }
+
+            // 根据文件类型判断其是否是图片
+            const isImageByType = (item: FileType) => {
+                if (!item.type && !item.suffix) return false;
+
+                if (item.type) {
+                    return /image\/*/.test(item.type);
+                }
+
+                if (item.suffix) {
+                    return /\.(jpg|png|gif)$/.test(item.suffix);
+                }
+
+                return false;
+            }
+
             // 渲染下载的集合
             const renderFileList = (items: FileType[]) => {
                 // 删除下载项
@@ -259,11 +314,16 @@ const FileUpload = defineComponent({
                     if (index != -1) {
                         items.splice(index, 1);
                     }
+
+                    emit("delete", files, item)
                 }
+
 
                 return <div class="m-file-upload-list" style={fileListStyle.value}>
                     {
-                        items.map(item => <div class={["m-file-upload-list-item", item.message ? "m-file-upload-list-item-error" : ""]} style={fileItemStyle.value}>
+                        items.map(item => <div class={["m-file-upload-list-item", item.message ? "m-file-upload-list-item-error" : ""]} onClick={() => previewImage(item)} style={[fileItemStyle.value, {
+                            cursor: isImageByType(item) || isPdfByType(item) ? "pointer" : void 0
+                        }]}>
                             {
                                 item.message ? <div class="m-file-upload-list-item-error-message">{item.message}</div> : null
                             }
@@ -348,6 +408,11 @@ const FileUpload = defineComponent({
                     </div>
                     {
                         renderFileList(files)
+                    }
+
+                    {/* 展示图片 */}
+                    {
+                        showPreview.value ? <Preview  {...{ 'onUpdate:modelValue': (value) => showPreview.value = value }} files={showFiles} index={0} modelValue={showPreview.value} ></Preview> : null
                     }
                 </div>
             )

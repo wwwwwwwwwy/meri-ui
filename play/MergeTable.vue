@@ -6,7 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-fileUpload :type="'drop'" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'>
+		<m-fileUpload accepts=".xls,.xlsx" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'>
 		</m-fileUpload>
 	</div>
 </template>
@@ -31,6 +31,14 @@ export default defineComponent({
 })
 </script>
 <style>
+html,
+body {
+	padding: 0;
+	margin: 0;
+	height: 100vh;
+	width: 100vw;
+}
+
 .container {
 	width: 750px;
 	height: 450px;

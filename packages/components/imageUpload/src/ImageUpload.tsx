@@ -8,16 +8,16 @@
 import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriActionAdd, IconMeriActionMinus, IconFrame48097332, IconMeriComponentCancel, IconMeriComponentChevronLeft, IconMeriComponentChevronRight } from 'meri-icon'
+import { IconMeriActionAdd, IconMeriComponentCancel } from 'meri-icon'
 import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
 import color from "../../utils/color";
 import { useDraggable } from '@vueuse/core';
 import Preview from "./preview";
 
 const ImageUpload = defineComponent({
-    name: "FileUpload",
+    name: "ImageUpload",
     props: imageUploadProps,
-    emits: ['change', 'changList'],
+    emits: ['delete', 'upload'],
     components: {
         Button,
     },
@@ -42,6 +42,9 @@ const ImageUpload = defineComponent({
         const refFile = ref<HTMLInputElement>();
         // 当前的文件列表
         let files = reactive<FileType[]>([]);
+        // 是否展示预览框
+        let showPreview = ref(false);
+        let showPreviewIndex = ref(-1);
 
         watch([propsFiles], ([propsFiles]) => {
 
@@ -89,6 +92,13 @@ const ImageUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
+
+                    try {
+
+                    } catch (error) {
+
+                    }
+
                     // 下载完成
                     item.state = "resolve";
 
@@ -187,6 +197,8 @@ const ImageUpload = defineComponent({
                     files.push(file);
                     props.upload ? props.upload(file) : upload(file);
                 });
+
+                emit("upload", files, fileList);
             }
         }
 
@@ -213,7 +225,7 @@ const ImageUpload = defineComponent({
                 <div class="m-image-upload-item-input-icon">
                     <IconMeriActionAdd color={color.gray[500]}></IconMeriActionAdd>
                 </div>
-                <div class="m-image-upload-item-input-tilte">添加图片</div>
+                <div class="m-image-upload-item-input-tilte">{dropTitle.value}</div>
                 <div class="m-image-upload-item-input-num">{`${files.length || 0}/${limit.value || 1}`}</div>
             </div> : null;
         }
@@ -224,6 +236,8 @@ const ImageUpload = defineComponent({
             if (index != -1) {
                 files.splice(index, 1);
             }
+
+            emit("delete", files, item)
         }
 
         // 获取图片地址
@@ -274,10 +288,17 @@ const ImageUpload = defineComponent({
                             <div class="m-image-upload-item-image-progress-rate" style={style}></div>
                         </div></> : null
                 }
-                <div class="m-image-upload-item-image-img">
+                <div class="m-image-upload-item-image-img" onClick={() => previewImage(item)}>
                     <img src={src} />
                 </div>
             </div>;
+        }
+
+        // 预览当前图片
+        const previewImage = (item: FileType) => {
+            const index = files.indexOf(item);
+            showPreviewIndex.value = index;
+            showPreview.value = true;
         }
 
 
@@ -291,55 +312,6 @@ const ImageUpload = defineComponent({
         const { x, y, style } = useDraggable(image, {
             initialValue: { x: 40, y: 40 },
         })
-
-        // 预览图片
-        const renderPreview = (items: FileType[], index: number) => {
-
-            console.log("renderPreview");
-            // 获取当前图片
-            const item = items[index];
-
-
-            const { x, y, style } = useDraggable(image, {
-                initialValue: { x: 40, y: 40 },
-            })
-
-            console.log(style);
-
-            return <Teleport to="body">
-                <div class="m-image-preview">
-
-                    {/* 预览的图片 */}
-                    <div class="m-image-preview-image" style={style.value} ref={image} >
-                        Drag me! I am at {x.value}, {y.value}
-                    </div>
-
-
-                    {/* 左右切换按钮 */}
-                    <div class="m-image-preview-btn m-image-preview-btn-left">
-                        <IconMeriComponentChevronLeft></IconMeriComponentChevronLeft>
-                    </div>
-                    <div class="m-image-preview-btn m-image-preview-btn-right">
-                        <IconMeriComponentChevronRight></IconMeriComponentChevronRight>
-                    </div>
-
-                    {/* 放大缩小 */}
-                    <div class="m-image-preview-control">
-                        <div class="m-image-preview-control-item">
-                            <IconMeriActionAdd color={color.gray[900]}></IconMeriActionAdd>
-                        </div>
-                        <div class="m-image-preview-control-line"></div>
-                        <div class="m-image-preview-control-item">
-                            <IconFrame48097332 color={color.gray[900]}></IconFrame48097332>
-                        </div>
-                        <div class="m-image-preview-control-line"></div>
-                        <div class="m-image-preview-control-item">
-                            <IconMeriActionMinus color={color.gray[900]}></IconMeriActionMinus>
-                        </div>
-                    </div>
-                </div>
-            </Teleport >
-        }
 
         return () => {
 
@@ -357,7 +329,7 @@ const ImageUpload = defineComponent({
 
                     {/* 展示图片 */}
                     {
-                        <Preview></Preview>
+                        showPreview.value ? <Preview  {...{ 'onUpdate:modelValue': (value) => showPreview.value = value }} files={files} index={showPreviewIndex.value} modelValue={showPreview.value} ></Preview> : null
                     }
 
                 </div>
