@@ -16,7 +16,7 @@ export default defineComponent({
 
     const click = () => {
       console.log("click");
-      console.log(input);
+      console.log(input.value.input.click());
     }
 
     return { input, click }

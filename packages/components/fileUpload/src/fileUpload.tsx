@@ -5,27 +5,12 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, ref, reactive, computed, toRef, toRefs, watch, } from 'vue';
+import { defineComponent, h, ref, reactive, toRefs, watch, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
-import fileUploadProps, { FileType } from "./fileUploadProps"
-import CadIcon from "./icon/cadIcon";
-import ExcleIcon from './icon/excleIcon';
-import ImgIcon from './icon/imgIcon'
-import MovIcon from './icon/movIcon'
-import Mp3Icon from './icon/mp3Icon'
-import PdfIcon from './icon/pdfIcon'
-import PptIcon from './icon/pptIcon'
-import UnknowIcon from './icon/unknowIcon'
-import WordIcon from './icon/wordIcon'
-import ZipIcon from './icon/zipIcon'
-import DropIcon from './icon/dropIcon'
-
-import RepeatIcon from './icon/repeatIcon';
-
-import { cloneDeep, divide } from 'lodash'
+import fileUploadProps, { FileType, FileMessage } from "./fileUploadProps"
+import DropIcon from './icon/dropIcon';
 
 const FileUpload = defineComponent({
     name: "FileUpload",
@@ -34,7 +19,7 @@ const FileUpload = defineComponent({
     components: {
         Button,
     },
-    setup(props, { slots, emit }) {
+    setup(props, { slots, emit, expose }) {
 
         let {
             limit,
@@ -46,20 +31,20 @@ const FileUpload = defineComponent({
             type,
             disabled,
             fileSize,
-            width,
-            height,
-            display,
             dropTitle,
             dropContent,
-            dropWidth,
-            dropHeight,
-            files: propsFiles
+            files: propsFiles,
+            fileListStyle,
+            fileItemStyle,
+            uplaodStlye
         } = toRefs(props);
+
+        console.log(fileListStyle);
 
         // 文件上传的DOM
         const refFile = ref<HTMLInputElement>();
         // 当前的文件列表
-        const files = reactive<FileType[]>([]);
+        let files = reactive<FileType[]>([]);
 
         watch([propsFiles], ([propsFiles]) => {
 
@@ -168,7 +153,7 @@ const FileUpload = defineComponent({
                     }
                     return reactive(item);
                 });
-                debugger;
+
                 // 判断文件超出数量限制
                 if (limit.value) {
                     // 剩余可以上传的数量
@@ -182,10 +167,20 @@ const FileUpload = defineComponent({
                 // 判断文件大小超过文件大小限制
                 if (fileSize.value) {
                     fileList.forEach(item => {
-                        if (item.size > fileSize.value) {
+                        if (item.size && item.size > fileSize.value) {
                             item.state = "reject";
+                            item.message = FileMessage.oversize;
                         }
                     });
+                }
+
+                if (props.valite) {
+                    for (const file of fileList) {
+                        const message = props.valite(file);
+                        if (message) {
+                            file.message = message;
+                        }
+                    }
                 }
 
                 // 清空当前的文件
@@ -198,15 +193,20 @@ const FileUpload = defineComponent({
             }
         }
 
-        return () => {
+        expose({
+            files,
+            input: refFile
+        })
 
+        return () => {
+            // 渲染真实的文件组件
             const renderUploadInput = () => {
-                return <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" accept={accepts.value} multiple={multiple.value} type="file" />;
+                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" accept={accepts.value} multiple={multiple.value} type="file" />;
             }
 
             // 展示按钮的上传
             const renderButtonUpload = () => {
-                return <Button size={size.value}>
+                return <Button disabled={disabled.value} size={size.value} style={uplaodStlye.value}>
                     <div class="m-file-upload-btn">
                         点击上传
                         <span class="desc">
@@ -222,12 +222,12 @@ const FileUpload = defineComponent({
 
                 const desc = dropContent.value ? dropContent.value : `支持文件类型：${accepts.value}`;
 
-                return <div class="m-file-upload-drag">
+                return <div class="m-file-upload-drag" style={uplaodStlye.value}>
                     <div class="m-file-upload-drag-title">
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>
                         </span>
-                        {`点击或将文件拖拽到此处上传 ${files.length || 0}/${limit.value || 1}`}
+                        {`${dropTitle.value || "点击或将文件拖拽到此处上传"} ${files.length || 0}/${limit.value || 1}`}
                     </div>
                     <div class="m-file-upload-drag-desc" title={desc}>
                         {dropContent.value || accepts.value ? desc : ""}
@@ -237,7 +237,7 @@ const FileUpload = defineComponent({
             }
 
             const renderProgress = (item: FileType) => {
-                console.log(item);
+           
                 if (item.state !== "pending") {
                     return null
                 }
@@ -261,9 +261,13 @@ const FileUpload = defineComponent({
                     }
                 }
 
-                return <div class="m-file-upload-list">
+                return <div class="m-file-upload-list" style={fileListStyle.value}>
                     {
-                        items.map(item => <div class="m-file-upload-list-item">
+                        items.map(item => <div class={["m-file-upload-list-item", item.message ? "m-file-upload-list-item-error" : ""]} style={fileItemStyle.value}>
+                            {
+                                item.message ? <div class="m-file-upload-list-item-error-message">{item.message}</div> : null
+                            }
+
                             <div class="m-file-upload-list-item-icon">
                                 {renderFileIcon(item)}
                             </div>
@@ -291,7 +295,7 @@ const FileUpload = defineComponent({
                             </div>
                         </div>)
                     }
-                </div>
+                </div >
             }
 
             // 渲染文件icon
@@ -317,7 +321,7 @@ const FileUpload = defineComponent({
                     if (/\.(zip|rar)$/.test(item.suffix)) return <IconMeriComponentFileTypeZip width={20} height={24} />
                 }
 
-                return <IconMeriComponentFileTypeUnknown width={20} height={24}/>
+                return <IconMeriComponentFileTypeUnknown width={20} height={24} />
             }
 
             // 渲染操作图标
@@ -339,7 +343,7 @@ const FileUpload = defineComponent({
                 <div class="m-file-upload">
                     <div class="m-file-upload-header">
                         {
-                            renderButtonUpload()
+                            type.value && type.value === "drop" ? renderDragUpload() : renderButtonUpload()
                         }
                     </div>
                     {

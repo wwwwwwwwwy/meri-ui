@@ -9,7 +9,7 @@ sidebarDepth: 2
 
 头像可以用来代表人物或对象， 支持三种类型：图标、图片和字符
 
-## 演示
+## 按钮上传
 
 ### 文件格式
 
@@ -32,16 +32,27 @@ sidebarDepth: 2
 ">
 </demo>
 
+### 自定义样式
+
+<demo src="./test/style.vue" langue="vue"  title="自定义样式" desc="上传文件的卡片高宽度可自定义，上传文件的布局排版可自定义
+">
+</demo>
+
 ### 尺寸
 
 <demo src="./test/size.vue" langue="vue"  title="尺寸" desc="按钮上传的尺寸遵循按钮规范，则可以根据场景采用small、medium、large">
 </demo>
 
-### 拖拽上传相关
+### 禁用状态
 
-<demo src="./test/test1.vue" langue="vue"  title="Demo演示" desc="图片上传
-">
+<demo src="./test/disable.vue" langue="vue"  title="disabled禁用" desc="通过 disabled 属性，对上传文件控件实现禁用">
 </demo>
+
+## 拖拽上传
+
+<demo src="./test/drag1.vue" langue="vue"  title="type属性" desc="通过 type 属性来显示不同的上传组件">
+</demo>
+
 
 ## API
 

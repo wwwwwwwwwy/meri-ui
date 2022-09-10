@@ -1,4 +1,4 @@
-import { PropType } from "vue";
+import { CSSProperties, PropType } from "vue";
 import { Size } from "../../utils/types";
 
 
@@ -7,6 +7,11 @@ export type DisplayType = "row" | "column";
 
 // 文件上传的方式
 export type UploadType = "drop" | "button";
+
+export enum FileMessage {
+    success = "校验成功",
+    oversize = "文件体积过大",
+}
 
 // 当前已经上传的文件集合
 export type FileType = {
@@ -27,7 +32,9 @@ export type FileType = {
     // 状态
     state: "wait" | "pending" | "resolve" | "reject",
     // 进度
-    progress?: number
+    progress?: number,
+    // 校验失败的信息
+    message?: string,
 }
 
 const fileUploadProps = {
@@ -69,12 +76,27 @@ const fileUploadProps = {
     // 文件上传的类型
     type: {
         type: String as PropType<UploadType>,
-        default: Size.medium
+        default: "button"
     },
     // 当前组件是否禁用
     disabled: {
         type: Boolean as PropType<boolean>,
         default: false
+    },
+    // 当前上传组件的样式
+    uplaodStlye: {
+        type: Object as PropType<CSSProperties>,
+        default: () => ({})
+    },
+    // 当前集合
+    fileListStyle: {
+        type: Object as PropType<CSSProperties>,
+        default: () => ({})
+    },
+    // 单个文件的样式
+    fileItemStyle: {
+        type: Object as PropType<CSSProperties>,
+        default: () => ({})
     },
     // 文件卡片宽度
     width: {
@@ -119,6 +141,9 @@ const fileUploadProps = {
     // 自定义的上传方法
     upload: {
         type: Function as PropType<(item: FileType) => void>
+    },
+    valite: {
+        type: Function as PropType<(item: FileType) => string | void>
     }
 } as const;
 

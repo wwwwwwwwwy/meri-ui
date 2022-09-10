@@ -6,44 +6,27 @@
 -->
 <template>
 	<div class="container">
-		<m-file-upload :multiple="true" :action="'/api/upload/meos'" :limit="9"> </m-file-upload>
+		<m-fileUpload :type="'drop'" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'>
+		</m-fileUpload>
 	</div>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
+import { CSSProperties, defineComponent, h, reactive, ref } from 'vue'
 import _ from 'lodash'
 export default defineComponent({
 	components: {},
 	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
+		const fileListStyle: CSSProperties = {
+			flexDirection: "row"
+		}
 
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				resizable: index != 3,
-				weight: 1
-			}))
-		)
+		const fileItemStyle: CSSProperties = {
+			"max-width": "300px"
+		}
 
-		return { list, data }
+		return { fileListStyle, fileItemStyle }
 	}
 })
 </script>

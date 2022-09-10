@@ -11,15 +11,16 @@
         position: relative;
 
         // 按钮的hover 高亮
-        .m-button{
+        .m-button:not(.disabled) {
             &:hover {
                 .m-file-upload-btn {
                     color: var(--blue-500);
+
                     .desc {
                         color: var(--blue-500);
                     }
                 }
-    
+
             }
         }
     }
@@ -40,13 +41,18 @@
         border-radius: 4px;
         background: var(--gray-50);
         border: 1px dashed var(--gray-400);
-        width: 400px;
+        // width: 400px;
         height: 96px;
         display: flex;
         flex-flow: column nowrap;
         justify-content: center;
         align-items: center;
         padding: 0 20px;
+
+        &:hover{
+            border-color: var(--blue-600);
+            background: var(--blue-50);
+        }
 
         &-title {
             font-size: 14px;
@@ -95,7 +101,7 @@
 
         &-item {
             display: flex;
-            margin-top: 20px;
+            margin: 20px 0;
             border: 1px solid var(--gray-300);
             border-radius: 8px;
             height: 48px;
@@ -105,6 +111,20 @@
             justify-content: flex-start;
             align-items: center;
             position: relative;
+            &:hover{
+                background: var(--gray-50);
+            }
+
+            &-error {
+                border-color: var(--red-500);
+
+                &-message {
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    color: var(--red-500);
+                }
+            }
 
             &-icon {
                 width: 20px;
