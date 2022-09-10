@@ -1,0 +1,124 @@
+.m-image-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    overflow: overlay;
+    z-index: 10;
+
+    &-image {
+        display: inline-block;
+        // position: absolute;
+        // width: 200px;
+        // height: 200px;
+        // top: 0;
+        // left: 0;
+        cursor: move;
+        transition: all .3;
+
+        &-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+            transition: all .3;
+        }
+
+        &>img {
+            // width: 300px;
+            // position: absolute;
+        }
+    }
+
+    &-btn {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        background: var(--gray-0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+
+        &>* {
+            fill: var(--gray-500);
+        }
+
+        &-left {
+            left: 32px;
+        }
+
+        &-right {
+            right: 32px;
+        }
+    }
+
+    &-control {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 128px;
+        height: 36px;
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: space-around;
+        align-items: center;
+        background: var(--gray-0);
+        box-shadow: 0px 4px 20px rgba(31, 36, 41, 0.12);
+        border-radius: 4px;
+        padding: 2px 8px;
+        z-index: 1;
+
+        &-line {
+            margin: 0 4px;
+            width: 1px;
+            background: var(--gray-300);
+            height: 12px;
+        }
+
+        &-item {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+    }
+
+    &-mask {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: var(--gray-600);
+        opacity: .5;
+    }
+
+    &-cancel {
+        position: fixed;
+        top: 24px;
+        right: 32px;
+        z-index: 2;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        overflow: hidden;
+        opacity: .8;
+        background: var(--gray-900);
+        cursor: pointer;
+
+        .fill_color {
+            fill: var(--gray-0);
+        }
+    }
+}

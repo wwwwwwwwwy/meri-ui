@@ -1,345 +1,199 @@
 @import '../../../theme/tools.less';
+@import "../../imageUpload/styles/preview.less";
 
 // 素有按钮的标签
-.m-fileUpload {
-
+.m-file-upload {
     font-size: 14px;
     box-sizing: border-box;
+    color: var(--gray-900);
+    width: 100%;
 
-    .m-fileUpload-base-content {
-        background-color: #fff;
-        cursor: pointer;
+    &-header {
         position: relative;
-        transition: all .36s;
-        width: fit-content;
 
-        .m-fileUpload-input {
-            cursor: pointer;
-            height: 100%;
-            left: 0;
-            opacity: 0;
-            position: absolute;
-            top: 0;
-            width: 100%;
-        }
+        // 按钮的hover 高亮
+        .m-button:not(.disabled) {
+            &:hover {
+                .m-file-upload-btn {
+                    color: var(--blue-500);
 
-        .m-label {
-            color: #1f2429;
-            line-height: 32px;
-            margin-right: 8px;
-        }
+                    .desc {
+                        color: var(--blue-500);
+                    }
+                }
 
-        .m-number {
-            color: #8d9399;
-            line-height: 32px;
+            }
         }
     }
 
-    .m-fileUpload-drop-content {
-        width: 400px;
-        height: 96px;
-        background: #F7F9FA;
-        border: 1px dashed #C4C9CF;
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: #1B2129;
+    // 展示按钮的上传
+    &-btn {
+        color: var(--gray-900);
         cursor: pointer;
-        position: relative;
-        margin-bottom: 10px;
-        .m-fileUpload-input {
-            cursor: pointer;
-            height: 100%;
-            left: 0;
-            opacity: 0;
-            position: absolute;
-            top: 0;
-            width: 100%;
+
+        .desc {
+            padding-left: 4px;
+            color: var(--gray-500);
+        }
+    }
+
+    // 拖拽上传
+    &-drag {
+        border-radius: 4px;
+        background: var(--gray-50);
+        border: 1px dashed var(--gray-400);
+        // width: 400px;
+        height: 96px;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        padding: 0 20px;
+
+        &:hover{
+            border-color: var(--blue-600);
+            background: var(--blue-50);
         }
 
-        .m-drop-desc {
+        &-title {
+            font-size: 14px;
+            color: var(--gray-900);
             display: flex;
-            flex-direction: row;
+            flex-flow: row nowrap;
             justify-content: center;
-             align-items: center;
-            .m-drop-up-icon {
-                margin-right: 10px;
-                height:20px;
+            align-items: center;
+
+            &-icon {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 0 8px;
             }
         }
 
-        .m-drop-accept {
-            color: #8B949E;
-            margin-top: 10px;
-            max-width: 300px;
-            white-space: nowrap;
+        &-desc {
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--gray-600);
+            max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
+            white-space: nowrap;
         }
     }
 
-    .m-fileUpload-drop-limit {
-        background: #F1F4F6;
-
-        .m-drop-text {
-            color: #C4C9CF;
-        }
-
-        .m-drop-max {
-            color: #C4C9CF;
-        }
-    }
-
-    // .m-fileUpload-hover:hover {
-    //     border: 1px solid var(--blue-600);
-    //     background: var(--blue-50);
-    //     color: var(--blue-600);
-    // }
-    .m-fileUpload-base-hover:hover {
-        border: 1px dashed var(--blue-600);
-        background: var(--blue-50);
-
-    }
-    .drop-enter{
-        border: 1px dashed var(--blue-600);
-        background: var(--blue-50);
-    }
-
-    // .m-fileUpload-hover:hover .m-label {
-    //     color: var(--blue-600)
-    // }
-
-    // .m-fileUpload-hover:hover .m-number {
-    //     color: var(--blue-600);
-    // }
-    .display-row{
-        flex-grow: row; 
-        margin-top: 10px;
-       .m-file-list{
-           margin-right: 10px;
-       }
-    }
-    .display-column{
-        flex-direction: column;
-        .m-file-list{
-            margin-top: 10px;
-        }
-    }
-    .m-file-content {
-        display: flex;
-        // flex-direction: column;
-     
-        cursor: pointer;
-
-        .m-common-file-box {
-            position: relative;
-            width: 400px;
-            height: 48px;
-            background: #FFFFFF;
-            border: 1px solid #E1E5EB;
-            border-radius: 8px;
-            padding: 0px 16px;
-            display: flex;
-            direction: wrap;
-            margin-bottom: 10px;
-            align-items: center;
-           justify-content: space-between;
-           .m-file-type-icon {
-            height: 29px;
-            width: 20px;
-            display: flex;
-            align-items: center;
-        }
-            .right-icon {
-                display: flex;
-                align-items: center;
-               padding-top: 4px;
-                .m-close-file {
-
-                }
-                .m-repeat-icon {
-                    margin-right: 14px;
-                }
-
-                .m-icon-split {
-                    margin-right: 14px;
-                    width: 0px;
-                    height: 12px;
-                    border: 1px solid #E1E5EB;
-                }
-
-            }
-
-            // .m-file-type-icon {
-            //     height: 24px;
-            //     width: 20px;
-            // }
-
-            // .m-close-file {
-            //     position: absolute;
-            //     right: 20px;
-            //     top: 17px;
-            // }
-
-            // .m-repeat-icon {
-            //     position: absolute;
-            //     right: 60px;
-            //     top: 17px;
-            // }
-
-            // .m-icon-split {
-            //     position: absolute;
-            //     right: 45px;
-            //     top: 18px;
-            //     width: 0px;
-            //     height: 12px;
-            //     border: 1px solid #E1E5EB;
-            // }
-
-            .m-file-text {
-                color: #1B2129;
-                line-height: 28px;
-                padding-left: 15px;
-             
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-
-            .m-process-all {
-                top: 38px;
-                left: 55px;
-                position: absolute;
-                width: 82%;
-                height: 3px;
-                background: #E9E9E9;
-                border-radius: 2px;
-
-            }
-
-            .m-process-load {
-                position: absolute;
-
-                height: 3px;
-                background: var(--blue-600);
-                border-radius: 2px;
-            }
-        }
-
-        .m-file-error {
-            border: 1px solid var(--red-400);
-        }
-    }
-    .m-file-hover:hover{
-        background: #F7F9FA;
-    }
-    .m-desc-error {
-        line-height: 26px;
-        color: #F55047;
-    }
-    .m-image-modal {
-        position: fixed;
-        width: 100%;
-        height: calc(100%);
-        background: rgba(100, 108, 115, 0.5);
-
+    &-file-input {
+        position: absolute;
         top: 0;
+        bottom: 0;
         left: 0;
-        z-index: 1000;
-
-        .m-close-img-modal {
-            position: absolute;
-            top: 24px;
-            right: 32px;
-            z-index: 2000;
-            cursor: pointer;
-        }
-
-        .m-turn-btn {
-            position: absolute;
-            top: 50%;
-            width: 32px;
-            height: 32px;
-            border-radius: 32px;
-            background: var(--gray-0);
-            z-index: 3000;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .m-turn-left-btn {
-            transform: rotate(180deg);
-            left: 24px;
-        }
-
-        .m-turn-right-btn {
-            right: 24px;
-        }
-
-        .m-footer-oprate-box {
-            position: absolute;
-            bottom: 20px;
-            left: calc(50% - 80px);
-            padding: 2px 16px;
-            width: 128px;
-            height: 32px;
-            background: var(--gray-0);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-
-            .m-spline-mark {
-                width: 0px;
-                height: 12px;
-                border: 1px solid #E1E5EB;
-            }
-        }
-
-        .m-img-content {
-            width: 100%;
-            // max-width: 100%;
-            // max-height: 80%;
-            height: 100%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-
-            .m-img-wrap {
-                height: 100%;
-                overflow: overlay;
-                display: flex;
-                align-items: center;
-            }
-
-            .m-img-box {
-                max-height: 100%;
-                // overflow-y: overlay;
-                -webkit-user-select: none;
-                -moz-user-select: none;
-                -o-user-select: none;
-                user-select: none;
-            }
-
-        }
-
-        .m-max-height {
-            max-height: 99vh;
-            max-width: 100vw;
-        }
+        right: 0;
+        opacity: 0;
+        cursor: pointer;
     }
 
-    .m-image-modal-status {
-        display: none;
-        transition-duration: 1s;
-        transition-timing-function: ease-in;
-        transition-delay: 100ms;
+    &-list {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        &-item {
+            display: flex;
+            margin: 20px 0;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            height: 48px;
+            padding: 12px 16px;
+            box-sizing: border-box;
+            flex-flow: row nowrap;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative;
+            &:hover{
+                background: var(--gray-50);
+            }
+
+            &-error {
+                border-color: var(--red-500);
+
+                &-message {
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    color: var(--red-500);
+                }
+            }
+
+            &-icon {
+                width: 20px;
+                height: 24px;
+                margin-right: 12px;
+            }
+
+            &-file {
+                position: relative;
+                display: flex;
+                flex-flow: row nowrap;
+                align-items: center;
+                flex: 1;
+
+                &-progress {
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    height: 1px;
+                    background: var(--gray-400);
+
+                    &-rate {
+                        position: absolute;
+                        top: 0;
+                        bottom: 0;
+                        left: 0;
+                        transition: width .3s;
+                        background: var(--blue-500);
+                    }
+
+                }
+
+                &-name {
+                    font-size: 14px;
+                    flex: 1;
+                    color: var(--gray-900);
+                    width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                &-delete {
+                    width: 10px;
+                    height: 10px;
+                    margin-left: 16px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    cursor: pointer;
+                }
+
+                &-operate {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 10px;
+                    height: 10px;
+                    padding-right: 16px;
+                    border-right: 1px solid var(--gray-300);
+                    cursor: pointer;
+                }
+            }
+
+
+
+
+        }
     }
 }

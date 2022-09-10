@@ -5,323 +5,334 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, ref, reactive,onMounted,nextTick, computed, toRef, } from 'vue';
+import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, } from 'vue';
+import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriComponentCancel, IconMeriActionAdd, IconMeriActionMinus } from 'meri-icon'
-import "meri-icon/lib/style.css"
-// import { BannerType } from "./ImageUploadProps"
-import imageUploadProps from "./ImageUploadProps"
-import AddIcon from "./icon/addIcon";
-import ImgError from './icon/imgError';
-import CloseIcon from './icon/closeIcon';
-import BtnIcon from './icon/btnIcon';
-import RepeatIcon from './icon/repeatIcon';
-// import orginIcon  from './icon/dist/orginIcon';
-import { cloneDeep } from 'lodash'
-const iconRenderMap = {
-    add: () => <AddIcon />,
+import { IconMeriActionAdd, IconMeriComponentCancel } from 'meri-icon'
+import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
+import color from "../../utils/color";
+import { useDraggable } from '@vueuse/core';
+import Preview from "./preview";
 
-}
-type imgItem = {
-    status: string,
-    src: string,
-    index: number,
-    width: string,
-    scale: number
-}
 const ImageUpload = defineComponent({
     name: "ImageUpload",
     props: imageUploadProps,
-    emits: ['change', 'changList'],
-    setup(props, { slots, emit }) {
-        const imgList = reactive<imgItem[]>([]);
-        const input = templateRef<HTMLElement>('input')
-        let num = -1;
-        const disableUpload = ref(true)
-        const modalStatus = ref(true)
-        const valueinput = ref(null)
-        const itemSelect: any = reactive({ scale: 1, src: '', index: null });
-        const imageUploadProp: any = reactive({})
-        onMounted(() => {
-            nextTick(() => {
-             
-              
-                    document.addEventListener('keydown', (e)=> {
-                        //此处填写你的业务逻辑即可
-                        if(e.code=='Escape'){
-                            document.body.style.overflow='auto'
-                            modalStatus.value = true
-                        }
-                    });
-                
-               
+    emits: ['delete', 'upload'],
+    components: {
+        Button,
+    },
+    setup(props, { slots, emit, expose }) {
+
+        let {
+            limit,
+            multiple,
+            host,
+            accepts,
+            action,
+            disabled,
+            fileSize,
+            dropTitle,
+            files: propsFiles,
+        } = toRefs(props);
+
+        console.log(accepts);
+
+
+        // 文件上传的DOM
+        const refFile = ref<HTMLInputElement>();
+        // 当前的文件列表
+        let files = reactive<FileType[]>([]);
+        // 是否展示预览框
+        let showPreview = ref(false);
+        let showPreviewIndex = ref(-1);
+
+        watch([propsFiles], ([propsFiles]) => {
+
+            files = propsFiles.map(item => {
+
+                let { name, key = "", src = "", size = 0, suffix, type } = item;
+
+                return {
+                    name,
+                    key,
+                    src,
+                    size,
+                    type,
+                    suffix: suffix ? suffix : getSuffixByName(name),
+                    state: "resolve",
+                    progress: 100
+                }
             })
-
         })
-        return () => {
-            // 上传图片
-            const uploadImgApi = (file: any) => {
-                if (file && file.length) {
-                    emit('change', file)
-                    const fileArray = [...file]
-                    for (let index = 0; index < fileArray.length; index++) {
-                        if (maxLimit()) {
-                            return
+
+        // 上传方法
+        const upload = async (item: FileType) => {
+
+            if (action.value && item.file) {
+
+                if (fileSize.value) {
+                    if (item.file.size > fileSize.value) {
+                        return;
+                    }
+                }
+
+                // 创建表单
+                const formData = new FormData();
+                formData.append("file", item.file);
+                // 修改状态
+                item.state = "pending";
+
+                try {
+                    // 进行上传
+                    const res = await axios(action.value, {
+                        method: "post",
+                        data: formData,
+                        headers: { 'Content-Type': 'multipart/form-data' },
+                        onUploadProgress(e) {
+                            item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
-                        let formData = new FormData()
-                        formData.append("file", file[index])
-                        let indexs = ++num
-                        imgList.push({ status: 'process', src: ``, index: indexs, width: '0', scale: 1 })
-                        uploadImgProcess(formData, indexs)
-                    }
-                    valueinput.value = null
-                }
-
-            }
-            //  上传图片接口处
-            const uploadImgProcess = (formData: any, index: number) => {
-                axios({
-                    url: `${props.action}`, method: 'post', data: formData, headers: { 'Content-Type': 'multipart/form-data' },
-                    onUploadProgress: (e) => {
-                        imgList.forEach((item, key) => {
-                            if (item.index == index) {
-                                imgList[key] = { status: 'process', src: ``, index, width: ((e.loaded / e.total) * 100).toFixed(2), scale: 1 }
-                            }
-                        })
-                    },
-                    timeout: 5000,
-                }).then((res: any) => {
-                    if (res) {
-                        const url = res.data?.url
-                        imgList.forEach((item, key) => {
-                            if (item.index == index) {
-                                imgList[key] = { status: 'sucess', src: `${props.host}${url}`, width: '', index, scale: 1 }
-                                maxLimit()
-                            }
-                        })
-                        urlList(imgList)
-                    }
-                }).catch(() => {
-                    imgList[num] = { status: 'error', src: '', index: num, width: '', scale: 1}
-                    maxLimit()
-                    urlList(imgList)
-                })
-            }
-            // 达到图片限制
-            const maxLimit = () => {
-                if (imgList.length >= props.limit) {
-                    disableUpload.value = false
-                    imageUploadProp.disabled = true
-                    return true
-                } else {
-                    disableUpload.value = true
-                    imageUploadProp.disabled = false
-                    return false
-                }
-            }
-            // 上传图片
-            const uploadChange = (event: any) => {
-                let file = event.target.files || null
-                uploadImgApi(file)
-
-            };
-            //  删除图片
-            const onClick = (e: Event, item: any) => {
-                e.stopPropagation();
-
-                let nums: number = 0
-
-                imgList.forEach((op, indexs) => {
-                    if (item.index == op.index) {
-
-                        nums = indexs
-                    }
-                })
-                imgList.splice(nums, 1)
-                urlList(imgList)
-                maxLimit()
-            };
-            // 上传图片成功集合
-            const urlList = (list: Array<any>) => {
-                let arr: any = []
-                if (list && list.length) {
-                    list.forEach(item => {
-                        console.log(item, 'nihaha')
-                        arr.push(item.src || '')
                     })
 
-                    emit('changList', cloneDeep(arr));
-                } else {
-                    emit('changList', []);
-                }
-            }
-            // 关闭图片框
-            const closeModal = () => {
-                document.body.style.overflow='auto'
-                modalStatus.value = true
-            }
-            // 打开图片框
-            const openModal = (e: Event, item: imgItem) => {
-                modalStatus.value = false
-                document.body.style.overflow='hidden'
-                if (item.status == 'sucess') {
-                    itemSelect.src = item.src
-                    itemSelect.scale = item.scale
-                    itemSelect.index = item.index
-                }
-            }
-            const imgClass=['m-max-height']
-          
-            // 按钮缩放图片
-            const scaleChange = (str: string) => {
-                if (str == 'reduce') {
-                    itemSelect.scale > 0.4 && (itemSelect.scale -= 0.2)
-                }
-                else if (str == 'orgin') {
-                    itemSelect.scale = 1
-                }
-                else {
-                     imgClass.pop()
-                    itemSelect.scale < 2 && (itemSelect.scale += 0.2)
-                }
-            }
-            // 切换图片
-            const imgTurn = (arrow: string) => {
-                for (let k = 0; k < imgList.length; k++) {
-                    if (imgList[k].index == itemSelect.index) {
-                        if (arrow == 'right') {
-                            if (k != imgList.length - 1) {
-                                itemSelectProps(imgList[k + 1].src, 1, imgList[k + 1].index)
-                                return
-                            } else {
-                                itemSelectProps(imgList[0].src, 1, imgList[0].index)
-                                return
-                            }
-                        } else {
-                            if (k != 0) {
-                                itemSelectProps(imgList[k - 1].src, 1, imgList[k - 1].index)
-                                return
-                            } else {
-                                itemSelectProps(imgList[imgList.length - 1].src, 1, imgList[imgList.length - 1].index)
-                                return
-                            }
-                        }
+                    try {
+
+                    } catch (error) {
 
                     }
-                }
-            }
-            // 赋值问题
-            const itemSelectProps = (src: string, scale: number, index: number) => {
-                itemSelect.src = src
-                itemSelect.scale = scale
-                itemSelect.index = index
-            }
-            // 打开图片框
-            // // banner 整体样式
-            console.log(props.disabled,'toolbool')
-            const classNames = ['m-imageUpload', 'm-imageUpload-hover'];
-            const contentNames = ['m-imageUpload-content', disableUpload.value&&!props.disabled ? 'm-imageUpload-hover' : null,props.disabled&&'m-img-disable']
-            // 拖拽
-            const mouseDown=(e:any)=>{
-                const  ev = e || event;
-                const oBox:any= document.getElementById('mImgWrap')
-                let  Y = ev.clientY;
-                let  X = ev.clientX;
-                let  ToTop =oBox?.scrollTop;
-                let  Toleft =oBox?.scrollLeft;
-                oBox.onmousemove = function(ev:any) {
-                    	ev.stopPropagation()
-                    const  subY = ev.clientY - Y;
-                    const  subX = ev.clientX - X;
-                    Y = ev.clientY;
-                    X = ev.clientX;
-                    ToTop -= (subY);
-                    Toleft -= (subX);
-                   oBox.scrollTop = ToTop;
-                   oBox.scrollLeft = Toleft;
-                    console.log(Toleft);
-                    return false;
-                }
-            }
-            const mouseUp=()=>{
-                console.log('jj')
-                const oBox:any= document.getElementById('mImgWrap')
-                oBox.onmousemove=null
 
+                    // 下载完成
+                    item.state = "resolve";
+
+                } catch (error) {
+                    // 上传失败
+                    item.state = "reject";
+                }
             }
-            // 状态值切换
-            const stateDom = (item: any) => {
-                if (item.status === 'error') {
-                    return <aside class={["m-img-error", 'm-common-box']}>
-                        <div class='m-close-icon' onClick={(event) => onClick(event, item)}><CloseIcon /></div>
-                        <div class="m-error-img"><ImgError /></div>
-                        <div class='m-error-text'>上传图片失败</div>
-                    </aside>
-                }
-                if (item.status === 'sucess') {
-                    return <aside class={['m-img-sucess', 'm-common-box']} onClick={(event) => openModal(event, item)}>
-                        <div class='m-close-icon' onClick={(event) => onClick(event, item)}><IconMeriComponentCancel size={18} color='#69788e' hoverColor='#246FE5' /></div>
-                        <img src={item.src} alt="" class='m-list-image'/>
-                    </aside>
-                }
-                if (item.status === 'process') {
-                    return <aside class={['m-img-process', 'm-common-box']}>
-                        <div class='m-process-text'>上传中</div>
-                        <div class='m-process-all'>
-                            <div class='m-process-load' style={{ width: `${+item.width}%` }}></div>
-                        </div>
-                    </aside>
+        }
+
+        // 进行下载
+        const download = async (item: FileType) => {
+
+            let href;
+
+            if (item.file) {
+                let aTag = document.createElement('a');
+                aTag.download = item.name;
+                let href = URL.createObjectURL(item.file);//获取url
+                aTag.href = href;
+                aTag.click();
+                URL.revokeObjectURL(href);//释放url
+            } else if (item.src) {
+                href = item.src;
+            } else if (item.key) {
+                href = `${props.host}${item.key}`;
+            }
+
+            if (href) {
+                let aTag = document.createElement('a');
+                aTag.download = item.name;
+                aTag.href = href;
+                aTag.click();
+                URL.revokeObjectURL(href);//释放url
+            }
+        }
+
+        /**
+         * 通过文件名称获取对应的后缀
+         * @param name 文件名称
+         */
+        const getSuffixByName = (name: string) => {
+            const res = /\.\w+$/.exec(name);
+            return res ? res[0] : "";
+        }
+
+        // 文件改变的回调
+        const fileChange = (...argu: any) => {
+            if (refFile.value && refFile.value.files) {
+                const fileList = Array.from(refFile.value.files).map(file => {
+                    const item: FileType = {
+                        name: file.name,
+                        size: file.size,
+                        state: "wait",
+                        progress: 0,
+                        type: file.type,
+                        suffix: getSuffixByName(file.name),
+                        file
+                    }
+                    return reactive(item);
+                });
+
+                // 判断文件超出数量限制
+                if (limit.value) {
+                    // 剩余可以上传的数量
+                    const residue = limit.value - files.length;
+                    // 上传的数量超过剩余的数量则不可以进行上传
+                    if (fileList.length > residue) {
+                        return;
+                    }
                 }
 
+                // 判断文件大小超过文件大小限制
+                if (fileSize.value) {
+                    fileList.forEach(item => {
+                        if (item.size && item.size > fileSize.value) {
+                            item.state = "reject";
+                            item.message = FileMessage.oversize;
+                        }
+                    });
+                }
+
+                if (props.valite) {
+                    for (const file of fileList) {
+                        const message = props.valite(file);
+                        if (message) {
+                            file.message = message;
+                        }
+                    }
+                }
+
+                // 清空当前的文件
+                refFile.value.value = "";
+                // 返回当前的文件集合
+                fileList.forEach(file => {
+                    files.push(file);
+                    props.upload ? props.upload(file) : upload(file);
+                });
+
+                emit("upload", files, fileList);
             }
-            if (props.multiple) {
-                imageUploadProp.multiple = 'multiple'
+        }
+
+        // 渲染真实的文件组件
+        const renderUploadInput = () => {
+            // 禁用是不使用上传组件
+            return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-image-upload-item-file" accept={accepts.value} multiple={multiple.value} type="file" />;
+        }
+
+        // 渲染上传模块
+        const renderUpload = () => {
+            // 判断是否还可以进行上传，剩余上传的文件数量是否正确
+            const result = limit.value ? ((limit.value - files.length > 0)) : false;
+
+            const classList = ["m-image-upload-item", "m-image-upload-item-input"];
+
+            if (disabled.value) {
+                classList.push("m-image-upload-item-disabled")
             }
-            imageUploadProp.accept = props.accepts
-            const { limit } = props
+
+            return result ? <div class={classList}>
+                {/* 渲染上传文件组件 */}
+                {renderUploadInput()}
+                <div class="m-image-upload-item-input-icon">
+                    <IconMeriActionAdd color={color.gray[500]}></IconMeriActionAdd>
+                </div>
+                <div class="m-image-upload-item-input-tilte">{dropTitle.value}</div>
+                <div class="m-image-upload-item-input-num">{`${files.length || 0}/${limit.value || 1}`}</div>
+            </div> : null;
+        }
+
+        // 删除下载项
+        const remove = (item: FileType) => {
+            const index = files.indexOf(item);
+            if (index != -1) {
+                files.splice(index, 1);
+            }
+
+            emit("delete", files, item)
+        }
+
+        // 获取图片地址
+        const getSrc = (item: FileType) => {
+            let src;
+
+            if (item.file) {
+                let aTag = document.createElement('a');
+                aTag.download = item.name;
+                src = URL.createObjectURL(item.file);//获取url
+            } else if (item.src) {
+                src = item.src;
+            } else if (item.key) {
+                src = `${props.host}${item.key}`;
+            }
+
+            return src;
+        }
+
+        // 渲染对应的文件图片
+        const renderImage = (item: FileType) => {
+
+            // 判断状态
+            const classList = ["m-image-upload-item", "m-image-upload-item-image"];
+
+            if (item.state === "pending" || item.state === "wait") {
+                classList.push("m-image-upload-item-image-upload")
+            }
+
+            //  上传进度的状态
+            const style = {
+                width: `${item.progress}%`
+            };
+
+            const src = getSrc(item);
+
+            return <div class={classList}>
+                {/* 删除按钮 */}
+                <div class="m-image-upload-item-image-delete" onClick={() => remove(item)}>
+                    <IconMeriComponentCancel size={16}></IconMeriComponentCancel>
+                </div>
+                {/* 上传中 */}
+                {
+                    item.state === "pending" ? <><div class="m-image-upload-item-image-title">
+                        上传中
+                    </div>
+                        <div class="m-image-upload-item-image-progress">
+                            <div class="m-image-upload-item-image-progress-rate" style={style}></div>
+                        </div></> : null
+                }
+                <div class="m-image-upload-item-image-img" onClick={() => previewImage(item)}>
+                    <img src={src} />
+                </div>
+            </div>;
+        }
+
+        // 预览当前图片
+        const previewImage = (item: FileType) => {
+            const index = files.indexOf(item);
+            showPreviewIndex.value = index;
+            showPreview.value = true;
+        }
+
+
+
+        expose({
+            files,
+            input: refFile
+        })
+
+        let image = ref<HTMLElement>();
+        const { x, y, style } = useDraggable(image, {
+            initialValue: { x: 40, y: 40 },
+        })
+
+        return () => {
+
 
             return (
-                <div class={classNames}>
-                    {imgList.length==limit?null:<div class={contentNames}>
-                        <div>{iconRenderMap.add()}</div>
-                        <input type="file" ref="input" value={valueinput.value} {...imageUploadProp} class={["m-imageUpload-input",props.disabled&&'m-img-disable']} onChange={uploadChange} disabled={props.disabled}/>
-                        <span class="m-label">添加图片</span> <span class="m-number">{imgList.length}/{limit}</span>
-                    </div>}
-                    {imgList.length ? imgList.map(item => <div class='m-img-list'>
-                        {stateDom(item)}
-                    </div>) : null}
-                    <aside class={{ 'm-image-modal': true, 'm-image-modal-status': modalStatus.value }}>
-                        <div class='m-img-content' >
-                            <div class='m-img-wrap' id='mImgWrap'>
-                             <div class='m-img-box' onMousedown={mouseDown} id='m-img-box' onMouseup={mouseUp}>
-                            <img src={itemSelect.src} alt="" style={{ zoom: `${itemSelect.scale || 1}`, }} class={imgClass}/>
-                            </div>
-                            </div>
-                           
-                        </div>
-                        <div class='m-close-img-modal' onClick={closeModal}>
-                            <IconMeriComponentCancel size={32} color='#606468' />
-                        </div>
-                        <div class={['m-turn-left-btn', 'm-turn-btn']} onClick={() => imgTurn('left')}>
-                            <BtnIcon />
-                        </div>
-                        <div class={['m-turn-right-btn', 'm-turn-btn']} onClick={() => imgTurn('right')}>
-                            <BtnIcon />
-                        </div>
-                        <footer class='m-footer-oprate-box'>
-                            <span onClick={() => scaleChange('orgin')}>
-                            <RepeatIcon  />
-                            </span>
-                          
-                            <span class='m-spline-mark'></span>
-                            <IconMeriActionMinus size={12} onClick={() => scaleChange('reduce')} />
-                            <span class='m-spline-mark'></span>
-                            <IconMeriActionAdd size={12} onClick={() => scaleChange('')} />
-                        </footer>
-                    </aside>
-                </div>
+                <div class="m-image-upload">
+                    {/* 上传控件 */}
+                    {
+                        renderUpload()
+                    }
+                    {/* 已长传的文件文件列表 */}
+                    {
+                        files.map(item => renderImage(item))
+                    }
 
+                    {/* 展示图片 */}
+                    {
+                        showPreview.value ? <Preview  {...{ 'onUpdate:modelValue': (value) => showPreview.value = value }} files={files} index={showPreviewIndex.value} modelValue={showPreview.value} ></Preview> : null
+                    }
+
+                </div>
             )
         }
     }
