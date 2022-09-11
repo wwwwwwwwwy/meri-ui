@@ -144,7 +144,7 @@ const Tree = defineComponent({
                     //如果父子关联 删除父级 子级同步删除
                     if(!props.checkStrictly && props.multiple && !props.lastStage){
 
-                        
+
                         // if(props.returnParentNode){
                         //     if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
                         //         target.checked = 'uncheck'
@@ -165,7 +165,7 @@ const Tree = defineComponent({
                         //             }else{
                         //                 target.checked = 'checked'
                         //             }
-                                    
+
                         //         }else{
                         //             target.checked = 'checked'
                         //         }
@@ -500,7 +500,7 @@ const Tree = defineComponent({
                         'padding-left':lv*(props.indent)+8+'px',
                     }
                 }
-                
+
                 return style
             }
 
@@ -713,7 +713,7 @@ const Tree = defineComponent({
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
             const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             return (
-                <div class="m-tree" ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
+                <div class={["m-tree",props.isTreeSelect?'m-tree_select':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {
                         showSearch?searchList():props.virtual?virtualList():deepDom(source,0)
                     }
