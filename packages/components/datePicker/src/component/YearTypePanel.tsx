@@ -5,7 +5,7 @@ import _ from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult} from './dateTool';
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult,helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
 
 const YearTypePanel = defineComponent({
@@ -105,15 +105,6 @@ const YearTypePanel = defineComponent({
             }
         }
 
-        // 帮助 - 获取td当前选中class
-        let helpGetTdCurrentClassName = (value: string) => {
-            if(!props.isRange) return '';
-            const { startTime,endTime } = props.selectResult;
-            if (startTime === value) return 'current-start';
-            if (endTime === value) return 'current-end';
-            return '';
-        }
-
         /*事件 - 开始*/
         // 事件 - 年份切换
         const handleYearChange = (type: string) => {
@@ -210,7 +201,11 @@ const YearTypePanel = defineComponent({
                                                         props.hoverLastValue,
                                                         props.rangeType,
                                                         'YYYY') ? 'range' : '',
-                                                        helpGetTdCurrentClassName(tdItem.id)
+                                                        helpGetTdCurrentClassName(
+                                                            props.isRange,
+                                                            props.selectResult,
+                                                            tdItem.id
+                                                        )
                                                     ]}
                                                 >
                                                     <div class={['year-node']}>

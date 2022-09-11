@@ -6,7 +6,7 @@ import _ from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue} from './dateTool';
+import {helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue, helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
 
 const DateTypePanel = defineComponent({
@@ -76,16 +76,6 @@ const DateTypePanel = defineComponent({
                 return day && (selectedResult.value === currentDay);
             }
             return day && (startTimeResult.value === currentDay || endTimeResult.value === currentDay);
-        }
-
-        // 帮助 - 获取td当前选中class
-        let helpGetTdCurrentClassName = (value: string) => {
-            if (!props.isRange) return '';
-            const {startTime, endTime} = props.selectResult;
-            const currentValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${value}`).format('YYYY.MM.DD');
-            if (startTime === currentValue) return 'current-start';
-            if (endTime === currentValue) return 'current-end';
-            return '';
         }
 
         /*计算属性 - start*/
@@ -302,7 +292,11 @@ const DateTypePanel = defineComponent({
                                                     props.rangeType,
                                                     'YYYY.MM.DD'
                                                 ) ? 'range' : '',
-                                                    helpGetTdCurrentClassName(tdItem)
+                                                    helpGetTdCurrentClassName(
+                                                        props.isRange,
+                                                        props.selectResult,
+                                                        `${selectedYear.value}.${selectedMonth.value}.${tdItem}`
+                                                    )
                                                 ]}
                                             >
                                                 <div

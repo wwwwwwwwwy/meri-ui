@@ -10,11 +10,18 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
 
     if (!(currentSelect && value) || (!hoverLastValue && startTime && !endTime)) return false;
 
+    let startValue = startTime;
+    let endValue = endTime;
+
     // 开始时间、结束时间都已选中
     if (startTime && endTime) {
+        if (startTime > endTime) {
+            startValue = endTime;
+            endValue = startTime;
+        }
         // 该判断用于解决：当选中项都在同一个面板时，两个面板都显示标识颜色的问题
         if (!type || (rangeType === 'start' && type === 'allFirst') || (rangeType === 'end' && type === 'allSecond')) {
-            return selectedValue >= startTime && selectedValue <= endTime;
+            return selectedValue >= startValue && selectedValue <= endValue;
         }
         return false;
     }
@@ -110,4 +117,19 @@ export const helpGetDefaultValue = (modelValue: string, isRange: boolean, select
         start: startTimeResult,
         end: endTimeResult,
     }
+}
+
+// 帮助 - 范围获取开始、结束时间className（用于添加选中背景色圆角）
+export const helpGetTdCurrentClassName = (isRange:boolean,selectResult:IRangeSelectTime,selectValue: string) => {
+    if (!isRange) return '';
+    const {startTime = '', endTime = ''} = selectResult;
+    let startValue = startTime;
+    let endValue = endTime;
+    if(startTime && endTime && startTime > endTime){
+        endValue = startTime;
+        startValue = endTime;
+    }
+    if (startValue === selectValue) return 'current-start';
+    if (endValue === selectValue) return 'current-end';
+    return '';
 }

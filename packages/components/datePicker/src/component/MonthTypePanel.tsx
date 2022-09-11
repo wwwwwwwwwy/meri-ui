@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult} from './dateTool';
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult,helpGetTdCurrentClassName} from './dateTool';
 import { DaterangePanelProps } from './DaterangePanelProps'
 
 const MonthTypePanel = defineComponent({
@@ -70,16 +70,6 @@ const MonthTypePanel = defineComponent({
                 return item === selectedResult.value;
             }
             return startTimeResult.value === item || endTimeResult.value === item;
-        }
-
-        // 帮助 - 获取td当前选中class
-        let helpGetTdCurrentClassName = (value: string) => {
-            if(!props.isRange) return '';
-            const { startTime,endTime } = props.selectResult;
-            const currentValue = dayjs(`${selectedYear.value}.${value}`).format('YYYY.MM');
-            if (startTime === currentValue) return 'current-start';
-            if (endTime === currentValue) return 'current-end';
-            return '';
         }
 
         /*计算属性 - start*/
@@ -213,7 +203,11 @@ const MonthTypePanel = defineComponent({
                                                         props.hoverLastValue,
                                                         props.rangeType,
                                                         'YYYY.MM') ? 'range' : '',
-                                                        helpGetTdCurrentClassName(tdItem.id)
+                                                        helpGetTdCurrentClassName(
+                                                            props.isRange,
+                                                            props.selectResult,
+                                                            `${selectedYear.value}.${tdItem.id}`
+                                                        )
                                                     ]}
                                                 >
                                                     <div class={['year-node']}>
