@@ -6,7 +6,7 @@
             <!-- <m-button type="default" size="small">默认按钮</m-button> -->
         </template>
         <template #content>
-            <div style="font-size: 20px;width: 500px; padding: 16px">
+            <div style="font-size: 20px;width: 500px; margin: 16px 0;">
                 自定义内容
             </div>
         </template>

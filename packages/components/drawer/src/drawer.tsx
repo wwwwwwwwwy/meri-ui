@@ -65,8 +65,8 @@ const Drawer = defineComponent({
         // 整个弹窗的组件
         const drawerRef = ref();
 
-        if(!props.shadow && props.shadowClick){
-            onClickOutside(drawerRef,()=>{
+        if (!props.shadow && props.shadowClick) {
+            onClickOutside(drawerRef, () => {
                 onCloseDrawer();
             })
         }
@@ -126,14 +126,14 @@ const Drawer = defineComponent({
                             {
                                 props.shadow ? <div className="m-drawer-mask" onClick={clickShadow}></div> : null
                             }
-                            <div class="m-drawer-container"  ref={drawerRef} style={{ width: props.width ? props.width : 'auto' }}>
+                            <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto' }}>
                                 {/* 头部 */}
                                 <div className="m-drawer-container-header">
                                     <span className="m-drawer-container-header-title">
                                         {slots.title ? slots.title() : props.title}
                                     </span>
                                     <span className="m-drawer-container-header-icon" onclick={onCloseDrawer}>
-                                        <IconMeriActionClose size={14} color={color.gray[500]} />
+                                        {slots.icon ? slots.icon() : <IconMeriActionClose size={14} color={color.gray[500]} />}
                                     </span>
                                 </div>
                                 {/* 内容部分 */}

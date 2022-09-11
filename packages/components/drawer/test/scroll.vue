@@ -6,7 +6,7 @@
             <!-- <m-button type="default" size="small">默认按钮</m-button> -->
         </template>
         <template #content>
-            <div style="font-size: 20px;width: 500px; padding: 16px">
+            <div style="font-size: 20px;width: 500px; margin:16px 0">
                 <m-button type="primary" @click="add">添加内容</m-button>
                 <m-button type="primary" @click="subtraction">减少内容</m-button>
                 <div class="list">

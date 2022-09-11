@@ -32,6 +32,15 @@ componentIndex: 2
 <demo src="./test/side1.vue" langue="vue"  title="类型演示" desc="只点击关闭按钮时才关闭弹窗">
 </demo>
 
+### 宽度
+
+<demo src="./test/side2.vue" langue="vue"  title="类型演示" desc="宽度根据内容进行而且，但最小宽度240px，最大宽度960px">
+</demo>
+
+### 关闭Icon
+
+<demo src="./test/icon.vue" langue="vue"  title="类型演示" desc="通过插槽自定义关闭按钮的图标">
+</demo>
 
 ### Attributes
 
@@ -53,9 +62,10 @@ componentIndex: 2
 
 
 ### Slot
-| 名称    | 说明     |
-| :------ | :------- |
-| title   | 头部内容 |
-| content | 内容     |
-| handle  | 底部内容 |
+| 名称    | 说明           |
+| :------ | :------------- |
+| title   | 头部内容       |
+| content | 内容           |
+| icon    | 关闭按钮的Icon |
+| handle  | 底部内容       |
  
