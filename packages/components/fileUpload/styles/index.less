@@ -50,7 +50,7 @@
         align-items: center;
         padding: 0 20px;
 
-        &:hover{
+        &:hover {
             border-color: var(--blue-600);
             background: var(--blue-50);
         }
@@ -112,7 +112,8 @@
             justify-content: flex-start;
             align-items: center;
             position: relative;
-            &:hover{
+
+            &:hover {
                 background: var(--gray-50);
             }
 
@@ -170,24 +171,52 @@
                 }
 
                 &-delete {
-                    width: 10px;
-                    height: 10px;
+                    width: 16px;
+                    height: 16px;
                     margin-left: 16px;
                     display: flex;
                     justify-content: center;
                     align-items: center;
                     cursor: pointer;
+                    background: var(--gray-0);
+
+                    & * {
+                        fill: var(--gray-900);
+                    }
                 }
 
                 &-operate {
+                    position: relative;
                     display: flex;
                     justify-content: center;
                     align-items: center;
-                    width: 10px;
-                    height: 10px;
-                    padding-right: 16px;
-                    border-right: 1px solid var(--gray-300);
+                    width: 16px;
+                    height: 16px;
+                    margin-right: 16px;
+                    // border-right: 1px solid var(--gray-300);
                     cursor: pointer;
+                    background: var(--gray-0);
+
+                    &-icon {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        & * {
+                            fill: var(--gray-900);
+                        }
+                    }
+
+                    &::after {
+                        position: absolute;
+                        content: " ";
+                        width: 1px;
+                        height: 12px;
+                        background: var(--gray-300);
+                        // top: 50%;
+                        // transform: translateX(-50%);
+                        right: -16px;
+                    }
                 }
             }
 

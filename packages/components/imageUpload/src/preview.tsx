@@ -8,7 +8,7 @@
 import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, PropType, CSSProperties, computed, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriActionAdd, IconMeriActionMinus, IconFrame48097332, IconMeriComponentClose, IconMeriComponentChevronLeft, IconMeriComponentChevronRight } from 'meri-icon'
+import { IconMeriActionAdd, IconMeriActionMinus, IconFrame48097332, IconMeriActionClose, IconMeriComponentChevronLeft, IconMeriComponentChevronRight } from 'meri-icon'
 import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
 import color from "../../utils/color";
 import { useDraggable } from '@vueuse/core';
@@ -102,7 +102,7 @@ const Preview = defineComponent({
         // 图片的宽高样式用于被放大缩小
         const scaleStyle = computed<CSSProperties>(() => {
             return {
-                scale: scale.value || 1
+                transform:`translate(-50%, -50%) scale(${scale.value || 1})`
             }
         })
 
@@ -110,8 +110,10 @@ const Preview = defineComponent({
         useDraggable(image, {
             initialValue: { x: 40, y: 40 },
             onMove(x, e) {
-                left.value += e.movementX * (1 / scale.value);
-                top.value += e.movementY * (1 / scale.value);
+                // left.value += e.movementX * (1 / scale.value);
+                // top.value += e.movementY * (1 / scale.value);
+                left.value += e.movementX ;
+                top.value += e.movementY ;
             },
         })
 
@@ -126,6 +128,10 @@ const Preview = defineComponent({
             if (scale.value < 2) {
                 scale.value += 0.2;
                 scale.value = Math.min(round(scale.value, 1), 2);
+                // if (img.value) {
+                //     left.value -= img.value.width / 2 * 0.2;
+                //     top.value -= img.value.height / 2 * 0.2;
+                // }
             }
         }
 
@@ -134,13 +140,19 @@ const Preview = defineComponent({
             if (scale.value > 0) {
                 scale.value -= 0.2;
                 scale.value = Math.max(round(scale.value, 1), 0.2);
+                // if (img.value) {
+                //     left.value += img.value.width / 2 * 0.2;
+                //     top.value += img.value.height / 2 * 0.2;
+                // }
             }
         }
 
         const onLoad = () => {
             if (img.value) {
-                left.value = (document.documentElement.clientWidth - img.value.width) / 2;
-                top.value = (document.documentElement.clientHeight - img.value.height) / 2;
+                // left.value = (document.documentElement.clientWidth - img.value.width) / 2;
+                // top.value = (document.documentElement.clientHeight - img.value.height) / 2;
+                left.value = (document.documentElement.clientWidth) / 2;
+                top.value = (document.documentElement.clientHeight) / 2;
                 // 重置比例
                 scaleInit();
             }
@@ -159,13 +171,13 @@ const Preview = defineComponent({
                 <Teleport to="body">
                     <div class="m-image-preview">
                         {/* 遮罩层 */}
-                        <div class="m-image-preview-mask"></div>
+                        <div class="m-image-preview-mask" onClick={cancel}></div>
 
                         {/* 预览的图片 */}
                         {
-                            src.value ? <div class="m-image-preview-image" style={[style.value, scaleStyle.value]} ref={image} >
-                                <div class="m-image-preview-image-mask"></div>
-                                <img ref={img} onLoad={onLoad} src={src.value} />
+                            src.value ? <div class="m-image-preview-image" style={[style.value]} >
+                                <div class="m-image-preview-image-mask" style={scaleStyle.value} ref={image}></div>
+                                <img ref={img} onLoad={onLoad} style={scaleStyle.value} src={src.value} />
                             </div> : null
                         }
 
@@ -184,7 +196,10 @@ const Preview = defineComponent({
 
                         {/* 取消弹窗按钮 */}
                         <div class="m-image-preview-cancel" onClick={cancel}>
-                            <IconMeriComponentClose size={32}></IconMeriComponentClose>
+                            <div class="m-image-preview-cancel-back">
+
+                            </div>
+                            <IconMeriActionClose size={10}></IconMeriActionClose>
                         </div>
 
                         {/* 放大缩小 */}

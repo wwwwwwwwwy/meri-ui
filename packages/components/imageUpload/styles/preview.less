@@ -16,6 +16,9 @@
         // left: 0;
         cursor: move;
         transition: all .3;
+        // border: 1px solid red;
+
+
 
         &-mask {
             position: absolute;
@@ -25,9 +28,31 @@
             bottom: 0;
             z-index: 1;
             transition: all .3;
+            transform: translate(-50%, -50%);
+
+            // &::after {
+            //     position: absolute;
+            //     content: " ";
+            //     top: 50%;
+            //     left: 0;
+            //     right: 0;
+            //     height: 1px;
+            //     border: 1px solid red;
+            // }
+
+            // &::before {
+            //     position: absolute;
+            //     content: " ";
+            //     top: 0;
+            //     left: 50%;
+            //     bottom: 0;
+            //     width: 1px;
+            //     border: 1px solid red;
+            // }
         }
 
         &>img {
+            // transform: translate(-50%, -50%);
             // width: 300px;
             // position: absolute;
         }
@@ -113,12 +138,28 @@
         height: 32px;
         border-radius: 50%;
         overflow: hidden;
-        opacity: .8;
-        background: var(--gray-900);
         cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        &-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gray-900);
+            opacity: .5;
+        }
+
+        & > svg{
+            z-index: 1;
+        }
 
         .fill_color {
             fill: var(--gray-0);
+            z-index: 1;
         }
     }
 }

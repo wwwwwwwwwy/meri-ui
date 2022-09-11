@@ -5,7 +5,7 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, reactive, toRefs, watch, } from 'vue';
+import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
@@ -344,8 +344,8 @@ const FileUpload = defineComponent({
                                     </div> : null
                                 }
 
-                                <div class="m-file-upload-list-item-file-delete" onClick={() => remove(item)}>
-                                    <IconMeriActionClose size={10}></IconMeriActionClose>
+                                <div class="m-file-upload-list-item-file-delete" onClick={withModifiers(() => remove(item), ["stop"])}>
+                                    <IconMeriActionClose size={16}></IconMeriActionClose>
                                 </div>
 
                                 {/* 渲染进度条 */}
@@ -389,11 +389,11 @@ const FileUpload = defineComponent({
 
                 // 失败或者等待时可以进行上传
                 if (item.state === "wait" || item.state === "reject") {
-                    return <span onClick={() => upload(item)}><IconMeriActionRefresh size={10}></IconMeriActionRefresh></span>
+                    return <div class="m-file-upload-list-item-file-operate-icon" onClick={withModifiers(() => upload(item), ['stop'])}><IconMeriActionRefresh size={16}></IconMeriActionRefresh></div>
                 }
                 // 已经上传成功后进行下载
                 if (item.state === "resolve") {
-                    return <span onClick={() => download(item)}><IconMeriActionDownload size={10}></IconMeriActionDownload></span>
+                    return <div class="m-file-upload-list-item-file-operate-icon" onClick={withModifiers(() => download(item), ["stop"])}><IconMeriActionDownload size={16}></IconMeriActionDownload></div>
                 }
 
                 return null;
