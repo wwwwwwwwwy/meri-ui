@@ -127,6 +127,10 @@ const treeProps = {
     widthAuto:{
         type:Boolean as PropType<boolean>,
         default:true
+    },
+    isTreeSelect:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 };

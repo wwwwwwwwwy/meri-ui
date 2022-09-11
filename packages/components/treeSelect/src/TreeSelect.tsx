@@ -140,7 +140,7 @@ const TreeSelect = defineComponent({
 			tree.value?.checkAll(status)
 		}
 		const renderFn = () => {
-			
+
 			return (
 				<div class={Array.from(classNames.value)}>
 					<Select
@@ -158,6 +158,7 @@ const TreeSelect = defineComponent({
 							v-model={treeData.value}
 							filterValue={search.value}
 							onChange={treeChange}
+							isTreeSelect
 							v-slots={slots}
 						>
 						</Tree>

@@ -1,8 +1,8 @@
 /*
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: zhangxueting
- * @LastEditTime: 2022-07-19 14:39:46
+ * @LastEditors: 高铭 gaoming@ccl-bj.com
+ * @LastEditTime: 2022-09-11 16:06:10
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, StyleValue } from 'vue';
@@ -71,10 +71,21 @@ const Checkbox = defineComponent({
                 checkboxClass.push('border-gray')
                 checkboxClass.push('bg-white')
             } else if (props.modelValue === State.checked) {
-                icon = <IconMeriActionDone size={size}></IconMeriActionDone>
+                // icon = <IconMeriActionDone size={size}></IconMeriActionDone>
+                //ux演示需要临时更改icon
+                icon = (<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="16" height="16" rx="2" fill="#246FE5"/>
+                <path d="M7.06737 8.75741L11.8182 4.00663L12.8788 5.06729L7.06737 10.8787L3.84481 7.65617L4.90547 6.59551L7.06737 8.75741Z" fill="white"/>
+                </svg>)
                 checkboxClass.push('bg-blue')
             } else if (props.modelValue === State.notNull) {
-                icon = <IconMeriActionMinus size={size}></IconMeriActionMinus>
+                // icon = <IconMeriActionMinus size={size}></IconMeriActionMinus>
+                //ux演示需要临时更改icon
+                icon = (<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="16" height="16" rx="2" fill="#246FE5"/>
+                <rect x="4" y="7.25" width="8" height="1.5" fill="white"/>
+                </svg>
+                )
                 checkboxClass.push('bg-blue')
             }
 
