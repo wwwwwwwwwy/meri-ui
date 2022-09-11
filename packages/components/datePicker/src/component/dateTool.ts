@@ -133,3 +133,21 @@ export const helpGetTdCurrentClassName = (isRange:boolean,selectResult:IRangeSel
     if (endValue === selectValue) return 'current-end';
     return '';
 }
+
+// 帮助 - 获取时间点dayjs格式
+export const helpGetTimeFormat = (timeFormat:string) => {
+    let formatResult = '';
+    switch (timeFormat){
+        case 'hms':
+            formatResult = 'HH:mm:ss';
+            break;
+        case 'hm':
+            formatResult = 'HH:mm';
+            break;
+        case 'h':
+            formatResult = 'HH';
+        default:
+            break;
+    }
+    return formatResult;
+}

@@ -4,6 +4,7 @@
       <div>基础用法</div>
       <m-date-picker
           type="datetime"
+          timeFormat="hms"
           v-model="selectValue1"
           @change="handleChange"
       ></m-date-picker>
