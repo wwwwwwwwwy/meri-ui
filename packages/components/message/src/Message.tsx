@@ -34,7 +34,7 @@ const state = reactive({
 
 // ]);
 const Message = defineComponent({
-    components: { IconMeriComponentClose, MButton,},
+    components: { IconMeriComponentClose, MButton, },
     name: "Message",
     props: messageProps,
     emits: ['click', 'buttonClick'],
@@ -69,7 +69,7 @@ const Message = defineComponent({
                                 return (
                                     (!state.arr[index] || state.arr[index] <= 48) ?
                                         //单行文本
-                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''} ${!item.button  ? 'oneButton' : ''}`}>
+                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''} ${!item.button ? 'oneButton' : ''}`}>
                                             <span>
                                                 {
                                                     item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
@@ -99,7 +99,7 @@ const Message = defineComponent({
                                                     <span class='button_container'>
                                                         {item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}
                                                     </span>
-                                                    
+
                                                 </span>
                                             }
                                             {/* {
@@ -112,32 +112,34 @@ const Message = defineComponent({
                                         <li style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
                                             <div>
                                                 <span>
-                                                    {
-                                                        item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
-                                                        // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
-                                                        // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
-                                                    }
-                                                    {
-                                                        item.type == 'info' ? <IconMeriComponentMessageInfo size={16} /> : ''
-                                                    }
-                                                    {
-                                                        item.type == 'error' ? <IconMeriComponentMessageError size={16} /> : ''
-                                                    }
-                                                    {
-                                                        item.type == 'default' ? <IconMeriComponentMessageInfo size={16} /> : ''
-                                                    }
-                                                    {
-                                                        item.type == 'customIcon' ? <CurrenIcon size={16} /> : ''
-                                                    }
+                                                    <span class="icon">
+                                                        {
+                                                            item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
+                                                            // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
+                                                            // <span class={'error_icon'}><IconMeriActionClose size={12} color='#F55047'/></span> 
+                                                        }
+                                                        {
+                                                            item.type == 'info' ? <IconMeriComponentMessageInfo size={16} /> : ''
+                                                        }
+                                                        {
+                                                            item.type == 'error' ? <IconMeriComponentMessageError size={16} /> : ''
+                                                        }
+                                                        {
+                                                            item.type == 'default' ? <IconMeriComponentMessageInfo size={16} /> : ''
+                                                        }
+                                                        {
+                                                            item.type == 'customIcon' ? <CurrenIcon size={16} /> : ''
+                                                        }
+                                                    </span>
                                                     <p class='content'>{item.title}</p>
                                                 </span>
                                                 {
                                                     // !item.customIcon ?: ''
-                                                        <span class="button_container">
-                                                            {
-                                                                item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''
-                                                            }
-                                                        </span>
+                                                    <span class="button_container">
+                                                        {
+                                                            item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''
+                                                        }
+                                                    </span>
                                                 }
                                             </div>
                                             <div>

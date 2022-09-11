@@ -12,9 +12,8 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import { $Message } from "../index";
-import MButton from '../../button/index.ts';
 export default defineComponent({
-  components: { MButton },
+  components: { },
   setup() {
     const openOneCustomIcon = () => {
       $Message.customIcon({
@@ -33,7 +32,7 @@ export default defineComponent({
       $Message.customIcon({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
-        duration: 3000,
+        duration: 300000,
         customIcon: 'IconMeriComponentShow',
         className: 'message_custom',
         // button: 'default',
@@ -70,7 +69,7 @@ export default defineComponent({
       $Message.Default({
         title: '成功信息提示',
         showClose: true,
-        duration: 3000,
+        duration: 300000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{

@@ -190,7 +190,7 @@ const Table = defineComponent({
         })
 
         // 表头复选框改变
-        const headerCheckChange = (checkState: CheckboxState) => {
+        const headerCheckChange = (checkState?: CheckboxState) => {
             // 计算新的状态
             const state = checkState || getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
