@@ -1,7 +1,6 @@
 .m-date-picker {
   font-size: 14px;
 
-
   &__result {
     border: 1px solid var(--gray-400);
     color: var(--gray-500);
@@ -66,14 +65,16 @@
         display: flex;
         align-items: center;
         cursor: pointer;
+        font-size: 14px;
 
         &__select {
+
           > .select-item {
             display: inline-block;
             width: 60px;
-            height: 32px;
-            line-height: 32px;
-            border-radius: 4px;
+            height: 36px;
+            line-height: 36px;
+            border-radius: 8px;
             text-align: center;
 
             &:hover {
@@ -125,14 +126,18 @@
     &_cancel {
       margin-right: 12px;
     }
+
+    button {
+      width: 56px;
+    }
   }
 }
 
 table {
-  width:100%;
-  margin: 20px 0 0;
   border-spacing: 0;
   border-collapse: collapse;
+  font-size: 14px;
+  margin: 20px auto 0;
 }
 
 .m-date-range-panel {
@@ -161,6 +166,7 @@ table {
 
     button {
       margin-left: 12px;
+      width: 56px;
     }
   }
 }
@@ -170,6 +176,7 @@ tr, td, th {
   background: #fff;
   text-align: center;
   padding: 0;
+  font-weight: normal;
 }
 
 th {
@@ -196,9 +203,9 @@ td {
     &__text {
       cursor: pointer;
       display: inline-block;
-      height: 32px;
-      width: 32px;
-      line-height: 32px;
+      height: 36px;
+      width: 36px;
+      line-height: 36px;
       border-radius: 8px;
 
       &.today {
@@ -212,9 +219,29 @@ td {
     }
   }
 
-  &.range .date-node,
-  &.range .year-node {
-    background: var(--blue-100);
+  //&.range .date-node,
+  //&.range .year-node {
+  //  background: var(--blue-100);
+  //}
+
+  &.range {
+    .date-node, .year-node {
+      background: var(--blue-100);
+    }
+
+    &.current-start {
+      .date-node, .year-node {
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+      }
+    }
+
+    &.current-end {
+      .date-node, .year-node {
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
+    }
   }
 
 

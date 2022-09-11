@@ -76,11 +76,13 @@ const DatetimePanel = defineComponent({
                     </div>
                     <div class='m-date-time-panel__btn'>
                         <MButton
+                            size="small"
                             class='m-date-time-panel__btn_cancel'
                             onClick={handleCancle}
                         >取消</MButton>
                         <MButton
                             type="primary"
+                            size="small"
                             onClick={(event: Event) => {
                                 handleConfim(event)
                             }}

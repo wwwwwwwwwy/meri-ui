@@ -72,6 +72,16 @@ const MonthTypePanel = defineComponent({
             return startTimeResult.value === item || endTimeResult.value === item;
         }
 
+        // 帮助 - 获取td当前选中class
+        let helpGetTdCurrentClassName = (value: string) => {
+            if(!props.isRange) return '';
+            const { startTime,endTime } = props.selectResult;
+            const currentValue = dayjs(`${selectedYear.value}.${value}`).format('YYYY.MM');
+            if (startTime === currentValue) return 'current-start';
+            if (endTime === currentValue) return 'current-end';
+            return '';
+        }
+
         /*计算属性 - start*/
         // 年份列表
         let years = computed(() => {
@@ -197,12 +207,14 @@ const MonthTypePanel = defineComponent({
                                         <tr>
                                             {o.map(tdItem => (
                                                 <td
-                                                    class={helpGetIsRange(
+                                                    class={[helpGetIsRange(
                                                         tdItem.id ? `${selectedYear.value}.${tdItem.id}` : "",
                                                         props.selectResult,
                                                         props.hoverLastValue,
                                                         props.rangeType,
-                                                        'YYYY.MM') && 'range'}
+                                                        'YYYY.MM') ? 'range' : '',
+                                                        helpGetTdCurrentClassName(tdItem.id)
+                                                    ]}
                                                 >
                                                     <div class={['year-node']}>
                                                         <span

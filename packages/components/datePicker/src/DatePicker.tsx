@@ -4,7 +4,7 @@
  */
 import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition} from 'vue';
 import {DatePickerProps, typeList} from "./DatePickerProps";
-import {IconMeriActionCalendar, IconMeriComponentTagCanceled} from "meri-icon";
+import {IconMeriActionCalendar, IconMeriComponentCancel} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
 import MonthTypePanel from "./component/MonthTypePanel";
@@ -19,7 +19,7 @@ const DatePicker = defineComponent({
     emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear'],
     components: {
         IconMeriActionCalendar,
-        IconMeriComponentTagCanceled,
+        IconMeriComponentCancel,
         DateTypePanel,
         YearTypePanel,
         MonthTypePanel,
@@ -135,7 +135,7 @@ const DatePicker = defineComponent({
                 <IconMeriActionCalendar color='#1B2129' class='date-icon'/>
                 {props.caption && <span>{props.caption}</span>}
                 <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
-                {isShowClearIcon.value && <IconMeriComponentTagCanceled
+                {isShowClearIcon.value && <IconMeriComponentCancel
                     class='clear-icon'
                     onClick={handleClear}
                 />}

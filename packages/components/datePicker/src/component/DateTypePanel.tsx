@@ -78,6 +78,16 @@ const DateTypePanel = defineComponent({
             return day && (startTimeResult.value === currentDay || endTimeResult.value === currentDay);
         }
 
+        // 帮助 - 获取td当前选中class
+        let helpGetTdCurrentClassName = (value: string) => {
+            if (!props.isRange) return '';
+            const {startTime, endTime} = props.selectResult;
+            const currentValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${value}`).format('YYYY.MM.DD');
+            if (startTime === currentValue) return 'current-start';
+            if (endTime === currentValue) return 'current-end';
+            return '';
+        }
+
         /*计算属性 - start*/
         // 年份列表
         let years = computed(() => {
@@ -285,13 +295,15 @@ const DateTypePanel = defineComponent({
                                     return (
                                         <tr>
                                             {o.map(tdItem => (<td
-                                                class={helpGetIsRange(
+                                                class={[helpGetIsRange(
                                                     tdItem ? `${selectedYear.value}.${selectedMonth.value}.${tdItem}` : "",
                                                     props.selectResult,
                                                     props.hoverLastValue,
                                                     props.rangeType,
                                                     'YYYY.MM.DD'
-                                                ) && 'range'}
+                                                ) ? 'range' : '',
+                                                    helpGetTdCurrentClassName(tdItem)
+                                                ]}
                                             >
                                                 <div
                                                     class={['date-node',
