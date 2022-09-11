@@ -7,6 +7,7 @@ import DateTypePanel from "./DateTypePanel";
 import MButton from '../../../button';
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
 import dayjs from "dayjs";
+import { helpGetTimeFormat } from './dateTool';
 
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
@@ -26,7 +27,7 @@ const DatetimePanel = defineComponent({
         // 当前选中的时间点
         const timeResult = ref('');
         // 当前选中的日期
-        const dateResult = ref('00:00');
+        const dateResult = ref('');
 
         // 事件 - 时间点变更
         const handleTimeChange = (value: string) => {
@@ -37,7 +38,7 @@ const DatetimePanel = defineComponent({
         const modelValue = attrs.modelValue || '';
         if (modelValue && dayjs(modelValue).isValid()) {
             dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
-            timeResult.value = dayjs(modelValue).format('HH:mm');
+            timeResult.value = dayjs(modelValue).format(helpGetTimeFormat(props.timeFormat));
         }
 
         // 事件 - 日期变更
@@ -76,11 +77,13 @@ const DatetimePanel = defineComponent({
                     </div>
                     <div class='m-date-time-panel__btn'>
                         <MButton
+                            size="small"
                             class='m-date-time-panel__btn_cancel'
                             onClick={handleCancle}
                         >取消</MButton>
                         <MButton
                             type="primary"
+                            size="small"
                             onClick={(event: Event) => {
                                 handleConfim(event)
                             }}

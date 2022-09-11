@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult} from './dateTool';
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult,helpGetTdCurrentClassName} from './dateTool';
 import { DaterangePanelProps } from './DaterangePanelProps'
 
 const MonthTypePanel = defineComponent({
@@ -197,12 +197,18 @@ const MonthTypePanel = defineComponent({
                                         <tr>
                                             {o.map(tdItem => (
                                                 <td
-                                                    class={helpGetIsRange(
+                                                    class={[helpGetIsRange(
                                                         tdItem.id ? `${selectedYear.value}.${tdItem.id}` : "",
                                                         props.selectResult,
                                                         props.hoverLastValue,
                                                         props.rangeType,
-                                                        'YYYY.MM') && 'range'}
+                                                        'YYYY.MM') ? 'range' : '',
+                                                        helpGetTdCurrentClassName(
+                                                            props.isRange,
+                                                            props.selectResult,
+                                                            `${selectedYear.value}.${tdItem.id}`
+                                                        )
+                                                    ]}
                                                 >
                                                     <div class={['year-node']}>
                                                         <span

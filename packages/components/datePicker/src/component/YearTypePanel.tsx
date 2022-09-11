@@ -5,7 +5,7 @@ import _ from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult} from './dateTool';
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult,helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
 
 const YearTypePanel = defineComponent({
@@ -77,6 +77,12 @@ const YearTypePanel = defineComponent({
                 })
             }
             return _.chunk(list, 3);
+        })
+        // banner顶部显示的文案
+        let bannerYearText = computed(() => {
+            let startYear = _.floor(bannerSelectedYear.value, -1);
+            let endYear = startYear + 9;
+            return `${startYear}年 - ${endYear}年`;
         })
         /*计算属性 - end*/
 
@@ -171,7 +177,7 @@ const YearTypePanel = defineComponent({
                             {/*    v-model={selectedYear.value}*/}
                             {/*    options={years.value}*/}
                             {/*/>*/}
-                            <span>{bannerSelectedYear.value} 年</span>
+                            <span>{bannerYearText.value}</span>
                             <IconMeriComponentArrowRight
                                 color='#8B949E'
                                 hoverColor='#246FE5'
@@ -189,12 +195,18 @@ const YearTypePanel = defineComponent({
                                         <tr>
                                             {o.map(tdItem => (
                                                 <td
-                                                    class={helpGetIsRange(
+                                                    class={[helpGetIsRange(
                                                         tdItem.id,
                                                         props.selectResult,
                                                         props.hoverLastValue,
                                                         props.rangeType,
-                                                        'YYYY') && 'range'}
+                                                        'YYYY') ? 'range' : '',
+                                                        helpGetTdCurrentClassName(
+                                                            props.isRange,
+                                                            props.selectResult,
+                                                            tdItem.id
+                                                        )
+                                                    ]}
                                                 >
                                                     <div class={['year-node']}>
                                                         <span

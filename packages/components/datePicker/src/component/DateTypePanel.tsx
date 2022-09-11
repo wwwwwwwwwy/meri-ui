@@ -6,7 +6,7 @@ import _ from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue} from './dateTool';
+import {helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue, helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
 
 const DateTypePanel = defineComponent({
@@ -285,13 +285,19 @@ const DateTypePanel = defineComponent({
                                     return (
                                         <tr>
                                             {o.map(tdItem => (<td
-                                                class={helpGetIsRange(
+                                                class={[helpGetIsRange(
                                                     tdItem ? `${selectedYear.value}.${selectedMonth.value}.${tdItem}` : "",
                                                     props.selectResult,
                                                     props.hoverLastValue,
                                                     props.rangeType,
                                                     'YYYY.MM.DD'
-                                                ) && 'range'}
+                                                ) ? 'range' : '',
+                                                    helpGetTdCurrentClassName(
+                                                        props.isRange,
+                                                        props.selectResult,
+                                                        `${selectedYear.value}.${selectedMonth.value}.${tdItem}`
+                                                    )
+                                                ]}
                                             >
                                                 <div
                                                     class={['date-node',

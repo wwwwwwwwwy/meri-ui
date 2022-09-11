@@ -147,6 +147,8 @@ const DaterangePanel = defineComponent({
             return resultList.filter(o => o && o.length).length === count;
         }
 
+
+
         // 事件 - 第一个面板选中
         const handleFirstPanelChange = (value: object, selectValue: string) => {
             if (helpGetSelectCount(2)) {
@@ -270,9 +272,10 @@ const DaterangePanel = defineComponent({
                             onClick={handleTimePickerSwitch}
                         >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
                         <div class='m-date-range-panel__operate_btn'>
-                            <MButton onClick={handleCancle}>取消</MButton>
+                            <MButton onClick={handleCancle} size="small">取消</MButton>
                             <MButton
                                 type="primary"
+                                size="small"
                                 onClick={(event: Event) => {
                                     handleConfim(event)
                                 }}
