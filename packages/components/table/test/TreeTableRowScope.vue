@@ -8,7 +8,7 @@
 	<div class="container">
 		<m-table :columns="list" :dataSource="data">
 			<template #row="{ row }">
-				<div style="height: 38px; width: 1100px">
+				<div style="height: 38px;width:600px">
 					{{ row.id }}-这行的内容是自定义的，自己随便想怎么写怎么写，
 				</div>
 			</template>
