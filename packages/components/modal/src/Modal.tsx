@@ -146,6 +146,7 @@ const Modal = defineComponent({
                         </header>
                         <div class='m-modal-full-content' ref='content' style={{ minHeight: minHeight + 'px' }}>
                             {slots.content?.()}
+                            {slots.contentFooter?.()}
                         </div>
                         {slots.footer ? <footer class={['m-full-handle', isShadow.value ? 'm-full-handle-shadow' : null]}>
                             {slots.footer?.()}
