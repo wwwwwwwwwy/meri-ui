@@ -36,7 +36,23 @@ const TableHeaderColumnDrag = defineComponent({
         // 鼠标移动的距离
         const { x } = useMouse();
 
+        const move = "col-resize";
+
+        // 用于记录当前整个文档的手型
+        let cursor: string = move;
+
         watch([pressed], ([pressed]) => {
+
+            if (pressed) {
+                if (document.body.style.cursor != cursor) {
+                    cursor = document.body.style.cursor;
+                }
+                document.body.style.cursor = move;
+            } else {
+                document.body.style.cursor = cursor;
+                cursor = move;
+            }
+
             if (props.column) {
 
                 // 因为合并列之后会存在单元格不显示的情况，拖拽的线会断

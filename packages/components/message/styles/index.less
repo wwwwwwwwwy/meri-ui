@@ -27,50 +27,60 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        >span:first-child{
+
+        >span:first-child {
             height: 100%;
             display: flex;
             align-items: center;
             margin-right: 20px;
-            >svg{
+
+            >svg {
                 margin-right: 8px;
                 display: inline-block;
                 // opacity: 0.5;
             }
+
             >p {
                 display: inline-block;
                 margin: 0;
                 flex: 1;
             }
         }
-        >.closeIcon{
+
+        >.closeIcon {
             display: flex;
             text-align: right;
             align-items: center;
             justify-content: flex-end;
             cursor: pointer;
-            >.button_container{
+
+            >.button_container {
                 width: 20px;
                 height: 20px;
                 text-align: center;
-                &:hover{
+
+                &:hover {
                     background: rgba(255, 255, 255, 0.15);
                     border-radius: 2px;
                 }
             }
-            .m-button{
-                margin-right:10px;
+
+            .m-button {
+                margin-right: 10px;
             }
         }
     }
-    .oneButton{
+
+    .oneButton {
         padding-top: 8px;
         padding-bottom: 8px;
     }
-    .m-button.border-gray{
+
+    .m-button.border-gray {
         border-color: #FFFFFF;
     }
-    .area-message-item{
+
+    .area-message-item {
         display: inline-block;
         padding: 12px 14px 12px 17px;
         text-align: center;
@@ -84,107 +94,164 @@
         box-shadow: 0 1px 1px 0 hsla(0, 0%, 80.4%, 0.5);
         border-radius: 4px;
         cursor: default;
-        >div{
+
+        >div {
             width: 100%;
             display: flex;
             padding-top: 2px;
-            >span:last-child{
+
+            .icon {
+                padding: 0 8px;
+                height: 18px;
+                line-height: 22px;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            >span:last-child {
                 margin: 0 0 0 18px;
             }
-            >span:first-child{
+
+            >span:first-child {
                 flex: 1;
                 display: flex;
                 margin-left: 0;
+
                 >svg {
                     margin: 0 8px 0 0;
                 }
-                .content{
+
+                .content {
                     flex: 1;
                     margin: 0;
                     margin-top: -2px;
+                    line-height: 22px;
                 }
             }
-            
+
         }
-        .button_container{
+
+        .button_container {
             width: 20px;
             height: 20px;
             text-align: center;
             cursor: pointer;
-            &:hover{
+
+            &:hover {
                 background: rgba(255, 255, 255, 0.15);
                 border-radius: 2px;
             }
         }
+
         >div:last-child {
             width: 100%;
             display: flex;
             justify-content: flex-end;
-            >.m-button{
+
+            >.m-button {
                 margin: 8px 36px 12px 0;
             }
-            
+
         }
     }
-    .message-item, .area-message-item{
+
+    .message-item,
+    .area-message-item {
         &.success {
             background: var(--green-500);
             color: var(--title-white);
-            .m-button{
+
+            .m-button {
                 background: var(--green-500);
                 color: var(--title-white);
+
+                &:hover {
+                    border: 1px solid var(--gray-0);
+                    background: rgba(255, 255, 255, 0.2);
+                }
             }
         }
-        &.error{
+
+        &.error {
             background: var(--red-500);
             color: var(--title-white);
-            .m-button{
+
+            .m-button {
                 background: var(--red-500);
                 color: var(--title-white);
+
+                &:hover {
+                    border: 1px solid var(--gray-0);
+                    background: rgba(255, 255, 255, 0.2);
+                }
             }
         }
+
         &.info {
             background: var(--gray-800);
             color: var(--title-white);
-            .m-button{
+
+            .m-button {
                 background: var(--gray-800);
                 color: var(--title-white);
+
+                &:hover {
+                    border: 1px solid var(--gray-0);
+                    background: rgba(255, 255, 255, 0.2);
+                }
             }
         }
-        &.default, &.customIcon{
+
+        &.default,
+        &.customIcon {
             background: var(--blue-500);
             color: var(--title-white);
-            .m-button{
+
+            .m-button {
                 background: var(--blue-500);
                 color: var(--title-white);
+
+                &:hover {
+                    border: 1px solid var(--gray-0);
+                    background: rgba(255, 255, 255, 0.2);
+
+                }
             }
         }
-        &:first-child{
+
+        &:first-child {
             margin-top: 0;
         }
     }
+
     @keyframes hiddens {
-        0%{
-            opacity: 1;
+        0% {
+            max-height: 150px;
+            margin-bottom: 16px;
+            opacity: 1
         }
-        50% {
-            opacity: .5;
-        }
-        100% {
-            opacity: 0;
+
+        to {
+            max-height: 0;
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0
         }
     }
+
     /* 1. 声明过渡效果 */
     .move-move,
     .move-enter-active,
     .move-leave-active {
-        transition: all .5s;
+        transition: all .3s;
     }
 
     /* 2. 声明进入和离开的状态 */
     .move-enter-from,
     .move-leave-to {
-        animation: hiddens .5s;
+        animation: hiddens .3s ease-in-out;
     }
 
     /* 3. 确保离开的项目被移除出了布局流

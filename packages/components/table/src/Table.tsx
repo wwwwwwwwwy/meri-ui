@@ -190,7 +190,9 @@ const Table = defineComponent({
         })
 
         // 表头复选框改变
-        const headerCheckChange = (checkState: CheckboxState) => {
+        const headerCheckChange = (checkState?: CheckboxState) => {
+
+
             // 计算新的状态
             const state = checkState || getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
@@ -368,8 +370,10 @@ const Table = defineComponent({
                 style.left = 0;
             }
 
-            return props.checkbox ? (<th onClick={()=>headerCheckChange()} style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
-                <CheckBox modelValue={headerCheckState.value}></CheckBox>
+            return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
+                <div onClick={() => headerCheckChange()}>
+                    <CheckBox onClick={() => headerCheckChange()} modelValue={headerCheckState.value}></CheckBox>
+                </div>
             </th>) : null
         }
 
