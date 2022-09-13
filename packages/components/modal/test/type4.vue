@@ -169,7 +169,7 @@ body,
 		background-color: bisque;
 	}
 	.footers{
-		padding: 20px;
+		padding: 24px 32px 20px;
 		text-align: right;
 	}
 }

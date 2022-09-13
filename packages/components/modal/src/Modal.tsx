@@ -30,8 +30,11 @@ const Modal = defineComponent({
         if (slots.footer) {
             footerHeight = 70
         }
-        const limitHeight = window.innerHeight-250;
-        const minHeight = window.innerHeight - 120
+        const limitHeight = window.innerHeight-256;
+        let  minHeight = window.innerHeight
+        if (slots.footer) {
+            minHeight = window.innerHeight - 120
+        }
         // const visible: any = ref<Boolean | undefined>(props.visible)
         onMounted(() => {
             nextTick(() => {
@@ -127,7 +130,7 @@ const Modal = defineComponent({
                         <div class='m-modal-main-content' ref='content' >
                             {slots.content?.()}
                         </div>
-                        {slots.footer ? <div class={['m-main-handle', isShadow.value ? 'm-main-handle-shadow' : null]} style='height:70px'>
+                        {slots.footer ? <div class={['m-main-handle', isShadow.value ? 'm-main-handle-shadow' : null]} style='height:76px'>
                             {slots.footer?.()}
                         </div> :  <div class='m-modal-footer'>
                             <m-button  onClick={closeModal}>取消</m-button>
@@ -143,6 +146,7 @@ const Modal = defineComponent({
                         </header>
                         <div class='m-modal-full-content' ref='content' style={{ minHeight: minHeight + 'px' }}>
                             {slots.content?.()}
+                            {slots.contentFooter?.()}
                         </div>
                         {slots.footer ? <footer class={['m-full-handle', isShadow.value ? 'm-full-handle-shadow' : null]}>
                             {slots.footer?.()}

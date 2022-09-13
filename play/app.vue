@@ -10,44 +10,35 @@
 
 <template>
   <div class="content">
-    <!-- <m-modal type='info' v-model:visible='show' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'
-      @close='close'>
-    </m-modal>
-    <m-modal type='error' v-model:visible='shows'  :content='"这个弹窗没有标题，只有内容，底部是自定义dom，插入自己的dom"'
-      @close='close'>
-      <template #footer>
-        <div>
-          <div class='footers'>
-            <m-button @click="closeModals"  type="primary">关闭弹窗</m-button>
-           
-          </div>
-        </div>
-      </template>
-    </m-modal>
-	 <m-modal type='error' v-model:visible='showError'  :title="'默认的警告弹窗'" :content='"底部样式可以自定义，标题可以没有，只有内容"'
-      @close='close'>
-      
-    </m-modal>
-	<div>
-    <m-button type="primary" @click="openModal">打开默认info弹窗</m-button>
-	<m-button type="primary" @click="openModalError" style="margin-left:20px">打开默认error弹窗</m-button>
-	<m-button type="primary" @click="openModals" style="margin-left:20px">打开自定义弹窗</m-button>
-	</div> -->
-	<!-- <m-time-picker v-model="time" range @change="change"></m-time-picker> -->
-    <m-time-picker-panel v-model="time" range @change="change" format="hm"></m-time-picker-panel>
+   <m-banner type="warn" closable='true' message='这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽' style="margin-bottom:10px" width='550'>
+    <template #footer>
+      <m-button type="primary" size="small" style="float:right;margin-top:8px">我是换行按钮</m-button>
+    </template>
+  </m-banner>
+  <m-banner  width='550' type="warn" closable='true' message='这是常见的不换行插槽' style="margin-bottom:10px">
+    <template #line>
+      <m-button type="primary" size="small" style="margin:0 10px 0 50px;">不换行按钮</m-button>
+    </template>
+  </m-banner>
+   <m-banner  width='550' type="warn" message='这是常见的不换行插槽' style="margin-bottom:10px">
+    <template #line>
+      <m-button type="primary" size="small" style="margin:0 0px 0 50px;">不换行按钮</m-button>
+    </template>
+  </m-banner>
+   <m-banner type="info" message='这是常见默认的横幅' style="margin-bottom:10px"  closable='true'>这是常见默认的横幅</m-banner>
+  <m-banner type="error" message='这是错误类型的横幅' style="margin-bottom:10px"  closable='true'>这是错误类型的横幅</m-banner>
+  <m-banner type="warn" message='这是警告类型的横幅' style="margin-bottom:10px"  closable='true'>这是警告类型的横幅</m-banner>
+  <m-banner type="info" message='这是常见默认的横幅' style="margin-bottom:10px" >这是常见默认的横幅</m-banner>
+  <m-banner type="error" message='这是错误类型的横幅' style="margin-bottom:10px" >这是错误类型的横幅</m-banner>
+  <m-banner type="warn" message='这是警告类型的横幅' style="margin-bottom:10px" >这是警告类型的横幅</m-banner>
+
   </div>
 </template>
 <script lang="ts">
 import { defineComponent, reactive } from 'vue'
 
 export default defineComponent({
-	setup() {
-		const time = ref('');
-		const change = (v) =>{
-			console.log(v);
-		}
-		return { time,change}
-	}
+
 })
 </script>
 <style scoped lang="less" >

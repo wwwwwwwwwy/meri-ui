@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-31 22:16:25
  */
 import { createApp } from "vue";
-import App from "./MergeTable.vue";
+import App from "./app.vue";
 import meri from "../packages/components";
 import "../packages/theme/index.less";
 import "meri-icon/lib/style.css"
