@@ -3,7 +3,7 @@
  * @Author: zhangjiaqi
  * @Date: 2022-08-04 16:50:11
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-22 20:09:10
+ * @LastEditTime: 2022-09-13 11:25:41
  * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion: 
  */
@@ -18,7 +18,7 @@ export const TimePickerTriggerProps = {
 	},
 	placeholder: {
 		type: String as PropType<string>,
-		default: ''
+		default: '请选择时间'
 	},
 	hideClear: {
 		type: Boolean as PropType<boolean>,//是否隐藏删除icon
@@ -73,7 +73,7 @@ export const TimePickerTriggerProps = {
 export const TimePickerProps = {
 	placeholder: {
 		type: String as PropType<string>,
-		default: ''
+		default: '请选择时间'
 	},
 	time: {
 		type: String as PropType<string>,
