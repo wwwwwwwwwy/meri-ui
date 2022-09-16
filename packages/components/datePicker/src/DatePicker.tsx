@@ -75,7 +75,7 @@ const DatePicker = defineComponent({
         onClickOutside(
             target,
             event => {
-                if (event.target.className === 'm-select-menu-item-name') return;
+                // if (event.target.className === 'm-select-menu-item-name') return;
                 blur()
             },
             {ignore: [refPopup], capture: false}
@@ -152,23 +152,24 @@ const DatePicker = defineComponent({
                     class="m-select-menu"
                     placement={windowStyle.placement}
                 >
-                    {slots.panelHeader?.()}
-                    {slots.default ? (
-                        <section
-                            ref="content"
-                            class="m-select-menu-content"
-                        >
-                            {slots.default?.()}
-                        </section>
-                    ) : (
-                        h(dateType.value, {
-                            type: props.type,
-                            modelValue: props.modelValue || '',
-                            timeFormat: props.timeFormat,
-                            onChange: handleChange,
-                            onCancle: blur,
-                        })
-                    )}
+                    {/*{slots.panelHeader?.()}*/}
+                    {/*{slots.default ? (*/}
+                    {/*    <section*/}
+                    {/*        ref="content"*/}
+                    {/*        class="m-select-menu-content"*/}
+                    {/*    >*/}
+                    {/*        {slots.default?.()}*/}
+                    {/*    </section>*/}
+                    {/*) : (*/}
+                    {h(dateType.value, {
+                        type: props.type,
+                        modelValue: props.modelValue || '',
+                        timeFormat: props.timeFormat,
+                        onChange: handleChange,
+                        onCancle: blur,
+                    })
+                    }
+                    {/*)}*/}
                 </div>
             )
 
