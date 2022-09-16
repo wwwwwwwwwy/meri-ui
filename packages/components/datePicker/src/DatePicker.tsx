@@ -12,6 +12,7 @@ import DaterangePanel from "./component/DaterangePanel";
 import DatetimePanel from "./component/DatetimePanel";
 import {onClickOutside, templateRef} from "@vueuse/core";
 import {usePopupStyle} from '../../select/src/usePopupStyle';
+import MButton from '../../button'
 
 const DatePicker = defineComponent({
     name: "DatePicker",
@@ -25,8 +26,10 @@ const DatePicker = defineComponent({
         MonthTypePanel,
         DaterangePanel,
         DatetimePanel,
+        MButton
     },
     setup(props, {slots, attrs, emit}) {
+        let dateKey = ref(0);
         // 输入框中的选中值
         let inputValue = ref(props.modelValue);
 
@@ -67,6 +70,7 @@ const DatePicker = defineComponent({
             refTrigger.value.focus()
             selfOpen.value = !selfOpen.value
             console.log("执行展开事件：", selfOpen.value);
+            dateKey.value += 1;
             // 触发下拉框出现/隐藏事件
             emit('visibleChange', selfOpen.value, event);
         }
@@ -75,7 +79,7 @@ const DatePicker = defineComponent({
         onClickOutside(
             target,
             event => {
-                // if (event.target.className === 'm-select-menu-item-name') return;
+                if (event.target.className === 'm-select-menu-item-name') return;
                 blur()
             },
             {ignore: [refPopup], capture: false}
@@ -151,25 +155,25 @@ const DatePicker = defineComponent({
                     ref="popup"
                     class="m-select-menu"
                     placement={windowStyle.placement}
+                    key={`${props.type}_${dateKey.value}`}
                 >
-                    {/*{slots.panelHeader?.()}*/}
-                    {/*{slots.default ? (*/}
-                    {/*    <section*/}
-                    {/*        ref="content"*/}
-                    {/*        class="m-select-menu-content"*/}
-                    {/*    >*/}
-                    {/*        {slots.default?.()}*/}
-                    {/*    </section>*/}
-                    {/*) : (*/}
-                    {h(dateType.value, {
+                    {slots.panelHeader?.()}
+                    {slots.default ? (
+                        <section
+                            ref="content"
+                            class="m-select-menu-content"
+                        >
+                            {slots.default?.()}
+                        </section>
+                    ) : (
+                    h(dateType.value, {
                         type: props.type,
                         modelValue: props.modelValue || '',
                         timeFormat: props.timeFormat,
                         onChange: handleChange,
                         onCancle: blur,
                     })
-                    }
-                    {/*)}*/}
+                    )}
                 </div>
             )
 
