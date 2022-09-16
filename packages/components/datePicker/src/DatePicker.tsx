@@ -66,6 +66,7 @@ const DatePicker = defineComponent({
             }
             refTrigger.value.focus()
             selfOpen.value = !selfOpen.value
+            console.log("执行展开事件：", selfOpen.value);
             // 触发下拉框出现/隐藏事件
             emit('visibleChange', selfOpen.value, event);
         }
@@ -132,7 +133,10 @@ const DatePicker = defineComponent({
                 style={{width: `${props.width}px`}}
                 onClick={handleClickTrigger}
             >
-                <IconMeriActionCalendar color='#1B2129' class='date-icon'/>
+                <IconMeriActionCalendar
+                    color='#1B2129'
+                    class='date-icon'
+                />
                 {props.caption && <span>{props.caption}</span>}
                 <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
                 {isShowClearIcon.value && <IconMeriComponentCancel
@@ -160,7 +164,7 @@ const DatePicker = defineComponent({
                         h(dateType.value, {
                             type: props.type,
                             modelValue: props.modelValue || '',
-                            timeFormat:props.timeFormat,
+                            timeFormat: props.timeFormat,
                             onChange: handleChange,
                             onCancle: blur,
                         })
