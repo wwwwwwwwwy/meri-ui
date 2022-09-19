@@ -69,7 +69,7 @@ const Message = defineComponent({
                                 return (
                                     (!state.arr[index] || state.arr[index] <= 48) ?
                                         //单行文本
-                                        <li ref={el => { lisRef.value[index] = el }} style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''} ${!item.button ? 'oneButton' : ''}`}>
+                                        <li ref={el => { lisRef.value[index] = el }}  key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''} ${!item.button ? 'oneButton' : ''}`}>
                                             <span>
                                                 {
                                                     item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
@@ -93,14 +93,14 @@ const Message = defineComponent({
                                                 <p class='content'>{item.title}</p>
                                             </span>
                                             {
-                                                // !item.customIcon ? : ''
-                                                <span class="closeIcon">
-                                                    {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''}
-                                                    <span class='button_container'>
-                                                        {item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}
+                                                <div className="whiteMask" style={{backgroundColor: `rgba(255, 255, 255, ${0 + (index * 0.2)})`}}>
+                                                    <span class="closeIcon">
+                                                        {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''}
+                                                        <span class='button_container'>
+                                                            {item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}
+                                                        </span>
                                                     </span>
-
-                                                </span>
+                                                </div>
                                             }
                                             {/* {
                                                 (state.height > 41 && item.button) ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''
@@ -109,8 +109,8 @@ const Message = defineComponent({
                                         :
 
                                         //多行文本
-                                        <li style={{ opacity: 1 - (index * 0.2) }} key={item.id} class={`area-message-item ${item.type} ${item.className ? item.className : ''}`} >
-                                            <div>
+                                        <li  key={item.id} class={`area-message-item ${item.type} ${item.className ? item.className : ''} ${item.button ? 'buttonContainer' : ''}  `} >
+                                            <div class={`${item.showClose ? 'area-message-item-cont seizeSseat' : 'area-message-item-cont'}`}>
                                                 <span>
                                                     <span class="icon">
                                                         {
@@ -131,20 +131,24 @@ const Message = defineComponent({
                                                             item.type == 'customIcon' ? <CurrenIcon size={16} /> : ''
                                                         }
                                                     </span>
-                                                    <p class='content'>{item.title}</p>
+                                                    <p class='area-message-item-content'>{item.title}</p>
                                                 </span>
-                                                {
-                                                    // !item.customIcon ?: ''
+                                                {/* {
                                                     <span class="button_container">
                                                         {
                                                             item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} /> : ''
                                                         }
                                                     </span>
-                                                }
+                                                } */}
                                             </div>
-                                            <div>
+                                            <div className="whiteMask" style={{backgroundColor: `rgba(255, 255, 255, ${0 + (index * 0.2)})`}}>
                                                 {
                                                     item.button ? <m-button class="right_flex" type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''
+                                                }
+                                                {
+                                                    item.showClose ? <span class="button_container">
+                                                            <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} />
+                                                    </span> : ''
                                                 }
                                             </div>
                                         </li>

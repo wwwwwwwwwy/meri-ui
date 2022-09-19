@@ -38,7 +38,7 @@ specifiers:
   vitepress-demoblock: ^0.1.25
   vue: ^3.2.22
   vue-router: 4.0.2
-  vue3-lottie: ^2.2.5
+  vue3-lottie: ^2.3.0
 
 dependencies:
   '@floating-ui/dom': 1.0.1
