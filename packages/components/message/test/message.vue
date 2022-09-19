@@ -32,7 +32,7 @@ export default defineComponent({
       $Message.customIcon({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
-        duration: 300000,
+        duration: 3000,
         customIcon: 'IconMeriComponentShow',
         className: 'message_custom',
         // button: 'default',
@@ -45,7 +45,7 @@ export default defineComponent({
       $Message.Default({
         title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
         showClose: true,
-        duration: 300000,
+        duration: 3000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
@@ -69,7 +69,7 @@ export default defineComponent({
       $Message.Default({
         title: '成功信息提示',
         showClose: true,
-        duration: 300000,
+        duration: 3000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
