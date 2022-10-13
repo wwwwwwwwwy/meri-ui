@@ -32,7 +32,8 @@ export default defineComponent({
 			needSmooth,
 			isShowW,
 			barWDown,
-			scrollClass
+			scrollClass,
+			contentMaxHeight
 		} = this as any
 
 		//  纵向滚动条
@@ -133,7 +134,7 @@ export default defineComponent({
 					ref={el => (refs[`m-scorllbar-body-${id}`] = el)}
 					class={[scrollClass, 'm-scorllbar-body', { isPc: true }, { isSmooth: needSmooth }]}
 					style={`${noVer ? 'height:100%;overflow-y:hidden;' : ''} ${noHor ? 'width:100%;overflow-x:hidden;' : ''
-						}`}
+						} ${contentMaxHeight ? 'max-height:'+ contentMaxHeight : ''}`}
 					tabindex="9999"
 					onScroll={onScrollEvent}
 				>
@@ -195,6 +196,14 @@ export default defineComponent({
 		})
 		const theHeight = computed(() => {
 			return Number(props.height) ? `${props.height}px` : props.height
+		})
+		const contentMaxHeight = computed(()=>{
+			if (props.contentMaxHeight) {
+				return Number(props.contentMaxHeight) ? `${props.contentMaxHeight}px` : props.contentMaxHeight
+			} else {
+				return ''
+			}
+			
 		})
 		const realShowH = computed(() => {
 			return data.isShowH && !props.noVer
@@ -551,6 +560,7 @@ export default defineComponent({
 			...toRefs(data),
 			theWidth,
 			theHeight,
+			contentMaxHeight,
 			realShowH,
 			realShowW,
 			onTrackMousedown,
