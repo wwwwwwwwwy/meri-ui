@@ -24,24 +24,25 @@ sidebarDepth: 2
 Loading 还可以以服务的方式调用。引入 Loading 服务：
 
 ```typescript
-import { Loading } from 'meri-ui';
+import {Loading} from 'meri-ui';
 ```
 
 在需要调用时：
 
 ```typescript
-Loading.service( options );
+Loading.service(options);
 ```
 
-其中 `options` 参数为 Loading 的配置项，具体见下表。`LoadingService` 会返回一个 Loading 实例，可通过调用该实例的 `destroy` 方法来关闭它：
+其中 `options` 参数为 Loading 的配置项，具体见下表。`LoadingService` 会返回一个 Loading 实例，可通过调用该实例的 `destroy`
+方法来关闭它：
 
 ```javascript
-let loadingInstance = Loading.service( options );
+let loadingInstance = Loading.service(options);
 
-setTimeout( () => {
+setTimeout(() => {
     loadingInstance.destroy(); // 关闭 loading
     loadingInstance.reload(); // 配置 progressBar可调用此方法重新加载
-}, 1000 );
+}, 1000);
 ```
 
 ## API
@@ -56,8 +57,9 @@ setTimeout( () => {
 | background                            | string   | -                     | rgba(255, 255, 255, 1) | 加载背景颜色                                                 |
 | progressBar                           | boolean  | -                     | false                  | 是否显示进度条，`只有在服务调用才生效`                                   | 
 | duration                              | number   | -                     | 10                     | 加载超时时间 默认 10秒                                          | 
-| lottieName/element-loading-lottieName | string   | plane / ball / circle | plane                  | 动画显示 服务调用使用：lottieName 指令使用：element-loading-lottieName | 
+| lottieName/element-loading-lottieName | string   | plane / ball / circle | plane                  | 动画显示 服务调用使用：lottieName 指令使用：element-loading-lottieName |
+| loadTextOptions                       | Object   | -                     | `{text:"",style:{} }`  | 加载图表下面文案                                               |
 | failText                              | string   | -                     | 页面加载失败                 | 加载失败按钮下文案                                              | 
-| loadButton                            | Function | -                     | ()=>void               | 加载失败按钮回调                                               | 
+| loadButton                            | Function | -                     | ()=>void               | 加载失败按钮回调                                               |  
 | customClass                           | string   | -                     | -                      | 自定义class                                               | 
 | reload                                | Function | -                     | -                      | 重新加载                                                   | 

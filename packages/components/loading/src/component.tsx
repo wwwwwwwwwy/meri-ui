@@ -77,6 +77,10 @@ const loadingProps = {
     loadButton: {
         type: Function
     },
+    // 加载文案配置
+    loadTextOptions: {
+        default: {text: "", style: {}}
+    },
     // 调用方式
     callMethod: {
         type: String as PropType<"service" | "directive">,
@@ -229,10 +233,9 @@ export default defineComponent({
             close();
         }
 
-
-        watch(state, (ste) => {
-            console.log('ste', ste);
-        });
+        // watch(state, (ste) => {
+        //     // console.log('ste', ste);
+        // });
 
         void nextTick(() => {
             load();
@@ -266,6 +269,9 @@ export default defineComponent({
                                         <div class="m-loading-animation">
                                             <lottie animationData={animationDataMap[props.lottieName]}/>
                                         </div>
+                                        {
+                                            !props.progressBar && props?.loadTextOptions?.text ? <div style={props.loadTextOptions.style}  class="m-loading-load-text">加载中</div> : null
+                                        }
                                     </div>
 
                                     {/*加载失败状态*/}

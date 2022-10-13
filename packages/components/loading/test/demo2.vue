@@ -15,6 +15,9 @@ const l = loading.service({
   fullscreen: false,
   duration: 300,
   lottieName: "ball",
+  loadTextOptions: {
+    text: "加载中",
+  },
 })
 
 
