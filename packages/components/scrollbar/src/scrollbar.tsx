@@ -469,9 +469,11 @@ export default defineComponent({
 			nextTick(() => {
 				if (realShowH.value && (y || y === 0)) {
 					dom.scrollTop = s_y
+					data.scrollTop = dom.scrollTop
 				}
 				if (realShowW.value && (x || x === 0)) {
 					dom.scrollLeft = s_x
+					data.scrollLeft = dom.scrollLeft
 				}
 				// firefox 设置scrollTop不会触发scroll事件,手动触发一下
 				if (!smooth) {
