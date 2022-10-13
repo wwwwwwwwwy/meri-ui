@@ -1,25 +1,35 @@
-.m-scorllbar-box {
-  position: relative;
-  overflow: hidden;
-  outline: none;
   .m-scorllbar-body {
     height: 100%;
     width: 100%;
     outline: none;
-    overflow: auto;
+    overflow: overlay;
+    position: relative;
+    outline: none;
     -webkit-overflow-scrolling: touch;
+
     * {
       -ms-overflow-style: auto;
     }
+
     /* PC端时生效 隐藏默认滚动条 */
     &.isPc {
       -ms-overflow-style: none !important; // IE/Edge
       scrollbar-width: none; // Firefox
+
+      // &:hover {
+      //   // &::-webkit-scrollbar {
+      //   //   display: block;
+      //   //   &:hover{
+      //   //     width: 8px !important;
+      //   //   }
+      //   // }
+      // }
       // Chrome/Safari/Opera
       &::-webkit-scrollbar {
         display: none;
       }
     }
+
     /* 移动端时生效 解决安卓默认不显示dom滚动条 */
     &.isAndroid {
       &::-webkit-scrollbar {
@@ -27,6 +37,7 @@
         height: 2px;
         background-color: transparent;
       }
+
       &::-webkit-scrollbar-thumb {
         background-color: rgba(200, 200, 200, 0.4);
       }
@@ -38,8 +49,9 @@
   }
 
   &:hover {
-    & > .m-scorllbar-vertical-track-h,
-    & > .m-scorllbar-vertical-track-w {
+
+    &>.m-scorllbar-vertical-track-h,
+    &>.m-scorllbar-vertical-track-w {
       opacity: 1 !important;
     }
   }
@@ -53,42 +65,49 @@
     position: absolute;
     box-sizing: border-box;
     height: 100%;
-    right: 0;
-    top: 0;
-    z-index: 10;
     padding: 2px;
     cursor: pointer;
     transition: opacity 200ms, width 200ms;
+    overflow-y: auto;
+
     &.show {
       opacity: 1 !important;
     }
+
     &.left {
       left: 0;
       right: auto;
     }
-    & > div {
+
+    &>div {
       border-radius: 999px;
     }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
   }
+
   .m-scorllbar-vertical-track-w {
     position: absolute;
     box-sizing: border-box;
     width: 100%;
-    bottom: 0;
-    left: 0;
     z-index: 9;
     padding: 2px;
     cursor: pointer;
     transition: opacity 200ms, height 200ms;
+
     &.show {
       opacity: 1 !important;
     }
+
     &.top {
       top: 0;
       bottom: auto;
     }
-    & > div {
+
+    &>div {
       border-radius: 999px;
     }
   }
-}

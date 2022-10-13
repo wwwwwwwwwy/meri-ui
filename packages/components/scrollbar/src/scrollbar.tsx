@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch, h } from 'vue'
+import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch, h, watchEffect } from 'vue'
 import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
 let canEmited: number | boolean = 1
@@ -27,13 +27,17 @@ export default defineComponent({
 			noHor,
 			refs,
 			onTrackMousedown,
+			contentHeight,
 			onScrollEvent,
+			onHScrollEvent,
 			onBarMousedown,
 			needSmooth,
 			isShowW,
 			barWDown,
 			scrollClass,
-			contentMaxHeight
+			contentMaxHeight,
+			scrollTop,
+			scrollLeft
 		} = this as any
 
 		//  纵向滚动条
@@ -46,13 +50,18 @@ export default defineComponent({
 					}}
 					onMouseenter={e => {
 						e.stopPropagation()
-							; (this as any).hoverH = true
+						;(this as any).hoverH = true
 					}}
 					onMouseleave={e => {
 						e.stopPropagation()
-							; (this as any).hoverH = false
+						;(this as any).hoverH = false
 					}}
-					style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
+					style={{
+						'background-color': trackColor,
+						opacity: autoHide ? 0 : 0.8,
+						top: scrollTop + 'px',
+						right: -scrollLeft + 'px'
+					}}
 					class={[
 						'm-scorllbar-vertical-track-h',
 						{ 'm-scorllbar-vertical-track-disabled': !isShowH },
@@ -75,6 +84,7 @@ export default defineComponent({
 							'border-radius': breadth + 'px'
 						}}
 					></div>
+					{/* <div class="m-scorllbar-vertical-track-h-box" style={{ height: contentHeight + 'px' }}></div> */}
 				</div>
 			) : null
 		}
@@ -89,13 +99,18 @@ export default defineComponent({
 						}}
 						onMouseenter={e => {
 							e.stopPropagation()
-								; (this as any).hoverW = true
+							;(this as any).hoverW = true
 						}}
 						onMouseleave={e => {
 							e.stopPropagation()
-								; (this as any).hoverW = false
+							;(this as any).hoverW = false
 						}}
-						style={{ 'background-color': trackColor, opacity: autoHide ? 0 : 0.8 }}
+						style={{
+							'background-color': trackColor,
+							opacity: autoHide ? 0 : 0.8,
+							bottom: -scrollTop + 'px',
+							left: scrollLeft + 'px'
+						}}
 						class={[
 							'm-scorllbar-vertical-track-w',
 							{ 'm-scorllbar-vertical-track-disabled': !isShowW },
@@ -114,6 +129,7 @@ export default defineComponent({
 								'background-color': thumbColor,
 								height: ((this as any).hoverW || barWDown ? breadth + 4 : breadth) + 'px',
 								width: barWTall + 'px',
+
 								transform: `translateX(${barWScrollLeft}px)`,
 								'border-radius': breadth + 'px'
 							}}
@@ -123,26 +139,28 @@ export default defineComponent({
 			)
 		}
 		return (
+			// <div
+			// 	ref={el => (refs[`m-scorllbar-box-${id}`] = el)}
+			// 	style={{ width: theWidth, height: theHeight }}
+			// 	class="m-scorllbar-box"
+			// >
 			<div
-				ref={el => (refs[`m-scorllbar-box-${id}`] = el)}
+				ref={el => (refs[`m-scorllbar-body-${id}`] = el)}
+				class={[scrollClass, 'm-scorllbar-box', 'm-scorllbar-body', { isPc: true }, { isSmooth: needSmooth }]}
+				style={`${noVer ? 'height:100%;overflow-y:hidden;' : ''} ${
+					noHor ? 'width:100%;overflow-x:hidden;' : ''
+				} ${contentMaxHeight ? 'max-height:' + contentMaxHeight : ''}`}
 				style={{ width: theWidth, height: theHeight }}
-				class="m-scorllbar-box"
+				tabindex="9999"
+				onScroll={onScrollEvent}
 			>
 				{HScrollBarTsx()}
 				{WScrollBarTsx()}
-				<div
-					ref={el => (refs[`m-scorllbar-body-${id}`] = el)}
-					class={[scrollClass, 'm-scorllbar-body', { isPc: true }, { isSmooth: needSmooth }]}
-					style={`${noVer ? 'height:100%;overflow-y:hidden;' : ''} ${noHor ? 'width:100%;overflow-x:hidden;' : ''
-						} ${contentMaxHeight ? 'max-height:'+ contentMaxHeight : ''}`}
-					tabindex="9999"
-					onScroll={onScrollEvent}
-				>
-					<div class="m-scorllbar-content" ref={el => (refs[`m-scorllbar-bodylistener-${id}`] = el)}>
-						{this.$slots.default?.()}
-					</div>
+				<div class="m-scorllbar-content" ref={el => (refs[`m-scorllbar-bodylistener-${id}`] = el)}>
+					{this.$slots.default?.()}
 				</div>
 			</div>
+			// </div>
 		)
 	},
 	emits: ['onHStart', 'onHEnd', 'onScroll', 'onWStart', 'onWEnd'],
@@ -156,7 +174,9 @@ export default defineComponent({
 			barHTall: 0, // 垂直滚动条bar高度
 			barWTall: 0, // 横向滚动条bar高度
 			barHScrollTop: 0, // 滚动条移动的距离Y
+			scrollTop: 0, // 滚动的距离Y
 			barWScrollLeft: 0, // 滚动条移动的距离X
+			scrollLeft: 0, // 滚动的距离X
 			startBarHScrollTop: 0, // 滚动条上一次的位置Y
 			startBarWScrollLeft: 0, // 滚动条上一次的位置X
 			barHDown: false, // 垂直滚动条上鼠标是否按下
@@ -197,13 +217,23 @@ export default defineComponent({
 		const theHeight = computed(() => {
 			return Number(props.height) ? `${props.height}px` : props.height
 		})
-		const contentMaxHeight = computed(()=>{
+		const contentHeight = ref(0)
+		const observe = ref(null)
+
+		nextTick().then(() => {
+			if (!('ResizeObserver' in window)) return
+			observe.value = new ResizeObserver(en => {
+				contentHeight.value = refs.value[`m-scorllbar-bodylistener-${props.id}`]?.offsetHeight
+			})
+			observe.value.observe(refs.value[`m-scorllbar-bodylistener-${props.id}`])
+		})
+
+		const contentMaxHeight = computed(() => {
 			if (props.contentMaxHeight) {
 				return Number(props.contentMaxHeight) ? `${props.contentMaxHeight}px` : props.contentMaxHeight
 			} else {
 				return ''
 			}
-			
 		})
 		const realShowH = computed(() => {
 			return data.isShowH && !props.noVer
@@ -220,10 +250,15 @@ export default defineComponent({
 			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			if (realShowH.value) {
 				data.barHScrollTop = dom.scrollTop / data.scaleH
+				
 			}
 			if (realShowW.value) {
 				data.barWScrollLeft = dom.scrollLeft / data.scaleW
+				
 			}
+		}
+		const onHScrollEvent = () => {
+			console.log(1)
 		}
 		// 监听容器变化
 		function listenResize() {
@@ -506,6 +541,7 @@ export default defineComponent({
 					scrollTop: dom.scrollTop,
 					scrollLeft: dom.scrollLeft
 				}
+				data.scrollTop = dom.scrollTop
 				if (canEmited) {
 					if (newV === 0) {
 						canEmited = false
@@ -539,6 +575,7 @@ export default defineComponent({
 					scrollTop: dom.scrollTop,
 					scrollLeft: dom.scrollLeft
 				}
+				data.scrollLeft = dom.scrollLeft
 				if (canEmited) {
 					if (newV === 0) {
 						canEmited = false
@@ -561,12 +598,14 @@ export default defineComponent({
 			theWidth,
 			theHeight,
 			contentMaxHeight,
+			contentHeight,
 			realShowH,
 			realShowW,
 			onTrackMousedown,
 			refs,
 			smoothScrollTo,
 			onScrollEvent,
+			onHScrollEvent,
 			onBarMousedown,
 			listenResize,
 			getScrollInfo,
