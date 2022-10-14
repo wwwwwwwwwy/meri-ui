@@ -9,6 +9,10 @@ sidebarDepth: 2
 
 <demo src="./test/default.vue" langue="vue"  title="基础用法" desc="基础用法"></demo>
 
+### 最大高度
+
+<demo src="./test/max-height.vue" langue="vue"  title="最大高度" desc="最大高度"></demo>
+
 ### 嵌套用法
 
 <demo src="./test/nesting.vue" langue="vue"  title="嵌套用法" desc="嵌套用法"></demo>

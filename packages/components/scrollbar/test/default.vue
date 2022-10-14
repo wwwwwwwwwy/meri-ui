@@ -1,32 +1,29 @@
 <template>
 	<div class="demo-scroll">
 		<div class="demo-scroll-box">
-			<div class="m-scrollbar-demo" :style="{ width: domWidth + 'px', height: domHeight + 'px' }">
-				<m-scrollbar
-					ref="Mscrollbar"
-					:autoHide="autoHide"
-					scrollClass="demo-body"
-					@onHStart="onHStart"
-					@onHEnd="onHEnd"
-					@onWStart="onWStart"
-					@onWEnd="onWEnd"
-					@onScroll="onScroll"
-					:content-max-height="maxHeight + 'px'"
-				>
-					<div class="demo-box" :style="{ width: width + 'px' }">
-						<div class="demo-box-item" v-for="item in list">
-							{{ item }}
-						</div>
+			<m-scrollbar
+				ref="Mscrollbar"
+				:autoHide="autoHide"
+				scrollClass="demo-body"
+				@onHStart="onHStart"
+				@onHEnd="onHEnd"
+				@onWStart="onWStart"
+				@onWEnd="onWEnd"
+				@onScroll="onScroll"
+				:height="domHeight"
+				:width="domWidth"
+			>
+				<div class="demo-box" :style="{ width: width + 'px' }">
+					<div class="demo-box-item" v-for="item in list">
+						{{ item }}
 					</div>
-				</m-scrollbar>
-			</div>
+				</div>
+			</m-scrollbar>
 		</div>
 
 		<div class="ul">
-			设置内容最大高度：<m-input v-model="maxHeight" placeholder="输入最大高度"></m-input>
 			<div class="demo-button">
 				<m-button @click="addList">加高度 + 1</m-button>
-				<m-button @click="delList">减高度 - 1</m-button>
 				<m-button @click="autoHide = !autoHide">自动隐藏滚动条{{ autoHide }}</m-button>
 				<m-button @click="width += 100">加宽度 + 1</m-button>
 				<m-button @click="width -= 100">减宽度 - 1</m-button>
@@ -48,7 +45,7 @@ import $notify from '../../notification'
 import { ScrollInfoType } from '../src/scrollbar-type'
 export default defineComponent({
 	setup() {
-		const maxHeight = ref('')
+		const maxHeight = ref('320px')
 		const list = ref([
 			`   生命，也许是宇宙之间唯一应该受到崇拜的因素。生命的孕育、诞生和显示本质是一种无比激动人心的过程。生命像音乐和画面一样暗自挟带着一种命定的声调或血色，当它遇到大潮的袭卷，当它听到号角的催促时，它会顿时抖擞，露出本质的绚烂和激昂。当然，这本质更可能是卑污、懦弱、乏味的；它的主人并无选择的可能。
 
@@ -136,21 +133,18 @@ export default defineComponent({
 		flex: 1;
 	}
 }
-.m-scrollbar-demo {
-	margin-bottom: 20px;
-	:deep(.demo-body) {
-		border: 1px solid var(--border-color);
-		.demo-box {
-			padding: 20px;
-			&-item {
-				text-indent: 30px;
-			}
+:deep(.demo-body) {
+	border: 1px solid var(--border-color);
+	.demo-box {
+		padding: 20px;
+		&-item {
+			text-indent: 30px;
 		}
 	}
-	.demo-button {
-		.m-button + .m-button {
-			margin-left: 12px;
-		}
+}
+.demo-button {
+	.m-button + .m-button {
+		margin-left: 12px;
 	}
 }
 </style>

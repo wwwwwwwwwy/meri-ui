@@ -27,9 +27,7 @@ export default defineComponent({
 			noHor,
 			refs,
 			onTrackMousedown,
-			contentHeight,
 			onScrollEvent,
-			onHScrollEvent,
 			onBarMousedown,
 			needSmooth,
 			isShowW,
@@ -81,7 +79,8 @@ export default defineComponent({
 							width: ((this as any).hoverH || barHDown ? breadth + 4 : breadth) + 'px',
 							height: barHTall + 'px',
 							transform: `translateY(${barHScrollTop}px)`,
-							'border-radius': breadth + 'px'
+							'border-radius': breadth + 'px',
+							opacity: barWDown ? 0 : 1,
 						}}
 					></div>
 					{/* <div class="m-scorllbar-vertical-track-h-box" style={{ height: contentHeight + 'px' }}></div> */}
@@ -95,6 +94,7 @@ export default defineComponent({
 					<div
 						onMousedown={e => {
 							e.stopPropagation()
+
 							onTrackMousedown(e, 2)
 						}}
 						onMouseenter={e => {
@@ -131,7 +131,8 @@ export default defineComponent({
 								width: barWTall + 'px',
 
 								transform: `translateX(${barWScrollLeft}px)`,
-								'border-radius': breadth + 'px'
+								'border-radius': breadth + 'px',
+								opacity: barHDown ? 0 : 1,
 							}}
 						></div>
 					</div>
@@ -172,7 +173,7 @@ export default defineComponent({
 			trickH: 0, // 轨道高 = box高 - padding的4px
 			trickW: 0, // 轨道宽
 			barHTall: 0, // 垂直滚动条bar高度
-			barWTall: 0, // 横向滚动条bar高度
+			barWTall: 0, // 横向滚动条bar宽度
 			barHScrollTop: 0, // 滚动条移动的距离Y
 			scrollTop: 0, // 滚动的距离Y
 			barWScrollLeft: 0, // 滚动条移动的距离X
@@ -218,15 +219,6 @@ export default defineComponent({
 			return Number(props.height) ? `${props.height}px` : props.height
 		})
 		const contentHeight = ref(0)
-		const observe = ref(null)
-
-		nextTick().then(() => {
-			if (!('ResizeObserver' in window)) return
-			observe.value = new ResizeObserver(en => {
-				contentHeight.value = refs.value[`m-scorllbar-bodylistener-${props.id}`]?.offsetHeight
-			})
-			observe.value.observe(refs.value[`m-scorllbar-bodylistener-${props.id}`])
-		})
 
 		const contentMaxHeight = computed(() => {
 			if (props.contentMaxHeight) {
@@ -250,15 +242,10 @@ export default defineComponent({
 			const dom = refs.value[`m-scorllbar-body-${props.id}`]
 			if (realShowH.value) {
 				data.barHScrollTop = dom.scrollTop / data.scaleH
-				
 			}
 			if (realShowW.value) {
 				data.barWScrollLeft = dom.scrollLeft / data.scaleW
-				
 			}
-		}
-		const onHScrollEvent = () => {
-			console.log(1)
 		}
 		// 监听容器变化
 		function listenResize() {
@@ -284,22 +271,24 @@ export default defineComponent({
 		function callback() {
 			nextTick(() => {
 				const dom = refs.value[`m-scorllbar-body-${props.id}`]
+				const content = refs.value[`m-scorllbar-bodylistener-${props.id}`]
 				if (!dom) return
-				const b = dom.getBoundingClientRect() // boxbody大小
-				data.trickH = (b.height || dom.offsetHeight) - 4 // 轨道长度 = box高度 - 上下padding一共4px 再v-if情况下b.height有可能为0
-				data.trickW = (b.width || dom.offsetWidth) - 4
-
-				data.isShowH = dom.scrollHeight > dom.clientHeight // 真实内容高度 > 容器高度，就显示滚动条
-				data.isShowW = dom.scrollWidth > dom.clientWidth
+				data.trickH = dom.offsetHeight - 4 // 轨道长度 = box高度 - 上下padding一共4px 再v-if情况下b.height有可能为0
+				data.trickW = dom.offsetWidth - 4
+				console.log(data.trickH);
+				const scrollHeight = content.clientHeight
+				const scrollWidth = content.scrollWidth
+				data.isShowH = scrollHeight > dom.clientHeight // 真实内容高度 > 容器高度，就显示滚动条
+				data.isShowW = scrollWidth > dom.clientWidth
 				if (realShowH.value) {
 					// 滚动条的高度 = 真实容器可见高度/真实总高度 * 轨道高度
 					data.barHTall = Math.max(
-						(dom.clientHeight / dom.scrollHeight) * data.trickH,
+						(dom.clientHeight / scrollHeight) * data.trickH,
 						props.minLength > dom.clientHeight ? 0 : props.minLength
 					)
 					// 比例尺 = （真实高度 - 容器高度）/ （轨道高度 - 滚动条高度）
-
-					data.scaleH = (dom.scrollHeight - dom.clientHeight) / (data.trickH - data.barHTall)
+					console.log(scrollHeight);
+					data.scaleH = (scrollHeight - dom.clientHeight) / (data.trickH - data.barHTall)
 					data.barHScrollTop = Math.min(Math.max(dom.scrollTop / data.scaleH, 0), data.trickH - data.barHTall)
 				} else {
 					data.scaleH = 0
@@ -307,10 +296,10 @@ export default defineComponent({
 				}
 				if (realShowW.value) {
 					data.barWTall = Math.max(
-						(dom.clientWidth / dom.scrollWidth) * data.trickW,
+						(dom.clientWidth / scrollWidth) * data.trickW,
 						props.minLength > dom.clientWidth ? 0 : props.minLength
 					)
-					data.scaleW = (dom.scrollWidth - dom.clientWidth) / (data.trickW - data.barWTall)
+					data.scaleW = (scrollWidth - dom.clientWidth) / (data.trickW - data.barWTall)
 					data.barWScrollLeft = Math.min(
 						Math.max(dom.scrollLeft / data.scaleW, 0),
 						data.trickW - data.barWTall
@@ -607,7 +596,6 @@ export default defineComponent({
 			refs,
 			smoothScrollTo,
 			onScrollEvent,
-			onHScrollEvent,
 			onBarMousedown,
 			listenResize,
 			getScrollInfo,
