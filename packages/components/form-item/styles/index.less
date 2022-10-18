@@ -1,0 +1,30 @@
+.m-form-item {
+  display: flex;
+
+  &.is-error {
+    .inner-input {
+      border-color: var(--red-500);
+    }
+  }
+
+  .m-form-item__label {
+    display: inline-flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    padding: 0 12px 0 0;
+  }
+
+  .m-form-item__content {
+    position: relative;
+
+    .m-form-item__error {
+      position: absolute;
+      width: 100%;
+      top: 100%;
+      left: 0;
+      color: var(--red-500);
+      font-size: var(--font-sm);
+    }
+  }
+}

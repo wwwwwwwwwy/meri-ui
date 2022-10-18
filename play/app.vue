@@ -1,55 +1,78 @@
-<!--
- * @FilePath: app.vue
- * @Author: zhangjiaqi
- * @Date: 2022-08-22 19:55:45
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-22 20:34:38
- * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
- * @Descripttion: 
--->
-
 <template>
-  <div class="content">
-   <m-banner type="warn" closable='true' message='这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽这是常见的换行插槽' style="margin-bottom:10px" width='550'>
-    <template #footer>
-      <m-button type="primary" size="small" style="float:right;margin-top:8px">我是换行按钮</m-button>
-    </template>
-  </m-banner>
-  <m-banner  width='550' type="warn" closable='true' message='这是常见的不换行插槽' style="margin-bottom:10px">
-    <template #line>
-      <m-button type="primary" size="small" style="margin:0 10px 0 50px;">不换行按钮</m-button>
-    </template>
-  </m-banner>
-   <m-banner  width='550' type="warn" message='这是常见的不换行插槽' style="margin-bottom:10px">
-    <template #line>
-      <m-button type="primary" size="small" style="margin:0 0px 0 50px;">不换行按钮</m-button>
-    </template>
-  </m-banner>
-   <m-banner type="info" message='这是常见默认的横幅' style="margin-bottom:10px"  closable='true'>这是常见默认的横幅</m-banner>
-  <m-banner type="error" message='这是错误类型的横幅' style="margin-bottom:10px"  closable='true'>这是错误类型的横幅</m-banner>
-  <m-banner type="warn" message='这是警告类型的横幅' style="margin-bottom:10px"  closable='true'>这是警告类型的横幅</m-banner>
-  <m-banner type="info" message='这是常见默认的横幅' style="margin-bottom:10px" >这是常见默认的横幅</m-banner>
-  <m-banner type="error" message='这是错误类型的横幅' style="margin-bottom:10px" >这是错误类型的横幅</m-banner>
-  <m-banner type="warn" message='这是警告类型的横幅' style="margin-bottom:10px" >这是警告类型的横幅</m-banner>
-
-  </div>
+	<div class="content">
+		<br />
+		<br />
+		<br />
+		<br />
+		<m-form
+			:model="params"
+			:rules="{
+				username: [
+					{
+						required: true,
+						message: '请输入用户名',
+						trigger: ['blur']
+					}
+				],
+				password: {
+					required: true,
+					message: '请输入密码',
+					trigger: ['blur']
+				}
+			}"
+			ref="Mform"
+		>
+			<m-form-item
+				prop="username"
+				label="密码"
+				:rules="[{ min: 3, max: 5, message: 'Length should be 3 to 5', trigger: ['blur', 'change'] }]"
+			>
+				<m-input v-model="params.username"></m-input>
+			</m-form-item>
+			<br />
+			<br />
+			<m-form-item prop="password" label="用户名">
+				<m-input v-model="params.username"></m-input>
+			</m-form-item>
+		</m-form>
+		<br />
+		<br />
+		<br />
+		<br />
+		<m-button @click="validate">按钮</m-button>
+	</div>
 </template>
 <script lang="ts">
-import { defineComponent, reactive } from 'vue'
-
+import { defineComponent, reactive, toRefs, ref } from 'vue'
 export default defineComponent({
-
+	setup() {
+		const state = reactive({
+			params: { username: '', password: '' }
+		})
+		const Mform = ref<any>(null)
+		return {
+			...toRefs(state),
+			Mform,
+			validate() {
+				Mform.value.validate((valid: boolean) => {
+					console.log(valid);
+					
+				})
+			}
+		}
+	}
 })
 </script>
-<style scoped lang="less" >
-.file{
-  width: 100%;
-.upload-style {
-  margin-top: 10px;
-	width: 100%;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
+<style lang="less">
+html,
+body {
+	height: 100%;
 }
+.content {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
 }
 </style>

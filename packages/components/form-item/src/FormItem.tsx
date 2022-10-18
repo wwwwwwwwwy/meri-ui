@@ -1,0 +1,124 @@
+//
+
+import { computed, ComputedRef, defineComponent, h, inject, onMounted, provide, reactive, ref, toRefs } from 'vue'
+import { FormContextKey } from '../../form/src/form-types'
+import {
+	FormItemContext,
+	formItemContextKey,
+	formItemProps,
+	FormItemValidateState,
+	FormItemRule,
+	Arrayable
+} from './form-item-types'
+import AsyncValidator, { Values } from 'async-validator'
+const FORMITEMClASSBEM = 'm-form-item' // 组件公共的class
+function bem(classStr?: string) {
+	if (classStr) {
+		return FORMITEMClASSBEM + '__' + classStr
+	} else {
+		return FORMITEMClASSBEM
+	}
+}
+/**
+ * @description: 对象转换为数组
+ * @param {Arrayable} rules
+ * @return {*}
+ */
+const converArray = (rules: Arrayable<FormItemRule> | undefined): FormItemRule[] => {
+	return rules ? (Array.isArray(rules) ? rules : [rules]) : []
+}
+export default defineComponent({
+	name: 'FormItem',
+	props: formItemProps,
+	setup(props, { slots }) {
+		const Form = inject(FormContextKey)
+		const validateState = ref<FormItemValidateState>('') // 检验状态
+		const validateMessage = ref<string>('')
+
+		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
+			return [bem(), validateState.value ? 'is-' + validateState.value : '']
+		})
+		const _rules: ComputedRef<FormItemRule[]> = computed(() => {
+			const selfRules: FormItemRule[] = converArray(props.rules)
+			const formRules: Arrayable<FormItemRule> | undefined = Form?.rules
+			if (formRules && props.prop) {
+				const tempRules = formRules[props.prop]
+				if (tempRules) {
+					selfRules.push(...converArray(tempRules))
+				}
+			}
+			return selfRules
+		})
+		/**
+		 * @description: 过滤校验方式
+		 * @param {string} trigger
+		 * @return {*}
+		 */
+		const getRuleFiltered = (trigger: string) => {
+			const rules = _rules.value
+			return rules.filter(rule => {
+				if (!rule.trigger || !trigger) return true //这两种情况下意味着无论如何都要校验（用户没有传递校验方式没有子元素没有传触发方式）
+				if (Array.isArray(rule.trigger)) {
+					return rule.trigger.includes(trigger)
+				} else {
+					return rule.trigger === trigger
+				}
+			})
+		}
+		const onValidationSuccessHandle = () => {
+			validateState.value = 'success'
+			validateMessage.value = ''
+		}
+		const onValidationFailedHandle = (errorMsg: string) => {
+			validateState.value = 'error'
+			validateMessage.value = errorMsg
+		}
+		/**
+		 * @description: 校验方法
+		 * @param {*} trigger
+		 * @param {*} callback
+		 * @return {*}
+		 */
+		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
+			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
+			const rules = getRuleFiltered(trigger)
+			// 获取校验的属性
+			const modelName = props.prop
+			if (modelName) {
+				const validator = new AsyncValidator({
+					[modelName]: rules
+				})
+				const model = Form?.model
+				if (model) {
+					return validator
+						.validate({
+							[modelName]: model[modelName]
+						})
+						.then(() => {
+							onValidationSuccessHandle()
+						})
+						.catch(error => {
+							const { errors, fields } = error
+							onValidationFailedHandle(errors ? errors[0].message : '')
+							return Promise.reject(error)
+						})
+				}
+			}
+			console.log(rules)
+		}
+		const context: FormItemContext = reactive({ ...toRefs(props), validate })
+		provide(formItemContextKey, context)
+		onMounted(() => {
+			Form?.addField(context)
+		})
+		return () => (
+			<div class={formItemClassComputed.value}>
+				<label class={bem('label')}>{slots.label?.() || props.label}</label>
+				<div class={bem('content')}>
+					{slots.default?.()}
+					<div class={[bem('error')]}>{slots.error?.() || validateMessage.value}</div>
+				</div>
+			</div>
+		)
+	}
+})
