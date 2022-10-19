@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-07-31 16:55:24
- * @LastEditTime: 2022-07-31 17:39:58
+ * @LastEditTime: 2022-10-14 11:22:20
  * @LastEditors: Devin
  * @Reference:
  */
@@ -11,14 +11,6 @@ import Popover from '../../popover'
 export default defineComponent({
 	name: 'Tips',
 	props: {
-		maxHeight: {
-			type: String,
-			default: '480px'
-		},
-		maxWidth: {
-			type: String,
-			default: '420px'
-		}
 	},
 	setup(props, { attrs, slots }) {
 		return () => (
@@ -31,7 +23,7 @@ export default defineComponent({
 				{{
 					default: () => slots.default?.(),
 					content: () => (
-						<div class="m-tips" style={{ 'max-height': props.maxHeight, 'max-width': props.maxWidth }}>
+						<div class="m-tips">
 							{slots.content?.() || attrs.content}
 						</div>
 					)

@@ -9,6 +9,10 @@ sidebarDepth: 2
 
 <demo src="./test/default.vue" langue="vue"  title="基础用法" desc="基础用法"></demo>
 
+### 最大高度
+
+<demo src="./test/max-height.vue" langue="vue"  title="最大高度" desc="最大高度"></demo>
+
 ### 嵌套用法
 
 <demo src="./test/nesting.vue" langue="vue"  title="嵌套用法" desc="嵌套用法"></demo>
@@ -19,6 +23,7 @@ sidebarDepth: 2
 | id           | String        | 随机数      | 一个唯一的 ID，可以不填                                      |
 | width        | Number,String | 100%        | 容器宽度，默认贴合父级(父级需要有宽度)，也可自己设置，接受合法的 CSS 值，传数字会转换成 px |
 | height       | Number,String | 100%        | 容器高度，默认贴合父级(父级需要有高度)，也可自己设置，接受合法的 CSS 值，传数字会转换成 px |
+| content-max-height       | Number,String | ''        | 容器内容最大高度，接受合法的 CSS 值，传数字会转换成 px |
 | breadth      | Number        | 6           | 滑块的粗细，单位: px                                         |
 | thumbColor   | String        | \#C4C9CF    | 滑块的颜色，接受 CSS 颜色值，变量                            |
 | trackColor   | String        | transparent | 轨道的颜色，接受 CSS 颜色值，变量                            |

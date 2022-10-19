@@ -11,6 +11,7 @@ const scorllbarProps = {
 	minLength: { type: Number, default: 20 }, // 滑块最小长度
 	width: { type: [Number, String], default: '100%' }, // ohyeah容器宽度
 	height: { type: [Number, String], default: '100%' }, // ohyeah容器高度
+	contentMaxHeight: { type: [Number, String], default: '' }, // 容器内容高度
 	resizeObject: { type: Boolean, default: false }, // resize模式，默认scroll
 	scrollClass: { type: String, default: '' }, // 设置滚动盒子的class
 	scrollOffset: { type: Number, default: 1 } // 滚动到底部的误差值

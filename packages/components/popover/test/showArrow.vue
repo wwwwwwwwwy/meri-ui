@@ -2,12 +2,12 @@
  * @Description: 
  * @Author: Devin
  * @Date: 2022-09-06 18:17:55
- * @LastEditTime: 2022-09-08 17:03:12
+ * @LastEditTime: 2022-10-14 16:51:29
  * @LastEditors: Devin
  * @Reference: 
 -->
 <template>
-	<m-popover :show-arrow="false" class="m-popover__tips">
+	<m-popover class="m-popover__tips">
 		<template #content>
 			<div class="tip-pop">
 				<div class="popover-title">空调</div>
@@ -40,32 +40,6 @@
 			成本、维护成本、能源成本代价相对更高；选择成本优先，则成 本代价降低，但管理风险可能增加。
 		</template>
 		<m-button>Dark</m-button>
-	</m-popover>
-	<m-popover theme="darkTransparent" :show-arrow="false" placement="right-start" class="m-popover__tips" trigger="click">
-		<template #content>
-			<div class="tip-pop">
-				<div class="popover-title">空调</div>
-				<div class="popover-main">
-					<div class="popover-left">
-						<div class="popover-left-item">
-							<div class="popover-left-item-text">已发布策略</div>
-							<div class="popover-left-item-number">54</div>
-						</div>
-						<div>
-							<div class="popover-left-item-text">已发布策略</div>
-							<div class="popover-left-item-number">54</div>
-						</div>
-					</div>
-					<div class="popover-right">
-						<div class="popover-right-item">品质优先&nbsp;36</div>
-						<div class="popover-right-item">品质优先&nbsp;36</div>
-						<div class="popover-right-item">品质优先&nbsp;36</div>
-						<div class="popover-right-item">品质优先&nbsp;36</div>
-					</div>
-				</div>
-			</div>
-		</template>
-		<m-button>DarkTransparent</m-button>
 	</m-popover>
 </template>
 
