@@ -58,7 +58,7 @@ setTimeout(() => {
 | progressBar                           | boolean  | -                     | false                  | 是否显示进度条，`只有在服务调用才生效`                                   | 
 | duration                              | number   | -                     | 10                     | 加载超时时间 默认 10秒                                          | 
 | lottieName/element-loading-lottieName | string   | plane / ball / circle | plane                  | 动画显示 服务调用使用：lottieName 指令使用：element-loading-lottieName |
-| loadTextOptions                       | Object   | -                     | `{text:"",style:{} }`  | 加载图表下面文案                                               |
+| loadTextOptions                       | Object   | -                     | `{text:"",style:{} }`  | 加载图表下面文案配置项 text 文字、 style 样式                          |
 | failText                              | string   | -                     | 页面加载失败                 | 加载失败按钮下文案                                              | 
 | loadButton                            | Function | -                     | ()=>void               | 加载失败按钮回调                                               |  
 | customClass                           | string   | -                     | -                      | 自定义class                                               | 
