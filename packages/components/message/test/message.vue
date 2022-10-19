@@ -69,7 +69,7 @@ export default defineComponent({
       $Message.Default({
         title: '成功信息提示',
         showClose: true,
-        duration: 300000,
+        duration: 3000,
         className: 'message_custom',
         button: 'default',
         buttonClick: ()=>{
