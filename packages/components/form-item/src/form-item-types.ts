@@ -26,6 +26,10 @@ export const formItemProps = {
 	showMessage: {
 		type: Boolean,
 		default: true
+	},
+	labelWidth: {
+		type: String,
+		default: ''
 	}
 } as const
 // Partial => 全部属性选填

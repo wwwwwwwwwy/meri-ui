@@ -34,7 +34,7 @@ export default defineComponent({
 		const Form = inject(FormContextKey)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
-
+		const labelWidth = ref<string>(props.labelWidth) // Label的宽度 默认为form-item本身的props内的
 		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
 			return [bem(), validateState.value ? 'is-' + validateState.value : '']
 		})
@@ -95,6 +95,7 @@ export default defineComponent({
 							[modelName]: model[modelName]
 						})
 						.then(() => {
+							console.log(model[modelName]);
 							onValidationSuccessHandle()
 						})
 						.catch(error => {
@@ -113,7 +114,7 @@ export default defineComponent({
 		})
 		return () => (
 			<div class={formItemClassComputed.value}>
-				<label class={bem('label')}>{slots.label?.() || props.label}</label>
+				<label class={bem('label')} style={{ width: labelWidth.value }}>{slots.label?.() || props.label}</label>
 				<div class={bem('content')}>
 					{slots.default?.()}
 					<div class={[bem('error')]}>{slots.error?.() || validateMessage.value}</div>

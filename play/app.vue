@@ -4,35 +4,27 @@
 		<br />
 		<br />
 		<br />
-		<m-form
-			:model="params"
-			:rules="{
-				username: [
-					{
-						required: true,
-						message: '请输入用户名',
-						trigger: ['blur']
-					}
-				],
-				password: {
+		<m-form labelPosition="top" :model="params" :rules="{
+			username: [
+				{
 					required: true,
-					message: '请输入密码',
+					message: '请输入用户名',
 					trigger: ['blur']
 				}
-			}"
-			ref="Mform"
-		>
-			<m-form-item
-				prop="username"
-				label="密码"
-				:rules="[{ min: 3, max: 5, message: 'Length should be 3 to 5', trigger: ['blur', 'change'] }]"
-			>
+			],
+			password: {
+				required: true,
+				message: '请输入密码',
+				trigger: ['blur']
+			}
+		}" ref="Mform">
+			<m-form-item prop="username" label="密码"
+				:rules="[{ min: 3, max: 5, message: 'Length should be 3 to 5', trigger: ['blur', 'change'] }]" labelWidth="100%">
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
-			<br />
-			<br />
-			<m-form-item prop="password" label="用户名">
-				<m-input v-model="params.username"></m-input>
+
+			<m-form-item prop="password" label="用户名" labelWidth="100%">
+				<m-input v-model="params.password"></m-input>
 			</m-form-item>
 		</m-form>
 		<br />
@@ -56,7 +48,7 @@ export default defineComponent({
 			validate() {
 				Mform.value.validate((valid: boolean) => {
 					console.log(valid);
-					
+
 				})
 			}
 		}
@@ -68,6 +60,7 @@ html,
 body {
 	height: 100%;
 }
+
 .content {
 	width: 100%;
 	height: 100%;

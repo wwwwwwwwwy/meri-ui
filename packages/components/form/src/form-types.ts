@@ -9,6 +9,10 @@ export const formProps = {
 	showMessage: {
 		type: Boolean,
 		default: true
+	},
+	labelPosition: {
+		type: String,
+		default: 'right'
 	}
 } as const
 // Partial => 全部属性选填

@@ -1,30 +1,55 @@
-.m-form-item {
-  display: flex;
-
-  &.is-error {
-    .inner-input {
-      border-color: var(--red-500);
+.m-form {
+  &.m-form__label-left {
+    .m-form-item .m-form-item__label {
+      justify-content: flex-start;
     }
   }
 
-  .m-form-item__label {
-    display: inline-flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    flex: 0 0 auto;
-    padding: 0 12px 0 0;
+  &.m-form__label-top {
+    .m-form-item {
+      display: block;
+      .m-form-item__label {
+        padding: 0;
+        margin-bottom: 8px;
+        line-height: 22px;
+        display: block;
+        height: auto;
+      }
+    }
   }
 
-  .m-form-item__content {
-    position: relative;
+  .m-form-item {
+    display: flex;
+    margin-bottom: 20px;
 
-    .m-form-item__error {
-      position: absolute;
-      width: 100%;
-      top: 100%;
-      left: 0;
-      color: var(--red-500);
-      font-size: var(--font-sm);
+    &.is-error {
+      .inner-input {
+        border-color: var(--red-500);
+      }
+    }
+
+
+
+    .m-form-item__label {
+      display: inline-flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      flex: 0 0 auto;
+      padding: 0 12px 0 0;
+
+    }
+
+    .m-form-item__content {
+      position: relative;
+
+      .m-form-item__error {
+        position: absolute;
+        width: 100%;
+        top: 100%;
+        left: 0;
+        color: var(--red-500);
+        font-size: var(--font-sm);
+      }
     }
   }
 }
