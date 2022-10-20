@@ -5,7 +5,7 @@
  * @fileName: 组件
  */
 
-import {App, createApp} from "vue";
+import {App, createApp, CSSProperties} from "vue";
 import component from "./component";
 
 
@@ -18,6 +18,7 @@ export interface LoadingOptions {
     duration?: number;
     lock?: boolean;
     loadButton?: () => void;
+    loadTextOptions?: { text: string, style: CSSProperties };
     lottieName?: "plane" | "ball" | "circle",
     failText?: string,
 }
