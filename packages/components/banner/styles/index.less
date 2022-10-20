@@ -8,32 +8,35 @@
     width: fit-content;
     color: var(--gray-900);
     line-height: 19px;
-    .m-banner-content{
+
+    .m-banner-content {
         display: flex;
         align-items: center;
-      
+
     }
+
     // 背景颜色  这里有可能要用色系上面的参数
     &.bg-blue {
-        background:  var(--blue-100);
+        background: var(--blue-100);
     }
 
     &.bg-red {
-        background:var(--red-100);
+        background: var(--red-100);
     }
 
     &.bg-orange {
         background: var(--orange-100);
     }
-    &-icon{
+
+    &-icon {
         // position: absolute;
         // top:13px;
         // left:16px;
         margin-top: 2px;
         height: 16px;
     }
-   
-    &-message{
+
+    &-message {
         // line-height: 20px;
         font-size: 14px;
         // margin-bottom: 8px;
@@ -41,13 +44,14 @@
         flex-flow: wrap;
         padding-left: 8px;
         padding-right: 5px;
-        line-height: 19px;
+        line-height: 18px;
         // align-items: center;
     }
-    &-close{
+
+    &-close {
         position: absolute;
-        top:11px;
-        right:15px;
+        top: 11px;
+        right: 15px;
         cursor: pointer;
         height: 20px;
         width: 20px;
@@ -55,8 +59,9 @@
         align-items: center;
         justify-content: center;
     }
-    &-closes{
-      
+
+    &-closes {
+        border-radius: 4px;
         cursor: pointer;
         height: 20px;
         width: 20px;
@@ -64,33 +69,41 @@
         align-items: center;
         justify-content: center;
     }
-    &-close:hover{
-       background:rgba(98, 108, 120, 0.1)
+
+    &-close:hover {
+        background: rgba(98, 108, 120, 0.1)
     }
-    &-closes:hover{
-        background:rgba(98, 108, 120, 0.1)
-     }
+
+    &-closes:hover {
+        background: rgba(98, 108, 120, 0.1)
+    }
 }
-.m-icon-message{
+
+.m-icon-message {
     display: flex;
 }
-.m-banner-footer{
-  overflow: hidden;
+
+.m-banner-footer {
+    overflow: hidden;
 }
+
 // .m-banner-padding{
 //     padding: 11px 18px 11px 18px;
 // }
-.m-banner-none{
+.m-banner-none {
     opacity: 0;
     transition: opacity .5s linear;
 }
-.m-banner-left{
+
+.m-banner-left {
     padding-right: 20px;
 }
-.m-icon-slot{
+
+.m-icon-slot {
     display: flex;
     align-items: center;
 }
-.m-slot-right{
-    padding-right:15px;
+
+.m-slot-right {
+    padding-right: 15px;
 }

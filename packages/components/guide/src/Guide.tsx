@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-21 10:10:57
  * @Description: 头像组件
  */
-import { CSSProperties, defineComponent, h, Teleport, Transition, watchEffect, reactive,Fragment } from 'vue';
+import { CSSProperties, defineComponent, h, Teleport, Transition, watchEffect, reactive, Fragment } from 'vue';
 import { usePopPosition } from '../../utils/usePopPosition'
 import guideProps from "./GuideProps"
 import Button from '../../button/src/Button';
@@ -58,7 +58,7 @@ const Guide = defineComponent({
             // 标题
             const title = props.title ? (<p class="m-guide-pop-title">{props.title}</p>) : null;
             // 内容
-            const content = props.content ? (<p class="m-guide-pop-content">{props.content}</p>) : null;
+            const content = props.content ? (<p class={props.title ? "m-guide-pop-contentOpcity" : "m-guide-pop-content"}>{props.content}</p>) : null;
             // 单步骤
             const single = (<div class="m-guide-pop-bottom"><Button onClick={(e: Event) => toggle(e)}>{props.singleText}</Button></div>);
             //多步骤

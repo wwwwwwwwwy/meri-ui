@@ -1,6 +1,7 @@
 @import '../../../theme/tools.less';
 @import '../../button/styles/index.less';
-.m-guide-pop{
+
+.m-guide-pop {
     border-radius: 4px;
     box-shadow: 0 2px 10px rgb(31 35 41 / 10%);
     padding: 16px 20px;
@@ -10,45 +11,71 @@
     min-height: 120px;
     box-sizing: border-box;
     font-size: var(--font-m);
+
     // 背景颜色
     &.bg-blue {
         background: var(--blue-500);
         color: var(--gray-0);
     }
-    &-title{
+
+    &-title {
         font-weight: 600;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
+        margin-top: 0;
     }
-    &-content{
+
+    &-content {
         line-height: 22px;
-        margin-bottom: 10px;
+        margin-bottom: 20px;
+        margin-top: 0;
     }
-    &-bottom{
+
+    &-contentOpcity {
+        line-height: 22px;
+        margin-bottom: 20px;
+        margin-top: 0;
+        opacity: 0.8;
+    }
+
+    &-bottom {
         display: flex;
         flex-direction: row-reverse;
     }
-    .m-button-span{
+
+    .m-button-span {
         color: var(--blue-500);
     }
-    &-multiple{
+
+
+    &-multiple-rspan {}
+
+    &-multiple {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        &>section{
+
+        &>section {
             display: flex;
-         align-items: center;
+            align-items: center;
         }
-        &-lspan{
+
+        &-lspan {
             color: var(--blue-200);
         }
-        &-rspan{
+
+        &-rspan {
             margin-right: 12px;
             color: var(--blue-200);
             cursor: pointer;
         }
+
+        &-rspan:hover {
+            color: var(--gray-0);
+        }
     }
 }
-.m-guide-arrow{
+
+.m-guide-arrow {
     position: absolute;
     width: 8px;
     height: 8px;

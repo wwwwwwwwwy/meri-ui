@@ -13,7 +13,7 @@ import WarnIcon from "./icon/WarnIcon";
 import ErrorIcon from "./icon/ErrorIcon";
 import bannerProps from "./BannerProps"
 import CloseIcon from './icon/CloseIcon';
-import {  IconMeriComponentCancel } from 'meri-icon'
+import { IconMeriComponentCancel } from 'meri-icon'
 const iconRenderMap = {
     info: () => <InfoIcon />,
     warn: () => <WarnIcon />,
@@ -60,30 +60,29 @@ const Banner = defineComponent({
             // };
 
             const closable = props.closable ? <div class="m-banner-close" onClick={onClick}>{iconRenderMap.close()}</div> : null;
-            const lineClose = (props.closable)&&((slots.line)) ? <div class="m-banner-closes" onClick={onClick}>{iconRenderMap.close()}</div> : null;
-            console.log(slots.line,props.closable,'slots')
+            const lineClose = (props.closable) && ((slots.line)) ? <div class="m-banner-closes" onClick={onClick}>{iconRenderMap.close()}</div> : null;
             return (
-                <div class={[...classNames, !show.value ? "m-banner-none" : null,props.closable?'m-banner-left':null,slots.line?'m-slot-right':null]} style={{maxWidth:props.width+'px'}}>
-                    <aside  class={['m-banner-content', props.closable&&!slots.line?'m-banner-left':null]}>
-                 
-                    {slots.line?null:closable}
-                    <div class='m-icon-message'>
-                    <div class="m-banner-icon" >{iconRenderMap[props.type]()}</div>
-                    <div class="m-banner-message">{props.message} </div>
-                    </div>
-                     <div class='m-icon-slot'>
-                     <div>{slots.line?.()}</div>
-                     {lineClose}
-                     </div>
-                    
+                <div class={[...classNames, !show.value ? "m-banner-none" : null, props.closable ? 'm-banner-left' : null, slots.line ? 'm-slot-right' : null]} style={{ maxWidth: props.width + 'px' }}>
+                    <aside id='content_banner' class={['m-banner-content', props.closable && !slots.line ? 'm-banner-left' : null]}>
+
+                        {slots.line ? null : closable}
+                        <div class='m-icon-message'>
+                            <div class="m-banner-icon" >{iconRenderMap[props.type]()}</div>
+                            <div class="m-banner-message">{props.message} </div>
+                        </div>
+                        <div class='m-icon-slot'>
+                            <div>{slots.line?.()}</div>
+                            {lineClose}
+                        </div>
                     </aside>
                     <div class='m-banner-footer'>
-                    {slots.footer?.()}
+                        {slots.footer?.()}
                     </div>
-                  
+
                 </div>
             )
         }
+
     }
 })
 export default Banner;
