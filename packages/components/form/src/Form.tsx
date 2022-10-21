@@ -75,19 +75,19 @@ export default defineComponent({
 				}
 				return result
 			} catch (e) {
-				const invalidFields = e as ValidateFieldsError
+				const validateFields = e as ValidateFieldsError
 
 				if (props.scrollToError) {
-					scrollToField(Object.keys(invalidFields)[0])
+					scrollToField(Object.keys(validateFields.fields)[1])
 				}
-				callback?.(false, invalidFields)
-				return shouldThrow && Promise.reject(invalidFields)
+				callback?.(false, validateFields.fields)
+				return shouldThrow && Promise.reject(validateFields.fields)
 			}
 		}
 		const scrollToField = (prop: Arrayable<string>) => {
 			const field = filterFields(fields, prop)[0] as any
 			if (field) {
-				field.$el?.scrollIntoView()
+				field.FormItem?.scrollIntoView({behavior:'smooth'})
 			}
 		}
 		const doValidateField = async (props: Arrayable<string> = []): Promise<boolean> => {

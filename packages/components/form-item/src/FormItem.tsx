@@ -144,8 +144,6 @@ export default defineComponent({
 			validateMessage.value = errorMsg
 		}
 
-		const context: FormItemContext = reactive({ ...toRefs(props), validate, clearValidate })
-		provide(formItemContextKey, context)
 		onMounted(() => {
 			Form?.addField(context)
 			initialValue = clone(Form?.model)
@@ -163,8 +161,16 @@ export default defineComponent({
 				</label>
 			)
 		}
+		const FormItem = ref<HTMLDivElement>()
+		const context: FormItemContext = reactive({
+			...toRefs(props),
+			validate,
+			clearValidate,
+			FormItem
+		})
+		provide(formItemContextKey, context)
 		return () => (
-			<div class={formItemClassComputed.value}>
+			<div class={formItemClassComputed.value} ref={FormItem}>
 				{labelRender()}
 				<div class={bem('content')}>
 					{slots.default?.()}

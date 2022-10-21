@@ -8,6 +8,7 @@
 			labelPosition="top"
 			isRequiredPosition="left"
 			:model="params"
+			scrollToError
 			:rules="{
 				username: [
 					{
