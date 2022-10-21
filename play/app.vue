@@ -62,10 +62,12 @@ body {
 }
 
 .content {
-	width: 100%;
+	width: 50%;
+	margin: 200px auto;
 	height: 100%;
 	display: flex;
 	align-items: center;
 	flex-direction: column;
+	border: 1px solid #123a12;
 }
 </style>

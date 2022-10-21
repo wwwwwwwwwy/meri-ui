@@ -80,7 +80,7 @@ export default defineComponent({
 							height: barHTall + 'px',
 							transform: `translateY(${barHScrollTop}px)`,
 							'border-radius': breadth + 'px',
-							opacity: barWDown ? 0 : 1,
+							opacity: barWDown ? 0 : 1
 						}}
 					></div>
 					{/* <div class="m-scorllbar-vertical-track-h-box" style={{ height: contentHeight + 'px' }}></div> */}
@@ -132,7 +132,7 @@ export default defineComponent({
 
 								transform: `translateX(${barWScrollLeft}px)`,
 								'border-radius': breadth + 'px',
-								opacity: barHDown ? 0 : 1,
+								opacity: barHDown ? 0 : 1
 							}}
 						></div>
 					</div>
@@ -191,7 +191,8 @@ export default defineComponent({
 			timer: 0, // 节流所使用的timer
 			reqTimer: null, // requestAnimationFrame所使用的timer
 			needSmooth: true, // 是否需要平滑滚动 鼠标拖拽滑块时不需要，其他时候需要
-			isBehavior: false // 是否支持原生平滑滚动
+			isBehavior: false, // 是否支持原生平滑滚动
+			contentHeight: 0 // 内容的高度
 		})
 		const refs: any = ref({
 			[`m-scorllbar-box-${props.id}`]: null,
@@ -218,7 +219,6 @@ export default defineComponent({
 		const theHeight = computed(() => {
 			return Number(props.height) ? `${props.height}px` : props.height
 		})
-		const contentHeight = ref(0)
 
 		const contentMaxHeight = computed(() => {
 			if (props.contentMaxHeight) {
@@ -272,10 +272,13 @@ export default defineComponent({
 			nextTick(() => {
 				const dom = refs.value[`m-scorllbar-body-${props.id}`]
 				const content = refs.value[`m-scorllbar-bodylistener-${props.id}`]
+				data.contentHeight = content.offsetHeight
+				console.log();
+				
 				if (!dom) return
 				data.trickH = dom.offsetHeight - 4 // 轨道长度 = box高度 - 上下padding一共4px 再v-if情况下b.height有可能为0
 				data.trickW = dom.offsetWidth - 4
-				console.log(data.trickH);
+				// console.log(data.trickH)
 				const scrollHeight = content.clientHeight
 				const scrollWidth = content.scrollWidth
 				data.isShowH = scrollHeight > dom.clientHeight // 真实内容高度 > 容器高度，就显示滚动条
@@ -287,7 +290,7 @@ export default defineComponent({
 						props.minLength > dom.clientHeight ? 0 : props.minLength
 					)
 					// 比例尺 = （真实高度 - 容器高度）/ （轨道高度 - 滚动条高度）
-					console.log(scrollHeight);
+					// console.log(scrollHeight)
 					data.scaleH = (scrollHeight - dom.clientHeight) / (data.trickH - data.barHTall)
 					data.barHScrollTop = Math.min(Math.max(dom.scrollTop / data.scaleH, 0), data.trickH - data.barHTall)
 				} else {
@@ -584,12 +587,24 @@ export default defineComponent({
 				emit('onScroll', p, dom)
 			}
 		)
+		watch(
+			() => data.contentHeight,
+			(newV: number, oldV: number) => {
+				const difference = oldV - newV
+				if (difference > 0) {
+					if (difference > data.scrollTop) {
+						scrollTo(null, 0, false)
+					} else {
+						scrollTo(null, data.scrollTop - difference, false)
+					}
+				}
+			}
+		)
 		return {
 			...toRefs(data),
 			theWidth,
 			theHeight,
 			contentMaxHeight,
-			contentHeight,
 			realShowH,
 			realShowW,
 			onTrackMousedown,
