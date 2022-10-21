@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch, h, watchEffect } from 'vue'
+import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch, h, watchEffect, Teleport } from 'vue'
 import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
 let canEmited: number | boolean = 1
@@ -80,7 +80,7 @@ export default defineComponent({
 							height: barHTall + 'px',
 							transform: `translateY(${barHScrollTop}px)`,
 							'border-radius': breadth + 'px',
-							opacity: barWDown ? 0 : 1
+							opacity: barWDown ? 0 : 0.9
 						}}
 					></div>
 					{/* <div class="m-scorllbar-vertical-track-h-box" style={{ height: contentHeight + 'px' }}></div> */}
@@ -132,7 +132,7 @@ export default defineComponent({
 
 								transform: `translateX(${barWScrollLeft}px)`,
 								'border-radius': breadth + 'px',
-								opacity: barHDown ? 0 : 1
+								opacity: barHDown ? 0 : 0.9
 							}}
 						></div>
 					</div>
@@ -157,7 +157,7 @@ export default defineComponent({
 			>
 				{HScrollBarTsx()}
 				{WScrollBarTsx()}
-				<div class="m-scorllbar-content" ref={el => (refs[`m-scorllbar-bodylistener-${id}`] = el)}>
+				<div class="m-scorllbar-content" ref={el => (refs[`m-scorllbar-content-${id}`] = el)}>
 					{this.$slots.default?.()}
 				</div>
 			</div>
@@ -198,7 +198,7 @@ export default defineComponent({
 			[`m-scorllbar-box-${props.id}`]: null,
 			[`m-scorllbar-barh-${props.id}`]: null,
 			[`m-scorllbar-body-${props.id}`]: null,
-			[`m-scorllbar-bodylistener-${props.id}`]: null,
+			[`m-scorllbar-content-${props.id}`]: null,
 			[`m-scorllbar-barw-${props.id}`]: null
 		})
 		onMounted(() => {
@@ -253,11 +253,11 @@ export default defineComponent({
 			if (window.ResizeObserver) {
 				data.observer = new ResizeObserver(callback)
 				data.observer.observe(refs.value[`m-scorllbar-body-${props.id}`])
-				data.observer.observe(refs.value[`m-scorllbar-bodylistener-${props.id}`])
+				data.observer.observe(refs.value[`m-scorllbar-content-${props.id}`])
 			} else {
 				data.observer = ElementResizeDetectorMaker(data.resizeObject ? null : { strategy: 'scroll' })
 				data.observer.listenTo(refs.value[`m-scorllbar-body-${props.id}`], callback())
-				data.observer.listenTo(refs.value[`m-scorllbar-bodylistener-${props.id}`], callback())
+				data.observer.listenTo(refs.value[`m-scorllbar-content-${props.id}`], callback())
 			}
 		}
 		/**
@@ -269,16 +269,15 @@ export default defineComponent({
 		 * 重置真实滚动条位置
 		 * */
 		function callback() {
+			console.log(123);
+			
 			nextTick(() => {
 				const dom = refs.value[`m-scorllbar-body-${props.id}`]
-				const content = refs.value[`m-scorllbar-bodylistener-${props.id}`]
+				const content = refs.value[`m-scorllbar-content-${props.id}`]
 				data.contentHeight = content.offsetHeight
-				console.log();
-				
 				if (!dom) return
 				data.trickH = dom.offsetHeight - 4 // 轨道长度 = box高度 - 上下padding一共4px 再v-if情况下b.height有可能为0
 				data.trickW = dom.offsetWidth - 4
-				// console.log(data.trickH)
 				const scrollHeight = content.clientHeight
 				const scrollWidth = content.scrollWidth
 				data.isShowH = scrollHeight > dom.clientHeight // 真实内容高度 > 容器高度，就显示滚动条

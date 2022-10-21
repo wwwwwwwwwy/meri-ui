@@ -22,7 +22,6 @@
 				:rules="[{ min: 3, max: 5, message: 'Length should be 3 to 5', trigger: ['blur', 'change'] }]" labelWidth="100%">
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
-
 			<m-form-item prop="password" label="用户名" labelWidth="100%">
 				<m-input v-model="params.password"></m-input>
 			</m-form-item>
