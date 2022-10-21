@@ -15,7 +15,7 @@ export type FormItemValidateState = typeof formItemValidateState[number]
 
 export const formItemProps = {
 	prop: {
-		type: String,
+		type: [String, Array] as PropType<Arrayable<string>>,
 		default: ''
 	},
 	label: {
@@ -30,6 +30,10 @@ export const formItemProps = {
 	labelWidth: {
 		type: String,
 		default: ''
+	},
+	itemModel: {
+		type: [String, Object, Array, Number, Boolean] as PropType<any>,
+		default: undefined
 	}
 } as const
 // Partial => 全部属性选填

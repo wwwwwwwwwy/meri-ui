@@ -18,6 +18,11 @@ export default defineComponent({
 		const formClass: ComputedRef<string[]> = computed(() => {
 			return [bem(), bem('label-' + props.labelPosition)]
 		})
+		
+		const fields: FormItemContext[] = [] // 子级的容器
+		const addField: FormContext['addField'] = context => {
+			fields.push(context)
+		}
 		// form 校验，在父级中调用所有子级的校验方法
 		const validate = async (callback?: (isValid: boolean, fields?: Values) => void) => {
 			let errors: Values = {}
@@ -31,7 +36,6 @@ export default defineComponent({
 					}
 				}
 			}
-			console.log(errors);
 
 			if (Object.keys(errors).length === 0) {
 				return callback?.(true)
@@ -43,16 +47,9 @@ export default defineComponent({
 				}
 			}
 		}
-		const fields: FormItemContext[] = [] // 子级的容器
-		const addField: FormContext['addField'] = context => {
-			fields.push(context)
-		}
 		const context: FormContext = reactive({ ...toRefs(props), addField })
 		provide(FormContextKey, context)
 		expose({ validate })
-		onMounted(() => {
-			console.log(fields)
-		})
 		return () => <form class={formClass.value}>{slots.default?.()}</form>
 	}
 })

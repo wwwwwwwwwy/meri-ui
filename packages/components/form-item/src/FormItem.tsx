@@ -11,6 +11,7 @@ import {
 	Arrayable
 } from './form-item-types'
 import AsyncValidator, { Values } from 'async-validator'
+import { isString } from 'lodash'
 const FORMITEMClASSBEM = 'm-form-item' // 组件公共的class
 function bem(classStr?: string) {
 	if (classStr) {
@@ -41,13 +42,24 @@ export default defineComponent({
 		const _rules: ComputedRef<FormItemRule[]> = computed(() => {
 			const selfRules: FormItemRule[] = converArray(props.rules)
 			const formRules: Arrayable<FormItemRule> | undefined = Form?.rules
-			if (formRules && props.prop) {
-				const tempRules = formRules[props.prop]
+			if (formRules && propString.value) {
+				const tempRules = formRules[propString.value]
 				if (tempRules) {
 					selfRules.push(...converArray(tempRules))
 				}
 			}
 			return selfRules
+		})
+		const propString = computed(() => {
+			if (!props.prop) return ''
+			return isString(props.prop) ? props.prop : props.prop.join('.')
+		})
+		const fieldValue = computed(() => {
+			const model = Form?.model
+			if (!model || propString.value) {
+				return
+			}
+			return model[propString.value]
 		})
 		/**
 		 * @description: 过滤校验方式
@@ -83,29 +95,24 @@ export default defineComponent({
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
-			const modelName = props.prop
+			const modelName = propString.value
 			if (modelName) {
 				const validator = new AsyncValidator({
 					[modelName]: rules
 				})
-				const model = Form?.model
-				if (model) {
-					return validator
-						.validate({
-							[modelName]: model[modelName]
-						})
-						.then(() => {
-							console.log(model[modelName]);
-							onValidationSuccessHandle()
-						})
-						.catch(error => {
-							const { errors, fields } = error
-							onValidationFailedHandle(errors ? errors[0].message : '')
-							return Promise.reject(error)
-						})
-				}
+				const data = props.itemModel !== undefined ? props.itemModel : fieldValue.value
+				return validator
+					.validate({ [modelName]: data }, { firstFields: true })
+					.then(() => {
+						onValidationSuccessHandle()
+					})
+					.catch(error => {
+						const { errors } = error
+						const errorMsg = errors ? errors[0].message : ''
+						onValidationFailedHandle(errorMsg)
+						return Promise.reject(error)
+					})
 			}
-			console.log(rules)
 		}
 		const context: FormItemContext = reactive({ ...toRefs(props), validate })
 		provide(formItemContextKey, context)
@@ -114,7 +121,9 @@ export default defineComponent({
 		})
 		return () => (
 			<div class={formItemClassComputed.value}>
-				<label class={bem('label')} style={{ width: labelWidth.value }}>{slots.label?.() || props.label}</label>
+				<label class={bem('label')} style={{ width: labelWidth.value }}>
+					{slots.label?.() || props.label}
+				</label>
 				<div class={bem('content')}>
 					{slots.default?.()}
 					<div class={[bem('error')]}>{slots.error?.() || validateMessage.value}</div>
