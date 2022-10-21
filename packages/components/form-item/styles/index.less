@@ -2,6 +2,7 @@
   textarea {
     font-family: system-ui;
   }
+
   &.m-form__label-left {
     .m-form-item .m-form-item__label {
       justify-content: flex-start;
@@ -33,15 +34,17 @@
       }
     }
 
-
-
     .m-form-item__label {
       display: inline-flex;
       justify-content: flex-end;
       align-items: flex-start;
       flex: 0 0 auto;
       padding-right: var(--padding-3);
+    }
 
+    .m-form-item__label-required {
+      color: var(--red-500);
+      margin-right: 2px;
     }
 
     .m-form-item__content {

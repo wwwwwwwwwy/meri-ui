@@ -15,7 +15,11 @@ export const formProps = {
 		type: String,
 		default: 'right'
 	},
-	scrollToError: Boolean
+	scrollToError: Boolean,
+	isRequiredPosition: {
+		type: String,
+		default: 'left'
+	}
 } as const
 // Partial => 全部属性选填
 export type FormPropsTypes = Partial<ExtractPropTypes<typeof formProps>>
@@ -24,7 +28,7 @@ export interface FormContext extends FormPropsTypes {
 	clearValidate: (props?: Arrayable<string>) => void
 	validateField: (
 		props?: Arrayable<string>,
-		callback?: (isValid: boolean, fields?: Values) => void | undefined 
+		callback?: (isValid: boolean, fields?: Values) => void | undefined
 	) => Promise<boolean>
 }
 

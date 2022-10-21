@@ -5,7 +5,8 @@
 		<br />
 		<br />
 		<m-form
-			labelPosition="left"
+			labelPosition="top"
+			isRequiredPosition="left"
 			:model="params"
 			:rules="{
 				username: [
@@ -27,7 +28,7 @@
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
 			<m-form-item
-				:label="'密码' + i"
+				:label="'密码-----' + i"
 				labelWidth="100px"
 				v-for="(item, i) in params.list"
 				:key="i"

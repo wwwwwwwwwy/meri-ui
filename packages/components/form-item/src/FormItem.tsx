@@ -1,6 +1,18 @@
 //
 
-import { computed, ComputedRef, defineComponent, h, inject, nextTick, onMounted, provide, reactive, ref, toRefs } from 'vue'
+import {
+	computed,
+	ComputedRef,
+	defineComponent,
+	h,
+	inject,
+	nextTick,
+	onMounted,
+	provide,
+	reactive,
+	ref,
+	toRefs
+} from 'vue'
 import { FormContextKey } from '../../form/src/form-types'
 import {
 	FormItemContext,
@@ -66,6 +78,8 @@ export default defineComponent({
 			return props.itemModel !== undefined ? props.itemModel : model[propString.value]
 		})
 
+		const isRequired = computed(() => _rules.value.some(rule => rule.required))
+
 		const setFormItemState = (state: FormItemValidateState) => {
 			validateState.value = state
 		}
@@ -81,7 +95,7 @@ export default defineComponent({
 		 * @param {*} callback
 		 * @return {*}
 		 */
-		 const validate: FormItemContext['validate'] = async (trigger, callback?) => {
+		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
@@ -129,18 +143,29 @@ export default defineComponent({
 			setFormItemState('error')
 			validateMessage.value = errorMsg
 		}
-		
+
 		const context: FormItemContext = reactive({ ...toRefs(props), validate, clearValidate })
 		provide(formItemContextKey, context)
 		onMounted(() => {
 			Form?.addField(context)
 			initialValue = clone(Form?.model)
 		})
+		const labelRender = () => {
+			return (
+				<label class={bem('label')} style={{ width: labelWidth.value }}>
+					{isRequired.value && Form?.isRequiredPosition === 'left' && (
+						<span class={bem('label-required')}>*</span>
+					)}
+					{slots.label?.() || props.label}
+					{isRequired.value && Form?.isRequiredPosition === 'right' && (
+						<span class={bem('label-required')}>*</span>
+					)}
+				</label>
+			)
+		}
 		return () => (
 			<div class={formItemClassComputed.value}>
-				<label class={bem('label')} style={{ width: labelWidth.value }}>
-					{slots.label?.() || props.label}
-				</label>
+				{labelRender()}
 				<div class={bem('content')}>
 					{slots.default?.()}
 					<div class={[bem('error')]}>{slots.error?.() || validateMessage.value}</div>
