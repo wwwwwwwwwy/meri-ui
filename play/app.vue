@@ -49,6 +49,8 @@
 		<br />
 		<br />
 		<m-button @click="validate">按钮</m-button>
+		<m-button @click="add">添加</m-button>
+		<m-button @click="clearValidate">清空校验</m-button>
 	</div>
 </template>
 <script lang="ts">
@@ -59,14 +61,21 @@ export default defineComponent({
 			params: { username: '', list: [{ password: '' }, { password: '' }] }
 		})
 		const Mform = ref<any>(null)
+		const add = () => {
+			state.params.list.push({ password: '' })
+		}
 		return {
 			...toRefs(state),
 			Mform,
+			add,
 			validate() {
 				Mform.value.validate((valid: boolean, error: any) => {
 					console.log(valid)
 					console.log(error)
 				})
+			},
+			clearValidate() {
+				Mform.value.clearValidate('')
 			}
 		}
 	}

@@ -1,15 +1,20 @@
 import { Values } from 'async-validator'
 import { computed, ComputedRef, defineComponent, h, onMounted, provide, reactive, toRefs } from 'vue'
-import { FormItemContext } from '../../form-item/src/form-item-types'
+import { Arrayable, FormItemContext } from '../../form-item/src/form-item-types'
+import { converArray } from '../../utils/tools'
 import { FormContext, FormContextKey, formProps } from './form-types'
 
 const FORMClASSBEM = 'm-form' // 组件公共的class
-function bem(classStr?: string,) {
+function bem(classStr?: string) {
 	if (classStr) {
 		return FORMClASSBEM + '__' + classStr
 	} else {
 		return FORMClASSBEM
 	}
+}
+const filterFields = (fields: FormItemContext[], props: Arrayable<string>) => {
+	const normalized = converArray(props)
+	return normalized.length > 0 ? fields.filter(field => field.prop && normalized.includes(field.prop)) : fields
 }
 export default defineComponent({
 	name: 'Form',
@@ -18,7 +23,7 @@ export default defineComponent({
 		const formClass: ComputedRef<string[]> = computed(() => {
 			return [bem(), bem('label-' + props.labelPosition)]
 		})
-		
+
 		const fields: FormItemContext[] = [] // 子级的容器
 		const addField: FormContext['addField'] = context => {
 			fields.push(context)
@@ -47,9 +52,13 @@ export default defineComponent({
 				}
 			}
 		}
+		// 移除表单项的校验结果。传入待移除的表单项的 prop 属性或者 prop 组成的数组，如不传则移除整个表单的校验结果
+		const clearValidate: FormItemContext['clearValidate'] = (props = []) => {
+			filterFields(fields, props).forEach(field => field.clearValidate())
+		}
 		const context: FormContext = reactive({ ...toRefs(props), addField })
 		provide(FormContextKey, context)
-		expose({ validate })
+		expose({ validate, clearValidate })
 		return () => <form class={formClass.value}>{slots.default?.()}</form>
 	}
 })

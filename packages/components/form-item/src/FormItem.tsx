@@ -39,6 +39,7 @@ export default defineComponent({
 		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
 			return [bem(), validateState.value ? 'is-' + validateState.value : '']
 		})
+
 		const _rules: ComputedRef<FormItemRule[]> = computed(() => {
 			const selfRules: FormItemRule[] = converArray(props.rules)
 			const formRules: Arrayable<FormItemRule> | undefined = Form?.rules
@@ -50,10 +51,12 @@ export default defineComponent({
 			}
 			return selfRules
 		})
+
 		const propString = computed(() => {
 			if (!props.prop) return ''
 			return isString(props.prop) ? props.prop : props.prop.join('.')
 		})
+
 		const fieldValue = computed(() => {
 			const model = Form?.model
 			if (!model || propString.value) {
@@ -61,6 +64,13 @@ export default defineComponent({
 			}
 			return model[propString.value]
 		})
+		const setFormItemState = (state: FormItemValidateState) => {
+			validateState.value = state
+		}
+		const clearValidate: FormItemContext['clearValidate'] = () => {
+			validateMessage.value = ''
+			setFormItemState('')
+		}
 		/**
 		 * @description: 过滤校验方式
 		 * @param {string} trigger
@@ -78,11 +88,11 @@ export default defineComponent({
 			})
 		}
 		const onValidationSuccessHandle = () => {
-			validateState.value = 'success'
+			setFormItemState('success')
 			validateMessage.value = ''
 		}
 		const onValidationFailedHandle = (errorMsg: string) => {
-			validateState.value = 'error'
+			setFormItemState('error')
 			validateMessage.value = errorMsg
 		}
 		/**
@@ -114,7 +124,7 @@ export default defineComponent({
 					})
 			}
 		}
-		const context: FormItemContext = reactive({ ...toRefs(props), validate })
+		const context: FormItemContext = reactive({ ...toRefs(props), validate, clearValidate })
 		provide(formItemContextKey, context)
 		onMounted(() => {
 			Form?.addField(context)

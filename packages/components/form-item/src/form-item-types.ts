@@ -41,6 +41,7 @@ export type FormItemPropsTypes = Partial<ExtractPropTypes<typeof formItemProps>>
 
 export interface FormItemContext extends FormItemPropsTypes {
 	validate: (trigger: string, callback?: (isValid: boolean) => void) => Promise<void>
+	clearValidate: (props?: Arrayable<string>) => void
 }
 
 export const formItemContextKey: InjectionKey<FormItemContext> = Symbol('FormItem')

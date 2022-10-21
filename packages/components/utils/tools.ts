@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-12 19:29:31
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-10-21 19:01:45
  */
 export function getMouseCoordinate(event?: MouseEvent) {
 	const e: undefined | MouseEvent = event || (window.event as MouseEvent)
@@ -99,15 +99,25 @@ export const widthOrHeightOutOfRange = (type: 'width' | 'height', target: HTMLEl
  * 计算时间返回
  * @returns {Array}
  */
- export const countNumber = (setpH:number,setpM:number,setpS:number) => {
-  const countTime = (len:number,step:number) => {
-      const arr = [];
-      for (let i = 0; i < len; i= i+Number(step)) {
-          arr.push({ time: i < 10 ? `0${i}` : `${i}`, disabled: false });
-      }
-      return arr;
-  };
-  const hours = countTime(24,setpH); const minutes = countTime(60,setpM),
-      seconds = countTime(60,setpS);
-  return [hours, minutes, seconds];
-};
+export const countNumber = (setpH: number, setpM: number, setpS: number) => {
+	const countTime = (len: number, step: number) => {
+		const arr = []
+		for (let i = 0; i < len; i = i + Number(step)) {
+			arr.push({ time: i < 10 ? `0${i}` : `${i}`, disabled: false })
+		}
+		return arr
+	}
+	const hours = countTime(24, setpH)
+	const minutes = countTime(60, setpM),
+		seconds = countTime(60, setpS)
+	return [hours, minutes, seconds]
+}
+
+/**
+ * @description: 对象转换为数组
+ * @param {Arrayable} rules
+ * @return {*}
+ */
+export const converArray = (arr: any): any[] => {
+	return arr ? (Array.isArray(arr) ? arr : [arr]) : []
+}
