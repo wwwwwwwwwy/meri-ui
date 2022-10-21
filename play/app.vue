@@ -5,7 +5,7 @@
 		<br />
 		<br />
 		<m-form
-			labelPosition="top"
+			labelPosition="left"
 			:model="params"
 			:rules="{
 				username: [
@@ -22,13 +22,13 @@
 				prop="username"
 				label="用户名"
 				:rules="[{ min: 3, max: 5, message: 'Length should be 3 to 5', trigger: ['blur', 'change'] }]"
-				labelWidth="100%"
+				labelWidth="100px"
 			>
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
 			<m-form-item
-				label="密码"
-				labelWidth="100%"
+				:label="'密码' + i"
+				labelWidth="100px"
 				v-for="(item, i) in params.list"
 				:key="i"
 				:prop="'list.' + i + '.password'"
@@ -41,7 +41,7 @@
 					}
 				]"
 			>
-				<m-input v-model="item.password"></m-input>
+				<m-input :rows="5" :width="300" :type="'textarea'" placeholder="请输ss入" v-model="item.password" />
 			</m-form-item>
 		</m-form>
 		<br />
@@ -51,6 +51,8 @@
 		<m-button @click="validate">按钮</m-button>
 		<m-button @click="add">添加</m-button>
 		<m-button @click="clearValidate">清空校验</m-button>
+		<m-button @click="resetFields">重置</m-button>
+		<m-button @click="validateField">手动校验用户名</m-button>
 	</div>
 </template>
 <script lang="ts">
@@ -76,6 +78,19 @@ export default defineComponent({
 			},
 			clearValidate() {
 				Mform.value.clearValidate('')
+			},
+			resetFields() {
+				Mform.value.resetFields('')
+			},
+			validateField() {
+				Mform.value
+					.validateField(['username'])
+					.then(() => {
+						console.log('success')
+					})
+					.catch((e: any) => {
+						console.log(e)
+					})
 			}
 		}
 	}

@@ -1,4 +1,5 @@
-import { Values } from 'async-validator'
+import { ValidateFieldsError, Values } from 'async-validator'
+import { isFunction } from 'lodash'
 import { computed, ComputedRef, defineComponent, h, onMounted, provide, reactive, toRefs } from 'vue'
 import { Arrayable, FormItemContext } from '../../form-item/src/form-item-types'
 import { converArray } from '../../utils/tools'
@@ -23,7 +24,12 @@ export default defineComponent({
 		const formClass: ComputedRef<string[]> = computed(() => {
 			return [bem(), bem('label-' + props.labelPosition)]
 		})
-
+		const isValidatable = computed(() => {
+			const hasModel = !!props.model
+			if (!hasModel) {
+			}
+			return hasModel
+		})
 		const fields: FormItemContext[] = [] // 子级的容器
 		const addField: FormContext['addField'] = context => {
 			fields.push(context)
@@ -53,12 +59,70 @@ export default defineComponent({
 			}
 		}
 		// 移除表单项的校验结果。传入待移除的表单项的 prop 属性或者 prop 组成的数组，如不传则移除整个表单的校验结果
-		const clearValidate: FormItemContext['clearValidate'] = (props = []) => {
+		const clearValidate: FormContext['clearValidate'] = (props = []) => {
 			filterFields(fields, props).forEach(field => field.clearValidate())
 		}
-		const context: FormContext = reactive({ ...toRefs(props), addField })
+		// 移除表单项的校验结果。传入待移除的表单项的 prop 属性或者 prop 组成的数组，如不传则移除整个表单的校验结果
+		const validateField: FormContext['validateField'] = async (
+			modelProps = [],
+			callback?: (isValid: boolean, fields?: Values) => void
+		) => {
+			const shouldThrow = !isFunction(callback)
+			try {
+				const result = await doValidateField(modelProps)
+				if (result === true) {
+					callback?.(result)
+				}
+				return result
+			} catch (e) {
+				const invalidFields = e as ValidateFieldsError
+
+				if (props.scrollToError) {
+					scrollToField(Object.keys(invalidFields)[0])
+				}
+				callback?.(false, invalidFields)
+				return shouldThrow && Promise.reject(invalidFields)
+			}
+		}
+		const scrollToField = (prop: Arrayable<string>) => {
+			const field = filterFields(fields, prop)[0] as any
+			if (field) {
+				field.$el?.scrollIntoView()
+			}
+		}
+		const doValidateField = async (props: Arrayable<string> = []): Promise<boolean> => {
+			if (!isValidatable.value) return false
+
+			const fields = obtainValidateFields(props)
+			if (fields.length === 0) return true
+
+			let validationErrors: ValidateFieldsError = {}
+			for (const field of fields) {
+				try {
+					await field.validate('')
+				} catch (fields) {
+					validationErrors = {
+						...validationErrors,
+						...(fields as ValidateFieldsError)
+					}
+				}
+			}
+
+			if (Object.keys(validationErrors).length === 0) return true
+			return Promise.reject(validationErrors)
+		}
+		const obtainValidateFields = (props: Arrayable<string>) => {
+			if (fields.length === 0) return []
+
+			const filteredFields = filterFields(fields, props)
+			if (!filteredFields.length) {
+				return []
+			}
+			return filteredFields
+		}
+		const context: FormContext = reactive({ ...toRefs(props), addField, clearValidate, validateField })
 		provide(FormContextKey, context)
-		expose({ validate, clearValidate })
+		expose({ validate, clearValidate, validateField })
 		return () => <form class={formClass.value}>{slots.default?.()}</form>
 	}
 })

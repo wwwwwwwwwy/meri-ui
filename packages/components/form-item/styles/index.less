@@ -1,4 +1,7 @@
 .m-form {
+  textarea {
+    font-family: system-ui;
+  }
   &.m-form__label-left {
     .m-form-item .m-form-item__label {
       justify-content: flex-start;
@@ -23,6 +26,8 @@
     margin-bottom: 20px;
 
     &.is-error {
+
+      .m-input-textarea,
       .inner-input {
         border-color: var(--red-500);
       }
