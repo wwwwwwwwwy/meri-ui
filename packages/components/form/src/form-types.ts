@@ -16,7 +16,7 @@ export const formProps = {
 		default: 'right'
 	},
 	scrollToError: Boolean,
-	isRequiredPosition: {
+	requireAsteriskPosition: {
 		type: String,
 		default: 'left'
 	}

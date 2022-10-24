@@ -96,8 +96,11 @@ export default defineComponent({
 		 * @return {*}
 		 */
 		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
+			console.log(1)
+
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
+			console.log(rules)
 			// 获取校验的属性
 			const modelName = propString.value
 			if (modelName) {
@@ -151,12 +154,12 @@ export default defineComponent({
 		const labelRender = () => {
 			return (
 				<label class={bem('label')} style={{ width: labelWidth.value }}>
-					{isRequired.value && Form?.isRequiredPosition === 'left' && (
-						<span class={bem('label-required')}>*</span>
+					{isRequired.value && Form?.requireAsteriskPosition === 'left' && (
+						<span class={[bem('label-required'), bem('label-required-left')]}>*</span>
 					)}
-					{slots.label?.() || props.label}
-					{isRequired.value && Form?.isRequiredPosition === 'right' && (
-						<span class={bem('label-required')}>*</span>
+					{slots.label?.({ label: props.label }) || props.label}
+					{isRequired.value && Form?.requireAsteriskPosition === 'right' && (
+						<span class={[bem('label-required'), bem('label-required-right')]}>*</span>
 					)}
 				</label>
 			)
@@ -174,7 +177,9 @@ export default defineComponent({
 				{labelRender()}
 				<div class={bem('content')}>
 					{slots.default?.()}
-					<div class={[bem('error')]}>{slots.error?.() || validateMessage.value}</div>
+					<div class={[bem('error')]}>
+						{slots.error?.({ error: validateMessage.value }) || validateMessage.value}
+					</div>
 				</div>
 			</div>
 		)

@@ -1,4 +1,7 @@
 .m-form {
+  --m-form-item-required-margin: 4px;
+  --m-form-item-margin: 20px;
+
   textarea {
     font-family: system-ui;
   }
@@ -24,7 +27,7 @@
 
   .m-form-item {
     display: flex;
-    margin-bottom: 20px;
+    margin-bottom: var(--m-form-item-margin);
 
     &.is-error {
 
@@ -43,8 +46,15 @@
     }
 
     .m-form-item__label-required {
+      &-left {
+        margin-right: var(--m-form-item-required-margin);
+      }
+      &-right {
+        margin-left: var(--m-form-item-required-margin);
+      }
+
       color: var(--red-500);
-      margin-right: 2px;
+
     }
 
     .m-form-item__content {
