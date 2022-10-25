@@ -398,7 +398,7 @@ const Table = defineComponent({
 
             return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
                 <div class="meri-table-header-cell" style={GetTextStyle(col)}>
-                    <span class={classList} v-ellipsis={{ theme: 'dark' }}>
+                    <span class={classList} v-ellipsis={{ theme: 'dark', "mouse-leave-delay": 30000 }}>
                         {col.title}
                     </span>
                     {/* 标题描述 */}
@@ -450,7 +450,7 @@ const Table = defineComponent({
                         </thead>
                     </table>
                 </div>
-                {setting.value ? <TableSetting resizable={props.resizable} columns={groupColumns.value}></TableSetting> : null}
+                {setting.value ? <TableSetting resizable={props.resizable} columns={groupColumns.value} tbody={refBody.value}></TableSetting> : null}
             </div>)
         }
 

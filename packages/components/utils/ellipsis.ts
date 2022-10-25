@@ -44,7 +44,7 @@ const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, b
 			Ellipsis.classList.add(binding.value?.theme)
 		}
 		Ellipsis.id = EllipsisID.value
-		const maxWidth = 500
+		const maxWidth = 400
 		const EllipsisWidth = el.scrollWidth > maxWidth ? maxWidth : el.scrollWidth
 		if (EllipsisWidth === 0) {
 			return
