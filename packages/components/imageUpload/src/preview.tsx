@@ -112,15 +112,16 @@ const Preview = defineComponent({
             onMove(x, e) {
                 // left.value += e.movementX * (1 / scale.value);
                 // top.value += e.movementY * (1 / scale.value);
-                left.value += e.movementX ;
-                top.value += e.movementY ;
+                left.value += e.movementX;
+                top.value += e.movementY;
             },
         })
 
 
         // 恢复比例
+        let initScale = 1;
         const scaleInit = () => {
-            scale.value = 1;
+            scale.value = initScale;
         }
 
         // 放大
@@ -128,10 +129,6 @@ const Preview = defineComponent({
             if (scale.value < 2) {
                 scale.value += 0.2;
                 scale.value = Math.min(round(scale.value, 1), 2);
-                // if (img.value) {
-                //     left.value -= img.value.width / 2 * 0.2;
-                //     top.value -= img.value.height / 2 * 0.2;
-                // }
             }
         }
 
@@ -140,17 +137,29 @@ const Preview = defineComponent({
             if (scale.value > 0) {
                 scale.value -= 0.2;
                 scale.value = Math.max(round(scale.value, 1), 0.2);
-                // if (img.value) {
-                //     left.value += img.value.width / 2 * 0.2;
-                //     top.value += img.value.height / 2 * 0.2;
-                // }
             }
         }
 
         const onLoad = () => {
             if (img.value) {
-                // left.value = (document.documentElement.clientWidth - img.value.width) / 2;
-                // top.value = (document.documentElement.clientHeight - img.value.height) / 2;
+
+                // 获取图片的宽高
+                const { width: imgW, height: imgH } = img.value;
+                // 获取屏幕宽高
+                const vw = document.documentElement.clientWidth;
+                const vh = document.documentElement.clientHeight;
+                // 判断图片的宽高是否大于屏幕
+                if (imgW > vw || imgH > vh) {
+                    // 屏幕占图片宽的比例
+                    const scaleW = vw / imgW;
+                    const scaleH = vh / imgH;
+                    const min = Math.min(scaleW, scaleH, 1);
+                    initScale = min;
+                }
+
+                // left.value = (document.documentElement.clientWidth - (img.value.width * initScale)) / 2;
+                // top.value = (document.documentElement.clientHeight - (img.value.height * initScale)) / 2;
+
                 left.value = (document.documentElement.clientWidth) / 2;
                 top.value = (document.documentElement.clientHeight) / 2;
                 // 重置比例
