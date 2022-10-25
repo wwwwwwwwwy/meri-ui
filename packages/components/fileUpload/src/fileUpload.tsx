@@ -333,7 +333,7 @@ const FileUpload = defineComponent({
                             </div>
                             <div class="m-file-upload-list-item-file">
                                 {/* 文件名称 */}
-                                <div class="m-file-upload-list-item-file-name" title={item.name}>
+                                <div class="m-file-upload-list-item-file-name" v-ellipsis={{ theme: 'dark' }}>
                                     {item.name}
                                 </div>
                                 {
