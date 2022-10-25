@@ -107,8 +107,9 @@ const Preview = defineComponent({
         })
 
         // 拖动定位
-        useDraggable(image, {
+        useDraggable(img, {
             initialValue: { x: 40, y: 40 },
+            preventDefault:true,
             onMove(x, e) {
                 // left.value += e.movementX * (1 / scale.value);
                 // top.value += e.movementY * (1 / scale.value);
@@ -185,7 +186,7 @@ const Preview = defineComponent({
                         {/* 预览的图片 */}
                         {
                             src.value ? <div class="m-image-preview-image" style={[style.value]} >
-                                <div class="m-image-preview-image-mask" style={scaleStyle.value} ref={image}></div>
+                                {/* <div class="m-image-preview-image-mask" style={scaleStyle.value} ref={image}></div> */}
                                 <img ref={img} onLoad={onLoad} style={scaleStyle.value} src={src.value} />
                             </div> : null
                         }
