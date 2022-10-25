@@ -395,10 +395,11 @@ const Table = defineComponent({
             // 单元格上的样式
             const thClassList = GetScrollClass(col, ["meri-table-element-th", col.sorter ? 'operate' : '']);
 
+            const bind = { theme: 'dark', "mouse-leave-delay": 30000 };
 
             return <th class={thClassList} style={GetPositionStyle(col)} onClick={sort} rowspan={col.rowspan} colspan={col.colspan} key={col.dataIndex}>
                 <div class="meri-table-header-cell" style={GetTextStyle(col)}>
-                    <span class={classList} v-ellipsis={{ theme: 'dark', "mouse-leave-delay": 30000 }}>
+                    <span class={classList} v-ellipsis={bind}>
                         {col.title}
                     </span>
                     {/* 标题描述 */}

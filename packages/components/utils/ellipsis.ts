@@ -45,8 +45,10 @@ const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, b
 		}
 		Ellipsis.id = EllipsisID.value
 		const maxWidth = 400
-		const EllipsisWidth = el.scrollWidth > maxWidth ? maxWidth : el.scrollWidth
-		if (EllipsisWidth === 0) {
+		// const EllipsisWidth = el.scrollWidth > maxWidth ? maxWidth : el.scrollWidth
+		const EllipsisWidth = maxWidth;
+		// 暂时固定最大宽度420px(有提相关还原度需求)
+		if (el.scrollWidth === 0) {
 			return
 		}
 		Ellipsis.style['max-width'] = `${EllipsisWidth}px`
