@@ -22,7 +22,7 @@ export default defineComponent({
 	props: formProps,
 	setup(props, { slots, expose }) {
 		const formClass: ComputedRef<string[]> = computed(() => {
-			return [bem(), bem('label-' + props.labelPosition)]
+			return [bem(), bem('label-' + props.labelPosition), props.inline ? bem('inline') : '']
 		})
 		const isValidatable = computed(() => {
 			const hasModel = !!props.model
@@ -87,7 +87,7 @@ export default defineComponent({
 		const scrollToField = (prop: Arrayable<string>) => {
 			const field = filterFields(fields, prop)[0] as any
 			if (field) {
-				field.FormItem?.scrollIntoView({behavior:'smooth'})
+				field.FormItem?.scrollIntoView({ behavior: 'smooth' })
 			}
 		}
 		const doValidateField = async (props: Arrayable<string> = []): Promise<boolean> => {
@@ -123,6 +123,6 @@ export default defineComponent({
 		const context: FormContext = reactive({ ...toRefs(props), addField, clearValidate, validateField })
 		provide(FormContextKey, context)
 		expose({ validate, clearValidate, validateField })
-		return () => <form class={formClass.value}>{slots.default?.()}</form>
+		return () => <form class={formClass.value} action="javascript:">{slots.default?.()}</form>
 	}
 })

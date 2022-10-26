@@ -40,7 +40,7 @@ const Input = defineComponent({
             }
 
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
-            formItemContext?.validate('change').catch(()=>{})
+            formItemContext && formItemContext?.validate('change').catch(()=>{})
             emit("input", e)
         })
         // 获取焦点事件
@@ -54,7 +54,7 @@ const Input = defineComponent({
                 show.value = false;
             }
             classNamesInner.value.delete("focus");
-            formItemContext?.validate('blur').catch(()=>{})
+            formItemContext && formItemContext?.validate('blur').catch(()=>{})
             emit("blur", e)
         })
         // keyup

@@ -25,6 +25,14 @@
     }
   }
 
+  &.m-form__inline {
+    .m-form-item {
+      display: inline-flex;
+      vertical-align: middle;
+      margin-right: 32px;
+    }
+  }
+
   .m-form-item {
     display: flex;
     margin-bottom: var(--m-form-item-margin);
@@ -32,7 +40,9 @@
     &.is-error {
 
       .m-input-textarea,
-      .inner-input {
+      .inner-input,
+      .m-select-inner,
+      .m-input-number-box {
         border-color: var(--red-500);
       }
     }
@@ -49,6 +59,7 @@
       &-left {
         margin-right: var(--m-form-item-required-margin);
       }
+
       &-right {
         margin-left: var(--m-form-item-required-margin);
       }
@@ -59,6 +70,14 @@
 
     .m-form-item__content {
       position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      .m-button+.m-button {
+        margin-left: var(--padding-3);
+      }
 
       .m-form-item__error {
         position: absolute;

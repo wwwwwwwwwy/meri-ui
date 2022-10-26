@@ -48,7 +48,7 @@ export default defineComponent({
 		const Form = inject(FormContextKey)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
-		const labelWidth = ref<string>(props.labelWidth) // Label的宽度 默认为form-item本身的props内的
+		const labelWidth = ref<string>(props.labelWidth || Form?.labelWidth!) // Label的宽度 默认为form-item本身的props内的
 		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
 			return [bem(), validateState.value ? 'is-' + validateState.value : '']
 		})
@@ -80,6 +80,13 @@ export default defineComponent({
 
 		const isRequired = computed(() => _rules.value.some(rule => rule.required))
 
+		const contentStyle = computed(() => {
+			if (Form?.labelPosition === 'top' || Form?.inline) {
+				return {}
+			}
+			return labelRender() ? {} : { 'margin-left': labelWidth.value }
+		})
+
 		const setFormItemState = (state: FormItemValidateState) => {
 			validateState.value = state
 		}
@@ -96,17 +103,15 @@ export default defineComponent({
 		 * @return {*}
 		 */
 		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
-			console.log(1)
-
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
-			console.log(rules)
 			// 获取校验的属性
 			const modelName = propString.value
 			if (modelName) {
 				const validator = new AsyncValidator({
 					[modelName]: rules
 				})
+				console.log(fieldValue.value);
 				return validator
 					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
 					.then(() => {
@@ -152,7 +157,7 @@ export default defineComponent({
 			initialValue = clone(Form?.model)
 		})
 		const labelRender = () => {
-			return (
+			return slots.label?.() || props.label ? (
 				<label class={bem('label')} style={{ width: labelWidth.value }}>
 					{isRequired.value && Form?.requireAsteriskPosition === 'left' && (
 						<span class={[bem('label-required'), bem('label-required-left')]}>*</span>
@@ -162,6 +167,8 @@ export default defineComponent({
 						<span class={[bem('label-required'), bem('label-required-right')]}>*</span>
 					)}
 				</label>
+			) : (
+				''
 			)
 		}
 		const FormItem = ref<HTMLDivElement>()
@@ -172,10 +179,11 @@ export default defineComponent({
 			FormItem
 		})
 		provide(formItemContextKey, context)
+
 		return () => (
 			<div class={formItemClassComputed.value} ref={FormItem}>
 				{labelRender()}
-				<div class={bem('content')}>
+				<div class={bem('content')} style={contentStyle.value}>
 					{slots.default?.()}
 					<div class={[bem('error')]}>
 						{slots.error?.({ error: validateMessage.value }) || validateMessage.value}

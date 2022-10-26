@@ -15,11 +15,16 @@ export const formProps = {
 		type: String,
 		default: 'right'
 	},
+	labelWidth: {
+		type: String,
+		default: ''
+	},
 	scrollToError: Boolean,
 	requireAsteriskPosition: {
 		type: String,
 		default: 'left'
-	}
+	},
+	inline: Boolean
 } as const
 // Partial => 全部属性选填
 export type FormPropsTypes = Partial<ExtractPropTypes<typeof formProps>>
