@@ -81,7 +81,7 @@
     "gray-matter": "^4.0.3",
     "less": "^4.1.2",
     "lodash": "^4.17.21",
-    "meri-icon": "^1.1.16",
+    "meri-icon": "^1.1.17",
     "vue3-lottie": "^2.3.0"
   }
 }
