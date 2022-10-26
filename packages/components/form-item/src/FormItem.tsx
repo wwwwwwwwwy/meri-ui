@@ -1,5 +1,3 @@
-//
-
 import {
 	computed,
 	ComputedRef,
@@ -23,7 +21,7 @@ import {
 	Arrayable
 } from './form-item-types'
 import AsyncValidator, { Values } from 'async-validator'
-import { clone, isString } from 'lodash'
+import { clone, isNumber, isString } from 'lodash'
 const FORMITEMClASSBEM = 'm-form-item' // 组件公共的class
 function bem(classStr?: string) {
 	if (classStr) {
@@ -75,7 +73,8 @@ export default defineComponent({
 			if (!model || !propString.value) {
 				return
 			}
-			return props.itemModel !== undefined ? props.itemModel : model[propString.value]
+			const value = props.itemModel !== undefined ? props.itemModel : model[propString.value];
+			return value
 		})
 
 		const isRequired = computed(() => _rules.value.some(rule => rule.required))
@@ -111,13 +110,15 @@ export default defineComponent({
 				const validator = new AsyncValidator({
 					[modelName]: rules
 				})
-				console.log(fieldValue.value);
+
 				return validator
 					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
 					.then(() => {
 						onValidationSuccessHandle()
 					})
 					.catch(error => {
+						console.log(123);
+						
 						const { errors } = error
 						const errorMsg = errors ? errors[0].message : ''
 						onValidationFailedHandle(errorMsg)
