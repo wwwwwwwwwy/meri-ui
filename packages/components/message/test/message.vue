@@ -81,7 +81,7 @@ export default defineComponent({
       $Message.Info({
         title: '成功信息提示',
         showClose: true,
-        duration: 300000,
+        duration: 3000,
         className: 'message_custom',
         // button: 'default',
         // buttonClick: ()=>{
@@ -105,7 +105,7 @@ export default defineComponent({
     const error= ()=>{
       $Message.error({
         title: '错误信息提示',
-        duration: 300000,
+        duration: 3000,
         showClose: true,
         button: 'default',
         // buttonClick: ()=>{
