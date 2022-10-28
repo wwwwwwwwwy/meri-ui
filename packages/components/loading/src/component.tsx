@@ -266,11 +266,13 @@ export default defineComponent({
 
                                     {/*加载中状态*/}
                                     <div v-Show={state.value === 0} class="m-loading-load">
-                                        <div class="m-loading-animation">
+                                        <div class={['m-loading-animation', 'm-loading-lottieName-' + props.lottieName]}>
                                             <lottie animationData={animationDataMap[props.lottieName]}/>
                                         </div>
                                         {
-                                            !props.progressBar && props?.loadTextOptions?.text ? <div style={props.loadTextOptions.style}  class="m-loading-load-text">加载中</div> : null
+                                            !props.progressBar && props?.loadTextOptions?.text ?
+                                                <div style={props.loadTextOptions.style}
+                                                     class="m-loading-load-text">加载中</div> : null
                                         }
                                     </div>
 

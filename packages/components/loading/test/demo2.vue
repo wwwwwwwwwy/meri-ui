@@ -1,6 +1,7 @@
 <template>
   <div class="test">
     <div class="test1"></div>
+    <div class="test3"></div>
     <div v-loading="show" element-loading-lottiename="circle" class="test2"></div>
   </div>
 </template>
@@ -13,11 +14,17 @@ import loading from "../index";
 const l = loading.service({
   target: ".test1",
   fullscreen: false,
-  duration: 300,
+  duration: 30000,
   lottieName: "ball",
   loadTextOptions: {
     text: "加载中",
   },
+})
+loading.service({
+  target: ".test3",
+  fullscreen: false,
+  duration: 30000,
+  lottieName: "ball",
 })
 
 
