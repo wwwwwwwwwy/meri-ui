@@ -7,7 +7,7 @@ sidebarDepth: 2
 
 # 提示说明Tips
 
-## 演示
+## 演示  ----------------------- Tips
 ### 基础用法 Tips
 
 <demo src="./test/themeTip.vue" langue="vue"  title="触发演示" desc="可以通过theme来设置主题，默认light。"></demo>
@@ -16,7 +16,8 @@ sidebarDepth: 2
 
 <demo src="./test/slotTip.vue" langue="vue"  title="触发演示" desc="可以通过trigger来设置触发方式，默认hover。"></demo>
 
-### 触发方式
+## 演示  ----------------------- Popover
+### 触发方式 Popover
 
  `trigger` 属性被用来决定 popover 的触发方式，支持的触发方式： `hover`、`click`，如果你想手动控制需要设置 `isOpen` 并且设置 `trigger="manually"`
 

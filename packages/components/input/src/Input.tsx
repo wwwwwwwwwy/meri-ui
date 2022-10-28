@@ -1,17 +1,19 @@
 // @ts-nocheck
 import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, ref } from 'vue';
+import { defineComponent, h, inject, ref } from 'vue';
 import inputProps from "./InputProps"
 import { IconMeriComponentCancel, IconMeriActionLock } from 'meri-icon'
 import * as components from "meri-icon";
 
 import "meri-icon/lib/style.css"
+import { formItemContextKey } from '../../form-item/src/form-item-types';
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
     emits: ["input", "focus", "blur", "change", "keyup","update:modelValue","clear"],
-    setup(props, { slots, attrs, emit }) {
 
+    setup(props, { slots, attrs, emit }) {
+        const formItemContext = inject(formItemContextKey);
         const input = templateRef<HTMLElement>('input');
         const showPsd = templateRef<HTMLElement>('showPsd');
         const classNames = ref(new Set([]));
@@ -38,6 +40,7 @@ const Input = defineComponent({
             }
 
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
+            formItemContext && formItemContext?.validate('change').catch(()=>{})
             emit("input", e)
         })
         // 获取焦点事件
@@ -51,6 +54,7 @@ const Input = defineComponent({
                 show.value = false;
             }
             classNamesInner.value.delete("focus");
+            formItemContext && formItemContext?.validate('blur').catch(()=>{})
             emit("blur", e)
         })
         // keyup

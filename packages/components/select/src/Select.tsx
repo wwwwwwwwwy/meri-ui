@@ -11,7 +11,8 @@ import {
 	nextTick,
 	withModifiers,
 	provide,
-	reactive
+	reactive,
+	inject
 } from 'vue'
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
 import { escapeRegExp, isEqual, isNil } from 'lodash'
@@ -26,7 +27,7 @@ import { ButtonType } from '../../button/src/ButtonProps'
 import Option from './Option'
 import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
-
+import { formItemContextKey } from '../../form-item/src/form-item-types';
 import 'meri-icon/lib/style.css'
 
 const Select = defineComponent({
@@ -40,6 +41,8 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
+		const formItemContext = inject(formItemContextKey);
+
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
@@ -248,6 +251,7 @@ const Select = defineComponent({
 				cacheSelectItems.value = [el]
 				updateModelValue()
 				blur()
+				formItemContext && formItemContext?.validate('change').catch(()=>{})
 				emit('change', getSelectIds.value)
 				return
 			}
@@ -261,6 +265,7 @@ const Select = defineComponent({
 			if (!props.hasConfirm) {
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
+				formItemContext && formItemContext?.validate('change').catch(()=>{})
 				emit('change', getSelectIds.value)
 			}
 		}
@@ -268,12 +273,14 @@ const Select = defineComponent({
 		const handleClear = (event: MouseEvent) => {
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
+			formItemContext && formItemContext?.validate('change').catch(()=>{})
 			emit('clear')
 		}
 
 		const handleTagClose = (item: ItemType) => {
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
+			formItemContext && formItemContext?.validate('change').catch(()=>{})
 			emit('remove', item)
 		}
 

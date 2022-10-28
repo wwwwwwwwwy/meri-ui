@@ -1,11 +1,3 @@
-/*
- * @Description: 
- * @Author: Devin
- * @Date: 2022-07-30 21:34:21
- * @LastEditTime: 2022-09-05 16:52:57
- * @LastEditors: Devin
- * @Reference: 
- */
 export * from './avatar'
 export * from './button'
 export * from './banner'
@@ -55,3 +47,5 @@ export * from './messageBox'
 export * from './timepicker'
 export * from './scrollbar'
 export * from './datePicker'
+export * from './form'
+export * from './form-item'

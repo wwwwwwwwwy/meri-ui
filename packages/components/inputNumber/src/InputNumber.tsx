@@ -2,21 +2,23 @@
 /*
  * @Author: yanyongkai
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yanyongkai
- * @LastEditTime: 2022-07-19 17:21:29
+ * @LastEditors: Devin
+ * @LastEditTime: 2022-10-26 14:59:08
  * @Description: 数字输入框 InputNumber
  */
-import { h, computed, defineComponent, ref } from 'vue';
+import { h, computed, defineComponent, ref, inject } from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
 import {MButton } from '../../button'
 import * as components from "meri-icon";
 import "meri-icon/lib/style.css"
+import { formItemContextKey } from '../../form-item/src/form-item-types';
 const InputNumber = defineComponent({
     name: 'InputNumber',
     props,
     emits: ["change", "blur", "focus", "update:modelValue"],
     setup(props, {slots, attrs, emit  }) {
+        const formItemContext = inject(formItemContextKey)
                 /**
          * 小数点后面保留第 n 位
          *
@@ -108,6 +110,7 @@ const InputNumber = defineComponent({
                 currentValue.value = currentValue.value.toFixed(props.precision);
                 handelValue();
             }
+            formItemContext && formItemContext?.validate('change').catch(()=>{})
             emit('blur', event);
         }
         // 获取焦点
@@ -204,6 +207,8 @@ const InputNumber = defineComponent({
             // } 
             console.log(typeof currentValue.value);
             emit('update:modelValue', Number(currentValue.value));
+            
+            formItemContext && formItemContext?.validate('change').catch(()=>{})
             emit('change', Number(currentValue.value));
         }
         handelValue();
