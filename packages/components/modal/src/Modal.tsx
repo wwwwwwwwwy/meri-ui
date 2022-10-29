@@ -58,11 +58,9 @@ const Modal = defineComponent({
             // emit('close');
         }
         return () => {
-            const classNames = ['m-modal'];
             if (props.visible === true) {
                  
                 body.style.overflow = 'hidden'
-                classNames.push('m-modal-fade')
                 show.value = true
                 nextTick(() => {
                     console.log(content,'modal')
@@ -85,7 +83,6 @@ const Modal = defineComponent({
     
             }
             if (props.visible === false) {
-                classNames.push('m-modal-opc')
                 setTimeout(() => {
                     show.value = false
                     body.style.overflow = 'overlay'
@@ -155,12 +152,13 @@ const Modal = defineComponent({
                 }
             }
             return (
-                <div class={classNames}>
-                    {show.value?<div class='m-modal-bg'></div>:null}
+                <div class="m-modal">
+                    <Transition name='m-modalBox-fade'>
+                        {show.value?<div class='m-modal-bg'></div>:null}
+                    </Transition>
                     <Transition name='m-modal-fade'>
                     {modalType()}
                     </Transition>
-                    
                 </div>
             )
         }
