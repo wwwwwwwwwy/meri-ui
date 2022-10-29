@@ -7,7 +7,10 @@ import type { ItemType } from '../../select/src/token'
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
-import Tips from '../../popover/src/Popover'
+// import Tips from '../../popover/src/Popover'
+import Tips from '../../tips/src/Tips'
+import Scrollbar from "../../scrollbar/src/scrollbar";
+
 
 import { useIsShowTips } from '../../select/src/useIsShowTips'
 
@@ -215,7 +218,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 						const endTag =
-							getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top" showArrow></Tips> : null
+							getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top"></Tips> : null
 						return (
 							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
@@ -248,7 +251,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} placement="top" showArrow></Tips>
+						return <Tips v-slots={tipsSlots} placement="top"></Tips>
 					}
 					default:
 						return (
@@ -257,7 +260,7 @@ const SelectHeader = defineComponent({
 								trigger="manually"
 								isOpen={isSingleTips.value}
 								placement="top"
-								showArrow
+								theme="darkTransparent"
 							>
 								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
 									{getSelectNames.value}

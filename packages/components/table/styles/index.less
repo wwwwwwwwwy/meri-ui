@@ -48,6 +48,7 @@
         justify-content: flex-start;
         align-items: center;
         padding: 0 16px;
+        cursor: pointer;
 
         &-img {
             position: absolute;
@@ -178,7 +179,7 @@
         position: absolute;
         display: flex;
         top: 0;
-        bottom: @scroll-width;
+        bottom: calc(@scroll-width - 2px);
         right: 0;
         justify-content: center;
         align-items: center;

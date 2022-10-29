@@ -18,12 +18,14 @@
 						{{ item }}
 					</div>
 				</div>
+				
 			</m-scrollbar>
 		</div>
 
 		<div class="ul">
 			<div class="demo-button">
 				<m-button @click="addList">加高度 + 1</m-button>
+				<m-button @click="delList">减 - 1</m-button>
 				<m-button @click="autoHide = !autoHide">自动隐藏滚动条{{ autoHide }}</m-button>
 				<m-button @click="width += 100">加宽度 + 1</m-button>
 				<m-button @click="width -= 100">减宽度 - 1</m-button>
@@ -62,6 +64,7 @@ export default defineComponent({
 		}
 		const autoHide = ref(false)
 		const width = ref(600)
+		const height = ref(200)
 		function onHStart() {
 			$notify.success({ title: '你好', content: '到👆了，别划了' })
 		}
@@ -106,6 +109,7 @@ export default defineComponent({
 			delList,
 			autoHide,
 			width,
+			height,
 			onHStart,
 			onHEnd,
 			onWStart,
@@ -135,11 +139,16 @@ export default defineComponent({
 }
 :deep(.demo-body) {
 	border: 1px solid var(--border-color);
+
 	.demo-box {
 		padding: 20px;
 		&-item {
 			text-indent: 30px;
 		}
+	}
+	.content-box {
+		background-color: aquamarine;
+		padding: 20px;
 	}
 }
 .demo-button {

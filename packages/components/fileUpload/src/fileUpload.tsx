@@ -264,6 +264,7 @@ const FileUpload = defineComponent({
             // 预览当前图片
             const previewImage = (item: FileType) => {
                 console.log(item);
+                if (item.state === "reject") return;
 
                 if (isPdfByType(item)) {
                     const href = getSrc(item);
@@ -322,7 +323,7 @@ const FileUpload = defineComponent({
                 return <div class="m-file-upload-list" style={fileListStyle.value}>
                     {
                         items.map(item => <div class={["m-file-upload-list-item", item.message ? "m-file-upload-list-item-error" : ""]} onClick={() => previewImage(item)} style={[fileItemStyle.value, {
-                            cursor: isImageByType(item) || isPdfByType(item) ? "pointer" : void 0
+                            cursor: item.state === "resolve" && (isImageByType(item) || isPdfByType(item)) ? "pointer" : void 0
                         }]}>
                             {
                                 item.message ? <div class="m-file-upload-list-item-error-message">{item.message}</div> : null
@@ -333,7 +334,7 @@ const FileUpload = defineComponent({
                             </div>
                             <div class="m-file-upload-list-item-file">
                                 {/* 文件名称 */}
-                                <div class="m-file-upload-list-item-file-name" title={item.name}>
+                                <div class="m-file-upload-list-item-file-name" v-ellipsis={{ theme: 'dark' }}>
                                     {item.name}
                                 </div>
                                 {

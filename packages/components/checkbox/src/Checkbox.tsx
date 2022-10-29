@@ -21,7 +21,7 @@ const CheckboxProps = {
     },
     size: {
         type: Number as PropType<number>,
-        default: 16,
+        default: 14,
     }
 } as const;
 

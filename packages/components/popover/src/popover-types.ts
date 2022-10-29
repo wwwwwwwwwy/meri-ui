@@ -25,11 +25,11 @@ export const popoverProps = {
 	},
 	position: {
 		type: Array as PropType<Array<Placement>>,
-		default: ['bottom']
+		default: ['top']
 	},
 	placement: {
 		type: String as PropType<Placement>,
-		default: 'bottom'
+		default: 'top'
 	},
 	offset: {
 		type: [Number, Object] as PropType<number | OffsetOptions>,

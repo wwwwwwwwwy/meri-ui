@@ -1,4 +1,4 @@
-import { defineComponent, h, toRefs, computed, CSSProperties, inject, ref, Teleport, VNode,Suspense,Fragment } from 'vue';
+import { defineComponent, h, toRefs, computed, CSSProperties, inject, ref, Teleport, VNode, Suspense, Fragment, PropType } from 'vue';
 import { Column, columns, resizable } from "./TableProps"
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from "meri-icon"
 import { onClickOutside, useElementBounding } from '@vueuse/core';
@@ -15,6 +15,9 @@ const TableSetting = defineComponent({
         resizable,
         // 当前表头
         columns,
+        tbody: {
+            type: Object as PropType<HTMLDivElement | undefined>
+        }
     },
     emits: [],
     setup(props, { slots, attrs, emit }) {
@@ -25,7 +28,8 @@ const TableSetting = defineComponent({
         const list = ref<HTMLDivElement>();
 
         let {
-            columns
+            columns,
+            tbody
         } = toRefs(props);
 
 
@@ -83,11 +87,24 @@ const TableSetting = defineComponent({
         // 计算弹窗的定位信息
         const refIcon = ref<HTMLDivElement>()
         const { right, bottom } = useElementBounding(refIcon)
+
         const position = computed<CSSProperties>(() => {
-            return {
+
+            const o: CSSProperties = {
                 top: `${bottom.value}px`,
                 left: `${right.value}px`,
+            };
+            // 设置弹窗的高度
+            /**
+             * 表头设置的弹窗高度根据列表数量适配，默认最大高度不能超过表格高度；若下拉列表数据超过表格高度时，下拉列表需要将最末item截断展示，
+             */
+            if (tbody.value) {
+                const clientHeight = tbody.value.clientHeight;
+                const height = Math.floor(clientHeight / 44) * 44;
+                o.maxHeight = `${height}px`
             }
+
+            return o;
         })
 
         const reInitTableHeader = inject<(items: Column[]) => void>('reInitTableHeader')
@@ -118,9 +135,9 @@ const TableSetting = defineComponent({
             }
 
             return <>
-                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable && draggable.value} class="column-item">
-                    {props.resizable ? <img draggable="false" onMouseenter={()=>draggable.value=true} onMouseout={()=>draggable.value=false} class="column-item-img" src={dots} /> : null}
-                    <CheckBox disabled={col.onlyShow} onChange={(state) => onChange(col, state)} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
+                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable && draggable.value} onClick={() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck)} class="column-item">
+                    {props.resizable ? <img draggable="false" onMouseenter={() => draggable.value = true} onMouseout={() => draggable.value = false} class="column-item-img" src={dots} /> : null}
+                    <CheckBox disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
 
                     {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : null}
 

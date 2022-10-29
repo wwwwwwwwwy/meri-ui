@@ -16,7 +16,7 @@ export default defineComponent({
     props: {
         animationData: {
             default: {}
-        }
+        },
     },
     render() {
         return (

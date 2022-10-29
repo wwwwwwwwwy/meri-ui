@@ -6,55 +6,58 @@
     right: 0;
     overflow: overlay;
     z-index: 10;
+    overflow: hidden;
 
     &-image {
         display: inline-block;
+        // position: relative;
         // position: absolute;
         // width: 200px;
         // height: 200px;
         // top: 0;
         // left: 0;
-        cursor: move;
         transition: all .3;
         // border: 1px solid red;
 
 
 
-        &-mask {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 1;
-            transition: all .3;
-            transform: translate(-50%, -50%);
+        // &-mask {
+        //     position: absolute;
+        //     top: 0;
+        //     left: 0;
+        //     right: 0;
+        //     bottom: 0;
+        //     z-index: 1;
+        //     transition: all .3;
+        //     transform: translate(-50%, -50%);
 
-            // &::after {
-            //     position: absolute;
-            //     content: " ";
-            //     top: 50%;
-            //     left: 0;
-            //     right: 0;
-            //     height: 1px;
-            //     border: 1px solid red;
-            // }
+        //     // &::after {
+        //     //     position: absolute;
+        //     //     content: " ";
+        //     //     top: 50%;
+        //     //     left: 0;
+        //     //     right: 0;
+        //     //     height: 1px;
+        //     //     border: 1px solid red;
+        //     // }
 
-            // &::before {
-            //     position: absolute;
-            //     content: " ";
-            //     top: 0;
-            //     left: 50%;
-            //     bottom: 0;
-            //     width: 1px;
-            //     border: 1px solid red;
-            // }
-        }
+        //     // &::before {
+        //     //     position: absolute;
+        //     //     content: " ";
+        //     //     top: 0;
+        //     //     left: 50%;
+        //     //     bottom: 0;
+        //     //     width: 1px;
+        //     //     border: 1px solid red;
+        //     // }
+        // }
 
         &>img {
             // transform: translate(-50%, -50%);
             // width: 300px;
             // position: absolute;
+            cursor: move;
+
         }
     }
 
@@ -71,6 +74,15 @@
         justify-content: center;
         align-items: center;
         z-index: 1;
+        border: 1px solid transparent;
+
+        &:hover {
+            border: 1px solid var(--blue-500);
+
+            .fill_color {
+                fill: var(--blue-500);
+            }
+        }
 
         &>* {
             fill: var(--gray-500);
@@ -151,9 +163,13 @@
             bottom: 0;
             background: var(--gray-900);
             opacity: .5;
+
+            &:hover {
+                opacity: 1;
+            }
         }
 
-        & > svg{
+        &>svg {
             z-index: 1;
         }
 

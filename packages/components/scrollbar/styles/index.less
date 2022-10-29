@@ -16,15 +16,6 @@
       -ms-overflow-style: none !important; // IE/Edge
       scrollbar-width: none; // Firefox
 
-      // &:hover {
-      //   // &::-webkit-scrollbar {
-      //   //   display: block;
-      //   //   &:hover{
-      //   //     width: 8px !important;
-      //   //   }
-      //   // }
-      // }
-      // Chrome/Safari/Opera
       &::-webkit-scrollbar {
         display: none;
       }
@@ -47,15 +38,14 @@
       scroll-behavior: smooth;
     }
   }
-
-  &:hover {
-
-    &>.m-scorllbar-vertical-track-h,
-    &>.m-scorllbar-vertical-track-w {
-      opacity: 1 !important;
+  .m-scorllbar-body:hover {
+    .m-scorllbar-vertical-track-h,.m-scorllbar-vertical-track-w {
+      opacity: 0.8 !important;
     }
   }
-
+  .m-scorllbar-content {
+    width: fit-content;
+  }
   .m-scorllbar-vertical-track-disabled {
     visibility: hidden;
     pointer-events: none;
