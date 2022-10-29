@@ -33,9 +33,14 @@ const SidebarCustom = defineComponent({
             if (ifButtonShow.value) {
                 ifShowDivs.value = true
                 num.value = 1
+                widthO.value = props.width
+            } else {
+                setTimeout(() => {
+                widthO.value = 12
+                    
+                }, 400);
             }
             onMouns.clickDon = false
-            widthO.value = props.width
             rightPonsition.value = widthO.value
         }
         const onMouns = reactive({
@@ -103,17 +108,17 @@ const SidebarCustom = defineComponent({
             }
             if (props.changeSize) {
                 //   可拖动线条
-                divDraggble = ifButtonShow.value ? <div draggable="true" onMouseup={onMouseout} onDrag={onMousemove} onDragend={onDragendCheng} class={['p-dragAnddrop', onMouns.clickDon ? 'backgroundClick' : null]} style={['left:' + (Number(rightPonsition.value) + 10) + 'px']}></div> : <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
+                divDraggble = ifButtonShow.value ? <div draggable="true" onMouseup={onMouseout} onDrag={onMousemove} onDragend={onDragendCheng} class={['p-dragAnddrop', onMouns.clickDon ? 'backgroundClick' : null]} style={['left:' + (Number(rightPonsition.value) + 18) + 'px']}></div> : <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
                 //    辅助显示线条
-                divClick = !ifShowDivs.value ? null : <div onMousedown={clickDivHide} class={['p-dragAnddrop-hover']} style={['left:' + (Number(rightPonsition.value) + 10) + 'px']} ></div>
+                divClick = !ifShowDivs.value ? null : <div class={['p-dragAnddrop-div']} style={['left:' + (Number(rightPonsition.value) + 10) + 'px']}>  <div onMousedown={clickDivHide} class={['p-dragAnddrop-hover']}  ></div></div>
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
             }
             const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <span class={'icon-img-right'} onClick={(onClickHideRight)}  > <Righta /></span></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} > <Lefta /></span></span></div>
             //   切换 左右icon
-            const ifShowDiv = ifButtonShow.value ? (<div class={['p-SidebarCustomProps',]} style={'width:' + widthO.value + 'px'}><div class={['p-content']}>{slots.default && slots.default()} </div> {iconRight}</div>) : iconRight
+            const ifShowDiv = <div class={[ifButtonShow.value ? 'p-SidebarCustomProps' : 'p-SidebarCustomPropsHide']} style={'width:' + widthO.value + 'px'}><div class={['p-content']}>{slots.default && slots.default()} </div> {iconRight}</div>
             return (
-                <div class={'p-SidebarCustomProps-box'} onDragenter={onMousedown} style={'width:' + boxWidth + '%'}>
+                <div class={'p-SidebarCustomProps-box'} onDragenter={onMousedown} style={'width:' + Number(widthO.value) + 'px'}>
                     {ifShowDiv}
                     {divClick}
                     {divDraggble}

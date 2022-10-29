@@ -16,20 +16,31 @@
 
     }
 
-    .p-dragAnddrop-hover {
+    .p-dragAnddrop-div {
         position: absolute;
+        top: 0;
         left: 0px;
-        background: var(--gray-100);
+        width: 12px;
+        height: 100%;
+
+    }
+
+    .p-dragAnddrop-div:hover {
+        .p-dragAnddrop-hover {
+            background: var(--blue-500);
+        }
+    }
+
+    .p-dragAnddrop-hover {
+        background: var(--gray-0);
         width: 4px;
         height: 100%;
         z-index: 101;
-        top: 0;
         cursor: e-resize;
+        position: relative;
+        left: 8px;
     }
 
-    .p-dragAnddrop-hover:hover {
-        background: var(--blue-500);
-    }
 
     .backgroundClicko {
         background: var(--gray-100);
@@ -41,6 +52,7 @@
         cursor: e-resize;
     }
 
+
     .p-SidebarCustomProps {
         // min-width: 240px;
         max-width: 680px;
@@ -48,15 +60,47 @@
         background: var(--gray-100);
         margin: 0 13px;
         position: relative;
-
-
+        animation: myfirstshow 0.5s;
 
         .p-content {
             overflow: hidden;
             height: 100%;
         }
+    }
+}
 
+.p-SidebarCustomPropsHide {
+    min-width: 12px;
+    height: 100%;
+    background: var(--gray-100);
+    margin: 0 13px;
+    position: relative;
+    animation: myfirsthide 0.5s;
 
+    .p-content {
+        overflow: hidden;
+        height: 100%;
+    }
+}
+
+@keyframes myfirsthide {
+    0% {
+        width: 100%;
+    }
+
+    100% {
+        width: 12px;
+    }
+}
+
+@keyframes myfirstshow {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%
     }
 }
 
@@ -69,7 +113,7 @@
         z-index: 1000;
         cursor: pointer;
         top: 0px;
-
+        animation: rightShow 0.5s;
     }
 
     .icon-img-left {
@@ -80,6 +124,28 @@
         z-index: 1000;
         cursor: pointer;
         top: 0px;
+        animation: leftHide 0.5s;
+    }
+
+    @keyframes leftHide {
+        0% {
+            left: 2px;
+        }
+
+        100% {
+            left: 96%;
+        }
+    }
+
+    @keyframes rightShow {
+
+        from {
+            left: 98%;
+        }
+
+        to {
+            left: 2px;
+        }
     }
 
     .icon-img-right>svg:hover {

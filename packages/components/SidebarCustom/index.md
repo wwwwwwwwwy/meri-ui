@@ -9,8 +9,6 @@ sidebarDepth: 2
 
 常用的侧边栏
 
-# 演示
-
 ### 可拖动状态 宽度设置  展示left框 默认显示
 <demo src="./test/index.vue"  langue="vue"  ></demo>
 
