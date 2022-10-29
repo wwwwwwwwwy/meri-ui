@@ -7,13 +7,16 @@
     .p-dragAnddrop {
         position: absolute;
         left: 0px;
-        background: var(--gray-100);
         width: 4px;
         height: 100%;
         z-index: 100;
         top: 0;
         cursor: e-resize;
 
+    }
+
+    .p-dragAnddrop:hover {
+        background: var(--blue-500);
     }
 
     .p-dragAnddrop-div {
@@ -23,22 +26,6 @@
         width: 12px;
         height: 100%;
 
-    }
-
-    .p-dragAnddrop-div:hover {
-        .p-dragAnddrop-hover {
-            background: var(--blue-500);
-        }
-    }
-
-    .p-dragAnddrop-hover {
-        background: var(--gray-0);
-        width: 4px;
-        height: 100%;
-        z-index: 101;
-        cursor: e-resize;
-        position: relative;
-        left: 8px;
     }
 
 

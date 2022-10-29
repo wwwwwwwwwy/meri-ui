@@ -11,6 +11,8 @@ import { SidebarCustomProps } from './SidebarCustomProps'
 import Lefta from "./icon/lefta"
 import Righta from "./icon/righta"
 import 'meri-icon/lib/style.css'
+import _ from 'lodash';
+import { useDraggable } from '@vueuse/core'
 const typeObj = {
     lefta: <Lefta />,
     right: <Righta />
@@ -28,6 +30,25 @@ const SidebarCustom = defineComponent({
         const divDraggble = ref('')
         const widthO = ref(props.width) // 默认宽度
         const ifShowDivs = ref(true)
+        const el = ref<HTMLElement | null>(null)
+        // `style` will be a helper computed for `left: ?px; top: ?px;`
+        const { x, y, style } = useDraggable(el)
+        watch([x], (newX: any, oldx) => {
+            let neex = newX - 403
+                let ass = newX - 403
+                if (ass < 680 && neex > 0) {
+                    rightPonsition.value = neex
+                    if (ass < 240) {
+                        rightPonsition.value = 240
+                    } else {
+                        rightPonsition.value = neex
+                    }
+                } else if (neex > 680) {
+                    rightPonsition.value = 680
+                }
+                onMouns.clickDon = false
+                widthO.value = rightPonsition.value
+        })
         const onClickHideRight = () => { // 点击切换是否展示 侧边框
             ifButtonShow.value = !ifButtonShow.value
             if (ifButtonShow.value) {
@@ -36,8 +57,7 @@ const SidebarCustom = defineComponent({
                 widthO.value = props.width
             } else {
                 setTimeout(() => {
-                widthO.value = 12
-                    
+                    widthO.value = 12
                 }, 400);
             }
             onMouns.clickDon = false
@@ -46,60 +66,11 @@ const SidebarCustom = defineComponent({
         const onMouns = reactive({
             clickDon: false
         })
-        const clickDivHide = () => {
-            onMouns.clickDon = true
-            ifShowDivs.value = false
-        }
-        const onMouseout = () => {
-            onMouns.clickDon = false
-            ifShowDivs.value = true
-        }
         const onMousedown = (ev: Event) => {
             onMouns.clickDon = true
             boxWidth.value = 100
             backgroundClick.value = '#246FE5'
         }
-        const onDragendCheng = (ev: any) => {
-            if (num.value == 1) {
-                num.value = ev.clientX
-            }
-            if (onMouns.clickDon) {
-                let ass = Number(props.width) + ev.clientX - num.value + 10
-                if (ass < 680 && ev.clientX > 0) {
-                    rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
-                    if (ass < 240) {
-                        rightPonsition.value = 240
-                    } else {
-                        rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
-                    }
-                } else if (ev.clientX > 680) {
-                    rightPonsition.value = 680
-                }
-                onMouns.clickDon = false
-                ifShowDivs.value = true
-                widthO.value = rightPonsition.value
-            }
-        }
-        const onMousemove = (ev: any) => {
-            if (num.value == 1) {
-                num.value = ev.clientX
-            }
-            let ass = Number(props.width) + ev.clientX - num.value + 10
-            if (ass < 680 && ev.clientX > 0) {
-                rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
-                if (ass < 240) {
-                    rightPonsition.value = 240
-                } else {
-                    rightPonsition.value = Number(props.width) + ev.clientX - num.value + 10
-                }
-            } else if (ev.clientX > 680) {
-                rightPonsition.value = 680
-            }
-            onMouns.clickDon = false
-            ifShowDivs.value = true
-            widthO.value = rightPonsition.value
-        }
-
         return () => {
             let divDraggble: any = ''
             let divClick: any = ''
@@ -108,9 +79,7 @@ const SidebarCustom = defineComponent({
             }
             if (props.changeSize) {
                 //   可拖动线条
-                divDraggble = ifButtonShow.value ? <div draggable="true" onMouseup={onMouseout} onDrag={onMousemove} onDragend={onDragendCheng} class={['p-dragAnddrop', onMouns.clickDon ? 'backgroundClick' : null]} style={['left:' + (Number(rightPonsition.value) + 18) + 'px']}></div> : <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
-                //    辅助显示线条
-                divClick = !ifShowDivs.value ? null : <div class={['p-dragAnddrop-div']} style={['left:' + (Number(rightPonsition.value) + 10) + 'px']}>  <div onMousedown={clickDivHide} class={['p-dragAnddrop-hover']}  ></div></div>
+                divDraggble = <div ref={el} class={['p-dragAnddrop', onMouns.clickDon ? 'backgroundClick' : null]} style={['left:' + (Number(rightPonsition.value) + 18) + 'px',]}></div>
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
             }
