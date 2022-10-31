@@ -30,9 +30,17 @@ const SidebarCustom = defineComponent({
         const divDraggble = ref('')
         const widthO = ref(props.width) // 默认宽度
         const ifShowDivs = ref(true)
+        const isMove=ref(false);
         const el = ref<HTMLElement | null>(null)
         // `style` will be a helper computed for `left: ?px; top: ?px;`
-        const { x, y, style } = useDraggable(el)
+        const { x, y, style } = useDraggable(el,{
+            onStart(position, event){
+                isMove.value=true;
+            },
+            onEnd(position, event){
+                isMove.value=false;
+            }
+        })
         watch([x], (newX: any, oldx) => {
             let neex = newX - 403
                 let ass = newX - 403
@@ -55,13 +63,14 @@ const SidebarCustom = defineComponent({
                 ifShowDivs.value = true
                 num.value = 1
                 widthO.value = props.width
+                rightPonsition.value = widthO.value
             } else {
                 setTimeout(() => {
                     widthO.value = 12
+                    rightPonsition.value = widthO.value
                 }, 400);
             }
             onMouns.clickDon = false
-            rightPonsition.value = widthO.value
         }
         const onMouns = reactive({
             clickDon: false
@@ -79,7 +88,7 @@ const SidebarCustom = defineComponent({
             }
             if (props.changeSize) {
                 //   可拖动线条
-                divDraggble = <div ref={el} class={['p-dragAnddrop', onMouns.clickDon ? 'backgroundClick' : null]} style={['left:' + (Number(rightPonsition.value) + 18) + 'px',]}></div>
+                divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px',]}></div>
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
             }

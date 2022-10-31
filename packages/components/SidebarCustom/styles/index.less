@@ -11,12 +11,19 @@
         height: 100%;
         z-index: 100;
         top: 0;
-        cursor: e-resize;
-
+        cursor: col-resize;
+        &::after{
+            content:"";
+            display: block;
+            width: 10px;
+            margin-left:4px;
+            height: 100%;
+        }
     }
 
-    .p-dragAnddrop:hover {
+    .p-dragAnddrop:hover,.p-dragAndMove {
         background: var(--blue-500);
+        
     }
 
     .p-dragAnddrop-div {
