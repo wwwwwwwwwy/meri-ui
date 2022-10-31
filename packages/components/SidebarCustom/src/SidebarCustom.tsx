@@ -86,7 +86,7 @@ const SidebarCustom = defineComponent({
             if (!ifButtonShow.value) {
                 ifShowDivs.value = false
             }
-            if (props.changeSize) {
+            if (props.changeSize&&ifButtonShow.value) {
                 //   可拖动线条
                 divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px',]}></div>
             } else {
