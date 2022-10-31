@@ -12,7 +12,7 @@ import Lefta from "./icon/lefta"
 import Righta from "./icon/righta"
 import 'meri-icon/lib/style.css'
 import _ from 'lodash';
-import { useDraggable } from '@vueuse/core'
+import { useDraggable,useElementHover } from '@vueuse/core'
 const typeObj = {
     lefta: <Lefta />,
     right: <Righta />
@@ -31,7 +31,9 @@ const SidebarCustom = defineComponent({
         const widthO = ref(props.width) // 默认宽度
         const ifShowDivs = ref(true)
         const isMove=ref(false);
+        const leftBtnShow=ref(false)
         const el = ref<HTMLElement | null>(null)
+        const el2:any = ref<EventTarget>()
         // `style` will be a helper computed for `left: ?px; top: ?px;`
         const { x, y, style } = useDraggable(el,{
             onStart(position, event){
@@ -41,6 +43,7 @@ const SidebarCustom = defineComponent({
                 isMove.value=false;
             }
         })
+        const isHovered=useElementHover(el2)
         watch([x], (newX: any, oldx) => {
             let neex = newX - 403
                 let ass = newX - 403
@@ -88,14 +91,28 @@ const SidebarCustom = defineComponent({
             }
             if (props.changeSize) {
                 if(ifButtonShow.value){
-
                     //   可拖动线条
-                    divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px',]}></div>
+                    divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px']}></div>
+                }else{
+                    divDraggble=<div key="hide" ref={el2} class={["p-dragAnddropHide"]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px']}></div>
                 }
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
             }
-            const iconRight = !ifButtonShow.value ? (<div class={'p-SidebarCustomProps-icon'}> <span class={'icon-img-right'} onClick={(onClickHideRight)}  > <Righta /></span></div>) : <div class={'p-SidebarCustomProps-icon'}> <span><span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} > <Lefta /></span></span></div>
+
+            const iconRight = !ifButtonShow.value ? (
+                <div class={'p-SidebarCustomProps-icon'}> 
+                    <span class={['icon-img-right',{showIcon:isHovered.value}]} onClick={(onClickHideRight)}  > 
+                        <Righta />
+                    </span>
+                </div>
+            ) : <div class={'p-SidebarCustomProps-icon'}> 
+                    <span>
+                        <span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} >
+                            <Lefta />
+                        </span>
+                    </span>
+                </div>
             //   切换 左右icon
             const ifShowDiv = <div class={[ifButtonShow.value ? 'p-SidebarCustomProps' : 'p-SidebarCustomPropsHide']} style={'width:' + widthO.value + 'px'}><div class={['p-content']}>{slots.default && slots.default()} </div> {iconRight}</div>
             return (
