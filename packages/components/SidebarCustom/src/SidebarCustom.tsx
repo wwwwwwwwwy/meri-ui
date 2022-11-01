@@ -49,7 +49,7 @@ const SidebarCustom = defineComponent({
         const hover1=useElementHover(el1)
         const hover2=useElementHover(el2)
         const isHovered=computed(()=>{
-            if(isResident.value){
+            if(isResident.value||isMove.value){
                 return true
             }
             return ifButtonShow.value?hover1.value:hover2.value
