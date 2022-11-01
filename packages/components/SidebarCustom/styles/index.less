@@ -4,19 +4,30 @@
     height: 100vh;
     position: relative;
 
-    .p-dragAnddrop {
+    .p-dragAnddrop,.p-dragAnddropHide{
         position: absolute;
         left: 0px;
         width: 4px;
         height: 100%;
         z-index: 100;
         top: 0;
-        cursor: e-resize;
-
+        cursor: col-resize;
+        &::after{
+            content:"";
+            display: block;
+            width: 10px;
+            margin-left:4px;
+            height: 100%;
+        }
     }
 
-    .p-dragAnddrop:hover {
+    .p-dragAnddropHide{
+        cursor: auto;
+    }
+
+    .p-dragAnddrop:hover,.p-dragAndMove {
         background: var(--blue-500);
+        
     }
 
     .p-dragAnddrop-div {
@@ -100,7 +111,11 @@
         z-index: 1000;
         cursor: pointer;
         top: 0px;
-        animation: rightShow 0.5s;
+        animation: leftHide 0.5s reverse;
+        opacity: 0;
+        &:hover,&.showIcon{
+            opacity: 1;
+        }
     }
 
     .icon-img-left {
@@ -112,6 +127,11 @@
         cursor: pointer;
         top: 0px;
         animation: leftHide 0.5s;
+        opacity: 0;
+        &:hover,&.showIcon{
+            opacity: 1;
+        }
+
     }
 
     @keyframes leftHide {
@@ -124,10 +144,9 @@
         }
     }
 
-    @keyframes rightShow {
-
+    @keyframes resident {
         from {
-            left: 98%;
+            left: 96%;
         }
 
         to {
