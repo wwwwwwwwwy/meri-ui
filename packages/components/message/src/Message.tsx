@@ -97,7 +97,7 @@ const Message = defineComponent({
                                                     <span class="closeIcon">
                                                         {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''}
                                                         <span class='button_container'>
-                                                            {item.showClose ? <IconMeriComponentClose size={12} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}
+                                                            {item.showClose ? <IconMeriComponentClose size={16} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}
                                                         </span>
                                                     </span>
                                                 </div>
@@ -147,7 +147,7 @@ const Message = defineComponent({
                                                 }
                                                 {
                                                     item.showClose ? <span class="button_container">
-                                                            <IconMeriComponentClose size={12} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} />
+                                                            <IconMeriComponentClose size={16} color='#FFFFFF' onClick={closeMessage.bind(this, index, item.id)} />
                                                     </span> : ''
                                                 }
                                             </div>
