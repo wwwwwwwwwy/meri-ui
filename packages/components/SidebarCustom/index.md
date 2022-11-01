@@ -15,7 +15,7 @@ sidebarDepth: 2
 ### 展开收起按钮hover显示
 
 可拖动状态 宽度设置  展示left框 默认显示 hover样式
-<demo src="./test/index.vue"  langue="vue" desc="可拖动状态 宽度设置  展示left框 默认隐藏 hover触发"  ></demo>
+<demo src="./test/index.vue"  langue="vue" desc="可拖动状态 宽度设置  展示left框 默认显示 hover触发"  ></demo>
 
 # API
 
