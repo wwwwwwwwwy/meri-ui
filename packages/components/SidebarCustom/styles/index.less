@@ -111,14 +111,10 @@
         z-index: 1000;
         cursor: pointer;
         top: 0px;
-        animation: rightShow 0.5s;
+        animation: leftHide 0.5s reverse;
         opacity: 0;
         &:hover,&.showIcon{
             opacity: 1;
-        }
-        &.resideng{
-            opacity: 1;
-            animation:resident 0.5s;
         }
     }
 
@@ -131,37 +127,26 @@
         cursor: pointer;
         top: 0px;
         animation: leftHide 0.5s;
+        opacity: 0;
+        &:hover,&.showIcon{
+            opacity: 1;
+        }
+
     }
 
     @keyframes leftHide {
         0% {
             left: 2px;
-            opacity: 0;
         }
 
         100% {
-            left: 96%;
-            opacity: 1;
-        }
-    }
-
-    @keyframes rightShow {
-
-        from {
             left: 98%;
-            opacity: 1;
-        }
-
-        to {
-            left: 2px;
-            opacity: 0;
         }
     }
 
     @keyframes resident {
-
         from {
-            left: 98%;
+            left: 96%;
         }
 
         to {

@@ -32,13 +32,13 @@ const SidebarCustom = defineComponent({
         const ifShowDivs = ref(true)
         const isResident=ref(props.resident)
         const isMove=ref(false);
-        const el = ref<HTMLElement | null>(null)
+        const el1:any = ref<HTMLElement | EventTarget>()
         const el2:any = ref<EventTarget>()
         // `style` will be a helper computed for `left: ?px; top: ?px;`
         if(!ifButtonShow.value){
             widthO.value=12;
         }
-        const { x, y, style } = useDraggable(el,{
+        const { x, y, style } = useDraggable(el1,{
             onStart(position, event){
                 isMove.value=true;
             },
@@ -46,7 +46,14 @@ const SidebarCustom = defineComponent({
                 isMove.value=false;
             }
         })
-        const isHovered=useElementHover(el2)
+        const hover1=useElementHover(el1)
+        const hover2=useElementHover(el2)
+        const isHovered=computed(()=>{
+            if(isResident.value){
+                return true
+            }
+            return ifButtonShow.value?hover1.value:hover2.value
+        })
         watch([x], (newX: any, oldx) => {
             let neex = newX - 403
                 let ass = newX - 403
@@ -95,7 +102,7 @@ const SidebarCustom = defineComponent({
             if (props.changeSize) {
                 if(ifButtonShow.value){
                     //   可拖动线条
-                    divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(widthO.value) + 12) + 'px']}></div>
+                    divDraggble = <div ref={el1} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(widthO.value) + 12) + 'px']}></div>
                 }else{
                     divDraggble=<div key="hide" ref={el2} class={["p-dragAnddropHide"]} style={['left:' + (Number(widthO.value) + 12) + 'px']}></div>
                 }
@@ -104,16 +111,14 @@ const SidebarCustom = defineComponent({
             }
 
             const iconRight = !ifButtonShow.value ? (
-                <div class={'p-SidebarCustomProps-icon'}> 
-                    <span class={['icon-img-right',{showIcon:isHovered.value,resideng:isResident.value}]} onClick={(onClickHideRight)}  > 
+                <div class={'p-SidebarCustomProps-icon'} key="right">
+                    <span class={['icon-img-right',{showIcon:isHovered.value}]} onClick={(onClickHideRight)}  > 
                         <Righta />
                     </span>
                 </div>
-            ) : <div class={'p-SidebarCustomProps-icon'}> 
-                    <span>
-                        <span class={'icon-img-left'} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} >
-                            <Lefta />
-                        </span>
+            ) : <div class={'p-SidebarCustomProps-icon'} key="left"> 
+                    <span class={['icon-img-left',{showIcon:isHovered.value}]} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} >
+                        <Lefta />
                     </span>
                 </div>
             //   切换 左右icon
