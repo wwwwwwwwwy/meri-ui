@@ -117,7 +117,7 @@ const SidebarCustom = defineComponent({
                     </span>
                 </div>
             ) : <div class={'p-SidebarCustomProps-icon'} key="left"> 
-                    <span class={['icon-img-left',{showIcon:isHovered.value}]} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 16) + 'px'} >
+                    <span class={['icon-img-left',{showIcon:isHovered.value}]} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 25) + 'px'} >
                         <Lefta />
                     </span>
                 </div>
