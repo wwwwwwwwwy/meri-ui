@@ -17,7 +17,7 @@
   </m-banner>
    <m-banner  width='550' type="warn" message='这是常见的不换行插槽这是常见的不换行插不换行插槽' style="margin-bottom:10px">
     <template #line>
-      <m-button type="text" size="small" style="margin:0 10px 0 50px;">不换行按钮</m-button>
+      <m-button type="text" size="small" style="margin:-6px 10px -6px 50px;">不换行按钮</m-button>
     </template>
   </m-banner>
    <!-- <m-banner type="info" message='这是常见默认的横幅' style="margin-bottom:10px"  closable='true'>这是常见默认的横幅</m-banner>
