@@ -30,11 +30,14 @@ const SidebarCustom = defineComponent({
         const divDraggble = ref('')
         const widthO = ref(props.width) // 默认宽度
         const ifShowDivs = ref(true)
+        const isResident=ref(props.resident)
         const isMove=ref(false);
-        const leftBtnShow=ref(false)
         const el = ref<HTMLElement | null>(null)
         const el2:any = ref<EventTarget>()
         // `style` will be a helper computed for `left: ?px; top: ?px;`
+        if(!ifButtonShow.value){
+            widthO.value=12;
+        }
         const { x, y, style } = useDraggable(el,{
             onStart(position, event){
                 isMove.value=true;
@@ -92,9 +95,9 @@ const SidebarCustom = defineComponent({
             if (props.changeSize) {
                 if(ifButtonShow.value){
                     //   可拖动线条
-                    divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px']}></div>
+                    divDraggble = <div ref={el} class={['p-dragAnddrop',{backgroundClick:onMouns.clickDon,"p-dragAndMove":isMove.value}]} style={['left:' + (Number(widthO.value) + 12) + 'px']}></div>
                 }else{
-                    divDraggble=<div key="hide" ref={el2} class={["p-dragAnddropHide"]} style={['left:' + (Number(rightPonsition.value) + 12) + 'px']}></div>
+                    divDraggble=<div key="hide" ref={el2} class={["p-dragAnddropHide"]} style={['left:' + (Number(widthO.value) + 12) + 'px']}></div>
                 }
             } else {
                 divDraggble = <div style={['width:12px', 'height:100%', 'background:#F1F4F6;']}></div>
@@ -102,7 +105,7 @@ const SidebarCustom = defineComponent({
 
             const iconRight = !ifButtonShow.value ? (
                 <div class={'p-SidebarCustomProps-icon'}> 
-                    <span class={['icon-img-right',{showIcon:isHovered.value}]} onClick={(onClickHideRight)}  > 
+                    <span class={['icon-img-right',{showIcon:isHovered.value,resideng:isResident.value}]} onClick={(onClickHideRight)}  > 
                         <Righta />
                     </span>
                 </div>

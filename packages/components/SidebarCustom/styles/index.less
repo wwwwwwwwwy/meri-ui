@@ -116,6 +116,10 @@
         &:hover,&.showIcon{
             opacity: 1;
         }
+        &.resideng{
+            opacity: 1;
+            animation:resident 0.5s;
+        }
     }
 
     .icon-img-left {
@@ -151,6 +155,17 @@
         to {
             left: 2px;
             opacity: 0;
+        }
+    }
+
+    @keyframes resident {
+
+        from {
+            left: 98%;
+        }
+
+        to {
+            left: 2px;
         }
     }
 

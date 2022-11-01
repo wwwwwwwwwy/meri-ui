@@ -11,6 +11,10 @@ export const SidebarCustomProps = {
         type: Boolean as PropType<boolean>,
         default: true
     },
+    resident:{
+        type: Boolean as PropType<boolean>,
+        default: true
+    },
     // 开启改变大小
     changeSize: {
         type: Boolean as PropType<boolean>,
