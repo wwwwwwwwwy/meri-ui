@@ -1,5 +1,17 @@
 // @ts-nocheck
-import { computed, defineComponent, nextTick, onMounted, reactive, ref, toRefs, watch, h, watchEffect, Teleport } from 'vue'
+import {
+	computed,
+	defineComponent,
+	nextTick,
+	onMounted,
+	reactive,
+	ref,
+	toRefs,
+	watch,
+	h,
+	watchEffect,
+	Teleport
+} from 'vue'
 import scorllbarProps, { ScrollInfoType } from './scrollbar-type'
 import ElementResizeDetectorMaker from 'element-resize-detector'
 let canEmited: number | boolean = 1
@@ -269,8 +281,6 @@ export default defineComponent({
 		 * 重置真实滚动条位置
 		 * */
 		function callback() {
-			console.log(123);
-			
 			nextTick(() => {
 				const dom = refs.value[`m-scorllbar-body-${props.id}`]
 				const content = refs.value[`m-scorllbar-content-${props.id}`]
@@ -456,11 +466,18 @@ export default defineComponent({
 			const s_y = y === 'end' ? dom.scrollHeight - dom.clientHeight : y && data.scaleH > 0 ? y : 0
 			const s_x = x === 'end' ? dom.scrollWidth - dom.clientWidth : x && data.scaleW > 0 ? x : 0
 			data.needSmooth = !!smooth
-
 			nextTick(() => {
+				if (!realShowH.value) {
+					dom.scrollTop = s_y
+					data.scrollTop = dom.scrollTop
+				}
 				if (realShowH.value && (y || y === 0)) {
 					dom.scrollTop = s_y
 					data.scrollTop = dom.scrollTop
+				}
+				if (!realShowW.value) {
+					dom.scrollLeft = s_x
+					data.scrollLeft = dom.scrollLeft
 				}
 				if (realShowW.value && (x || x === 0)) {
 					dom.scrollLeft = s_x
@@ -590,9 +607,13 @@ export default defineComponent({
 			() => data.contentHeight,
 			(newV: number, oldV: number) => {
 				const difference = oldV - newV
+
 				if (difference > 0) {
-					if (difference > data.scrollTop) {
-						scrollTo(null, 0, false)
+					if (difference >= data.scrollTop) {
+						// data.scrollTop = 0;
+						nextTick(() => {
+							scrollTo(null, 0, false)
+						})
 					} else {
 						scrollTo(null, data.scrollTop - difference, false)
 					}

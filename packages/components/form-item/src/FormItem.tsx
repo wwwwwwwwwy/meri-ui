@@ -117,8 +117,6 @@ export default defineComponent({
 						onValidationSuccessHandle()
 					})
 					.catch(error => {
-						console.log(123);
-						
 						const { errors } = error
 						const errorMsg = errors ? errors[0].message : ''
 						onValidationFailedHandle(errorMsg)
