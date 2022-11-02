@@ -55,8 +55,8 @@ const SidebarCustom = defineComponent({
             return ifButtonShow.value?hover1.value:hover2.value
         })
         watch([x], (newX: any, oldx) => {
-            let neex = newX - 403
-                let ass = newX - 403
+            let neex = newX - 397
+                let ass = newX - 397
                 if (ass < 680 && neex > 0) {
                     rightPonsition.value = neex
                     if (ass < 240) {
