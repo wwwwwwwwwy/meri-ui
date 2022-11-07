@@ -2,7 +2,7 @@
     <m-button type="primary" @click="drawerStatus=true">显示宽度为1100px</m-button>
     <m-button type="primary" @click="drawerStatus1=true">显示宽度为340px</m-button>
     <m-button type="primary" @click="drawerStatus2=true">显示宽度为180px</m-button>
-    <m-drawer v-model="drawerStatus" :shadowClick="true" :width="'1100px'" :shadow="false" :footFixed="true"
+    <m-drawer :show="drawerStatus" :shadowClick="true" :width="'1100px'" :shadow="false" :footFixed="true"
         :title="`标题一`">
         <template #content>
             <div style="font-size: 20px; margin:16px 0">
@@ -13,7 +13,7 @@
             <m-button type="primary" size="medium">自定义按钮</m-button>
         </template>
     </m-drawer>
-    <m-drawer v-model="drawerStatus1" :shadowClick="true" :width="'340px'" :shadow="false" :footFixed="true"
+    <m-drawer :show="drawerStatus1" :shadowClick="true" :width="'340px'" :shadow="false" :footFixed="true"
         :title="`标题二`">
         <template #content>
             <div style="font-size: 20px; margin:16px 0">
@@ -24,7 +24,7 @@
             <m-button type="primary" size="medium">自定义按钮</m-button>
         </template>
     </m-drawer>
-    <m-drawer v-model="drawerStatus2" :shadowClick="true" :width="'180px'" :shadow="false" :footFixed="true"
+    <m-drawer :show="drawerStatus2" :shadowClick="true" :width="'180px'" :shadow="false" :footFixed="true"
         :title="`标题三`">
         <template #content>
             <div style="font-size: 20px; margin:16px 0">

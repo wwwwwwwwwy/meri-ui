@@ -7,6 +7,14 @@ componentIndex: 2
 
 
 ## 组件示例
+
+
+### 主要功能
+
+<demo src="./test/drawer.vue" langue="vue"  title="类型演示" desc="可关闭">
+</demo>
+
+
 ### 组成
 
 <demo src="./test/constitute.vue" langue="vue"  title="类型演示" desc="所有弹窗（居中弹窗和右侧侧拉窗）都是由标题区、内容区、操作区组成的。标题区固定吸顶，为常驻区；操作区固定吸底，不是常驻区，可以根据业务选择是否存在。">

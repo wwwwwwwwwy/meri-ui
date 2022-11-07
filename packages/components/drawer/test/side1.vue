@@ -2,7 +2,7 @@
     <m-button type="primary" @click="click('显示内容一')">显示内容一</m-button>
     <m-button type="primary" @click="click('显示内容二')">显示内容二</m-button>
     <m-button type="primary" @click="click('显示内容三')">显示内容三</m-button>
-    <m-drawer v-model="drawerStatus" :shadowClick="false" :shadow="false" :footFixed="true" :title="`标题${message}`">
+    <m-drawer :show="drawerStatus" :shadowClick="false" :shadow="false" :footFixed="true" :title="`标题${message}`">
         <template #content>
             <div style="font-size: 20px;width: 500px; margin:16px 0">
                 {{message}}

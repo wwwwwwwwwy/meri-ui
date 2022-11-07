@@ -1,6 +1,6 @@
 <template>
     <m-button type="primary" @click="openDrawer">显示弹窗</m-button>
-    <m-drawer v-model="drawerStatus" shadowClick={true} shadow={true} footNotFixed={true}>
+    <m-drawer :show="drawerStatus" shadowClick={true} shadow={true} footNotFixed={true}>
         <template #title>
             自定义标题
             <!-- <m-button type="default" size="small">默认按钮</m-button> -->
