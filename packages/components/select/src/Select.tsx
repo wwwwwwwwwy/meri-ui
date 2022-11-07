@@ -43,13 +43,20 @@ const Select = defineComponent({
 	setup(props, { slots, attrs, emit }) {
 		const formItemContext = inject(formItemContextKey);
 
-		const target = templateRef<HTMLElement>('target', null)
+		const ref_target = ref(null)
 
-		const refTrigger = templateRef<HTMLElement>('trigger', null)
+		const ref_trigger = ref(null)
 
-		const refPopup = templateRef<HTMLElement>('popup', null)
+		const ref_popup = ref(null)
 
-		const refPopupContent = templateRef<HTMLElement>('content', null)
+		const ref_popup_content = ref(null)
+
+		window.getRef = () => {
+			console.log(ref_target.value)
+			console.log(ref_trigger.value)
+			console.log(ref_popup.value)
+			console.log(ref_popup_content.value)
+		}
 
 		// 私有的展开收起状态
 		const selfOpen = ref(false)
@@ -58,7 +65,7 @@ const Select = defineComponent({
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
 				selfOpenDelay.value = selfOpen.value
-				// refTrigger.value.focus()
+				// ref_trigger.value.focus()
 				emit('focus')
 				setTimeout(() => {
 					scrollToChecked()
@@ -67,7 +74,7 @@ const Select = defineComponent({
 				setTimeout(() => {
 					selfOpenDelay.value = selfOpen.value
 				}, 200)
-				refTrigger.value.blur()
+				ref_trigger.value.blur()
 				emit('blur')
 			}
 		})
@@ -234,12 +241,12 @@ const Select = defineComponent({
 				event.preventDefault()
 				return
 			}
-			// refTrigger.value.focus()
+			// ref_trigger.value.focus()
 			selfOpen.value = !selfOpen.value
 		}
 
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
-			// refTrigger.value.focus()
+			// ref_trigger.value.focus()
 			// debugger
 			event.stopPropagation()
 			if (el.disabled) {
@@ -251,7 +258,7 @@ const Select = defineComponent({
 				cacheSelectItems.value = [el]
 				updateModelValue()
 				blur()
-				formItemContext && formItemContext?.validate('change').catch(()=>{})
+				formItemContext && formItemContext?.validate('change').catch(() => { })
 				emit('change', getSelectIds.value)
 				return
 			}
@@ -265,7 +272,7 @@ const Select = defineComponent({
 			if (!props.hasConfirm) {
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
-				formItemContext && formItemContext?.validate('change').catch(()=>{})
+				formItemContext && formItemContext?.validate('change').catch(() => { })
 				emit('change', getSelectIds.value)
 			}
 		}
@@ -273,14 +280,14 @@ const Select = defineComponent({
 		const handleClear = (event: MouseEvent) => {
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
-			formItemContext && formItemContext?.validate('change').catch(()=>{})
+			formItemContext && formItemContext?.validate('change').catch(() => { })
 			emit('clear')
 		}
 
 		const handleTagClose = (item: ItemType) => {
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
-			formItemContext && formItemContext?.validate('change').catch(()=>{})
+			formItemContext && formItemContext?.validate('change').catch(() => { })
 			emit('remove', item)
 		}
 
@@ -290,18 +297,14 @@ const Select = defineComponent({
 		}
 
 		onClickOutside(
-			target,
+			ref_target,
 			event => {
 				handleCancel()
 			},
-			{ ignore: [refPopup] }
+			{ ignore: [ref_popup] }
 		)
 
-		const { windowStyle } = usePopupStyle(target, {
-			topOffset: 8,
-			align: props.placement,
-			level: 'Left'
-		})
+
 
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
@@ -315,24 +318,24 @@ const Select = defineComponent({
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
 				if (typeof window == 'undefined') {
-					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
+					ref_popup_content.value && (ref_popup_content.value.scrollTop = 0)
 					return
 				}
-				if (!refPopup.value) {
+				if (!ref_popup.value) {
 					return
 				}
 				if (props.virtual) {
 					scrollTo(index as number)
 					return
 				}
-				const el = refPopup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
+				const el = ref_popup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = (el?.offsetTop || 0) - 60
-				refPopupContent.value.scrollTop = top
+				ref_popup_content.value.scrollTop = top
 			})
 		}
 
 		const scrollToPos = (top: number) => {
-			refPopupContent.value && (refPopupContent.value.scrollTop = top)
+			ref_popup_content.value && (ref_popup_content.value.scrollTop = top)
 		}
 
 		// 依赖注入
@@ -383,12 +386,12 @@ const Select = defineComponent({
 
 			// 输入框
 			const input = slots.trigger ? (
-				<section ref="trigger" onClick={handleClickTrigger}>
+				<section ref={ref_trigger} onClick={handleClickTrigger}>
 					{slots.trigger?.({ list: cacheSelectItems.value })}
 				</section>
 			) : (
 				<SelectHeader
-					ref="trigger"
+					ref={ref_trigger}
 					v-model={cacheSelectItems.value}
 					v-slots={selectHeaderSlots}
 					{...selectHeaderProps}
@@ -446,11 +449,11 @@ const Select = defineComponent({
 
 			// 滚动条区域
 			const popup = (
-				<div ref="popup" class="m-select-menu" size={props.size} virtual={props.virtual}>
+				<div ref={ref_popup} class="m-select-menu" size={props.size} virtual={props.virtual}>
 					{slots.panelHeader?.()}
 					{slots.default ? (
 						<section
-							ref="content"
+							ref={ref_popup_content}
 							class="m-select-menu-content"
 							style={getScrollSizeProp.value}
 							isEmpty={getIsEmpty.value}
@@ -464,9 +467,18 @@ const Select = defineComponent({
 					{slots.panelFooter?.() || footer}
 				</div>
 			)
-			// window
-			const window = (
-				<Teleport to="body">
+
+			const createWindow = () => {
+
+	
+
+				const { windowStyle } = usePopupStyle(ref_target, {
+					topOffset: 8,
+					align: props.placement,
+					level: 'Left'
+				})
+
+				return <Teleport to="body">
 					<Transition name="m-select-zoom">
 						<div
 							v-show={selfOpen.value}
@@ -482,13 +494,13 @@ const Select = defineComponent({
 						</div>
 					</Transition>
 				</Teleport>
-			)
+			}
 
 			// 弹窗的内容
 			return (
-				<div ref="target" class="m-select-wrap">
+				<div ref={ref_target} class="m-select-wrap">
 					{input}
-					{window}
+					{selfOpen.value ? createWindow() : null}
 				</div>
 			)
 		}
