@@ -9,7 +9,6 @@ import {
 	watch,
 	Transition,
 	nextTick,
-	withModifiers,
 	provide,
 	reactive,
 	inject
@@ -29,6 +28,7 @@ import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
 import { formItemContextKey } from '../../form-item/src/form-item-types';
 import 'meri-icon/lib/style.css'
+import { toggle } from '../../utils/_array'
 
 const Select = defineComponent({
 	components: {
@@ -41,33 +41,28 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
+
 		const formItemContext = inject(formItemContextKey);
-
+		// 组件本身DOM
 		const ref_target = ref(null)
-
+		// 头部触发的区域
 		const ref_trigger = ref(null)
-
+		// 弹窗区域DOM
 		const ref_popup = ref(null)
-
+		// 弹窗列表DOM
 		const ref_popup_content = ref(null)
 
-		window.getRef = () => {
-			console.log(ref_target.value)
-			console.log(ref_trigger.value)
-			console.log(ref_popup.value)
-			console.log(ref_popup_content.value)
-		}
-
-		// 私有的展开收起状态
+		// 私有的展开收起状态（需要等图标旋转完后再隐藏）
 		const selfOpen = ref(false)
 		const selfOpenDelay = ref(false)
 
+		// 通过监听变化实现延时关闭
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
 				selfOpenDelay.value = selfOpen.value
-				// ref_trigger.value.focus()
 				emit('focus')
 				setTimeout(() => {
+					// 滚动到已经选中的对象
 					scrollToChecked()
 				}, 0)
 			} else {
@@ -79,10 +74,12 @@ const Select = defineComponent({
 			}
 		})
 
+		// 获取焦点展开弹窗
 		const focus = () => {
 			selfOpen.value = true
 		}
 
+		// 失去焦点关闭弹窗
 		const blur = () => {
 			selfOpen.value = false
 		}
@@ -90,22 +87,22 @@ const Select = defineComponent({
 		// 堆栈的选项列表
 		const cachedOptions: Ref<ItemType[]> = ref([])
 
+		// 切换选中的值
+		const ToggleCacheOptions = (el: ItemType) => {
+			const { id } = el;
+			toggle(cachedOptions, { id });
+		}
+
+		// 写入值
 		const setCacheOptions = (el: ItemType) => {
-			const { id, name } = el
-			const isHas = cachedOptions.value.map(e => e.id).includes(id)
-			if (!isHas) {
-				cachedOptions.value.push(el)
-			}
+			ToggleCacheOptions(el);
 		}
-
+		// 移除值
 		const removeCacheOptions = (el: ItemType) => {
-			const { id, name } = el
-			const index = cachedOptions.value.findIndex(el => el.id === id)
-			if (index !== -1) {
-				cachedOptions.value.splice(index, 1)
-			}
+			ToggleCacheOptions(el);
 		}
 
+		// 计算已经选中的对象
 		const optionsArray = computed(() => {
 			return props.options ? props.options : cachedOptions.value
 		})
@@ -113,11 +110,13 @@ const Select = defineComponent({
 		// 搜索逻辑
 		const searchVal = ref<string>('')
 
+		// 搜索事件回调
 		const onSearchChange = (val: string) => {
 			searchVal.value = val
 			emit('search', searchVal.value)
 		}
 
+		// 试试计算的被搜索的选项
 		const getSearchOptions = computed((): ItemType[] => {
 			const keyword = searchVal.value.trim()
 			if (keyword === '') {
@@ -312,8 +311,7 @@ const Select = defineComponent({
 			overscan: 10
 		})
 
-		// const refVirtual = templateRef<HTMLElement>(containerProps.ref.value, null)
-
+		// 滚动到已选中的标签
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
@@ -330,7 +328,6 @@ const Select = defineComponent({
 				}
 				const el = ref_popup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = (el?.offsetTop || 0) - 60
-				ref_popup_content.value.scrollTop = top
 			})
 		}
 
@@ -469,8 +466,6 @@ const Select = defineComponent({
 			)
 
 			const createWindow = () => {
-
-	
 
 				const { windowStyle } = usePopupStyle(ref_target, {
 					topOffset: 8,
