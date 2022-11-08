@@ -34,7 +34,7 @@
     "serve": "./node_modules/.bin/vitepress serve",
     "dev": "pnpm -C play dev",
     "build": "gulp -f build/index.ts",
-    "push": "cd ./dist && npm publish",
+    "push": "cd ./dist && npm publish && cnpm sync meri-plus",
     "make": "gulp -f build/make.ts"
   },
   "browserslist": [

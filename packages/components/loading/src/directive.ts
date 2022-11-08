@@ -30,7 +30,7 @@ export interface ElementLoading extends HTMLElement {
  */
 function createInstance(el: ElementLoading, binding: DirectiveBinding<LoadingBinding>) {
     const vm = binding.instance;
-
+    // @ts-ignore
     const getBindingProp = <K extends keyof DirectiveLoadingOptions>(key: K): DirectiveLoadingOptions[K] => isObject(binding.value) ? binding.value[key] : undefined;
 
     const resolveExpression = (key: any) => {
