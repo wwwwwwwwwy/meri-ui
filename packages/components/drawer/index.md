@@ -61,6 +61,7 @@ componentIndex: 2
 | shadow      | boolean | --         | false  | 是否显示蒙层                                                             |
 | shadowClick | boolean | --         | false  | 点击蒙层是否关闭弹窗，若设置没有蒙层时，点击区域外的内容也会导致弹窗关闭 |
 | footFixed   | boolean | --         | true   | 底部是否固定                                                             |
+| maskHeight  | string  | --         | 100%   | 蒙层高度（是否需要留出顶部栏） shadow为true时生效         |
 
 ### Events
 
