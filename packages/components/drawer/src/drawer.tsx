@@ -41,7 +41,7 @@ const DrawerProps = {
         type: Boolean as PropType<boolean>,
         default: false
     },
-    maskHeight: {
+    height: {
         type: String as PropType<string>
     }
 } as const;
@@ -126,9 +126,9 @@ const Drawer = defineComponent({
                         <TransitionGroup class="m-drawer" name="m-drawer" tag='div'>
                             {/* 遮罩层 */}
                             {
-                                props.shadow ? <div className="m-drawer-mask" onClick={clickShadow} style={{height: props.maskHeight ? props.maskHeight : '100%'}}></div> : null
+                                props.shadow ? <div className="m-drawer-mask" onClick={clickShadow} style={{height: props.height ? props.height : '100%'}}></div> : null
                             }
-                            <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto' }}>
+                            <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto', height: props.height ? props.height : '100%'}}>
                                 {/* 头部 */}
                                 <div className="m-drawer-container-header">
                                     <span className="m-drawer-container-header-title">

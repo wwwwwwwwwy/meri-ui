@@ -19,7 +19,7 @@
 
 
   <m-button type="primary" @click="openDrawer2">底部固定+mask高度</m-button>
-  <m-drawer :show='drawerStatus2' @close="closeDrawer2" shadowClick={true} shadow={true} maskHeight='calc(100vh - 100px)'>
+  <m-drawer :show='drawerStatus2' @close="closeDrawer2" shadowClick={true} shadow={true} height='calc(100vh - 60px)'>
     <template #title>
         标题222
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
