@@ -91,7 +91,8 @@ sidebarDepth: 2
 
 | 名称                    | 参数           | 说明                        |
 | :---------------------- | :------------- | :-------------------------- |
-| change                  | (currentValue) | 绑定值被改变时触发          |
+| input                  | (currentValue) | 绑定值被改变时触发          |
+| change                  | (currentValue) | 仅在输入框失去焦点或用户按下回车时触发         |
 | blur                    | (event: Event) | 在组件 Input 失去焦点时触发 |
 | focus                   | (event: Event) | 在组件 Input 获得焦点时触发 |
 | clear                   | (event: Event) | 在组件 Input 点击清空触发 |

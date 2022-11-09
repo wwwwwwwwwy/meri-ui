@@ -15,6 +15,7 @@ const Input = defineComponent({
     setup(props, { slots, attrs, emit }) {
         const formItemContext = inject(formItemContextKey);
         const input = templateRef<HTMLElement>('input');
+        const textarea = templateRef<HTMLElement>('textarea');
         const showPsd = templateRef<HTMLElement>('showPsd');
         const classNames = ref(new Set([]));
         const classNamesInner = ref(new Set([]));
@@ -33,7 +34,7 @@ const Input = defineComponent({
         if (props.errorText) classNamesInner.value.add("error");
 
         // 绑定对应得事件回调
-        useEventListener(input, 'input', (e: Event) => {
+        useEventListener(input||textarea, 'input', (e: Event) => {
 
             if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
                 input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
@@ -44,12 +45,12 @@ const Input = defineComponent({
             emit("input", e)
         })
         // 获取焦点事件
-        useEventListener(input, 'focus', (e) => {
+        useEventListener(input||textarea, 'focus', (e) => {
             classNamesInner.value.add("focus");
             emit("focus", e)
         })
         // 失去焦点事件
-        useEventListener(input, 'blur', (e) => {
+        useEventListener(input||textarea, 'blur', (e) => {
             if ((e.target as unknown as any).value.length == 0) {
                 show.value = false;
             }
@@ -58,14 +59,14 @@ const Input = defineComponent({
             emit("blur", e)
         })
         // keyup
-        useEventListener(input, 'keyup', (e) => {
+        useEventListener(input||textarea, 'keyup', (e) => {
             emit("keyup", e)
         })
         // active
-        useEventListener(input, 'active', (e) => {
+        useEventListener(input||textarea, 'active', (e) => {
             classNamesInner.value.delete("active");
         })
-        useEventListener(input, 'change', (e) => {
+        useEventListener(input||textarea, 'change', (e) => {
             emit("change", e)
         })
         // 密码输入框
