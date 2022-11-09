@@ -109,10 +109,10 @@ const Message = defineComponent({
                                         :
 
                                         //多行文本
-                                        <li  key={item.id} class={`area-message-item ${item.type} ${item.className ? item.className : ''} ${item.button ? 'buttonContainer' : ''}  `} >
+                                        <li  key={item.id} class={`area-message-item message-item-${item.type} ${item.className ? item.className : ''} ${item.button ? 'buttonContainer' : ''}  `} >
                                             <div class={`${item.showClose ? 'area-message-item-cont seizeSseat' : 'area-message-item-cont'}`}>
                                                 <span>
-                                                    <span class="icon">
+                                                    <span class="area-message-item-icon">
                                                         {
                                                             item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
                                                             // <span class={'success_icon'}><IconMeriActionDone size={12} color='#3FBE72'/></span> : 
