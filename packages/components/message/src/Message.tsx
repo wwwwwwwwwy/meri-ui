@@ -69,7 +69,7 @@ const Message = defineComponent({
                                 return (
                                     (!state.arr[index] || state.arr[index] <= 48) ?
                                         //单行文本
-                                        <li ref={el => { lisRef.value[index] = el }}  key={item.id} class={`message-item ${item.type} ${item.className ? item.className : ''} ${!item.button ? 'oneButton' : ''}`}>
+                                        <li ref={el => { lisRef.value[index] = el }}  key={item.id} class={`message-item message-item-${item.type} ${item.className ? item.className : ''} ${!item.button ? 'oneButton' : ''}`}>
                                             <span>
                                                 {
                                                     item.type == 'success' ? <IconMeriComponentMessageSuccess size={16} /> : ''
@@ -90,11 +90,11 @@ const Message = defineComponent({
                                                         <CurrenIcon size={16} />
                                                         : ''
                                                 }
-                                                <p class='content'>{item.title}</p>
+                                                <p class='message-item-content'>{item.title}</p>
                                             </span>
                                             {
                                                 <div className="whiteMask" style={{backgroundColor: `rgba(255, 255, 255, ${0 + (index * 0.2)})`}}>
-                                                    <span class="closeIcon">
+                                                    <span class="message-item-closeIcon">
                                                         {item.button ? <m-button type="default" size="small" onClick={item.buttonClick}>{item.button}</m-button> : ''}
                                                         <span class='button_container'>
                                                             {item.showClose ? <IconMeriComponentClose size={16} color='#FFFFFF' hoverColor="#FFFFFF" onClick={closeMessage.bind(this, index, item.id)} /> : ''}

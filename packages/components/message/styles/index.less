@@ -58,7 +58,7 @@
             border-radius: 4px;
             // background-color: rgba(255, 255, 255, .5);
         }
-        .closeIcon {
+        .message-item-closeIcon {
             min-height: 40px;
             display: flex;
             text-align: right;
@@ -189,7 +189,7 @@
     
     .message-item,
     .area-message-item {
-        &.success {
+        &.message-item-success {
             background: var(--green-500);
             color: var(--title-white);
 
@@ -205,7 +205,7 @@
             }
         }
 
-        &.error {
+        &.message-item-error {
             background: var(--red-500);
             color: var(--title-white);
 
@@ -221,7 +221,7 @@
             }
         }
 
-        &.info {
+        &.message-item-info {
             background: #2E3742;
             color: var(--title-white);
 
@@ -237,8 +237,8 @@
             }
         }
 
-        &.default,
-        &.customIcon {
+        &.message-item-default,
+        &.message-item-customIcon {
             background: var(--blue-500);
             color: var(--title-white);
 
