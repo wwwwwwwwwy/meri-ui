@@ -14,94 +14,9 @@
     position: relative;
     // overflow: hidden;
 
-    .g-disabled-bg();
-    .g-disabled-border();
 
-    .inner-input {
-        flex: 1;
-        position: relative;
-        display: flex;
-        flex-flow: row nowrap;
-        align-items: center;
-        justify-content: space-around;
-        border-radius: 4px;
-        border: 1px solid var(--gray-400);
 
-        &:hover,
-        &.active,
-        &.focus {
-            border: 1px solid var(--blue-500);
-        }
-        input,
-        textarea {
-            flex: 1;
-            outline: none;
-            box-shadow: none;
-            border: none;
-            width: 0;
-            height: 0;
-            border-radius: 4px;
-            box-sizing: content-box;
 
-            .g-disabled-bg();
-
-            :hover {
-                border: none;
-            }
-
-            .g-disabled-text();
-        }
-        &.error {
-            position: relative;
-            border: 1px solid var(--red-500) !important;
-
-            .total {
-                color: var(--red-500);
-            }
-        }
-
-        // 普通文本框
-        input {
-            line-height: calc(100% - 2px);
-            min-height: 30px;
-            flex: 1;
-            padding: 0 12px;
-            height: 100%;
-        }
-
-        // 前图标定位
-        .prefix-icon,
-        .suffix-icon {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100%;
-            min-width: 30px;
-            min-height: 30px;
-            .icon{
-                text-align: center;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                min-width: 30px;
-                min-height: 30px;
-                &+* {
-                    margin-left: -8px;
-                }
-            }
-
-            .clear {
-                cursor: pointer;
-            }
-        }
-        .prefix-icon-right {
-            margin-right: -8px;
-        }
-
-        .suffix-icon-right {
-            margin-left: -8px;
-        }
-    }
     .prefix-border{
         border-top-left-radius: 0px;
         border-bottom-left-radius: 0px;
@@ -212,17 +127,11 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
     //min-width: 512px;
     //max-width: 600px;
     border-radius: 4px;
-    border: 1px solid var(--gray-400);
+    //border: 1px solid var(--gray-400);
     position: relative;
     display: inline-block;
     font-size:12px;
-    &:hover,
-    &.active,
-    &.focus {
-        border: 1px solid var(--blue-500);
-    }
-    .g-disabled-bg();
-    .g-disabled-border();
+
     textarea {
         border-radius: 4px;
         //min-width: 512px;
@@ -289,3 +198,93 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
     }
 }
 
+.m-input,.m-input-textarea {
+    .g-disabled-bg();
+    .g-disabled-border();
+
+    .inner-input {
+        flex: 1;
+        position: relative;
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+        justify-content: space-around;
+        border-radius: 4px;
+        border: 1px solid var(--gray-400);
+
+        &:hover,
+        &.active,
+        &.focus {
+            border: 1px solid var(--blue-500);
+        }
+        input,
+        textarea {
+            flex: 1;
+            outline: none;
+            box-shadow: none;
+            border: none;
+            width: 0;
+            height: 0;
+            border-radius: 4px;
+            box-sizing: content-box;
+
+            .g-disabled-bg();
+
+            :hover {
+                border: none;
+            }
+
+            .g-disabled-text();
+        }
+        &.error {
+            position: relative;
+            border: 1px solid var(--red-500) !important;
+
+            .total {
+                color: var(--red-500);
+            }
+        }
+
+        // 普通文本框
+        input {
+            line-height: calc(100% - 2px);
+            min-height: 30px;
+            flex: 1;
+            padding: 0 12px;
+            height: 100%;
+        }
+
+        // 前图标定位
+        .prefix-icon,
+        .suffix-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            min-width: 30px;
+            min-height: 30px;
+            .icon{
+                text-align: center;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 30px;
+                min-height: 30px;
+                &+* {
+                    margin-left: -8px;
+                }
+            }
+
+            .clear {
+                cursor: pointer;
+            }
+        }
+        .prefix-icon-right {
+            margin-right: -8px;
+        }
+
+        .suffix-icon-right {
+            margin-left: -8px;
+        }
+    }
+}

@@ -143,8 +143,14 @@ const Input = defineComponent({
                         message = props.maxlength.errorText ? <span class="message">{props.maxlength.errorText}</span> : null;
                         classNamesInner.value.add("error");
                     } else {
-                        classNamesInner.value.delete("error");
-                        message = null
+                        // 报错信息
+                        message = props.errorText ? <span class="message">{props.errorText}</span> : null;
+
+                        if (props.errorText) {
+                            classNamesInner.value.add("error");
+                        } else {
+                            classNamesInner.value.delete("error");
+                        }
                     }
                     showWordLimit =props.showWordLimit? <div  class={totalClass}>{props.modelValue.length}/{props.maxlength.length}</div> :null
                 }
