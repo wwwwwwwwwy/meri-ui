@@ -42,7 +42,7 @@ const Input = defineComponent({
 
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
             formItemContext && formItemContext?.validate('change').catch(()=>{})
-            emit("input", e)
+            emit("input", (e.target as unknown as any).value)
         })
         // 获取焦点事件
         useEventListener(input||textarea, 'focus', (e) => {
@@ -67,7 +67,7 @@ const Input = defineComponent({
             classNamesInner.value.delete("active");
         })
         useEventListener(input||textarea, 'change', (e) => {
-            emit("change", e)
+            emit("change", (e.target as unknown as any).value)
         })
         // 密码输入框
         useEventListener(showPsd, 'click', (e) => {
