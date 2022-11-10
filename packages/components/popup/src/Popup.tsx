@@ -7,10 +7,7 @@
  */
 import { defineComponent, h, ref, computed, Teleport, Component, StyleValue, CSSProperties, getCurrentInstance, onMounted, onBeforeUnmount, HTMLAttributes, Ref } from 'vue';
 import position from "../../utils/position"
-import { EventType } from "./PopupProps";
-import { compose } from '../../utils';
 import popupProps from "./PopupProps";
-import { onClickOutside, useEventListener } from '@vueuse/core'
 import { Rect } from '../../utils/types';
 
 

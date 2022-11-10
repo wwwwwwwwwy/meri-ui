@@ -4,8 +4,7 @@
  * @LastEditors: Devin
  * @LastEditTime: 2022-07-29 00:23:55
  */
-import { defineComponent, h, HTMLAttributes, PropType, ref } from 'vue';
-import { DropdownOption } from './type';
+import { defineComponent, h, HTMLAttributes, PropType } from 'vue';
 
 export default defineComponent({
   props: {

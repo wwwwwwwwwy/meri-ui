@@ -1,17 +1,16 @@
 {
   "name": "meri-plus",
-  "version": "0.0.35",
+  "version": "0.0.40",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
-  "main": "lib/index.js",
-  "module": "es/index.js",
+  "main": "dist/meri.umd.js",
+  "module": "dist/meri.es.js",
+  "types": "dist/index.d.ts",
   "sideEffects": false,
   "files": [
-    "es",
-    "lib",
+    "dist",
     "styles",
-    "static",
     "theme",
     "README.md"
   ],
@@ -35,7 +34,9 @@
     "dev": "pnpm -C play dev",
     "build": "gulp -f build/index.ts",
     "push": "cd ./dist && npm publish && cnpm sync meri-plus",
-    "make": "gulp -f build/make.ts"
+    "copy": "cp -r ./dist /Users/wangying/Documents/redmind/BCD/packages && cd /Users/wangying/Documents/redmind/BCD/packages && mv dist meri-plus",
+    "make": "gulp -f build/make.ts",
+    "genarate": "vite build -c vite.config.ts"
   },
   "browserslist": [
     "last 2 versions",
@@ -53,6 +54,7 @@
     "autoprefixer": "^10.3.7",
     "element-resize-detector": "^1.2.4",
     "fast-glob": "^3.2.7",
+    "gray-matter": "^4.0.3",
     "gulp": "^4.0.2",
     "gulp-autoprefixer": "^8.0.0",
     "gulp-clean-css": "^4.3.0",
@@ -79,10 +81,10 @@
     "axios": "^0.27.2",
     "dayjs": "1.8.21",
     "element-resize-detector": "^1.2.4",
-    "gray-matter": "^4.0.3",
     "less": "^4.1.2",
     "lodash": "^4.17.21",
     "meri-icon": "^1.1.17",
+    "vite-plugin-dts": "^1.7.0",
     "vue3-lottie": "^2.3.0"
   }
 }

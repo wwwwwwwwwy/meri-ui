@@ -5,14 +5,10 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, Transition, onMounted, nextTick,toRefs } from 'vue';
-import { ModalType } from "./ModalProps"
-import { templateRef, useEventListener } from '@vueuse/core';
-import InfoIcon from "./icon/InfoIcon";
+import { defineComponent, h, ref, Transition, onMounted, nextTick } from 'vue';
+import { templateRef } from '@vueuse/core';
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete,IconMeriComponentClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
-import CloseIcon from './icon/CloseIcon';
-import { propsToRef } from '../../utils';
 
 
 const Modal = defineComponent({

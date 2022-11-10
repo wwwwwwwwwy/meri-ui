@@ -1,7 +1,8 @@
 import { spawn } from "child_process";
+import { TaskFunction } from "gulp";
 import { RootSrc } from "./paths";
 // 对任务进行命名
-export const withTaskName = <T>(name: string, fn: T) => Object.assign(fn, { displayName: name });
+export const withTaskName = <T>(name: string, fn: any) => Object.assign(fn, { displayName: name }) as TaskFunction;
 
 // 在node使用子进程来运行脚本
 export const run = async (command: string) => {

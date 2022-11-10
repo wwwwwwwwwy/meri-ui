@@ -1,7 +1,5 @@
 import { defineComponent, h, PropType, provide, ref } from 'vue'
 import { Disabled } from '../../utils/types'
-import { State } from './RadioGroupProps'
-
 const CheckboxProps = {
   // 禁用
   disabled: {
