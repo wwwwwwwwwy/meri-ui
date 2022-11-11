@@ -6,6 +6,10 @@
     height: inherit !important;
 }
 
+.no-sidebar .footer {
+    background-color: #fff !important;
+}
+
 .sidebar>.sidebar-links>.sidebar-link+.sidebar-link {
     padding-top: .5rem !important;
 }
