@@ -1,6 +1,6 @@
 {
   "name": "meri-plus",
-  "version": "0.0.43",
+  "version": "0.1.0",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
@@ -34,7 +34,6 @@
     "dev": "pnpm -C play dev",
     "build": "gulp -f build/index.ts",
     "push": "cd ./dist && npm publish && cnpm sync meri-plus",
-    "copy": "cp -r ./dist /Users/wangying/Documents/redmind/BCD/packages && cd /Users/wangying/Documents/redmind/BCD/packages && mv dist meri-plus",
     "make": "gulp -f build/make.ts",
     "genarate": "vite build -c vite.config.ts"
   },
