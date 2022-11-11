@@ -48,6 +48,10 @@ module.exports = {
             link: 'https://persagy2021.coding.net/p/zig-web/d/meri-ui/git'
           },
           {
+            text: 'meri-design',
+            link: 'https://gapmdev.persagy.com/meri-design/'
+          },
+          {
             text: 'vitepress-demoblock',
             link: 'https://1006008051.github.io/vitepress-demoblock/'
           }
