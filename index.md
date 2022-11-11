@@ -6,7 +6,7 @@ tagline: 基于「梅里雪山」设计风格，为开发者提供极速响应
 actionText: 开始
 actionLink: /guide/introduction
 altActionText: 快速上手
-altActionLink: /guide/why
+altActionLink: /guide/quickstart
 
 features:
   - title: 🔥 超多组件
