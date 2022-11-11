@@ -1,0 +1,7 @@
+.footer>.container {
+    height: inherit !important;
+}
+
+.sidebar>.sidebar-links>.sidebar-link+.sidebar-link {
+    padding-top: .5rem !important;
+}
