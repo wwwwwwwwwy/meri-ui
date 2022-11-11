@@ -2,6 +2,10 @@
     height: inherit !important;
 }
 
+.sidebar-mask .container {
+    height: inherit !important;
+}
+
 .home-features .container {
     height: inherit !important;
 }
