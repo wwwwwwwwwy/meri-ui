@@ -2,9 +2,9 @@ const pkg = require('../package.json');
 const { packagesNav, packagesSidebar } = require('./utils/createPackagesDocs');
 const { guideNav, guideSidebar } = require('./utils/createGuideDocs');
 module.exports = {
-  title: 'Meri UI',
+  title: 'Meri Plus',
   lang: 'zh-CN',
-  description: '下一代前端开发与构建工具',
+  description: 'Vue 3 组件库',
   base: '/meri-plus/',
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: './logo.svg' }]],
   themeConfig: {
@@ -36,28 +36,20 @@ module.exports = {
         text: '相关链接',
         items: [
           {
-            text: 'Twitter',
-            link: 'https://twitter.com/vite_js'
+            text: '博锐尚格',
+            link: 'http://persagy.com/'
           },
           {
-            text: 'Discord Chat',
-            link: 'https://chat.vitejs.dev'
+            text: '禹数科技',
+            link: 'https://www.ysbdtp.top/home'
           },
           {
-            text: 'Awesome Vite',
-            link: 'https://github.com/vitejs/awesome-vite'
+            text: 'Coding',
+            link: 'https://persagy2021.coding.net/p/zig-web/d/meri-ui/git'
           },
           {
-            text: 'Dev.to 社区',
-            link: 'https://dev.to/t/vite'
-          },
-          {
-            text: 'Rollup 插件兼容',
-            link: 'https://vite-rollup-plugins.patak.dev/'
-          },
-          {
-            text: '更新日志',
-            link: 'https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md'
+            text: 'vitepress-demoblock',
+            link: 'https://1006008051.github.io/vitepress-demoblock/'
           }
         ]
       }

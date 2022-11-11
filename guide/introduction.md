@@ -1,40 +1,81 @@
----
-slideIndex: 0
-slideChildrenIndex: 0
-text: 安装
-sidebarDepth: 2
----
+### 介绍
 
+Meri Plus 是一个Vue3 的组件库，提供开箱即用的高质量 Vue 组件。它提炼自企业级中后台产品的交互语言和视觉风格，开发和服务于企业级后台产品。
 
-# 安装
+要了解如何安装，参见[安装](/guide/quickstart)。
 
-## 环境支持
+### 特性
 
-Meri Plus 可以在支持 [ES2018](https://caniuse.com/?feats=mdn-javascript_builtins_regexp_dotall,mdn-javascript_builtins_regexp_lookbehind_assertion,mdn-javascript_builtins_regexp_named_capture_groups,mdn-javascript_builtins_regexp_property_escapes,mdn-javascript_builtins_symbol_asynciterator,mdn-javascript_functions_method_definitions_async_generator_methods,mdn-javascript_grammar_template_literals_template_literal_revision,mdn-javascript_operators_destructuring_rest_in_objects,mdn-javascript_operators_spread_spread_in_destructuring,promise-finally) and [ResizeObserver](https://caniuse.com/resizeobserver).
-的浏览器上运行。 如果您确实需要支持旧版本的浏览器，请自行添加 [Babel](https://babeljs.io/) 和相应的 Polyfill 。
+- 🚀 性能极佳，组件平均体积小于 1KB（min+gzip）
+- 🚀 70+ 个高质量组件，覆盖移动端主流场景
+- 💪 使用 TypeScript 编写，提供完整的类型定义
+- 📖 提供 figma 设计资源
+- 🍭 支持 Vue 2、Vue 3 
+- 🍭 支持主题定制，内置主题变量
+- 🍭 支持按需引入和 Tree Shaking
+### 快速上手
+请阅读[快速上手](/guide/quickstart)章节，通过该章节你可以了解到meri Plus的安装方法和基本使用姿势。
 
-由于 Vue 3 不再支持 Meri Plus 也不再支持 IE 浏览器。
+### 支持环境
 
-| ![IE](https://cdn.jsdelivr.net/npm/@browser-logos/edge/edge_32x32.png) | ![Firefox](https://cdn.jsdelivr.net/npm/@browser-logos/firefox/firefox_32x32.png) | ![Chrome](https://cdn.jsdelivr.net/npm/@browser-logos/chrome/chrome_32x32.png) | ![Safari](https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_32x32.png) |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Edge ≥ 79                                                              | Firefox ≥ 78                                                                      | Chrome ≥ 64                                                                    | Safari ≥ 12                                                                    |
+由于 Vue 3 不再支持 IE11，meri Plus 也不再支持 IE 浏览器。
 
-### 版本
+<table>
+    <thead>
+        <tr>
+            <th>
+                <img
+                    src="https://cdn.jsdelivr.net/npm/@browser-logos/edge/edge_32x32.png"/>
+            </th>
+            <th>
+                <img
+                    src="https://cdn.jsdelivr.net/npm/@browser-logos/firefox/firefox_32x32.png"/>
+            </th>
+            <th>
+                <img
+                    src="https://cdn.jsdelivr.net/npm/@browser-logos/chrome/chrome_32x32.png"/>
+            </th>
+            <th>
+                <img
+                    src="https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_32x32.png"/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Edge ≥ 79</td>
+            <td>Firefox ≥ 78 </td>
+            <td>Chrome ≥ 64 </td>
+            <td>Safari ≥ 12</td>
+        </tr>
+    </tbody>
+</table>
 
-Meri Plus 目前还处于快速开发迭代中。
+### 社区生态
+由社区维护的项目如下，欢迎补充：
+<table>
+    <thead>
+        <tr>
+            <th>
+                项目
+            </th>
+            <th>
+                描述
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="">vitepress-demoblock</a></td>
+            <td>vitepress组件库编写示例插件 </td>
+        </tr>
+    </tbody>
+</table>
 
-## 使用包管理器
+### 贡献指南
+贡献代码请阅读我们的[贡献指南]()。
 
-**我们建议您使用包管理器 (NPM,[pnpm](https://pnpm.io/)) 安装 Meri Plus, 然后您就可以使用打包工具,
-，例如 [Vite](https://vitejs.dev).
+使用过程中发现任何问题都可以提 [Issue]()给我们，当然，我们也非常欢迎你给我们发 [PR]()。
 
-```shell
-
-# NPM
-$ npm install meri-plus --save
-
-# pnpm
-$ pnpm install meri-plus
-```
-
-如果您的网络环境不好，建议使用相关镜像服务 [cnpm](https://github.com/cnpm/cnpm) or [Alibaba](https://registry.npmmirror.com/).
+### 开源协议
+项目基于 [MIT](https://opensource.org/licenses/MIT) 协议，请自由地享受和参与开源

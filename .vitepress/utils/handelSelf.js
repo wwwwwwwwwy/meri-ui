@@ -7,7 +7,7 @@ const animationTitle = () => {
             mainTitle.innerText = 'Merï UI'
         })
         mainTitle.addEventListener('mouseleave', () => {
-            mainTitle.innerText = 'Meri UI'
+            mainTitle.innerText = 'Meri Plus'
         })
     })
 }
