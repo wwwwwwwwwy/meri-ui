@@ -139,7 +139,7 @@ const Drawer = defineComponent({
                                     </span>
                                 </div>
                                 {/* 内容部分 */}
-                                <div ref={contentRef} class={["m-drawer-container-content", props.footFixed ? 'fixed' : '']}>
+                                <div ref={contentRef} class={["m-drawer-container-content", props.footFixed ? 'draw_fixed' : '']}>
                                     {slots.content ? slots.content() : null}
                                 </div>
                                 {

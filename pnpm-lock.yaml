@@ -1,4 +1,4 @@
-lockfileVersion: 5.4
+lockfileVersion: 5.3
 
 specifiers:
   '@babel/types': ^7.15.6
@@ -837,8 +837,6 @@ packages:
       debug: registry.npmmirror.com/debug/3.2.7
       iconv-lite: registry.npmmirror.com/iconv-lite/0.6.3
       sax: registry.npmmirror.com/sax/1.2.4
-    transitivePeerDependencies:
-      - supports-color
     optional: true
 
   /path-browserify/1.0.1:
@@ -2777,8 +2775,6 @@ packages:
     dependencies:
       micromatch: registry.npmmirror.com/micromatch/3.1.10
       normalize-path: registry.npmmirror.com/normalize-path/2.1.1
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/anymatch/3.1.2:
@@ -3206,8 +3202,6 @@ packages:
       snapdragon-node: registry.npmmirror.com/snapdragon-node/2.1.1
       split-string: registry.npmmirror.com/split-string/3.1.0
       to-regex: registry.npmmirror.com/to-regex/3.0.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/braces/3.0.2:
@@ -3394,8 +3388,6 @@ packages:
       upath: registry.npmmirror.com/upath/1.2.0
     optionalDependencies:
       fsevents: 1.2.13
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/chokidar/3.5.3:
@@ -3703,8 +3695,6 @@ packages:
       on-headers: registry.npmmirror.com/on-headers/1.0.2
       safe-buffer: registry.npmmirror.com/safe-buffer/5.1.2
       vary: registry.npmmirror.com/vary/1.1.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/concat-stream/1.6.2:
@@ -3901,8 +3891,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
     dependencies:
-      JSONStream: registry.npmmirror.com/JSONStream/1.3.5
       is-text-path: registry.npmmirror.com/is-text-path/1.0.1
+      JSONStream: registry.npmmirror.com/JSONStream/1.3.5
       lodash: registry.npmmirror.com/lodash/4.17.21
       meow: registry.npmmirror.com/meow/8.1.2
       split2: registry.npmmirror.com/split2/3.2.2
@@ -4067,11 +4057,6 @@ packages:
     resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/debug/-/debug-2.6.9.tgz}
     name: debug
     version: 2.6.9
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
     dependencies:
       ms: registry.npmmirror.com/ms/2.0.0
     dev: true
@@ -4080,11 +4065,6 @@ packages:
     resolution: {integrity: sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/debug/-/debug-3.2.7.tgz}
     name: debug
     version: 3.2.7
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
     dependencies:
       ms: registry.npmmirror.com/ms/2.1.3
     optional: true
@@ -4643,8 +4623,6 @@ packages:
       regex-not: registry.npmmirror.com/regex-not/1.0.2
       snapdragon: registry.npmmirror.com/snapdragon/0.8.2
       to-regex: registry.npmmirror.com/to-regex/3.0.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/expand-tilde/2.0.2:
@@ -4715,8 +4693,6 @@ packages:
       regex-not: registry.npmmirror.com/regex-not/1.0.2
       snapdragon: registry.npmmirror.com/snapdragon/0.8.2
       to-regex: registry.npmmirror.com/to-regex/3.0.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/fancy-log/1.3.3:
@@ -4838,8 +4814,6 @@ packages:
       is-glob: registry.npmmirror.com/is-glob/3.1.0
       micromatch: registry.npmmirror.com/micromatch/3.1.10
       resolve-dir: registry.npmmirror.com/resolve-dir/1.0.1
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/findup-sync/3.0.0:
@@ -4852,8 +4826,6 @@ packages:
       is-glob: registry.npmmirror.com/is-glob/4.0.3
       micromatch: registry.npmmirror.com/micromatch/3.1.10
       resolve-dir: registry.npmmirror.com/resolve-dir/1.0.1
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/fined/1.2.0:
@@ -5186,8 +5158,6 @@ packages:
       just-debounce: registry.npmmirror.com/just-debounce/1.1.0
       normalize-path: registry.npmmirror.com/normalize-path/3.0.0
       object.defaults: registry.npmmirror.com/object.defaults/1.1.0
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/glob/7.1.6:
@@ -5359,8 +5329,6 @@ packages:
       semver-greatest-satisfied-range: registry.npmmirror.com/semver-greatest-satisfied-range/1.1.0
       v8flags: registry.npmmirror.com/v8flags/3.2.0
       yargs: registry.npmmirror.com/yargs/7.1.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/gulp-less/5.0.0:
@@ -5375,8 +5343,6 @@ packages:
       replace-ext: registry.npmmirror.com/replace-ext/2.0.0
       through2: registry.npmmirror.com/through2/4.0.2
       vinyl-sourcemaps-apply: registry.npmmirror.com/vinyl-sourcemaps-apply/0.2.1
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/gulp-postcss/9.0.1_postcss@8.4.18:
@@ -5433,8 +5399,6 @@ packages:
       gulp-cli: registry.npmmirror.com/gulp-cli/2.3.0
       undertaker: registry.npmmirror.com/undertaker/1.3.0
       vinyl-fs: registry.npmmirror.com/vinyl-fs/3.0.3
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/gulplog/1.0.0:
@@ -7032,8 +6996,6 @@ packages:
       mime: 1.6.0
       needle: 3.1.0
       source-map: 0.6.1
-    transitivePeerDependencies:
-      - supports-color
 
   registry.npmmirror.com/leven/3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/leven/-/leven-3.1.0.tgz}
@@ -7066,8 +7028,6 @@ packages:
       object.map: registry.npmmirror.com/object.map/1.0.1
       rechoir: registry.npmmirror.com/rechoir/0.6.2
       resolve: registry.npmmirror.com/resolve/1.22.1
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/lilconfig/2.0.6:
@@ -7369,8 +7329,6 @@ packages:
       micromatch: registry.npmmirror.com/micromatch/3.1.10
       resolve: registry.npmmirror.com/resolve/1.22.1
       stack-trace: registry.npmmirror.com/stack-trace/0.0.10
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/matchit/1.1.0:
@@ -7456,8 +7414,6 @@ packages:
       regex-not: registry.npmmirror.com/regex-not/1.0.2
       snapdragon: registry.npmmirror.com/snapdragon/0.8.2
       to-regex: registry.npmmirror.com/to-regex/3.0.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/micromatch/4.0.5:
@@ -7595,8 +7551,6 @@ packages:
       regex-not: registry.npmmirror.com/regex-not/1.0.2
       snapdragon: registry.npmmirror.com/snapdragon/0.8.2
       to-regex: registry.npmmirror.com/to-regex/3.0.2
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/natural-compare/1.4.0:
@@ -8590,8 +8544,6 @@ packages:
       graceful-fs: 4.2.10
       micromatch: registry.npmmirror.com/micromatch/3.1.10
       readable-stream: registry.npmmirror.com/readable-stream/2.3.7
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/readdirp/3.6.0:
@@ -8833,7 +8785,7 @@ packages:
       glob: registry.npmmirror.com/glob/7.2.3
     dev: true
 
-  registry.npmmirror.com/rollup-plugin-esbuild/4.10.1_myaxwdf6ccool6rthex64e6zwm:
+  registry.npmmirror.com/rollup-plugin-esbuild/4.10.1_esbuild@0.13.15+rollup@2.79.1:
     resolution: {integrity: sha512-/ymcRB283zjFp1JTBXO8ekxv0c9vRc2L6OTljghsLthQ4vqeDSDWa9BVz1tHiVrx6SbUnUpDPLC0K/MXK7j5TA==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/rollup-plugin-esbuild/-/rollup-plugin-esbuild-4.10.1.tgz}
     id: registry.npmmirror.com/rollup-plugin-esbuild/4.10.1
     name: rollup-plugin-esbuild
@@ -9146,8 +9098,6 @@ packages:
       source-map: registry.npmmirror.com/source-map/0.5.7
       source-map-resolve: registry.npmmirror.com/source-map-resolve/0.5.3
       use: registry.npmmirror.com/use/3.1.1
-    transitivePeerDependencies:
-      - supports-color
     dev: true
 
   registry.npmmirror.com/source-map-js/1.0.2:
@@ -9823,7 +9773,7 @@ packages:
     version: 0.1.13
     dev: true
 
-  registry.npmmirror.com/ts-jest/27.1.5_3dkacqfjlvzphn5pahytjqnfjm:
+  registry.npmmirror.com/ts-jest/27.1.5_d8d40140a95d72f3b7af01f134c1a54b:
     resolution: {integrity: sha512-Xv6jBQPoBEvBq/5i2TeSG9tt/nqkbpcurrEG1b+2yfBrcJelOZF9Ml6dmyMh7bcW9JyFbRYpR5rxROSlBLTZHA==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/ts-jest/-/ts-jest-27.1.5.tgz}
     id: registry.npmmirror.com/ts-jest/27.1.5
     name: ts-jest
@@ -10261,10 +10211,10 @@ packages:
       prismjs: registry.npmmirror.com/prismjs/1.29.0
       rimraf: registry.npmmirror.com/rimraf/3.0.2
       rollup: registry.npmmirror.com/rollup/2.79.1
-      rollup-plugin-esbuild: registry.npmmirror.com/rollup-plugin-esbuild/4.10.1_myaxwdf6ccool6rthex64e6zwm
+      rollup-plugin-esbuild: registry.npmmirror.com/rollup-plugin-esbuild/4.10.1_esbuild@0.13.15+rollup@2.79.1
       semver: registry.npmmirror.com/semver/7.3.8
       sirv: registry.npmmirror.com/sirv/1.0.19
-      ts-jest: registry.npmmirror.com/ts-jest/27.1.5_3dkacqfjlvzphn5pahytjqnfjm
+      ts-jest: registry.npmmirror.com/ts-jest/27.1.5_d8d40140a95d72f3b7af01f134c1a54b
       typescript: registry.npmmirror.com/typescript/4.8.4
       vite: registry.npmmirror.com/vite/2.9.15_less@4.1.3
       vue: registry.npmmirror.com/vue/3.2.41

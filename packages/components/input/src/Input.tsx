@@ -182,6 +182,7 @@ const Input = defineComponent({
             const inputAttrs = {
                 ...attrs,
                 class: inputClassNames,
+                style:{}
             }
 
             // 输入框

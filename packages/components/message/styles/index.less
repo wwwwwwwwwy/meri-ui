@@ -48,7 +48,7 @@
                 padding-top:2px
             }
         }
-        .whiteMask{
+        .message-item-whiteMask{
             position: absolute;
             width: 100%;
             height: 100%;
@@ -58,7 +58,7 @@
             border-radius: 4px;
             // background-color: rgba(255, 255, 255, .5);
         }
-        .closeIcon {
+        .message-item-closeIcon {
             min-height: 40px;
             display: flex;
             text-align: right;
@@ -67,7 +67,7 @@
             cursor: pointer;
             // margin-top: 6px;
             margin-right: 8px;
-            >.button_container {
+            >.message-item-button_container {
                 width: 20px;
                 height: 20px;
                 text-align: center;
@@ -116,7 +116,7 @@
             display: flex;
             padding-top: 2px;
 
-            .icon {
+            .area-message-item-icon {
                 padding: 0 8px 0 0;
                 height: 18px;
                 line-height: 22px;
@@ -147,7 +147,7 @@
             }
 
         }
-        .whiteMask{
+        .message-item-whiteMask{
             position: absolute;
             width: 100%;
             height: 100%;
@@ -164,7 +164,7 @@
                 margin: 0 44px 0 0;
             }
         }
-        .button_container {
+        .message-item-button_container {
             width: 20px;
             height: 20px;
             text-align: center;
@@ -189,7 +189,7 @@
     
     .message-item,
     .area-message-item {
-        &.success {
+        &.message-item-success {
             background: var(--green-500);
             color: var(--title-white);
 
@@ -205,7 +205,7 @@
             }
         }
 
-        &.error {
+        &.message-item-error {
             background: var(--red-500);
             color: var(--title-white);
 
@@ -221,7 +221,7 @@
             }
         }
 
-        &.info {
+        &.message-item-info {
             background: #2E3742;
             color: var(--title-white);
 
@@ -237,8 +237,8 @@
             }
         }
 
-        &.default,
-        &.customIcon {
+        &.message-item-default,
+        &.message-item-customIcon {
             background: var(--blue-500);
             color: var(--title-white);
 
