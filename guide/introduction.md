@@ -7,7 +7,7 @@ Meri Plus 是一个Vue3 的组件库，提供开箱即用的高质量 Vue 组件
 ### 特性
 
 - 🚀 性能极佳，组件平均体积小于 1KB（min+gzip）
-- 🚀 30+ 个高质量组件，覆盖移动端主流场景
+- 🚀 30+ 个高质量组件，覆盖PC端主流场景
 - 💪 使用 TypeScript 编写，提供完整的类型定义
 - 📖 提供 figma 设计资源
 - 🍭 支持 Vue 2、Vue 3 
@@ -18,7 +18,7 @@ Meri Plus 是一个Vue3 的组件库，提供开箱即用的高质量 Vue 组件
 
 ### 支持环境
 
-由于 Vue 3 不再支持 IE11，meri Plus 也不再支持 IE 浏览器。
+由于 Vue 3 不再支持 IE11，meri plus 也不再支持 IE 浏览器。
 
 <table>
     <thead>

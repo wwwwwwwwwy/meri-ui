@@ -22,10 +22,10 @@ let guideSidebar = [
     // { text: '内置过度动画', link: '/guide/transitions' },
     { text: '风格指南', link: '/guide/codeStyle' },
     { text: '设计指南', link: '/guide/design' },
-    {
-        text: '贡献',
-        link: '/guide/contributionGuide'
-    },
+    // {
+    //     text: '贡献',
+    //     link: '/guide/contributionGuide'
+    // },
     {
         text: '版本',
         link: '/guide/updateLog'

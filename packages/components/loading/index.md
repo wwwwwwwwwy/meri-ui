@@ -24,7 +24,7 @@ sidebarDepth: 2
 Loading 还可以以服务的方式调用。引入 Loading 服务：
 
 ```typescript
-import {Loading} from 'meri-ui';
+import {Loading} from 'meri-plus';
 ```
 
 在需要调用时：

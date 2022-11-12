@@ -6,18 +6,15 @@ Meri Plus 致力于提供给程序员愉悦的开发体验。
 
 ### 安装
 
-我们建议您使用包管理器（如 [NPM](https://www.npmjs.com/)、[Yarn](https://classic.yarnpkg.com/) 或 [pnpm](https://pnpm.io/)）安装 meri Plus，然后您就可以使用打包工具，例如 Vite 或 webpack。
+我们建议您使用包管理器（如 [NPM](https://www.npmjs.com/) 或 [pnpm](https://pnpm.io/)）安装 meri Plus，然后您就可以使用打包工具，例如 Vite 或 webpack。
 
 ```sh
 # 选择一个你喜欢的包管理器
 # NPM
-$ npm install meri-ui --save
-
-# Yarn
-$ yarn add meri-ui
+$ npm install meri-plus -S
 
 # pnpm
-$ pnpm install meri-ui
+$ pnpm install meri-plus -S
 ```
 
 如果您的网络环境不好，建议使用相关镜像服务 [cnpm](https://github.com/cnpm/cnpm) 或 [中国 NPM 镜像](https://registry.npmmirror.com/)。
@@ -30,7 +27,7 @@ $ pnpm install meri-ui
 
 ```js
 import { createApp } from 'vue';
-import Meri from 'meir-ui';
+import Meri from 'meri-plus';
 import App from './App';
 
 const app = createApp(App);
@@ -42,7 +39,7 @@ app.use(Meri).mount('#app');
 
 ```js
 import { createApp } from 'vue';
-import { Button, message } from 'ant-design-vue';
+import { Button, message } from 'meri-plus';
 import App from './App';
 
 const app = createApp(App);
@@ -59,16 +56,14 @@ app.config.globalProperties.$message = message;
 
 ```js
 <template>
-  <a-button>Add</a-button>
+  <m-button>Add</-button>
 </template>
 <script>
-  import { Button } from 'ant-design-vue';
-  const ButtonGroup = Button.Group;
+import {MButton} from "meri-plus"
 
   export default {
     components: {
-      AButton: Button,
-      AButtonGroup: ButtonGroup,
+      MButton
     },
   };
 </script>
