@@ -284,7 +284,7 @@ export default defineComponent({
 			nextTick(() => {
 				const dom = refs.value[`m-scorllbar-body-${props.id}`]
 				const content = refs.value[`m-scorllbar-content-${props.id}`]
-				data.contentHeight = content.offsetHeight
+				data.contentHeight = content?.offsetHeight
 				if (!dom) return
 				data.trickH = dom.offsetHeight - 4 // 轨道长度 = box高度 - 上下padding一共4px 再v-if情况下b.height有可能为0
 				data.trickW = dom.offsetWidth - 4
