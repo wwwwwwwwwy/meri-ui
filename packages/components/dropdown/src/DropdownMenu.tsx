@@ -2,9 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
  * @LastEditors: Devin
- * @LastEditTime: 2022-10-13 19:21:26
+ * @LastEditTime: 2022-11-14 10:39:58
  */
-import { computed, defineComponent, h, PropType, ref, watch,Fragment } from 'vue'
+import { computed, defineComponent, h, PropType, ref, watch, Fragment } from 'vue'
 import { resolveWrappedSlot } from '../../utils/resolve-slot'
 import DropdownDivider from './DropdownDivider'
 import DropdownItem from './DropdownItem'
@@ -67,8 +67,8 @@ export default defineComponent({
 					<div class="m-dropdown-input">
 						<m-input
 							value={this.search}
-							onInput={(e: any) => {
-								this.search = e.target.value
+							onInput={(value: string) => {
+								this.search = value
 								this.$emit('updateSearch', this.search)
 							}}
 							prefix-icon="IconMeriActionSearch"
@@ -78,40 +78,42 @@ export default defineComponent({
 				) : null}
 
 				<div class="m-dropdown-menu">
-					<Scorllbar scrollClass='m-dropdown-menu_warp'>
-						{this.optionList.length !== 0
-							? this.options.map((dropdownitem: any) => {
-									const classItem = {
-										'is-active': this.active === dropdownitem.key,
-										'm-dropdown__search': !this.searchFun(dropdownitem.label)
-									}
-									if (dropdownitem.type === 'divider') {
-										return (
-											<DropdownDivider
-												{...dropdownitem}
-												class={{ ['m-dropdown__search']: this.search }}
-											></DropdownDivider>
-										)
-									} else {
-										return (
-											<DropdownItem
-												{...dropdownitem}
-												value={dropdownitem.key}
-												class={classItem}
-												onSelect={active => (this.active = active)}
-												showDropdown={this.showDropdown}
-											>
-												{{
-													...this.$slots
-												}}
-											</DropdownItem>
-										)
-									}
-							  })
-							: resolveWrappedSlot(this.$slots.empty, empty => empty) || (
-									<div class="m-dropdown-empty">{this.emptyText}</div>
-							  )}
-					</Scorllbar>
+					{this.optionList.length !== 0 ? (
+						<Scorllbar scrollClass="m-dropdown-menu_warp">
+							{this.options.map((dropdownitem: any) => {
+								const classItem = {
+									'is-active': this.active === dropdownitem.key,
+									'm-dropdown__search': !this.searchFun(dropdownitem.label)
+								}
+								if (dropdownitem.type === 'divider') {
+									return (
+										<DropdownDivider
+											{...dropdownitem}
+											class={{ ['m-dropdown__search']: this.search }}
+										></DropdownDivider>
+									)
+								} else {
+									return (
+										<DropdownItem
+											{...dropdownitem}
+											value={dropdownitem.key}
+											class={classItem}
+											onSelect={active => (this.active = active)}
+											showDropdown={this.showDropdown}
+										>
+											{{
+												...this.$slots
+											}}
+										</DropdownItem>
+									)
+								}
+							})}
+						</Scorllbar>
+					) : (
+						resolveWrappedSlot(this.$slots.empty, empty => empty) || (
+							<div class="m-dropdown-empty">{this.emptyText}</div>
+						)
+					)}
 				</div>
 			</>
 		)
