@@ -6,14 +6,14 @@ import { IconMeriComponentCancel, IconMeriActionLock } from 'meri-icon'
 import * as components from "meri-icon";
 
 import "meri-icon/lib/style.css"
-import { formItemContextKey } from '../../form-item/src/form-item-types';
+import { FormItemContextKey } from '../../utils/InjectionKey';
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
     emits: ["input", "focus", "blur", "change", "keyup","update:modelValue","clear"],
 
     setup(props, { slots, attrs, emit }) {
-        const formItemContext = inject(formItemContextKey);
+        const formItemContext = inject(FormItemContextKey);
         const input = templateRef<HTMLElement>('input');
         const textarea = templateRef<HTMLElement>('textarea');
         const showPsd = templateRef<HTMLElement>('showPsd');

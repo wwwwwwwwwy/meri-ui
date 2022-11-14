@@ -36,5 +36,3 @@ export interface FormContext extends FormPropsTypes {
 		callback?: (isValid: boolean, fields?: Values) => void | undefined
 	) => Promise<boolean>
 }
-
-export const FormContextKey: InjectionKey<FormContext> = Symbol('Form')

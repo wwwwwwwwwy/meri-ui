@@ -11,15 +11,8 @@ import {
 	ref,
 	toRefs
 } from 'vue'
-import { FormContextKey } from '../../form/src/form-types'
-import {
-	FormItemContext,
-	formItemContextKey,
-	formItemProps,
-	FormItemValidateState,
-	FormItemRule,
-	Arrayable
-} from './form-item-types'
+import { FormContextKey, FormItemContextKey } from '../../utils/InjectionKey'
+import { FormItemContext, formItemProps, FormItemValidateState, FormItemRule, Arrayable } from './form-item-types'
 import AsyncValidator, { Values } from 'async-validator'
 import { clone, isNumber, isString } from 'lodash'
 const FORMITEMClASSBEM = 'm-form-item' // 组件公共的class
@@ -73,7 +66,7 @@ export default defineComponent({
 			if (!model || !propString.value) {
 				return
 			}
-			const value = props.itemModel !== undefined ? props.itemModel : model[propString.value];
+			const value = props.itemModel !== undefined ? props.itemModel : model[propString.value]
 			return value
 		})
 
@@ -177,7 +170,7 @@ export default defineComponent({
 			clearValidate,
 			FormItem
 		})
-		provide(formItemContextKey, context)
+		provide(FormItemContextKey, context)
 
 		return () => (
 			<div class={formItemClassComputed.value} ref={FormItem}>

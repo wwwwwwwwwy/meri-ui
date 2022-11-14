@@ -44,5 +44,3 @@ export interface FormItemContext extends FormItemPropsTypes {
 	clearValidate: (props?: Arrayable<string>) => void
 	FormItem: HTMLDivElement | undefined
 }
-
-export const formItemContextKey: InjectionKey<FormItemContext> = Symbol('FormItem')
