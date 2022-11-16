@@ -11,7 +11,7 @@ import {
 	ref,
 	toRefs
 } from 'vue'
-import { FormContextKey, FormItemContextKey } from '../../utils/InjectionKey'
+import { FormContextKey, FormItemContextKey } from '../../utils/injectionKey'
 import { FormItemContext, formItemProps, FormItemValidateState, FormItemRule, Arrayable } from './form-item-types'
 import AsyncValidator, { Values } from 'async-validator'
 import { clone, isNumber, isString } from 'lodash'

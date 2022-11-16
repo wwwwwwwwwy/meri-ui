@@ -2,7 +2,7 @@ import { ValidateFieldsError, Values } from 'async-validator'
 import { isFunction } from 'lodash'
 import { computed, ComputedRef, defineComponent, h, onMounted, provide, reactive, toRefs } from 'vue'
 import { Arrayable, FormItemContext } from '../../form-item/src/form-item-types'
-import { FormContextKey } from '../../utils/InjectionKey'
+import { FormContextKey } from '../../utils/injectionKey'
 import { converArray } from '../../utils/tools'
 import { FormContext, formProps } from './form-types'
 const FORMClASSBEM = 'm-form' // 组件公共的class

@@ -3,7 +3,7 @@
  * @Author: yanyongkai
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Devin
- * @LastEditTime: 2022-11-14 10:54:58
+ * @LastEditTime: 2022-11-16 16:24:21
  * @Description: 数字输入框 InputNumber
  */
 import { h, computed, defineComponent, ref, inject } from 'vue';
@@ -12,7 +12,7 @@ import { MIcon } from '../../icon';
 import {MButton } from '../../button'
 import * as components from "meri-icon";
 import "meri-icon/lib/style.css"
-import { FormItemContextKey } from '../../utils/InjectionKey';
+import { FormItemContextKey } from '../../utils/injectionKey';
 const InputNumber = defineComponent({
     name: 'InputNumber',
     props,

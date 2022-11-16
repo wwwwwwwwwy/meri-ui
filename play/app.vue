@@ -7,7 +7,14 @@
 		<m-button @click="validateField">手动校验用户名</m-button>
 	</div>
 	<div class="content">
-		<m-form labelPosition="top" requireAsteriskPosition="right" :model="params" scrollToError :rules="rules" ref="Mform">
+		<m-form
+			labelPosition="top"
+			requireAsteriskPosition="right"
+			:model="params"
+			scrollToError
+			:rules="rules"
+			ref="Mform"
+		>
 			<m-form-item prop="username" label="用户名" labelWidth="100px">
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
@@ -58,7 +65,7 @@ export default defineComponent({
 			}
 		})
 		const validateEmail = (rule: any, value: any, callback: any) => {
-			const regEmail = /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
+			const regEmail = /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/
 			if (!regEmail.test(value)) {
 				callback(new Error('请输入正确的邮箱地址'))
 			} else {

@@ -6,7 +6,7 @@ import { IconMeriComponentCancel, IconMeriActionLock } from 'meri-icon'
 import * as components from "meri-icon";
 
 import "meri-icon/lib/style.css"
-import { FormItemContextKey } from '../../utils/InjectionKey';
+import { FormItemContextKey } from '../../utils/injectionKey';
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
