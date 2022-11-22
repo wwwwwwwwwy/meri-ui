@@ -15,7 +15,7 @@ export default defineComponent({
   name: 'Dropdown',
   props,
   inheritAttrs: false,
-  emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'change'],
+  emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'update:open', 'change'],
   setup(props, { emit, slots }) {
     // 下拉菜单的props
     const menuProps: any = computed(() => {
@@ -28,7 +28,7 @@ export default defineComponent({
     // 下拉菜单的显示隐藏状态
     const showDropdown = ref<boolean>(false);
     // 激活的每项
-    const activeItem = ref('');
+    const activeItem = ref<string>(props.modelValue);
     // 弹框的实例
     const Popover = ref<HTMLElement | any>(null);
     // 按钮点击事件
@@ -50,13 +50,14 @@ export default defineComponent({
     };
     const updateValue = (data: boolean) => {
       if (props.trigger === 'manually') {
-        emit('update:modelValue', data);
+        emit('update:open', data);
       }
     };
     // 激活的事件
     const onSelect = (data: string, option: OptionType) => {
       activeItem.value = data;
       Popover.value.manuallyHide();
+      emit('update:modelValue', data);
       emit('change', data, option);
     };
     // 按钮是否移入鼠标的状态标识
@@ -129,7 +130,7 @@ export default defineComponent({
       <Popover
         ref="Popover"
         trigger={this.trigger}
-        isOpen={this.modelValue}
+        isOpen={this.open}
         placement={this.placement}
         mouse-enter-delay={this.mouseEnterDelay}
         mouse-leave-delay={this.mouseLeaveDelay}

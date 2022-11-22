@@ -4,7 +4,7 @@
  * @LastEditors: Devin
  * @LastEditTime: 2022-11-14 10:39:58
  */
-import { computed, defineComponent, h, PropType, ref, watch, Fragment } from 'vue'
+import { computed, defineComponent, h, PropType, ref, watch, Fragment, onMounted, nextTick } from 'vue'
 import { resolveWrappedSlot } from '../../utils/resolve-slot'
 import DropdownDivider from './DropdownDivider'
 import DropdownItem from './DropdownItem'
@@ -34,6 +34,8 @@ export default defineComponent({
 	setup(props, { emit, slots }) {
 		const active: any = ref<string | undefined>(props.activeItem)
 		const search = ref<string | number>(props.search)
+		const ScorllbarRef = ref<any>(null)
+		const DropdownMenuRef = ref<any>()
 		watch(active, () => {
 			emit(
 				'select',
@@ -42,6 +44,7 @@ export default defineComponent({
 					return item.key === active.value
 				})
 			)
+
 		})
 		const searchFun = computed(() => {
 			return (label: string) => {
@@ -58,7 +61,35 @@ export default defineComponent({
 			})
 			return list
 		})
-		return { active, search, searchFun, optionList }
+		onMounted(() => {
+			scorllbarTo();
+
+		})
+		const scorllbarTo = () => {
+			const maxIndex = props.options.length
+			if (maxIndex > 8) {
+
+				let activeIndex = 0;
+				props.options.forEach((item: OptionType, index: number) => {
+					if (item.key === active.value) {
+						activeIndex = index + 1
+					}
+				})
+				if (maxIndex - activeIndex >= 5) {
+					let scrollTo = (activeIndex + 4) * 40 - 270
+					nextTick(() => {
+						ScorllbarRef.value?.scrollTo(null, scrollTo, false)
+					})
+				} else {
+					nextTick(() => {
+						ScorllbarRef.value?.scrollTo(null, 'end', false)
+					})
+				}
+
+
+			}
+		}
+		return { active, search, searchFun, optionList, ScorllbarRef, DropdownMenuRef }
 	},
 	render() {
 		return (
@@ -77,9 +108,9 @@ export default defineComponent({
 					</div>
 				) : null}
 
-				<div class="m-dropdown-menu">
+				<div class="m-dropdown-menu" ref="DropdownMenuRef">
 					{this.optionList.length !== 0 ? (
-						<Scorllbar scrollClass="m-dropdown-menu_warp">
+						<Scorllbar scrollClass="m-dropdown-menu_warp" ref="ScorllbarRef">
 							{this.options.map((dropdownitem: any) => {
 								const classItem = {
 									'is-active': this.active === dropdownitem.key,

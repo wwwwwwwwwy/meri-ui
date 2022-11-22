@@ -1,5 +1,5 @@
 <template>
-  <div><m-dropdown :options="options" text="Dropdown List" showSearch trigger="click"> </m-dropdown></div>
+  <div><m-dropdown :options="options" text="Dropdown List" showSearch trigger="click" v-model:search="data"> </m-dropdown></div>
 </template>
 
 <script lang="ts">
@@ -26,6 +26,7 @@ export default defineComponent({
           key: "the beverly hills hotel, los angeles",
         },
       ],
+      data:''
     });
     return { ...toRefs(state) };
   },

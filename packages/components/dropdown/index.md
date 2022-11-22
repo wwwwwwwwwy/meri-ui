@@ -70,7 +70,7 @@ sidebarDepth: 2
 | showSearch | Boolean | true \| false | false | 是否有可搜索下拉框 | No
 | search \| v-model:search | String \| Number | - | '' | 搜索框绑定的值 | No
 | modelValue \| v-model | Boolean | true \| false | false | 手动触发绑定的值 | No
-
+| open \| v-open | Boolean | true \| false | false | 手动控制显示隐藏时绑定的值 | No
 ### Options Attributes （options单个对象中的属性）
 
 | 参数       | 类型   | 说明 |
