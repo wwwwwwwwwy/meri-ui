@@ -1,7 +1,10 @@
 <template>
-  <div><m-dropdown :options="options" text="Dropdown List"> </m-dropdown></div>
   <div>
-    <m-dropdown :options="options" text="Dropdown List" type="button" trigger="click" @change="change" placement="bottom-end"> </m-dropdown>
+    <m-dropdown :options="options" text="Dropdown List"> </m-dropdown>
+  </div>
+  <div>
+    <m-dropdown :options="options" text="Dropdown List" type="button" trigger="click" @change="change"
+      placement="bottom-end" v-model="data"> </m-dropdown>
   </div>
 </template>
 
@@ -15,7 +18,7 @@ export default defineComponent({
       options: [
         {
           label: '他知，大海无量。',
-          key: 'marina bay sands'
+          key: '1'
         },
         {
           label: '流年',
@@ -75,9 +78,10 @@ export default defineComponent({
         },
         {
           label: '只有',
-          key: 'the beverly hills hotel, los angeles24'
+          key: '2'
         }
-      ]
+      ], 
+      data: '2'
     });
     return {
       ...toRefs(state),

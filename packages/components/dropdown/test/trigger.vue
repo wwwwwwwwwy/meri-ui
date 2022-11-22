@@ -15,7 +15,7 @@
       text="我需要你的帮助"
       style="margin-right: 30px"
       trigger="manually"
-      v-model="isOpen"
+      v-model:open="isOpen"
     >
     </m-dropdown>
     <m-button style="display: inline-block" @click="click">{{isOpen ? '关闭' : '展开'}}</m-button>

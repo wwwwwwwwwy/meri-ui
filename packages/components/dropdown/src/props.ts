@@ -59,11 +59,15 @@ export default {
   },
   // 当前输入框的值
   modelValue: {
-    type: Boolean as PropType<boolean>,
+    type: String as PropType<string>,
     default: false
   },
   placement: {
     type: String as PropType<Placement>,
     default: 'bottom-start'
+  },
+  open: {
+    type: Boolean as PropType<boolean>,
+    default: false
   }
 };
