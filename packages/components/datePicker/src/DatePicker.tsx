@@ -13,7 +13,7 @@ import DatetimePanel from "./component/DatetimePanel";
 import {onClickOutside, templateRef} from "@vueuse/core";
 import {usePopupStyle} from '../../select/src/usePopupStyle';
 import MButton from '../../button'
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const DatePicker = defineComponent({
     name: "DatePicker",
     props: DatePickerProps,
@@ -29,6 +29,7 @@ const DatePicker = defineComponent({
         MButton
     },
     setup(props, {slots, attrs, emit}) {
+        const FormItemContext = inject(FormItemContextKey)
         let dateKey = ref(0);
         // 输入框中的选中值
         let inputValue = ref(props.modelValue);
@@ -119,6 +120,7 @@ const DatePicker = defineComponent({
             }, 50)
             emit('change', value, event);
             emit('update:modelValue', value);
+            FormItemContext && FormItemContext?.validate('change').catch(() => { })
         }
         // 事件 - 清空
         const handleClear = (event: Event) => {
@@ -127,6 +129,7 @@ const DatePicker = defineComponent({
             emit('clear', event);
             emit('change', '', event);
             emit('update:modelValue', '');
+            FormItemContext && FormItemContext?.validate('change').catch(() => { })
         }
 
         const renderUI = () => {

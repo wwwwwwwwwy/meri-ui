@@ -5,14 +5,14 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, } from 'vue';
+import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
 import fileUploadProps, { FileType, FileMessage } from "./fileUploadProps"
 import DropIcon from './icon/dropIcon';
 import Preview from "../../imageUpload/src/preview";
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const FileUpload = defineComponent({
     name: "FileUpload",
     props: fileUploadProps,
@@ -21,7 +21,7 @@ const FileUpload = defineComponent({
         Button,
     },
     setup(props, { slots, emit, expose }) {
-
+        const FormItemContext = inject(FormItemContextKey)
         let {
             limit,
             multiple,
@@ -200,6 +200,7 @@ const FileUpload = defineComponent({
                 });
 
                 emit("upload", files, fileList);
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
             }
         }
 

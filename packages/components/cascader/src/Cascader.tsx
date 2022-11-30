@@ -2,7 +2,7 @@
 /*
  * @Description: 级联选择器
  */
-import {defineComponent, h, PropType, ref, reactive, Teleport, Transition, computed, watch, nextTick} from 'vue';
+import {defineComponent, h, PropType, ref, reactive, Teleport, Transition, computed, watch, nextTick,inject} from 'vue';
 import {CascaderProps, Trigger} from './CascaderProps';
 import {usePopupStyle} from '../../select/src/usePopupStyle';
 import {templateRef, onClickOutside, useTemplateRefsList, useVirtualList, useDebounceFn} from '@vueuse/core'
@@ -17,7 +17,7 @@ import MCheckbox from "../../checkbox";
 import MPopover from "../../popover";
 import MButton from "../../button";
 import _ from 'lodash';
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const Cascader: any = defineComponent({
     name: "Cascader",
     props: CascaderProps,
@@ -31,6 +31,7 @@ const Cascader: any = defineComponent({
         MButton,
     },
     setup(props, {slots, attrs, emit}) {
+        const FormItemContext = inject(FormItemContextKey);
         // 绑定数据的平铺结构
         let optionFlatList: any = ref([]);
         // 帮助方法 - 处理数据
@@ -160,6 +161,7 @@ const Cascader: any = defineComponent({
                         selfOpen.value = false;
                         // 单选 - 触发选中事件
                         emit('change', item, event);
+                        FormItemContext && FormItemContext?.validate('change').catch(()=>{})
                     }
                     selectId.value = item.id;
                 }
@@ -204,6 +206,7 @@ const Cascader: any = defineComponent({
                 }
                 // 触发多选选中事件
                 emit('change', multipleSelected, event);
+                FormItemContext && FormItemContext?.validate('change').catch(()=>{})
             })
         }
 
@@ -222,6 +225,7 @@ const Cascader: any = defineComponent({
             }
             // 触发tag删除事件
             emit('removeTag', item, multipleSelected, event);
+            FormItemContext && FormItemContext?.validate('change').catch(()=>{})
         }
 
         // 事件 - 清空选中项
@@ -242,6 +246,7 @@ const Cascader: any = defineComponent({
             selectParentIds.value = [];
             // 触发清空事件
             emit('clear', event);
+            FormItemContext && FormItemContext?.validate('change').catch(()=>{})
         }
 
         // 事件 - input框鼠标移入事件

@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick } from 'vue'
+import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick, inject } from 'vue'
 import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
 // import '../styles/index.less'
@@ -6,11 +6,15 @@ import _, { isEqual } from 'lodash'
 import Tree from '../../tree/src/Tree'
 import Select from '../../select/src/Select'
 import { Item } from '../../utils/types'
+import { FormItemContextKey } from '../../utils/injectionKey';
+
+
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode'],
 	setup(props, { slots, attrs, emit, expose }) {
+		const FormItemContext = inject(FormItemContextKey)
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
 		const source: Array<TreeNode> = _.clone(props.data)
@@ -75,6 +79,7 @@ const TreeSelect = defineComponent({
 		const updateData = () => {
 			selectData.value = treeData.value
 			emit('update:modelValue', selectData.value)
+			FormItemContext && FormItemContext?.validate('change').catch(() => { })
 		}
 		const cancel = () => {
 			treeData.value = selectData.value
