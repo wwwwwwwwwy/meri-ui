@@ -13,14 +13,16 @@ const TreeSelect = defineComponent({
 	setup(props, { slots, attrs, emit, expose }) {
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
-		let source= reactive(props.data)
 		const classNames = ref(new Set(['m-tree-select']))
 		//节点props字段处理
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
+		const source = computed(() => {
+			return _.cloneDeep(props.data)
+		})
 		//将树数据转成一维数组给select组件回显使用
 		const options = computed(() => {
-			return flatten(_.cloneDeep(source), null)
+			return flatten(source.value, null)
 		})
 
 		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size,maxTagTextLength,prefix} = props
@@ -75,12 +77,17 @@ const TreeSelect = defineComponent({
 
 		const updateData = () => {
 			selectData.value = treeData.value
-			emit('update:modelValue', selectData.value)
-			emit('confirm',selectData.value)
+			if(selectData.value!==props.modelValue){
+				emit('update:modelValue', selectData.value)
+				emit('confirm',selectData.value)
+			}
 		}
 		const cancel = () => {
 			treeData.value = selectData.value
-			emit('cancel')
+			if(props.hasConfirm){
+				emit('cancel')
+			}
+
 		}
 		watch(
 			() => props.modelValue,
@@ -117,7 +124,7 @@ const TreeSelect = defineComponent({
 		const treeChange = (ids: selectIds[], node: TreeNode) => {
 			if (!props.multiple && node) {
 				nextTick(() => {
-					
+
 				})
 			}
 			emit("change", ids, node)

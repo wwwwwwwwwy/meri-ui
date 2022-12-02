@@ -16,7 +16,9 @@ const Tree = defineComponent({
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
         const classNames = ref(new Set(['m-tree']));
-        let source:Array<TreeNode> =reactive(props.data)
+        const source = computed(()=>{
+            return props.data
+        })
         //节点props字段处理
         const nodeLabel = props.props.label || 'name'
         const nodeChildren = props.props.children || 'children'
@@ -45,7 +47,9 @@ const Tree = defineComponent({
             })
             return arr
         }
-        let nodeList:Ref<TreeNode[]> = ref([])
+        const nodeList = computed(() => {
+			return flatten(source.value,0,null)
+		})
 
          // 处理父级勾选状态
          const updateTree = ()=>{
@@ -76,7 +80,7 @@ const Tree = defineComponent({
                     }
                 }
             }
-            findTarget(source)
+            findTarget(source.value)
         }
 
         // 更新选中节点信息
@@ -98,7 +102,7 @@ const Tree = defineComponent({
                     }
                 })
             }
-            changeSelected(source)
+            changeSelected(source.value)
         }
 
         //触发change事件
@@ -128,60 +132,58 @@ const Tree = defineComponent({
             return ids
         }
 
-        // //监听tree数据变化
-        watch(()=>props.data,(newVal,oldVal)=>{
-            nodeList.value = flatten(source,0,null)
-        },{deep:true})
+        //监听tree数据变化
+        // watch(()=>props.data,()=>{
+        //     source = _.clone(props.data)
+        // })
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
             let oldSelected = Array.from(selected.value).map(i=>i[props.nodeKey])
             if(!isEqual(newVal,oldSelected)){
-                treeChangeField(source,'checked','uncheck')
+                treeChangeField(source.value,'checked','uncheck')
                 for(let i = 0;i<props.modelValue.length;i++){
                     let id = props.modelValue[i]
                     let target = nodeList.value.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
                     //如果父子关联 删除父级 子级同步删除
-                    if(target){
-                        if(!props.checkStrictly && props.multiple && !props.lastStage){
+                    if(!props.checkStrictly && props.multiple && !props.lastStage){
 
 
-                            // if(props.returnParentNode){
-                            //     if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
-                            //         target.checked = 'uncheck'
-                            //     }else{
-                            //         if(target[nodeChildren]?.length){
-                            //             let num = 0;
-                            //             let children:Array<TreeNode> = target[nodeChildren]
-                            //             children.forEach((node:TreeNode)=>{
-                            //                 if(props.modelValue.includes(node[props.nodeKey])){
-                            //                     num++
-                            //                 }
-                            //             })
-                            //             let list = props.ignoreDisabled?children.filter(k=>!k.disabled):children
-                            //             if(num===0){
-                            //                 target.checked = 'uncheck'
-                            //             }else if(num<0 || num!==list.length){
-                            //                 target.checked = 'notNull'
-                            //             }else{
-                            //                 target.checked = 'checked'
-                            //             }
-    
-                            //         }else{
-                            //             target.checked = 'checked'
-                            //         }
-                            //     }
-                            // }else{
-                            //     !target[nodeChildren]?.length && (target.checked = 'checked')
-                            // }
-    
-                            //逻辑修改父子联动情况下数据处理
-                            if(!target[nodeChildren]?.length){
-                                target.checked = 'checked'
-                            }
-                        }else{
+                        // if(props.returnParentNode){
+                        //     if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
+                        //         target.checked = 'uncheck'
+                        //     }else{
+                        //         if(target[nodeChildren]?.length){
+                        //             let num = 0;
+                        //             let children:Array<TreeNode> = target[nodeChildren]
+                        //             children.forEach((node:TreeNode)=>{
+                        //                 if(props.modelValue.includes(node[props.nodeKey])){
+                        //                     num++
+                        //                 }
+                        //             })
+                        //             let list = props.ignoreDisabled?children.filter(k=>!k.disabled):children
+                        //             if(num===0){
+                        //                 target.checked = 'uncheck'
+                        //             }else if(num<0 || num!==list.length){
+                        //                 target.checked = 'notNull'
+                        //             }else{
+                        //                 target.checked = 'checked'
+                        //             }
+
+                        //         }else{
+                        //             target.checked = 'checked'
+                        //         }
+                        //     }
+                        // }else{
+                        //     !target[nodeChildren]?.length && (target.checked = 'checked')
+                        // }
+
+                        //逻辑修改父子联动情况下数据处理
+                        if(!target[nodeChildren]?.length){
                             target.checked = 'checked'
                         }
+                    }else{
+                        target.checked = 'checked'
                     }
                 }
                 if(!props.checkStrictly && props.multiple && !props.lastStage){
@@ -208,7 +210,7 @@ const Tree = defineComponent({
 
         //全部展开菜单
         if ( props.defaultExpandAll){
-            treeChangeField(source,'open',true)
+            treeChangeField(source.value,'open',true)
         }
 
 
@@ -373,7 +375,7 @@ const Tree = defineComponent({
         const searchItems = computed(()=>nodeList.value.filter((i)=>{
             if(!i.disabled){
                 if(typeof props.filterNodeMethod ==='function'){
-                    return props.filterNodeMethod(i,nodeList,props.filterValue)
+                    return props.filterNodeMethod(i,nodeList.value,props.filterValue)
                 }else if(props.filterNodeMethod || props.filterValue){
                     return i[nodeLabel].includes(props.filterNodeMethod || props.filterValue)
                 }
@@ -461,12 +463,12 @@ const Tree = defineComponent({
         const checkAll=(status?:boolean)=>{
             if(!props.multiple)return
             if(status!==undefined){
-                treeChangeField(source,'checked',status?'checked':'uncheck')
+                treeChangeField(source.value,'checked',status?'checked':'uncheck')
             }else{
                 if(nodeList.value.some(node=>node.checked==='uncheck' && !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage))){
-                    treeChangeField(source,'checked','checked')
+                    treeChangeField(source.value,'checked','checked')
                 }else{
-                    treeChangeField(source,'checked','uncheck')
+                    treeChangeField(source.value,'checked','uncheck')
                 }
             }
             updateSelected()
@@ -714,11 +716,10 @@ const Tree = defineComponent({
             }
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
             const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
-            console.log(showSearch,props.filterValue)
             return (
                 <div class={["m-tree",props.isTreeSelect?'m-tree_select':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {
-                        showSearch?searchList():props.virtual?virtualList():deepDom(source,0)
+                        showSearch?searchList():props.virtual?virtualList():deepDom(source.value,0)
                     }
                 </div>
             )
