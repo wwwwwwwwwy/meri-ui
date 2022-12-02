@@ -16,7 +16,7 @@ const Tree = defineComponent({
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
         const classNames = ref(new Set(['m-tree']));
-        let source:Array<TreeNode> =props.data
+        let source:Array<TreeNode> =reactive(props.data)
         //节点props字段处理
         const nodeLabel = props.props.label || 'name'
         const nodeChildren = props.props.children || 'children'
@@ -45,7 +45,7 @@ const Tree = defineComponent({
             })
             return arr
         }
-        let nodeList = computed(()=>flatten(source,0,null)).value
+        let nodeList:Ref<TreeNode[]> = ref([])
 
          // 处理父级勾选状态
          const updateTree = ()=>{
@@ -128,10 +128,10 @@ const Tree = defineComponent({
             return ids
         }
 
-        //监听tree数据变化
-        watch(()=>props.data,()=>{
-            source = _.clone(props.data)
-        })
+        // //监听tree数据变化
+        watch(()=>props.data,(newVal,oldVal)=>{
+            nodeList.value = flatten(source,0,null)
+        },{deep:true})
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
@@ -140,46 +140,48 @@ const Tree = defineComponent({
                 treeChangeField(source,'checked','uncheck')
                 for(let i = 0;i<props.modelValue.length;i++){
                     let id = props.modelValue[i]
-                    let target = nodeList.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
+                    let target = nodeList.value.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
                     //如果父子关联 删除父级 子级同步删除
-                    if(!props.checkStrictly && props.multiple && !props.lastStage){
+                    if(target){
+                        if(!props.checkStrictly && props.multiple && !props.lastStage){
 
 
-                        // if(props.returnParentNode){
-                        //     if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
-                        //         target.checked = 'uncheck'
-                        //     }else{
-                        //         if(target[nodeChildren]?.length){
-                        //             let num = 0;
-                        //             let children:Array<TreeNode> = target[nodeChildren]
-                        //             children.forEach((node:TreeNode)=>{
-                        //                 if(props.modelValue.includes(node[props.nodeKey])){
-                        //                     num++
-                        //                 }
-                        //             })
-                        //             let list = props.ignoreDisabled?children.filter(k=>!k.disabled):children
-                        //             if(num===0){
-                        //                 target.checked = 'uncheck'
-                        //             }else if(num<0 || num!==list.length){
-                        //                 target.checked = 'notNull'
-                        //             }else{
-                        //                 target.checked = 'checked'
-                        //             }
-
-                        //         }else{
-                        //             target.checked = 'checked'
-                        //         }
-                        //     }
-                        // }else{
-                        //     !target[nodeChildren]?.length && (target.checked = 'checked')
-                        // }
-
-                        //逻辑修改父子联动情况下数据处理
-                        if(!target[nodeChildren]?.length){
+                            // if(props.returnParentNode){
+                            //     if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
+                            //         target.checked = 'uncheck'
+                            //     }else{
+                            //         if(target[nodeChildren]?.length){
+                            //             let num = 0;
+                            //             let children:Array<TreeNode> = target[nodeChildren]
+                            //             children.forEach((node:TreeNode)=>{
+                            //                 if(props.modelValue.includes(node[props.nodeKey])){
+                            //                     num++
+                            //                 }
+                            //             })
+                            //             let list = props.ignoreDisabled?children.filter(k=>!k.disabled):children
+                            //             if(num===0){
+                            //                 target.checked = 'uncheck'
+                            //             }else if(num<0 || num!==list.length){
+                            //                 target.checked = 'notNull'
+                            //             }else{
+                            //                 target.checked = 'checked'
+                            //             }
+    
+                            //         }else{
+                            //             target.checked = 'checked'
+                            //         }
+                            //     }
+                            // }else{
+                            //     !target[nodeChildren]?.length && (target.checked = 'checked')
+                            // }
+    
+                            //逻辑修改父子联动情况下数据处理
+                            if(!target[nodeChildren]?.length){
+                                target.checked = 'checked'
+                            }
+                        }else{
                             target.checked = 'checked'
                         }
-                    }else{
-                        target.checked = 'checked'
                     }
                 }
                 if(!props.checkStrictly && props.multiple && !props.lastStage){
@@ -358,7 +360,7 @@ const Tree = defineComponent({
         }
 
         //虚拟列表数据处理
-        const filterItems = computed(()=>nodeList.filter((i)=>i.visible))
+        const filterItems = computed(()=>nodeList.value.filter((i)=>i.visible))
         const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(
             ref(filterItems),
             {
@@ -368,7 +370,7 @@ const Tree = defineComponent({
         )
 
         //search列表数据处理
-        const searchItems = computed(()=>nodeList.filter((i)=>{
+        const searchItems = computed(()=>nodeList.value.filter((i)=>{
             if(!i.disabled){
                 if(typeof props.filterNodeMethod ==='function'){
                     return props.filterNodeMethod(i,nodeList,props.filterValue)
@@ -461,7 +463,7 @@ const Tree = defineComponent({
             if(status!==undefined){
                 treeChangeField(source,'checked',status?'checked':'uncheck')
             }else{
-                if(nodeList.some(node=>node.checked==='uncheck' && !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage))){
+                if(nodeList.value.some(node=>node.checked==='uncheck' && !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage))){
                     treeChangeField(source,'checked','checked')
                 }else{
                     treeChangeField(source,'checked','uncheck')
@@ -712,6 +714,7 @@ const Tree = defineComponent({
             }
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
             const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+            console.log(showSearch,props.filterValue)
             return (
                 <div class={["m-tree",props.isTreeSelect?'m-tree_select':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {

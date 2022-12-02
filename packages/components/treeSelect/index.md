@@ -8,12 +8,12 @@ sidebarDepth: 2
 
 ## 类型
 <figure style="display:flex">
-    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio.vue" langue="vue"  title="单选树选择"></demo>
-    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check.vue" langue="vue"  title="多选树选择"></demo>
+    <!-- <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio.vue" langue="vue"  title="单选树选择"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check.vue" langue="vue"  title="多选树选择"></demo> -->
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search.vue" langue="vue"  title="可搜索树选择"></demo>
 </figure>
 
-### 单选树
+<!-- ### 单选树
 <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-lastStage.vue" langue="vue"  title="仅子级可选"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-notLastStage.vue" langue="vue"  title="子父级单独作为选项都可选择"></demo>
@@ -84,7 +84,7 @@ sidebarDepth: 2
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-detachHoverAction.vue" langue="vue"  title="子父级联动，即勾选子级，父级显示为半选状态"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-detachHoverAction-checkStrictly.vue" langue="vue"  title="子父级单独作为一个选项" ></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-detachHoverAction-lastStage.vue" langue="vue"  title="父级仅作为分类，只能勾选子级" ></demo>
-</figure>
+</figure> -->
 
 ## API
 

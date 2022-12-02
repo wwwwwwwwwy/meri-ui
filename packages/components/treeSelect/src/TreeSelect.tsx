@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick } from 'vue'
+import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick, reactive } from 'vue'
 import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
 // import '../styles/index.less'
@@ -9,18 +9,18 @@ import { Item } from '../../utils/types'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
-		const source: Array<TreeNode> = _.clone(props.data)
+		let source= reactive(props.data)
 		const classNames = ref(new Set(['m-tree-select']))
 		//节点props字段处理
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
 		//将树数据转成一维数组给select组件回显使用
 		const options = computed(() => {
-			return flatten(source, null)
+			return flatten(_.cloneDeep(source), null)
 		})
 
 		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size,maxTagTextLength,prefix} = props
@@ -57,6 +57,7 @@ const TreeSelect = defineComponent({
 
 		const search = ref('')
 		const selectOpen = async() => {
+			emit('focus')
 			let top = await tree.value!.scrollToSelected()
 			setTimeout(()=>{
 				nextTick(()=>{
@@ -75,9 +76,11 @@ const TreeSelect = defineComponent({
 		const updateData = () => {
 			selectData.value = treeData.value
 			emit('update:modelValue', selectData.value)
+			emit('confirm',selectData.value)
 		}
 		const cancel = () => {
 			treeData.value = selectData.value
+			emit('cancel')
 		}
 		watch(
 			() => props.modelValue,
@@ -86,7 +89,7 @@ const TreeSelect = defineComponent({
 					selectData.value = newVal
 				}
 			},
-			{ immediate: true }
+			{ immediate: true,deep:true }
 		)
 
 		watch(
@@ -113,8 +116,11 @@ const TreeSelect = defineComponent({
 		)
 		const treeChange = (ids: selectIds[], node: TreeNode) => {
 			if (!props.multiple && node) {
-				nextTick(() => {})
+				nextTick(() => {
+					
+				})
 			}
+			emit("change", ids, node)
 		}
 		const selectOptions = {
 			disabled,
