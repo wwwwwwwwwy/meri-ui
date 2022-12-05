@@ -1,5 +1,5 @@
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList,useIntersectionObserver,useElementVisibility } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect } from 'vue';
+import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect, inject } from 'vue';
 import { MIcon } from "../../components";
 import treeProps, {selectIds, TreeNode} from "./TreeProps"
 // import '../styles/index.less'
@@ -7,11 +7,13 @@ import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
 import {IconMeriComponentArrowDown} from 'meri-icon'
 import _, { isEqual } from 'lodash'
+import { FormItemContextKey } from '../../utils/injectionKey';
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange"],
     setup(props, { slots, attrs, emit }) {
+        const FormItemContext = inject(FormItemContextKey)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height

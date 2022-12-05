@@ -2,7 +2,7 @@
 /*
  * @Description: 日期选择器
  */
-import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition} from 'vue';
+import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition, inject} from 'vue';
 import {DatePickerProps, typeList} from "./DatePickerProps";
 import {IconMeriActionCalendar, IconMeriComponentCancel} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";

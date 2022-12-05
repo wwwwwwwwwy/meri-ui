@@ -63,6 +63,7 @@ export default defineComponent({
 
 		const fieldValue = computed(() => {
 			const model = Form?.model
+			
 			if (!model || !propString.value) {
 				return
 			}
@@ -103,7 +104,7 @@ export default defineComponent({
 				const validator = new AsyncValidator({
 					[modelName]: rules
 				})
-
+				console.log(Form?.model);
 				return validator
 					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
 					.then(() => {
