@@ -9,7 +9,7 @@ import { Item } from '../../utils/types'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
@@ -79,8 +79,22 @@ const TreeSelect = defineComponent({
 			selectData.value = treeData.value
 			if(selectData.value!==props.modelValue){
 				emit('update:modelValue', selectData.value)
+			}
+		}
+		const confirm = () => {
+			selectData.value = treeData.value
+			if(selectData.value!==props.modelValue){
+				emit('update:modelValue', selectData.value)
 				emit('confirm',selectData.value)
 			}
+
+		}
+		const clear = () => {
+			treeData.value = selectData.value
+			if(props.hasConfirm){
+				emit('clear')
+			}
+
 		}
 		const cancel = () => {
 			treeData.value = selectData.value
@@ -136,9 +150,10 @@ const TreeSelect = defineComponent({
 			searchable,
 			hasConfirm,
 			clearable,
-			onConfirm: updateData,
+			onConfirm: confirm,
 			onCancel: cancel,
 			onFocus: selectOpen,
+			onClear:clear,
 			onSearch: (word: string) => (search.value = word),
 			menuSize,
 			maxScrollHeight,
@@ -171,6 +186,7 @@ const TreeSelect = defineComponent({
 							v-model={treeData.value}
 							filterValue={search.value}
 							onChange={treeChange}
+							onComfirmInit={updateData}
 							isTreeSelect
 							v-slots={slots}
 						>
