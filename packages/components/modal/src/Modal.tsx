@@ -59,10 +59,9 @@ const Modal = defineComponent({
                 body.style.overflow = 'hidden'
                 show.value = true
                 nextTick(() => {
-                    console.log(content,'modal')
+                
                     if(content?.value?.clientHeight){
                         if (content.value.clientHeight >= limitHeight) {
-                            console.log('nishishabi')
                             isShadow.value = true
                         }
                     }  
