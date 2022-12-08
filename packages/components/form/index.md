@@ -42,40 +42,31 @@ Form 组件提供了表单验证的功能，只需为 rules 属性传入约定�
 <demo src="./test/dong.vue" langue="vue">
 </demo>
 
-## API
+## 表单 API
 
-### Dropdown Props
+### Form 属性
 
-| 名称       | 类型   | 可选值            | 默认值  | 说明 | 必须 |
-| :--------- | :----- | :---------------- | :------ | :------------- | :------ |
-| options | Array | [] | [] | 数据列表 | No
-| text | String | any | - | 触发下拉菜单的文字内容 | No
-| type | String | text \| button | text | 触发下拉菜单的类型，默认text | No
-| trigger | String | hover \| click | hover | 触发的方式, 默认hover | No
-| showArrow | Boolean | true \| false | false | 下拉框是否显示箭头 | No
-| showSearch | Boolean | true \| false | false | 是否有可搜索下拉框 | No
-| search \| v-model:search | String \| Number | - | '' | 搜索框绑定的值 | No
-| modelValue \| v-model | Boolean | true \| false | false | 手动触发绑定的值 | No
+| 名称       | 类型   | 可选值            | 默认值  | 说明 |
+| :--------- | :----- | :---------------- | :------ | :------------- |
+| model | Object | any | - | 表单数据对象 |
+| rules | Array | any | - | 表单验证规则 |
+| inline | Boolean | true \|false | false | 行内表单模式 |
+| label-position | String | left \| right \| top | hover | 表单域标签的位置， 当设置为 `left` 或 `right` 时，则也需要设置 `label-width` 属性 |
+| label-width | String | - | - | 标签的长度，例如 `'50px'`。 作为 Form 直接子元素的 form-item 会继承该值。 可以使用 `auto` |
+| scroll-to-error | Boolean | true \| false | false | 当校验失败时，滚动到第一个错误表单项 |
+| require-asterisk-position | String | left \| right | left | 星号的位置 |
+| show-message | Boolean | true \| false | true | 是否显示校验错误信息 |
 
-### Options Attributes （options单个对象中的属性）
+### Form 方法
 
 | 参数       | 类型   | 说明 |
 | :--------- | :----- | :---------------- |
-| label | String | 下拉操作项内容 (必须)|
-| key | String | 下拉操作项唯一标识(必须) |
-| disabled | Boolean | 下拉操作项是否禁用 |
-| type | String | 分组下拉的类型（可选值divider） |
-| divider | Boolean | 是否展示分割线 | 
-| slotName | String | 每项插槽的名称 | 
-### Dropdown 插槽
+| validate | `(callback?: (isValid: boolean, fields?: Values) => void) => Promise<void>` | 对整个表单的内容进行验证。 接收一个回调函数，或返回 `Promise`。 |
+| validateField | `(props: Arrayable<string>, callback?: (isValid: boolean, fields?: Values) => void) => Promise<void>` | 验证具体的某个字段。 |
+| clearValidate | `(props?: Arrayable<string>) => void` | 清理某个字段的表单验证信息。 |
+| scrollToField | `(prop: Arrayable<string>) => void` | 滚动到指定的字段 |
+### Form 插槽
 
-| 名称名  | 说明                        |
-| :------ | :-------------------------- |
-| empty | 空状态 |
-| slotName | 每项插槽的名称 | 
-### Dropdown Methods
-| 名称     | 类型                 | 说明                   |
-| -------- | -------------------- | ---------------------- |
-| show | (status: boolean) => void | 下拉菜单展开的回调 |
-| close | (status: boolean) => void | 下拉菜单关闭的回调 |
-| change | (value: string, option: OptionType) => void | 选中值发生变化时触发 |
+| 插槽名 | 说明           | 子标签   |
+| :----- | :------------- | :------- |
+| -      | 自定义默认内容 | FormItem |
