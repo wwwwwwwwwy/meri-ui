@@ -1,4 +1,4 @@
-import { defineComponent, h, toRefs, computed, CSSProperties, inject, ref, Teleport, VNode, Suspense, Fragment, PropType } from 'vue';
+import { defineComponent, h, toRefs, computed, CSSProperties, inject, ref, Teleport, VNode, Suspense, Fragment, PropType, withModifiers } from 'vue';
 import { Column, columns, resizable } from "./TableProps"
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from "meri-icon"
 import { onClickOutside, useElementBounding } from '@vueuse/core';
@@ -115,7 +115,7 @@ const TableSetting = defineComponent({
          * @param state 被修改后台的装填
          */
         const onChange = (item: Column, state: CheckboxState) => {
-
+            debugger;
             if (item.onlyShow) return;
 
             linkageChangeCheckState(item, state)
@@ -135,9 +135,9 @@ const TableSetting = defineComponent({
             }
 
             return <>
-                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable && draggable.value} onClick={() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck)} class="column-item">
+                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable && draggable.value} onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck),["capture"])} class="column-item">
                     {props.resizable ? <img draggable="false" onMouseenter={() => draggable.value = true} onMouseout={() => draggable.value = false} class="column-item-img" src={dots} /> : null}
-                    <CheckBox disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
+                    <CheckBox onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck),["capture"])} disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}></CheckBox>
 
                     {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : null}
 
