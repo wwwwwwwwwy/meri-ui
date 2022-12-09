@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { defineComponent, h, ref, PropType, computed, TransitionGroup, createApp, Teleport, createVNode, render, VNode, nextTick } from 'vue';
+import { defineComponent, h, ref, PropType, computed, TransitionGroup,Transition, createApp, Teleport, createVNode, render, VNode, nextTick } from 'vue';
 import MButton from '../../button/index';
 import { IconMeriActionClose } from 'meri-icon'
 import color from "../../utils/color";
@@ -121,13 +121,12 @@ const Drawer = defineComponent({
 
 
             return (
-                (props.show || props.modelValue) ?
-                    <Teleport to="body">
-                        <TransitionGroup class="m-drawer" name="m-drawer" tag='div'>
+                <Teleport to="body">
+                    <Transition name="m-drawer">
+                    {(props.show || props.modelValue) ?
+                        <div class="m-drawer">
                             {/* 遮罩层 */}
-                            {
-                                props.shadow ? <div className="m-drawer-mask" onClick={clickShadow} style={{height: props.height ? props.height : '100%'}}></div> : null
-                            }
+                            {props.shadow?<div className="m-drawer-mask" onClick={clickShadow} style={{height: props.height ? props.height : '100%'}}></div>:""}
                             <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto', height: props.height ? props.height : '100%'}}>
                                 {/* 头部 */}
                                 <div className="m-drawer-container-header">
@@ -149,9 +148,10 @@ const Drawer = defineComponent({
                                         </div> : null
                                 }
                             </div>
-                        </TransitionGroup>
-                    </Teleport>
-                    : ''
+                        </div>
+                        : ''}
+                    </Transition>
+                </Teleport>
             )
         }
     }
