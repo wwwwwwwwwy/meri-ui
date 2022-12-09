@@ -73,6 +73,12 @@ sidebarDepth: 2
 <demo src="./test/BaseTableTooltips.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+### 设置列必须显示
+
+<demo src="./test/BaseTableOnlyShow.vue" langue="vue"  title="设置列必须显示" desc="通过onlyShow属性设置对应得列必须显示">
+</demo>
+
+
 
 ## 树形表格
 
