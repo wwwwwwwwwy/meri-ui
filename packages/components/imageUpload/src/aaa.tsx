@@ -55,10 +55,6 @@ const Preview = defineComponent({
         //  获取图片地址
         const getSrc = (i: number) => {
 
-            console.log(index.value);
-
-            // i = i || index.value;
-
             const item = files.value[i];
             // 如果找不到则为空
             if (!item) return "";
@@ -153,8 +149,6 @@ const Preview = defineComponent({
         const onLoad = () => {
             if (img.value) {
 
-                console.dir(img.value);
-                debugger;
                 // 获取图片的宽高
                 const { width: imgW, height: imgH } = img.value;
                 // 获取屏幕宽高

@@ -263,13 +263,13 @@ const FileUpload = defineComponent({
 
             // 预览当前图片
             const previewImage = (item: FileType) => {
-                console.log(item);
+           
                 if (item.state === "reject") return;
 
                 if (isPdfByType(item)) {
                     const href = getSrc(item);
                     window.open(href);
-                    // console.log(getSrc(item));
+    
                 }
 
                 if (!isImageByType(item)) return;

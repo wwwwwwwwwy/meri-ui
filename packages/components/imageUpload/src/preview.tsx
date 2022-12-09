@@ -55,10 +55,6 @@ const Preview = defineComponent({
         //  获取图片地址
         const getSrc = (i: number) => {
 
-            console.log(index.value);
-
-            // i = i || index.value;
-
             const item = files.value[i];
             // 如果找不到则为空
             if (!item) return "";

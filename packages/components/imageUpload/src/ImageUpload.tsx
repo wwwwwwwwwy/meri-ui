@@ -35,8 +35,6 @@ const ImageUpload = defineComponent({
             files: propsFiles,
         } = toRefs(props);
 
-        console.log(accepts);
-
 
         // 文件上传的DOM
         const refFile = ref<HTMLInputElement>();

@@ -33,20 +33,20 @@ export default defineComponent({
 			showError.value=true
 		}
 		const closeModal = () => {
-			console.log('nimama')
+		
 			show.value = false
 		}
 		const closeModals = () => {
-			console.log('nimama')
+	
 			shows.value = false
 		}
 		const close = () => {}
 		const openModal = () => {
-			console.log('dddddd')
+		
 			show.value = true
 		}
 		const openModals = () => {
-			console.log('dddddd')
+		
 			shows.value = true
 		}
 		return { showError,openModalError,show, shows,openModals,closeModal,closeModals, close, openModal }

@@ -9,8 +9,6 @@ export const run = async (command: string) => {
   // rf -rf
   return new Promise((resolve) => {
     const [cmd, ...args] = command.split(" ");
-
-    console.log(command);
     // execa这些库 
     const app = spawn(cmd, args, {
       cwd: RootSrc,
