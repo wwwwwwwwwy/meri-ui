@@ -21,21 +21,22 @@ export default defineComponent({
 	},
 	setup() {
 		const data = ref(
-			_.range(20).map(index => {
-				return {
-					disable:index===1,
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
+			[]
+			// _.range(20).map(index => {
+			// 	return {
+			// 		disable:index===1,
+			// 		id: `id-${index}`,
+			// 		'0': index,
+			// 		'1': 100 - index,
+			// 		'2': `占位文字-${index}`,
+			// 		'3': `占位文字-${index}`,
+			// 		'4': `占位文字-${index}`,
+			// 		'5': `占位文字`,
+			// 		'6': `占位文字-${index}`,
+			// 		'7': `占位文字`,
+			// 		'8': `占位文字-${index}`
+			// 	}
+			// })
 		)
 
 		const list = ref(

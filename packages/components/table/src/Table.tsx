@@ -198,7 +198,7 @@ const Table = defineComponent({
             // 改变所有子集的状态
             DeepChildren((item: Row) => {
                 // 禁用的行不进行处理
-                if(!item.disable){
+                if (!item.disable) {
                     item.checked = state;
                 }
             }, tableDataSource.value)
@@ -592,6 +592,15 @@ const Table = defineComponent({
                         }
                     </tbody>
                 </table>
+
+                {/* 暂无数据的显示 */}
+                {
+                    tableDataSource.value.length===0 ? <div class="meri-table-body-nodata">
+                        {
+                            slots.nodata ? slots.nodata() : <m-illustration title="暂无数据" type="noContent"></m-illustration>
+                        }
+                    </div> : null
+                }
             </div>)
         }
 
