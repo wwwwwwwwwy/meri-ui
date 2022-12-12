@@ -94,6 +94,7 @@ const FileUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
+                    Object.assign(item,res.data);
                     // 下载完成
                     item.state = "resolve";
 
@@ -147,7 +148,7 @@ const FileUpload = defineComponent({
         }
 
         // 文件改变的回调
-        const fileChange = (...argu: any) => {
+        const fileChange = async (...argu: any) => {
             if (refFile.value && refFile.value.files) {
                 const fileList = Array.from(refFile.value.files).map(file => {
                     const item: FileType = {
@@ -194,10 +195,11 @@ const FileUpload = defineComponent({
                 // 清空当前的文件
                 refFile.value.value = "";
                 // 返回当前的文件集合
-                fileList.forEach(file => {
+                for (const file of fileList) {
                     files.push(file);
-                    props.upload ? props.upload(file) : upload(file);
-                });
+                    const upload_method = props.upload || upload;
+                    await upload_method(file);
+                }
 
                 emit("upload", files, fileList);
             }
