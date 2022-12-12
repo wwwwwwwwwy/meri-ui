@@ -28,7 +28,6 @@
         background-color: var(--gray-0);
         box-shadow: var(--small-shadow);
         z-index: 6001;
-        transition: all 0.8s;
 
         &-header {
             height: 56px;
@@ -96,16 +95,32 @@
     
     &-enter-active,
     &-leave-active {
-        transition: opacity 1s;
+            transition: all .5s;
+        .m-drawer-mask{
+            transition: all .5s;
+        }
+        .m-drawer-container{
+            transition: all .5s;
+        }
     }
 
     &-enter-from,
     &-leave-to {
-        opacity: 0;
+        .m-drawer-mask{
+            opacity:0;
+        }
+        .m-drawer-container{
+            right:-960px;
+        }
     }
 
     &-enter-to,
     &-leave-from {
-        opacity: 1;
+        .m-drawer-mask{
+            opacity: .5;
+        }
+        .m-drawer-container{
+            right:0;
+        }
     }
 }
