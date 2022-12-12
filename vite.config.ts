@@ -12,6 +12,7 @@ export default defineConfig({
   esbuild: {
     jsxFactory: "h",
     jsxFragment: "Fragment",
+    drop: ['console', 'debugger'],
   },
   build: {
     outDir: path.resolve(__dirname, "dist/dist"),
