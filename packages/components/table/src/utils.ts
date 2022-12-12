@@ -635,7 +635,7 @@ export const getChangeCheckState = (state?: CheckboxState) => {
 export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.uncheck) => {
 
     // 获取自己所有的状态
-    const combine = new Set(rows.map(row => row.checked || CheckboxState.uncheck));
+    const combine = new Set(rows.filter(row=>!row.disable).map(row => row.checked || CheckboxState.uncheck));
 
     if (combine.size === 0) {
         // 自动为空的时候返回不选中

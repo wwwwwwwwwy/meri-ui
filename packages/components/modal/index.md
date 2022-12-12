@@ -29,6 +29,10 @@ componentIndex: 2
 <demo src="./test/type.vue" langue="vue"  title="全屏" desc="宽度固定不用设置宽度">
 </demo>
 
+###  多个弹窗嵌套
+<demo src="./test/type5.vue" langue="vue"  title="多弹窗嵌套" desc="因为多个弹窗可能出现嵌套的情况，为了保证z-index 正常，需要把子弹窗放置到插槽内部">
+</demo>
+
 ## API
 
 ### 属性

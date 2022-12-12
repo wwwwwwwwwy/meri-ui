@@ -32,6 +32,7 @@ export default defineComponent({
 	emits: ['select', 'active', 'updateSearch'],
 	components: { MInput },
 	setup(props, { emit, slots }) {
+		debugger;
 		const active: any = ref<string | undefined>(props.activeItem)
 		const search = ref<string | number>(props.search)
 		const ScorllbarRef = ref<any>(null)

@@ -192,6 +192,8 @@ export type Row = {
     parent?: Row,
     // 当前行的层级（树形菜单需要使用）
     level?: number,
+    // 当前行disable
+    disable?:false,
     // 其他业务数据的值
     [propName: string]: any
 };

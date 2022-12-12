@@ -4,7 +4,7 @@
  * @LastEditors: Devin
  * @LastEditTime: 2022-08-01 11:36:25
  */
-import { defineComponent, h, computed, ref, CSSProperties } from 'vue'
+import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps } from './props'
 import type { ExtractPropTypes } from 'vue'
 import { resolveWrappedSlot } from './resolve-slot'
@@ -20,9 +20,14 @@ export default defineComponent({
 	name: 'Tag',
 	props: tagProps,
 	setup(props) {
-		const { type, size, icon, color, bgColor, dot } = props
+		const { type, size, icon, dot } = props
 		let padding = ref(type ? '0 var(--padding-3)' : size === 'large' ? '0 var(--padding-2)' : '0 var(--padding-1)')
-		const textColor = ref(color || typeColor[type])
+		const {color,bgColor} = toRefs(props);
+		let textColor = ref(color.value || typeColor[type])
+		
+		watch(color,(color)=>{
+			textColor.value = color || typeColor[type];
+		})
 		// 计算css变量
 		const cssVarsRef = computed(() => {
 			return {
@@ -30,7 +35,7 @@ export default defineComponent({
 				'--m-tag-color': dot ? '#2B2F36' : textColor.value,
 				'--m-tag-bg-color': dot
 					? 'initial'
-					: bgColor || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
+					: bgColor.value || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
 				'--m-tag-border-radius': type ? '12px' : 'var(--samll-radius)'
 			}
 		})
@@ -49,7 +54,7 @@ export default defineComponent({
 	},
 	render() {
 		const { Classes, cssVars, typeStyle, type, icon, dot, textColor, TypeStyleIcon } = this
-
+	
 		return (
 			<div class={Classes} style={cssVars as CSSProperties}>
 				{dot ? (

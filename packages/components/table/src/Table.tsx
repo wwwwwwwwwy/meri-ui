@@ -197,7 +197,10 @@ const Table = defineComponent({
             const state = checkState || getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
             DeepChildren((item: Row) => {
-                item.checked = state;
+                // 禁用的行不进行处理
+                if(!item.disable){
+                    item.checked = state;
+                }
             }, tableDataSource.value)
 
 
@@ -329,15 +332,6 @@ const Table = defineComponent({
                 </span>
                 <span class="meri-table-tooltips—cancel" onClick={click}>取消选择</span>
             </div>)
-
-            // return (<Teleport to="body" key={checkeds.value.length}>
-            //     <div style={style} class="meri-table-tooltips">
-            //         <span>
-            //             {slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}
-            //         </span>
-            //         <span class="meri-table-tooltips—cancel" onClick={click}>取消选择</span>
-            //     </div>
-            // </Teleport>)
         }
 
         /**
@@ -475,8 +469,10 @@ const Table = defineComponent({
                 };
             }
 
+            row.disable
+
             return props.checkbox ? (<th rowspan={rowspan} style={style} class="meri-table-element-td meri-table-checkbox">
-                <CheckBox onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox>
+                <CheckBox disabled={row.disable} onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox>
             </th>) : null
         }
 
