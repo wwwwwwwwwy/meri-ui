@@ -33,6 +33,10 @@ componentIndex: 2
 <demo src="./test/type5.vue" langue="vue"  title="多弹窗嵌套" desc="因为多个弹窗可能出现嵌套的情况，为了保证z-index 正常，需要把子弹窗放置到插槽内部">
 </demo>
 
+###  手动进行关闭
+<demo src="./test/type6.vue" langue="vue"  title="关闭控制权移交到开发，不自动进行关闭" desc="可能出现关闭弹窗二次确认的情况，点击顶部×或取消不直接进行关闭，由用户自己通过visible 的值进行控制">
+</demo>
+
 ## API
 
 ### 属性
@@ -40,7 +44,8 @@ componentIndex: 2
 | 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
 | type     | String  | info / error / deafult/full                       | info  | 类型控制 |
-| closeable     | Boolean  | true/false | false | 是否关闭按钮                                                   |
+| closeable     | Boolean  | true/false | false | 是否关闭按
+| autoClose     | Boolean  | true/false | true | 是否自动关闭弹窗（执行update:visible）                                                   |
 | v-model:visible  | Boolean |  true/false   |  默认关闭  |弹窗的打开和开起                                                 |
 |  title | String |  '' |  默认值为空 |弹窗标题|
 |  width | Number |  number | 640 |deafult类型弹窗的自定义宽度|
