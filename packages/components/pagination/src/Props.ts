@@ -2,14 +2,15 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:13:37
  * @LastEditors: Devin
- * @LastEditTime: 2022-09-05 16:51:49
+ * @LastEditTime: 2022-12-26 16:46:23
  */
 import { ExtractPropTypes, PropType } from 'vue'
 import { usePaginationValidator } from './pagination-tool'
 const { pagerCountValidator, layoutValidator } = usePaginationValidator()
 const props = {
 	total: { type: [Number, String] as PropType<string | number>, default: 0 }, // 总数
-	pageNum: { type: [Number, String], default: 1 }, // 当前页数
+	pageNum: Number, // 当前页数
+	defaultPageNum: { type: [Number], default: 1 },
 	pageSize: { type: [Number, String], default: () => 20 }, // 每页显示条数
 	sizesList: { type: Array, default: () => [10, 20, 30, 50, 100] }, // 每页显示条数的选项设置
 	pagerCount: {

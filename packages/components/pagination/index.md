@@ -42,7 +42,8 @@ sidebarDepth: 2
 | **名称** | **类型** | **可选值**                                                   | **默认值**                    | **说明**     |
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
 | total | string \| number | -                                                            | -                             | 总数 |
-| page-num | string \| number | -                                                      | `1` | 当前页数 |
+| page-num / v-model:page-num | number | -                                                      | - | 当前页数 |
+| default-page-number | number | - | `1` | 默认页数 |
 | page-size | string \| number | - | `10`                                        | 每页显示条数                 |
 | sizes-list | array  | -                                                            | `[ 10, 20, 50, 100 ]` | 每页显示条数的选项设置 |
 | pager-count | string \| number | - | `7`                                              | 最大页码数，须为大于等于 5 且小于等于 21 的奇数 |

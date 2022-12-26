@@ -2,7 +2,7 @@
  * @Description: 
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2022-09-06 17:20:29
+ * @LastEditTime: 2022-12-26 14:44:12
  * @LastEditors: Devin
  * @Reference: 
  */
@@ -20,6 +20,7 @@ export default defineComponent({
   emits: ['show', 'hide'],
   setup(props: PopoverProps, { slots, attrs, emit, expose }) {
     const { content, offset, showAnimation } = toRefs(props);
+    console.log(showAnimation);
     // 定义
     const origin = ref<HTMLElement>();
     const popoverRef = ref<HTMLElement>();
