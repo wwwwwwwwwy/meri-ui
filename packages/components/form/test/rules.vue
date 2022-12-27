@@ -46,6 +46,8 @@
 				<m-button @click="clearValidate">取消</m-button>
 			</m-form-item>
 		</m-form>
+
+		<p>可单独使用<b>m-form-item</b>组件</p>
 		<m-form-item
 			label="邮箱"
 			:item-model="params.email"
@@ -56,6 +58,7 @@
 			<m-input v-model="params.email"></m-input>
 		</m-form-item>
 		<m-button @click="checkForm">单独校验</m-button>
+		<m-button @click="clearForm">单独清空</m-button>
 	</div>
 </template>
 
@@ -413,7 +416,15 @@ export default defineComponent({
 			})
 		}
 		const checkForm = () => {
-			item.value.validate();
+			item.value.validate().then((res: any)=>{
+				console.log(res);
+				
+			}).catch((error:any)=>{
+				console.log(error.fields);
+			})
+		}
+		const clearForm = () => {
+			item.value.clearValidate()
 		}
 		return {
 			params,
@@ -430,7 +441,8 @@ export default defineComponent({
 			onChange() {
 				console.log(params.value.treeSelect)
 			},
-			checkForm
+			checkForm,
+			clearForm
 		}
 	}
 })
