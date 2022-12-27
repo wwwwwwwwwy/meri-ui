@@ -35,7 +35,7 @@ let initialValue: any = undefined
 export default defineComponent({
 	name: 'FormItem',
 	props: formItemProps,
-	setup(props, { slots }) {
+	setup(props, { slots, expose }) {
 		const Form = inject(FormContextKey)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
@@ -53,7 +53,10 @@ export default defineComponent({
 					selfRules.push(...converArray(tempRules))
 				}
 			}
+			
+
 			return selfRules
+			
 		})
 
 		const propString = computed(() => {
@@ -63,7 +66,7 @@ export default defineComponent({
 
 		const fieldValue = computed(() => {
 			const model = Form?.model
-			
+
 			if (!model || !propString.value) {
 				return
 			}
@@ -96,6 +99,8 @@ export default defineComponent({
 		 * @return {*}
 		 */
 		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
+			console.log(isRequired.value);
+			
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
@@ -104,7 +109,6 @@ export default defineComponent({
 				const validator = new AsyncValidator({
 					[modelName]: rules
 				})
-				console.log(Form?.model);
 				return validator
 					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
 					.then(() => {
@@ -172,7 +176,7 @@ export default defineComponent({
 			FormItem
 		})
 		provide(FormItemContextKey, context)
-
+		expose({ validate, clearValidate })
 		return () => (
 			<div class={formItemClassComputed.value} ref={FormItem}>
 				{labelRender()}

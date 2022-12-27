@@ -39,13 +39,23 @@
 				<m-switch v-model="params.switch"></m-switch>
 			</m-form-item>
 			<m-form-item label="树选择" prop="treeSelect">
-				<m-tree-select :data="treeData" v-model="params.treeSelect" clearable @change="onChange"/>
+				<m-tree-select :data="treeData" v-model="params.treeSelect" clearable @change="onChange" />
 			</m-form-item>
 			<m-form-item>
 				<m-button type="primary" @click="sumbit">提交</m-button>
 				<m-button @click="clearValidate">取消</m-button>
 			</m-form-item>
 		</m-form>
+		<m-form-item
+			label="邮箱"
+			:item-model="params.email"
+			:rules="{ required: true, message: '请输入邮箱', trigger: 'blur' }"
+			ref="item"
+			prop="email"
+		>
+			<m-input v-model="params.email"></m-input>
+		</m-form-item>
+		<m-button @click="checkForm">单独校验</m-button>
 	</div>
 </template>
 
@@ -88,8 +98,8 @@ export default defineComponent({
 			}
 		}
 		const validateEmail = (rule: any, value: any, callback: any) => {
-			console.log(value);
-			
+			console.log(value)
+
 			if (value.length == 0) {
 				callback(new Error('请选择'))
 			} else {
@@ -119,6 +129,7 @@ export default defineComponent({
 		})
 
 		const Mform = ref<any>(null)
+		const item = ref<any>(null)
 		const listAddress = ref([
 			{
 				id: '1',
@@ -401,6 +412,9 @@ export default defineComponent({
 				console.log(error)
 			})
 		}
+		const checkForm = () => {
+			item.value.validate();
+		}
 		return {
 			params,
 			list,
@@ -408,13 +422,15 @@ export default defineComponent({
 			treeData,
 			rules,
 			Mform,
+			item,
 			sumbit,
 			clearValidate() {
 				Mform.value.clearValidate('')
 			},
 			onChange() {
-				console.log(params.value.treeSelect);
-			}
+				console.log(params.value.treeSelect)
+			},
+			checkForm
 		}
 	}
 })
