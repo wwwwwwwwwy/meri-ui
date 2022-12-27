@@ -4,7 +4,7 @@
  * @LastModifiedBy:   Sam
  * @LastModifiedTime: 2022-03-04 06:31:44
  */
-import { ref, computed, watchEffect, Component, getCurrentInstance } from 'vue'
+import { ref, computed, watchEffect, Component, getCurrentInstance, nextTick, watch, onMounted } from 'vue'
 import total from './components/total'
 import totalPages from './components/totalPages'
 import prev from './components/prev'
@@ -53,6 +53,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 			innerCurrentPage.value = newCurrentPage
 			if (hasCurrentPageListener) {
 				emit('update:page-num', newCurrentPage)
+				emit('page-change', newCurrentPage)
 			}
 		}
 	})
@@ -83,9 +84,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
 
 		// 限制页码的边界值，最小为 1，最大不超过总页数
 		currentPage.value = num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num
-		if (isEmit) {
-			emit('page-change', currentPage.value)
-		}
 	}
 
 	/**
@@ -96,15 +94,23 @@ export const usePagination = (props: PaginationType, emit: any) => {
 		currentPageSize.value = Number(v)
 		emit('size-change', currentPageSize.value)
 	}
-
-	watchEffect(() => {
+	const changeTotalOrSize = () => {
 		// 根据传入的 total 计算总页数
 		totalPagesNum.value = Math.ceil((props.total as number) / currentPageSize.value)
 
 		// 相应的，在每页条数和总页数有变化时，需要重新设定当前激活页，以防止溢出边界值的情况
 		if (totalPagesNum.value) {
-			setCurrentPage('page', currentPage.value, false)
+			setCurrentPage('page', currentPage.value)
 		}
+	}
+	watch(
+		() => [props.total, currentPageSize.value],
+		() => {
+			changeTotalOrSize()
+		}
+	)
+	onMounted(() => {
+		changeTotalOrSize()
 	})
 
 	// 总条数
