@@ -1,4 +1,16 @@
-import { defineComponent, h, ref, Ref, computed, watch, watchEffect, onUnmounted, onMounted, nextTick, reactive } from 'vue'
+import {
+	defineComponent,
+	h,
+	ref,
+	Ref,
+	computed,
+	watch,
+	watchEffect,
+	onUnmounted,
+	onMounted,
+	nextTick,
+	inject
+} from 'vue'
 import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
 // import '../styles/index.less'
@@ -6,11 +18,14 @@ import _, { isEqual } from 'lodash'
 import Tree from '../../tree/src/Tree'
 import Select from '../../select/src/Select'
 import { Item } from '../../utils/types'
+import { FormItemContextKey } from '../../utils/injectionKey'
+
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear'],
 	setup(props, { slots, attrs, emit, expose }) {
+		const FormItemContext = inject(FormItemContextKey)
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
 		const classNames = ref(new Set(['m-tree-select']))
@@ -25,15 +40,29 @@ const TreeSelect = defineComponent({
 			return flatten(source.value, null)
 		})
 
-		let { clearable, searchable, hasConfirm, disabled, multiple, mode,menuSize,maxTagCount,placeholder,autoClearSearch,size,maxTagTextLength,prefix} = props
-		hasConfirm = props.multiple?hasConfirm:false
+		let {
+			clearable,
+			searchable,
+			hasConfirm,
+			disabled,
+			multiple,
+			mode,
+			menuSize,
+			maxTagCount,
+			placeholder,
+			autoClearSearch,
+			size,
+			maxTagTextLength,
+			prefix
+		} = props
+		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, parent: TreeNode | null) => {
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
 				node.parent = parent
-				node.showName =props.showParentName?searchLabel(node):node[nodeLabel]
+				node.showName = props.showParentName ? searchLabel(node) : node[nodeLabel]
 				arr.push(node)
 				if (node[nodeChildren] && node[nodeChildren].length) {
 					arr = [...arr, ...flatten(node[nodeChildren], node)]
@@ -58,20 +87,22 @@ const TreeSelect = defineComponent({
 		const maxScrollHeight = 308
 
 		const search = ref('')
-		const selectOpen = async() => {
-			emit('focus')
+		const selectOpen = async () => {
 			let top = await tree.value!.scrollToSelected()
-			setTimeout(()=>{
-				nextTick(()=>{
+			setTimeout(() => {
+				nextTick(() => {
 					select.value?.scrollToPos(top as number)
 				})
-			},100)
+			}, 100)
 		}
-		watch(()=>search.value,(newVal,oldVal)=>{
-			if(props.searchable && !isEqual(newVal,oldVal) && newVal===''){
-				selectOpen()
+		watch(
+			() => search.value,
+			(newVal, oldVal) => {
+				if (props.searchable && !isEqual(newVal, oldVal) && newVal === '') {
+					selectOpen()
+				}
 			}
-		})
+		)
 		const selectData: Ref<selectIds[]> = ref([])
 		const treeData: Ref<selectIds[]> = ref([])
 
@@ -117,7 +148,7 @@ const TreeSelect = defineComponent({
 			selectData,
 			() => {
 				treeData.value = selectData.value
-				if(!multiple){
+				if (!multiple) {
 					select.value?.blur()
 				}
 				nextTick(() => {
@@ -138,8 +169,10 @@ const TreeSelect = defineComponent({
 		const treeChange = (ids: selectIds[], node: TreeNode) => {
 			if (!props.multiple && node) {
 				nextTick(() => {
-
+					FormItemContext && FormItemContext?.validate('change').catch(() => {})
 				})
+			} else {
+				FormItemContext && FormItemContext?.validate('change').catch(() => {})
 			}
 			emit("change", ids, node)
 		}
@@ -168,7 +201,6 @@ const TreeSelect = defineComponent({
 			tree.value?.checkAll(status)
 		}
 		const renderFn = () => {
-
 			return (
 				<div class={Array.from(classNames.value)}>
 					<Select
@@ -181,7 +213,7 @@ const TreeSelect = defineComponent({
 					>
 						<Tree
 							ref="tree"
-							class={props.menuSize==='auto'?'isMenuSize':''}
+							class={props.menuSize === 'auto' ? 'isMenuSize' : ''}
 							{...props}
 							v-model={treeData.value}
 							filterValue={search.value}
@@ -189,8 +221,7 @@ const TreeSelect = defineComponent({
 							onComfirmInit={updateData}
 							isTreeSelect
 							v-slots={slots}
-						>
-						</Tree>
+						></Tree>
 					</Select>
 				</div>
 			)

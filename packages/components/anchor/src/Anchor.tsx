@@ -64,15 +64,17 @@ export default defineComponent({
 				state.markerShow = true
 
 				nextTick(() => {
-					let activeDomCss = `.m-anchor-item-label[href="#${currentID}"]`
+					let activeDomClass = `.m-anchor-item-label[href="#${currentID}"]`
 					if (state.isHashWeb) {
-						activeDomCss = `.m-anchor-item-label[hash-href="#${currentID}"]`
+						activeDomClass = `.m-anchor-item-label[hash-href="#${currentID}"]`
 					}
 
-					const activeDom: any = MAnchor.value.querySelector(activeDomCss)
-
+					const activeDom: HTMLElement = MAnchor.value.querySelector(activeDomClass)
+					const activeDomBoxClass = `${activeDomClass} .m-anchor-item-label-box`
+					const activeDomBox: HTMLElement = MAnchor.value.querySelector(activeDomBoxClass)
 					if (props.showRail) {
-						const marker: any = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
+						const marker: HTMLElement = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
+						marker.style.height = activeDomBox.offsetHeight + 'px';
 						marker.style.top =
 							activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 					}
@@ -122,7 +124,7 @@ export default defineComponent({
 		const setFixe = (type: any = false) => {
 			if (type) {
 				state.fixeStyle = { ...state.fixeStyle, ...props.position }
-				;(state.fixeStyle as any).position = 'fixed'
+					; (state.fixeStyle as any).position = 'fixed'
 				state.fixeStyle['z-index'] = props.zIndex
 				state.isOffset = true
 			} else {
@@ -211,20 +213,20 @@ export default defineComponent({
 					<a
 						class={{
 							'm-anchor-item-label': true,
-							active: active === linkHref(node) && markerShow,
-							'm-ellipsis': this.showOverflowTooltip
+							active: active === linkHref(node) && markerShow
+
 						}}
 						onClick={e => this.activeLink(node, e)}
 						{...this.isHashWebFun(node)}
 						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px' }}
 						v-ellipsis={{ theme: this.ellipsisTheme, disabled: !this.showOverflowTooltip }}
 					>
-						{node.label}
+						<div class={{ "m-anchor-item-label-box": true, 'm-ellipsis': this.showOverflowTooltip }}>{node.label}</div>
 					</a>
 					{node.children
 						? node.children.map((item: any) => {
-								return createNode(item, index + 1)
-						  })
+							return createNode(item, index + 1)
+						})
 						: null}
 				</div>
 			)

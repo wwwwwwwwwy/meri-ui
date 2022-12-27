@@ -35,7 +35,8 @@ let initialValue: any = undefined
 export default defineComponent({
 	name: 'FormItem',
 	props: formItemProps,
-	setup(props, { slots }) {
+	emits: ['validateHandle'],
+	setup(props, { slots, expose ,emit}) {
 		const Form = inject(FormContextKey)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
@@ -53,6 +54,7 @@ export default defineComponent({
 					selfRules.push(...converArray(tempRules))
 				}
 			}
+
 			return selfRules
 		})
 
@@ -63,7 +65,11 @@ export default defineComponent({
 
 		const fieldValue = computed(() => {
 			const model = Form?.model
+
 			if (!model || !propString.value) {
+				if (props.itemModel !== undefined) {
+					return props.itemModel
+				}
 				return
 			}
 			const value = props.itemModel !== undefined ? props.itemModel : model[propString.value]
@@ -103,7 +109,6 @@ export default defineComponent({
 				const validator = new AsyncValidator({
 					[modelName]: rules
 				})
-
 				return validator
 					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
 					.then(() => {
@@ -137,20 +142,26 @@ export default defineComponent({
 		const onValidationSuccessHandle = () => {
 			setFormItemState('success')
 			validateMessage.value = ''
+			emit('validateHandle', true)
 		}
 
 		const onValidationFailedHandle = (errorMsg: string) => {
 			setFormItemState('error')
 			validateMessage.value = errorMsg
+			emit('validateHandle', false)
 		}
 
 		onMounted(() => {
 			Form?.addField(context)
 			initialValue = clone(Form?.model)
 		})
+
 		const labelRender = () => {
 			return slots.label?.() || props.label ? (
 				<label class={bem('label')} style={{ width: labelWidth.value }}>
+					{isRequired.value && Form?.requireAsteriskPosition === undefined && (
+						<span class={[bem('label-required'), bem('label-required-left')]}>*</span>
+					)}
 					{isRequired.value && Form?.requireAsteriskPosition === 'left' && (
 						<span class={[bem('label-required'), bem('label-required-left')]}>*</span>
 					)}
@@ -171,7 +182,7 @@ export default defineComponent({
 			FormItem
 		})
 		provide(FormItemContextKey, context)
-
+		expose({ validate, clearValidate })
 		return () => (
 			<div class={formItemClassComputed.value} ref={FormItem}>
 				{labelRender()}

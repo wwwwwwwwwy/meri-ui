@@ -8,7 +8,7 @@
 import { defineComponent, h, PropType, StyleValue, inject } from 'vue'
 import { Disabled } from '../../utils/types'
 import { State } from './RadioProps'
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const CheckboxProps = {
   // 禁用
   disabled: {
@@ -42,10 +42,10 @@ const Radio = defineComponent({
   props: CheckboxProps,
   emits: ['click', 'input', 'change', 'update:modelValue'],
   setup(props, { slots, attrs, emit }) {
-
+    const FormItemContext = inject(FormItemContextKey);
     return () => {
       // const RadioGroupValue: any = inject('RadioGroupValue')?.value
-
+      
       const style: StyleValue & any = {
         "--size": `${props.size}px`,
         "--margin": `${props.margin}px`,
@@ -68,6 +68,7 @@ const Radio = defineComponent({
         emit('input', event)
         emit('change', event)
         emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked)
+        FormItemContext && FormItemContext?.validate('change').catch(()=>{})
         // }
       }
 

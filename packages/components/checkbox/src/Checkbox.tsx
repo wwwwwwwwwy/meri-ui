@@ -5,11 +5,11 @@
  * @LastEditTime: 2022-09-11 16:06:10
  * @Description: 头像组件
  */
-import { defineComponent, h, ref, PropType, StyleValue } from 'vue';
+import { defineComponent, h, ref, PropType, StyleValue, inject } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
 import { IconMeriActionDone, IconMeriActionMinus } from 'meri-icon'
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const CheckboxProps = {
     // 禁用
     disabled: {
@@ -30,7 +30,7 @@ const Checkbox = defineComponent({
     props: CheckboxProps,
     emits: ['click', "input", "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
-
+        const FormItemContext = inject(FormItemContextKey);
         return () => {
             const onClick = (event: Event) => {
                 if (props.disabled) {
@@ -42,6 +42,7 @@ const Checkbox = defineComponent({
                 emit('click', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('change', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
+                FormItemContext && FormItemContext?.validate('change').catch(()=>{})
             };
 
             // 获取最上级的Class

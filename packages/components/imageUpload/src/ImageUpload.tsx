@@ -5,7 +5,7 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, } from 'vue';
+import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, inject, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriActionAdd, IconMeriComponentCancel } from 'meri-icon'
@@ -13,7 +13,7 @@ import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
 import color from "../../utils/color";
 import { useDraggable } from '@vueuse/core';
 import Preview from "./preview";
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const ImageUpload = defineComponent({
     name: "ImageUpload",
     props: imageUploadProps,
@@ -22,7 +22,7 @@ const ImageUpload = defineComponent({
         Button,
     },
     setup(props, { slots, emit, expose }) {
-
+    const FormItemContext = inject(FormItemContextKey)
         let {
             limit,
             multiple,
@@ -192,6 +192,7 @@ const ImageUpload = defineComponent({
                 }
 
                 emit("upload", files, fileList);
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
             }
         }
 
