@@ -38,7 +38,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 	 */
 	// const currentPage = ref(Number(props.pageNum));
 	const vnodeProps = getCurrentInstance()?.vnode.props || {}
-	const hasCurrentPageListener = 'onUpdate:pageNum' in vnodeProps || 'onUpdate:page-num' in vnodeProps
+	const hasCurrentPageListener = 'onUpdate:pageNum' in vnodeProps || 'onUpdate:page-num' in vnodeProps || 'onPageChange' in vnodeProps
 	const innerCurrentPage = ref(props.defaultPageNum || 1)
 	const currentPage = computed<number>({
 		get() {
