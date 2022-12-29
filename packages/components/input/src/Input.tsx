@@ -36,9 +36,9 @@ const Input = defineComponent({
         // 绑定对应得事件回调
         useEventListener(input||textarea, 'input', (e: Event) => {
 
-            if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
-                input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
-            }
+            // if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
+            //     input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
+            // }
 
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
             formItemContext && formItemContext?.validate('change').catch(()=>{})
