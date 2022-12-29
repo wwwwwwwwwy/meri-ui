@@ -77,6 +77,12 @@ const Input = defineComponent({
              emit("update:modelValue", "");
              emit('clear', '');
          }
+         let mousemove = ()=> {
+             classNamesInner.value.add('hover')
+         }
+         let mouseleve = ()=> {
+             classNamesInner.value.delete('hover')
+         }
 
         return () => {
 
@@ -105,7 +111,7 @@ const Input = defineComponent({
                 }
 
                 //清空图标 +  后图标
-                const hasClear = props.clearable && props.modelValue?.length;
+                const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover')||classNamesInner.value.has('focus'));
                 if (props.suffixIcon || slots.suffix || hasClear) {
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
@@ -205,7 +211,7 @@ const Input = defineComponent({
             return (
                 <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ?( props.type === "password" || props.type === "vericode"?(props.height || 40)+'px': props.height + 'px' ): '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
                     {prefixText}
-                    <div class={["inner-input", Array.from(classNamesInner.value)]} >
+                    <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
 
                         {prefixIcon}
                         {input}
