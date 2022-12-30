@@ -69,9 +69,10 @@ sidebarDepth: 2
 | size          | Size                       | large/medium/small | medium           | 文件上传按钮的大小                                                       |
 | type          | String                     | "drop"/"button"    | button           | 上传的展示形式，是拖拽上传，还是按钮上传（只是外观不同，本身都支持拖拽） |
 | disabled      | Boolean                    | true/false         | false            | 是否禁用上传文件                                                         |
-| uplaodStlye   | Object                     | 无                 | 上传按钮的样式   | 上传按钮的样式                                                           |
-| fileListStyle | Object                     | 无                 | 已上传列表的样式 | 已上传列表的样式                                                         |
-| fileItemStyle | Object                     | 无                 | 已上传文件的样式 | 已上传文件的样式                                                         |
+| uplaodStlye   | Object                     | 无                 | 上传按钮的样式    | 上传按钮的样式                                                           |
+| fileListStyle | Object                     | 无                 | 已上传列表的样式  | 已上传列表的样式                                                         |
+| errorText     | String                     | 无                 | 文件体积过大      | 报错文案                                                               |
+| valite        | (item: FileType) => string | void               | 无               | 自定义校验方法，校验完成后可以将错误提示信息返回                          |
 | dropTitle     | String                     | 无                 | 无               | 拖拽区域文字                                                             |
 | dropContent   | String                     | 无                 | 无               | 拖拽区域内容文字                                                         |
 | files         | FileType[]                 | 无                 | []               | 已经上传的文件集合                                                       |

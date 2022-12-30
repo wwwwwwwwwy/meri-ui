@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-12-30 16:23:36
  * @Description: 横幅组件
  */
 import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, } from 'vue';
@@ -37,7 +37,8 @@ const FileUpload = defineComponent({
             files: propsFiles,
             fileListStyle,
             fileItemStyle,
-            uplaodStlye
+            uplaodStlye,
+            errorText
         } = toRefs(props);
 
         // 文件上传的DOM
@@ -178,7 +179,7 @@ const FileUpload = defineComponent({
                     fileList.forEach(item => {
                         if (item.size && item.size > fileSize.value) {
                             item.state = "reject";
-                            item.message = FileMessage.oversize;
+                            item.message = errorText?.value || FileMessage.oversize;
                         }
                     });
                 }

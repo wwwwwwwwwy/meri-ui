@@ -119,6 +119,10 @@ const fileUploadProps = {
     },
     valite: {
         type: Function as PropType<(item: FileType) => string | void>
+    },
+    errorText:{
+        type: String as PropType<string>,
+        default: '文件体积过大'
     }
 } as const;
 
