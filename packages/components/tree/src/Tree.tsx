@@ -446,11 +446,12 @@ const Tree = defineComponent({
                     tempList = [...tempList,...current.parent[nodeChildren]]
                     current = current.parent
                 }
+                let maxHeight:Number = props.isTreeSelect?props.maxScrollHeight:treeHeight
                 if(props.virtual){
                     tempList.forEach((i)=>i.visible = true)
                     nextTick(()=>{
                         let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
-                        if(index*props.itemHeight>treeHeight){
+                        if(index*props.itemHeight>maxHeight){
                             scrollTo(index)
                             resolve(index*props.itemHeight)
                         }
@@ -458,7 +459,7 @@ const Tree = defineComponent({
                 }else{
                     nextTick(()=>{
                         let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]].offsetTop
-                        if(top>treeHeight){
+                        if(top>maxHeight){
                             mTree.value.scrollTo(0,top)
                             resolve(top)
                         }
