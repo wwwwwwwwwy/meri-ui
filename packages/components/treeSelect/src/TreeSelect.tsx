@@ -221,7 +221,9 @@ const TreeSelect = defineComponent({
 							onComfirmInit={updateData}
 							isTreeSelect
 							v-slots={slots}
-						></Tree>
+							maxScrollHeight={maxScrollHeight}
+						>
+						</Tree>
 					</Select>
 				</div>
 			)
