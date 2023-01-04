@@ -233,6 +233,9 @@ const Select = defineComponent({
 			}
 			// refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
+			if(!selfOpen.value && props.hasConfirm){
+				emit('cancel', getSelectIds.value)
+			}
 		}
 
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
