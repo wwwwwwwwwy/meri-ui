@@ -130,10 +130,10 @@ const Modal = defineComponent({
                 } else if ((typeObj[props.type] == 'default') && show.value) {
 
                     return <aside class='m-modal-main' style={{ marginLeft: -(props.width / 2) + 'px', width: props.width + 'px', top: topValue.value || '60px' }} ref='modal'>
-                        <header>
+                        {slots.header ? <header>{slots.header?.()}</header> : <header>
                             <div class='m-modal-main-title'>{props.title}</div>
                             {props.closeable ? <div class='m-modal-main-svg' onClick={cancel}><IconMeriComponentClose size={24} /></div> : null}
-                        </header>
+                        </header>}
                         <div class='m-modal-main-content' ref='content' >
                             {slots.content?.()}
                         </div>
