@@ -136,7 +136,7 @@ const DatePicker = defineComponent({
             // UI - 选中结果
             const resultUI = (<div
                 ref="trigger"
-                class={['m-date-picker__result', props.disabled && 'disabled']}
+                class={['m-date-picker__result', props.disabled && 'disabled',props.errorInfo && 'error']}
                 style={{width: `${props.width}px`}}
                 onClick={handleClickTrigger}
             >
@@ -150,6 +150,7 @@ const DatePicker = defineComponent({
                     class='clear-icon'
                     onClick={handleClear}
                 />}
+                {props.errorInfo && <div class='m-date-picker__result_error'>{props.errorInfo}</div>}
             </div>)
 
             // 滚动条区域

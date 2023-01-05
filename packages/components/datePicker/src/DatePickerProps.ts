@@ -53,6 +53,11 @@ const DatePickerProps = {
     timeFormat: {
         type: String,
         default: 'hms'
+    },
+    // 错误信息
+    errorInfo: {
+        type: String,
+        default: ''
     }
 }
 
