@@ -1,6 +1,6 @@
 {
   "name": "meri-plus",
-  "version": "0.1.17",
+  "version": "0.1.20",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
@@ -32,7 +32,8 @@
     "build:docs": "vitepress build",
     "serve": "./node_modules/.bin/vitepress serve",
     "dev": "pnpm -C play dev",
-    "build": "gulp -f build/index.ts",
+    "sync_version": "bump-version",
+    "build": "npm run sync_version && gulp -f build/index.ts",
     "push": "cd ./dist && npm publish && cnpm sync meri-plus",
     "make": "gulp -f build/make.ts",
     "genarate": "vite build -c vite.config.ts"
@@ -83,6 +84,7 @@
     "less": "^4.1.2",
     "lodash": "^4.17.21",
     "meri-icon": "^1.1.17",
+    "npm-auto-bump-patch": "^1.0.4",
     "vite-plugin-dts": "^1.7.0",
     "vue3-lottie": "^2.3.0"
   }
