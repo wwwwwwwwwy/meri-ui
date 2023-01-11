@@ -33,7 +33,8 @@
     "serve": "./node_modules/.bin/vitepress serve",
     "dev": "pnpm -C play dev",
     "sync_version": "bump-version",
-    "build": "npm run sync_version && gulp -f build/index.ts",
+    "build": "gulp -f build/index.ts",
+    "push_build": "npm run sync_version && gulp -f build/index.ts",
     "push": "cd ./dist && npm publish && cnpm sync meri-plus",
     "make": "gulp -f build/make.ts",
     "genarate": "vite build -c vite.config.ts"
