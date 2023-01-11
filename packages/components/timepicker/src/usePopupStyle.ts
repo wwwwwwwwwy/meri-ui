@@ -26,6 +26,7 @@ export type OptionsType = {
 }
 
 export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) => {
+
 	const { align = undefined, level = undefined, topOffset = 0, leftOffset = 0, padding = 0 } = options
 
 	const rect = reactive(useElementBounding(target, { reset: false, immediate: true }))
@@ -35,7 +36,7 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 	const cssStyleVars = reactiveComputed(() => {
 		// 获取各种位置信息
 		const { width, height, left, right, top, bottom, x, y } = rect
-		console.log()
+
 		const { width: widthScreen, height: heightScreen } = windowsize
 		// 获取组件的中心点
 		const centerY = Math.floor(top + height / 2)

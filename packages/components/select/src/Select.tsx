@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
 	defineComponent,
 	h,
@@ -461,7 +460,7 @@ const Select = defineComponent({
 				</div>
 			)
 			// window
-			const window = (
+			const window = selfOpen.value?(
 				<Teleport to="body">
 					<Transition name="m-select-zoom">
 						<div
@@ -478,7 +477,7 @@ const Select = defineComponent({
 						</div>
 					</Transition>
 				</Teleport>
-			)
+			):null;
 
 			// 弹窗的内容
 			return (

@@ -32,7 +32,7 @@ export * from './loading'
 export * from './illustration'
 export * from './dropdown'
 export * from './pagination'
-export * from './tags'
+export * from './tag'
 export * from './anchor'
 
 export * from './table'
