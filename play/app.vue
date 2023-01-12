@@ -1,8 +1,13 @@
 <template>
 	<div>
 		<m-fileUpload ref="uploadChild" :type="'drop'" action="" drop-title="点击或将文件拖拽到此处上传"
-			drop-content="支持文件类型：.xlsx、.xls " accepts=".xlsx,.xls" :limit="1" :disabled="data.files?.length >= 1"
-			@upload="uploadFile" />
+			drop-content="支持文件类型：.xlsx、.xls " accepts=".xlsx,.xls" :limit="1" :disabled="false" @upload="uploadFile" />
+
+		<m-fileUpload ref="uploadChild" :type="'drop'" action="" drop-title="点击或将文件拖拽到此处上传"
+			drop-content="支持文件类型：.xlsx、.xls " accepts=".xlsx,.xls" :limit="1" :disabled="true" @upload="uploadFile" />
+
+		<m-fileUpload ref="uploadChild" :type="'button'" action="" drop-title="点击或将文件拖拽到此处上传"
+			drop-content="支持文件类型：.xlsx、.xls " accepts=".xlsx,.xls" :limit="1" :disabled="true" @upload="uploadFile" />
 	</div>
 </template>
 

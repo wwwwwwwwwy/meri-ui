@@ -1,10 +1,3 @@
-/*
- * @Author: yaoyujian
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-01-03 17:36:51
- * @Description: 横幅组件
- */
 import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
@@ -237,7 +230,7 @@ const FileUpload = defineComponent({
 
                 const desc = dropContent.value ? dropContent.value : `支持文件类型：${accepts.value}`;
 
-                return <div class="m-file-upload-drag" style={uplaodStlye.value}>
+                return <div class={['m-file-upload-drag',props.disabled?"disabled":null]} style={uplaodStlye.value}>
                     <div class="m-file-upload-drag-title">
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>

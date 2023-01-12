@@ -51,7 +51,22 @@
         align-items: center;
         padding: 0 20px;
 
-        &:hover {
+        &.disabled {
+            background: var(--gray-100);
+            cursor: not-allowed;
+
+            .m-file-upload-drag {
+                &-title {
+                    color: var(--gray-400);
+                }
+
+                &-desc {
+                    color: var(--gray-400);
+                }
+            }
+        }
+
+        &:hover:not(.disabled) {
             border-color: var(--blue-600);
             background: var(--blue-50);
         }
@@ -114,6 +129,7 @@
 
             &:hover {
                 background: var(--gray-50);
+
                 & * {
                     background: var(--gray-50);
                 }
