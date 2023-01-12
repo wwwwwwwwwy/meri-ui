@@ -704,7 +704,7 @@ const Tree = defineComponent({
                                 const option = {
                                     key:data.id,
                                     style:{
-                                        height:`${props.itemHeight}px`
+                                        // height:`${props.itemHeight}px`
                                     }
                                 }
                                 return (
@@ -714,7 +714,7 @@ const Tree = defineComponent({
                                         <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
                                             {checkbox(data)}
                                             {prefixSlot(data)}
-                                            <span v-html={searchLabel(data)}></span>
+                                            <span class="m-tree-node__label" v-html={searchLabel(data)}></span>
                                             {suffixSlot(data)}
                                             {rowSuffixSlot(data)}
                                         </div>
