@@ -16,7 +16,7 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 const FileUpload = defineComponent({
     name: "FileUpload",
     props: fileUploadProps,
-    emits: ['delete', 'upload'],
+    emits: ['delete', 'upload', 'update:files'],
     components: {
         Button,
     },
@@ -95,7 +95,7 @@ const FileUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
-                    Object.assign(item,res.data);
+                    Object.assign(item, res.data);
                     // 下载完成
                     item.state = "resolve";
 
@@ -203,6 +203,7 @@ const FileUpload = defineComponent({
                 }
 
                 emit("upload", files, fileList);
+                emit("update:files", files);
                 FormItemContext && FormItemContext?.validate('change').catch(() => { })
             }
         }
@@ -267,13 +268,13 @@ const FileUpload = defineComponent({
 
             // 预览当前图片
             const previewImage = (item: FileType) => {
-           
+
                 if (item.state === "reject") return;
 
                 if (isPdfByType(item)) {
                     const href = getSrc(item);
                     window.open(href);
-    
+
                 }
 
                 if (!isImageByType(item)) return;

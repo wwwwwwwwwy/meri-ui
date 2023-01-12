@@ -44,8 +44,7 @@ const Radio = defineComponent({
   setup(props, { slots, attrs, emit }) {
     const FormItemContext = inject(FormItemContextKey);
     return () => {
-      // const RadioGroupValue: any = inject('RadioGroupValue')?.value
-      
+
       const style: StyleValue & any = {
         "--size": `${props.size}px`,
         "--margin": `${props.margin}px`,
@@ -58,18 +57,15 @@ const Radio = defineComponent({
           event.preventDefault()
           return
         }
-        // if (RadioGroupValue) {
-        //   emit('click', event)
-        //   emit('input', event)
-        //   emit('change', event)
-        //   emit('update:modelValue', props.label)
-        // } else {
-        emit('click', event)
-        emit('input', event)
-        emit('change', event)
-        emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked)
-        FormItemContext && FormItemContext?.validate('change').catch(()=>{})
-        // }
+
+        const new_value = props.modelValue === State.checked ? State.uncheck : State.checked
+
+        emit('click', new_value, event)
+        emit('input', new_value, event)
+        emit('change', new_value, event)
+        emit('update:modelValue', new_value)
+        FormItemContext && FormItemContext?.validate('change').catch(() => { })
+
       }
 
       // 获取最上级的Class
@@ -85,14 +81,6 @@ const Radio = defineComponent({
       }
 
       if (props.disabled) CheckboxProps['disabled'] = true
-
-      // 添加checkbox 的状态和类型
-      let checkedClass = ''
-      // if (RadioGroupValue) {
-      //   checkedClass = RadioGroupValue === props.label ? State.checked : State.uncheck
-      // } else {
-      //   checkedClass = props.modelValue
-      // }
 
       const checkboxClass = ['radio', props.modelValue || State.uncheck, 'border-gray', 'bg-gray']
 

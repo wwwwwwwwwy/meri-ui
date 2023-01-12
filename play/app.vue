@@ -1,31 +1,22 @@
 <template>
 	<div>
-	  <m-pagination
-		background
-		:page-num="pageNum"
-		:total="200"
-		layout="total,prev,pager,next"
-	  ></m-pagination>
-	  {{ pageNum }}
+		<m-fileUpload ref="uploadChild" :type="'drop'" v-model:files="list" action="" @upload="upload" drop-title="点击或将文件拖拽到此处上传"
+			drop-content="支持文件类型：.xlsx、.xls " accepts=".xlsx,.xls" :limit="9" />
 	</div>
-  </template>
-  
-  <script lang="ts">
-  import { defineComponent, reactive, ref, toRefs } from "vue";
-  
-  export default defineComponent({
-	setup() {
-	
+</template>
 
-	  const pageNum = ref(1);
+<script setup>
+import { ref } from "vue"
+const list = ref([]);
 
-	  setInterval(()=>{
-		debugger;
-		pageNum.value = ++pageNum.value%5;
-	  },1000)
+const upload = (...args) => {
 
-	  return { pageNum };
-	},
-  });
-  </script>
-  
+	console.log(args);
+}
+
+
+</script>
+
+<style lang="less" scoped>
+
+</style>
