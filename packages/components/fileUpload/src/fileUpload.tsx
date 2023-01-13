@@ -1,10 +1,3 @@
-/*
- * @Author: yaoyujian
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-01-03 17:36:51
- * @Description: 横幅组件
- */
 import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
@@ -16,7 +9,7 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 const FileUpload = defineComponent({
     name: "FileUpload",
     props: fileUploadProps,
-    emits: ['delete', 'upload'],
+    emits: ['delete', 'upload', 'update:files'],
     components: {
         Button,
     },
@@ -95,7 +88,7 @@ const FileUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
-                    Object.assign(item,res.data);
+                    Object.assign(item, res.data);
                     // 下载完成
                     item.state = "resolve";
 
@@ -203,6 +196,7 @@ const FileUpload = defineComponent({
                 }
 
                 emit("upload", files, fileList);
+                emit("update:files", files);
                 FormItemContext && FormItemContext?.validate('change').catch(() => { })
             }
         }
@@ -236,7 +230,7 @@ const FileUpload = defineComponent({
 
                 const desc = dropContent.value ? dropContent.value : `支持文件类型：${accepts.value}`;
 
-                return <div class="m-file-upload-drag" style={uplaodStlye.value}>
+                return <div class={['m-file-upload-drag',props.disabled?"disabled":null]} style={uplaodStlye.value}>
                     <div class="m-file-upload-drag-title">
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>
@@ -267,13 +261,13 @@ const FileUpload = defineComponent({
 
             // 预览当前图片
             const previewImage = (item: FileType) => {
-           
+
                 if (item.state === "reject") return;
 
                 if (isPdfByType(item)) {
                     const href = getSrc(item);
                     window.open(href);
-    
+
                 }
 
                 if (!isImageByType(item)) return;

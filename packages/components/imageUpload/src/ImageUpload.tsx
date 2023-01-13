@@ -17,12 +17,12 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 const ImageUpload = defineComponent({
     name: "ImageUpload",
     props: imageUploadProps,
-    emits: ['delete', 'upload'],
+    emits: ['delete', 'upload', 'update:files'],
     components: {
         Button,
     },
     setup(props, { slots, emit, expose }) {
-    const FormItemContext = inject(FormItemContextKey)
+        const FormItemContext = inject(FormItemContextKey)
         let {
             limit,
             multiple,
@@ -90,7 +90,7 @@ const ImageUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
-                    Object.assign(item,res.data);
+                    Object.assign(item, res.data);
                     // 下载完成
                     item.state = "resolve";
 
@@ -192,6 +192,7 @@ const ImageUpload = defineComponent({
                 }
 
                 emit("upload", files, fileList);
+                emit("update:files", files);
                 FormItemContext && FormItemContext?.validate('change').catch(() => { })
             }
         }
