@@ -1,5 +1,5 @@
 <template>
-  <m-input  :clearable="true" v-model="value" @clear="clear"> </m-input>
+  <m-input  :clearable="true" v-model="value" @clear="clear" @pressEnter="pressEnter"> </m-input>
 </template>
 
 
@@ -13,7 +13,10 @@ export default defineComponent({
     let clear = ()=>{
       console.log('hhh');
     }
-    return { value ,clear};
+    const pressEnter = () => {
+      console.log('回车')
+    }
+    return { value ,clear, pressEnter};
   },
 });
 </script>

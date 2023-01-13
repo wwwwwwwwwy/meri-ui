@@ -10,7 +10,7 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
-    emits: ["input", "focus", "blur", "change", "keyup","update:modelValue","clear"],
+    emits: ["input", "focus", "blur", "change", "keyup","pressEnter","update:modelValue","clear"],
 
     setup(props, { slots, attrs, emit }) {
         const formItemContext = inject(FormItemContextKey);
@@ -61,6 +61,12 @@ const Input = defineComponent({
         // keyup
         useEventListener(input||textarea, 'keyup', (e) => {
             emit("keyup", e)
+        })
+        // pressEnter
+        useEventListener(input||textarea, 'keydown', (e) => {
+            if(e.keyCode === 13) {
+                emit("pressEnter", e)
+            }
         })
         // active
         useEventListener(input||textarea, 'active', (e) => {
