@@ -1,14 +1,15 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors:  
+ * @LastEditTime: 2023-01-13 16:57:34
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, Transition, onMounted, nextTick } from 'vue';
+import { defineComponent, h, ref, Transition, onMounted, nextTick, CSSProperties } from 'vue';
 import { templateRef } from '@vueuse/core';
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriComponentClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
+import { useZIndex } from '../../utils/z-index'
 
 
 const Modal = defineComponent({
@@ -22,6 +23,8 @@ const Modal = defineComponent({
         const topValue = ref('')
         const content = templateRef<HTMLElement>('content')
         const modal = templateRef<HTMLElement>('modal')
+        // 设置z-index
+		const zIndex = ref<Number>(props.zIndex || useZIndex().nextZIndex())
         let footerHeight = 0
         if (slots.footer) {
             footerHeight = 70
@@ -109,7 +112,7 @@ const Modal = defineComponent({
             const modalType = () => {
 
                 if ((props.type == 'info' || props.type == 'error') && show.value) {
-                    return <aside class='m-modal-main-type'>
+                    return <aside class='m-modal-main-type' style={{ 'z-index': zIndex.value} as CSSProperties}>
                         <section class='m-modal-info-svg'>
                             {props.type == 'info' ? <IconMeriComponentDialogWarning size={24} /> : <IconMeriComponentDialogDelete size={24} />}
                         </section>
@@ -129,7 +132,7 @@ const Modal = defineComponent({
                     </aside>
                 } else if ((typeObj[props.type] == 'default') && show.value) {
 
-                    return <aside class='m-modal-main' style={{ marginLeft: -(props.width / 2) + 'px', width: props.width + 'px', top: topValue.value || '60px' }} ref='modal'>
+                    return <aside class='m-modal-main' style={{ marginLeft: -(props.width / 2) + 'px', width: props.width + 'px', top: topValue.value || '60px', zIndex: zIndex.value }} ref='modal'>
                         {slots.header ? <header>{slots.header?.()}</header> : <header>
                             <div class='m-modal-main-title'>{props.title}</div>
                             {props.closeable ? <div class='m-modal-main-svg' onClick={cancel}><IconMeriComponentClose size={24} /></div> : null}
@@ -146,7 +149,7 @@ const Modal = defineComponent({
                     </aside>
                 }
                 else if ((typeObj[props.type] == 'full') && show.value) {
-                    return <aside class='m-modal-full' >
+                    return <aside class='m-modal-full' style={{ 'z-index': zIndex.value} as CSSProperties}>
                         <header>
                             <div class='m-modal-full-title'>{props.title}</div>
                             <div class='m-modal-full-svg' onClick={cancel}><IconMeriComponentClose size={24} /></div>

@@ -1,3 +1,10 @@
+/*
+ * @Author: qiaoyingchun
+ * @Date: 2022-12-28 14:26:51
+ * @LastEditTime: 2023-01-13 16:51:52
+ * @LastEditors:  
+ * @Description: 
+ */
 import { PropType } from "vue";
 
 
@@ -54,6 +61,10 @@ const ModalProps = {
    },
    topY: {
       type: String as PropType<string>,
+      default: 0
+   },
+   zIndex: {
+      type: Number as PropType<number>,
       default: 0
    }
 

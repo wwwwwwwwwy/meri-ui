@@ -1,7 +1,14 @@
+<!--
+ * @Author: qiaoyingchun
+ * @Date: 2022-12-28 14:26:51
+ * @LastEditTime: 2023-01-13 16:54:50
+ * @LastEditors:  
+ * @Description: 
+-->
 
 <template>
   <div class="content">
-    <m-modal type='info' v-model:visible='show' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'
+    <m-modal type='info' :zIndex="3000" v-model:visible='show' :title="'我是一个小弹窗'" :content='" This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)"'
       @close='close'>
     </m-modal>
     <m-modal type='info' v-model:visible='shows'  :content='"这个弹窗没有标题，只有内容。也可以没有有内容只有标题"'
