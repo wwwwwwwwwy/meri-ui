@@ -15,7 +15,7 @@ export default defineComponent({
         const dataList:object[] = [
             {
                 title: "Default",
-                content: "策略内容已成功刷新，请查收"
+                content: "策略内容已成功刷新，请查收",
             },
             {
                 title: "Duration 0",
