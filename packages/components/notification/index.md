@@ -1,11 +1,3 @@
-<!--
- * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
- * @Date: 2022-08-01 18:42:38
- * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-01-14 15:18:13
- * @FilePath: \meri-ui\packages\components\notification\index.md
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
--->
 ---
 index: 0
 text: 消息通知 Notification
@@ -56,7 +48,7 @@ componentIndex: 2
 | customClass     | string  |      —            |  — | 否  |自定义类名 |
 | duration     | number  |      —            |   5000 | 否  |显示时间, 单位为毫秒。 值为 0 则不会自动关闭 |
 | position     | number  |     topLeft / topRight / bottomLeft / bottomRight         |   topRight | 否  |自定义弹出位置 |
-| zIndex     | number  |     —            |   — | 否  |层级|
+| zIndex     | number  |     —            |   — | 否  |层级 |
 | showClose     | boolean  |     true / false            |  true | 否  |是否显示关闭按钮 |
 | onClick     | function  |     —            |  — | 否  |点击 Notification 时的回调函数 |
 | onClose     | function  |     —            |  — | 否  |关闭时的回调函数 |
