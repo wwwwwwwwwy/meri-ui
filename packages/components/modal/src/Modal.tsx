@@ -17,8 +17,11 @@ const Modal = defineComponent({
     props: ModalProps,
     emits: ['close', 'update:visible', 'cancel', 'submit'],
     setup(props, { slots, emit }) {
+        // 获取Body 对象（用于改变其滚动）
         const body = document.body
+        // 控制弹窗是否显示
         const show = ref(false)
+        // 
         const isShadow = ref(false)
         const topValue = ref('')
         const content = templateRef<HTMLElement>('content')
@@ -52,7 +55,7 @@ const Modal = defineComponent({
         })
 
         const closeModal = () => {
-            debugger;
+
             // 如果自动关闭弹窗则默认把值进行修改
             props.autoClose && emit('update:visible', false);
 
@@ -72,6 +75,7 @@ const Modal = defineComponent({
         }
 
         return () => {
+     
             if (props.visible === true) {
 
                 body.style.overflow = 'hidden'
