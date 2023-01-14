@@ -2,8 +2,8 @@
  * @Description: 
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2022-12-26 14:44:12
- * @LastEditors: Devin
+ * @LastEditTime: 2023-01-14 17:33:14
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Reference: 
  */
 import { defineComponent, toRefs, ref, Teleport, Transition, watch, provide, withModifiers,h,Fragment } from 'vue';
@@ -20,7 +20,6 @@ export default defineComponent({
   emits: ['show', 'hide'],
   setup(props: PopoverProps, { slots, attrs, emit, expose }) {
     const { content, offset, showAnimation } = toRefs(props);
-    console.log(showAnimation);
     // 定义
     const origin = ref<HTMLElement>();
     const popoverRef = ref<HTMLElement>();
