@@ -13,11 +13,14 @@
 		&-content {
 			min-height: 96px;
 			max-height: 308px;
-			overflow-y: auto;
+			overflow-y: hidden;
 			overscroll-behavior-y: contain;
 			padding: 6px;
 			&[isEmpty='true'] {
 				display: none;
+			}
+			&:hover {
+				overflow-y: auto;
 			}
 		}
 		&-footer {
