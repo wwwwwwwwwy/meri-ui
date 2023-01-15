@@ -16,6 +16,7 @@ import {
     handleError,
     HtmlHTMLAttributes
 } from 'vue';
+import { useZIndex } from '../../utils/z-index'
 import MButton from "../../button";
 
 import { 
@@ -27,7 +28,6 @@ import {
 }  
 from 'meri-icon';
 import "meri-icon/lib/style.css"
-// import { selectHeaderEmits } from '../../selectHeader/src/SelectHeaderProps';
 
 const iconRenderMap = {
     info: () => <IconMeriComponentNotificationInfo size={24} />,
@@ -52,7 +52,7 @@ export default defineComponent({
     inheritAttrs: false,
     components: {},
     render() {
-        const {position, notices, close, mouseEnter, mouseLeave, addEvent,click} = this;
+        const {position,zIndex, notices, close, mouseEnter, mouseLeave, addEvent,click} = this;
         let Vm = notices.map((item: any, index: number) => {
         const styleAttr = ref<StyleAttr>();
         if( item.offset ) {
@@ -153,7 +153,7 @@ export default defineComponent({
         // 判断position是否是左侧
         let isLeft = position?.endsWith('Left');
         return (
-            <div class={"m-notification-container  m-notification-container--" + position}>
+            <div class={"m-notification-container  m-notification-container--" + position} style={{'z-index': zIndex}}>
                 {
                     isLeft ?
                     <TransitionGroup 
@@ -181,9 +181,11 @@ export default defineComponent({
         let maxCount = 4; // 最大通知数量
         let position = ref(null); // 通知的位置
         let duration = ref<number>(5000);//通知时长
+        let zIndex = ref<number>(0);//通知时长
         let timer:any = ref(null);
         // 添加通知
         const add = (options: any) => {
+            zIndex.value = options.zIndex || useZIndex().nextZIndex();
             position.value = options.position || 'topRight';
             if( !options.duration && options.duration != 0 ) {
                 options.duration = duration.value;
@@ -263,6 +265,7 @@ export default defineComponent({
         return {
             notices,
             position,
+            zIndex,
             add,
             remove,
             close,

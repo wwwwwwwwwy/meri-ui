@@ -94,13 +94,14 @@ export const usePagination = (props: PaginationType, emit: any) => {
 		currentPageSize.value = Number(v)
 		emit('size-change', currentPageSize.value)
 	}
-	const changeTotalOrSize = () => {
+	const changeTotalOrSize = (isInit: boolean = false) => {
 		// 根据传入的 total 计算总页数
 		totalPagesNum.value = Math.ceil((props.total as number) / currentPageSize.value)
 
 		// 相应的，在每页条数和总页数有变化时，需要重新设定当前激活页，以防止溢出边界值的情况
-		if (totalPagesNum.value) {
+		if (totalPagesNum.value && !isInit) {
 			setCurrentPage('page', currentPage.value)
+			
 		}
 	}
 	watch(
@@ -110,7 +111,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 		}
 	)
 	onMounted(() => {
-		changeTotalOrSize()
+		changeTotalOrSize(true)
 	})
 
 	// 总条数
