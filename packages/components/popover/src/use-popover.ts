@@ -38,7 +38,7 @@ export function usePopover(
 
 	watch(visible, () => {
 		if (visible.value && trigger.value !== 'manually') {
-			document.addEventListener('click', onDocumentClick)
+			document.addEventListener('click', onDocumentClick, props.userCapture)
 		} else {
 			document.removeEventListener('click', onDocumentClick)
 		}
