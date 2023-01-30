@@ -1,62 +1,73 @@
-import { PropType } from "vue";
-
+/*
+ * @Author: qiaoyingchun
+ * @Date: 2022-12-28 14:26:51
+ * @LastEditTime: 2023-01-13 16:51:52
+ * @LastEditors:
+ * @Description:
+ */
+import { PropType } from 'vue'
 
 // 类型
 export enum ModalType {
-   // 默认正常
-   default = "default",
-   // 正常
-   info = "info",
-   // 错误
-   error = "error",
-
+	// 默认正常
+	default = 'default',
+	// 正常
+	info = 'info',
+	// 错误
+	error = 'error'
 }
 
-
-
 const ModalProps = {
-   // 类型
-   type: {
-      type: String as PropType<ModalType>,
-      default: ModalType.default
-   },
-   message: {
-      type: String as PropType<String>,
-      default: null
-   },
-   visible: {
-      type: Boolean as PropType<boolean>,
-      default: false
-   },
-   autoClose: {
-      type: Boolean as PropType<boolean>,
-      default: true
-   },
-   title: {
-      type: String as PropType<String>,
-      default: null
-   },
-   width: {
-      type: Number as PropType<number>,
-      default: 640
-   },
-   content: {
-      type: String as PropType<String>,
-      default: null
-   },
-   closeable: {
-      type: Boolean as PropType<boolean>,
-      default: true
-   },
-   escable: {
-      type: Boolean as PropType<boolean>,
-      default: true
-   },
-   topY: {
-      type: String as PropType<string>,
-      default: 0
-   }
+	// 类型
+	type: {
+		type: String as PropType<'default' | 'info' | 'error' | 'full'>,
+		default: ModalType.default
+	},
+	// 弹窗打开关闭的控制
+	visible: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	// 是否自动关闭
+	autoClose: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	// 弹窗标题
+	title: {
+		type: String as PropType<String>,
+		default: null
+	},
+	// 弹窗宽度
+	width: {
+		type: Number as PropType<number>,
+		default: 640
+	},
+	// 二次弹窗的内容
+	content: {
+		type: String as PropType<String>,
+		default: null
+	},
+	// 是否显示关闭按钮
+	closeable: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	// 是否支持esc 关闭
+	escable: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	// 距离顶部的距离
+	topY: {
+		type: String as PropType<string>,
+		default: 0
+	},
+	// 弹窗的z-index 层级
+	zIndex: {
+		type: Number as PropType<number>,
+		default: 0
+	}
+} as const
 
-} as const;
-
-export default ModalProps;
+export default ModalProps

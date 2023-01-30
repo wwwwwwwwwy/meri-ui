@@ -50,20 +50,15 @@ const Select = defineComponent({
 
 		// 私有的展开收起状态
 		const selfOpen = ref(false)
-		const selfOpenDelay = ref(false)
 
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
-				selfOpenDelay.value = selfOpen.value
 				// refTrigger.value.focus()
 				emit('focus')
 				setTimeout(() => {
 					scrollToChecked()
 				}, 0)
 			} else {
-				setTimeout(() => {
-					selfOpenDelay.value = selfOpen.value
-				}, 200)
 				refTrigger.value.blur()
 				emit('blur')
 			}
@@ -233,7 +228,7 @@ const Select = defineComponent({
 			}
 			// refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
-			if(!selfOpen.value && props.hasConfirm){
+			if (!selfOpen.value && props.hasConfirm) {
 				emit('cancel', getSelectIds.value)
 			}
 		}
@@ -365,6 +360,7 @@ const Select = defineComponent({
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
 				maxTagWidth: props.maxTagWidth,
+				triggerTipsProps: props.triggerTipsProps,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,
@@ -464,18 +460,20 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="m-select-zoom">
-						<div
-							v-show={selfOpen.value}
-							class="m-select-window"
-							placement={windowStyle.placement}
-							style={{
-								...(selfOpenDelay.value ? windowStyle : {}),
-								...getMenuSizeProp.value,
-								...(props.zIndex ? { 'z-index': props.zIndex } : {})
-							}}
-						>
-							{popup}
-						</div>
+						{selfOpen.value ? (
+							<div
+								v-show={selfOpen.value}
+								class="m-select-window"
+								placement={windowStyle.placement}
+								style={{
+									...windowStyle,
+									...getMenuSizeProp.value,
+									...(props.zIndex ? { 'z-index': props.zIndex } : {})
+								}}
+							>
+								{popup}
+							</div>
+						) : null}
 					</Transition>
 				</Teleport>
 			)

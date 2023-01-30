@@ -48,6 +48,7 @@ componentIndex: 2
 | customClass     | string  |      —            |  — | 否  |自定义类名 |
 | duration     | number  |      —            |   5000 | 否  |显示时间, 单位为毫秒。 值为 0 则不会自动关闭 |
 | position     | number  |     topLeft / topRight / bottomLeft / bottomRight         |   topRight | 否  |自定义弹出位置 |
+| zIndex     | number  |     —            |   — | 否  |层级 |
 | showClose     | boolean  |     true / false            |  true | 否  |是否显示关闭按钮 |
 | onClick     | function  |     —            |  — | 否  |点击 Notification 时的回调函数 |
 | onClose     | function  |     —            |  — | 否  |关闭时的回调函数 |

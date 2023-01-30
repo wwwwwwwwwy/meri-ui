@@ -122,7 +122,8 @@ const SelectHeader = defineComponent({
 		})
 
 		const handleClickTrigger = (event: Event) => {
-			event.stopPropagation()
+			//取消阻止事件与popover事件监听冲突
+			// event.stopPropagation() 
 			if (props.disabled) {
 				event.preventDefault()
 				emit('click', event)

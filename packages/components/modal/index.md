@@ -52,6 +52,7 @@ componentIndex: 2
 |  content | String |  '' |  默认值为空 |二次弹窗内容|
 |  escable| Boolean| true/false|true|是否支持按键esc关闭  
 |  topY| Number|0|true|距离顶部距离
+|  zIndex| Number|大于0|组件计算的zIndex|层级
 ### 事件
 
 | 名称    | 参数       | 说明         |

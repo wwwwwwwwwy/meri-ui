@@ -163,7 +163,7 @@ sidebarDepth: 2
 | id                 | string   |              |        | （必填）当前行Id                                                                                          |
 | children           | Row[]    |              |        | 树形表格使用                                                                                              |
 | checked            | boolean  |              | false  | 当前行是否被选中(设置复现框的时候可以附加默认值)                                                          |
-| disable            | boolean  |              | false  | 当前行是否被禁用选中(设置复现框的时候可以附加默认值)                                                          |
+| disable            | boolean  |              | false  | 当前行是否被禁用选中(设置复现框的时候可以附加默认值)                                                      |
 | checkbox           | boolean  |              | false  | 在第一列的表格中显示复选框（树形菜单使用）                                                                |
 | open               | boolean  | true \ false | false  | 当前行是否展开（树形菜单使用）                                                                            |
 | slot               | boolean  | true \ false | true   | 是否通过row:slot 插槽对该行信息的渲染                                                                     |
@@ -187,4 +187,4 @@ sidebarDepth: 2
 | :------------ | :---------------------------------------- | :---------- | :----- | :------------------------------------------------------------------------------------------------------------------ |
 | checkedChange | `({items:Row[],selecteds:Row[]}) => void` |             | null   | items 当前操作的行，以及影响的行例如：树形菜单取消选中第二级会把第一级和其子集都返回，selecteds当前列表已经选中的行 |
 | sortChange    | `({col:Column,state:string}) => void`     |             | null   | 排序点击事件                                                                                                        |
-
+| rowClick      | `(e: Event, row: Row) => void`            |             | null   | 行点击事件                                                                                                          |

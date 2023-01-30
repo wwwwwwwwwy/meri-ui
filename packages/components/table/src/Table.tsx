@@ -13,7 +13,7 @@ import TableHeaderColumnDrag from './TableHeaderColumnDrag';
 const Table = defineComponent({
     name: "Table",
     props: tableProps,
-    emits: ["checkedChange", "sortChange"],
+    emits: ["checkedChange", "sortChange","rowClick"],
     setup(props, { slots, attrs, emit, expose }) {
 
         let {
@@ -517,6 +517,15 @@ const Table = defineComponent({
             </td>;
         }
 
+        // 行点击事件
+        const rowClick = (e: Event, row: Row) => {
+
+            emit("rowClick",e,row);
+
+            // 如果有复选修改选择状态
+            if(checkbox.value)arrowChange(row);
+        }
+
         // 展开收起变化
         const arrowChange = (row: Row) => {
 
@@ -560,7 +569,7 @@ const Table = defineComponent({
 
         const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
             return <>
-                <tr class="meri-table-element-tr meri-table-body-tr" key={row.id} onClick={() => arrowChange(row)}>
+                <tr class="meri-table-element-tr meri-table-body-tr" key={row.id} onClick={(e) => rowClick(e, row)}>
                     {
                         (row.slot && slots.row) ? slots.row({ row, index: rowIndex }) : <>
                             {// 第一行渲染复选框
@@ -595,7 +604,7 @@ const Table = defineComponent({
 
                 {/* 暂无数据的显示 */}
                 {
-                    tableDataSource.value.length===0 ? <div class="meri-table-body-nodata">
+                    tableDataSource.value.length === 0 ? <div class="meri-table-body-nodata">
                         {
                             slots.nodata ? slots.nodata() : <m-illustration title="暂无数据" type="noContent"></m-illustration>
                         }

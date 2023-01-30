@@ -216,7 +216,7 @@ const Search = defineComponent({
           : <li class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)} innerHTML={normalizeListItem(item)} />
       }
 
-      const popup = props.fetchSuggestions ? (
+      const popup = openPopup.value ? (
         <Teleport to="body">
           <div style={{ ...windowStyle, width: `${popupWidth.value + 2}px` }}>
             <Transition name="zoom-in-top">
