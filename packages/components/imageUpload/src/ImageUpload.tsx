@@ -200,7 +200,7 @@ const ImageUpload = defineComponent({
         // 渲染真实的文件组件
         const renderUploadInput = () => {
             // 禁用是不使用上传组件
-            return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-image-upload-item-file" accept={accepts.value} multiple={multiple.value} type="file" />;
+            return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-image-upload-item-file" accept={accepts.value} multiple={multiple.value} title="" type="file" />;
         }
 
         // 渲染上传模块

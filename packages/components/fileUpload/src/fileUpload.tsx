@@ -209,7 +209,7 @@ const FileUpload = defineComponent({
         return () => {
             // 渲染真实的文件组件
             const renderUploadInput = () => {
-                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" accept={accepts.value} multiple={multiple.value} type="file" />;
+                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" accept={accepts.value} multiple={multiple.value} title="" type="file" />;
             }
 
             // 展示按钮的上传
