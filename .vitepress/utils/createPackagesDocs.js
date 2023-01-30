@@ -52,18 +52,24 @@ let packagesSidebar = [
 packagesDocs.forEach((docs) => {
   if (docs.indexOf(".") === -1 && docs.indexOf("utils") === -1) {
     const docPath = path.join(packagesPath, docs, "index.md");
+
     // 设置文档slideBar
     if (fs.existsSync(docPath)) {
       const { componentIndex = 6, text,} = matter.read(docPath).data;
+
+      console.log(text);
+      if(text===void 0)console.log(docPath);
       // 未分类的不进行显示
       if(componentIndex===6)return;
-      console.log(matter.read(docPath).data);
+
       packagesSidebar[componentIndex].children.push({
         text,
         link: `/packages/components/${docs}/`,
       });
       // 导出所有的组件
       // components += `export * from './${docs}'\n`
+    }else{
+      console.error(docPath)
     }
   }
 });
@@ -71,6 +77,8 @@ packagesDocs.forEach((docs) => {
 packagesNav.link = packagesSidebar[0].children[0].link;
 // 把需要导出的组件库，写入指定文件
 // fs.writeFileSync(packagesPath + '/components.ts', components)
+
+console.log(JSON.stringify(packagesSidebar));
 
 exports.packagesNav = packagesNav;
 exports.packagesSidebar = packagesSidebar;

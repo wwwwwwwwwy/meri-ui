@@ -1,6 +1,6 @@
 {
   "name": "meri-plus",
-  "version": "0.1.21",
+  "version": "0.1.23",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
@@ -38,7 +38,7 @@
     "push": "cd ./dist && npm publish && cnpm sync meri-plus",
     "make": "gulp -f build/make.ts",
     "genarate": "vite build -c vite.config.ts",
-    "cp":"npm run build && cp -r dist ~/Documents/coding/codingmanage/packages/meri-plus"
+    "cp": "npm run build && cp -r dist ~/Documents/coding/codingmanage/packages/meri-plus"
   },
   "browserslist": [
     "last 2 versions",

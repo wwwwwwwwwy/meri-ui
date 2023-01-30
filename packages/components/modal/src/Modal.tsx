@@ -6,7 +6,6 @@
  * @Description: 横幅组件
  */
 import { defineComponent, h, ref, Transition, onMounted, nextTick, toRefs, Teleport, CSSProperties } from 'vue';
-import { templateRef } from '@vueuse/core';
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriComponentClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
 import { useZIndex } from "../../utils/z-index"
@@ -74,6 +73,13 @@ const Modal = defineComponent({
                 // 获取弹窗类型
                 const is_error = type === 'error';
 
+                const style:CSSProperties = {};
+
+                // 如果有宽则添加对应的宽
+                if(props.width){
+                    style.width = props.width
+                }
+
                 return <aside class='m-modal-main-type'>
                     <section class='m-modal-info-svg'>
                         {is_error ? <IconMeriComponentDialogDelete size={24} /> : <IconMeriComponentDialogWarning size={24} />}
@@ -81,7 +87,7 @@ const Modal = defineComponent({
                     {props.title && <div class="m-modal-title"><div class="m-title-text">{props.title}</div></div>}
                     <div class='m-modal-content'>
                         <section class="m-modal-content-main-text ">
-                            {props.content}
+                            {slots.content?slots.content():props.content}
                         </section>
                     </div>
                     {slots.footer ? <footer class='m-modal-footer'>
@@ -170,7 +176,7 @@ const Modal = defineComponent({
                     return info(type.value);
                 }
 
-                return info(type.value);
+                return ordinary();
             }
 
             return (
