@@ -38,13 +38,13 @@ export function usePopover(
 
 	watch(visible, () => {
 		if (visible.value && trigger.value !== 'manually') {
-			document.addEventListener('click', onDocumentClick)
+			document.addEventListener('click', onDocumentClick,true)
 		} else {
-			document.removeEventListener('click', onDocumentClick)
+			document.removeEventListener('click', onDocumentClick,true)
 		}
 	})
 	onUnmounted(() => {
-		document.removeEventListener('click', onDocumentClick)
+		document.removeEventListener('click', onDocumentClick,true)
 	})
 
 	return { overlayStyles, popoverClass }
