@@ -18,6 +18,10 @@ const Modal = defineComponent({
 
         const { visible, type, autoClose } = toRefs(props);
 
+        const bg_style: CSSProperties = {
+            zIndex: useZIndex().nextZIndex(), //  获取index
+        }
+
         // 关闭弹窗
         const close_modal = () => {
             // 如果自动关闭弹窗则直接修改对应得值
@@ -73,10 +77,10 @@ const Modal = defineComponent({
                 // 获取弹窗类型
                 const is_error = type === 'error';
 
-                const style:CSSProperties = {};
+                const style: CSSProperties = {};
 
                 // 如果有宽则添加对应的宽
-                if(props.width){
+                if (props.width) {
                     style.width = props.width
                 }
 
@@ -87,7 +91,7 @@ const Modal = defineComponent({
                     {props.title && <div class="m-modal-title"><div class="m-title-text">{props.title}</div></div>}
                     <div class='m-modal-content'>
                         <section class="m-modal-content-main-text ">
-                            {slots.content?slots.content():props.content}
+                            {slots.content ? slots.content() : props.content}
                         </section>
                     </div>
                     {slots.footer ? <footer class='m-modal-footer'>
@@ -157,13 +161,13 @@ const Modal = defineComponent({
 
             // 背景蒙层
             const bg = (children: () => JSX.Element) => {
-                const style: CSSProperties = {
-                    zIndex: useZIndex().nextZIndex()
-                }
+
+                console.log(bg_style);
+
                 return (<Teleport to="body">
                     <Transition name='m-modalBox-fade'>
                         {/* 渲染背景蒙层 */}
-                        <div class="m-modal-bg" style={style}>{children()}</div>
+                        <div class="m-modal-bg" style={bg_style}>{children()}</div>
                     </Transition>
                 </Teleport>)
             }
