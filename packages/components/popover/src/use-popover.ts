@@ -1,4 +1,3 @@
-
 import { toRefs, ref, computed, watch, onUnmounted, onMounted } from 'vue'
 import type { Ref, ComputedRef } from 'vue'
 import { debounce } from 'lodash'
@@ -38,13 +37,13 @@ export function usePopover(
 
 	watch(visible, () => {
 		if (visible.value && trigger.value !== 'manually') {
-			document.addEventListener('click', onDocumentClick,true)
+			document.addEventListener('click', onDocumentClick, props.userCapture)
 		} else {
-			document.removeEventListener('click', onDocumentClick,true)
+			document.removeEventListener('click', onDocumentClick, props.userCapture)
 		}
 	})
 	onUnmounted(() => {
-		document.removeEventListener('click', onDocumentClick,true)
+		document.removeEventListener('click', onDocumentClick, props.userCapture)
 	})
 
 	return { overlayStyles, popoverClass }
@@ -52,7 +51,7 @@ export function usePopover(
 
 export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, origin: Ref): UsePopoverEvent {
 	const { trigger, mouseEnterDelay, mouseLeaveDelay, disabled } = toRefs(props)
-  const placementDefault = ref<Placement>(props.placement);
+	const placementDefault = ref<Placement>(props.placement)
 	const isClick: ComputedRef<boolean> = computed(() => trigger.value === 'click')
 	const isEnter: Ref<boolean> = ref(false)
 
