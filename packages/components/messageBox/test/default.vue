@@ -25,7 +25,7 @@ export default defineComponent({
 		const openalert = () => {
 			MessageBox.alert({
 				title: '标题',
-				message: ``
+				message: `11111111111111111111`
 			})
 				.then(() => {})
 				.catch(() => {})

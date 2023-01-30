@@ -4,10 +4,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, h, ref } from 'vue'
-import $notify from '../../notification/src/NotificationProps'
+import { defineComponent, h, ref, resolveComponent } from 'vue'
 import MessageBox from '../index'
-import { IconMeriComponentNotificationError } from 'meri-icon'
+import Input from './input.vue'
 export default defineComponent({
 	setup() {
 		const open = () => {
@@ -24,11 +23,7 @@ export default defineComponent({
 			MessageBox.confirm({
 				type: 'primary',
 				title: '标题',
-				message: h(
-					'div',
-					{ style: { color: 'red' } },
-					`This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
-				)
+				message: h(Input)
 			})
 				.then(() => {})
 				.catch(() => {})
