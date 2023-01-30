@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-08 17:01:44
+ * @LastEditTime: 2023-01-06 16:27:11
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue';
 import Popover from '../../popover';
@@ -28,7 +28,16 @@ export default defineComponent({
     // 下拉菜单的显示隐藏状态
     const showDropdown = ref<boolean>(false);
     // 激活的每项
-    const activeItem = ref<string>(props.modelValue);
+    // const activeItem = ref<string>(props.modelValue);
+    const activeItem = computed<string>({
+      get() {
+        return props.modelValue
+      },
+      set() {
+
+      }
+    })
+
     // 弹框的实例
     const Popover = ref<HTMLElement | any>(null);
     // 按钮点击事件
@@ -101,7 +110,7 @@ export default defineComponent({
     const text = () => {
       return (
         <>
-          <div class="m-dropdown-text">{this.text}</div>
+          <div class="m-dropdown-text">{this.$slots.text?.() || this.text}</div>
           {arrow()}
         </>
       );

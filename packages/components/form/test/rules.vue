@@ -101,8 +101,6 @@ export default defineComponent({
 			}
 		}
 		const validateEmail = (rule: any, value: any, callback: any) => {
-			console.log(value)
-
 			if (value.length == 0) {
 				callback(new Error('请选择'))
 			} else {
@@ -438,7 +436,8 @@ export default defineComponent({
 			clearValidate() {
 				Mform.value.clearValidate('')
 			},
-			onChange() {
+			onChange(data: any) {
+				console.log(data);
 				console.log(params.value.treeSelect)
 			},
 			checkForm,
