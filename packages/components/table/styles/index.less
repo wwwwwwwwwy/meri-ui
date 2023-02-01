@@ -24,10 +24,29 @@
 // 表设置列的弹窗
 @meri-table-setting: meri-table-setting;
 
+// 表格中的Loading 图标
+@meri-loading: meri-table-loading;
+
 @scroll-width :14px;
 
+// 表格中的Loading 图标
+.@{meri-loading} {
+    display: inline-block;
+    height: 16px;
+    width: 16px;
+    animation: loading 1s infinite linear;
+}
 
-// 设置的弹窗
+@keyframes loading {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .@{meri-table-setting}-view {
     position: fixed;
     max-height: 176px;
@@ -190,7 +209,7 @@
         z-index: 1;
         background: var(--gray-100);
         border: 1px solid var(--gray-300);
-        border-left:none;
+        border-left: none;
         cursor: pointer;
         // box-shadow: 0px -2px 8px rgba(31, 36, 41, 0.2);
 

@@ -166,6 +166,7 @@ sidebarDepth: 2
 | disable            | boolean  |              | false  | 当前行是否被禁用选中(设置复现框的时候可以附加默认值)                                                      |
 | checkbox           | boolean  |              | false  | 在第一列的表格中显示复选框（树形菜单使用）                                                                |
 | open               | boolean  | true \ false | false  | 当前行是否展开（树形菜单使用）                                                                            |
+| loading            | boolean  | true \ false | false  | 用于是否在远程加载数据，修改当前加载的状态                                                                |
 | slot               | boolean  | true \ false | true   | 是否通过row:slot 插槽对该行信息的渲染                                                                     |
 | children           | Column[] | []           | []     | 子行，树形菜单使用                                                                                        |
 | [propName: string] | any      |              | false  | 在Colum 的 dataIndex 都必须包含在该行信息中（合并表头的单元格最末级列的dataIndex 必须包含在当前的表格中） |
@@ -183,8 +184,9 @@ sidebarDepth: 2
 
 ### Event
 
-| 名称          | 类型                                      | 可选值/示例 | 默认值 | 说明                                                                                                                |
-| :------------ | :---------------------------------------- | :---------- | :----- | :------------------------------------------------------------------------------------------------------------------ |
-| checkedChange | `({items:Row[],selecteds:Row[]}) => void` |             | null   | items 当前操作的行，以及影响的行例如：树形菜单取消选中第二级会把第一级和其子集都返回，selecteds当前列表已经选中的行 |
-| sortChange    | `({col:Column,state:string}) => void`     |             | null   | 排序点击事件                                                                                                        |
-| rowClick      | `(e: Event, row: Row) => void`            |             | null   | 行点击事件                                                                                                          |
+| 名称          | 类型                                             | 可选值/示例 | 默认值 | 说明                                                                                                                |
+| :------------ | :----------------------------------------------- | :---------- | :----- | :------------------------------------------------------------------------------------------------------------------ |
+| checkedChange | `({items:Row[],selecteds:Row[]}) => void`        |             | null   | items 当前操作的行，以及影响的行例如：树形菜单取消选中第二级会把第一级和其子集都返回，selecteds当前列表已经选中的行 |
+| sortChange    | `({col:Column,state:string}) => void`            |             | null   | 排序点击事件                                                                                                        |
+| rowClick      | `(e: Event, row: Row) => void`                   |             | null   | 行点击事件                                                                                                          |
+| expandChange  | `(e: Event, openState:boolean,row: Row) => void` |             | false  | 树形展开收起的回调                                                                                                  |

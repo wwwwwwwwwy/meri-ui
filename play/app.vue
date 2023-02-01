@@ -1,62 +1,114 @@
 <!--
- * @Author: guoxiaohuan
- * @Date: 2022-11-09 12:26:41
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-01-09 17:44:50
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<m-tree-select multiple searchable hasConfirm :size="240" prefix="产品模块：" class="inline-block" placeholder="请选择"
-		:defaultExpandAll="true" :menuSize="280" :data="productList" v-model="productCodes">
-	</m-tree-select>
-
-	<m-tree-select multiple searchable hasConfirm :size="240" prefix="产品模块：" class="inline-block" placeholder="请选择"
-		:defaultExpandAll="true" :menuSize="280" :data="productList" v-model="productCodes">
-	</m-tree-select>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" @expandChange="expandChange" :setting="true">
+		</m-table>
+	</div>
 </template>
 
-<script setup lang="ts">import { reactive, ref } from 'vue';
 
-const productList = ref();
+<script lang="ts">
+import { defineComponent, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+	components: {
+	},
+	setup() {
+		const data = ref(
+			_.range(8).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': `内容0-${index}`,
+					'1': `内容1-${index}`,
+					'2': `内容2-${index}`,
+					'3': index,
+					'4': 1000 - index,
+					'5': `内容5-${index}`,
+					'6': `内容6-${index}`,
+					'7': `内容7-${index}`,
+					open: true,
+					loading: false,
+					checkbox: true,
+					children: _.range(2).map(i => ({
+						id: `id-${index}-${i}`,
+						'0': `内容0-${index}-${i}`,
+						'1': `内容1-${index}-${i}`,
+						'2': `内容2-${index}-${i}`,
+						'3': index + i,
+						'4': 1000 - index - i,
+						'5': `内容5-${index}-${i}`,
+						'6': `内容6-${index}-${i}`,
+						'7': `内容7-${index}-${i}`,
+						checkbox: true,
+						open: true,
+						children: _.range(2).map(ii => ({
+							id: `id-${index}-${i}-${ii}`,
+							'0': `内容0-${index}-${i}-${ii}`,
+							'1': `内容1-${index}-${i}-${ii}`,
+							'2': `内容2-${index}-${i}-${ii}`,
+							'3': index + i + ii,
+							'4': 1000 - index - i - ii,
+							'5': `内容5-${index}-${i}-${ii}`,
+							'6': `内容6-${index}-${i}-${ii}`,
+							'7': `内容7-${index}-${i}-${ii}`,
+							checkbox: true,
+							open: true,
+						}))
+					}))
+				}
+			}).concat({
+				id: `id-11`,
+				'0': `内容0-222`,
+				'1': `内容1-333`,
+				'2': `内容2-333`,
+				'3': 12,
+				'4': 12,
+				'5': `内容5-`,
+				'6': `内容6-`,
+				'7': `内容7-`,
+				open: true,
+				loading: false,
+				checkbox: true,
+				children: []
+			})
+		)
 
-const productCodes = ref();
+		const list = ref(
+			_.range(5).map(index => ({
+				dataIndex: index.toString(),
+				fixed: !index ? "left" : index === 4 ? "right" : "center",
+				title: `标题-${index}`,
+				sorter: index === 3,
+				resizable: index === 2,
+				ellipsis: true,
+				weight: 1
+			}))
+		)
 
-setTimeout(() => {
-	productCodes.value = ["bdtp", "iot", "iot_simulator", "paas", "cold", "energy", "fe_frame", "org", "equip_facility", "ddp", "run_diag", "common", "tenant"];
-}, 3000);
+		const expandChange = (e: Event, openState: Boolean, row: any) => {
 
-setTimeout(() => {
-	productList.value = [{ "id": "all", "name": "全部", "open": true, "children": [{ "id": "bdtp", "name": "BDTP服务" }, { "id": "iot", "name": "IOT平台" }, { "id": "iot_simulator", "name": "IOT数据转发和发数服务" }, { "id": "paas", "name": "Paas平台" }, { "id": "cold", "name": "冷站智控" }, { "id": "energy", "name": "能源环境与碳排放" }, { "id": "fe_frame", "name": "前端基础和框架服务" }, { "id": "org", "name": "人员与组织管理" }, { "id": "equip_facility", "name": "设备设施工程管理" }, { "id": "ddp", "name": "数据决策" }, { "id": "run_diag", "name": "运行管理" }, { "id": "common", "name": "支撑服务" }, { "id": "tenant", "name": "租赁空间运营管理" }] }];
-}, 5000);
+			if (openState) {
+				row.loading = true;
 
-// 产品模块数据默认值
-const productObj = reactive({
-	productList: ref([] as any),
-	productCodes: ref([] as any),
+				setTimeout(() => {
+					row.loading = !row.loading;
+				}, 3000);
+			}
+			console.log(e, openState, row);
+		}
+
+		return { list, data, expandChange }
+	}
 })
-
-// 查询产品模块列表
-const queryProductList = async () => {
-	productObj.productList = []
-	productObj.productCodes = []
-
-
-
-}
-
-// 事件
-const emit = defineEmits<{}>()
-
-// change
-const change = (ids: any, selectNode: any) => {
-
-
-}
-
-const clear = () => {
-
-}
-
-const focus = () => {
-
-}
 </script>
+<style>
+.container {
+	width: 100%;
+	height: 450px;
+}
+</style>

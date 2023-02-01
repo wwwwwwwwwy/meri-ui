@@ -8,12 +8,13 @@ import TableSetting from './TableSetting';
 import { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriActionTips, IconMeriComponentArrowRight } from "meri-icon";
 import Popover from "../../popover/src/Popover";
 import TableHeaderColumnDrag from './TableHeaderColumnDrag';
+import loading from "./Loading";
 
 
 const Table = defineComponent({
     name: "Table",
     props: tableProps,
-    emits: ["checkedChange", "sortChange","rowClick"],
+    emits: ["checkedChange", "sortChange", "rowClick", "expandChange"],
     setup(props, { slots, attrs, emit, expose }) {
 
         let {
@@ -503,7 +504,7 @@ const Table = defineComponent({
             return <td rowspan={rowspan} colspan={colspan} class={GetScrollClass(col, ["meri-table-element-td"])} style={GetPositionStyle(col)} key={col.dataIndex}>
                 <div class="meri-table-body-cell" style={style}>
                     {/* 渲染对应的下拉 */}
-                    {!colIndex && row.children && row.children.length ? renderBodyRowCellArrow(row) : null}
+                    {!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}
                     {/* 渲染当行数据的复现框 */}
                     {!colIndex && row.checkbox ? <div class="meri-table-body-cell-checkbox"><CheckBox onChange={() => RowCheckChange(row)} modelValue={row.checked}></CheckBox></div> : null}
                     {
@@ -519,11 +520,14 @@ const Table = defineComponent({
 
         // 行点击事件
         const rowClick = (e: Event, row: Row) => {
+            emit("rowClick", e, row);
+        }
 
-            emit("rowClick",e,row);
-
-            // 如果有复选修改选择状态
-            if(checkbox.value)arrowChange(row);
+        // 展开收起事件
+        const toggleOpen = (e: Event, row: Row) => {
+            arrowChange(row);
+            // 展开收起的回调
+            emit("expandChange", e, row.open, row);
         }
 
         // 展开收起变化
@@ -562,8 +566,13 @@ const Table = defineComponent({
         // 渲染展开收齐图标
         const renderBodyRowCellArrow = (row: Row) => {
 
+            // 如果增在加载中则显示加载状态
+            if(row.loading){
+                return loading(row.loading);
+            }
+
             return (
-                <div class="meri-table-body-arrow">{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div>
+                <div class="meri-table-body-arrow" onClick={(e) => toggleOpen(e, row)}>{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div>
             )
         }
 
