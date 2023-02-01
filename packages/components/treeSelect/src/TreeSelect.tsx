@@ -157,7 +157,7 @@ const TreeSelect = defineComponent({
 						updateData()
 					})
 			},
-			{ immediate: true }
+			{ immediate: true, deep:true }
 		)
 		watch(
 			treeData,

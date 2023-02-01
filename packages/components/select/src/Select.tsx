@@ -202,7 +202,7 @@ const Select = defineComponent({
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
 			},
-			{ immediate: true }
+			{ immediate: true,deep:true }
 		)
 
 		const handleConfirm = () => {
