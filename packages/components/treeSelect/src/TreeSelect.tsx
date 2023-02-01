@@ -85,11 +85,10 @@ const TreeSelect = defineComponent({
 
 		//下拉面板最大高度
 		const maxScrollHeight = 308
-
 		const search = ref('')
-		const selectOpen = async () => {
-			let top = await tree.value!.scrollToSelected()
-			setTimeout(() => {
+		const selectOpen =  () => {
+			setTimeout(async() => {
+				let top = await tree.value!.scrollToSelected()
 				nextTick(() => {
 					select.value?.scrollToPos(top as number)
 				})
@@ -147,13 +146,16 @@ const TreeSelect = defineComponent({
 		watch(
 			selectData,
 			() => {
-				treeData.value = selectData.value
-				if (!multiple) {
-					select.value?.blur()
-				}
-				nextTick(() => {
-					updateData()
-				})
+					if(!isEqual(treeData.value, selectData.value)){
+						treeData.value = selectData.value
+					}
+					
+					if (!multiple) {
+						select.value?.blur()
+					}
+					nextTick(() => {
+						updateData()
+					})
 			},
 			{ immediate: true }
 		)
