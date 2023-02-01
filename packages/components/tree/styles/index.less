@@ -29,7 +29,8 @@
         width: 100%;
         &__content{
             align-items: center;
-            padding: 9px 12px 9px;
+            // padding: 9px 12px 9px;
+            height: 40px;
             position: relative;
             display: inline-flex;
             width: 100%;
@@ -105,7 +106,6 @@
         }
         &__label{
             display: inline-block;
-            line-height: 22px;
             word-break: break-all;
             white-space: nowrap;
         }
@@ -137,5 +137,13 @@
             }
         }
 
+    }
+    .search-list .m-tree-node__content{	
+        padding: 0 12px;
+        .m-tree-node__label{
+            line-height: 20px;
+            display: inline-block;
+            white-space: nowrap;
+        }
     }
 }
