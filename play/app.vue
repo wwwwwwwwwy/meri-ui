@@ -1,55 +1,62 @@
 <!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
+ * @Author: guoxiaohuan
+ * @Date: 2022-11-09 12:26:41
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-01-09 17:44:50
 -->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :columnLine="true" :checkbox="true"> </m-table>
-	</div>
+	<m-tree-select multiple searchable hasConfirm :size="240" prefix="产品模块：" class="inline-block" placeholder="请选择"
+		:defaultExpandAll="true" :menuSize="280" :data="productList" v-model="productCodes">
+	</m-tree-select>
+
+	<m-tree-select multiple searchable hasConfirm :size="240" prefix="产品模块：" class="inline-block" placeholder="请选择"
+		:defaultExpandAll="true" :menuSize="280" :data="productList" v-model="productCodes">
+	</m-tree-select>
 </template>
 
+<script setup lang="ts">import { reactive, ref } from 'vue';
 
-<script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-	components: {},
-	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
+const productList = ref();
 
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				resizable: index != 3,
-				weight: 1
-			}))
-		)
+const productCodes = ref();
 
-		return { list, data }
-	}
+setTimeout(() => {
+	productCodes.value = ["bdtp", "iot", "iot_simulator", "paas", "cold", "energy", "fe_frame", "org", "equip_facility", "ddp", "run_diag", "common", "tenant"];
+}, 3000);
+
+setTimeout(() => {
+	productList.value = [{ "id": "all", "name": "全部", "open": true, "children": [{ "id": "bdtp", "name": "BDTP服务" }, { "id": "iot", "name": "IOT平台" }, { "id": "iot_simulator", "name": "IOT数据转发和发数服务" }, { "id": "paas", "name": "Paas平台" }, { "id": "cold", "name": "冷站智控" }, { "id": "energy", "name": "能源环境与碳排放" }, { "id": "fe_frame", "name": "前端基础和框架服务" }, { "id": "org", "name": "人员与组织管理" }, { "id": "equip_facility", "name": "设备设施工程管理" }, { "id": "ddp", "name": "数据决策" }, { "id": "run_diag", "name": "运行管理" }, { "id": "common", "name": "支撑服务" }, { "id": "tenant", "name": "租赁空间运营管理" }] }];
+}, 5000);
+
+// 产品模块数据默认值
+const productObj = reactive({
+	productList: ref([] as any),
+	productCodes: ref([] as any),
 })
-</script>
-<style>
-.container {
-	width: 100%;
-	height: 450px;
+
+// 查询产品模块列表
+const queryProductList = async () => {
+	productObj.productList = []
+	productObj.productCodes = []
+
+
+
 }
-</style>
+
+// 事件
+const emit = defineEmits<{}>()
+
+// change
+const change = (ids: any, selectNode: any) => {
+
+
+}
+
+const clear = () => {
+
+}
+
+const focus = () => {
+
+}
+</script>
