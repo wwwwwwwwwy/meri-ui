@@ -196,7 +196,7 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
-				console.log('newVal', isEqual(newVal, getSelectIds.value), optionsArray.value)
+				// console.log('newVal', isEqual(newVal, getSelectIds.value), optionsArray.value)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds: Array<string | number> = Array.isArray(newVal) ? newVal : [newVal]
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
@@ -208,8 +208,9 @@ const Select = defineComponent({
 		watch(
 			() => props.options,
 			newVal => {
-				console.log('options')
-				const newIds: Array<string | number> = Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]
+				const newIds: Array<string | number> = Array.isArray(props.modelValue)
+					? props.modelValue
+					: [props.modelValue]
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
 			},
