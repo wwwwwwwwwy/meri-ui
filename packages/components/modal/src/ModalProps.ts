@@ -67,6 +67,11 @@ const ModalProps = {
 	zIndex: {
 		type: Number as PropType<number>,
 		default: 0
+	},
+	// 是否展示底部
+	footer:{
+		type: Boolean as PropType<boolean>,
+		default: true
 	}
 } as const
 

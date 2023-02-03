@@ -113,6 +113,8 @@ const Modal = defineComponent({
                     top: props.topY ? `${props.topY}px` : void 0,
                 }
 
+                console.log(props.footer)
+
                 // 渲染头部信息
                 const genarate_header = () => {
                     // 是否有头部信息
@@ -133,16 +135,22 @@ const Modal = defineComponent({
 
                 // 渲染操作区域
                 const genarate_footer = () => {
+
                     if (slots.footer) {
-                        return <div class={['m-main-handle', true ? 'm-main-handle-shadow' : null]} style='height:76px'>
+                        return <div class={['m-main-handle', true ? 'm-main-handle-shadow' : null]} style='height:64px'>
                             {slots.footer?.()}
                         </div>
                     }
 
-                    return <div class='m-modal-footer'>
-                        <m-button onClick={cancel}>取消</m-button>
-                        <m-button type={props.type == 'error' ? 'danger' : 'primary'} onClick={submit}>确定</m-button>
-                    </div>
+                    // 判断是否需要隐藏底部
+                    if (props.footer) {
+                        return <div class='m-modal-footer'>
+                            <m-button onClick={cancel}>取消</m-button>
+                            <m-button type={props.type == 'error' ? 'danger' : 'primary'} onClick={submit}>确定</m-button>
+                        </div>
+                    }
+
+                    return null;
                 }
 
 
@@ -161,8 +169,6 @@ const Modal = defineComponent({
 
             // 背景蒙层
             const bg = (children: () => JSX.Element) => {
-
-                console.log(bg_style);
 
                 return (<Teleport to="body">
                     <Transition name='m-modalBox-fade'>

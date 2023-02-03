@@ -24,6 +24,10 @@ componentIndex: 2
 <demo src="./test/type2.vue" langue="vue"  title="第一个弹窗高度不固定,距离视图上下各60，第二个高度固定可设置距离顶部距离" desc="内容和底部都以插槽方式插入">
 </demo>
 
+###  隐藏footer的情况 deafult
+<demo src="./test/footer.vue" langue="vue"  title="修改footer 属性，不显示footer部分内容" desc="不需要底部操作按钮时使用">
+</demo>
+
 ###  (全屏弹窗) full
 
 <demo src="./test/type.vue" langue="vue"  title="全屏" desc="宽度固定不用设置宽度">
@@ -41,28 +45,29 @@ componentIndex: 2
 
 ### 属性
 
-| 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
-| :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
-| type     | String  | info / error / deafult/full                       | info  | 类型控制 |
-| closeable     | Boolean  | true/false | false | 是否关闭按
-| autoClose     | Boolean  | true/false | true | 是否自动关闭弹窗（执行update:visible）                                                   |
-| v-model:visible  | Boolean |  true/false   |  默认关闭  |弹窗的打开和开起                                                 |
-|  title | String |  '' |  默认值为空 |弹窗标题|
-|  width | Number |  number | 640 |deafult类型弹窗的自定义宽度|
-|  content | String |  '' |  默认值为空 |二次弹窗内容|
-|  escable| Boolean| true/false|true|是否支持按键esc关闭  
-|  topY| Number|0|true|距离顶部距离
-|  zIndex| Number|大于0|组件计算的zIndex|层级
+| 名称            | 类型    | 可选值                      | 默认值           | 说明                                                    |
+| :-------------- | :------ | :-------------------------- | :--------------- | :------------------------------------------------------ |
+| type            | String  | info / error / deafult/full | info             | 类型控制                                                |
+| closeable       | Boolean | true/false                  | false            | 是否关闭按                                              |
+| autoClose       | Boolean | true/false                  | true             | 是否自动关闭弹窗（执行update:visible）                  |
+| v-model:visible | Boolean | true/false                  | 默认关闭         | 弹窗的打开和开起                                        |
+| title           | String  | ''                          | 默认值为空       | 弹窗标题                                                |
+| width           | Number  | number                      | 640              | deafult类型弹窗的自定义宽度                             |
+| content         | String  | ''                          | 默认值为空       | 二次弹窗内容                                            |
+| escable         | Boolean | true/false                  | true             | 是否支持按键esc关闭                                     |
+| topY            | Number  | 0                           | true             | 距离顶部距离                                            |
+| zIndex          | Number  | 大于0                       | 组件计算的zIndex | 层级                                                    |
+| footer          | Boolean | true/false                  | true             | type 类型为 deafult 时，需要隐藏footer 部分的情况下使用 |
 ### 事件
 
-| 名称    | 参数       | 说明         |
-| :------ | :--------- | :----------- |
-| close | (e: Event) | 关闭回调（包括确定，取消，以及点右上角关闭） |
-| cancel | ()=>void | 取消，以及点右上角关闭事件 |
-| submit | ()=>void | 确定按钮点击回调 |
+| 名称   | 参数       | 说明                                         |
+| :----- | :--------- | :------------------------------------------- |
+| close  | (e: Event) | 关闭回调（包括确定，取消，以及点右上角关闭） |
+| cancel | ()=>void   | 取消，以及点右上角关闭事件                   |
+| submit | ()=>void   | 确定按钮点击回调                             |
 
 ### Slot
 
-| 名称    | 说明             |
-| :------ | :--------------- |
+| 名称    | 说明         |
+| :------ | :----------- |
 | default | 任意内容插入 |

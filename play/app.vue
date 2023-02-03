@@ -1,114 +1,102 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" @expandChange="expandChange" :setting="true">
-		</m-table>
+	<div>
+		<m-modal type='default' v-model:visible='show' :title="'我是一个小弹窗'" @close='close' :width="550">
+			<template #content>
+				<div>
+					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。
+				</div>
+			</template>
+			<template #footer>
+				<div></div>
+			</template>
+		</m-modal>
+		<m-modal type='default' v-model:visible='shows' :title="'我是一个小弹窗'" @close='close' :topY='"20%"'>
+			<template #content>
+				<div>
+					高度固定的话这里可以设置，top值，可以百分比，也可以固定值。
+				</div>
+			</template>
+			<template #footer>
+				<m-button type="default" @click.stop='closeModals'>取消</m-button>
+				<m-button type="primary" @click.stop='closeModals'>确定</m-button>
+			</template>
+		</m-modal>
+		<m-button type="primary" @click="openModal" style="margin-right:20px">打开高度不固定弹窗</m-button>
+		<m-button type="primary" @click="openModals" style="margin-right:20px">打开高度固定弹窗</m-button>
 	</div>
 </template>
 
 
 <script lang="ts">
+import { log } from 'console'
 import { defineComponent, ref } from 'vue'
-import _ from 'lodash'
 export default defineComponent({
-	components: {
-	},
 	setup() {
-		const data = ref(
-			_.range(8).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': `内容0-${index}`,
-					'1': `内容1-${index}`,
-					'2': `内容2-${index}`,
-					'3': index,
-					'4': 1000 - index,
-					'5': `内容5-${index}`,
-					'6': `内容6-${index}`,
-					'7': `内容7-${index}`,
-					open: true,
-					loading: false,
-					checkbox: true,
-					children: _.range(2).map(i => ({
-						id: `id-${index}-${i}`,
-						'0': `内容0-${index}-${i}`,
-						'1': `内容1-${index}-${i}`,
-						'2': `内容2-${index}-${i}`,
-						'3': index + i,
-						'4': 1000 - index - i,
-						'5': `内容5-${index}-${i}`,
-						'6': `内容6-${index}-${i}`,
-						'7': `内容7-${index}-${i}`,
-						checkbox: true,
-						open: true,
-						children: _.range(2).map(ii => ({
-							id: `id-${index}-${i}-${ii}`,
-							'0': `内容0-${index}-${i}-${ii}`,
-							'1': `内容1-${index}-${i}-${ii}`,
-							'2': `内容2-${index}-${i}-${ii}`,
-							'3': index + i + ii,
-							'4': 1000 - index - i - ii,
-							'5': `内容5-${index}-${i}-${ii}`,
-							'6': `内容6-${index}-${i}-${ii}`,
-							'7': `内容7-${index}-${i}-${ii}`,
-							checkbox: true,
-							open: true,
-						}))
-					}))
-				}
-			}).concat({
-				id: `id-11`,
-				'0': `内容0-222`,
-				'1': `内容1-333`,
-				'2': `内容2-333`,
-				'3': 12,
-				'4': 12,
-				'5': `内容5-`,
-				'6': `内容6-`,
-				'7': `内容7-`,
-				open: true,
-				loading: false,
-				checkbox: true,
-				children: []
-			})
-		)
+		const show = ref(false)
+		const shows = ref(false)
+		const closeModal = () => {
 
-		const list = ref(
-			_.range(5).map(index => ({
-				dataIndex: index.toString(),
-				fixed: !index ? "left" : index === 4 ? "right" : "center",
-				title: `标题-${index}`,
-				sorter: index === 3,
-				resizable: index === 2,
-				ellipsis: true,
-				weight: 1
-			}))
-		)
-
-		const expandChange = (e: Event, openState: Boolean, row: any) => {
-
-			if (openState) {
-				row.loading = true;
-
-				setTimeout(() => {
-					row.loading = !row.loading;
-				}, 3000);
-			}
-			console.log(e, openState, row);
+			show.value = false
 		}
+		const closeModals = () => {
 
-		return { list, data, expandChange }
+			shows.value = false
+		}
+		const close = () => {
+			show.value = false
+		}
+		const openModal = () => {
+
+			show.value = true
+		}
+		const openModals = () => {
+
+			shows.value = true
+		}
+		return { show, openModals, closeModals, shows, closeModal, close, openModal }
 	}
 })
 </script>
 <style>
-.container {
+html,
+body,
+#app {
+	height: 100%;
 	width: 100%;
-	height: 450px;
+	margin: 0;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.aaa {
+	width: 200px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+/* .ssssss {
+	height: 100%;
+	width: 100%;
+	display: flex;
+} */
+.left {
+	flex: 1;
+	overflow: auto;
+	margin-right: 20px;
+}
+
+.left>div {
+	height: 200px;
+}
+
+.left>div:nth-of-type(even) {
+	background-color: bisque;
+}
+
+.right {
+	flex: 0 0 230px;
 }
 </style>
