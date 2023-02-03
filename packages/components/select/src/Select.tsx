@@ -196,13 +196,25 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
-				// console.log('newVal', isEqual(newVal, getSelectIds.value))
+				// console.log('newVal', isEqual(newVal, getSelectIds.value), optionsArray.value)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds: Array<string | number> = Array.isArray(newVal) ? newVal : [newVal]
 				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
 			},
-			{ immediate: true,deep:true }
+			{ immediate: true, deep: true }
+		)
+
+		watch(
+			() => props.options,
+			newVal => {
+				const newIds: Array<string | number> = Array.isArray(props.modelValue)
+					? props.modelValue
+					: [props.modelValue]
+				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				cacheSelectItems.value = [...selectItems.value]
+			},
+			{ immediate: true, deep: true }
 		)
 
 		const handleConfirm = () => {
