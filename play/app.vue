@@ -1,102 +1,49 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<div>
-		<m-modal type='default' v-model:visible='show' :title="'我是一个小弹窗'" @close='close' :width="550">
+	<div class="container">
+		<m-modal type="error" class="confirmModal" :visible="show"
+			:title="'上传后以excel中的能耗模型为准，所有项目必须重新绑定负载与分项的关系，请谨慎操作'">
 			<template #content>
 				<div>
-					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。
+					<m-input v-model="value" :error-text="'123123123123'" />
 				</div>
 			</template>
 			<template #footer>
-				<div></div>
-			</template>
-		</m-modal>
-		<m-modal type='default' v-model:visible='shows' :title="'我是一个小弹窗'" @close='close' :topY='"20%"'>
-			<template #content>
 				<div>
-					高度固定的话这里可以设置，top值，可以百分比，也可以固定值。
+					<div class="footers">
+						<m-button type="default">取消</m-button>
+						<m-button type="primary">确认上传</m-button>
+					</div>
 				</div>
 			</template>
-			<template #footer>
-				<m-button type="default" @click.stop='closeModals'>取消</m-button>
-				<m-button type="primary" @click.stop='closeModals'>确定</m-button>
-			</template>
 		</m-modal>
-		<m-button type="primary" @click="openModal" style="margin-right:20px">打开高度不固定弹窗</m-button>
-		<m-button type="primary" @click="openModals" style="margin-right:20px">打开高度固定弹窗</m-button>
 	</div>
 </template>
 
 
 <script lang="ts">
-import { log } from 'console'
 import { defineComponent, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
+	components: {
+	},
 	setup() {
-		const show = ref(false)
-		const shows = ref(false)
-		const closeModal = () => {
+		const show = ref(true)
 
-			show.value = false
-		}
-		const closeModals = () => {
+		const value = ref("123")
 
-			shows.value = false
-		}
-		const close = () => {
-			show.value = false
-		}
-		const openModal = () => {
-
-			show.value = true
-		}
-		const openModals = () => {
-
-			shows.value = true
-		}
-		return { show, openModals, closeModals, shows, closeModal, close, openModal }
+		return { show, value }
 	}
 })
 </script>
 <style>
-html,
-body,
-#app {
-	height: 100%;
+.container {
 	width: 100%;
-	margin: 0;
-}
-
-* {
-	box-sizing: border-box;
-}
-
-.aaa {
-	width: 200px;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-}
-
-/* .ssssss {
-	height: 100%;
-	width: 100%;
-	display: flex;
-} */
-.left {
-	flex: 1;
-	overflow: auto;
-	margin-right: 20px;
-}
-
-.left>div {
-	height: 200px;
-}
-
-.left>div:nth-of-type(even) {
-	background-color: bisque;
-}
-
-.right {
-	flex: 0 0 230px;
+	height: 450px;
 }
 </style>
