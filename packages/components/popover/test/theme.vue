@@ -5,7 +5,7 @@
   <m-popover content="我是提示文字" theme="dark" trigger="click">
     <m-button>Dark</m-button>
   </m-popover>
-  <m-popover content="我是提示文字" theme="darkTransparent" trigger="click">
+  <m-popover content="我是提示文字" theme="darkTransparent" trigger="click" :show-arrow="true">
     <m-button>DarkTransparent</m-button>
   </m-popover>
 </template>
