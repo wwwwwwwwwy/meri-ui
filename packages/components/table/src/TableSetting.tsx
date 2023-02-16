@@ -32,6 +32,9 @@ const TableSetting = defineComponent({
             tbody
         } = toRefs(props);
 
+        // 拖拽过程中计算预判占位（拖拽的过程中需要动态显示最后落下的位置）（-1时不进行显示，0以上则需要显示对应得蓝线）
+        const future_placeholder_index = ref(-1);
+
 
         /**
          * 点击图标切换
@@ -50,8 +53,27 @@ const TableSetting = defineComponent({
             }
         })
 
+        // 
+        const dragover = (e: any, item: Column) => {
+
+            e.preventDefault();
+
+            // 当前鼠标的位置以及每个对象的高
+            let { layerY, srcElement } = e;
+            // 计算移动的个位数
+            const len = round(layerY / srcElement.offsetHeight);
+            // 获取原有的位置
+            const oldIndex = columns.value.indexOf(item);
+            // 获取目标的索引
+            const targetIndex = oldIndex + len;
+
+            future_placeholder_index.value = targetIndex;
+
+            console.log(targetIndex);
+        }
+
         /**
-         * 
+         * 拖拽结束的事件
          * @param item 当前选中的对象
          * @param e 拖拽事件
          * @returns 
@@ -78,6 +100,8 @@ const TableSetting = defineComponent({
             if (reInitTableHeader) {
                 reInitTableHeader(columns.value)
             }
+            // 清空预选的位置
+            future_placeholder_index.value = -1;
         }
 
         // 能否被拖拽
@@ -126,7 +150,7 @@ const TableSetting = defineComponent({
             }
         }
 
-        const renderColums: (col: Column) => VNode = (col: Column) => {
+        const renderColums: (col: Column, index: number) => VNode = (col: Column, index: number) => {
 
             const style: CSSProperties = {};
 
@@ -134,15 +158,19 @@ const TableSetting = defineComponent({
                 style.paddingLeft = `${col.level * 20 + 16}px`
             }
 
+            const classList = ["column-item"];
+
+            if (future_placeholder_index.value === index) classList.push("insert");
+
             return <>
-                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={e => e.preventDefault()} draggable={props.resizable && draggable.value} onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} class="column-item">
+                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={(e) => dragover(e, col)} draggable={props.resizable && draggable.value} onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} class={classList}>
                     {props.resizable ? <img draggable="false" onMouseenter={() => draggable.value = true} onMouseout={() => draggable.value = false} class="column-item-img" src={dots} /> : null}
                     <CheckBox onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}>  <span class="column-item-title">{col.title}</span></CheckBox>
 
                     {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : null}
                 </div>
                 {
-                    col.children && col.children.length && col.setViewOpen ? col.children.map(col => renderColums(col)) : null
+                    col.children && col.children.length && col.setViewOpen ? col.children.map((col, index) => renderColums(col, index)) : null
                 }
             </>
         }
@@ -152,12 +180,13 @@ const TableSetting = defineComponent({
             return (
                 // 单元格
                 <div class="meri-table-header-setting" onClick={onClick} ref={refIcon}>
+                    {future_placeholder_index.value}
                     <IconMeriActionSetting></IconMeriActionSetting>
                     {
                         open.value ? (<Teleport to="body">
                             <div style={position.value} ref={list} class="meri-table-setting-view">
                                 {
-                                    columns.value.map((col: Column) => renderColums(col))
+                                    columns.value.map((col: Column, index) => renderColums(col, index))
                                 }
                             </div>
                         </Teleport>) : null

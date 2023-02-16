@@ -95,6 +95,18 @@
             }
         }
     }
+
+    .column-item.insert {
+        &::before {
+            position: absolute;
+            content: ' ';
+            top:0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--blue-500);
+        }
+    }
 }
 
 // 表格整体
@@ -227,8 +239,12 @@
             pointer-events: none;
         }
 
-        &:hover * {
-            fill: var(--blue-500);
+        &:hover {
+            background: var(--gray-200);
+
+            * {
+                fill: var(--blue-500);
+            }
         }
     }
 
