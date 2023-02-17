@@ -92,7 +92,14 @@ const Tag = defineComponent({
 			}
 			// 渲染内容
 			return (
-				<Tips v-slots={tipsSlots} trigger="manually" isOpen={getIsShowTip.value} placement="top" showArrow>
+				<Tips
+					v-slots={tipsSlots}
+					trigger="manually"
+					style="padding:8px;"
+					isOpen={getIsShowTip.value}
+					placement="top"
+					showArrow
+				>
 					{tag}
 				</Tips>
 			)
