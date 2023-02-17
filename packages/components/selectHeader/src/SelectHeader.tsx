@@ -216,7 +216,10 @@ const SelectHeader = defineComponent({
 								)
 							}
 						}
-						const endTag = getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top"></Tips> : null
+						const endTag =
+							getHideNum.value > 0 ? (
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+							) : null
 						return (
 							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
@@ -249,7 +252,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} placement="top"></Tips>
+						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 					}
 					default:
 						return (
@@ -258,6 +261,7 @@ const SelectHeader = defineComponent({
 								trigger="manually"
 								isOpen={isSingleTips.value}
 								placement="top"
+								style="padding:8px;"
 								theme="darkTransparent"
 							>
 								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
