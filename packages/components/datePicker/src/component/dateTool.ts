@@ -3,12 +3,12 @@ import _ from "lodash";
 import {IRangeSelectTime} from '../DatePickerProps'
 
 // 帮助 - 当前是否在区间内
-export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string) => {
+export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string,nodeType:string) => {
     const selectedValue = dayjs(value).format(formatType);
     const {startTime = '', endTime = '', type = ''} = selectResult as IRangeSelectTime;
     const currentSelect = startTime || endTime;
 
-    if (!(currentSelect && value) || (!hoverLastValue && startTime && !endTime)) return false;
+    if (!currentSelect || (!hoverLastValue && startTime && !endTime) || nodeType) return false;
 
     let startValue = startTime;
     let endValue = endTime;
