@@ -24,7 +24,7 @@ export default defineComponent({
 		let padding = ref(type ? '0 var(--padding-3)' : size === 'large' ? '0 var(--padding-2)' : '0 var(--padding-1)')
 		const {color,bgColor} = toRefs(props);
 		let textColor = ref(color.value || typeColor[type])
-		
+
 		watch(color,(color)=>{
 			textColor.value = color || typeColor[type];
 		})
@@ -36,7 +36,7 @@ export default defineComponent({
 				'--m-tag-bg-color': dot
 					? 'initial'
 					: bgColor.value || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
-				'--m-tag-border-radius': type ? '12px' : 'var(--samll-radius)'
+				'--m-tag-border-radius': type ? '12px' : 'var(--small-radius)'
 			}
 		})
 		// 状态标签对应的tag样式
@@ -54,7 +54,7 @@ export default defineComponent({
 	},
 	render() {
 		const { Classes, cssVars, typeStyle, type, icon, dot, textColor, TypeStyleIcon } = this
-	
+
 		return (
 			<div class={Classes} style={cssVars as CSSProperties}>
 				{dot ? (
