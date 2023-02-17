@@ -39,6 +39,9 @@
 		align-items: center;
 		transition: transform 0.2s;
 		color: var(--gray-500);
+		&[mode='clear'] {
+			transition: none;
+		}
 	}
 	&-placeholder {
 		color: var(--gray-400);

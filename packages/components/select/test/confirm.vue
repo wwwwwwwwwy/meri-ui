@@ -31,7 +31,7 @@
 				:options="list"
 				mode="tags"
 				:maxTagCount="2"
-				:maxTagTextLength="2"
+				:maxTagTextLength="3"
 				multiple
 				clearable
 				hasConfirm
