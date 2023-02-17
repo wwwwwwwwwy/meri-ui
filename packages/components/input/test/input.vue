@@ -5,7 +5,7 @@
 
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
+import { defineComponent, reactive, ref } from "vue";
 
 export default defineComponent({
   setup() {
@@ -16,7 +16,7 @@ export default defineComponent({
     const pressEnter = () => {
       console.log('回车')
     }
-    return { value ,clear, pressEnter};
+    return { value ,clear, pressEnter };
   },
 });
 </script>

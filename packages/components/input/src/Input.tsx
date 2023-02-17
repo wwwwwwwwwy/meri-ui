@@ -10,7 +10,7 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 const Input = defineComponent({
     name: "Input",
     props: inputProps,
-    emits: ["input", "focus", "blur", "change", "keyup","pressEnter","update:modelValue","clear"],
+    emits: ["input", "focus", "blur", "change", "keyup", "pressEnter", "update:modelValue", "clear"],
 
     setup(props, { slots, attrs, emit }) {
         const formItemContext = inject(FormItemContextKey);
@@ -34,61 +34,61 @@ const Input = defineComponent({
         if (props.errorText) classNamesInner.value.add("error");
 
         // 绑定对应得事件回调
-        useEventListener(input||textarea, 'input', (e: Event) => {
+        useEventListener(input || textarea, 'input', (e: Event) => {
 
             // if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
             //     input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
             // }
 
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
-            formItemContext && formItemContext?.validate('change').catch(()=>{})
+            formItemContext && formItemContext?.validate('change').catch(() => { })
             emit("input", (e.target as unknown as any).value)
         })
         // 获取焦点事件
-        useEventListener(input||textarea, 'focus', (e) => {
+        useEventListener(input || textarea, 'focus', (e) => {
             classNamesInner.value.add("focus");
             emit("focus", e)
         })
         // 失去焦点事件
-        useEventListener(input||textarea, 'blur', (e) => {
+        useEventListener(input || textarea, 'blur', (e) => {
             if ((e.target as unknown as any).value.length == 0) {
                 show.value = false;
             }
             classNamesInner.value.delete("focus");
-            formItemContext && formItemContext?.validate('blur').catch(()=>{})
+            formItemContext && formItemContext?.validate('blur').catch(() => { })
             emit("blur", e)
         })
         // keyup
-        useEventListener(input||textarea, 'keyup', (e) => {
+        useEventListener(input || textarea, 'keyup', (e) => {
             emit("keyup", e)
         })
         // pressEnter
-        useEventListener(input||textarea, 'keydown', (e) => {
-            if(e.keyCode === 13) {
+        useEventListener(input || textarea, 'keydown', (e) => {
+            if (e.keyCode === 13) {
                 emit("pressEnter", e)
             }
         })
         // active
-        useEventListener(input||textarea, 'active', (e) => {
+        useEventListener(input || textarea, 'active', (e) => {
             classNamesInner.value.delete("active");
         })
-        useEventListener(input||textarea, 'change', (e) => {
+        useEventListener(input || textarea, 'change', (e) => {
             emit("change", (e.target as unknown as any).value)
         })
         // 密码输入框
         useEventListener(showPsd, 'click', (e) => {
             show.value = !show.value;
         })
-         let clear = ()=> {
-             emit("update:modelValue", "");
-             emit('clear', '');
-         }
-         let mousemove = ()=> {
-             classNamesInner.value.add('hover')
-         }
-         let mouseleve = ()=> {
-             classNamesInner.value.delete('hover')
-         }
+        let clear = () => {
+            emit("update:modelValue", "");
+            emit('clear', '');
+        }
+        let mousemove = () => {
+            classNamesInner.value.add('hover')
+        }
+        let mouseleve = () => {
+            classNamesInner.value.delete('hover')
+        }
 
         return () => {
 
@@ -104,7 +104,7 @@ const Input = defineComponent({
             let vericodeText = null;
             // 输入框的class
             let inputClassNames = ["input"];
-             let showWordLimit = null;
+            let showWordLimit = null;
             let message = null;
             // 前内容
             if (props.type !== "textarea") {
@@ -113,15 +113,15 @@ const Input = defineComponent({
                 if ((props.prefixIcon || slots.prefix)) {
                     let type = props.prefixIcon;
                     const CurrenIcon = components[type];
-                    prefixIcon = <div class={["prefix-icon",slots.prefix?'':'prefix-icon-right']}>{slots.prefix ? <div class='icon'>{slots.prefix()} </div> : null}  {props.prefixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} </div>
+                    prefixIcon = <div class={["prefix-icon", slots.prefix ? '' : 'prefix-icon-right']}>{slots.prefix ? <div class='icon'>{slots.prefix()} </div> : null}  {props.prefixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} </div>
                 }
 
                 //清空图标 +  后图标
-                const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover')||classNamesInner.value.has('focus'));
+                const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
                 if (props.suffixIcon || slots.suffix || hasClear) {
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
-                    suffixIcon = <div class={["suffix-icon",slots.suffix ?'':'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={clear}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
+                    suffixIcon = <div class={["suffix-icon", slots.suffix ? '' : 'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={clear}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
                 }
 
                 // 前内容
@@ -147,10 +147,10 @@ const Input = defineComponent({
                     </div>
                 }
             }
-            if(props.maxlength){
-                let totalClass=props.type=='textarea'?['total']:['error-total'];
-                if( typeof props.maxlength == "object"){
-                    if (props.modelValue.length / props.maxlength.length>1) {
+            if (props.maxlength) {
+                let totalClass = props.type == 'textarea' ? ['total'] : ['error-total'];
+                if (typeof props.maxlength == "object") {
+                    if (props.modelValue.length / props.maxlength.length > 1) {
                         totalClass.push("over-color");
                         // 报错信息
                         message = props.maxlength.errorText ? <span class="message">{props.maxlength.errorText}</span> : null;
@@ -165,16 +165,21 @@ const Input = defineComponent({
                             classNamesInner.value.delete("error");
                         }
                     }
-                    showWordLimit =props.showWordLimit? <div  class={totalClass}>{props.modelValue.length}/{props.maxlength.length}</div> :null
+                    showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.modelValue.length}/{props.maxlength.length}</div> : null
                 }
-                if( typeof props.maxlength == "number"){
-                    showWordLimit =props.showWordLimit? <div class={totalClass}>{props.modelValue.length}/{props.maxlength}</div> :null;
-                    if (props.modelValue.length / props.maxlength>1) {
-                        showWordLimit =props.showWordLimit? <div class={totalClass}>{props.maxlength}/{props.maxlength}</div> :null;
+                if (typeof props.maxlength == "number") {
+                    showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.modelValue.length}/{props.maxlength}</div> : null;
+                    if (props.modelValue.length / props.maxlength > 1) {
+                        showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.maxlength}/{props.maxlength}</div> : null;
 
                     }
+                    if (props.errorText) {
+                        classNamesInner.value.add("error");
+                    } else {
+                        classNamesInner.value.delete("error");
+                    }
                 }
-            }else{
+            } else {
                 // 报错信息
                 message = props.errorText ? <span class="message">{props.errorText}</span> : null;
 
@@ -194,7 +199,7 @@ const Input = defineComponent({
             const inputAttrs = {
                 ...attrs,
                 class: inputClassNames,
-                style:{}
+                style: {}
             }
 
             // 输入框
@@ -209,13 +214,13 @@ const Input = defineComponent({
             } else if (props.type === "vericode") {
                 input = <input ref="input" value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
-                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object"?'':props.maxlength}/>;
+                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
-                input = <input ref="input" value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object"?'':props.maxlength}/>;
+                input = <input ref="input" value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
 
             }
             return (
-                <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ?( props.type === "password" || props.type === "vericode"?(props.height || 40)+'px': props.height + 'px' ): '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
+                <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
                     {prefixText}
                     <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
 

@@ -95,6 +95,18 @@
             }
         }
     }
+
+    .column-item.insert {
+        &::before {
+            position: absolute;
+            content: ' ';
+            top:0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--blue-500);
+        }
+    }
 }
 
 // 表格整体
@@ -138,7 +150,8 @@
         top: 0;
         left: 0;
         right: 0;
-        overflow: overlay;
+        // overflow: overlay;
+        overflow: hidden;
         // 额外预留滚动条高度
         padding-bottom: @scroll-width;
     }
@@ -226,8 +239,12 @@
             pointer-events: none;
         }
 
-        &:hover * {
-            fill: var(--blue-500);
+        &:hover {
+            background: var(--gray-200);
+
+            * {
+                fill: var(--blue-500);
+            }
         }
     }
 
@@ -421,7 +438,15 @@
     position: sticky;
     width: 48px;
     height: var(--line-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     z-index: 1;
+
+    .m-checkbox .checkbox {
+        margin-right: 0;
+    }
+
 
     &:hover {
         background: var(--gray-200);
@@ -430,10 +455,6 @@
     &>* {
         vertical-align: middle;
     }
-
-    // display: flex;
-    // justify-content: center;
-    // align-items: center;
 }
 
 .@{meri-sort} {
