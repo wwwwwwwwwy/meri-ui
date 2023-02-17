@@ -9,8 +9,6 @@ import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 // import Tips from '../../popover/src/Popover'
 import Tips from '../../tips/src/Tips'
-import Scrollbar from "../../scrollbar/src/scrollbar";
-
 
 import { useIsShowTips } from '../../select/src/useIsShowTips'
 
@@ -123,7 +121,7 @@ const SelectHeader = defineComponent({
 
 		const handleClickTrigger = (event: Event) => {
 			//取消阻止事件与popover事件监听冲突
-			// event.stopPropagation() 
+			// event.stopPropagation()
 			if (props.disabled) {
 				event.preventDefault()
 				emit('click', event)
@@ -218,8 +216,7 @@ const SelectHeader = defineComponent({
 								)
 							}
 						}
-						const endTag =
-							getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top"></Tips> : null
+						const endTag = getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top"></Tips> : null
 						return (
 							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
@@ -314,11 +311,12 @@ const SelectHeader = defineComponent({
 			const clearIcon = slots.clearIcon?.() || (
 				<span
 					class="m-select-icon"
+					mode="clear"
 					onClick={(e: MouseEvent) => {
 						handleClear(e)
 					}}
 				>
-					<IconMeriComponentCancel></IconMeriComponentCancel>
+					<IconMeriComponentCancel hoverColor={'#246FE5'}></IconMeriComponentCancel>
 				</span>
 			)
 
