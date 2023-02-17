@@ -122,24 +122,28 @@ const DateTypePanel = defineComponent({
                 let item: DayItem = {id: 0, value: ''}
                 // 前后补充空格
                 if (firstDayWeek > i) {
-                    // 1. 前面空白补充上个月的信息（当前选中月是否是1月份）
-                    let preventDayItem = preventMonthEndDay - (firstDayWeek - i) + 1;
-                    item = {
-                        id: preventDayItem,
-                        value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
-                        type: 'prevent',
-                        actualMonth: preventMonth,
-                        actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value)
-                    };
+                    if (!props.isRange) {
+                        // 1. 前面空白补充上个月的信息（当前选中月是否是1月份）
+                        let preventDayItem = preventMonthEndDay - (firstDayWeek - i) + 1;
+                        item = {
+                            id: preventDayItem,
+                            value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
+                            type: 'prevent',
+                            actualMonth: preventMonth,
+                            actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value)
+                        };
+                    }
                 } else if (currentMonthEndDay + firstDayWeek <= i) {
-                    // 2. 后面空白补充下个月的信息（当前选中月是否是12月份）
-                    let nextDayItem = i - (currentMonthEndDay + firstDayWeek) + 1;
-                    item = {
-                        id: nextDayItem,
-                        value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
-                        type: 'next',
-                        actualMonth: nextMonth,
-                        actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
+                    if (!props.isRange) {
+                        // 2. 后面空白补充下个月的信息（当前选中月是否是12月份）
+                        let nextDayItem = i - (currentMonthEndDay + firstDayWeek) + 1;
+                        item = {
+                            id: nextDayItem,
+                            value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
+                            type: 'next',
+                            actualMonth: nextMonth,
+                            actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
+                        }
                     }
                 } else {
                     const dayItem = i + 1 - firstDayWeek;
@@ -174,6 +178,7 @@ const DateTypePanel = defineComponent({
         /*事件 - 开始*/
         // 事件 - 天选中事件
         const handleDayClick = ({value, actualMonth, actualYear}: DayItem, event: Event) => {
+            if (!value) return;
             selectedDate.value = value;
             const selectValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
@@ -214,7 +219,7 @@ const DateTypePanel = defineComponent({
         const handleDayMouseenter = ({value, actualMonth, actualYear}: DayItem) => {
             const {startTime, endTime} = props.selectResult || {};
             // 无需处理鼠标移入事件：1.日期单选；2.开始、结束时间都已选择；3.前后补充的非本月数据
-            if (!props.isRange || (startTime && endTime)) return;
+            if (!props.isRange || (startTime && endTime) || !value) return;
 
             let hoverLastValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             emit('handleMouseenter', hoverLastValue)
