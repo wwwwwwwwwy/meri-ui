@@ -86,7 +86,7 @@ const DatePicker = defineComponent({
             {ignore: [refPopup], capture: false}
         )
 
-        const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'});
+        const {windowStyle} = usePopupStyle(target, {topOffset: 8, align: props.placement, level: 'Left'});
         /*下拉框 - end*/
 
         /*计算属性 - start*/
@@ -190,6 +190,7 @@ const DatePicker = defineComponent({
                                 class="m-select-window"
                                 style={{...windowStyle}}
                                 v-show={selfOpen.value}
+                                placement={windowStyle.placement}
                             >
                                 {popup}
                             </div>

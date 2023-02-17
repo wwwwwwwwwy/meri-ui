@@ -1,4 +1,7 @@
 // 日期类型
+import {PropType} from "vue";
+import {Flow} from "../../utils/types";
+
 enum typeList {
     YEAR = 'year',// 年
     MONTH = 'month',// 月
@@ -58,7 +61,12 @@ const DatePickerProps = {
     errorInfo: {
         type: String,
         default: ''
-    }
+    },
+    // 下拉框弹出方向
+    placement: {
+        type: String as PropType<Flow | undefined>,
+        default: undefined
+    },
 }
 
 export {DatePickerProps, typeList};

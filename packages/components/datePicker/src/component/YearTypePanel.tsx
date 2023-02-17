@@ -5,7 +5,7 @@ import _ from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult,helpGetTdCurrentClassName} from './dateTool';
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult, helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
 
 const YearTypePanel = defineComponent({
@@ -68,12 +68,13 @@ const YearTypePanel = defineComponent({
         // 行数据，展示10年，如（2020-2029年）
         let rows = computed(() => {
             let startYear = _.floor(bannerSelectedYear.value, -1);
-            let endYear = startYear + 9;
+            let endYear = startYear + 11;
             let list = [];
             for (let i = startYear; i <= endYear; i++) {
                 list.push({
                     id: i.toString(),
-                    name: `${i}年`
+                    name: `${i}年`,
+                    isNextPanel: endYear - i < 2 // 是否是下个看板的年份
                 })
             }
             return _.chunk(list, 3);
@@ -213,7 +214,8 @@ const YearTypePanel = defineComponent({
                                                             class={[
                                                                 'year-node__text',
                                                                 (tdItem && tdItem.id === currentYear.toString()) && 'today',
-                                                                (tdItem && helpGetIsCurrent(tdItem.id)) && 'current'
+                                                                (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
+                                                                tdItem.isNextPanel && 'other'
                                                             ]}
                                                             onClick={() => {
                                                                 handleYearClick(tdItem.id)
