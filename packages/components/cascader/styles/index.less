@@ -32,8 +32,9 @@
 
       > input {
         flex: 1;
-        height: 100%;
         border: none;
+        height: 30px;
+        line-height: 30px;
 
         &:focus-visible {
           outline: none;
@@ -104,6 +105,14 @@
 
       &:hover {
         border-color: var(--gray-400);
+      }
+    }
+
+    &.readonly {
+      cursor: pointer;
+
+      .m-cascader__result_input > input {
+        cursor: pointer;
       }
     }
 
@@ -179,9 +188,9 @@
     color: var(--gray-900);
     padding: 8px 0;
 
-    .search-list{
+    .search-list {
       max-height: 100%;
-      overflow:auto;
+      overflow: auto;
     }
 
     .search-item {

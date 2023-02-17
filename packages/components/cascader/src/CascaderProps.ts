@@ -1,5 +1,5 @@
 import type {PropType} from 'vue'
-import number from "../../Steps/test/number.vue";
+import {Flow} from "../../utils/types";
 
 type CascaderNodeValue = string | number;
 type CascaderNodePathValue = CascaderNodeValue[]
@@ -93,7 +93,12 @@ const CascaderProps = {
     hasConfirm: {
         type: Boolean,
         default: false
-    }
+    },
+    // 下拉框弹出方向
+    placement: {
+        type: String as PropType<Flow | undefined>,
+        default: undefined
+    },
 }
 
 export {CascaderProps, Trigger};
