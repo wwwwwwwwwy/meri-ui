@@ -13,6 +13,7 @@ const Input = defineComponent({
     emits: ["input", "focus", "blur", "change", "keyup", "pressEnter", "update:modelValue", "clear"],
 
     setup(props, { slots, attrs, emit }) {
+        console.log('props',props)
         const formItemContext = inject(FormItemContextKey);
         const input = templateRef<HTMLElement>('input');
         const textarea = templateRef<HTMLElement>('textarea');
@@ -106,6 +107,7 @@ const Input = defineComponent({
 
                 // 前图标
                 if ((props.prefixIcon || slots.prefix)) {
+                    inputClassNames.push('input-inherit')
                     let type = props.prefixIcon;
                     const CurrenIcon = components[type];
                     prefixIcon = <div class={["prefix-icon", slots.prefix ? '' : 'prefix-icon-right']}>{slots.prefix ? <div class='icon'>{slots.prefix()} </div> : null}  {props.prefixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} </div>
@@ -114,6 +116,7 @@ const Input = defineComponent({
                 //清空图标 +  后图标
                 const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
                 if (props.suffixIcon || slots.suffix || hasClear) {
+                    inputClassNames.push('input-inherit')
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
                     suffixIcon = <div class={["suffix-icon", slots.suffix ? '' : 'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={clear}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
@@ -121,21 +124,25 @@ const Input = defineComponent({
 
                 // 前内容
                 if (slots.prepend) {
+                    inputClassNames.push('input-inherit')
                     prefixText = <div class="prefix-text">{slots.prepend()}</div>
                     classNamesInner.value.add("prefix-border");
                 }
 
                 if (slots.dropdown) {
+                    inputClassNames.push('input-inherit')
                     prefixText = <div class="dropdown">{slots.dropdown()}</div>
                 }
 
                 // 后内容
                 if (slots.append) {
+                    inputClassNames.push('input-inherit')
                     suffixText = <div class="suffix-text">{slots.append()}</div>
                     classNamesInner.value.add("suffix-border");
                 }
                 // 验证码插槽
                 if (slots.vericode) {
+                    inputClassNames.push('input-inherit')
                     vericodeText = <div class='verification-code'>
                         <span>|</span>
                         <div class='verification-text'>{slots.vericode()}</div>

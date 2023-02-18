@@ -1,5 +1,5 @@
 <template>
-  <m-input v-model="value">
+  <m-input v-model="value" clearable>
     <template #prepend> http:// </template>
   </m-input>
 
