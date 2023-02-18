@@ -7,7 +7,7 @@
 <script lang="ts">
 import { AnyTypeAnnotation } from '@babel/types';
 import { defineComponent, h, ref } from 'vue';
-import $notify from "../index";
+import MNotification from "../index";
 
 export default defineComponent({
     setup() {
@@ -30,7 +30,7 @@ export default defineComponent({
             },
         ]
         const info = (item: any) => {
-            $notify.info({
+            MNotification.info({
                 ...item,
                 onClose: (props:any) => {
                     console.log(props);
@@ -41,18 +41,18 @@ export default defineComponent({
             });
         }
         const destroyAll = (item: any) => {
-            $notify.destroyAll();
+            MNotification.destroyAll();
         }
         //关闭指定的通知框
         const closeDefault = () => {
             if( notification.value ) {
-                $notify.close(notification.value)
+                MNotification.close(notification.value)
                 notification.value = ""
             }
             
         }
         const open = () => {
-            notification.value = $notify.info({
+            notification.value = MNotification.info({
                 title: 'close me',
                 content: "Please click the close button",
             });

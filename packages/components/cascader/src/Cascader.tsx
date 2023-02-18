@@ -402,7 +402,7 @@ const Cascader: any = defineComponent({
 
         const renderUI = () => {
             const inputUI = (<div
-                class={['m-cascader__result', props.disabled && 'disabled']}
+                class={['m-cascader__result', props.disabled && 'disabled',!props.filterable && 'readonly']}
                 style={{width: `${props.width}px`}}
             >
                 <div
@@ -581,6 +581,7 @@ const Cascader: any = defineComponent({
                                 class="m-select-window"
                                 style={{...windowStyle}}
                                 v-show={selfOpen.value}
+                                placement={windowStyle.placement}
                             >
                                 {popup}
                             </div>

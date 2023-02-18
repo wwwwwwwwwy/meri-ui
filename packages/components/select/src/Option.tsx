@@ -116,7 +116,14 @@ const Option = defineComponent({
 			}
 
 			const tips = (
-				<Tips v-slots={{ content }} trigger="manually" isOpen={isShowTip.value} placement="top" showArrow>
+				<Tips
+					v-slots={{ content }}
+					trigger="manually"
+					style="padding:8px;"
+					isOpen={isShowTip.value}
+					placement="top"
+					showArrow
+				>
 					{slots.default ? slotsRender : normalRender}
 				</Tips>
 			)

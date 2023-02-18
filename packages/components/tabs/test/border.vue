@@ -18,7 +18,6 @@ export default defineComponent({
       {
         id: "1",
         name: `标签一`,
-        disabled: false,
       },
       {
         id: "2",

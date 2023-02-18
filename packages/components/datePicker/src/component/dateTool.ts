@@ -3,12 +3,12 @@ import _ from "lodash";
 import {IRangeSelectTime} from '../DatePickerProps'
 
 // 帮助 - 当前是否在区间内
-export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string) => {
+export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string, nodeType: string = '') => {
     const selectedValue = dayjs(value).format(formatType);
     const {startTime = '', endTime = '', type = ''} = selectResult as IRangeSelectTime;
     const currentSelect = startTime || endTime;
 
-    if (!(currentSelect && value) || (!hoverLastValue && startTime && !endTime)) return false;
+    if (!currentSelect || (!hoverLastValue && startTime && !endTime) || nodeType) return false;
 
     let startValue = startTime;
     let endValue = endTime;
@@ -120,12 +120,12 @@ export const helpGetDefaultValue = (modelValue: string, isRange: boolean, select
 }
 
 // 帮助 - 范围获取开始、结束时间className（用于添加选中背景色圆角）
-export const helpGetTdCurrentClassName = (isRange:boolean,selectResult:IRangeSelectTime,selectValue: string) => {
+export const helpGetTdCurrentClassName = (isRange: boolean, selectResult: IRangeSelectTime, selectValue: string) => {
     if (!isRange) return '';
     const {startTime = '', endTime = ''} = selectResult;
     let startValue = startTime;
     let endValue = endTime;
-    if(startTime && endTime && startTime > endTime){
+    if (startTime && endTime && startTime > endTime) {
         endValue = startTime;
         startValue = endTime;
     }
@@ -135,9 +135,9 @@ export const helpGetTdCurrentClassName = (isRange:boolean,selectResult:IRangeSel
 }
 
 // 帮助 - 获取时间点dayjs格式
-export const helpGetTimeFormat = (timeFormat:string) => {
+export const helpGetTimeFormat = (timeFormat: string) => {
     let formatResult = '';
-    switch (timeFormat){
+    switch (timeFormat) {
         case 'hms':
             formatResult = 'HH:mm:ss';
             break;

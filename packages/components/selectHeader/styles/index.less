@@ -39,6 +39,9 @@
 		align-items: center;
 		transition: transform 0.2s;
 		color: var(--gray-500);
+		&[mode='clear'] {
+			transition: none;
+		}
 	}
 	&-placeholder {
 		color: var(--gray-400);
@@ -111,7 +114,8 @@
 			}
 		}
 		&-input {
-			line-height: 30px;
+			height: 30px;
+			line-height: 32px;
 			flex-basis: 40%;
 			display: inline-block;
 			border: none;
@@ -123,7 +127,6 @@
 			color: var(--gray-900);
 			caret-color: var(--primary-color);
 			background: inherit;
-			// padding-top: 2px;
 			&:focus {
 				border: none;
 				outline: none;
@@ -147,9 +150,9 @@
 		&[active='true'] {
 			border: 1px solid var(--blue-600);
 		}
-		&[mode='tags'] {
-			padding-left: 4px;
-		}
+		// &[mode='tags'] {
+		// 	padding-left: 4px;
+		// }
 		.m-select-tag {
 			margin-right: 4px;
 			&:last-child {

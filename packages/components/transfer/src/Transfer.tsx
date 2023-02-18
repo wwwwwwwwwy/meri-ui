@@ -39,7 +39,7 @@ const Transfer = defineComponent({
         }
         const nodeList = computed(() => flatten(props.data, 0, null)).value;
 
-        /** 
+        /**
          * 左侧tree勾选改变
          * @param selected 全部选中的数据
          * @param row 当前选中的数据
@@ -52,7 +52,7 @@ const Transfer = defineComponent({
             } else {
                 // 不联动
                 // lastStage为true表示只能选择末级，处理方式与不联动一样
-                
+
                 if (row?.checked === 'checked') {
                     data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
                 } else {
@@ -207,9 +207,9 @@ const Transfer = defineComponent({
             data.selectedData = setSelectedData([], mulData)
         }
 
-        /** 
+        /**
          * 获取父级的名称
-         * @param parent 父级 
+         * @param parent 父级
          */
         const getParentName = (parent?: TreeNode | null): string => {
             if (parent) {
@@ -274,13 +274,17 @@ const Transfer = defineComponent({
                 <section class={'m-transfer-left-input'}>
                     <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch} width="200"></m-input>
                 </section>
-                <section class={['m-transfer-left-content']} style="display: flex;     align-items: center;">
+                <div class={['m-transfer-left-content']} style="display: flex;     align-items: center;">
+                    <m-scrollbar
+                     ref="Mscrollbar"
+                    scrollClass="transfer-scroll-box"
+                >
 
-                    {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} onChange={treeChange.bind(this)}></m-tree>
-                        : <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration>}
-
+                        {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} onChange={treeChange.bind(this)}></m-tree>
+                            : <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration>}
+                    </m-scrollbar>
                     {/* <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration> */}
-                </section>
+                </div>
             </div>
 
             // 右侧头部区域
