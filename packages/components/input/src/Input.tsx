@@ -35,11 +35,6 @@ const Input = defineComponent({
 
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
-
-            // if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
-            //     input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
-            // }
-
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
             formItemContext && formItemContext?.validate('change').catch(() => { })
             emit("input", (e.target as unknown as any).value)
@@ -217,7 +212,6 @@ const Input = defineComponent({
                 input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
                 input = <input ref="input" value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
-
             }
             return (
                 <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
