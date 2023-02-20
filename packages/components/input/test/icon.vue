@@ -4,12 +4,12 @@
   <m-input v-model="value" :clearable="true"  suffixIcon="IconMeriActionSearch">
   </m-input>
 
-  <m-input v-model="value" clearable>
+  <m-input v-model="value">
     <template #prefix>
       <m-button style="margin-left: 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
-  <m-input v-model="value" clearable>
+  <m-input v-model="value">
     <template #suffix>
       <m-button  style="margin-right: 8px" type="primary" size="small">主要按钮</m-button>
     </template>

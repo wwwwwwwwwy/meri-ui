@@ -1,9 +1,9 @@
 <template>
-  <m-input v-model="value" clearable>
+  <m-input v-model="value" >
     <template #prepend> http:// </template>
   </m-input>
 
-  <m-input v-model="value" clearable>
+  <m-input v-model="value" >
     <template #append> .com </template>
   </m-input>
 
@@ -18,7 +18,7 @@
     </template>
   </m-input>
 
-  <m-input v-model="value" clearable>
+  <m-input v-model="value" >
     <template #append>
       <m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
     </template>

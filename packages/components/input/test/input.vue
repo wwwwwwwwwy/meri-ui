@@ -1,5 +1,5 @@
 <template>
-  <m-input  :clearable="true" v-model="value" @clear="clear" @pressEnter="pressEnter"> </m-input>
+  <m-input v-model="value" @clear="clear" @pressEnter="pressEnter"> </m-input>
 </template>
 
 
