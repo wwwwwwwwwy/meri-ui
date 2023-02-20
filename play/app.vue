@@ -1,35 +1,61 @@
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload :limit="3" :multiple='true'
-				action='https://gapmdev.persagy.com/api/upload/fms'></m-image-upload>
-		</div>
-</div>
-</template>
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
+	<m-input v-model="value">
+	  <template #prepend> http:// </template>
+	</m-input>
+  
+	<m-input v-model="value">
+	  <template #append> .com </template>
+	</m-input>
+  
+	<m-input v-model="value" >
+	  <template #prepend> http:// </template>
+	  <template #append> .com </template>
+	</m-input>
+  
+	<m-input v-model="value" >
+	  <template #prepend>
+		<m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
+	  </template>
+	</m-input>
+  
+	<m-input v-model="value">
+	  <template #append>
+		<m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
+	  </template>
+	</m-input>
+  </template>
+  
+  
+  
+  <script lang="ts">
+  import { defineComponent, ref } from "vue";
+  
+  export default defineComponent({
 	setup() {
-
-		return {}
-	}
-})
-</script>
-<style scoped lang="less" >
-.file {
-	width: 100%;
-
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-
-		&>* {
-			margin: 0 20px;
-		}
-	}
-}
-</style>
+	  const list = ref([
+		{
+		  key: 1,
+		  label: 11,
+		},
+		{
+		  key: 1,
+		  label: 22,
+		},
+		{
+		  key: 1,
+		  label: 33,
+		},
+	  ]);
+	  const value = ref("");
+	  return { value,list };
+	},
+  });
+  </script>
+  
+  
+  <style lang="less" scoped>
+  .icon {
+	cursor: pointer;
+  }
+  </style>
+  

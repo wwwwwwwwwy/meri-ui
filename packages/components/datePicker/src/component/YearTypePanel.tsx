@@ -68,13 +68,13 @@ const YearTypePanel = defineComponent({
         // 行数据，展示10年，如（2020-2029年）
         let rows = computed(() => {
             let startYear = _.floor(bannerSelectedYear.value, -1);
-            let endYear = startYear + 11;
+            let endYear = props.isRange ? startYear + 9 : startYear + 11;
             let list = [];
             for (let i = startYear; i <= endYear; i++) {
                 list.push({
                     id: i.toString(),
                     name: `${i}年`,
-                    isNextPanel: endYear - i < 2 // 是否是下个看板的年份
+                    isNextPanel: !props.isRange && endYear - i < 2 // 是否是下个看板的年份
                 })
             }
             return _.chunk(list, 3);

@@ -62,7 +62,7 @@ export default defineComponent({
 		function delList() {
 			list.value.pop()
 		}
-		const autoHide = ref(false)
+		const autoHide = ref(true)
 		const width = ref(600)
 		const height = ref(200)
 		function onHStart() {
