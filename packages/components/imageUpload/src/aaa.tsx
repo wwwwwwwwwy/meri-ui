@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors: Devin
+ * @LastEditTime: 2023-02-20 10:49:38
  * @Description: 横幅组件
  */
 import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, PropType, CSSProperties, computed, } from 'vue';
@@ -97,9 +97,7 @@ const Preview = defineComponent({
 
         // 图片的宽高样式用于被放大缩小
         const scaleStyle = computed<CSSProperties>(() => {
-            debugger;
             if (img.value) {
-                debugger;
                 const { width: imgW, height: imgH } = img.value;
                 const width = imgW * scale.value;
                 const height = imgH * scale.value;
