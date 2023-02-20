@@ -104,7 +104,6 @@ const Input = defineComponent({
             let message = null;
             // 前内容
             if (props.type !== "textarea") {
-
                 // 前图标
                 if ((props.prefixIcon || slots.prefix)) {
                     inputClassNames.push('input-inherit')
@@ -119,7 +118,12 @@ const Input = defineComponent({
                     inputClassNames.push('input-inherit')
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
-                    suffixIcon = <div class={["suffix-icon", slots.suffix ? '' : 'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={clear}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
+                    suffixIcon =
+                        <div class={["suffix-icon", slots.suffix ? '' : 'suffix-icon-right']}>
+                        {hasClear ? <div class='icon clear' onClick={clear}><IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}
+                        {slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} 
+                        {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} 
+                        </div>
                 }
 
                 // 前内容
@@ -224,7 +228,6 @@ const Input = defineComponent({
                 <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
                     {prefixText}
                     <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
-
                         {prefixIcon}
                         {input}
                         {total}
@@ -235,7 +238,6 @@ const Input = defineComponent({
                         {showWordLimit}
                     </div>
                     {suffixText}
-
                 </div>
             )
         }

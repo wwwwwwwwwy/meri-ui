@@ -1,29 +1,10 @@
 <template>
-	<m-input v-model="value">
-	  <template #prepend> http:// </template>
-	</m-input>
-  
-	<m-input v-model="value">
-	  <template #append> .com </template>
-	</m-input>
-  
-	<m-input v-model="value" >
-	  <template #prepend> http:// </template>
-	  <template #append> .com </template>
-	</m-input>
-  
-	<m-input v-model="value" >
-	  <template #prepend>
-		<m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
-	  </template>
-	</m-input>
-  
-	<m-input v-model="value">
-	  <template #append>
-		<m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
-	  </template>
-	</m-input>
-  </template>
+<m-input v-model="value" :clear="true">
+    <template #suffix>
+      <m-button  style="margin-right: 8px" type="primary" size="small">主要按钮</m-button>
+    </template>
+</m-input>
+</template>
   
   
   

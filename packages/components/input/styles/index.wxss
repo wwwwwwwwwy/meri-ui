@@ -20,8 +20,8 @@
 .m-input .inner-input input {
   text-overflow: ellipsis;
 }
-.m-input .inner-input .input-inherit {
-  text-overflow: inherit;
+.m-input .inner-input input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px white inset;
 }
 .m-input .prefix-text,
 .m-input .suffix-text {

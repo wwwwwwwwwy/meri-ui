@@ -10,7 +10,6 @@
     min-height: 30px;
     box-sizing: content-box;
     position: relative;
-
     .inner-input.prefix-border{
         border-top-left-radius: 0px;
         border-bottom-left-radius: 0px;
@@ -23,8 +22,8 @@
         input{
             text-overflow: ellipsis; 
         }
-        .input-inherit{
-            text-overflow: inherit;
+        input:-webkit-autofill {
+            box-shadow:0 0 0 1000px white inset;
         }
     } 
     
@@ -222,7 +221,6 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
             height: 0;
             border-radius: 4px;
             box-sizing: content-box;
-            // text-overflow: initial; 
             .g-disabled-bg();
 
             :hover {
@@ -283,4 +281,5 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
             margin-left: -8px;
         }
     }
+
 }
