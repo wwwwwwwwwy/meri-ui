@@ -53,7 +53,6 @@ export default defineComponent({
     };
     // 隐藏弹框的返回方法
     const hide = () => {
-      debugger;
       showDropdown.value = false;
       emit('close');
       updateValue(false);

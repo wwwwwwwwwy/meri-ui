@@ -1,6 +1,6 @@
 <template>
     <m-button type="primary" @click="openDrawer">显示弹窗</m-button>
-    <m-drawer :show="drawerStatus" :shadowClick="true" :shadow="true" :footFixed="false">
+    <m-drawer :show="drawerStatus" :shadowClick="true" :shadow="true" :footFixed="false"  @close="closeDrawer">
         <template #title>
             自定义标题
             <!-- <m-button type="default" size="small">默认按钮</m-button> -->
@@ -42,8 +42,11 @@ export default defineComponent({
             list.value.splice(-1, 1);
         }
 
+        const closeDrawer = () => {
+            drawerStatus.value = false
+        }
 
-        return { openDrawer, drawerStatus, list, add, subtraction }
+        return { openDrawer, drawerStatus, list, add, subtraction, closeDrawer }
     },
 });
 </script>

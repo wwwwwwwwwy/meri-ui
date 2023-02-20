@@ -139,7 +139,6 @@ const TableSetting = defineComponent({
          * @param state 被修改后台的装填
          */
         const onChange = (item: Column, state: CheckboxState) => {
-            debugger;
             if (item.onlyShow) return;
 
             linkageChangeCheckState(item, state)
