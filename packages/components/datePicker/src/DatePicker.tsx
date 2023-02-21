@@ -13,7 +13,8 @@ import DatetimePanel from "./component/DatetimePanel";
 import {onClickOutside, templateRef} from "@vueuse/core";
 import {usePopupStyle} from '../../select/src/usePopupStyle';
 import MButton from '../../button'
-import { FormItemContextKey } from '../../utils/injectionKey';
+import {FormItemContextKey} from '../../utils/injectionKey';
+
 const DatePicker = defineComponent({
     name: "DatePicker",
     props: DatePickerProps,
@@ -120,7 +121,8 @@ const DatePicker = defineComponent({
             }, 50)
             emit('change', value, event);
             emit('update:modelValue', value);
-            FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            FormItemContext && FormItemContext?.validate('change').catch(() => {
+            })
         }
         // 事件 - 清空
         const handleClear = (event: Event) => {
@@ -129,14 +131,15 @@ const DatePicker = defineComponent({
             emit('clear', event);
             emit('change', '', event);
             emit('update:modelValue', '');
-            FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            FormItemContext && FormItemContext?.validate('change').catch(() => {
+            })
         }
 
         const renderUI = () => {
             // UI - 选中结果
             const resultUI = (<div
                 ref="trigger"
-                class={['m-date-picker__result', props.disabled && 'disabled',props.errorInfo && 'error']}
+                class={['m-date-picker__result', props.disabled && 'disabled', props.errorInfo && 'error']}
                 style={{width: `${props.width}px`}}
                 onClick={handleClickTrigger}
             >
@@ -145,7 +148,7 @@ const DatePicker = defineComponent({
                     class='date-icon'
                 />
                 {props.caption && <span>{props.caption}</span>}
-                <span class='m-date-picker__result_text'>{inputValue.value ? inputValue.value : props.placeholder}</span>
+                <span class={['m-date-picker__result_text', inputValue.value ? '' : 'empty']}>{inputValue.value ? inputValue.value : props.placeholder}</span>
                 {isShowClearIcon.value && <IconMeriComponentCancel
                     class='clear-icon'
                     onClick={handleClear}
@@ -170,13 +173,13 @@ const DatePicker = defineComponent({
                             {slots.default?.()}
                         </section>
                     ) : (
-                    h(dateType.value, {
-                        type: props.type,
-                        modelValue: props.modelValue || '',
-                        timeFormat: props.timeFormat,
-                        onChange: handleChange,
-                        onCancle: blur,
-                    })
+                        h(dateType.value, {
+                            type: props.type,
+                            modelValue: props.modelValue || '',
+                            timeFormat: props.timeFormat,
+                            onChange: handleChange,
+                            onCancle: blur,
+                        })
                     )}
                 </div>
             )

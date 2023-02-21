@@ -3,7 +3,6 @@
 
   &__result {
     border: 1px solid var(--gray-400);
-    color: var(--gray-500);
     height: 32px;
     display: flex;
     align-items: center;
@@ -29,6 +28,14 @@
       bottom: -20px;
       left: 0;
       font-size: 12px;
+    }
+
+    &_text {
+      color: var(--gray-900);
+
+      &.empty {
+        color: var(--gray-500);
+      }
     }
 
     &:hover {
