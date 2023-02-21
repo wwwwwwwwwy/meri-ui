@@ -199,6 +199,7 @@
         //line-height: 40px;
         font-size: 16px;
     }
+    
 
     &.medium {
         height: 32px;
@@ -210,7 +211,11 @@
         //line-height: 32px;
         font-size: 14px;
     }
-
+    &.large.text, &.medium.text,&.large.link,&.medium.link{
+        &.padding {
+            padding: 0 8px;
+        }
+    }
     &.small {
         height: 28px;
         &.padding {
@@ -220,7 +225,9 @@
         //line-height: 28px;
         font-size: 14px;
     }
-
+    &.small.text,&.small.link {
+        padding: 0 4px;
+    }
     &.large-icon {
         height: 40px;
         width: 40px;

@@ -139,7 +139,6 @@ const TableSetting = defineComponent({
          * @param state 被修改后台的装填
          */
         const onChange = (item: Column, state: CheckboxState) => {
-            debugger;
             if (item.onlyShow) return;
 
             linkageChangeCheckState(item, state)
@@ -180,7 +179,6 @@ const TableSetting = defineComponent({
             return (
                 // 单元格
                 <div class="meri-table-header-setting" onClick={onClick} ref={refIcon}>
-                    {future_placeholder_index.value}
                     <IconMeriActionSetting></IconMeriActionSetting>
                     {
                         open.value ? (<Teleport to="body">

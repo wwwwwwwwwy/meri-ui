@@ -3,6 +3,7 @@
     <m-button type="primary" @click="drawerStatus1=true">显示宽度为340px</m-button>
     <m-button type="primary" @click="drawerStatus2=true">显示宽度为180px</m-button>
     <m-drawer :show="drawerStatus" :shadowClick="true" :width="'1100px'" :shadow="false" :footFixed="true"
+        @close="drawerStatus=false"
         :title="`标题一`">
         <template #content>
             <div style="font-size: 20px; margin:16px 0">
@@ -14,6 +15,7 @@
         </template>
     </m-drawer>
     <m-drawer :show="drawerStatus1" :shadowClick="true" :width="'340px'" :shadow="false" :footFixed="true"
+        @close="drawerStatus1=false"
         :title="`标题二`">
         <template #content>
             <div style="font-size: 20px; margin:16px 0">
@@ -25,6 +27,7 @@
         </template>
     </m-drawer>
     <m-drawer :show="drawerStatus2" :shadowClick="true" :width="'180px'" :shadow="false" :footFixed="true"
+        @close="drawerStatus2=false"
         :title="`标题三`">
         <template #content>
             <div style="font-size: 20px; margin:16px 0">

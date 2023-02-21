@@ -1,4 +1,4 @@
-import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch,h } from 'vue'
+import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch, h } from 'vue'
 import { FixedOverlay } from '../../overlay'
 import { useZIndex } from '../../utils/z-index'
 import { Action, messageBoxProps } from './message-box-type'
@@ -43,7 +43,7 @@ export default defineComponent({
 		const closeTsx = () => {
 			return props.showClose && props.field == 'confirm' ? (
 				<div class="m-messagebox__close" onClick={() => cancelButtonClick('close')}>
-					<IconMeriComponentClose></IconMeriComponentClose>
+					<IconMeriComponentClose size={18}></IconMeriComponentClose>
 				</div>
 			) : null
 		}
@@ -110,8 +110,8 @@ export default defineComponent({
 					style={{ 'z-index': zIndex.value }}
 					lockScroll={props.lockScroll}
 				>
-					<div class="m-messagebox" onClick={onClick}>
-						{closeTsx()}
+					<div onClick={onClick} class={'m-messagebox ' + props.customClass} style={props.customStyle}>
+						{props.title && closeTsx()}
 						<div class="m-messagebox__content">
 							{iconTsx()}
 							<div class="m-messagebox__main">

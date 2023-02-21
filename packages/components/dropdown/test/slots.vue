@@ -1,7 +1,7 @@
 <template>
   <div>
     <p>每项都可自定义</p>
-    <m-dropdown :options="options" text="Dropdown List">
+    <m-dropdown :options="options" text="Dropdown List" trigger="click">
       <template #keyOne="data">
         <m-tag size="large" color="#982871"> {{ data.label }} </m-tag>
       </template>

@@ -13,6 +13,7 @@ const Input = defineComponent({
     emits: ["input", "focus", "blur", "change", "keyup", "pressEnter", "update:modelValue", "clear"],
 
     setup(props, { slots, attrs, emit }) {
+        console.log('props',props)
         const formItemContext = inject(FormItemContextKey);
         const input = templateRef<HTMLElement>('input');
         const textarea = templateRef<HTMLElement>('textarea');
@@ -35,11 +36,6 @@ const Input = defineComponent({
 
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
-
-            // if ((input.value.scrollTop + input.value.clientHeight) <= (input.value.scrollHeight - 18)) {
-            //     input.value.scrollTop = input.value.scrollHeight - input.value.clientHeight;
-            // }
-
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
             formItemContext && formItemContext?.validate('change').catch(() => { })
             emit("input", (e.target as unknown as any).value)
@@ -108,9 +104,9 @@ const Input = defineComponent({
             let message = null;
             // 前内容
             if (props.type !== "textarea") {
-
                 // 前图标
                 if ((props.prefixIcon || slots.prefix)) {
+                    inputClassNames.push('input-inherit')
                     let type = props.prefixIcon;
                     const CurrenIcon = components[type];
                     prefixIcon = <div class={["prefix-icon", slots.prefix ? '' : 'prefix-icon-right']}>{slots.prefix ? <div class='icon'>{slots.prefix()} </div> : null}  {props.prefixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} </div>
@@ -119,28 +115,38 @@ const Input = defineComponent({
                 //清空图标 +  后图标
                 const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
                 if (props.suffixIcon || slots.suffix || hasClear) {
+                    inputClassNames.push('input-inherit')
                     let type = props.suffixIcon;
                     const CurrenIcon = components[type];
-                    suffixIcon = <div class={["suffix-icon", slots.suffix ? '' : 'suffix-icon-right']}>{slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} {hasClear ? <div class='icon clear' onClick={clear}> <IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}</div>
+                    suffixIcon =
+                        <div class={["suffix-icon", slots.suffix ? '' : 'suffix-icon-right']}>
+                        {hasClear ? <div class='icon clear' onClick={clear}><IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`}></IconMeriComponentCancel></div> : null}
+                        {slots.suffix ? <div class='icon'>{slots.suffix()}</div> : null} 
+                        {props.suffixIcon ? <div class='icon'><CurrenIcon size={16}></CurrenIcon></div> : null} 
+                        </div>
                 }
 
                 // 前内容
                 if (slots.prepend) {
+                    inputClassNames.push('input-inherit')
                     prefixText = <div class="prefix-text">{slots.prepend()}</div>
                     classNamesInner.value.add("prefix-border");
                 }
 
                 if (slots.dropdown) {
+                    inputClassNames.push('input-inherit')
                     prefixText = <div class="dropdown">{slots.dropdown()}</div>
                 }
 
                 // 后内容
                 if (slots.append) {
+                    inputClassNames.push('input-inherit')
                     suffixText = <div class="suffix-text">{slots.append()}</div>
                     classNamesInner.value.add("suffix-border");
                 }
                 // 验证码插槽
                 if (slots.vericode) {
+                    inputClassNames.push('input-inherit')
                     vericodeText = <div class='verification-code'>
                         <span>|</span>
                         <div class='verification-text'>{slots.vericode()}</div>
@@ -217,13 +223,11 @@ const Input = defineComponent({
                 input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
                 input = <input ref="input" value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
-
             }
             return (
                 <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
                     {prefixText}
                     <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
-
                         {prefixIcon}
                         {input}
                         {total}
@@ -234,7 +238,6 @@ const Input = defineComponent({
                         {showWordLimit}
                     </div>
                     {suffixText}
-
                 </div>
             )
         }

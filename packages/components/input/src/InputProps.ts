@@ -42,6 +42,7 @@ const inputProps = {
     },
     clearable: {
         type: Boolean as PropType<boolean>,
+        default: true
     },
     disabled: {
         type: Boolean as PropType<boolean>,

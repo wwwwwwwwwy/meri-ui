@@ -66,7 +66,6 @@
     color: var(--gray-500);
     max-width: 160px;
     word-break: break-all;
-    margin-top: 2px;
 }
 
 .is-vertical {
@@ -100,12 +99,12 @@
         .m-steps-item-small-tail-icon {
             position: absolute;
             height: calc(100% - 2px);
-            .item-position(9px, 4px);
+            .item-position(8px, 4px);
         }
 
         .m-steps-dashed {
             border-left: 1px dashed;
-            border-color: var(--gray-500);
+            border-color: var(--gray-400);
         }
 
         .m-steps-solid {
@@ -147,32 +146,32 @@
         .m-steps-item-medium-tail-default {
             position: absolute;
             width: 100%;
-            .item-position(calc(50% - 16px), 6px);
+            .item-position(calc(50% - 6px), 6px);
         }
 
         .m-steps-item-medium-tail-number,
         .m-steps-item-medium-tail-icon {
             position: absolute;
             width: 100%;
-            .item-position(calc(50% - 18px), 12px);
+            .item-position(calc(50% - 12px), 12px);
         }
 
         .m-steps-item-small-tail-default {
             position: absolute;
             width: 100%;
-            .item-position(calc(50% - 10px), 5px);
+            .item-position(calc(50% - 4px), 5px);
         }
 
         .m-steps-item-small-tail-number,
         .m-steps-item-small-tail-icon {
             position: absolute;
             width: 100%;
-            .item-position(calc(50% - 18px), 8px);
+            .item-position(calc(50% - 7px), 8px);
         }
 
         .m-steps-dashed {
             border-top: 1px dashed;
-            border-color: var(--gray-500);
+            border-color: var(--gray-400);
         }
 
         .m-steps-solid {
@@ -183,7 +182,7 @@
         .m-steps-item {
             position: absolute;
             top: 0;
-            left: calc(50% - 18px);
+            // left: calc(50% - 5px);
             background: var(--gray-0);
         }
 
@@ -209,23 +208,27 @@
     .m-steps-item-medium-default {
         .node-status(12px, 12px);
         background-color: var(--gray-0);
+        left: calc(50% - 6px);
     }
 
     .m-steps-item-small-default {
         .node-status(10px, 10px);
         background-color: var(--gray-0);
+        left: calc(50% - 5px)
     }
 
     .m-steps-item-medium-number,
     .m-steps-item-medium-icon {
         .node-status(24px, 24px);
         background-color: var(--gray-0);
+        left: calc(50% - 12px);
     }
 
     .m-steps-item-small-number,
     .m-steps-item-small-icon {
         .node-status(16px, 16px);
         background-color: var(--gray-0);
+        left: calc(50% - 8px);
     }
 
     .m-steps-item-medium-default-content {

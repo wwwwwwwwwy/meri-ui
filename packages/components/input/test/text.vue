@@ -1,24 +1,24 @@
 <template>
-  <m-input v-model="value">
+  <m-input v-model="value" >
     <template #prepend> http:// </template>
-  </m-input>
-
-  <m-input v-model="value">
-    <template #append> .com </template>
   </m-input>
 
   <m-input v-model="value" >
+    <template #append> .com </template>
+  </m-input>
+
+  <m-input v-model="value" clearable>
     <template #prepend> http:// </template>
     <template #append> .com </template>
   </m-input>
 
-  <m-input v-model="value" >
+  <m-input v-model="value" clearable>
     <template #prepend>
       <m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
     </template>
   </m-input>
 
-  <m-input v-model="value">
+  <m-input v-model="value" >
     <template #append>
       <m-dropdown type="text" :options="list" text="Dropdown"></m-dropdown>
     </template>

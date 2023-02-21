@@ -1,5 +1,5 @@
 <template>
-  <m-input :errorText="value.length > 10 ? '长度大于十报错提示文案' : ''" v-model="value">
+  <m-input :errorText="value.length > 10 ? '长度大于十报错提示文案' : ''" v-model="value" clearable>
   </m-input>
 </template>
 

@@ -1,15 +1,15 @@
 <template>
-  <m-input v-model="value" prefix-icon="IconMeriActionSearch">
+  <m-input v-model="value" :clearable="true" prefix-icon="IconMeriActionSearch">
   </m-input>
-  <m-input v-model="value" suffixIcon="IconMeriActionSearch">
+  <m-input v-model="value" :clearable="true"  suffixIcon="IconMeriActionSearch">
   </m-input>
 
-  <m-input v-model="value" :clear="true">
+  <m-input v-model="value">
     <template #prefix>
       <m-button style="margin-left: 8px" type="primary" size="small">主要按钮</m-button>
     </template>
   </m-input>
-  <m-input v-model="value" :clear="true">
+  <m-input v-model="value">
     <template #suffix>
       <m-button  style="margin-right: 8px" type="primary" size="small">主要按钮</m-button>
     </template>

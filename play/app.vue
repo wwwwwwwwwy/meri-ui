@@ -1,35 +1,42 @@
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload :limit="3" :multiple='true'
-				action='https://gapmdev.persagy.com/api/upload/fms'></m-image-upload>
-		</div>
-</div>
+<m-input v-model="value" :clear="true">
+    <template #suffix>
+      <m-button  style="margin-right: 8px" type="primary" size="small">主要按钮</m-button>
+    </template>
+</m-input>
 </template>
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
+  
+  
+  
+  <script lang="ts">
+  import { defineComponent, ref } from "vue";
+  
+  export default defineComponent({
 	setup() {
-
-		return {}
-	}
-})
-</script>
-<style scoped lang="less" >
-.file {
-	width: 100%;
-
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-
-		&>* {
-			margin: 0 20px;
-		}
-	}
-}
-</style>
+	  const list = ref([
+		{
+		  key: 1,
+		  label: 11,
+		},
+		{
+		  key: 1,
+		  label: 22,
+		},
+		{
+		  key: 1,
+		  label: 33,
+		},
+	  ]);
+	  const value = ref("");
+	  return { value,list };
+	},
+  });
+  </script>
+  
+  
+  <style lang="less" scoped>
+  .icon {
+	cursor: pointer;
+  }
+  </style>
+  

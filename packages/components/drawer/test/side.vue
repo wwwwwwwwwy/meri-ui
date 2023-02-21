@@ -2,7 +2,7 @@
     <m-button type="primary" @click="click('显示内容一')">显示内容一</m-button>
     <m-button type="primary" @click="click('显示内容二')">显示内容二</m-button>
     <m-button type="primary" @click="click('显示内容三')">显示内容三</m-button>
-    <m-drawer :show="drawerStatus" :shadowClick="true" :shadow="false" :footFixed="true" :title="`标题${message}`">
+    <m-drawer :show="drawerStatus" :shadowClick="true" :shadow="false" :footFixed="true" :title="`标题${message}`" @close="closeDrawer">
         <template #content>
             <div style="font-size: 20px;width: 500px; margin:16px 0">
                 {{message}}
@@ -29,9 +29,11 @@ export default defineComponent({
 
         const message = ref("");
 
+        const closeDrawer = () => {
+            drawerStatus.value = false
+        }
 
-
-        return { click, drawerStatus, message }
+        return { click, drawerStatus, message, closeDrawer }
     },
 });
 </script>
