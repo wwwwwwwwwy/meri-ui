@@ -22,7 +22,20 @@ componentIndex: 2
 <demo src="./test/message.vue" langue="vue"  title="自定义message内容" desc="自定义message内容"></demo>
 
 
-### MessageBox Props
+
+### 全局方法
+
+如果你完整引入了 Element，它会为 `app.config.globalProperties` 添加如下全局方法：`$msgbox`、 `$alert`、 `$confirm` 。 
+
+因此在 Vue 实例中可以采用本页面中的方式来调用`MessageBox`。 参数如下：
+
+- `$msgbox(options)`
+- `$messageBox(options)`
+- `$alert(options)` 
+- `$confirm(options)` 
+
+
+### MessageBox Options	
 
 | **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
 | ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
