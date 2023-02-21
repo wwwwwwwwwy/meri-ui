@@ -1,7 +1,7 @@
 <template>
-	<m-button @click="open">点击打开 danger 类型的message-box</m-button>
-	<m-button @click="openalert">点击打开 primary 类型的message-box</m-button>
-	<m-button @click="openicon">点击打开 自定义图标 的message-box</m-button>
+	<m-button type="primary" @click="open">点击打开 danger 类型的message-box</m-button>
+	<m-button type="primary" @click="openalert">点击打开 primary 类型的message-box</m-button>
+	<m-button type="primary" @click="openicon">点击打开 自定义图标 的message-box</m-button>
 </template>
 
 <script lang="ts">

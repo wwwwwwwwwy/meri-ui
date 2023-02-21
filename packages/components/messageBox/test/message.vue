@@ -1,6 +1,6 @@
 <template>
-	<m-button @click="open">点击打开 将message当成html渲染 类型的message-box</m-button>
-	<m-button @click="openalert">点击打开 传入虚拟dom的message 类型的message-box</m-button>
+	<m-button type="primary" @click="open">点击打开 将message当成html渲染 类型的message-box</m-button>
+	<m-button type="primary" @click="openalert">点击打开 传入虚拟dom的message 类型的message-box</m-button>
 </template>
 
 <script lang="ts">

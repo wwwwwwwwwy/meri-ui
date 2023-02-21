@@ -1,7 +1,7 @@
 <template>
-	<m-button @click="open">点击打开confirm类型的message-box</m-button>
-	<m-button @click="openalert">点击打开alert类型的message-box</m-button>
-	<m-button @click="openscorll">点击打开 背景锁定滚动 类型的message-box</m-button>
+	<m-button type="primary" @click="open">点击打开confirm类型的message-box</m-button>
+	<m-button type="primary" @click="openalert">点击打开alert类型的message-box</m-button>
+	<m-button type="primary" @click="openscorll">点击打开 背景锁定滚动 类型的message-box</m-button>
 </template>
 
 <script lang="ts">
@@ -13,6 +13,7 @@ export default defineComponent({
 		const open = () => {
 			MessageBox({
 				title: '标题',
+				customClass:'customClass',
 				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
 			})
 				.then(() => {

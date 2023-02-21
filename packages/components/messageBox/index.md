@@ -9,8 +9,6 @@ componentIndex: 2
 
 > **TIP**
 >
-> 
->
 > 从设计上来说，`MessageBox` 的作用是美化系统自带的 `alert`、`confirm` ，因此适合展示较为简单的内容。 如果需要弹出较为复杂的内容，请使用 `Modal`。
 
 <demo src="./test/default.vue" langue="vue"  title="基础方法" desc="基础方法"></demo>
@@ -22,3 +20,25 @@ componentIndex: 2
 ### 自定义message内容
 
 <demo src="./test/message.vue" langue="vue"  title="自定义message内容" desc="自定义message内容"></demo>
+
+
+### MessageBox Props
+
+| **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
+| ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
+| title      | string                    | —                                                           | —         | MessageBox 的标题                               |
+| message    | `string |  VNode | (() => VNode)` | —                                              | —  | MessageBox 的正文内容                             |
+| close-on-click-modal | boolean | true \| false | true | 是否可通过点击遮罩层关闭 MessageBox |
+| use-html-string | boolean | true  \| false | false | 是否将 `message` 作为 HTML 片段处理 |
+| show-cancel-button | boolean | true \| false | true | 是否显示取消按钮 |
+| show-confirm-button | boolean | true \| false | true | 是否显示确定按钮 |
+| show-close | boolean | true \| false | true | 是否显示关闭按钮 |
+| cancel-button-text | string | — | 取消 | 取消按钮的文本内容 |
+| confirm-button-text | string | — | 确认 | 确定按钮的文本内容 |
+| cancel-button-class | string | — | — | 取消按钮的自定义类名 |
+| confirm-button-class | string | — | — | 确定按钮的自定义类名 |
+| field | string | confirm \| alert | confirm | messageBox的类型 |
+| custom-class | string | — | — | MessageBox 的自定义类名 |
+| custom-style | CSSProperties | — | — | MessageBox 的自定义内联样式 |
+| lock-scroll | boolean | true \| false | false | 是否在 MessageBox 出现时将 body 滚动锁定 |
+| icon | `string |VNode |(() => VNode)` | — | — | 自定义Icon图标 |
