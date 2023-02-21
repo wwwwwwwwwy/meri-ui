@@ -4,13 +4,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, h, ref, resolveComponent } from 'vue'
-import MessageBox from '../index'
+import { defineComponent, h, ref, resolveComponent, getCurrentInstance } from 'vue'
 import Input from './input.vue'
 export default defineComponent({
 	setup() {
+		const _this: any = getCurrentInstance()?.proxy
+		console.log(_this);
 		const open = () => {
-			MessageBox.confirm({
+			_this.$confirm({
 				type: 'danger',
 				title: '标题',
 				message: `<b>This is a message. <del>弹窗最小高度154px，最大高度198px</del> (即3行文字，文案最多不超过3行)</b>`,
@@ -20,7 +21,7 @@ export default defineComponent({
 				.catch(() => {})
 		}
 		const openalert = () => {
-			MessageBox.confirm({
+			_this.$confirm({
 				type: 'primary',
 				title: '标题',
 				message: h(Input)

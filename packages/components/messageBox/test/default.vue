@@ -5,17 +5,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
+import { defineComponent, ref, getCurrentInstance } from 'vue'
 import $notify from '../../notification/src/NotificationProps'
-import MessageBox from '../index'
 export default defineComponent({
 	setup() {
+		const _this: any = getCurrentInstance()?.proxy
 		const open = () => {
-			MessageBox({
-				title: '标题',
-				customClass:'customClass',
-				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
-			})
+			_this
+				.$messageBox({
+					title: '标题',
+					customClass: 'customClass',
+					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
+				})
 				.then(() => {
 					$notify.success({ title: '点击确定', content: '点击确定' })
 				})
@@ -24,19 +25,21 @@ export default defineComponent({
 				})
 		}
 		const openalert = () => {
-			MessageBox.alert({
-				title: '标题',
-				message: `11111111111111111111`
-			})
+			_this
+				.$alert({
+					title: '标题',
+					message: `11111111111111111111`
+				})
 				.then(() => {})
 				.catch(() => {})
 		}
 		const openscorll = () => {
-			MessageBox({
-				title: '',
-				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
-				lockScroll: true
-			})
+			_this
+				.$messageBox({
+					title: '',
+					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
+					lockScroll: true
+				})
 				.then(() => {})
 				.catch(() => {})
 		}
