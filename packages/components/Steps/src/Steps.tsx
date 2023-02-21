@@ -83,7 +83,7 @@ const Steps = defineComponent({
                                                     : null}</div>)
                                 }
                             </div>
-                            <div class={wrapperClassName} style={{ marginLeft: layout == 'vertical' ? category == 'default' ? '16px' : size == 'medium' ? '32px' : '24px' : 0, marginTop: layout == 'horizontal' ? category == 'default' ? '20px' : '30px' : 0 }}>
+                            <div class={wrapperClassName} style={{ marginLeft: layout == 'vertical' ? category == 'default' ? '16px' : size == 'medium' ? '32px' : '24px' : 0, marginTop: layout == 'horizontal' ? category == 'default' ? '16px' : '28px' : 0 }}>
                                 {_item.size >= 30 ? <m-tips content={_item.title} showArrow={false} placement={"top-start"}>
                                     <div class='m-steps-item-title' >{_item.title}</div>
                                 </m-tips> : <div class='m-steps-item-title'>{_item.title}</div>}
