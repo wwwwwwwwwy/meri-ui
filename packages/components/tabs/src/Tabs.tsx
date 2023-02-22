@@ -4,9 +4,11 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import {defineComponent, h, PropType, ref, watch, nextTick, onUpdated,} from 'vue';
+import {defineComponent, h, nextTick, PropType, reactive, ref, watch} from 'vue';
 import {Size} from '../../utils/types';
 import {useCurrentElement} from "@vueuse/core";
+import Left from './left';
+import Right from './right';
 
 export const tabsProps = {
     // 类型
@@ -46,167 +48,114 @@ const Tabs = defineComponent({
 
     setup(props, {slots, attrs, emit}) {
 
-
         // 当前组件
         const el = useCurrentElement();
 
-        const barStyle = ref<any>({left: "0", width: "0", paddingLeft: "2px", paddingRight: "2px"});
-
-
-        // props
-        const tabsProps = {
+        const attr = reactive({
             class: [
-                `m-tabs`,
-                `m-tabs--${props.type}`,
-                `m-tabs--${props.type}-${props.size}`
-            ],
+                'm-tabs',
+                `m-tabs-${props.type}`,
+                `m-tabs--${props.type}-${props.size}`,
+            ]
+        })
+
+        const barStyle = ref<any>({'--bar-transform': "translateX(0)", '--bar-width': "0"});
+
+        // 获取bar样式
+        const updateBarStyle = () => {
+            const active: HTMLElement = el.value.querySelector('.m-tabs-item--active') as HTMLElement;
+
+            const activeRect = active.getBoundingClientRect()
+
+            const elRect = el.value.getBoundingClientRect();
+
+            barStyle.value['--bar-width'] = `${active.clientWidth - 8}px`;
+
+            const x = activeRect.left - elRect.left + 4;
+
+            barStyle.value['--bar-transform'] = `translateX(${x}px)`;
         }
 
-
         // 点击事件
-        function click(item: any, e: any) {
+        const click = (item: any, e: any) => {
             if (item.disabled) return;
             emit("update:modelValue", item.id);
             emit("change", item, e);
         }
 
-        function getBarSize(elActive: HTMLElement) {
-            if (props.type === "line") {
-                if (props.size === "medium") {
-                    return 40;
-                }
-                return 96;
-            }
-
-            return elActive.offsetWidth;
-        }
-
-        // bar
-        function updateBarStyle() {
-            let elActive: HTMLElement = el.value?.querySelector(".m-tab__active") as HTMLElement;
-
-            const index = Number(elActive.getAttribute("data-index"));
-
-            let barSize = getBarSize(elActive) as number;
-
-
-            let offsetLeft = elActive?.offsetLeft;
-            let offsetWidth = elActive?.offsetWidth;
-
-            if (elActive?.offsetWidth > barSize) {
-                offsetLeft = (offsetLeft + (offsetWidth / 2)) - (barSize / 2);
-            }
-
-            barStyle.value.width = `${barSize}px`;
-            barStyle.value.left = `${offsetLeft}px`;
-
-            //特殊处理
-            if (props.type === "segment") {
-
-                barStyle.value.paddingLeft = "2px"
-
-                barStyle.value.paddingRight = "2px"
-
-                index === 0 ? barStyle.value.paddingLeft = 0 : "2px"
-
-                index == props.data.length - 1 ? barStyle.value.paddingRight = 0 : "2px"
-
-            }
-
+        // 触发点击事件
+        const triggerClick = () => {
 
         }
 
-        // 获取slot
-        function getSlot(item: any) {
-            if (item?.renderSlot) {
-                if (item?.renderSlot?.component) {
-                    return (
-                        <div
-                            style={item?.renderSlot?.style}
-                            class="m-tabs-renderSlot">
-                            {item?.renderSlot?.component}
-                        </div>
-                    );
-                }
-
-                if (item?.renderSlot?.html) {
-                    return (
-                        <div
-                            class="m-tabs-renderSlot"
-                            style={item?.renderSlot?.style}
-                            innerHTML={item?.renderSlot?.html}>
-                        </div>
-                    );
-                }
-
-            }
-        }
-
-
-        // 初始化bar left
-        void nextTick(() => {
-            updateBarStyle();
-        })
-
-
-        // onUpdated(() => {
-        //     updateBarStyle();
-        // })
-
-        //监听props.modelValue
         watch(() => props.modelValue, async (cb) => {
             await nextTick()
             updateBarStyle();
         })
 
+        void nextTick(() => {
+            updateBarStyle();
+        })
+
 
         return () => {
+            const getBody = () => {
 
-            // 获取style
-            function getStyle() {
-                return {width: props.itemWidth ? `${props.itemWidth}px` : ""}
-            }
+                // line
+                if (props.type === 'line') {
+                    const getItemAttr = (item: any, index: number) => {
+                        const attr = {
+                            class: ['m-tabs-item'],
+                            'data-index': index,
+                            onClick: (e: any) => click(item, e)
+                        }
 
-            // 获取item getClass
-            function getClass(item: any) {
-                const classNames = ["m-tab"];
+                        // 是否激活
+                        if (props.modelValue === item?.id) {
+                            attr.class.push('m-tabs-item--active')
+                        }
 
-                // 如果是选中的
-                if (props?.modelValue === item.id) {
-                    classNames.push("m-tab__active");
+                        // 是否禁用
+                        if (item.disabled) {
+                            attr.class.push('m-tabs-item--disabled')
+                        }
+
+                        return attr;
+                    }
+
+                    return (
+                        // @ts-ignore
+                        <>
+                            <ul class="m-tabs-body ">
+                                {
+                                    props.data.map((item: any, index: number) => {
+                                        return (
+                                            <li {...getItemAttr(item, index)} >
+                                                <span class="m-tabs-item--name">{item.name}</span>
+                                                <div class="m-tabs-item--slot"></div>
+                                            </li>
+                                        )
+                                    })
+                                }
+                            </ul>
+                            <div class="m-tabs-trigger">
+                                <div class="left" onClick={triggerClick}>
+                                    <Left/>
+                                </div>
+                                <div class="right" onClick={triggerClick}>
+                                    <Right/>
+                                </div>
+                            </div>
+                            <div class="m-tabs-bar" style={barStyle.value}></div>
+                        </>
+                    )
                 }
-
-                // 如果是禁用的
-                if (item?.disabled) {
-                    classNames.push("m-tab__disabled");
-                }
-
-                if (item?.name.length > 4 || item?.renderSlot) {
-                    classNames.push("m-tabs-padding");
-                }
-
-                return classNames
             }
 
 
             return (
-                <div  {...tabsProps}>
-                    <div class="m-tabs-content">
-                        {
-                            props.data.map((item: any, index: number) => {
-                                return (
-                                    <div class={getClass(item)}
-                                         style={getStyle()}
-                                         data-index={index}
-                                         onClick={(e) => click(item, e?.target)}>
-                                        {item.name}
-                                        {getSlot(item)}
-                                    </div>
-                                )
-                            })
-                        }
-                    </div>
-                    <span class="m-tabs-bar" style={barStyle.value}></span>
+                <div {...attr}>
+                    {getBody()}
                 </div>
             )
         }

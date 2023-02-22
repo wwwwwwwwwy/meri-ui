@@ -1,11 +1,11 @@
 <template>
-  <m-tabs :data="items" type="border" v-model="on" size="large"></m-tabs>
+<!--  <m-tabs :data="items" type="border" v-model="on" size="large"></m-tabs>-->
   <div style="width: 100%"/>
-  <m-tabs :data="items" type="border" v-model="on" size="medium"></m-tabs>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" type="border" v-model="on" size="small"></m-tabs>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" :item-width="150" type="border" v-model="on" size="large"></m-tabs>
+<!--  <m-tabs :data="items" type="border" v-model="on" size="medium"></m-tabs>-->
+<!--  <div style="width: 100%"/>-->
+<!--  <m-tabs :data="items" type="border" v-model="on" size="small"></m-tabs>-->
+<!--  <div style="width: 100%"/>-->
+<!--  <m-tabs :data="items" :item-width="150" type="border" v-model="on" size="large"></m-tabs>-->
 </template>
 
 <script lang="ts">
