@@ -1,0 +1,182 @@
+/**
+ * @Description:
+ * @author: 邓红军
+ * @date: 2022/7/4
+ * @fileName: tabsLine
+ */
+import {defineComponent, h, nextTick, computed, ref, watch, provide, inject} from 'vue';
+import {useCurrentElement, useResizeObserver} from "@vueuse/core";
+import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from 'meri-icon';
+import {tabsProps} from "./tabsProps";
+
+export default defineComponent({
+    name: "tabsLine",
+    props: tabsProps,
+    emits: ["change"],
+    setup(props, {slots, attrs, emit}) {
+
+        // 当前组件
+        const el = useCurrentElement();
+
+        // valueId
+        const valueId: any = inject('valueId');
+
+        // 是否显示触发器
+        const visibleTrigger = ref(false);
+
+        // bar样式
+        const barStyle = ref<any>({'--bar-transform': "translateX(0)", '--bar-width': "0"});
+
+
+        // 计算tabs的class
+        const tabsAttr = computed(() => {
+            return {
+                class: [
+                    'm-tabs',
+                    `m-tabs-${props.type}`,
+                    `m-tabs-${props.type}--${props.size}`,
+                    visibleTrigger.value ? `visible-trigger` : ''
+                ],
+                style: {
+                    ...barStyle.value
+                }
+            }
+        })
+
+
+        // 设置 bar 样式
+        const setBarStyle = () => {
+            const active: HTMLElement = el.value.querySelector('.m-tabs-item--active') as HTMLElement;
+
+            const activeRect = active.getBoundingClientRect()
+
+            const listDom = el.value.querySelector('.m-tabs-list') as HTMLElement;
+
+            const listRect = listDom.getBoundingClientRect();
+
+            let x = 0;
+
+            if (props.size === 'medium') {
+                barStyle.value['--bar-width'] = `40px`;
+
+                const wh = active.clientWidth;
+
+                x = Math.ceil(activeRect.left - listRect.left + ((wh - 40) / 2));
+
+            } else {
+                barStyle.value['--bar-width'] = `${active.clientWidth - 8}px`;
+                x = Math.ceil(activeRect.left - listRect.left + 4);
+            }
+
+            barStyle.value['--bar-transform'] = `translateX(${x}px)`;
+        }
+
+
+        // item点击事件
+        const itemClick = (item: any, e: any) => {
+            if (item.disabled) return;
+            emit("change", item);
+        }
+
+        // 计算item的属性
+        const itemAttr = (item: any, index: number) => {
+            const attr = {
+                class: ['m-tabs-item'],
+                'data-index': index,
+                onClick: (e: any) => itemClick(item, e)
+            }
+
+            // 是否激活
+            if (valueId.value === item?.id) {
+                attr.class.push('m-tabs-item--active')
+            }
+
+            // 是否禁用
+            if (item.disabled) {
+                attr.class.push('m-tabs-item--disabled')
+            }
+
+            return attr;
+        }
+
+        // nav一些信息
+        const navScrollConfig = ref<any>({
+            width: 0,
+            translateX: 0
+        });
+
+        //  检查是否需要显示触发器 是否溢出
+        const overflowScroll = () => {
+            const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement;
+
+            // 元素是否溢出
+            const isOverflow = (e: HTMLElement) => {
+                navScrollConfig.value.width = e.scrollWidth;
+                return e.scrollWidth > e.clientWidth
+            }
+
+            // 监听元素变化
+            useResizeObserver(navScroll, (entries) => {
+                isOverflow(navScroll) ? visibleTrigger.value = true : visibleTrigger.value = false;
+                setBarStyle();
+            })
+
+        }
+
+        const iconClick = (type: string) => {
+            if (type === 'right') {
+                navScrollConfig.value.translateX = -(navScrollConfig.value.width / 2) + 20;
+            } else {
+                navScrollConfig.value.translateX = 0;
+            }
+        }
+
+        // 监听值变化
+        watch(() => valueId.value, async (cb) => {
+            await nextTick()
+            setBarStyle();
+        })
+
+        // next
+        void nextTick(() => {
+            overflowScroll();
+            setBarStyle();
+        })
+
+
+        return () => {
+            return (
+                <div {...tabsAttr.value}>
+                    <div class="m-tabs-body">
+                        <div class="m-tabs-scroll">
+                            <ul class="m-tabs-list"
+                                style={`transform: translateX(${navScrollConfig.value.translateX}px)`}>
+                                {
+                                    props.data.map((item: any, index: number) => {
+                                        return (
+                                            <li {...itemAttr(item, index)}>
+                                                <span class="m-tabs-name">{item.name}</span>
+                                                <div class="m-tabs-slot"></div>
+                                            </li>
+                                        )
+                                    })
+                                }
+                            </ul>
+                        </div>
+                        {
+                            visibleTrigger.value ? <div class="m-tabs-trigger">
+                                <span class="icon clickable  icon-arrow-left" onClick={() => iconClick('left')}>
+                                    <IconMeriComponentArrowLeft/>
+                                </span>
+                                <span class="icon  clickable icon-arrow-right"
+                                      onClick={() => iconClick('right')}>
+                                    <IconMeriComponentArrowRight/>
+                                </span>
+                            </div> : ''
+                        }
+                    </div>
+                </div>
+            )
+        }
+    }
+})

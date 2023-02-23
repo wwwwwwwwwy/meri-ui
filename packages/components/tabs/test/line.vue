@@ -1,5 +1,5 @@
 <template>
-  <m-tabs :data="items" v-model="on"></m-tabs>
+  <div style="width: 360px"><m-tabs :data="items" v-model="on"/></div>
   <div style="width: 100%"/>
   <m-tabs :data="items" v-model="on" size="large"/>
   <div style="width: 100%"/>
@@ -24,7 +24,7 @@ const items = ref<any[]>([
   },
   {
     id: "3",
-    name: `页签三`,
+    name: `页签三322`,
     disabled: false,
     // renderSlot: {
     //   html: `<div>(<span style="color: red">23</span>/100)</div>`,
@@ -46,7 +46,7 @@ const items = ref<any[]>([
   },
   {
     id: "6",
-    name: `页签六`,
+    name: `页签六333`,
   },
   {
     id: "7",
