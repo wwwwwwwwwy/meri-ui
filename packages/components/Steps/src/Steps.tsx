@@ -84,7 +84,7 @@ const Steps = defineComponent({
                                 }
                             </div>
                             <div class={wrapperClassName} style={{ marginLeft: layout == 'vertical' ? category == 'default' ? '16px' : size == 'medium' ? '32px' : '24px' : 0, marginTop: layout == 'horizontal' ? size == 'medium'?(category == 'default' ? '16px' : '28px'):(category == 'default' ? '14px' : '20px') : 0 }}>
-                                {_item.size >= 30 ? <m-tips content={_item.title} showArrow={false} placement={"top-start"}>
+                                {_item.size >= 30 ? <m-tips content={_item.title} showArrow={false} placement={"top-start"} theme="darkTransparent">
                                     <div class='m-steps-item-title' >{_item.title}</div>
                                 </m-tips> : <div class='m-steps-item-title'>{_item.title}</div>}
                                 <div class='m-steps-item-prompt'>{_item.tips}</div>
