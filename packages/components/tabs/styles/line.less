@@ -11,6 +11,12 @@
       overflow: hidden;
     }
 
+    &-slot {
+      display: inline-flex;
+      padding: 0 4px;
+      position: relative;
+    }
+
     &-list {
       white-space: nowrap;
       position: relative;
@@ -35,7 +41,9 @@
     }
 
     &-item {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
       padding: 6px 4px;
       border-radius: 4px;
@@ -70,8 +78,7 @@
     //触发器
     &-trigger {
       position: absolute;
-      width: 40px;
-      padding-left: 7px;
+      width: 32px;
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
@@ -121,6 +128,7 @@
           height: 1.2px;
           background-color: var(--gray-300);
         }
+
         padding-right: 40px;
       }
     }

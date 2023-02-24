@@ -30,5 +30,9 @@ export const tabsProps = {
     // 回调函数
     change: {
         type: Function as PropType<(value: string) => void>,
+    },
+    style: {
+        type: Object as PropType<Record<string, any>>,
+        default: () => {}
     }
 };

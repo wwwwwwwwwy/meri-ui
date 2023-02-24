@@ -38,7 +38,8 @@ export default defineComponent({
                     visibleTrigger.value ? `visible-trigger` : ''
                 ],
                 style: {
-                    ...barStyle.value
+                    ...barStyle.value,
+                    ...props.style
                 }
             }
         })
@@ -125,7 +126,7 @@ export default defineComponent({
 
         const iconClick = (type: string) => {
             if (type === 'right') {
-                navScrollConfig.value.translateX = -(navScrollConfig.value.width / 2) + 20;
+                navScrollConfig.value.translateX = -((navScrollConfig.value.width / 2) - 30);
             } else {
                 navScrollConfig.value.translateX = 0;
             }
@@ -145,6 +146,24 @@ export default defineComponent({
 
 
         return () => {
+
+            // 获取插槽
+            const getRenderSlot = (item: any) => {
+                if (item?.renderSlot?.component) {
+                    return (
+                        <div class="m-tabs-slot" style={item?.renderSlot?.style}>
+                            {item?.renderSlot?.component}
+                        </div>)
+                }
+
+                if (item?.renderSlot?.html) {
+                    return (<div class="m-tabs-slot" style={item?.renderSlot?.style}  innerHTML={item?.renderSlot?.html}></div>)
+                }
+
+
+                return null;
+            }
+
             return (
                 <div {...tabsAttr.value}>
                     <div class="m-tabs-body">
@@ -156,7 +175,7 @@ export default defineComponent({
                                         return (
                                             <li {...itemAttr(item, index)}>
                                                 <span class="m-tabs-name">{item.name}</span>
-                                                <div class="m-tabs-slot"></div>
+                                                {getRenderSlot(item)}
                                             </li>
                                         )
                                     })
@@ -165,11 +184,14 @@ export default defineComponent({
                         </div>
                         {
                             visibleTrigger.value ? <div class="m-tabs-trigger">
-                                <span class="icon clickable  icon-arrow-left" onClick={() => iconClick('left')}>
+                                <span
+                                    class={`icon icon-arrow-left ${navScrollConfig.value.translateX < 0 ? 'clickable' : ''}`}
+                                    onClick={() => iconClick('left')}>
                                     <IconMeriComponentArrowLeft/>
                                 </span>
-                                <span class="icon  clickable icon-arrow-right"
-                                      onClick={() => iconClick('right')}>
+                                <span
+                                    class={`icon icon-arrow-right ${-((navScrollConfig.value.width / 2) - 30) === navScrollConfig.value.translateX ? '' : 'clickable'}`}
+                                    onClick={() => iconClick('right')}>
                                     <IconMeriComponentArrowRight/>
                                 </span>
                             </div> : ''

@@ -14,7 +14,6 @@ const logoProps = {
         default: true
     },
     type: {
-        type: String,
         default: false
     }
 } as const;

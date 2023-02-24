@@ -46,7 +46,7 @@ const Tabs = defineComponent({
             return (
                 // @ts-ignore
                 <>
-                    {h(resolveComponent(props.type + 'Cop'), ps.value)}
+                    {h(resolveComponent(props.type + 'Cop',), ps.value)}
                 </>
             )
         }
