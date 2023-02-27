@@ -159,7 +159,7 @@ const Modal = defineComponent({
                     {/* 头部信息 */}
                     {genarate_header()}
                     {/* 内容信息 */}
-                    <div class='m-modal-main-content' ref='content' >
+                    <div class={['m-modal-main-content',props.contentClassName]} ref='content' >
                         {slots.content?.()}
                     </div>
                     {/* 渲染底部操作区域 */}

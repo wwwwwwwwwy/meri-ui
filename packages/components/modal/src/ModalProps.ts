@@ -72,6 +72,11 @@ const ModalProps = {
 	footer:{
 		type: Boolean as PropType<boolean>,
 		default: true
+	},
+	// 内容区域自定义className
+	contentClassName:{
+		type: String as PropType<string>,
+		default: ''
 	}
 } as const
 
