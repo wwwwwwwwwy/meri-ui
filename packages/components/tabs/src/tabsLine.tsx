@@ -160,7 +160,6 @@ export default defineComponent({
                     return (<div class="m-tabs-slot" style={item?.renderSlot?.style}  innerHTML={item?.renderSlot?.html}></div>)
                 }
 
-
                 return null;
             }
 

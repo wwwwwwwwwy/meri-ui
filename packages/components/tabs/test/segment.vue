@@ -1,11 +1,31 @@
 <template>
-  <m-tabs :data="items" type="segment" v-model="on" size="large"></m-tabs>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" type="segment" v-model="on" size="medium"></m-tabs>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" type="segment" v-model="on" size="small"></m-tabs>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" :item-width="150" type="segment" v-model="on" size="large"></m-tabs>
+
+  <div style="width: 100%">
+    <div style="color: #ffa53d;margin-bottom: 10px">size：small：</div>
+    <m-tabs :data="items" type="segment" v-model="on" size="small"></m-tabs>
+  </div>
+
+  <div style="width: 100%">
+    <div style="color: #ffa53d;margin-bottom: 10px">size：medium：</div>
+    <m-tabs :data="items" type="segment" v-model="on" size="medium"></m-tabs>
+  </div>
+
+  <div style="width: 100%">
+    <div style="color: #ffa53d;margin-bottom: 10px">size：large：</div>
+    <m-tabs :data="items" type="segment" v-model="on" size="large"></m-tabs>
+  </div>
+
+  <div style="width: 100%">
+    <div style="color: #ffa53d;margin-bottom: 10px">size：medium + 设置长度显示左右箭头：</div>
+    <m-tabs :data="items" type="segment" :style="{width:'270px'}" v-model="on2" size="medium"></m-tabs>
+  </div>
+
+  <div style="width: 100%">
+    <div style="color: #ffa53d;margin-bottom: 10px">size：large + 设置自定义item宽度 120：</div>
+    <m-tabs :data="items" :item-width="120" type="segment" v-model="on2" size="large"></m-tabs>
+  </div>
+
+
 </template>
 
 
@@ -28,7 +48,7 @@ export default defineComponent({
       },
       {
         id: "3",
-        name: `选项二二二二`,
+        name: `选项三`,
         disabled: false,
       },
       {
@@ -41,12 +61,17 @@ export default defineComponent({
         id: "5",
         name: `标签五`,
       },
+      {
+        id: "6",
+        name: `标签六`,
+      },
     ]);
 
     const on = ref("1");
+    const on2 = ref("1");
 
 
-    return {items, on};
+    return {items, on,on2};
   },
 });
 </script>
