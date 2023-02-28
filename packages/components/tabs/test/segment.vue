@@ -16,8 +16,8 @@
   </div>
 
   <div style="width: 100%">
-    <div style="color: #ffa53d;margin-bottom: 10px">size：medium + 设置长度显示左右箭头：</div>
-    <m-tabs :data="items" type="segment" :style="{width:'270px'}" v-model="on2" size="medium"></m-tabs>
+    <div style="color: #ffa53d;margin-bottom: 10px">size：large + 设置长度显示左右箭头：</div>
+    <m-tabs :data="items2" type="segment" :style="{width:'658px'}" v-model="on2" size="large"></m-tabs>
   </div>
 
   <div style="width: 100%">
@@ -66,12 +66,67 @@ export default defineComponent({
         name: `标签六`,
       },
     ]);
+    const items2 = ref<any[]>([
+      {
+        id: "1",
+        name: `标签一`,
+        disabled: false,
+      },
+      {
+        id: "2",
+        name: `标签二`,
+        disabled: true,
+      },
+      {
+        id: "3",
+        name: `选项三`,
+        disabled: false,
+      },
+      {
+        id: "4",
+        name: `标签四`,
+        disabled: false,
+        tip: 4,
+      },
+      {
+        id: "5",
+        name: `标签五`,
+      },
+      {
+        id: "6",
+        name: `标签六`,
+      },
+      {
+        id: "7",
+        name: `标签七`,
+      },
+      {
+        id: "8",
+        name: `标签八`,
+      },
+      {
+        id: "9",
+        name: `标签九`,
+      },
+      {
+        id: "10",
+        name: `标签十`,
+      },
+      {
+        id: "11",
+        name: `标签十一`,
+      },
+      {
+        id: "12",
+        name: `标签十二`,
+      },
+    ]);
 
     const on = ref("1");
     const on2 = ref("1");
 
 
-    return {items, on,on2};
+    return {items, on, on2, items2};
   },
 });
 </script>
