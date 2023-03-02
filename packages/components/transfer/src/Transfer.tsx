@@ -1,20 +1,24 @@
-import { defineComponent, h, ref, PropType, computed, reactive, watch, nextTick } from 'vue';
-import { TreeNode, selectIds } from "./TransferProps"
+import {defineComponent, h, ref, PropType, computed, reactive, watch, nextTick} from 'vue';
+import {TreeNode, selectIds} from "./TransferProps"
 import TransferProps from "./TransferProps"
-import { IconMeriComponentCancel } from 'meri-icon'
+import {IconMeriComponentCancel} from 'meri-icon'
 
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
     emits: ['change'],
-    setup(props, { slots, attrs, emit }) {
+    setup(props, {slots, attrs, emit}) {
         const treeProps = {
             ...props,
             multiple: true,
             checkStrictly: !props.linkage
         }
 
-        const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' as string, isSearchList: true as boolean })
+        const data = reactive({
+            selectedData: [] as Array<TreeNode>,
+            searchValue: '' as string,
+            isSearchList: true as boolean
+        })
 
         /*
          *   mt-多选树形结构
@@ -45,7 +49,7 @@ const Transfer = defineComponent({
          * @param row 当前选中的数据
          */
         const treeChange = (selected: any, row: TreeNode) => {
-            if(!row) return;
+            if (!row) return;
             if (props.linkage) {
                 // 联动
                 data.selectedData = setSelectedData([], props.data)
@@ -54,7 +58,7 @@ const Transfer = defineComponent({
                 // lastStage为true表示只能选择末级，处理方式与不联动一样
 
                 if (row?.checked === 'checked') {
-                    data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
+                    data.selectedData.push({id: row.id, name: `${getParentName(row.parent)}${row.name}`});
                 } else {
                     data.selectedData = data.selectedData.filter(d => d.id !== row?.id);
                 }
@@ -114,7 +118,7 @@ const Transfer = defineComponent({
          * @return {*}
          */
         const removeChecked = (row: TreeNode, mulData: Array<TreeNode>) => {
-            const { id } = row
+            const {id} = row
             if (flat.value === 'mt') {
                 if (props.linkage) {
                     /* 上下级联动 */
@@ -174,8 +178,7 @@ const Transfer = defineComponent({
                     item.checked = 'uncheck';
                     changeChildrenStatus(item)
                 })
-            }
-            else {
+            } else {
                 changeParentStatus(childrData.parent || [])
             }
         }
@@ -262,26 +265,45 @@ const Transfer = defineComponent({
             const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
 
             const transferSelectedList = data.selectedData.map((item, index) => {
-                const { name, id } = item;
+                const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
                     <span>{name}</span>
-                    <IconMeriComponentCancel class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, item)} hoverColor={'#246fe5'}></IconMeriComponentCancel>
+                    <IconMeriComponentCancel
+                        class={'m-transfer-selected-item-clear'}
+                        onClick={() => removeItem(index, item)}
+                        hoverColor={'#246fe5'}
+                    />
                 </li>
             })
 
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch} width="200"></m-input>
+                    <mInput
+                        width="200"
+                        prefix-icon="IconMeriActionSearch"
+                        placeholder={props.placeholder}
+                        clearable={true}
+                        v-model={data.searchValue}
+                        onInput={changeSearch}
+                        onClear={changeSearch}
+                    />
                 </section>
-                <div class={['m-transfer-left-content']} style="display: flex;     align-items: center;">
-                    <m-scrollbar
-                     ref="Mscrollbar"
-                    scrollClass="transfer-scroll-box"
+                <div
+                    class={['m-transfer-left-content']}
+                    style="display: flex;     align-items: center;"
                 >
-
-                        {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} onChange={treeChange.bind(this)}></m-tree>
-                            : <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration>}
+                    <m-scrollbar
+                        ref="Mscrollbar"
+                        scrollClass="transfer-scroll-box"
+                    >
+                        {data.isSearchList ?
+                            <mTree
+                                {...treeProps}
+                                filterNodeMethod={data.searchValue}
+                                onChange={treeChange.bind(this)}
+                            />
+                            : <div class="no-data">没有找到任何内容</div>}
                     </m-scrollbar>
                     {/* <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration> */}
                 </div>
@@ -293,16 +315,28 @@ const Transfer = defineComponent({
                     已选
                     <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
                 </article>
-                <article class={clearNames} onClick={() => handleEmpty()}>清空</article>
+                <m-button
+                    type="link"
+                    size="medium"
+                    disabled={!data.selectedData.length}
+                    onClick={() => handleEmpty()}
+                >清空
+                </m-button>
 
             </section>
 
             // 右侧选中内容
-            const transferSelectedListBody = <div class={'m-transfer-selected-body'}>
-                <ul class={'m-transfer-selected-list'}>
-                    {transferSelectedList}
-                </ul>
-            </div>
+            const transferSelectedListBody =
+                <div class={'m-transfer-selected-body'}>
+                    <m-scrollbar
+                        ref="Mscrollbar"
+                        scrollClass="transfer-scroll-box"
+                    >
+                        <ul class={'m-transfer-selected-list'}>
+                            {transferSelectedList}
+                        </ul>
+                    </m-scrollbar>
+                </div>
 
             // 右侧展示
             const transferRight = <div class={['m-transfer-main-child', 'm-transfer-right']}>

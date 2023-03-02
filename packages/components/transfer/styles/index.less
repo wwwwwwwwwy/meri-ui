@@ -3,20 +3,6 @@
 .m-transfer {
   width: 546px;
 
-  ::-webkit-scrollbar {
-    background: transparent !important;
-    width: 4px !important;
-    height: 8px !important;
-    border-radius: 2px !important;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--gray-400) !important;
-    border-radius: 2px !important;
-    border: 2px solid transparent !important;
-    cursor: pointer !important;
-  }
-
   .m-transfer-main {
     box-sizing: border-box;
     display: flex;
@@ -36,6 +22,13 @@
       margin-top: var(--padding-2);
       overflow-y: auto;
       height: calc(100% - 60px);
+
+      .no-data {
+        padding-top: 80px;
+        color: var(--notes-color);
+        text-align: center;
+        font-size: 14px;
+      }
     }
 
     // 左侧tree
@@ -45,6 +38,7 @@
       .m-transfer-left-input {
         padding: var(--padding-2) var(--padding-4);
         border-bottom: 1px solid var(--border-color);
+        height: 48px;
 
         .m-input {
           width: 100% !important;
@@ -94,6 +88,7 @@
 
 
       .m-transfer-selected-body {
+        padding:0 4px;
 
         ul {
           list-style: none;
@@ -112,6 +107,7 @@
           font-size: var(--line-m);
           color: var(--text-color);
           transition: background-color .3s;
+          border-radius: 4px;
 
           &:hover {
             background-color: var(--operation-hover-bg-color);
