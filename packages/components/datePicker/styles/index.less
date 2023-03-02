@@ -234,11 +234,15 @@ td {
 
       &.current {
         color: #fff;
-        background: var(--blue-400);
+        background: var(--blue-600);
       }
 
       &.other {
         color: #C4C9CF;
+      }
+
+      &:hover:not(.other,.current) {
+        color: var(--blue-500);
       }
     }
   }
