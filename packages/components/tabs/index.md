@@ -18,13 +18,11 @@ sidebarDepth: 2
 
 </demo>
 
-[//]: # ()
-[//]: # (### border状态)
+### border状态
 
-[//]: # ()
-[//]: # (<demo src="./test/border.vue" langue="vue"  title="Demo演示" desc="type为border状态下显示">)
+<demo src="./test/border.vue" langue="vue"  title="Demo演示" desc="type为border状态下显示">
 
-[//]: # (</demo>)
+</demo>
 
 ## API
 
