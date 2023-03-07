@@ -15,6 +15,7 @@ import simple from './components/simple'
 import sizes from './components/sizes'
 import { PaginationType } from './Props'
 import { isEvnetNum, warn } from '../../utils/tools'
+import { throttle } from 'lodash'
 
 export const usePagination = (props: PaginationType, emit: any) => {
 	/**
@@ -38,7 +39,8 @@ export const usePagination = (props: PaginationType, emit: any) => {
 	 */
 	// const currentPage = ref(Number(props.pageNum));
 	const vnodeProps = getCurrentInstance()?.vnode.props || {}
-	const hasCurrentPageListener = 'onUpdate:pageNum' in vnodeProps || 'onUpdate:page-num' in vnodeProps || 'onPageChange' in vnodeProps
+	const hasCurrentPageListener =
+		'onUpdate:pageNum' in vnodeProps || 'onUpdate:page-num' in vnodeProps || 'onPageChange' in vnodeProps
 	const innerCurrentPage = ref(props.defaultPageNum || 1)
 	const currentPage = computed<number>({
 		get() {
@@ -52,8 +54,10 @@ export const usePagination = (props: PaginationType, emit: any) => {
 			let newCurrentPage = v
 			innerCurrentPage.value = newCurrentPage
 			if (hasCurrentPageListener) {
-				emit('update:page-num', newCurrentPage)
-				emit('page-change', newCurrentPage)
+				throttle(() => {
+					emit('update:page-num', newCurrentPage)
+					emit('page-change', newCurrentPage)
+				}, 10)
 			}
 		}
 	})
@@ -101,7 +105,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
 		// 相应的，在每页条数和总页数有变化时，需要重新设定当前激活页，以防止溢出边界值的情况
 		if (totalPagesNum.value && !isInit) {
 			setCurrentPage('page', currentPage.value)
-			
 		}
 	}
 	watch(
