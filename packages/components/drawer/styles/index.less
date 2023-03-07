@@ -1,6 +1,7 @@
 .m-drawer {
     z-index: 1000;
     position: relative;
+
     &-mask {
         position: fixed;
         left: 0;
@@ -50,10 +51,15 @@
 
             &-icon {
                 width: 20px;
+                height: 20px;
                 cursor: pointer;
                 display: flex;
                 justify-content: center;
                 align-items: center;
+
+                &:hover {
+                    background-color: var(--gray-200);
+                }
             }
         }
 
@@ -81,46 +87,51 @@
             left: 0;
 
             &.shadow {
-                box-shadow: 0px -4px 4px rgb(27 33 41 / 12%);
+                box-shadow: var(--shadow-2)
             }
 
             &.line {
                 border-top: 1px solid var(--gray-200);
+                box-shadow: var(--shadow-2)
             }
         }
 
 
     }
 
-    
+
     &-enter-active,
     &-leave-active {
-            transition: all .5s;
-        .m-drawer-mask{
+        transition: all .5s;
+
+        .m-drawer-mask {
             transition: all .5s;
         }
-        .m-drawer-container{
+
+        .m-drawer-container {
             transition: all .5s;
         }
     }
 
     &-enter-from,
     &-leave-to {
-        .m-drawer-mask{
-            opacity:0;
+        .m-drawer-mask {
+            opacity: 0;
         }
-        .m-drawer-container{
-            right:-960px;
+
+        .m-drawer-container {
+            right: -960px;
         }
     }
 
     &-enter-to,
     &-leave-from {
-        .m-drawer-mask{
+        .m-drawer-mask {
             opacity: .5;
         }
-        .m-drawer-container{
-            right:0;
+
+        .m-drawer-container {
+            right: 0;
         }
     }
 }

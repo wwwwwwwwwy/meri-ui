@@ -1,6 +1,6 @@
 <template>
   <m-button type="primary" @click="openDrawer">底部跟随</m-button>
-  <m-drawer :show='drawerStatus' @close="closeDrawer" shadowClick={true} shadow={true} footNotFixed={true}>
+  <m-drawer :show='drawerStatus' @close="closeDrawer" shadowClick={true} :footFixed='false' shadow={true} >
     <template #title>
         标题111
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
@@ -19,7 +19,7 @@
 
 
   <m-button type="primary" @click="openDrawer2">底部固定+mask高度</m-button>
-  <m-drawer :show='drawerStatus2' @close="closeDrawer2" shadowClick={true} shadow={true} height='calc(100vh - 60px)'>
+  <m-drawer :show='drawerStatus2' @close="closeDrawer2" shadowClick={true} shadow={true}  height='calc(100vh - 60px)'>
     <template #title>
         标题222
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
@@ -55,7 +55,7 @@
     </template>
   </m-drawer>
   <m-button type="primary" @click="openDrawer4">无底部</m-button>
-  <m-drawer :show='drawerStatus4' @close="closeDrawer3" shadowClick={true}>
+  <m-drawer :show='drawerStatus4' @close="closeDrawer4" shadowClick={true}>
     <template #title>
         标题222
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
