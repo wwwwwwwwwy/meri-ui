@@ -14,6 +14,26 @@
 	position: relative;
 	font-size: var(--m-anchor-text-size);
 
+	&.m-anchor-default .m-anchor-item .m-anchor-item-label {
+		padding-bottom: 8px;
+		padding-top: 8px;
+
+		&.m-ellipsis {
+			display: block;
+			line-height: 18px;
+		}
+	}
+
+	&.m-anchor-small .m-anchor-item .m-anchor-item-label {
+		padding-bottom: 4px;
+		padding-top: 4px;
+
+		&.m-ellipsis {
+			display: block;
+			line-height: 18px;
+		}
+	}
+
 	.m-anchor-item {
 		margin-top: var(--m-anchor-margin-top);
 
@@ -32,12 +52,14 @@
 			padding-left: var(--m-anchor-padding-left);
 			word-break: break-all;
 
+
 			&:hover {
 				background-color: #f4f5f6;
 				border-radius: 4px;
 			}
-			&-box {
 
+			&-box {
+				display: table-cell;
 			}
 		}
 
@@ -54,9 +76,6 @@
 		}
 	}
 
-	// .m-anchor-item.active {
-	//   color: var(--m-main-color);
-	// }
 	.m-anchor-line {
 		background-color: #eff0f1;
 		position: absolute;

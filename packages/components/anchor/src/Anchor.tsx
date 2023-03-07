@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-25 08:48:31
+ * @LastEditTime: 2023-03-07 18:33:30
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -70,11 +70,11 @@ export default defineComponent({
 					}
 
 					const activeDom: HTMLElement = MAnchor.value.querySelector(activeDomClass)
-					const activeDomBoxClass = `${activeDomClass} .m-anchor-item-label-box`
+					const activeDomBoxClass = `${activeDomClass} .m-anchor-item-label-span`
 					const activeDomBox: HTMLElement = MAnchor.value.querySelector(activeDomBoxClass)
 					if (props.showRail) {
 						const marker: HTMLElement = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
-						marker.style.height = activeDomBox.offsetHeight + 'px';
+						marker.style.height = activeDomBox.offsetHeight + 'px'
 						marker.style.top =
 							activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 					}
@@ -124,7 +124,7 @@ export default defineComponent({
 		const setFixe = (type: any = false) => {
 			if (type) {
 				state.fixeStyle = { ...state.fixeStyle, ...props.position }
-					; (state.fixeStyle as any).position = 'fixed'
+				;(state.fixeStyle as any).position = 'fixed'
 				state.fixeStyle['z-index'] = props.zIndex
 				state.isOffset = true
 			} else {
@@ -197,11 +197,12 @@ export default defineComponent({
 			linkHref,
 			cssVars,
 			isOffset,
-			anchorID
+			anchorID,
+			size
 		} = this as any
-
 		const classes = [
 			'm-anchor',
+			'm-anchor-' + size,
 			showBackground && markerShow ? 'showBackground' : '',
 			{ 'show-overflow-tooltip': this.showOverflowTooltip }
 		]
@@ -209,24 +210,24 @@ export default defineComponent({
 
 		const createNode = (node: any, index: number) => {
 			return (
-				<div class="m-anchor-item" key={node.label}>
+				<div class={['m-anchor-item']} key={node.label}>
 					<a
 						class={{
 							'm-anchor-item-label': true,
-							active: active === linkHref(node) && markerShow
-
+							active: active === linkHref(node) && markerShow,
+							'm-ellipsis': this.showOverflowTooltip
 						}}
 						onClick={e => this.activeLink(node, e)}
 						{...this.isHashWebFun(node)}
-						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px' }}
+						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px','--m-anchor-line-height': size === 'small' ? '14px' : '26px' }}
 						v-ellipsis={{ theme: this.ellipsisTheme, disabled: !this.showOverflowTooltip }}
 					>
-						<div class={{ "m-anchor-item-label-box": true, 'm-ellipsis': this.showOverflowTooltip }}>{node.label}</div>
+						<span class="m-anchor-item-label-span">{node.label}</span>
 					</a>
 					{node.children
 						? node.children.map((item: any) => {
-							return createNode(item, index + 1)
-						})
+								return createNode(item, index + 1)
+						  })
 						: null}
 				</div>
 			)
