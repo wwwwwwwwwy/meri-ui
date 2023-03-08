@@ -68,7 +68,7 @@ export default defineComponent({
 					}}
 					style={{
 						'background-color': trackColor,
-						opacity: autoHide ? 0 : 0.8,
+						opacity: autoHide ? 0 : 1,
 						top: scrollTop + 'px',
 						right: -scrollLeft + 'px'
 					}}
@@ -92,7 +92,7 @@ export default defineComponent({
 							height: barHTall + 'px',
 							transform: `translateY(${barHScrollTop}px)`,
 							'border-radius': breadth + 'px',
-							opacity: barWDown ? 0 : 0.9
+							opacity: barWDown ? 0 : 1
 						}}
 					></div>
 					{/* <div class="m-scorllbar-vertical-track-h-box" style={{ height: contentHeight + 'px' }}></div> */}
@@ -119,7 +119,7 @@ export default defineComponent({
 						}}
 						style={{
 							'background-color': trackColor,
-							opacity: autoHide ? 0 : 0.8,
+							opacity: autoHide ? 0 : 1,
 							bottom: -scrollTop + 'px',
 							left: scrollLeft + 'px'
 						}}
@@ -144,7 +144,7 @@ export default defineComponent({
 
 								transform: `translateX(${barWScrollLeft}px)`,
 								'border-radius': breadth + 'px',
-								opacity: barHDown ? 0 : 0.9
+								opacity: barHDown ? 0 : 1
 							}}
 						></div>
 					</div>

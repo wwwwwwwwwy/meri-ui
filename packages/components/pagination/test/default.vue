@@ -6,6 +6,7 @@
 			:total="total"
 			layout="total,prev,pager,next,sizes"
 			@pageChange="pageChange"
+			@sizeChange="sizeChange"
 		></m-pagination>
 		<m-pagination
 			background
@@ -32,16 +33,20 @@ export default defineComponent({
 	setup() {
 		const state = reactive({
 			pageNum: 1,
-      total:200
+			total: 200
 		})
 		const changePageNum = () => {
 			state.pageNum = 7
-      // state.total = state.total - 10
+			// state.total = state.total - 10
 		}
-		const pageChange = (value:any) => {
+		const pageChange = (value: any) => {
+			console.log(1111)
 			console.log(value)
 		}
-		return { ...toRefs(state), changePageNum, pageChange }
+		const sizeChange = () => {
+			console.log(123)
+		}
+		return { ...toRefs(state), changePageNum, pageChange, sizeChange }
 	}
 })
 </script>
