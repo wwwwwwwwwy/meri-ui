@@ -8,20 +8,6 @@
 			@pageChange="pageChange"
 			@sizeChange="sizeChange"
 		></m-pagination>
-		<m-pagination
-			background
-			:pagerCount="5"
-			:page-num="pageNum"
-			:total="200"
-			layout="total,prev,pager,next"
-		></m-pagination>
-		<m-pagination
-			background
-			:pagerCount="10"
-			:page-num="pageNum"
-			:total="200"
-			layout="total,prev,pager,next"
-		></m-pagination>
 		<m-button @click="changePageNum">改变页码</m-button>
 	</div>
 </template>

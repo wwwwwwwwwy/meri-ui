@@ -31,6 +31,16 @@ export default {
 	showOverflowTooltip: {
 		type: Boolean,
 		default: true
+	},
+	scrollIntoViewOptions: {
+		type: Object as PropType<ScrollIntoViewOptions>,
+		default: () => {
+			return {
+				behavior: 'smooth',
+				block: 'start',
+				inline: 'start'
+			}
+		}
 	}
 }
 

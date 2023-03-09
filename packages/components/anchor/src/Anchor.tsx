@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2023-03-07 18:33:30
+ * @LastEditTime: 2023-03-09 09:39:23
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -22,37 +22,41 @@ export default defineComponent({
 			offsetTop: 0,
 			isHashWeb: false,
 			isOffset: false,
-			sizeTop: props.size === 'small' ? 5 : 10
+			sizeTop: props.size === 'small' ? 5 : 10,
+			noScrollActive: false
 		})
 		const MAnchor = ref()
 		const activeLink = (data: any, $event: MouseEvent | { target: any }) => {
 			state.markerShow = true
+			const herfAnchor = decodeURIComponent(location.hash)
+			const id = data.id || data.label
 			emit('click', data)
-			if (state.isHashWeb) {
-				scrollTo(data.id || data.label)
-			}
+			scrollTo(id)
 			nextTick(() => {
-				const canScrollHeight = state.scrollDom.scrollHeight - state.scrollDom.offsetHeight
-				const dom = state.scrollDom.querySelector('#' + (data.id || data.label))
+				const scrollDom: HTMLDivElement = state.scrollDom.scrollHeight
+					? state.scrollDom
+					: state.scrollDom.scrollingElement
+				const canScrollHeight = scrollDom.scrollHeight - scrollDom.clientHeight
+				const dom = state.scrollDom.querySelector('#' + id)
+
 				if (!dom) return
-				if (dom.offsetTop <= canScrollHeight) {
-					state.active = '#' + (data.id || data.label)
-
-					if (props.showRail) {
-						const marker: any = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
-
-						marker.style.top =
-							$event.target.offsetTop + $event.target.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
-					}
+				state.active = id
+				markerSetTop(state.active)
+				if (dom.offsetTop > canScrollHeight) {
+					state.noScrollActive = true
 				}
 			})
 		}
 		const handlePageScroll = (e: any) => {
+			if (state.noScrollActive) {
+				state.noScrollActive = false
+				return
+			}
 			e.stopPropagation()
 			setFixe(props.offset && state.offsetTop <= (e.target.scrollTop || e.target.scrollingElement.scrollTop))
 			let currentID = getCurrentID(e)
 			if (currentID) {
-				if (state.active !== '#' + currentID) {
+				if (state.active !== currentID) {
 					emit(
 						'changeAhchor',
 						props.sections.find((item: any) => {
@@ -60,33 +64,36 @@ export default defineComponent({
 						})
 					)
 				}
-				state.active = '#' + currentID
+
+				state.active = currentID
 				state.markerShow = true
 
 				nextTick(() => {
-					let activeDomClass = `.m-anchor-item-label[href="#${currentID}"]`
-					if (state.isHashWeb) {
-						activeDomClass = `.m-anchor-item-label[hash-href="#${currentID}"]`
-					}
-
-					const activeDom: HTMLElement = MAnchor.value.querySelector(activeDomClass)
-					const activeDomBoxClass = `${activeDomClass} .m-anchor-item-label-span`
-					const activeDomBox: HTMLElement = MAnchor.value.querySelector(activeDomBoxClass)
-					if (props.showRail) {
-						const marker: HTMLElement = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
-						marker.style.height = activeDomBox.offsetHeight + 'px'
-						marker.style.top =
-							activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
-					}
+					markerSetTop(currentID)
 				})
 			} else {
 				state.markerShow = false
 			}
 		}
+		function markerSetTop(currentID: string) {
+			let activeDomClass = `.m-anchor-item-label[anchor="#${currentID}"]`
+			if (state.isHashWeb) {
+				activeDomClass = `.m-anchor-item-label[hash-anchor="#${currentID}"]`
+			}
+
+			const activeDom: HTMLElement = MAnchor.value.querySelector(activeDomClass)
+			const activeDomBoxClass = `${activeDomClass} .m-anchor-item-label-span`
+			const activeDomBox: HTMLElement = MAnchor.value.querySelector(activeDomBoxClass)
+			if (props.showRail) {
+				const marker: HTMLElement = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
+				marker.style.height = activeDomBox.offsetHeight + 'px'
+				marker.style.top = activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
+			}
+		}
 		const getCurrentID = (e: any) => {
 			// 当前表单的的scrollTop
 			let scrollTop
-			if (e.target.scrollTop) {
+			if (typeof e.target.scrollTop !== 'undefined') {
 				scrollTop = e.target.scrollTop + props.bound
 			} else {
 				scrollTop = e.target.scrollingElement.scrollTop + props.bound
@@ -115,11 +122,8 @@ export default defineComponent({
 			return currentID
 		}
 		const scrollTo = (id: string) => {
-			const section = state.scrollDom.querySelector('#' + id)
-			section.scrollIntoView({
-				behavior: 'smooth',
-				block: 'start'
-			})
+			const section: HTMLElement = state.scrollDom.querySelector('#' + id)
+			section.scrollIntoView(props.scrollIntoViewOptions)
 		}
 		const setFixe = (type: any = false) => {
 			if (type) {
@@ -160,7 +164,7 @@ export default defineComponent({
 		})
 		const isHashWebFun = computed(() => {
 			return (node: { id: any; label: string }) => {
-				return state.isHashWeb ? { 'hash-href': linkHref.value(node) } : { href: linkHref.value(node) }
+				return state.isHashWeb ? { 'hash-anchor': linkHref.value(node) } : { anchor: linkHref.value(node) }
 			}
 		})
 		const cssVarsRef = computed(() => {
@@ -214,12 +218,15 @@ export default defineComponent({
 					<a
 						class={{
 							'm-anchor-item-label': true,
-							active: active === linkHref(node) && markerShow,
+							active: '#' + active === linkHref(node) && markerShow,
 							'm-ellipsis': this.showOverflowTooltip
 						}}
 						onClick={e => this.activeLink(node, e)}
 						{...this.isHashWebFun(node)}
-						style={{ '--m-anchor-padding-left': 12 + index * 14 + 'px','--m-anchor-line-height': size === 'small' ? '14px' : '26px' }}
+						style={{
+							'--m-anchor-padding-left': 12 + index * 14 + 'px',
+							'--m-anchor-line-height': size === 'small' ? '14px' : '26px'
+						}}
 						v-ellipsis={{ theme: this.ellipsisTheme, disabled: !this.showOverflowTooltip }}
 					>
 						<span class="m-anchor-item-label-span">{node.label}</span>
