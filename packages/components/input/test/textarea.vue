@@ -2,7 +2,7 @@
   textarea设置宽高为最小宽高
   <m-input  :rows="5"
           :type="'textarea'"
-          placeholder="请输ss入"
+          placeholder="请输入"
           v-model="value"
             :width="200" :height="200"
   >

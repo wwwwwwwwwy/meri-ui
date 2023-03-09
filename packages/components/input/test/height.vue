@@ -12,7 +12,7 @@
 	<m-input type="password" show-password :prefix-icon="'IconMeriActionLock'" :height="42" v-model="value"> </m-input>
 	<br />
 	<p>多行文本输入框可通过height设置最小高度且优先级高于rows：</p>
-	<m-input :type="'textarea'" placeholder="请输ss入" :maxlength="50" v-model="value" :height="200"> </m-input>
+	<m-input :type="'textarea'" placeholder="请输入" :maxlength="50" v-model="value" :height="200"> </m-input>
 </template>
 
 
