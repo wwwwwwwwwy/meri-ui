@@ -112,7 +112,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getIsShowClear = computed(() => {
-			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
+			return (isShowValue.value && props.clearable && isHovered.value && !props.disabled) || searchVal.value
 		})
 
 		const getHideNum = computed(() => {
@@ -134,6 +134,11 @@ const SelectHeader = defineComponent({
 
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
+			if (searchVal.value) {
+				searchVal.value = ''
+				emit('search', searchVal.value)
+				return
+			}
 			updateModelValue([])
 			emit('clear')
 		}
@@ -209,7 +214,13 @@ const SelectHeader = defineComponent({
 							default: () => {
 								return (
 									<span>
-										<Tag closable={false} isShowTip={false}>
+										<Tag
+											closable={false}
+											isShowTip={false}
+											onClick={e => {
+												handleClickTrigger(e)
+											}}
+										>
 											+{getHideNum.value}
 										</Tag>
 									</span>
