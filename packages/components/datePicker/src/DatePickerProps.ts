@@ -13,6 +13,12 @@ enum typeList {
     DATETIMERANGE = 'datetimerange',// 时间点 + 区间
 }
 
+enum timeFormat {
+    h = 'HH',// 小时
+    hm = 'HH:mm',//小时 + 分钟
+    hms = 'HH:mm:ss' // 小时 + 分钟 + 秒
+}
+
 export interface IRangeSelectTime {
     startTime: string,
     endTime: string,
@@ -67,7 +73,12 @@ const DatePickerProps = {
         type: String as PropType<Flow | undefined>,
         default: undefined
     },
+    // 可选择的范围，以"-"分割（eg:2021.01.01-2024.01.01）
+    scope: {
+        type: String,
+        default: ''
+    }
 }
 
-export {DatePickerProps, typeList};
+export {DatePickerProps, typeList,timeFormat};
 

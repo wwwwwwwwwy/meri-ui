@@ -238,10 +238,15 @@ td {
       }
 
       &.other {
-        color: #C4C9CF;
+        color: var(--gray-400);
       }
 
-      &:hover:not(.other,.current) {
+      &.disabled {
+        color: var(--gray-400);
+        cursor: not-allowed;
+      }
+
+      &:hover:not(.other,.current,.disabled) {
         color: var(--blue-500);
       }
     }

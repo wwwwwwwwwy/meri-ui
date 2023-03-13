@@ -3,7 +3,7 @@
  * @Description: 日期选择器
  */
 import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition, inject} from 'vue';
-import {DatePickerProps, typeList} from "./DatePickerProps";
+import {DatePickerProps, typeList, timeFormat} from "./DatePickerProps";
 import {IconMeriActionCalendar, IconMeriComponentCancel} from "meri-icon";
 import DateTypePanel from "./component/DateTypePanel";
 import YearTypePanel from "./component/YearTypePanel";
@@ -14,6 +14,7 @@ import {onClickOutside, templateRef} from "@vueuse/core";
 import {usePopupStyle} from '../../select/src/usePopupStyle';
 import MButton from '../../button'
 import {FormItemContextKey} from '../../utils/injectionKey';
+import dayjs from "dayjs";
 
 const DatePicker = defineComponent({
     name: "DatePicker",
@@ -134,6 +135,42 @@ const DatePicker = defineComponent({
             FormItemContext && FormItemContext?.validate('change').catch(() => {
             })
         }
+        // 帮助 - 获取可选择的日期范围
+        const helpGetScopeTime = (value: string) => {
+            let timeList = value.split('-')
+            let start = timeList.length ? timeList[0] : '';
+            let end = timeList.length > 1 ? timeList[1] : '';
+            if (!(start && end)) {
+                return {scopeStart: '', scopeEnd: ''}
+            }
+
+            let scopeFormat = ''
+            switch (props.type) {
+                case typeList.YEAR:
+                case typeList.YEARRANGE:
+                    scopeFormat = 'YYYY'
+                    break;
+                case typeList.MONTH:
+                case typeList.MONTHRANGE:
+                    scopeFormat = 'YYYY.MM'
+                    break;
+                case typeList.DATE:
+                case typeList.DATERANGE:
+                    scopeFormat = 'YYYY.MM.DD'
+                    break;
+                case typeList.DATETIME:
+                case typeList.DATETIMERANGE:
+                    scopeFormat = `YYYY.MM.DD ${timeFormat[props.timeFormat]}`
+                    console.log("范围：", scopeFormat)
+                    break;
+            }
+
+            return {
+                scopeStart: dayjs(start).isValid() ? dayjs(start).format(scopeFormat) : '',
+                scopeEnd: dayjs(end).isValid() ? dayjs(end).format(scopeFormat) : ''
+            }
+        }
+
 
         const renderUI = () => {
             // UI - 选中结果
@@ -156,6 +193,7 @@ const DatePicker = defineComponent({
                 {props.errorInfo && <div class='m-date-picker__result_error'>{props.errorInfo}</div>}
             </div>)
 
+            let {scopeStart = '', scopeEnd = ''} = helpGetScopeTime(props.scope);
             // 滚动条区域
             const popup = (
                 <div
@@ -177,6 +215,8 @@ const DatePicker = defineComponent({
                             type: props.type,
                             modelValue: props.modelValue || '',
                             timeFormat: props.timeFormat,
+                            scopeStart,
+                            scopeEnd,
                             onChange: handleChange,
                             onCancle: blur,
                         })

@@ -61,7 +61,10 @@ const YearTypePanel = defineComponent({
         let years = computed(() => {
             let list = [];
             for (let i = 1900; i <= 2050; i++) {
-                list.push({id: i.toString(), name: `${i}年`});
+                list.push({
+                    id: i.toString(),
+                    name: `${i}年`
+                });
             }
             return list;
         })
@@ -74,7 +77,9 @@ const YearTypePanel = defineComponent({
                 list.push({
                     id: i.toString(),
                     name: `${i}年`,
-                    isNextPanel: !props.isRange && endYear - i < 2 // 是否是下个看板的年份
+                    isNextPanel: !props.isRange && endYear - i < 2, // 是否是下个看板的年份
+                    disabled: (!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) ||
+                        (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string))
                 })
             }
             return _.chunk(list, 3);
@@ -119,7 +124,8 @@ const YearTypePanel = defineComponent({
             }
         }
         // 事件 - 年点击
-        const handleYearClick = (value: string) => {
+        const handleYearClick = (value: string, disabled: boolean) => {
+            if (disabled) return;
             // 1. 单选
             if (!props.isRange) {
                 selectedResult.value = value;
@@ -131,9 +137,9 @@ const YearTypePanel = defineComponent({
             }
         }
         // 事件 - 单元格鼠标移入事件
-        const handleDayMouseenter = (value: string) => {
+        const handleNodeMouseenter = (value: string, disabled: boolean) => {
             const {startTime, endTime} = props.selectResult || {};
-            if (!props.isRange || (startTime && endTime)) return;
+            if (!props.isRange || (startTime && endTime) || disabled) return;
 
             if (value) {
                 emit('handleMouseenter', value)
@@ -215,13 +221,14 @@ const YearTypePanel = defineComponent({
                                                                 'year-node__text',
                                                                 (tdItem && tdItem.id === currentYear.toString()) && 'today',
                                                                 (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
-                                                                tdItem.isNextPanel && 'other'
+                                                                tdItem.isNextPanel && 'other',
+                                                                tdItem.disabled && 'disabled'
                                                             ]}
                                                             onClick={() => {
-                                                                handleYearClick(tdItem.id)
+                                                                handleYearClick(tdItem.id, tdItem.disabled)
                                                             }}
                                                             onMouseenter={() => {
-                                                                handleDayMouseenter(tdItem.id)
+                                                                handleNodeMouseenter(tdItem.id, tdItem.disabled)
                                                             }}
                                                         >{tdItem.name}</span>
                                                         {tdItem && tdItem.id === currentYear.toString() &&

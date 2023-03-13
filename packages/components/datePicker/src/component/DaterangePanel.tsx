@@ -10,7 +10,7 @@ import DateTypePanel from "./DateTypePanel";
 import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
-import {typeList,IRangeSelectTime} from "../DatePickerProps";
+import {typeList, IRangeSelectTime} from "../DatePickerProps";
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -148,7 +148,6 @@ const DaterangePanel = defineComponent({
         }
 
 
-
         // 事件 - 第一个面板选中
         const handleFirstPanelChange = (value: object, selectValue: string) => {
             if (helpGetSelectCount(2)) {
@@ -247,6 +246,8 @@ const DaterangePanel = defineComponent({
                                     selectTime: firstPanel.value,
                                     selectResult: selectResult.value,
                                     hoverLastValue: hoverLastValue.value,
+                                    scopeStart: attrs.scopeStart,
+                                    scopeEnd: attrs.scopeEnd,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                 })
@@ -259,6 +260,8 @@ const DaterangePanel = defineComponent({
                                     selectTime: secondPanel.value,
                                     selectResult: selectResult.value,
                                     hoverLastValue: hoverLastValue.value,
+                                    scopeStart: attrs.scopeStart,
+                                    scopeEnd: attrs.scopeEnd,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                 })
@@ -272,7 +275,10 @@ const DaterangePanel = defineComponent({
                             onClick={handleTimePickerSwitch}
                         >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
                         <div class='m-date-range-panel__operate_btn'>
-                            <MButton onClick={handleCancle} size="small">取消</MButton>
+                            <MButton
+                                onClick={handleCancle}
+                                size="small"
+                            >取消</MButton>
                             <MButton
                                 type="primary"
                                 size="small"

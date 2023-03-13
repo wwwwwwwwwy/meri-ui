@@ -7,7 +7,7 @@ import DateTypePanel from "./DateTypePanel";
 import MButton from '../../../button';
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
 import dayjs from "dayjs";
-import { helpGetTimeFormat } from './dateTool';
+import {helpGetTimeFormat} from './dateTool';
 
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
@@ -25,9 +25,35 @@ const DatetimePanel = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         // 当前选中的时间点
-        const timeResult = ref('');
+        let timeResult = ref('');
         // 当前选中的日期
-        const dateResult = ref('');
+        let dateResult = ref('');
+        // 时间控件选择范围
+        let scopeData = computed(() => {
+            let startArr = attrs.scopeStart.split(' ');
+            let endArr = attrs.scopeEnd.split(' ');
+            // 日期开始时间
+            let dateStart = startArr.length ? startArr[0] : '';
+            // 日期结束时间
+            let dateEnd = endArr.length ? endArr[0] : '';
+            // 时间点开始时间
+            let timeStart = startArr.length > 1 ? startArr[1] : '';
+            // 时间点结束时间
+            let timeEnd = endArr.length > 1 ? endArr[1] : '';
+            let scopeTime = '';
+
+            // 日期看板已选择
+            if (dateResult.value) {
+                dateStart === dateResult.value && (scopeTime = `${timeStart}-23:59:59`);
+                dateEnd === dateResult.value && (scopeTime = `00:00:00-${timeEnd}`);
+            }
+
+            return {
+                scopeDateStart: dateStart,
+                scopeDateEnd: dateEnd,
+                scopeTime
+            }
+        })
 
         // 事件 - 时间点变更
         const handleTimeChange = (value: string) => {
@@ -63,6 +89,8 @@ const DatetimePanel = defineComponent({
                 >
                     <div class='m-date-time-panel__content'>
                         <DateTypePanel
+                            scopeStart={scopeData.value.scopeDateStart}
+                            scopeEnd={scopeData.value.scopeDateEnd}
                             v-model={dateResult.value}
                             onChange={handleDateChange}
                         />
@@ -71,6 +99,7 @@ const DatetimePanel = defineComponent({
                             <TimePickerPanel
                                 v-model={timeResult.value}
                                 format={props.timeFormat}
+                                scopeTime={scopeData.value.scopeTime}
                                 onChange={handleTimeChange}
                             />
                         </div>
