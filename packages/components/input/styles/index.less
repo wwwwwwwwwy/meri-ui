@@ -146,12 +146,13 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         -webkit-box-sizing: border-box;
         -moz-box-sizing: border-box;
         .g-disabled-bg();
-
         :hover {
             border: none;
         }
-
         .g-disabled-text();
+    }
+    textarea::-webkit-scrollbar {
+        width: 10px !important;    
     }
     .total {
         position: absolute;
@@ -280,6 +281,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         .suffix-icon-right {
             margin-left: -8px;
         }
+        
     }
 
 }

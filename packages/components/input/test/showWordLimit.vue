@@ -19,7 +19,7 @@
      <div>长文本：超过限制字数不允许输入</div>
      <m-input
                :type="'textarea'"
-               placeholder="请输ss入"
+               placeholder="请输入"
                :maxlength="10"
                v-model="value2"
                :width="100" :height="100" show-word-limit
@@ -30,7 +30,7 @@
      <div>长文本：超过限制字数允许输入</div>
      <m-input
                :type="'textarea'"
-               placeholder="请输ss入"
+               placeholder="请输入"
                :maxlength="{length:10,errorText:'最多输入10个字符'}"
                v-model="value3"
                :width="100" :height="100" show-word-limit

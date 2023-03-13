@@ -1,11 +1,19 @@
 <template>
 	<div class="select">
 		<section>
-			<div>覆盖样式自定义触发器</div>
-			<m-select class="custom-select" v-model="selectValue" :size="120" :options="list" multiple> </m-select>
+			<div>样式覆盖</div>
+			<m-select
+				class="custom-select"
+				v-model="selectValue"
+				prefix="设备状态："
+				:size="180"
+				:options="list"
+				multiple
+			>
+			</m-select>
 		</section>
 		<section>
-			<div>完全自定义触发器</div>
+			<div>完全自定义</div>
 			<m-select v-model="selectValue2" :options="list" multiple>
 				<template #trigger="scope">
 					<m-button>点我打开下拉面板</m-button>
@@ -48,7 +56,10 @@ const list = ref(testList)
 .custom-select {
 	:deep(.m-select-inner) {
 		border: none;
-		background: var(--gray-200);
+		background: transparent;
+		&:hover {
+			background: var(--gray-200);
+		}
 	}
 }
 </style>

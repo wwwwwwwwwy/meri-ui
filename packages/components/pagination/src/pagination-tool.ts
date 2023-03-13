@@ -53,15 +53,14 @@ export const usePagination = (props: PaginationType, emit: any) => {
 		set(v) {
 			let newCurrentPage = v
 			innerCurrentPage.value = newCurrentPage
-			if (hasCurrentPageListener) {
-				throttle(() => {
-					emit('update:page-num', newCurrentPage)
-					emit('page-change', newCurrentPage)
-				}, 10)
-			}
 		}
 	})
-
+	watch(innerCurrentPage, () => {
+		if (hasCurrentPageListener) {
+			emit('update:page-num', innerCurrentPage.value)
+			emit('page-change', innerCurrentPage.value)
+		}
+	})
 	/**
 	 * 每页显示的条数
 	 */

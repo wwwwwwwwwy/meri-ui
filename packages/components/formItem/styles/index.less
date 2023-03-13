@@ -44,10 +44,15 @@
 
     .m-input-textarea,
     .inner-input,
+    .inner-input:hover,
     .m-select-inner,
+    .m-select-inner:hover,
     .m-input-number-box,
+    .m-input-number-box:hover,
     .m-cascader__result,
-    .m-date-picker__result {
+    .m-cascader__result:hover,
+    .m-date-picker__result,
+    .m-date-picker__result:hover {
       border-color: var(--red-500);
     }
   }
@@ -88,8 +93,7 @@
 
     .m-form-item__error {
       position: absolute;
-      width: 100%;
-      top: 100%;
+      top: calc(100% + 2px);
       left: 0;
       color: var(--red-500);
       font-size: var(--font-sm);

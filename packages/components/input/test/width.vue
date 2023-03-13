@@ -4,7 +4,7 @@
   <p>多行输入框自定义宽度</p>
   <m-input  :rows="5" :width="300"
             :type="'textarea'"
-            placeholder="请输ss入"
+            placeholder="请输入"
             v-model="value"
   >
   </m-input>

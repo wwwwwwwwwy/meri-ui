@@ -51,7 +51,7 @@ sidebarDepth: 2
 | **名称** | **类型** | **可选值**                                                   | **默认值**                    | **说明**     |
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
 | sections | array   | -                                                            | []                           | 锚点传入的 sections |
-| target | string   | -                                                            | `document` | 监听滚动的对象 |
+| target | string   | -                                                            | `document` | 监听滚动的对象(例如：'#id' \| '.class') |
 | duration | number | - | `50`                                        | 滚动时触发的时间间隔       |
 | bound | number   | - | `12` | 元素开始触发 anchor 的偏移量 |
 | show-rail | boolean  | `true` \| `false` | `true`                                          | 是否展示侧面的轨道              |
