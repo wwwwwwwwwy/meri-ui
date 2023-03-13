@@ -258,7 +258,7 @@ const Select = defineComponent({
 				cacheSelectItems.value = [el]
 				updateModelValue()
 				blur()
-				emit('change', getSelectIds.value)
+				emit('change', getSelectIds.value, cacheSelectItems.value)
 				return
 			}
 			if (!getSelectIdsArray.value.includes(el.id)) {
@@ -271,7 +271,7 @@ const Select = defineComponent({
 			if (!props.hasConfirm) {
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
-				emit('change', getSelectIds.value)
+				emit('change', getSelectIds.value, cacheSelectItems.value)
 			}
 		}
 
