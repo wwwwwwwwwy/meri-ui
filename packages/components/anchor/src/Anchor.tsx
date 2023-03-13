@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: Devin
- * @LastEditTime: 2023-03-09 09:39:23
+ * @LastEditTime: 2023-03-10 14:30:31
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -25,7 +25,16 @@ export default defineComponent({
 			sizeTop: props.size === 'small' ? 5 : 10,
 			noScrollActive: false
 		})
+
 		const MAnchor = ref()
+
+		function init() {
+			state.markerShow = true
+			nextTick(() => {
+				state.active = props.sections[0].id || props.sections[0].label
+				markerSetTop(state.active)
+			})
+		}
 		const activeLink = (data: any, $event: MouseEvent | { target: any }) => {
 			state.markerShow = true
 			const herfAnchor = decodeURIComponent(location.hash)
@@ -86,6 +95,7 @@ export default defineComponent({
 			const activeDomBox: HTMLElement = MAnchor.value.querySelector(activeDomBoxClass)
 			if (props.showRail) {
 				const marker: HTMLElement = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
+				console.log(marker.offsetHeight)
 				marker.style.height = activeDomBox.offsetHeight + 'px'
 				marker.style.top = activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 			}
@@ -108,9 +118,19 @@ export default defineComponent({
 						scrollTop > state.anchorIDs[i].offsetTop &&
 						scrollTop < state.anchorIDs[i + 1].offsetTop)
 				) {
+					
+					
 					currentID = state.anchorIDs[i].id
 					break
+				} else if (i === 0) {
+					
+					// 如果判断到一个节点，只要 scrollTop大于节点的offsetTop即可
+					if (scrollTop < state.anchorIDs[i].offsetTop) {
+						currentID = state.anchorIDs[i].id
+						break
+					}
 				} else if (i === length - 1) {
+					
 					// 如果判断到一个节点，只要 scrollTop大于节点的offsetTop即可
 					if (scrollTop > state.anchorIDs[i].offsetTop) {
 						currentID = state.anchorIDs[i].id
@@ -151,8 +171,8 @@ export default defineComponent({
 					})
 				}
 			})
-
 			state.scrollDom.addEventListener('scroll', debouncedPageScrollHandler)
+			init()
 		})
 		onBeforeUnmount(() => {
 			state.scrollDom.removeEventListener('scroll', debouncedPageScrollHandler)

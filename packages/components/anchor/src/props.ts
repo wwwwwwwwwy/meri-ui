@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 export default {
-	sections: { type: Array, default: () => [] }, //锚点的选择
+	sections: { type: Array as PropType<any[]>, default: () => [] }, //锚点的选择
 	target: {
 		type: String
 	}, // 滚动的对象，默认为 document
@@ -41,7 +41,8 @@ export default {
 				inline: 'start'
 			}
 		}
-	}
+	},
+	defaultActive: String as PropType<string>
 }
 
 export type position = { top?: string; left?: string; right?: string; bottom?: string }
