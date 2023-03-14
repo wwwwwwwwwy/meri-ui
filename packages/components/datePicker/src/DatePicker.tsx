@@ -56,6 +56,10 @@ const DatePicker = defineComponent({
             }
         })
 
+        watch(() => props.modelValue, (newValue: any) => {
+            inputValue.value = newValue;
+        })
+
         // 事件 - 选择框获取焦点
         const focus = () => {
             selfOpen.value = true
