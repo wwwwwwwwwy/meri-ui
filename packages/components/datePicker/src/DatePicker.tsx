@@ -198,7 +198,7 @@ const DatePicker = defineComponent({
             const popup = (
                 <div
                     ref="popup"
-                    class="m-select-menu"
+                    class="m-select-menu date-picker-popup"
                     placement={windowStyle.placement}
                     key={`${props.type}_${dateKey.value}`}
                 >

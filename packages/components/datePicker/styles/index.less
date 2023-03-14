@@ -152,13 +152,6 @@
   }
 }
 
-table {
-  border-spacing: 0;
-  border-collapse: collapse;
-  font-size: 14px;
-  margin: 20px auto 0;
-}
-
 .m-date-range-panel {
   &__content {
     display: flex;
@@ -191,106 +184,118 @@ table {
   }
 }
 
-tr, td, th {
-  border: none;
-  background: #fff;
-  text-align: center;
-  padding: 0;
-  font-weight: normal;
-}
 
-th {
-  color: var(--gray-500);
-  padding-bottom: 22px;
-}
+.date-picker-popup table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 20px auto 0;
 
-td {
-  .date-node, .year-node {
-    margin-bottom: 10px;
-    position: relative;
-
-    &__dot {
-      position: absolute;
-      display: inline-block;
-      width: 4px;
-      height: 4px;
-      border-radius: 4px;
-      background: var(--blue-500);
-      bottom: 0;
-      left: 15px;
-    }
-
-    &__text {
-      cursor: pointer;
-      display: inline-block;
-      height: 36px;
-      width: 36px;
-      line-height: 36px;
-      border-radius: 4px;
-
-      &.today {
-        color: var(--blue-500);
-      }
-
-      &.current {
-        color: #fff;
-        background: var(--blue-600);
-      }
-
-      &.other {
-        color: var(--gray-400);
-      }
-
-      &.disabled {
-        color: var(--gray-400);
-        cursor: not-allowed;
-      }
-
-      &:hover:not(.other,.current,.disabled) {
-        color: var(--blue-500);
-      }
-    }
+  tr, td, th {
+    border: none;
+    background: #fff;
+    text-align: center;
+    padding: 0;
+    font-weight: normal;
   }
 
-  //&.range .date-node,
-  //&.range .year-node {
-  //  background: var(--blue-100);
-  //}
+  th {
+    color: var(--gray-500);
+    padding-bottom: 22px;
+  }
 
-  &.range {
+  td {
     .date-node, .year-node {
-      background: var(--blue-100);
-    }
+      margin-bottom: 10px;
+      position: relative;
 
-    &.current-start {
-      .date-node, .year-node {
-        border-top-left-radius: 8px;
-        border-bottom-left-radius: 8px;
+      &__dot {
+        position: absolute;
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--blue-500);
+        bottom: 0;
+        left: 15px;
+      }
+
+      &__text {
+        cursor: pointer;
+        display: inline-block;
+        height: 36px;
+        width: 36px;
+        line-height: 36px;
+        border-radius: 4px;
+
+        &.today {
+          color: var(--blue-500);
+        }
+
+        &.current {
+          color: #fff;
+          background: var(--blue-600);
+        }
+
+        &.other {
+          color: var(--gray-400);
+        }
+
+        &.disabled {
+          color: var(--gray-400);
+          cursor: not-allowed;
+        }
+
+        &:hover:not(.other,.current,.disabled) {
+          color: #fff;
+          background: var(--blue-600);
+        }
       }
     }
 
-    &.current-end {
+    //&.range .date-node,
+    //&.range .year-node {
+    //  background: var(--blue-100);
+    //}
+
+    &.range {
       .date-node, .year-node {
-        border-top-right-radius: 8px;
-        border-bottom-right-radius: 8px;
+        background: var(--blue-100);
+      }
+
+      &.current-start {
+        .date-node, .year-node {
+          border-top-left-radius: 8px;
+          border-bottom-left-radius: 8px;
+        }
+      }
+
+      &.current-end {
+        .date-node, .year-node {
+          border-top-right-radius: 8px;
+          border-bottom-right-radius: 8px;
+        }
+      }
+    }
+
+
+    .year-node {
+      &__text {
+        width: 80px;
+      }
+
+      &__dot {
+        left: 36px;
       }
     }
   }
 
-
-  .year-node {
-    &__text {
-      width: 80px;
-    }
-
-    &__dot {
-      left: 36px;
+  tr:last-child td {
+    .date-node, .year-node {
+      margin-bottom: 0;
     }
   }
 }
 
-tr:last-child td {
-  .date-node, .year-node {
-    margin-bottom: 0;
-  }
-}
+
+
