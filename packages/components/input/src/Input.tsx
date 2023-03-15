@@ -78,6 +78,7 @@ const Input = defineComponent({
         let clear = () => {
             emit("update:modelValue", "");
             emit('clear', '');
+            formItemContext && formItemContext?.validate('change').catch(() => { })
         }
         let mousemove = () => {
             classNamesInner.value.add('hover')
