@@ -3,13 +3,13 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-08-17 10:27:40
+ * @LastEditTime: 2023-03-15 11:17:17
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue, ref, Teleport, Transition, watch, computed, onMounted } from 'vue';
 import { TimePickerTriggerProps } from './TimePickerProps';
 import { IconMeriActionTime, IconMeriComponentCancel } from 'meri-icon'
-import { usePopupStyle } from './usePopupStyle'
+import {usePopupStyle} from '../../select/src/usePopupStyle';
 import { templateRef, onClickOutside } from '@vueuse/core';
 import TimeSelect from './TimeSelect'
 import { usePreTime } from '../utiles';
@@ -19,7 +19,7 @@ import { ButtonType } from '../../button/src/ButtonProps'
 const TimePickerTrigger = defineComponent({
     name: "TimePickerTrigger",
     props: TimePickerTriggerProps,
-    emits: ['update:modelValue', 'change'],
+    emits: ['update:modelValue', 'change','clearTime'],
     setup(props, { slots, attrs, emit }) {
         const initStartTime = ref('');
         const initEndtTime = ref('');
@@ -102,8 +102,8 @@ const TimePickerTrigger = defineComponent({
         //清空事件
         const clearTime = (e: Event) => {
             e.stopPropagation()
-            emit('change', '')
             emit('update:modelValue', '')
+            emit('clearTime', '')
             selfOpen.value = false;
         }
         const { windowStyle } = usePopupStyle(target, { topOffset: 8,align: props.placement, level: 'Left' })
