@@ -43,6 +43,11 @@ const ModalProps = {
 		type: Number as PropType<number>,
 		default: 640
 	},
+	// 弹框高度
+	height: {
+		type: Number as PropType<number>,
+		default: 0
+	},
 	// 二次弹窗的内容
 	content: {
 		type: String as PropType<String>,
@@ -69,12 +74,12 @@ const ModalProps = {
 		default: 0
 	},
 	// 是否展示底部
-	footer:{
+	footer: {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
 	// 内容区域自定义className
-	contentClassName:{
+	contentClassName: {
 		type: String as PropType<string>,
 		default: ''
 	}
