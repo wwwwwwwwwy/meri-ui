@@ -303,7 +303,8 @@ const Select = defineComponent({
 		const { windowStyle } = usePopupStyle(target, {
 			topOffset: 8,
 			align: props.placement,
-			level: 'Left'
+			level: props.level || 'Left',
+			isShow: selfOpen
 		})
 
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
