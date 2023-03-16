@@ -79,6 +79,7 @@ sidebarDepth: 2
 | maxTagTextLength   | number               | <br />                                                                      | 0                           | 最大显示的 tag 文本长度                                               |
 | maxTagWidth        | number               | <br />                                                                      | 0                           | 最大 tag 宽度                                                         |
 | placement          | string               | Flow                                                                        | --                          | 设定下拉框的弹出方向                                                  |
+| level          | string               | "Left",'Right'                                                                        | --                          | 设定下拉框的弹出方向(仅控制水平方向, 左对齐或者右对齐触发器)                                                  |
 | virtual            | boolean              | --                                                                          | false                       | 是否开启虚拟列表                                                      |
 | isShowEmpty        | boolean              | --                                                                          | undefined                   | 自定义显示空插槽                                                      |
 | zIndex        | number              | --                                                                          | undefined                   | 设置下拉弹窗的z-index属性                                                      |

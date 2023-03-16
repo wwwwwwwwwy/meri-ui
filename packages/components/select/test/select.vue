@@ -1,6 +1,6 @@
 <template>
 	<div class="select">
-		<div v-if="isShow" style="width: 100px; height: 300px"></div>
+		<!-- <div v-if="isShow" style="width: 100px; height: 300px"></div> -->
 		<section>
 			<div>单选选择器</div>
 			<m-select v-model="selectValue" :options="list"> </m-select>
