@@ -78,11 +78,16 @@ const ModalProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
+	// 背景蒙层自定义的className
+	modalClassName: {
+		type: String as PropType<string>,
+		default: ''
+	},
 	// 内容区域自定义className
 	contentClassName: {
 		type: String as PropType<string>,
 		default: ''
-	}
+	},
 } as const
 
 export default ModalProps

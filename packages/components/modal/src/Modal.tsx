@@ -213,7 +213,7 @@ const Modal = defineComponent({
                 return (<Teleport to="body">
                     <Transition name='m-modalBox-fade'>
                         {/* 渲染背景蒙层 */}
-                        <div class="m-modal-bg" style={bg_style}>{children()}</div>
+                        <div class={['m-modal-bg', props.modalClassName]} style={bg_style}>{children()}</div>
                     </Transition>
                 </Teleport>)
             }
