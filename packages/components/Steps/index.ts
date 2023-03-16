@@ -6,8 +6,8 @@
  * @Description: 
  */
 import { withInstall, SFCWithInstall } from '../utils/with-intall'
-import Steps from './src/steps'
+import Steps from './src/Steps'
 export const MSteps: SFCWithInstall<typeof Steps> = withInstall(Steps)
 export default MSteps;
 
-export * from './src/steps'
+export * from './src/Steps'
