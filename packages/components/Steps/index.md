@@ -11,19 +11,23 @@ sidebarDepth: 2
     
 ### 不带序号-无交互
 
-<demo src="./test/default.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、defaultColor指定当前节点颜色是否为默认。"></demo>
+<demo src="./test/default.vue" langue="vue"  title="配置" desc="可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、defaultColor指定当前节点颜色是否为默认。"></demo>
 
 ### 带序号-可带交互也可不带
 
-<demo src="./test/number.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、readonly指定用户点击操作是否有交互。"></demo>
+<demo src="./test/number.vue" langue="vue"  title="配置" desc="可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、readonly指定用户点击操作是否有交互。"></demo>
 
 ### 带icon图标-可带交互也可不带
 
-<demo src="./test/icon.vue" langue="vue"  title="配置" desc=" 可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、readonly指定用户点击操作是否有交互。"></demo>
+<demo src="./test/icon.vue" langue="vue"  title="配置" desc="可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、readonly指定用户点击操作是否有交互。"></demo>
 
 ### 带状态的
 
-<demo src="./test/status.vue" langue="vue"  title="带状态演示" desc=" 不带序号用户不可点击，无hover效果。默认状态提供三种颜色，推荐默认蓝色，完成绿色，未完成红色，支持颜色自定义。"></demo>
+<demo src="./test/status.vue" langue="vue"  title="带状态演示" desc="不带序号用户不可点击，无hover效果。默认状态提供三种颜色，推荐默认蓝色，完成绿色，未完成红色，支持颜色自定义。"></demo>
+
+### 带插槽的
+
+<demo src="./test/slot.vue" langue="vue"  title="带插槽演示" desc="可选择title和content两个插槽。"></demo>
 
 ## API
 
@@ -57,3 +61,11 @@ sidebarDepth: 2
 | 类型       | 参数   | 说明 |
 | :--------- | :----- | :---------------- |
 | change | (current: any, context?: { e?: MouseEvent }) | 当前事件发生变化时触发 返回当前对象 |
+
+### Slot
+
+| 名称    | 说明             |
+| :------ | :--------------- |
+| title | 标题文字填充的内容 |
+| content | 辅助文字填充的内容 |
+
