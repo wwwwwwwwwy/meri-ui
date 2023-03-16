@@ -58,6 +58,7 @@ componentIndex: 2
 | topY            | Number  | 0                           | true             | 距离顶部距离                                            |
 | zIndex          | Number  | 大于0                       | 组件计算的zIndex | 层级                                                    |
 | footer          | Boolean | true/false                  | true             | type 类型为 deafult 时，需要隐藏footer 部分的情况下使用 |
+| modalClassName| String | ''                  | ''             | 背景蒙层自定义的className |
 | contentClassName| String | ''                  | ''             | 内容区域自定义类名 |
 ### 事件
 

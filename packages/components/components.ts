@@ -23,7 +23,7 @@ export * from './tree'
 export * from './treeSelect'
 export * from './inputNumber'
 
-export * from './Steps'
+export * from './steps'
 export * from './tips'
 export * from './popoverConfirm'
 export * from './breadcrumb'
