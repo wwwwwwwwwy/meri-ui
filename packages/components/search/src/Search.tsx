@@ -192,7 +192,7 @@ const Search = defineComponent({
       openPopup.value = false
     }, { ignore: [popupRef] })
 
-    const { windowStyle } = usePopupStyle(containerRef, { topOffset: 10, align: props.placement })
+    const { windowStyle } = usePopupStyle(containerRef, { topOffset: 10, align: props.placement,isShow: openPopup })
     const { width: popupWidth } = useElementSize(containerRef)
 
     onMounted(() => {

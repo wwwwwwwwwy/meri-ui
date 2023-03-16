@@ -92,7 +92,7 @@ const DatePicker = defineComponent({
             {ignore: [refPopup], capture: false}
         )
 
-        const {windowStyle} = usePopupStyle(target, {topOffset: 8, align: props.placement, level: 'Left'});
+        const {windowStyle} = usePopupStyle(target, {topOffset: 8, align: props.placement, level: 'Left',isShow: selfOpen});
         /*下拉框 - end*/
 
         /*计算属性 - start*/

@@ -389,7 +389,7 @@ const Cascader: any = defineComponent({
         }
 
 
-        const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left'});
+        const {windowStyle} = usePopupStyle(target, {topOffset: 10, align: props.placement, level: 'Left', isShow: selfOpen});
 
         // popver组件内容插槽
         const popverSlot = {

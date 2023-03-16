@@ -100,6 +100,11 @@ export const selectProps = {
 		type: String as PropType<Flow | undefined>,
 		default: undefined
 	},
+	// 下拉框弹出方向仅控制左右对齐
+	level: {
+		type: String as PropType<'Left' | 'Right'>,
+		default: undefined
+	},
 	// 是否开启虚拟滚动
 	virtual: {
 		type: Boolean as PropType<boolean>,
