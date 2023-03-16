@@ -1,23 +1,37 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-16 17:27:45
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, Transition, onMounted, nextTick, toRefs, Teleport, CSSProperties } from 'vue';
+import { defineComponent, h, ref, Transition, onUnmounted, nextTick, toRefs, Teleport, CSSProperties, watch } from 'vue';
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriComponentClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
 import { useZIndex } from "../../utils/z-index"
 import { useMutationObserver } from '@vueuse/core'
-
+import { lockScroll } from '../../overlay/src/fixed-overlay/lock-scroll';
 
 const Modal = defineComponent({
     name: "Modal",
     props: ModalProps,
     emits: ['close', 'update:visible', 'cancel', 'submit'],
     setup(props, { slots, emit }) {
-
+        let lockScrollCb: () => void;
+        const removeBodyAdditions = () => {
+            lockScrollCb?.();
+        };
+        watch(
+            () => props.visible,
+            (val) => {
+              if (val) {
+                props.lockScroll && (lockScrollCb = lockScroll() as any);
+              } else {
+                removeBodyAdditions();
+              }
+            }
+          );
+        onUnmounted(removeBodyAdditions);
         const { visible, type, autoClose } = toRefs(props);
 
         const bg_style: CSSProperties = {

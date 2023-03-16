@@ -1,8 +1,8 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-01-13 16:51:52
- * @LastEditors:
+ * @LastEditTime: 2023-03-16 17:29:04
+ * @LastEditors: chenpeng 1983029606@qq.com
  * @Description:
  */
 import { PropType } from 'vue'
@@ -88,6 +88,10 @@ const ModalProps = {
 		type: String as PropType<string>,
 		default: ''
 	},
+	lockScroll: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	}
 } as const
 
 export default ModalProps
