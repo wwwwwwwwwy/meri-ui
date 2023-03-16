@@ -8,7 +8,7 @@
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
 
-import { stepsProps } from './StepsProps'
+import { stepsProps } from './stepsProps'
 import * as components from "meri-icon";
 import "meri-icon/lib/style.css"
 const Steps = defineComponent({
