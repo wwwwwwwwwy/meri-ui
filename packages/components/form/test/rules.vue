@@ -115,7 +115,7 @@ export default defineComponent({
 				{ required: true, message: '请输入用户名', trigger: 'blur' },
 				{ min: 3, max: 5, message: '长度3 ~ 5', trigger: ['blur', 'change'] }
 			],
-			age: { required: true, message: '请输入年龄', trigger: ['blur', 'change'] },
+			age: { type:'number', required: true, message: '请输入年龄', trigger: ['blur', 'change'] },
 			sex: { required: true, message: '请选择性别', trigger: 'change' },
 			phone: [
 				{ required: true, message: '请输入手机号', trigger: 'blur' },

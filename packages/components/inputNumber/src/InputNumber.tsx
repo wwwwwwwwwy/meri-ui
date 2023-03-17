@@ -191,12 +191,11 @@ const InputNumber = defineComponent({
             // 解决计算精度问题
             console.log(currentValue.value);
             console.log(typeof currentValue.value);
-            
             // currentValue.value = parseFloat(currentValue.value.toFixed(12));
             handelValue();
         }
         // 处理值
-        const handelValue = () => {
+        const handelValue = (isCheckedFormItemContext = true) => {
 
             // if (typeof currentValue.value === 'number') {
                 currentValue.value > props.max ? currentValue.value = fomatFloat(props.max,props.precision) : null;
@@ -206,15 +205,14 @@ const InputNumber = defineComponent({
             //     currentValue.value = currentValue.value.toFixed(props.precision);
             // }
             const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
+            console.log(value);
 			emit('update:modelValue', value)
-            
+            if (isCheckedFormItemContext) {
+                formItemContext && formItemContext?.validate('change').catch(() => {});
+            }
+            emit('change', props.modelValue)
         }
-        watch(() => props.modelValue, (old,aa)=>{
-            console.log(old);
-            console.log(aa);
-            formItemContext && formItemContext?.validate('change').catch(() => {}); emit('change', props.modelValue)
-         })
-        handelValue();
+        handelValue(false);
 
         return () => {
              // 带数字输入框的后插槽内容
