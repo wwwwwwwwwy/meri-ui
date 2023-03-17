@@ -2,11 +2,11 @@
 /*
  * @Author: yanyongkai
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: Devin
- * @LastEditTime: 2023-03-06 12:41:02
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-17 11:24:59
  * @Description: 数字输入框 InputNumber
  */
-import { h, computed, defineComponent, ref, inject } from 'vue';
+import { h, computed, defineComponent, ref, inject, watch } from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
 import {MButton } from '../../button'
@@ -110,7 +110,7 @@ const InputNumber = defineComponent({
                 currentValue.value = currentValue.value.toFixed(props.precision);
                 handelValue();
             }
-            formItemContext && formItemContext?.validate('change').catch(()=>{})
+            formItemContext && formItemContext?.validate('blur').catch(()=>{})
             emit('blur', event);
         }
         // 获取焦点
@@ -204,13 +204,16 @@ const InputNumber = defineComponent({
             // }
             // if(props.precision>0) {
             //     currentValue.value = currentValue.value.toFixed(props.precision);
-            // } 
-            const value = currentValue.value === '' ? null : Number(currentValue.value)
+            // }
+            const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? null : Number(currentValue.value)
 			emit('update:modelValue', value)
-
-			formItemContext && formItemContext?.validate('change').catch(() => {})
-			emit('change', value)
+            
         }
+        watch(() => props.modelValue, (old,aa)=>{
+            console.log(old);
+            console.log(aa);
+            formItemContext && formItemContext?.validate('change').catch(() => {}); emit('change', props.modelValue)
+         })
         handelValue();
 
         return () => {

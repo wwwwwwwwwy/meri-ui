@@ -5,7 +5,10 @@
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
 			<m-form-item label="年龄" prop="age">
-				<m-input-number v-model="params.age" style="width: 200px"></m-input-number>
+				<m-input-number v-model="params.age" textAlign="left" placeholder="输入数字" controls="rightButton" :step="6">
+					<template #suffix> 元 </template>
+				</m-input-number>
+				<!-- <m-input-number v-model="params.age" style="width: 200px"></m-input-number> -->
 			</m-form-item>
 			<m-form-item label="性别" prop="sex">
 				<m-radio v-model="params.sex" label="radio" margin="30">保密</m-radio>
@@ -70,7 +73,7 @@ export default defineComponent({
 			username: '',
 			phone: '',
 			email: '',
-			age: 18,
+			age: null,
 			sex: '',
 			hobby: '',
 			address: '',
@@ -112,7 +115,7 @@ export default defineComponent({
 				{ required: true, message: '请输入用户名', trigger: 'blur' },
 				{ min: 3, max: 5, message: '长度3 ~ 5', trigger: ['blur', 'change'] }
 			],
-			age: { type: 'number', required: true, message: '请输入年龄', trigger: 'blur' },
+			age: { required: true, message: '请输入年龄', trigger: ['blur', 'change'] },
 			sex: { required: true, message: '请选择性别', trigger: 'change' },
 			phone: [
 				{ required: true, message: '请输入手机号', trigger: 'blur' },
@@ -414,12 +417,14 @@ export default defineComponent({
 			})
 		}
 		const checkForm = () => {
-			item.value.validate().then((res: any)=>{
-				console.log(res);
-				
-			}).catch((error:any)=>{
-				console.log(error.fields);
-			})
+			item.value
+				.validate()
+				.then((res: any) => {
+					console.log(res)
+				})
+				.catch((error: any) => {
+					console.log(error.fields)
+				})
 		}
 		const clearForm = () => {
 			item.value.clearValidate()
@@ -437,7 +442,7 @@ export default defineComponent({
 				Mform.value.clearValidate('')
 			},
 			onChange(data: any) {
-				console.log(data);
+				console.log(data)
 				console.log(params.value.treeSelect)
 			},
 			checkForm,
