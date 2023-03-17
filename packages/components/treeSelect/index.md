@@ -88,6 +88,7 @@ sidebarDepth: 2
 
 ## API
 
+### **注：该组件由Select和Tree组件组合而成，除该页面展示参数外，slot等其余参数参考[Select](/meri-plus/packages/components/select/#api)和[Tree](/meri-plus/packages/components/tree/#api)组件文档**
 ### 属性
 
 | 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
@@ -112,4 +113,4 @@ sidebarDepth: 2
 | :------ | :--------- | :----------- |
 | checkAll | true/false | 全选或者取消全选 |
 
-#### slot等其余参数参考select和tree组件
+
