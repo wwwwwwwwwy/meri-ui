@@ -1,21 +1,37 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-16 17:27:45
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, Transition, onMounted, nextTick, toRefs, Teleport, CSSProperties } from 'vue';
+import { defineComponent, h, ref, Transition, onUnmounted, nextTick, toRefs, Teleport, CSSProperties, watch } from 'vue';
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriComponentClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
 import { useZIndex } from "../../utils/z-index"
+import { useMutationObserver } from '@vueuse/core'
+import { lockScroll } from '../../overlay/src/fixed-overlay/lock-scroll';
 
 const Modal = defineComponent({
     name: "Modal",
     props: ModalProps,
     emits: ['close', 'update:visible', 'cancel', 'submit'],
     setup(props, { slots, emit }) {
-
+        let lockScrollCb: () => void;
+        const removeBodyAdditions = () => {
+            lockScrollCb?.();
+        };
+        watch(
+            () => props.visible,
+            (val) => {
+              if (val) {
+                props.lockScroll && (lockScrollCb = lockScroll() as any);
+              } else {
+                removeBodyAdditions();
+              }
+            }
+          );
+        onUnmounted(removeBodyAdditions);
         const { visible, type, autoClose } = toRefs(props);
 
         const bg_style: CSSProperties = {
@@ -46,8 +62,44 @@ const Modal = defineComponent({
             close_modal();
         }
 
+        // 内容对象用来计算的是否有滚动条
+        const contentRef = ref();
+        // 是否有滚动条
+        const isScroll = ref(false);
+        const initScroll = () => {
+            const el = contentRef.value;
+            let bool = false;
+            if (el) {
+                const { scrollHeight, clientHeight } = el;
+                bool = scrollHeight > clientHeight;
+            } else {
+                // console.error("el is null")
+            }
+            isScroll.value = bool;
+        }
+
+        useMutationObserver(contentRef, (mutations) => {
+            // 初始胡滚动条
+            initScroll()
+        }, {
+            childList: true, // 子节点的变动（新增、删除或者更改）
+            attributes: true, // 属性的变动
+            characterData: true, // 节点内容或节点文本的变动
+            subtree: true // 是否将观察器应用于该节点的所有后代节点
+        })
+
+        nextTick(() => {
+            initScroll();
+        })
 
         return () => {
+
+            const mainHandleClassList = [];
+            if (isScroll.value) {
+                mainHandleClassList.push("m-main-handle-shadow");
+            } else {
+                mainHandleClassList.push("m-main-handle-line");
+            }
 
             // 全局弹窗
             const full = () => {
@@ -113,7 +165,9 @@ const Modal = defineComponent({
                     top: props.topY ? `${props.topY}px` : void 0,
                 }
 
-                console.log(props.footer)
+                if (props.footer) {
+                    initScroll();
+                }
 
                 // 渲染头部信息
                 const genarate_header = () => {
@@ -137,7 +191,7 @@ const Modal = defineComponent({
                 const genarate_footer = () => {
 
                     if (slots.footer) {
-                        return <div class={['m-main-handle', true ? 'm-main-handle-shadow' : null]} style='height:64px'>
+                        return <div class={['m-main-handle', mainHandleClassList]} style='height:64px'>
                             {slots.footer?.()}
                         </div>
                     }
@@ -159,12 +213,12 @@ const Modal = defineComponent({
                     {/* 头部信息 */}
                     {genarate_header()}
                     {/* 内容信息 */}
-                    <div class={['m-modal-main-content',props.contentClassName]} ref='content' >
+                    <div class={['m-modal-main-content', props.contentClassName]} style={{ 'height': props.height ? `${props.height}px` : void 0 }} ref={contentRef}>
                         {slots.content?.()}
                     </div>
                     {/* 渲染底部操作区域 */}
                     {genarate_footer()}
-                </aside>
+                </aside >
             }
 
             // 背景蒙层
@@ -173,7 +227,7 @@ const Modal = defineComponent({
                 return (<Teleport to="body">
                     <Transition name='m-modalBox-fade'>
                         {/* 渲染背景蒙层 */}
-                        <div class="m-modal-bg" style={bg_style}>{children()}</div>
+                        <div class={['m-modal-bg', props.modalClassName]} style={bg_style}>{children()}</div>
                     </Transition>
                 </Teleport>)
             }
@@ -195,6 +249,7 @@ const Modal = defineComponent({
                 </div>
             )
         }
+
     }
 })
 export default Modal;

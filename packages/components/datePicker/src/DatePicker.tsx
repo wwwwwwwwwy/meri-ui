@@ -56,6 +56,10 @@ const DatePicker = defineComponent({
             }
         })
 
+        watch(() => props.modelValue, (newValue: any) => {
+            inputValue.value = newValue;
+        })
+
         // 事件 - 选择框获取焦点
         const focus = () => {
             selfOpen.value = true
@@ -88,7 +92,7 @@ const DatePicker = defineComponent({
             {ignore: [refPopup], capture: false}
         )
 
-        const {windowStyle} = usePopupStyle(target, {topOffset: 8, align: props.placement, level: 'Left'});
+        const {windowStyle} = usePopupStyle(target, {topOffset: 8, align: props.placement, level: 'Left',isShow: selfOpen});
         /*下拉框 - end*/
 
         /*计算属性 - start*/

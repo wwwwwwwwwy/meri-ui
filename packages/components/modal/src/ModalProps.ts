@@ -1,8 +1,8 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-01-13 16:51:52
- * @LastEditors:
+ * @LastEditTime: 2023-03-16 17:29:04
+ * @LastEditors: chenpeng 1983029606@qq.com
  * @Description:
  */
 import { PropType } from 'vue'
@@ -43,6 +43,11 @@ const ModalProps = {
 		type: Number as PropType<number>,
 		default: 640
 	},
+	// 弹框高度
+	height: {
+		type: Number as PropType<number>,
+		default: 0
+	},
 	// 二次弹窗的内容
 	content: {
 		type: String as PropType<String>,
@@ -69,14 +74,23 @@ const ModalProps = {
 		default: 0
 	},
 	// 是否展示底部
-	footer:{
+	footer: {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
-	// 内容区域自定义className
-	contentClassName:{
+	// 背景蒙层自定义的className
+	modalClassName: {
 		type: String as PropType<string>,
 		default: ''
+	},
+	// 内容区域自定义className
+	contentClassName: {
+		type: String as PropType<string>,
+		default: ''
+	},
+	lockScroll: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 

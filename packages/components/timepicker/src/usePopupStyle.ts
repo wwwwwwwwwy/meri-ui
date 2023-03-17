@@ -2,8 +2,8 @@
  * @FilePath: usePopupStyle.ts
  * @Author: zhangjiaqi
  * @Date: 2022-08-04 16:50:11
- * @LastEditors: 
- * @LastEditTime: 2022-08-12 18:34:14
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2023-02-21 15:10:49
  * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion: 
  */
@@ -26,7 +26,6 @@ export type OptionsType = {
 }
 
 export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) => {
-
 	const { align = undefined, level = undefined, topOffset = 0, leftOffset = 0, padding = 0 } = options
 
 	const rect = reactive(useElementBounding(target, { reset: false, immediate: true }))

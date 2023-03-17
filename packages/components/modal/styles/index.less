@@ -1,229 +1,230 @@
 @import '../../../theme/tools.less';
 
-
 .m-modal-bg {
-    position: fixed;
-    background-color: hsla(208, 7%, 42%, .5);
-    height: 100%;
-    left: 0;
-    top: 0;
-    width: 100%;
+	position: fixed;
+	background-color: hsla(208, 7%, 42%, 0.5);
+	height: 100%;
+	left: 0;
+	top: 0;
+	width: 100%;
 
-    //全局弹窗
-    .m-modal-full {
-        background: #FFFFFF;
-        box-shadow: 0px 20px 30px rgba(31, 35, 41, 0.15);
-        position: fixed;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        right: 0;
-        display: flex;
-        flex-flow: column nowrap;
+	//全局弹窗
+	.m-modal-full {
+		background: #ffffff;
+		box-shadow: 0px 20px 30px rgba(31, 35, 41, 0.15);
+		position: fixed;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		display: flex;
+		flex-flow: column nowrap;
 
-        // 全局弹窗头部
-        header {
-            height: 56px;
-            border-bottom: 1px solid #EDF1F5;
+		// 全局弹窗头部
+		header {
+			height: 56px;
+			border-bottom: 1px solid #edf1f5;
 
-            // 头部文字描述
-            .m-modal-full-title {
-                font-weight: 700;
-                font-size: 16px;
-                line-height: 24px;
-                color: #1B2129;
-                padding: 16px 32px;
-            }
+			// 头部文字描述
+			.m-modal-full-title {
+				font-weight: 700;
+				font-size: 16px;
+				line-height: 24px;
+				color: #1b2129;
+				padding: 16px 32px;
+			}
 
-            // 头部关闭按钮
-            .m-modal-full-svg {
-                position: absolute;
-                top: 16px;
-                right: 35px;
-                cursor: pointer;
-            }
-        }
+			// 头部关闭按钮
+			.m-modal-full-svg {
+				position: absolute;
+				top: 16px;
+				right: 35px;
+				cursor: pointer;
+			}
+		}
 
-        .m-modal-full-content {
-            padding: 20px;
-            flex: 1;
-            overflow: auto;
-        }
+		.m-modal-full-content {
+			padding: 20px;
+			flex: 1;
+			overflow: auto;
+		}
 
-        .m-full-handle {
-            font-size: 0;
-            display: flex;
-            height: 72px;
-            padding: 20px 32px 20px 0;
-            align-items: center;
-            justify-content: right;
-            width: 100%;
+		.m-full-handle {
+			font-size: 0;
+			display: flex;
+			height: 72px;
+			padding: 20px 32px 20px 0;
+			align-items: center;
+			justify-content: right;
+			width: 100%;
 
-            button:first-child {
-                margin-right: 10px;
-            }
-        }
+			button:first-child {
+				margin-right: 10px;
+			}
+		}
 
-        .m-full-handle-shadow {
-            box-shadow: 0px -2px 8px rgba(31, 35, 41, 0.1);
-        }
-    }
+		.m-full-handle-shadow {
+			box-shadow: 0px -2px 8px rgba(31, 35, 41, 0.1);
+		}
+	}
 
-    // 提示框
-    .m-modal-main-type {
-        position: fixed;
-        border-radius: 4px;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 120px;
-        width: 420px;
-        background-color: var(--gray-0);
-        box-shadow: 0 20px 30px rgb(31 35 41 / 15%);
-        padding-top: 16px;
+	// 提示框
+	.m-modal-main-type {
+		position: fixed;
+		border-radius: 4px;
+		left: 50%;
+		transform: translateX(-50%);
+		top: 120px;
+		width: 420px;
+		background-color: var(--gray-0);
+		box-shadow: 0 20px 30px rgb(31 35 41 / 15%);
+		padding-top: 16px;
 
-        .m-modal-info-svg {
-            left: 32px;
-            position: absolute;
-            top: 24px;
-        }
+		.m-modal-info-svg {
+			left: 32px;
+			position: absolute;
+			top: 24px;
+		}
 
-        .m-modal-title {
-            font-size: 16px;
-            color: var(--gray-900);
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            padding-right: 28px;
-            position: relative;
-            // width: 100%;
-            padding-left: 72px;
-            padding-top: 8px;
+		.m-modal-title {
+			font-size: 16px;
+			color: var(--gray-900);
+			font-weight: 700;
+			display: flex;
+			justify-content: space-between;
+			padding-right: 28px;
+			position: relative;
+			// width: 100%;
+			padding-left: 72px;
+			padding-top: 8px;
 
-            .m-modal-text {
-                font-weight: 700;
-                color: var(--gray-900);
-                font-size: 16px;
-                font-weight: 600;
-                max-width: calc(100% - 80px);
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-        }
+			.m-modal-text {
+				font-weight: 700;
+				color: var(--gray-900);
+				font-size: 16px;
+				font-weight: 600;
+				max-width: calc(100% - 80px);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+		}
 
-        .m-modal-content {
-            min-height: auto;
-            width: calc(100% - 32px);
-            padding-left: 72px;
-        }
+		.m-modal-content {
+			min-height: auto;
+			width: calc(100% - 32px);
+			padding-left: 72px;
+		}
 
-        .m-modal-content-main-text {
-            font-size: 14px;
-            color: var(--gray-600);
-            margin-top: 8px;
-            line-height: 22px;
-        }
+		.m-modal-content-main-text {
+			font-size: 14px;
+			color: var(--gray-600);
+			margin-top: 8px;
+			line-height: 22px;
+		}
 
-        .m-modal-footer {
-            display: flex;
-            flex-flow: row nowrap;
-            justify-content: flex-end;
-            padding: 12px 32px 20px;
-            // width: 100%;
-            max-height: 64px;
+		.m-modal-footer {
+			display: flex;
+			flex-flow: row nowrap;
+			justify-content: flex-end;
+			padding: 12px 32px 20px;
+			// width: 100%;
+			max-height: 64px;
 
-            &>button {
-                margin-left: 12px;
-                width: 80px;
-            }
-        }
-    }
+			& > button {
+				margin-left: 12px;
+				width: 80px;
+			}
+		}
+	}
 
-    // 内容弹窗
-    .m-modal-main {
-        background: var(--gray-0);
-        box-shadow: 0px 20px 30px rgba(31, 35, 41, 0.15);
-        border-radius: 8px;
-        min-width: 420px;
-        position: fixed;
-        top: 60px;
-        left: 50%;
-        transform: translateX(-50%);
+	// 内容弹窗
+	.m-modal-main {
+		background: var(--gray-0);
+		box-shadow: 0px 20px 30px rgba(31, 35, 41, 0.15);
+		border-radius: 8px;
+		min-width: 420px;
+		position: fixed;
+		top: 60px;
+		left: 50%;
+		transform: translateX(-50%);
 
-        header {
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--gray-200);
-            padding-right: 24px;
+		header {
+			height: 56px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			border-bottom: 1px solid var(--gray-200);
+			padding-right: 24px;
 
-            .m-modal-main-title {
-                font-weight: 700;
-                font-size: 16px;
-                line-height: 24px;
-                color: #1B2129;
-                padding: 16px 24px;
-            }
+			.m-modal-main-title {
+				font-weight: 700;
+				font-size: 16px;
+				line-height: 24px;
+				color: #1b2129;
+				padding: 16px 24px;
+			}
 
-            .m-modal-main-svg {
-                // position: absolute;
-                // top: 12px;
-                // right: 35px;
-                cursor: pointer;
-                height: 24px;
-            }
-        }
+			.m-modal-main-svg {
+				// position: absolute;
+				// top: 12px;
+				// right: 35px;
+				cursor: pointer;
+				height: 24px;
+			}
+		}
 
-        .m-modal-main-content {
-            padding: 20px 24px;
-            overflow: auto;
-            max-height: calc(100vh - 250px);
-            ;
-        }
+		.m-modal-main-content {
+			padding: 20px 24px;
+			overflow: auto;
+			max-height: calc(100vh - 250px);
+		}
 
-        .m-main-handle {
-            display: flex;
-            height: 80px;
-            padding-right: 24px;
-            align-items: center;
-            justify-content: right;
-            width: 100%;
+		.m-main-handle {
+			display: flex;
+			height: 80px;
+			padding-right: 24px;
+			align-items: center;
+			justify-content: right;
+			width: 100%;
 
-            button:last-child {
-                margin-left: 10px;
-            }
-        }
+			button:last-child {
+				margin-left: 10px;
+			}
+		}
 
-        .m-main-handle-shadow {
-            box-shadow: 0px -2px 8px rgba(31, 35, 41, 0.1);
-        }
-    }
+		.m-main-handle-shadow {
+			box-shadow: 0px 3px 12px rgba(27, 33, 41, 0.12), 0px 0.5px 3px rgba(27, 33, 41, 0.08);
+		}
+		.m-main-handle-line {
+			border-top: 1px solid var(--gray-300);
+		}
+	}
 
-    // 内容头部信息
-    .m-modal-header {
-        display: flex;
-        flex-flow:row nowarp;
-        align-items: center;
-        height: 56px;
-        padding:0 32px;
-        border-bottom: 1px solid var(--gray-200);
+	// 内容头部信息
+	.m-modal-header {
+		display: flex;
+		flex-flow: row nowarp;
+		align-items: center;
+		height: 56px;
+		padding: 0 32px;
+		border-bottom: 1px solid var(--gray-200);
 
-        // 头部文字描述
-        &-title {
-            font-style: normal;
-            font-weight: 700;
-            font-size: 16px;
-            line-height: 24px;
-            color: var(--gray-900);
-            flex:1;
-        }
+		// 头部文字描述
+		&-title {
+			font-style: normal;
+			font-weight: 700;
+			font-size: 16px;
+			line-height: 24px;
+			color: var(--gray-900);
+			flex: 1;
+		}
 
-        // 头部关闭按钮
-        &-close {
-            cursor: pointer;
-        }
-    }
+		// 头部关闭按钮
+		&-close {
+			cursor: pointer;
+		}
+	}
 }
 
 // 所有按钮的标签
@@ -372,76 +373,72 @@
 //         }
 //     }
 
-
 // }
 
 .m-modal-fade {
-    &-enter-active {
-        animation: bounceInUi 0.3s ease-out;
-    }
+	&-enter-active {
+		animation: bounceInUi 0.3s ease-out;
+	}
 
-    &-leave-active {
-        animation: bounceOutUi 0.3s ease-in;
-    }
+	&-leave-active {
+		animation: bounceOutUi 0.3s ease-in;
+	}
 
-    @keyframes bounceInUi {
-        from {
-            opacity: 0;
-            transform: translate3d(0, 24px, 0)
-        }
+	@keyframes bounceInUi {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 24px, 0);
+		}
 
-        to {
-            opacity: 1;
-            transform: translate3d(0, 0, 0)
-        }
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
 
-    }
+	@keyframes bounceOutUi {
+		from {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
 
-    @keyframes bounceOutUi {
-        from {
-            opacity: 1;
-            transform: translate3d(0, 0, 0)
-        }
-
-        to {
-            opacity: 0;
-            transform: translate3d(0, 24px, 0)
-        }
-    }
-
+		to {
+			opacity: 0;
+			transform: translate3d(0, 24px, 0);
+		}
+	}
 }
 
 .m-modalBox-fade {
-    &-enter-active {
-        animation: bounceInBox 0.3s ease-out;
-    }
+	&-enter-active {
+		animation: bounceInBox 0.3s ease-out;
+	}
 
-    &-leave-active {
-        animation: bounceOutBox 0.3s ease-in;
-    }
+	&-leave-active {
+		animation: bounceOutBox 0.3s ease-in;
+	}
 
-    @keyframes bounceInBox {
-        from {
-            opacity: 0;
-            // transform :translate3d(0, 24px, 0)
-        }
+	@keyframes bounceInBox {
+		from {
+			opacity: 0;
+			// transform :translate3d(0, 24px, 0)
+		}
 
-        to {
-            opacity: 1;
-            // transform :translate3d(0, 0, 0)
-        }
+		to {
+			opacity: 1;
+			// transform :translate3d(0, 0, 0)
+		}
+	}
 
-    }
+	@keyframes bounceOutBox {
+		from {
+			opacity: 1;
+			// transform :translate3d(0, 0, 0)
+		}
 
-    @keyframes bounceOutBox {
-        from {
-            opacity: 1;
-            // transform :translate3d(0, 0, 0)
-        }
-
-        to {
-            opacity: 0;
-            // transform :translate3d(0, 24px, 0)
-        }
-    }
+		to {
+			opacity: 0;
+			// transform :translate3d(0, 24px, 0)
+		}
+	}
 }

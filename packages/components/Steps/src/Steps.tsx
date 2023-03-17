@@ -2,8 +2,8 @@
 /*
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-09-03 15:31:31
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-16 15:53:40
  * @Description: 
  */
 import { defineComponent, h, ref, PropType, computed, onMounted } from 'vue'
@@ -83,11 +83,15 @@ const Steps = defineComponent({
                                                     : null}</div>)
                                 }
                             </div>
-                            <div class={wrapperClassName} style={{ marginLeft: layout == 'vertical' ? category == 'default' ? '16px' : size == 'medium' ? '32px' : '24px' : 0, marginTop: layout == 'horizontal' ? size == 'medium'?(category == 'default' ? '16px' : '28px'):(category == 'default' ? '14px' : '20px') : 0 }}>
-                                {_item.size >= 30 ? <m-tips content={_item.title} showArrow={false} placement={"top-start"} theme="darkTransparent">
-                                    <div class='m-steps-item-title' >{_item.title}</div>
-                                </m-tips> : <div class='m-steps-item-title'>{_item.title}</div>}
-                                <div class='m-steps-item-prompt'>{_item.tips}</div>
+                            <div class={wrapperClassName} style={{ marginLeft: layout == 'vertical' ? category == 'default' ? '16px' : size == 'medium' ? '32px' : '24px' : 0, marginTop: layout == 'horizontal' ? size == 'medium' ? (category == 'default' ? '16px' : '28px') : (category == 'default' ? '14px' : '20px') : 0 }}>
+                                {_item.size >= 30 ?
+                                    <m-tips content={_item.title} showArrow={false} placement={"top-start"} theme="darkTransparent">
+                                        <div class='m-steps-item-title'>{slots.title ? slots.title?.() : _item.title}</div>
+                                    </m-tips> :
+                                    <div class='m-steps-item-title'> {slots.title ? slots.title?.() : _item.title}</div>}
+                                <div class='m-steps-item-prompt'>
+                                    {slots.content ? slots.content?.() : _item.tips}
+                                </div>
                             </div>
                         </div>
                     })}
