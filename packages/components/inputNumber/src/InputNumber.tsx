@@ -3,7 +3,7 @@
  * @Author: yanyongkai
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-17 11:24:59
+ * @LastEditTime: 2023-03-17 11:38:10
  * @Description: 数字输入框 InputNumber
  */
 import { h, computed, defineComponent, ref, inject, watch } from 'vue';
@@ -205,7 +205,7 @@ const InputNumber = defineComponent({
             // if(props.precision>0) {
             //     currentValue.value = currentValue.value.toFixed(props.precision);
             // }
-            const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? null : Number(currentValue.value)
+            const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
 			emit('update:modelValue', value)
             
         }
