@@ -90,7 +90,7 @@ const ModalProps = {
 	},
 	lockScroll: {
 		type: Boolean as PropType<boolean>,
-		default: true
+		default: false
 	}
 } as const
 
