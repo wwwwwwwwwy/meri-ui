@@ -282,7 +282,7 @@ const Transfer = defineComponent({
                     <mInput
                         width="200"
                         prefix-icon="IconMeriActionSearch"
-                        placeholder={props.placeholder}
+                        placeholder={props.placeholderSearch}
                         clearable={true}
                         v-model={data.searchValue}
                         onInput={changeSearch}
@@ -311,10 +311,15 @@ const Transfer = defineComponent({
 
             // 右侧头部区域
             const transferRightHead = <section class={['m-transfer-right-header']}>
-                <article class={'m-transfer-right-header-text'}>
-                    已选
-                    <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
-                </article>
+                <div>
+                    {
+                        slots.selectedCount ? slots.selectedCount() : <article class={'m-transfer-right-header-text'}>
+                            已选
+                            <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
+                        </article>
+                    }
+                </div>
+
                 <m-button
                     type="link"
                     size="medium"

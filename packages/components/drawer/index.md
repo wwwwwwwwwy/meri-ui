@@ -62,6 +62,7 @@ componentIndex: 2
 | shadowClick | boolean | --         | false  | 点击蒙层是否关闭弹窗，若设置没有蒙层时，点击区域外的内容也会导致弹窗关闭 |
 | footFixed   | boolean | --         | true   | 底部是否固定（与#handle冲突）                                                          |
 | height  | string  | --         | 100%   | 弹窗高度（是否需要留出顶部栏）         |
+| drawerClass  | string  | --         | ""   | 侧弹窗的class         |
 
 ### Events
 

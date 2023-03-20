@@ -25,7 +25,7 @@ export * from './inputNumber'
 
 export * from './steps'
 export * from './tips'
-export * from './popoverConfirm'
+export * from './popConfirm'
 export * from './breadcrumb'
 export * from './notification'
 export * from './loading'

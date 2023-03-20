@@ -156,7 +156,7 @@ const Cascader: any = defineComponent({
                 } else {
                     //2. 叶子节点，带着父级路径回显到input框中
                     if (!props.multiple) {
-                        props.showAllLevels ? (inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ')) : (inputValue.value = item.name);
+                        props.showAllLevels ? (inputValue.value = fullpath.map((o: any) => o.name).reverse().join(props.rangeSeparator)) : (inputValue.value = item.name);
                         // 关闭下拉框
                         selfOpen.value = false;
                         // 单选 - 触发选中事件
@@ -412,7 +412,7 @@ const Cascader: any = defineComponent({
                     onMouseleave={handleInputMouseleave}
                 >
                     {!multipleSelected.value.length && (
-                        <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
+                       slots.caption?.() || <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
                     <input
                         ref="trigger"
                         type="text"
@@ -578,7 +578,7 @@ const Cascader: any = defineComponent({
                     <Transition name="m-select-zoom">
                         {selfOpen.value ? (
                             <div
-                                class="m-select-window"
+                                class={["m-select-window", props.popoverClass]}
                                 style={{...windowStyle}}
                                 v-show={selfOpen.value}
                                 placement={windowStyle.placement}

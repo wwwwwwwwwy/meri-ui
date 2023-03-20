@@ -31,7 +31,7 @@ const DrawerProps = {
         type: Boolean as PropType<boolean>,
         default: false
     },
-    //底部是否固定 
+    //底部是否固定
     footFixed: {
         type: Boolean as PropType<boolean>,
         default: true
@@ -42,6 +42,9 @@ const DrawerProps = {
         default: false
     },
     height: {
+        type: String as PropType<string>
+    },
+    drawerClass: {
         type: String as PropType<string>
     }
 } as const;
@@ -122,7 +125,7 @@ const Drawer = defineComponent({
                 <Teleport to="body">
                     <Transition name="m-drawer">
                         {(props.show || props.modelValue) ?
-                            <div class="m-drawer">
+                            <div class={["m-drawer", props.drawerClass]} >
                                 {/* 遮罩层 */}
                                 {props.shadow ? <div className="m-drawer-mask" onClick={clickShadow} style={{ height: props.height ? props.height : '100%' }}></div> : ""}
                                 <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto', height: props.height ? props.height : '100%' }}>
