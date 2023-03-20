@@ -412,7 +412,7 @@ const Cascader: any = defineComponent({
                     onMouseleave={handleInputMouseleave}
                 >
                     {!multipleSelected.value.length && (
-                        <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
+                       slots.caption?.() || <span class='m-cascader__result_caption'>{props.caption ? `${props.caption}：` : ''}</span>)}
                     <input
                         ref="trigger"
                         type="text"

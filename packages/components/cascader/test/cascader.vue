@@ -7,9 +7,13 @@
 				:options="options"
 				:show-item-icon="false"
 				:width="240"
-        rangeSeparator="."
+				rangeSeparator=""
 				popover-class="popoverClass"
-			></m-cascader>
+			>
+				<template #caption>
+					<IconMeriActionCalendar></IconMeriActionCalendar>&nbsp;&nbsp;
+				</template>
+			</m-cascader>
 		</section>
 		<section>
 			<div>前置标签</div>
@@ -24,7 +28,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-
+import { IconMeriActionCalendar, IconMeriComponentCancel } from 'meri-icon'
 const selectValue = ref('')
 
 const list = ref([
@@ -95,7 +99,7 @@ function initDate() {
 		const month: any = { id: `${i + 1}`, name: `${i + 1}月`, children: [] }
 		const children = []
 		for (let j = 0; j < 31; j++) {
-			const day = {id: `${i + 1}-${j + 1}`, name: `${j + 1}日` }
+			const day = { id: `${i + 1}-${j + 1}`, name: `${j + 1}日` }
 			if (j < 29) {
 				children.push(day)
 			}
@@ -136,8 +140,8 @@ initDate()
 .popoverClass .m-cascader__list-box .m-cascader__list_item {
 	height: 24px;
 	text-align: center;
-  svg{
-    display: none;
-  }
+	svg {
+		display: none;
+	}
 }
 </style>
