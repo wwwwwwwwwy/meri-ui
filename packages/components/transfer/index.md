@@ -21,7 +21,7 @@ sidebarDepth: 2
 <demo src="./test/placeholderSearch.vue" langue="vue"  title="" desc="placeholderSearch属性设置搜索占位符"></demo>
 ## 右侧选中数量插槽
 
-<demo src="./test/slotSelectedCount.vue" langue="vue"  title="" desc="placeholderSearch属性设置搜索占位符"></demo>
+<demo src="./test/slotSelectedCount.vue" langue="vue"  title="" desc="selectedCount右侧选中数量插槽"></demo>
 ## API
 
 ### 属性
