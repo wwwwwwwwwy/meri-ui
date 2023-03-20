@@ -16,7 +16,12 @@ sidebarDepth: 2
 ## 仅末级可选
 
 <demo src="./test/lastStage.vue" langue="vue"  title="树仅末级可选" desc="左侧树仅可以选择末级数据 , 右侧只显示选中的末级数据"></demo>
+## 自定义搜索占位符
 
+<demo src="./test/placeholderSearch.vue" langue="vue"  title="" desc="placeholderSearch属性设置搜索占位符"></demo>
+## 右侧选中数量插槽
+
+<demo src="./test/slotSelectedCount.vue" langue="vue"  title="" desc="placeholderSearch属性设置搜索占位符"></demo>
 ## API
 
 ### 属性
@@ -27,6 +32,14 @@ sidebarDepth: 2
 | notNull  | Boolean | true/ false                                   | false   | 是否返回半选状态的数据
 | linkage  | Boolean | true/ false                             | true   | 是否严格的遵循父子互相关联的做法
 | lastStage  | Boolean | true/ false                                  | false   | 是否仅末级可选
+| placeholderSearch | String |                                   | '请输入'   | 搜索框占位符
+
+### slots
+
+| 名称    | 默认       | 说明         |
+| :------ | :--------- | :----------- |
+| selectedCount |已选+数量|右侧选中数量插槽
+
 
 ### 事件
 

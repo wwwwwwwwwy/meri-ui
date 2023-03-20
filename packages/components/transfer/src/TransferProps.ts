@@ -32,10 +32,10 @@ const transfer = {
         type: Array as PropType<Array<selectIds>>,
         default: () => []
     },
-    // 占位符
-    placeholder: {
+    // 搜索框占位符
+    placeholderSearch: {
         type: String as PropType<string>,
-        default: '请选择'
+        default: '请输入'
     },
     // 是否返回半选状态父对象数据
     returnParentNode: {
@@ -56,7 +56,7 @@ const transfer = {
     lastStage: {
         type: Boolean as PropType<boolean>,
         default: false
-    }
+    },
 } as const
 
 export default transfer;
