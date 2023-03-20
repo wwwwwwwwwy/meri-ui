@@ -99,9 +99,13 @@ const CascaderProps = {
         type: String as PropType<Flow | undefined>,
         default: undefined
     },
-    popoverClass:{
+    popoverClass: {
         type: String as PropType<string>,
         default: ''
+    },
+    rangeSeparator: {
+        type: String as PropType<string>,
+        default: ' / '
     }
 }
 
