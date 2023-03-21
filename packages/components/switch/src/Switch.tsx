@@ -7,6 +7,7 @@ import { isPromise } from '@vue/shared'
 import { SwitchState, SwitchSize } from "./SwitchProps";
 import MIcon from "../../icon";
 import { FormItemContextKey } from '../../utils/injectionKey';
+import { IconMeriComponentButtonGrey } from "meri-icon";
 const SwitchProps = {
     // 是否是禁用状态
     disabled: Boolean,
@@ -95,7 +96,7 @@ const Switch = defineComponent({
                 >
                     <div class="m-switch__content">
                         <div class="m-switch__content_circle">
-
+                            {props.loading ? <IconMeriComponentButtonGrey size={18}></IconMeriComponentButtonGrey> : null}
                         </div>
                     </div>
                 </div>
