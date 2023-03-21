@@ -36,7 +36,7 @@ export default defineComponent({
 	name: 'FormItem',
 	props: formItemProps,
 	emits: ['validateHandle'],
-	setup(props, { slots, expose ,emit}) {
+	setup(props, { slots, expose, emit }) {
 		const Form = inject(FormContextKey)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
@@ -105,22 +105,24 @@ export default defineComponent({
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
 			const modelName = propString.value
-			if (modelName) {
-				const validator = new AsyncValidator({
-					[modelName]: rules
-				})
-				return validator
-					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
-					.then(() => {
-						onValidationSuccessHandle()
+			nextTick(() => {
+				if (modelName) {
+					const validator = new AsyncValidator({
+						[modelName]: rules
 					})
-					.catch(error => {
-						const { errors } = error
-						const errorMsg = errors ? errors[0].message : ''
-						onValidationFailedHandle(errorMsg)
-						return Promise.reject(error)
-					})
-			}
+					return validator
+						.validate({ [modelName]: fieldValue.value }, { firstFields: true })
+						.then(() => {
+							onValidationSuccessHandle()
+						})
+						.catch(error => {
+							const { errors } = error
+							const errorMsg = errors ? errors[0].message : ''
+							onValidationFailedHandle(errorMsg)
+							return Promise.reject(error)
+						})
+				}
+			})
 		}
 		/**
 		 * @description: 过滤校验方式
