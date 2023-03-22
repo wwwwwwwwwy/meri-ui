@@ -180,6 +180,7 @@ sidebarDepth: 2
 | tooltip       | `({checkeds:Row[]}) => Vnode` |             | null   | 选中后头部弹窗的插槽                       |
 | col.dataIndex | `(Row) => Vnode`              |             | null   | 表格数据中 col.dataIndex 对应列的渲染插槽  |
 | row           | `({ Row, Index })=>Vnode`     |             | null   | 当 Row.slot 为 true 时会通过该插槽进行渲染 |
+| nodata        | `()=>Vnode`                   |             | null   | 通过 nodata 插槽自定义暂无数据时的配图     |
 
 ### Event
 
