@@ -38,7 +38,7 @@ export default defineComponent({
   },
   methods: {
     handleChange(value) {
-      console.log("时间变更", value);
+      console.log("时间变更2222", `value:${value}`, `this.selectValue1:${this.selectValue1}`);
     }
   }
 });

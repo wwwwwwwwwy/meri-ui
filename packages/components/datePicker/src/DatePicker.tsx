@@ -76,7 +76,6 @@ const DatePicker = defineComponent({
             }
             refTrigger.value.focus()
             selfOpen.value = !selfOpen.value
-            console.log("执行展开事件：", selfOpen.value);
             dateKey.value += 1;
             // 触发下拉框出现/隐藏事件
             emit('visibleChange', selfOpen.value, event);
@@ -118,14 +117,13 @@ const DatePicker = defineComponent({
 
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
-            console.log("最终的选中事件：", value);
             inputValue.value = value;
             // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
             setTimeout(() => {
                 selfOpen.value = false;
             }, 50)
-            emit('change', value, event);
             emit('update:modelValue', value);
+            emit('change', value, event);
             FormItemContext && FormItemContext?.validate('change').catch(() => {
             })
         }
@@ -134,8 +132,8 @@ const DatePicker = defineComponent({
             event.stopPropagation();
             inputValue.value = '';
             emit('clear', event);
-            emit('change', '', event);
             emit('update:modelValue', '');
+            emit('change', '', event);
             FormItemContext && FormItemContext?.validate('change').catch(() => {
             })
         }
@@ -165,7 +163,6 @@ const DatePicker = defineComponent({
                 case typeList.DATETIME:
                 case typeList.DATETIMERANGE:
                     scopeFormat = `YYYY.MM.DD ${timeFormat[props.timeFormat]}`
-                    console.log("范围：", scopeFormat)
                     break;
             }
 
