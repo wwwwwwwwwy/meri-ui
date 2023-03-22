@@ -11,9 +11,7 @@
 				<!-- <m-input-number v-model="params.age" style="width: 200px"></m-input-number> -->
 			</m-form-item>
 			<m-form-item label="性别" prop="sex">
-				<m-radio v-model="params.sex" label="radio" margin="30">保密</m-radio>
-				<m-radio v-model="params.sex" label="radio" margin="30">男</m-radio>
-				<m-radio v-model="params.sex" label="radio" margin="30">女</m-radio>
+				<m-select v-model="params.sex" :options="list" :size="200"> </m-select>
 			</m-form-item>
 			<m-form-item label="电话" prop="phone">
 				<m-input v-model="params.phone"></m-input>

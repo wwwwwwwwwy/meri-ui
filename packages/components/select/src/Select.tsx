@@ -11,7 +11,8 @@ import {
 	nextTick,
 	withModifiers,
 	provide,
-	reactive
+	reactive,
+	inject
 } from 'vue'
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
 import { escapeRegExp, isEqual, isNil } from 'lodash'
