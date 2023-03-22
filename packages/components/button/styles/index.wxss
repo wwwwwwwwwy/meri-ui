@@ -1,0 +1,293 @@
+.m-button {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border-radius: 0;
+  background-color: transparent;
+  line-height: inherit;
+  width: max-content;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--big-radius);
+  color: var(--gray-900);
+}
+.m-button .m-button-span {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.m-button.bg-blue {
+  background: var(--blue-500);
+}
+[class^=m-]:hover.m-button.bg-blue {
+  background: var(--blue-400);
+  cursor: pointer;
+}
+[class^=m-].disabled.m-button.bg-blue {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.bg-blue * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.bg-blue {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.bg-blue * {
+  pointer-events: none;
+}
+[class^=m-].loading.m-button.bg-blue {
+  background: var(--blue-500);
+  pointer-events: none;
+}
+.m-button.bg-red {
+  background: var(--red-500);
+}
+[class^=m-]:hover.m-button.bg-red {
+  background: var(--red-400);
+  cursor: pointer;
+}
+[class^=m-].disabled.m-button.bg-red {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.bg-red * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.bg-red {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.bg-red * {
+  pointer-events: none;
+}
+[class^=m-].loading.m-button.bg-red {
+  background: var(--red-500);
+  pointer-events: none;
+}
+.m-button.bg-white {
+  background-color: var(--gray-0);
+}
+[class^=m-].disabled.m-button.bg-white {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.bg-white * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.bg-white {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.bg-white * {
+  pointer-events: none;
+}
+.m-button.font-white {
+  color: var(--gray-0);
+}
+[class^=m-].disabled.m-button.font-white {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.font-white * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.font-white {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.font-white * {
+  pointer-events: none;
+}
+.m-button.font-gray {
+  color: var(--gray-900);
+}
+[class^=m-]:hover.m-button.font-gray {
+  color: var(--blue-500);
+  cursor: pointer;
+}
+[class^=m-].disabled.m-button.font-gray {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.font-gray * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.font-gray {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.font-gray * {
+  pointer-events: none;
+}
+.m-button.font-blue {
+  color: var(--blue-500);
+}
+[class^=m-]:hover.m-button.font-blue {
+  color: var(--blue-500);
+  cursor: pointer;
+}
+[class^=m-].disabled.m-button.font-blue {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.font-blue * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.font-blue {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.font-blue * {
+  pointer-events: none;
+}
+.m-button.border-gray {
+  border-color: var(--gray-400);
+  border-width: 1px;
+  border-style: solid;
+}
+[class^=m-]:hover.m-button.border-gray {
+  border-color: var(--blue-500);
+  cursor: pointer;
+}
+[class^=m-].disabled.m-button.border-gray {
+  border-color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.border-gray * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.border-gray {
+  border-color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.border-gray * {
+  pointer-events: none;
+}
+.m-button .opacity-0 {
+  opacity: 0;
+}
+.m-button .display-none {
+  display: none;
+}
+.m-button.loading {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.m-button.loading .loading-icon {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  left: 50%;
+  transform: translate(-50%);
+}
+.m-button.loading .animation {
+  display: inline-flex;
+  align-items: center;
+}
+.m-button.loading .animation .svg {
+  animation: rotate 0.7s infinite;
+}
+@keyframes rotate {
+  25% {
+    transform: rotate(90deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  75% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.m-button .m-button-icon {
+  display: inline;
+  font-family: icon;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-button.large {
+  height: 40px;
+  line-height: initial;
+  font-size: 16px;
+}
+.m-button.large.padding {
+  padding: 0 16px;
+}
+.m-button.medium {
+  height: 32px;
+  line-height: initial;
+  font-size: 14px;
+}
+.m-button.medium.padding {
+  padding: 0 16px;
+}
+.m-button.large.text.padding,
+.m-button.medium.text.padding,
+.m-button.large.link.padding,
+.m-button.medium.link.padding {
+  padding: 0 8px;
+}
+.m-button.small {
+  height: 28px;
+  line-height: initial;
+  font-size: 14px;
+}
+.m-button.small.padding {
+  padding: 0 12px;
+}
+.m-button.small.text,
+.m-button.small.link {
+  padding: 0 4px;
+}
+.m-button.large-icon {
+  height: 40px;
+  width: 40px;
+}
+.m-button.medium-icon {
+  height: 32px;
+  width: 32px;
+}
+.m-button.small-icon {
+  height: 28px;
+  width: 28px;
+}
+[class^=m-]:hover.m-button.text-icon-status {
+  background: var(--gray-200);
+  cursor: pointer;
+}
+.m-button.icon-bg {
+  background: var(--gray-100);
+}
+[class^=m-].disabled.m-button.icon-bg {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-button.icon-bg * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.icon-bg {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-button.icon-bg * {
+  pointer-events: none;
+}
+.m-button.disabled {
+  color: var(--gray-400);
+  cursor: not-allowed;
+  border-color: var(--gray-200) !important;
+}
+.m-button.disabled svg .fill_color {
+  fill: var(--gray-400) !important;
+}
