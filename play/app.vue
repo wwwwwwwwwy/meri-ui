@@ -1,21 +1,39 @@
 <template>
-	<IconMeriComponentButtonGrey :size="36"></IconMeriComponentButtonGrey>
-	<m-switch v-model="value1"></m-switch>
-	<m-switch v-model="value2" :loading="true" size="small"></m-switch>
+	<div class="file">
+		<div class="upload-style">
+			<m-fileUpload :limit="3" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
+		</div>
+	</div>
 </template>
-  
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-import { IconMeriComponentButtonGrey } from "meri-icon";
+import { defineComponent, reactive } from 'vue'
 
 export default defineComponent({
-	components: {
-		IconMeriComponentButtonGrey
-	},
 	setup() {
-		const value1 = ref('uncheck');
-		const value2 = ref('uncheck');
-		return { value1, value2 };
-	},
-});
+		const change = (file: any) => {
+			console.log(file, 'file')
+		}
+		const changList = (arrs: Array<string>) => {
+			console.log(arrs, 'urllist')
+		}
+		return { changList, change }
+	}
+})
 </script>
+<style scoped lang="less" >
+.file {
+	width: 100%;
+
+	.upload-style {
+		margin-top: 10px;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+
+		&>* {
+			margin: 0 20px;
+		}
+	}
+}
+</style>

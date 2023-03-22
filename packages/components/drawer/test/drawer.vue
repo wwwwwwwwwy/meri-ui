@@ -25,7 +25,7 @@
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
     </template>
     <template #content>
-        <div style="font-size: 20px;width: 500px;height:100vh; padding: 16px">
+        <div style="font-size: 20px;width: 500px;height:100vh;">
           标题222
         </div>
     </template>
@@ -45,7 +45,7 @@
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
     </template>
     <template #content>
-        <div style="font-size: 20px;width: 500px;height:100vh; padding: 16px">
+        <div style="font-size: 20px;width: 500px;height:100vh;">
           标题222
         </div>
     </template>
@@ -61,7 +61,7 @@
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
     </template>
     <template #content>
-        <div style="font-size: 20px;width: 500px;height:100vh; padding: 16px">
+        <div style="font-size: 20px;width: 500px;height:100vh;">
           标题444
         </div>
     </template>
