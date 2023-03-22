@@ -44,7 +44,7 @@ export default defineComponent({
 		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
 			return [bem(), validateState.value ? 'is-' + validateState.value : '']
 		})
-
+		const { itemModel } = toRefs(props)
 		const _rules: ComputedRef<FormItemRule[]> = computed(() => {
 			const selfRules: FormItemRule[] = converArray(props.rules)
 			const formRules: Arrayable<FormItemRule> | undefined = Form?.rules
@@ -105,24 +105,22 @@ export default defineComponent({
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
 			const modelName = propString.value
-			nextTick(() => {
-				if (modelName) {
-					const validator = new AsyncValidator({
-						[modelName]: rules
+			if (modelName && rules.length != 0) {
+				const validator = new AsyncValidator({
+					[modelName]: rules
+				})
+				return validator
+					.validate({ [modelName]: fieldValue.value }, { firstFields: true })
+					.then(() => {
+						onValidationSuccessHandle()
 					})
-					return validator
-						.validate({ [modelName]: fieldValue.value }, { firstFields: true })
-						.then(() => {
-							onValidationSuccessHandle()
-						})
-						.catch(error => {
-							const { errors } = error
-							const errorMsg = errors ? errors[0].message : ''
-							onValidationFailedHandle(errorMsg)
-							return Promise.reject(error)
-						})
-				}
-			})
+					.catch(error => {
+						const { errors } = error
+						const errorMsg = errors ? errors[0].message : ''
+						onValidationFailedHandle(errorMsg)
+						return Promise.reject(error)
+					})
+			}
 		}
 		/**
 		 * @description: 过滤校验方式

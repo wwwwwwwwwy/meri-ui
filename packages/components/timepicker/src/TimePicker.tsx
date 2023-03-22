@@ -1,11 +1,11 @@
 /*
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-03-15 11:17:05
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-22 19:56:47
  * @Description: 时间组件
  */
-import { defineComponent, h, inject, PropType, StyleValue } from 'vue';
+import { defineComponent, h, inject, nextTick, PropType, StyleValue } from 'vue';
 import { TimePickerProps } from './TimePickerProps';
 import TimePickerTrigger from './TimePickerTrigger';
 import { FormItemContextKey } from '../../utils/injectionKey';
@@ -21,12 +21,16 @@ const TimePicker = defineComponent({
         const change = (v: string) => {
             emit('change', v)
             emit('update:modelValue', v)
-            FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            })
         }
         const clearTime = () => {
             emit('update:modelValue', '')
             emit('clearTime','')
-            FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            })
         }
         
         const classNames = ['m-time-picker']

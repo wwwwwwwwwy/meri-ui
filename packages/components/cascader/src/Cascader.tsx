@@ -161,7 +161,9 @@ const Cascader: any = defineComponent({
                         selfOpen.value = false;
                         // 单选 - 触发选中事件
                         emit('change', item, event);
-                        FormItemContext && FormItemContext?.validate('change').catch(()=>{})
+                        nextTick(()=>{
+                            FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                        })
                     }
                     selectId.value = item.id;
                 }
@@ -206,7 +208,9 @@ const Cascader: any = defineComponent({
                 }
                 // 触发多选选中事件
                 emit('change', multipleSelected, event);
-                FormItemContext && FormItemContext?.validate('change').catch(()=>{})
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             })
         }
 
@@ -225,7 +229,9 @@ const Cascader: any = defineComponent({
             }
             // 触发tag删除事件
             emit('removeTag', item, multipleSelected, event);
-            FormItemContext && FormItemContext?.validate('change').catch(()=>{})
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            })
         }
 
         // 事件 - 清空选中项
@@ -246,7 +252,9 @@ const Cascader: any = defineComponent({
             selectParentIds.value = [];
             // 触发清空事件
             emit('clear', event);
-            FormItemContext && FormItemContext?.validate('change').catch(()=>{})
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            })
         }
 
         // 事件 - input框鼠标移入事件

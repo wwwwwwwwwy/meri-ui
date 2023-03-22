@@ -5,7 +5,7 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, inject, } from 'vue';
+import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, inject, nextTick, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriActionAdd, IconMeriComponentCancel } from 'meri-icon'
@@ -193,7 +193,9 @@ const ImageUpload = defineComponent({
 
                 emit("upload", files, fileList);
                 emit("update:files", files);
-                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
         }
 

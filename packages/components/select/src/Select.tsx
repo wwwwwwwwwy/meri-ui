@@ -41,7 +41,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
-		const formItemContext = inject(FormItemContextKey);
+		const FormItemContext = inject(FormItemContextKey);
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
@@ -193,7 +193,9 @@ const Select = defineComponent({
 
 		const updateModelValue = () => {
 			emit('update:modelValue', getSelectIds.value)
-			formItemContext && formItemContext?.validate('change').catch(() => { })
+			nextTick(()=>{
+				FormItemContext && FormItemContext?.validate('change').catch(() => { })
+			})
 		}
 
 		watch(

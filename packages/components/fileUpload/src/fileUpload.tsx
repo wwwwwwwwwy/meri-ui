@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, } from 'vue';
+import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
@@ -197,7 +197,9 @@ const FileUpload = defineComponent({
 
                 emit("upload", files, fileList);
                 emit("update:files", files);
-                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
         }
 
