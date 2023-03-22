@@ -1,7 +1,7 @@
 import { ValidateFieldsError, Values } from 'async-validator'
 import { isFunction } from 'lodash'
 import { computed, ComputedRef, defineComponent, h, onMounted, provide, reactive, toRefs } from 'vue'
-import { Arrayable, FormItemContext } from '../../form-item/src/form-item-types'
+import { Arrayable, FormItemContext } from '../../formItem/src/form-item-types'
 import { FormContextKey } from '../../utils/injectionKey'
 import { converArray } from '../../utils/tools'
 import { FormContext, formProps } from './form-types'
