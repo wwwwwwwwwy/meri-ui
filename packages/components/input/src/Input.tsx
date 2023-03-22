@@ -13,7 +13,6 @@ const Input = defineComponent({
     emits: ["input", "focus", "blur", "change", "keyup", "pressEnter", "update:modelValue", "clear"],
 
     setup(props, { slots, attrs, emit }) {
-        console.log('props',props)
         const formItemContext = inject(FormItemContextKey);
         const input = templateRef<HTMLElement>('input');
         const textarea = templateRef<HTMLElement>('textarea');
@@ -217,7 +216,7 @@ const Input = defineComponent({
             const CurrenIcon = components[type];
             if (props.type === "password") {
                 showPsdIcon = props.modelValue?.length && props.showPassword ? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={16} hoverColor={`var(--blue-500)`}></CurrenIcon> </div> : null;
-                input = <input ref="input" value={props.modelValue}    {...inputAttrs} type={show.value ? 'password' : 'text'} placeholder={props.placeholder} />;
+                input = <input ref="input" value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
             } else if (props.type === "vericode") {
                 input = <input ref="input" value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
