@@ -23,6 +23,7 @@ const Table = defineComponent({
             colunmMinWidth,
             checkbox,
             setting,
+            disableSelectAll
         } = toRefs(props);
 
         const checkboxWidth = 48;
@@ -193,7 +194,9 @@ const Table = defineComponent({
         // 表头复选框改变
         const headerCheckChange = (checkState?: CheckboxState) => {
 
-
+            console.log("组件内部的值", disableSelectAll.value);
+            // 禁用复选的时候不做处理
+            if (disableSelectAll.value) return;
             // 计算新的状态
             const state = checkState || getChangeCheckState(headerCheckState.value);
             // 改变所有子集的状态
@@ -367,7 +370,7 @@ const Table = defineComponent({
 
             return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
                 <div onClick={() => headerCheckChange()}>
-                    <CheckBox onClick={() => headerCheckChange()} modelValue={headerCheckState.value}></CheckBox>
+                    <CheckBox disabled={disableSelectAll.value} onClick={() => headerCheckChange()} modelValue={headerCheckState.value}></CheckBox>
                 </div>
             </th>) : null
         }
@@ -567,7 +570,7 @@ const Table = defineComponent({
         const renderBodyRowCellArrow = (row: Row) => {
 
             // 如果增在加载中则显示加载状态
-            if(row.loading){
+            if (row.loading) {
                 return loading(row.loading);
             }
 
