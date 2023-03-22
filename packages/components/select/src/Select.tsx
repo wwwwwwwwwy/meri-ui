@@ -26,7 +26,7 @@ import { ButtonType } from '../../button/src/ButtonProps'
 import Option from './Option'
 import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 import 'meri-icon/lib/style.css'
 
 const Select = defineComponent({
@@ -40,6 +40,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
+		const formItemContext = inject(FormItemContextKey);
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
@@ -259,6 +260,7 @@ const Select = defineComponent({
 				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value, cacheSelectItems.value)
+				formItemContext && formItemContext?.validate('change').catch(() => { })
 				return
 			}
 			if (!getSelectIdsArray.value.includes(el.id)) {
@@ -272,6 +274,7 @@ const Select = defineComponent({
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
 				emit('change', getSelectIds.value, cacheSelectItems.value)
+				formItemContext && formItemContext?.validate('change').catch(() => { })
 			}
 		}
 
