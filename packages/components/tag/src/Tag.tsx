@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
- * @LastEditors: Devin
- * @LastEditTime: 2022-08-01 11:36:25
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-22 17:30:08
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps } from './props'
@@ -36,7 +36,7 @@ export default defineComponent({
 				'--m-tag-bg-color': dot
 					? 'initial'
 					: bgColor.value || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
-				'--m-tag-border-radius': type ? '12px' : 'var(--small-radius)'
+				'--m-tag-border-radius': type ? '12px' : 'var(--big-radius)'
 			}
 		})
 		// 状态标签对应的tag样式

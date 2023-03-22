@@ -1,6 +1,6 @@
 import { Values } from 'async-validator'
 import { ExtractPropTypes, InjectionKey, PropType } from 'vue'
-import { Arrayable, FormItemContext, FormItemRule } from '../../form-item/src/form-item-types'
+import { Arrayable, FormItemContext, FormItemRule } from '../../formItem/src/form-item-types'
 
 export const formProps = {
 	model: Object,

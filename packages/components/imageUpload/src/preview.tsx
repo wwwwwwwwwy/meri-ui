@@ -98,14 +98,14 @@ const Preview = defineComponent({
         // 图片的宽高样式用于被放大缩小
         const scaleStyle = computed<CSSProperties>(() => {
             return {
-                transform:`translate(-50%, -50%) scale(${scale.value || 1})`
+                transform: `translate(-50%, -50%) scale(${scale.value || 1})`
             }
         })
 
         // 拖动定位
         useDraggable(img, {
             initialValue: { x: 40, y: 40 },
-            preventDefault:true,
+            preventDefault: true,
             onMove(x, e) {
                 // left.value += e.movementX * (1 / scale.value);
                 // top.value += e.movementY * (1 / scale.value);

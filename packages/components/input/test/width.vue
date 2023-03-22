@@ -2,11 +2,7 @@
   <p>输入框自定义宽度</p>
   <m-input v-model="value" :width="300"> </m-input>
   <p>多行输入框自定义宽度</p>
-  <m-input  :rows="5" :width="300"
-            :type="'textarea'"
-            placeholder="请输入"
-            v-model="value"
-  >
+  <m-input :rows="5" :width="300" :type="'textarea'" placeholder="请输入" v-model="value">
   </m-input>
 </template>
 

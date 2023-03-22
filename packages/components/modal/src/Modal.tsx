@@ -94,7 +94,7 @@ const Modal = defineComponent({
 
         return () => {
 
-            const mainHandleClassList = [];
+            const mainHandleClassList:string[] = [];
             if (isScroll.value) {
                 mainHandleClassList.push("m-main-handle-shadow");
             } else {
