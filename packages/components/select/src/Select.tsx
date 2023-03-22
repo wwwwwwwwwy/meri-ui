@@ -193,6 +193,7 @@ const Select = defineComponent({
 
 		const updateModelValue = () => {
 			emit('update:modelValue', getSelectIds.value)
+			formItemContext && formItemContext?.validate('change').catch(() => { })
 		}
 
 		watch(
@@ -261,7 +262,7 @@ const Select = defineComponent({
 				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value, cacheSelectItems.value)
-				formItemContext && formItemContext?.validate('change').catch(() => { })
+				
 				return
 			}
 			if (!getSelectIdsArray.value.includes(el.id)) {
@@ -275,7 +276,6 @@ const Select = defineComponent({
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
 				emit('change', getSelectIds.value, cacheSelectItems.value)
-				formItemContext && formItemContext?.validate('change').catch(() => { })
 			}
 		}
 
