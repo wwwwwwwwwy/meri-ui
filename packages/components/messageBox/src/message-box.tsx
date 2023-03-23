@@ -30,12 +30,32 @@ export default defineComponent({
 		// 点击确定按钮
 		const confirmButtonClick = () => {
 			state.type = 'confirm'
-			setVisible(false)
+			if (props.beforeClose) {
+				props.beforeClose?.(
+					() => {
+						setVisible(false)
+					},
+					state.type,
+					{ state, setVisible }
+				)
+			} else {
+				setVisible(false)
+			}
 		}
 		// 点击取消按钮
 		const cancelButtonClick = (type: Action) => {
 			state.type = type
-			setVisible(false)
+			if (props.beforeClose) {
+				props.beforeClose?.(
+					() => {
+						setVisible(false)
+					},
+					state.type,
+					{ state, setVisible }
+				)
+			} else {
+				setVisible(false)
+			}
 		}
 		const isVNodeComputed = computed(() => {
 			return isVNode(props.message)
