@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-09-11 16:06:10
  * @Description: 头像组件
  */
-import { defineComponent, h, ref, PropType, StyleValue, inject } from 'vue';
+import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
 import { IconMeriActionDone, IconMeriActionMinus } from 'meri-icon'
@@ -42,7 +42,9 @@ const Checkbox = defineComponent({
                 emit('click', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('change', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
-                FormItemContext && FormItemContext?.validate('change').catch(()=>{})
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             };
 
             // 获取最上级的Class

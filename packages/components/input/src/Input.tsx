@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, inject, ref } from 'vue';
+import { defineComponent, h, inject, nextTick, ref } from 'vue';
 import inputProps from "./InputProps"
 import { IconMeriComponentCancel, IconMeriActionLock } from 'meri-icon'
 import * as components from "meri-icon";
@@ -13,7 +13,7 @@ const Input = defineComponent({
     emits: ["input", "focus", "blur", "change", "keyup", "pressEnter", "update:modelValue", "clear"],
 
     setup(props, { slots, attrs, emit }) {
-        const formItemContext = inject(FormItemContextKey);
+        const FormItemContext = inject(FormItemContextKey);
         const input = templateRef<HTMLElement>('input');
         const textarea = templateRef<HTMLElement>('textarea');
         const showPsd = templateRef<HTMLElement>('showPsd');
@@ -36,8 +36,10 @@ const Input = defineComponent({
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
-            formItemContext && formItemContext?.validate('change').catch(() => { })
             emit("input", (e.target as unknown as any).value)
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            })
         })
         // 获取焦点事件
         useEventListener(input || textarea, 'focus', (e) => {
@@ -50,8 +52,10 @@ const Input = defineComponent({
                 show.value = false;
             }
             classNamesInner.value.delete("focus");
-            formItemContext && formItemContext?.validate('blur').catch(() => { })
             emit("blur", e)
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('blur').catch(() => { })
+            })
         })
         // keyup
         useEventListener(input || textarea, 'keyup', (e) => {
@@ -77,7 +81,9 @@ const Input = defineComponent({
         let clear = () => {
             emit("update:modelValue", "");
             emit('clear', '');
-            formItemContext && formItemContext?.validate('change').catch(() => { })
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+            })
         }
         let mousemove = () => {
             classNamesInner.value.add('hover')

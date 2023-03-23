@@ -124,7 +124,8 @@ const DatePicker = defineComponent({
             }, 50)
             emit('update:modelValue', value);
             emit('change', value, event);
-            FormItemContext && FormItemContext?.validate('change').catch(() => {
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
             })
         }
         // 事件 - 清空
@@ -138,7 +139,8 @@ const DatePicker = defineComponent({
             emit('clear', event);
             emit('update:modelValue', '');
             emit('change', '', event);
-            FormItemContext && FormItemContext?.validate('change').catch(() => {
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('change').catch(() => { })
             })
         }
         // 帮助 - 获取可选择的日期范围

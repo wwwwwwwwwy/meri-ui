@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-07-21 09:36:42
  * @Description: 头像组件
  */
-import { defineComponent, h, PropType, StyleValue, inject } from 'vue'
+import { defineComponent, h, PropType, StyleValue, inject, nextTick } from 'vue'
 import { Disabled } from '../../utils/types'
 import { State } from './RadioProps'
 import { FormItemContextKey } from '../../utils/injectionKey';
@@ -64,8 +64,9 @@ const Radio = defineComponent({
         emit('input', new_value, event)
         emit('change', new_value, event)
         emit('update:modelValue', new_value)
-        FormItemContext && FormItemContext?.validate('change').catch(() => { })
-
+        nextTick(()=>{
+          FormItemContext && FormItemContext?.validate('change').catch(() => { })
+        })
       }
 
       // 获取最上级的Class

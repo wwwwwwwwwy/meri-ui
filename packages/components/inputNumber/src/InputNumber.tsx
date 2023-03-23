@@ -3,10 +3,10 @@
  * @Author: yanyongkai
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-17 11:38:10
+ * @LastEditTime: 2023-03-22 19:38:11
  * @Description: 数字输入框 InputNumber
  */
-import { h, computed, defineComponent, ref, inject, watch } from 'vue';
+import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
 import {MButton } from '../../button'
@@ -18,7 +18,7 @@ const InputNumber = defineComponent({
     props,
     emits: ["change", "blur", "focus", "update:modelValue"],
     setup(props, {slots, attrs, emit  }) {
-        const formItemContext = inject(FormItemContextKey)
+        const FormItemContext = inject(FormItemContextKey)
                 /**
          * 小数点后面保留第 n 位
          *
@@ -110,8 +110,10 @@ const InputNumber = defineComponent({
                 currentValue.value = currentValue.value.toFixed(props.precision);
                 handelValue();
             }
-            formItemContext && formItemContext?.validate('blur').catch(()=>{})
             emit('blur', event);
+            nextTick(()=>{
+                FormItemContext && FormItemContext?.validate('blur').catch(() => { })
+            })
         }
         // 获取焦点
         const onFocus = (event: Event) => {
@@ -205,10 +207,11 @@ const InputNumber = defineComponent({
             //     currentValue.value = currentValue.value.toFixed(props.precision);
             // }
             const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
-            console.log(value);
 			emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
-                formItemContext && formItemContext?.validate('change').catch(() => {});
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
             emit('change', props.modelValue)
         }

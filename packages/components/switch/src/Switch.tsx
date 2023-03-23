@@ -1,7 +1,7 @@
 /*
  * @Description: 开关组件
  */
-import { defineComponent, h, inject, PropType } from 'vue';
+import { defineComponent, h, inject, nextTick, PropType } from 'vue';
 // @ts-ignore
 import { isPromise } from '@vue/shared'
 import { SwitchState, SwitchSize } from "./SwitchProps";
@@ -44,7 +44,9 @@ const Switch = defineComponent({
                 const { uncheck, checked } = SwitchState;
                 emit('update:modelValue', props.modelValue === uncheck ? checked : uncheck);
                 emit('change', props.modelValue, event);
-                FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
             // 事件 - 切换
             const handleChange = (event: Event): void => {
