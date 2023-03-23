@@ -140,7 +140,9 @@ const Table = defineComponent({
                 // 当前操作的行
                 items,
                 // 已经选中的行
-                selecteds: Array.from(dataSourceMap.value.values()).filter(item => item.checked === CheckboxState.checked)
+                selecteds: Array.from(dataSourceMap.value.values()).filter(item => item.checked === CheckboxState.checked),
+                // 子集
+                dataParent:Array.from(dataSourceMap.value.values()).filter((item) => !item.parent)
             }
 
             emit("checkedChange", res)
