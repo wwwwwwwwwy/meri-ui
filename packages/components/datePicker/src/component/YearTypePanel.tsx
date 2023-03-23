@@ -100,6 +100,11 @@ const YearTypePanel = defineComponent({
             }
         }, {deep: true})
 
+        // 监听绑定值的变化
+        watch(() => attrs.modelValue, (newValue: any, oldValue: any) => {
+            selectedResult.value = newValue;
+        })
+
         // 帮助 - 当前选中项
         let helpGetIsCurrent = (value: string) => {
             // 1. 单选

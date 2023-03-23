@@ -231,11 +231,11 @@ const DaterangePanel = defineComponent({
                     ]}
                 >
                     {isShowTimePicker.value ? (<div class='m-date-range-panel__content'>
-                            (<TimePickerPanel
-                            range
-                            format={props.timeFormat}
-                            v-model={timeValue.value}
-                        />)
+                            <TimePickerPanel
+                                range
+                                format={props.timeFormat}
+                                v-model={timeValue.value}
+                            />
                         </div>) :
                         (<div class='m-date-range-panel__content'>
                             {
