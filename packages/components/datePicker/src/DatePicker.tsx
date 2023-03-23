@@ -131,6 +131,10 @@ const DatePicker = defineComponent({
         const handleClear = (event: Event) => {
             event.stopPropagation();
             inputValue.value = '';
+            // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
+            setTimeout(() => {
+                selfOpen.value = false;
+            }, 50)
             emit('clear', event);
             emit('update:modelValue', '');
             emit('change', '', event);
@@ -162,7 +166,7 @@ const DatePicker = defineComponent({
                     break;
                 case typeList.DATETIME:
                 case typeList.DATETIMERANGE:
-                    scopeFormat = `YYYY.MM.DD ${timeFormat[props.timeFormat]}`
+                    scopeFormat = `YYYY.MM.DD ${timeFormat[props.timePicker.format]}`
                     break;
             }
 
@@ -215,7 +219,7 @@ const DatePicker = defineComponent({
                         h(dateType.value, {
                             type: props.type,
                             modelValue: props.modelValue || '',
-                            timeFormat: props.timeFormat,
+                            timePicker:props.timePicker,
                             scopeStart,
                             scopeEnd,
                             onChange: handleChange,

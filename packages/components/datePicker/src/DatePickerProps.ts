@@ -58,10 +58,10 @@ const DatePickerProps = {
         type: Boolean,
         default: true
     },
-    // 时间选择格式
-    timeFormat: {
-        type: String,
-        default: 'hms'
+    // 时间组件
+    timePicker: {
+        type: Object,
+        default: () => ({format: 'hms'})
     },
     // 错误信息
     errorInfo: {
@@ -80,5 +80,5 @@ const DatePickerProps = {
     }
 }
 
-export {DatePickerProps, typeList,timeFormat};
+export {DatePickerProps, typeList, timeFormat};
 
