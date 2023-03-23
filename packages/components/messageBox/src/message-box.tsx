@@ -31,13 +31,9 @@ export default defineComponent({
 		const confirmButtonClick = () => {
 			state.type = 'confirm'
 			if (props.beforeClose) {
-				props.beforeClose?.(
-					() => {
-						setVisible(false)
-					},
-					state.type,
-					{ state, setVisible }
-				)
+				props.beforeClose?.(state.type, { state, setVisible }, () => {
+					setVisible(false)
+				})
 			} else {
 				setVisible(false)
 			}
@@ -46,13 +42,9 @@ export default defineComponent({
 		const cancelButtonClick = (type: Action) => {
 			state.type = type
 			if (props.beforeClose) {
-				props.beforeClose?.(
-					() => {
-						setVisible(false)
-					},
-					state.type,
-					{ state, setVisible }
-				)
+				props.beforeClose?.(state.type, { state, setVisible }, () => {
+					setVisible(false)
+				})
 			} else {
 				setVisible(false)
 			}
