@@ -4,10 +4,6 @@
       <div>基础用法</div>
       <m-date-picker
           type="datetime"
-          :timePicker="{
-            stepM:15,
-            format:'hm'
-          }"
           v-model="selectValue1"
           @change="handleChange"
       ></m-date-picker>
@@ -24,7 +20,11 @@
       <div>时间格式类型</div>
       <m-date-picker
           type="datetime"
-          timeFormat="h"
+          v-model="selectValue3"
+          :timePicker="{
+            stepM:15,
+            format:'hm'
+          }"
           @change="handleChange"
       ></m-date-picker>
     </section>
@@ -39,6 +39,7 @@ export default defineComponent({
     return {
       selectValue1: '',
       selectValue2: '2021.09.22 10:30:46',
+      selectValue3: '',
     }
   },
   methods: {
