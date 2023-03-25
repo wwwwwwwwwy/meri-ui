@@ -47,12 +47,14 @@ sidebarDepth: 2
 | options            | Item[]               | --                                                   | []                          | 下拉列表选项数组, item 类型`{id:string,name:string}` |
 | disabled           | boolean              | --                                                   | false                       | 禁用整个组件                                                          |
 | caption             | string               | --                                                   | ''                          | 前置标签                                                              |
-| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          | 
+| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          |
 | multiple           | boolean              | --                                                   | false                       | 是否多选                                                              |
 | showSelectCount    | boolean               |true/false                                            | true                     | 仅开启多选有效,是否仅仅显示选中数量                           |
 | placeholder        | string               | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                                                 |
 | maxTagCount        | number               | --                                                   | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
-| trigger            | string               | click/hover                                        | click                       | 触发方式                                                      |
+| trigger            | string               | click/hover                                        | click                       | 触发方式 |
+| popoverClass            | string               | --                                        | ''                       | 设置穿梭框的class |
+| rangeSeparator            | string               | --                                        | ' / '                       | 连接符 |
 
 ### Events
 
