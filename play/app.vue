@@ -1,7 +1,7 @@
 <template>
 	<div class="file">
 		<div class="upload-style">
-			<m-fileUpload action='https://gapmdev.persagy.com/api/upload/fms' :disabled="true"></m-fileUpload>
+			<m-image-upload action='https://gapmdev.persagy.com/api/upload/fms' :disabled="true"></m-image-upload>
 		</div>
 	</div>
 </template>

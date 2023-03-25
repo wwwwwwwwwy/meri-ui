@@ -193,7 +193,7 @@ const ImageUpload = defineComponent({
 
                 emit("upload", files, fileList);
                 emit("update:files", files);
-                nextTick(()=>{
+                nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
                 })
             }
@@ -207,6 +207,9 @@ const ImageUpload = defineComponent({
 
         // 渲染上传模块
         const renderUpload = () => {
+            // 上传图标的颜色
+            let IconMeriActionAddColor = color.gray[500];
+
             // 判断是否还可以进行上传，剩余上传的文件数量是否正确
             const result = limit.value ? ((limit.value - files.length > 0)) : false;
 
@@ -214,13 +217,14 @@ const ImageUpload = defineComponent({
 
             if (disabled.value) {
                 classList.push("m-image-upload-item-disabled")
+                IconMeriActionAddColor = color.gray[400];
             }
 
             return result ? <div class={classList}>
                 {/* 渲染上传文件组件 */}
                 {renderUploadInput()}
                 <div class="m-image-upload-item-input-icon">
-                    <IconMeriActionAdd color={color.gray[500]}></IconMeriActionAdd>
+                    <IconMeriActionAdd color={IconMeriActionAddColor}></IconMeriActionAdd>
                 </div>
                 <div class="m-image-upload-item-input-tilte">{dropTitle.value}</div>
                 <div class="m-image-upload-item-input-num">{`${files.length || 0}/${limit.value || 1}`}</div>
