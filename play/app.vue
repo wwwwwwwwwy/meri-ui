@@ -1,7 +1,13 @@
 <template>
 	<div class="file">
+		第一个只支持图片，第二个支持图片和PDF，第三个只支持.xls,.xlsx。
 		<div class="upload-style">
-			<m-image-upload action='https://gapmdev.persagy.com/api/upload/fms' :disabled="true"></m-image-upload>
+			<m-fileUpload accepts="image/*" :multiple='true'
+				action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
+			<m-fileUpload accepts="image/*,.pdf" :multiple='true'
+				action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
+			<m-fileUpload accepts=".xls,.xlsx" :multiple='true'
+				action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
 		</div>
 	</div>
 </template>
@@ -35,5 +41,4 @@ export default defineComponent({
 			margin: 0 20px;
 		}
 	}
-}
-</style>
+}</style>
