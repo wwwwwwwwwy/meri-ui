@@ -24,7 +24,8 @@ const DaterangePanel = defineComponent({
         timeFormat: {
             type: String,
             default: 'hms'
-        }
+        },
+        timePicker: Object
     },
     emits: ['change', 'cancle'],
     components: {
@@ -224,6 +225,7 @@ const DaterangePanel = defineComponent({
         }
 
         const renderUI = () => {
+            console.log(props.timePicker);
             return (
                 <div
                     class={[
@@ -235,6 +237,7 @@ const DaterangePanel = defineComponent({
                                 range
                                 format={props.timeFormat}
                                 v-model={timeValue.value}
+                                {...props.timePicker}
                             />
                         </div>) :
                         (<div class='m-date-range-panel__content'>

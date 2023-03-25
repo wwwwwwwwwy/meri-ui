@@ -8,6 +8,10 @@
           type="datetimerange"
           v-model="selectValue1"
           @change="handleChange"
+          :timePicker="{
+            stepM:15,
+            format:'hm'
+          }"
       ></m-date-picker>
     </section>
     <section>
