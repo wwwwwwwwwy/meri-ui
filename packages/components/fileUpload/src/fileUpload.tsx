@@ -197,7 +197,7 @@ const FileUpload = defineComponent({
 
                 emit("upload", files, fileList);
                 emit("update:files", files);
-                nextTick(()=>{
+                nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
                 })
             }
@@ -232,7 +232,7 @@ const FileUpload = defineComponent({
 
                 const desc = dropContent.value ? dropContent.value : `支持文件类型：${accepts.value}`;
 
-                return <div class={['m-file-upload-drag',props.disabled?"disabled":null]} style={uplaodStlye.value}>
+                return <div class={['m-file-upload-drag', props.disabled ? "disabled" : null]} style={uplaodStlye.value}>
                     <div class="m-file-upload-drag-title">
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>
