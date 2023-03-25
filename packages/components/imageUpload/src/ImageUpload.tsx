@@ -8,7 +8,7 @@
 import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, inject, nextTick, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriActionAdd, IconMeriComponentCancel } from 'meri-icon'
+import { IconMeriActionAdd, IconMeriComponentCancelFill } from 'meri-icon'
 import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
 import color from "../../utils/color";
 import { useDraggable } from '@vueuse/core';
@@ -278,7 +278,7 @@ const ImageUpload = defineComponent({
             return <div class={classList}>
                 {/* 删除按钮 */}
                 <div class="m-image-upload-item-image-delete" onClick={() => remove(item)}>
-                    <IconMeriComponentCancel size={16}></IconMeriComponentCancel>
+                    {/* <IconMeriComponentCancelFill size={16}></IconMeriComponentCancelFill> */}
                 </div>
                 {/* 上传中 */}
                 {
