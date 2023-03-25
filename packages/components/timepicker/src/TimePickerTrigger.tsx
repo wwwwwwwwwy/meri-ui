@@ -3,7 +3,7 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-03-15 11:17:17
+ * @LastEditTime: 2023-03-23 18:18:48
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue, ref, Teleport, Transition, watch, computed, onMounted } from 'vue';
@@ -106,7 +106,7 @@ const TimePickerTrigger = defineComponent({
             emit('clearTime', '')
             selfOpen.value = false;
         }
-        const { windowStyle } = usePopupStyle(target, { topOffset: 8,align: props.placement, level: 'Left' })
+        const { windowStyle } = usePopupStyle(target, { topOffset: 8,align: props.placement, level: 'Left',isShow: selfOpen })
         const classNames = ref(new Set(['m-time-picker-trigger']));
 
 

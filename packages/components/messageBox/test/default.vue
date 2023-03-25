@@ -15,7 +15,11 @@ export default defineComponent({
 				.$messageBox({
 					title: '标题',
 					customClass: 'customClass',
-					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
+					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
+					beforeClose: (action: any, data, done: () => void) => {
+						window.alert(action)
+						done()
+					}
 				})
 				.then(() => {
 					$notify.success({ title: '点击确定', content: '点击确定' })
@@ -25,23 +29,17 @@ export default defineComponent({
 				})
 		}
 		const openalert = () => {
-			_this
-				.$alert({
-					title: '标题',
-					message: `11111111111111111111`
-				})
-				.then(() => {})
-				.catch(() => {})
+			_this.$alert({
+				title: '标题',
+				message: `11111111111111111111`
+			})
 		}
 		const openscorll = () => {
-			_this
-				.$messageBox({
-					title: '',
-					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
-					lockScroll: true
-				})
-				.then(() => {})
-				.catch(() => {})
+			_this.$messageBox({
+				title: '',
+				message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
+				lockScroll: true
+			})
 		}
 		return { open, openalert, openscorll }
 	}

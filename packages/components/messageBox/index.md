@@ -55,3 +55,5 @@ componentIndex: 2
 | custom-style | CSSProperties | — | — | MessageBox 的自定义内联样式 |
 | lock-scroll | boolean | true \| false | false | 是否在 MessageBox 出现时将 body 滚动锁定 |
 | icon | `string |VNode |(() => VNode)` | — | — | 自定义Icon图标 |
+| callback | `function(action, instance)，action 的值为'confirm', 'cancel'或'close', instance 为 MessageBox 实例， 可以通过它访问实例上的属性和方法` | — | — | 若不使用 Promise，可以使用此参数指定 MessageBox 关闭后的回调 |
+| before-close | `function(action, instance, done)，action 的值为'confirm', 'cancel'或'close', instance 为 MessageBox 实例， 可以通过它访问实例上的属性和方法, done用于关闭 MessageBox 实例` | — | — | — |
