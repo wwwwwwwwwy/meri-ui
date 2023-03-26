@@ -1,8 +1,8 @@
 // @ts-nocheck
-import { defineComponent, h, ref, computed } from 'vue'
+import { defineComponent, h, ref, computed, inject } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
-import type { ItemType } from '../../select/src/token'
+import { ItemType, selectKey } from '../../select/src/token'
 // @ts-ignore
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
@@ -11,6 +11,8 @@ import Tag from './Tag'
 import Tips from '../../tips/src/Tips'
 
 import { useIsShowTips } from '../../select/src/useIsShowTips'
+import { withEventModifiers } from '../../utils/withEventModifiers'
+import { cloneDeep } from 'lodash'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
@@ -18,6 +20,7 @@ const SelectHeader = defineComponent({
 	emits: selectHeaderEmits,
 	slots: selectHeaderSlots,
 	setup(props, { slots, attrs, emit, expose }) {
+		const select = inject(selectKey)
 		// 当前组件
 		const target = templateRef<HTMLElement>('target', null)
 
@@ -283,6 +286,17 @@ const SelectHeader = defineComponent({
 				}
 			}
 
+			const onKeyupEnterHandle = () => {
+				const arr = cloneDeep(getSelectItems.value)
+				if (!arr.find(item => item.id === searchVal.value) && !select?.optionsArray.find(item => item.id === searchVal.value)) {
+					arr.push({ id: searchVal.value, name: searchVal.value })
+					updateModelValue(arr)
+					if (searchVal.value) {
+						searchVal.value = ''
+						emit('search', searchVal.value)
+					}
+				}
+			}
 			// 输入框
 			const input = (
 				<div
@@ -307,6 +321,12 @@ const SelectHeader = defineComponent({
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
 							oninput={onSearchChange}
+							{...withEventModifiers(
+								{
+									onKeyup: onKeyupEnterHandle
+								},
+								['enter']
+							)}
 						/>
 					) : (
 						<span v-show={!isShowValue.value} class="m-select-placeholder">

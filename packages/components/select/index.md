@@ -54,6 +54,15 @@ sidebarDepth: 2
 <demo src="./test/trigger.vue" langue="vue"  title="用法说明" desc="通过trigger插槽可以自定义整个触发器, 比如将触发器换成按钮">
 </demo>
 
+## 创建新的选项
+
+创建并选中未包含在初始选项中的条目
+
+通过使用 allow-create 属性，用户可以通过输入框创建新项目。 为了使 allow-create 正常工作， searchable 的值必须为 true
+
+<demo src="./test/allowCreate.vue" langue="vue"  title="用法说明" desc="创建并选中未包含在初始选项中的条目">
+</demo>
+
 ## API
 
 ### Attributes

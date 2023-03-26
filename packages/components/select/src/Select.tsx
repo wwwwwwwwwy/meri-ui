@@ -380,6 +380,7 @@ const Select = defineComponent({
 				maxTagTextLength: props.maxTagTextLength,
 				maxTagWidth: props.maxTagWidth,
 				triggerTipsProps: props.triggerTipsProps,
+				allowCreate: props.allowCreate,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,

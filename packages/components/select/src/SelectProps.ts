@@ -124,6 +124,10 @@ export const selectProps = {
 	isTree: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	allowCreate: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 
