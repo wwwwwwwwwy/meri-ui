@@ -10,7 +10,16 @@
 		</section>
 		<section>
 			<div>带Tab下拉</div>
-			<m-select v-model="selectValue" clearable>
+			<m-select
+				v-model="selectValue"
+				clearable
+				searchable
+				allow-create
+				mode="tags"
+				:maxTagCount="2"
+				:maxTagWidth="78"
+				multiple
+			>
 				<div class="tab">
 					<m-tabs :data="items" v-model="tabActive" style="margin: auto; margin-bottom: 8px"></m-tabs>
 				</div>
@@ -105,7 +114,7 @@ const list2 = ref([
 		}
 	}
 }
-.tab{
+.tab {
 	display: flex;
 	align-items: center;
 }
