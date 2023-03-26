@@ -42,7 +42,7 @@ const Checkbox = defineComponent({
                 emit('click', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('change', props.modelValue === State.checked ? State.uncheck : State.checked, event);
                 emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
-                nextTick(()=>{
+                nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
                 })
             };

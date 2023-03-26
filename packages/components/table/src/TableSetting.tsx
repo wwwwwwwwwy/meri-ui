@@ -48,9 +48,13 @@ const TableSetting = defineComponent({
          */
         onClickOutside(list, (event: any) => {
 
-            if (event.path && !event.path.includes(refIcon.value)) {
-                open.value = false
+            // 过滤掉触发按钮的点击事件
+            if (refIcon.value) {
+                if (refIcon.value.contains(event.srcElement)) return;
             }
+
+
+            if (open.value) open.value = false
         })
 
         // 

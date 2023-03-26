@@ -27,7 +27,7 @@ import { ButtonType } from '../../button/src/ButtonProps'
 import Option from './Option'
 import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
-import { FormItemContextKey } from '../../utils/injectionKey';
+import { FormItemContextKey } from '../../utils/injectionKey'
 import 'meri-icon/lib/style.css'
 
 const Select = defineComponent({
@@ -41,7 +41,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
-		const FormItemContext = inject(FormItemContextKey);
+		const FormItemContext = inject(FormItemContextKey)
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
@@ -193,8 +193,8 @@ const Select = defineComponent({
 
 		const updateModelValue = () => {
 			emit('update:modelValue', getSelectIds.value)
-			nextTick(()=>{
-				FormItemContext && FormItemContext?.validate('change').catch(() => { })
+			nextTick(() => {
+				FormItemContext && FormItemContext?.validate('change').catch(() => {})
 			})
 		}
 
@@ -264,7 +264,7 @@ const Select = defineComponent({
 				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value, cacheSelectItems.value)
-				
+
 				return
 			}
 			if (!getSelectIdsArray.value.includes(el.id)) {
@@ -480,20 +480,18 @@ const Select = defineComponent({
 			const window = (
 				<Teleport to="body">
 					<Transition name="m-select-zoom">
-						{selfOpen.value ? (
-							<div
-								v-show={selfOpen.value}
-								class="m-select-window"
-								placement={windowStyle.placement}
-								style={{
-									...windowStyle,
-									...getMenuSizeProp.value,
-									...(props.zIndex ? { 'z-index': props.zIndex } : {})
-								}}
-							>
-								{popup}
-							</div>
-						) : null}
+						<div
+							v-show={selfOpen.value}
+							class="m-select-window"
+							placement={windowStyle.placement}
+							style={{
+								...windowStyle,
+								...getMenuSizeProp.value,
+								...(props.zIndex ? { 'z-index': props.zIndex } : {})
+							}}
+						>
+							{popup}
+						</div>
 					</Transition>
 				</Teleport>
 			)

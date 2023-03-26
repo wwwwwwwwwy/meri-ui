@@ -142,7 +142,7 @@ const Table = defineComponent({
                 // 已经选中的行
                 selecteds: Array.from(dataSourceMap.value.values()).filter(item => item.checked === CheckboxState.checked),
                 // 子集
-                dataParent:Array.from(dataSourceMap.value.values()).filter((item) => !item.parent)
+                dataParent: Array.from(dataSourceMap.value.values()).filter((item) => !item.parent)
             }
 
             emit("checkedChange", res)
@@ -365,16 +365,23 @@ const Table = defineComponent({
 
         // 渲染表头中的复选框
         const renderHeaderCheckBox = () => {
-            const style: CSSProperties = {}
+            const style: CSSProperties = {
+                paddingLeft: 1
+            }
             if (hasFixedLeft.value) {
                 style.left = 0;
             }
 
-            return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th meri-table-checkbox">
-                <div onClick={() => headerCheckChange()}>
+            // 为了跟下面列中的复选框对其
+            const CheckBoxStlye = {
+                paddingLeft: '1px'
+            }
+
+            return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th">
+                <div style={CheckBoxStlye} onClick={() => headerCheckChange()}>
                     <CheckBox disabled={disableSelectAll.value} onClick={() => headerCheckChange()} modelValue={headerCheckState.value}></CheckBox>
                 </div>
-            </th>) : null
+            </th >) : null
         }
 
         // 渲染表中的每一个数据列

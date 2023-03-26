@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, } from 'vue';
+import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, CSSProperties, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
@@ -197,7 +197,7 @@ const FileUpload = defineComponent({
 
                 emit("upload", files, fileList);
                 emit("update:files", files);
-                nextTick(()=>{
+                nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
                 })
             }
@@ -210,19 +210,28 @@ const FileUpload = defineComponent({
 
         return () => {
             // 渲染真实的文件组件
-            const renderUploadInput = () => {
-                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" accept={accepts.value} multiple={multiple.value} title="" type="file" />;
+            const renderUploadInput = (show = true) => {
+                // 因为type="file" 无法添加手型，需要显示手型的时候只用先将DOM隐藏，通过Button 调用Click 进行触发
+                const style: CSSProperties = {};
+                if (!show) style.display = 'none';
+                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" style={style} accept={accepts.value} multiple={multiple.value} title="" type="file" />;
             }
 
             // 展示按钮的上传
             const renderButtonUpload = () => {
-                return <Button disabled={disabled.value} size={size.value} style={uplaodStlye.value}>
+
+                // 通过Button 触发 upload 上传事件
+                const click = () => {
+                    refFile.value?.click()
+                }
+
+                return <Button disabled={disabled.value} onClick={click} size={size.value} style={uplaodStlye.value}>
                     <div class="m-file-upload-btn">
                         点击上传
                         <span class="desc">
                             {`${files.length || 0}/${limit.value || 1}`}
                         </span>
-                        {renderUploadInput()}
+                        {renderUploadInput(false)}
                     </div>
                 </Button>
             }
@@ -232,7 +241,7 @@ const FileUpload = defineComponent({
 
                 const desc = dropContent.value ? dropContent.value : `支持文件类型：${accepts.value}`;
 
-                return <div class={['m-file-upload-drag',props.disabled?"disabled":null]} style={uplaodStlye.value}>
+                return <div class={['m-file-upload-drag', props.disabled ? "disabled" : null]} style={uplaodStlye.value}>
                     <div class="m-file-upload-drag-title">
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>
