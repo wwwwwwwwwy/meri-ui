@@ -287,6 +287,7 @@ const SelectHeader = defineComponent({
 			}
 
 			const onKeyupEnterHandle = () => {
+				if (!props.allowCreate) return
 				const arr = cloneDeep(getSelectItems.value)
 				if (!arr.find(item => item.id === searchVal.value) && !select?.optionsArray.find(item => item.id === searchVal.value)) {
 					arr.push({ id: searchVal.value, name: searchVal.value })

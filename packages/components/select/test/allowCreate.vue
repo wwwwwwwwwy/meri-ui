@@ -9,6 +9,7 @@
 				multiple
 				clearable
 				searchable
+        allow-create
 			>
 			</m-select>
 	</div>
