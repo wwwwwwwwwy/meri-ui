@@ -1,35 +1,7 @@
 <template>
-	<m-steps
-		style="margin: 0 auto"
-		:size="'medium'"
-		:layout="'horizontal'"
-		:lineType="'solid'"
-		:readonly="true"
-		:category="'default'"
-		@change="onCurChanged"
-	>
-		<m-step
-			:index="0"
-			:color="'#AD82F7'"
-			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
-			:title="'第一次验收第一次验收第一次验收'"
-		></m-step>
-		<m-step
-			:index="1"
-			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
-			:title="'第二次验收'"
-			:color="'#F1E05A'"
-		>
-			<template #description> 我是插槽description提示文字我是插槽description提示文字</template></m-step
-		>
-		<m-step
-			:index="2"
-			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
-			:title="'第二次验收'"
-			:color="'#1B2129'"
-		>
-			<template #title> 我是插槽title</template>
-		</m-step>
+	<m-steps style="margin: 0 auto" :source="activities" :layout="'horizontal'">
+		<template #title> 我是title插槽 </template>
+		<template #content> 我是content插槽 </template>
 	</m-steps>
 </template>
 
@@ -38,10 +10,28 @@ import { defineComponent, ref } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const onCurChanged = (cur: any, e: any) => {
-			console.log(cur, e)
-		}
-		return { onCurChanged }
+		const activities = ref([
+			{
+				type: 'success',
+				id: '1',
+				tips: '正常默认带状态的颜色',
+				title: '第一次验收',
+				status: 'finish'
+			},
+			{
+				id: '2',
+				tips: '完成带状态的默认颜色',
+				title: '第一次验收',
+				status: 'success'
+			},
+			{
+				id: '3',
+				tips: '未完成带状态的默认颜色',
+				title: '第一次验收',
+				status: 'error'
+			}
+		])
+		return { activities }
 	}
 })
 </script>
