@@ -172,12 +172,23 @@ const TableSetting = defineComponent({
             if (future_placeholder_index.value === index) classList.push("insert");
 
             return <>
-                <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={(e) => dragover(e, col)} draggable={props.resizable && draggable.value} onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} class={classList}>
+                {/* 每行设置的信息 */}
+                <div key={col.dataIndex}
+                    style={style}
+                    onDragend={(e) => dragend(col, e)}
+                    onDragover={(e) => dragover(e, col)}
+                    draggable={props.resizable && draggable.value}
+                    onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["stop"])}
+                    class={classList}>
                     {props.resizable ? <img draggable="false" onMouseenter={() => draggable.value = true} onMouseout={() => draggable.value = false} class="column-item-img" src={dots} /> : null}
                     {/* 展开收起 */}
-                    {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : isTree.value ? <div class="meri-table-body-arrow"></div> : null}
+                    {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={withModifiers(() => col.setViewOpen = !col.setViewOpen, ["stop"])}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : isTree.value ? <div class="meri-table-body-arrow"></div> : null}
                     {/* 复选框操作显隐 */}
-                    <CheckBox onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}>  <span class="column-item-title">{col.title}</span></CheckBox>
+                    <CheckBox
+                        onClick={() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck)}
+                        disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}
+                    >  <span class="column-item-title">{col.title}</span>
+                    </CheckBox>
 
                 </div>
                 {
