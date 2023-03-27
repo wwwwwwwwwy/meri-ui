@@ -51,7 +51,7 @@
 .m-steps-vertical {
 	flex-direction: column;
 
-	.m-steps-item-vertical {
+	.m-step-item-vertical {
 		position: relative;
 		--padding-vertical: 0;
 		padding-bottom: var(--padding-vertical);
@@ -95,7 +95,7 @@
 			border-color: var(--gray-400);
 		}
 
-		.m-steps-item {
+		.m-step-item {
 			position: absolute;
 			left: 0px;
 			top: 4px;
@@ -120,7 +120,7 @@
 }
 
 .m-steps-horizontal {
-	.m-steps-item-horizontal {
+	.m-step-item-horizontal {
 		position: relative;
 		--padding-horizontal: 0;
 		padding-left: var(--padding-horizontal);
@@ -175,7 +175,7 @@
 		// 	border-color: var(--gray-400);
 		// }
 
-		.m-steps-item {
+		.m-step-item {
 			position: absolute;
 			top: 0;
 			// left: calc(50% - 5px);
@@ -291,13 +291,13 @@
 		}
 	}
 
-	&-item-label-not {
+	.m-step-label-not {
 		&:hover {
 			cursor: not-allowed;
 		}
 	}
 
-	&-item-label-hover {
+	.m-step-label-hover {
 		&:hover {
 			cursor: pointer;
 		}
