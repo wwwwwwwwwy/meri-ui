@@ -8,7 +8,7 @@ sidebarDepth: 2
 # 步骤条 Steps
 
 常用的操作按钮 根据右侧下拉触发配置相应的属性
-    
+
 ### 不带序号-无交互
 
 <demo src="./test/default.vue" langue="vue"  title="配置" desc="可以通过size指定尺寸、space设置间距、layout指定方向、lineType指定线条类型、defaultColor指定当前节点颜色是否为默认。"></demo>
@@ -42,18 +42,17 @@ sidebarDepth: 2
 | lineType | String | solid \| dashed | solid | 当前步骤条线条类型| No |
 | category | String | default \| number \| icon | default | 是否带序号，默认不带序号无交互 | No
 | defaultColor | Boolean \| String | true \| false | true | 当前节点默认颜色（未单独展示，可参考类别）| No |
-| source | Array | [] | [] | 当前组件的数据数组 | Yes
 | readonly | Boolean \| String | false \| true | false | 当前步骤条状态是否可编辑 | No |
 
 ### Node Attributes （单个对象中的属性）
 
 | 参数       | 类型   | 说明 |
 | :--------- | :----- | :---------------- |
-| id | String | 对象id (必须)|
+| index | Number \| string | 索引 (必须)|
 | title | String | 标题文字(必须) |
-| tips | String | 辅助文字(必须) |
+| description | String | 辅助文字(必须) |
 | icon | String | 当前icon名称，category为icon时为必填项 |
-| status | String | 当前节点状态 (可配置项finish/error/success, 需要配置其他颜色使用color字段定义)|
+| status | String | 当前节点状态 (可配置项finish/error/success,优先级高于color, 需要配置其他颜色使用color字段定义)|
 | color | String | 定义当前节点背景色，defaultColor为false时为必填项 |
 
 ### Events
@@ -67,5 +66,5 @@ sidebarDepth: 2
 | 名称    | 说明             |
 | :------ | :--------------- |
 | title | 标题文字填充的内容 |
-| content | 辅助文字填充的内容 |
+| description | 辅助文字填充的内容 |
 

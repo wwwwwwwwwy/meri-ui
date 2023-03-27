@@ -1,58 +1,114 @@
 <template>
-	<div class='container'>
-		<div style='margin:0 auto'>
+	<div class="container">
+		<div style="margin: 0 auto">
 			<m-steps
-				v-if='tipsValue=="true"'
-				v-model='model1'
-				:style='{marginTop:layoutValue=="horizontal"?"100px":"0px"}'
-				:source='activities'
-				:size='sizeValue'
-				:layout='layoutValue'
-				:lineType='lineTypeValue'
-				:category='"default"'
-				:space='spaceValue'
-				:defaultColor='defaultColorValue'
-				@change='onCurChanged'
-			></m-steps>
+				v-if="tipsValue == 'true'"
+				:style="{ marginTop: layoutValue == 'horizontal' ? '100px' : '0px' }"
+				:size="sizeValue"
+				:layout="layoutValue"
+				:lineType="lineTypeValue"
+				:space="spaceValue"
+				:defaultColor="defaultColorValue"
+				@change="onCurChanged"
+			>
+				<m-step
+					:index="0"
+					:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
+					:title="'第一次验收第一次验收第一次验收'"
+				></m-step>
+				<m-step
+					:index="1"
+					:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
+					:title="'第二次验收'"
+				></m-step>
+				<m-step
+					:index="2"
+					:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
+					:title="'第二次验收'"
+				></m-step>
+			</m-steps>
 			<m-steps
 				v-else
-				v-model='model1'
-				:style='{marginTop:layoutValue=="horizontal"?"100px":"0px"}'
-				:source='activities1'
-				:size='sizeValue'
-				:layout='layoutValue'
-				:lineType='lineTypeValue'
-				:category='"default"'
-				:space='spaceValue'
-				:defaultColor='defaultColorValue'
-				@change='onCurChanged'
-			></m-steps>
+				:style="{ marginTop: layoutValue == 'horizontal' ? '100px' : '0px' }"
+				:size="sizeValue"
+				:layout="layoutValue"
+				:lineType="lineTypeValue"
+				:space="spaceValue"
+				:defaultColor="defaultColorValue"
+				@change="onCurChanged"
+			>
+				<m-step :index="0" :title="'第一次验收第一次验收第一次验收'"></m-step>
+				<m-step :index="1" :title="'第二次验收'"></m-step>
+				<m-step :index="2" :title="'第二次验收'"></m-step>
+			</m-steps>
 		</div>
-		<div class='btn'>
+		<div class="btn">
 			<b>配置项</b>
 			<p>
 				<b>size：</b>
-				<m-dropdown :options='sizeList' :text='sizeValue' type='button' trigger='click' @change='change' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="sizeList"
+					:text="sizeValue"
+					type="button"
+					trigger="click"
+					@change="change"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>space：</b>
-				<m-dropdown :options='spaceList' :text='spaceValue' type='button' trigger='click' @change='change3' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="spaceList"
+					:text="spaceValue"
+					type="button"
+					trigger="click"
+					@change="change3"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>layout：</b>
-				<m-dropdown :options='layoutList' :text='layoutValue' type='button' trigger='click' @change='change0' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="layoutList"
+					:text="layoutValue"
+					type="button"
+					trigger="click"
+					@change="change0"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>lineType：</b>
-				<m-dropdown :options='lineTypeList' :text='lineTypeValue' type='button' trigger='click' @change='change1' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="lineTypeList"
+					:text="lineTypeValue"
+					type="button"
+					trigger="click"
+					@change="change1"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>defaultColor：</b>
-				<m-dropdown :options='defaultColorList' :text='defaultColorValue' type='button' trigger='click' @change='change4' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="defaultColorList"
+					:text="defaultColorValue"
+					type="button"
+					trigger="click"
+					@change="change4"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>展示辅助文字：</b>
-				<m-dropdown :options='tipsList' :text='tipsValue' type='button' trigger='click' @change='change5' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="tipsList"
+					:text="tipsValue"
+					type="button"
+					trigger="click"
+					@change="change5"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 		</div>
 	</div>
@@ -63,50 +119,6 @@ import { defineComponent, ref, reactive, toRefs } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const activities = ref([
-			{
-				id: '1',
-				tips: '提示文字提示文字提示文字提示文字提示文字提示文字',
-				title: '第一次验收第一次验收第一次验收',
-				icon: 'IconMeriActionLock',
-				color: '#AD82F7'
-			},
-			{
-				id: '2',
-				tips: '提示文字提示文字提示文字提示文字提示文字提示文字',
-				title: '第二次验收',
-				icon: 'IconMeriActionHelp',
-				color: '#F1E05A'
-			},
-			{
-				id: '3',
-				tips: '提示文字提示文字提示文字提示文字提示文字提示文字',
-				title: '第三次验收',
-				icon: 'IconMeriActionCollect',
-				color: '#1B2129'
-			}
-		])
-		const activities1 = ref([
-			{
-				id: '1',
-				title: '第一次验收第一次验收第一次验收',
-				icon: 'IconMeriActionLock',
-				color: '#AD82F7'
-			},
-			{
-				id: '2',
-				title: '第二次验收',
-				icon: 'IconMeriActionHelp',
-				color: '#F1E05A'
-			},
-			{
-				id: '3',
-				title: '第三次验收',
-				icon: 'IconMeriActionCollect',
-				color: '#1B2129'
-			}
-		])
-		const model1 = ref('1')
 		const spaceList = [
 			{
 				label: '20',
@@ -207,9 +219,6 @@ export default defineComponent({
 			console.log(cur, e)
 		}
 		return {
-			activities,
-			activities1,
-			model1,
 			sizeList,
 			spaceList,
 			layoutList,

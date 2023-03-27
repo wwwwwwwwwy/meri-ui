@@ -1,39 +1,84 @@
 <template>
-	<div class='container'>
+	<div class="container">
 		<m-steps
-			style='margin:0 auto'
-			v-model='model1'
-			:readonly='readonlyValue'
-			:style='{marginTop:layoutValue=="horizontal"?"100px":"0px"}'
-			:source='activities'
-			:size='sizeValue'
-			:layout='layoutValue'
-			:lineType='lineTypeValue'
-			:category='"number"'
-			:space='spaceValue'
-			@change='onCurChanged'
-		></m-steps>
-		<div class='btn'>
+			style="margin: 0 auto"
+			v-model="model1"
+			:readonly="readonlyValue"
+			:style="{ marginTop: layoutValue == 'horizontal' ? '100px' : '0px' }"
+			:source="activities"
+			:size="sizeValue"
+			:layout="layoutValue"
+			:lineType="lineTypeValue"
+			:category="'number'"
+			:space="spaceValue"
+			@change="onCurChanged"
+		>
+			<m-step
+				:index="0"
+				:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
+				:title="'第一次验收第一次验收第一次验收'"
+			></m-step>
+			<m-step :index="1" :description="'提示文字提示文字提示文字提示文字提示文字提示文字'" :title="'第二次验收'">
+			</m-step>
+			<m-step :index="2" :description="'提示文字提示文字提示文字提示文字提示文字提示文字'" :title="'第二次验收'">
+			</m-step>
+		</m-steps>
+		<div class="btn">
 			<b>配置项</b>
 			<p>
 				<b>size：</b>
-				<m-dropdown :options='sizeList' :text='sizeValue' type='button' trigger='click' @change='change' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="sizeList"
+					:text="sizeValue"
+					type="button"
+					trigger="click"
+					@change="change"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>space：</b>
-				<m-dropdown :options='spaceList' :text='spaceValue' type='button' trigger='click' @change='change3' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="spaceList"
+					:text="spaceValue"
+					type="button"
+					trigger="click"
+					@change="change3"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>layout：</b>
-				<m-dropdown :options='layoutList' :text='layoutValue' type='button' trigger='click' @change='change0' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="layoutList"
+					:text="layoutValue"
+					type="button"
+					trigger="click"
+					@change="change0"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>lineType：</b>
-				<m-dropdown :options='lineTypeList' :text='lineTypeValue' type='button' trigger='click' @change='change1' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="lineTypeList"
+					:text="lineTypeValue"
+					type="button"
+					trigger="click"
+					@change="change1"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>readonly：</b>
-				<m-dropdown :options='readonlyList' :text='readonlyValue' type='button' trigger='click' @change='change5' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="readonlyList"
+					:text="readonlyValue"
+					type="button"
+					trigger="click"
+					@change="change5"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 		</div>
 	</div>
@@ -224,7 +269,7 @@ export default defineComponent({
 		justify-content: flex-end;
 		border-left: 1px solid #c4c9cf;
 		padding-left: 24px;
-        width: 210px;
+		width: 210px;
 	}
 }
 </style>

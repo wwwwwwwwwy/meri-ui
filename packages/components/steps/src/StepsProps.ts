@@ -8,45 +8,44 @@
 import { PropType } from 'vue'
 
 export const stepsProps = {
-	space: {
-		type: [String, Number] as PropType<string | number>,
-		default: 20
-	},
-	source: {
-		type: Array as PropType<Array<[]>>,
-		default: []
-	},
 	// 当前选中的值
 	modelValue: {
 		type: String as PropType<string>,
 		default: null
 	},
+	// 间距 默认20/2
+	space: {
+		type: [String, Number] as PropType<string | number>,
+		default: 20
+	},
+	// 传入的节点类型 默认圈圈无交互
 	category: {
 		type: String as PropType<string>,
 		default: 'default'
 	},
+	// 方向 默认横向
 	layout: {
 		type: String as PropType<string>,
 		default: 'vertical'
 	},
+	// 是否只读 默认带交互 true不能点击
 	readonly: {
 		type: [String, Boolean] as PropType<string | boolean>,
 		default: false
 	},
+	// 尺寸 small medium
 	size: {
 		type: String as PropType<string>,
 		default: 'medium'
 	},
+	// 线条类型
 	lineType: {
 		type: String as PropType<string>,
 		default: 'solid'
 	},
+	// 是否使用默认的颜色 如果有传入颜色展示传入的颜色 category为default生效
 	defaultColor: {
 		type: Boolean as PropType<boolean>,
-		default: true
-	},
-	reverse: {
-		type: [String, Boolean] as PropType<string | boolean>,
 		default: true
 	},
 	change: {
