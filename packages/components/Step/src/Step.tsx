@@ -37,7 +37,7 @@ const Step = defineComponent({
         })
         // item点击事件
         function itemChange(item: number, e: any) {
-            if (parentProps.readonly === true) return
+            if (parentProps.readonly == 'true') return
             // 将当前index赋值
             parentProps.changeModel(item.index)
         }
@@ -58,7 +58,7 @@ const Step = defineComponent({
             const markClass = [
                 'm-step-item',
                 `m-step-mark-${size}-${category}`,
-                category !== 'default' && readonly && 'm-step-label-not',
+                category !== 'default' && readonly == 'true' && 'm-step-label-not',
                 category !== 'default' && !readonly && 'm-step-label-hover'
             ]
             const markContentClass = [
@@ -71,10 +71,11 @@ const Step = defineComponent({
             let classNames = ['m-steps', `is-${layout}`]
             const mainClassName = ['m-step-main', `is-${size}`]
             if (category !== 'default') {
-                if (!readonly) {
-                    mainClassName.push('m-step-main-hover')
-                } else {
+                if (readonly == 'true') {
                     mainClassName.push('m-step-main-not')
+
+                } else {
+                    mainClassName.push('m-step-main-hover')
                 }
             }
             // 间距设置

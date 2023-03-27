@@ -14,16 +14,14 @@
 			:title="'第二次验收'"
 			:key="2"
 		>
-			<template #description> 我是插槽description提示文字我是插槽description提示文字</template></m-step
-		>
+		</m-step>
 		<m-step
 			:index="2"
 			status="error"
 			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
-			:title="'第二次验收'"
+			:title="'第三次验收'"
 			:key="3"
 		>
-			<template #title> 我是插槽title</template>
 		</m-step>
 	</m-steps>
 </template>

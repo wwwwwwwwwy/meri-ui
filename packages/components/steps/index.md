@@ -27,7 +27,7 @@ sidebarDepth: 2
 
 ### 带插槽的
 
-<demo src="./test/slot.vue" langue="vue"  title="带插槽演示" desc="可选择title和content两个插槽。"></demo>
+<demo src="./test/slot.vue" langue="vue"  title="带插槽演示" desc="可选择title和description两个插槽。"></demo>
 
 ## API
 
