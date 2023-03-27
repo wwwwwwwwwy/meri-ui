@@ -58,7 +58,7 @@ sidebarDepth: 2
 
 创建并选中未包含在初始选项中的条目
 
-通过使用 allow-create 属性，用户可以通过输入框创建新项目。 为了使 allow-create 正常工作， searchable 的值必须为 true
+通过使用 allow-create 属性，用户可以通过输入框创建新项目。 为了使 allow-create 正常工作， searchable 的值必须为 true，点击回车确认。
 
 <demo src="./test/allowCreate.vue" langue="vue"  title="用法说明" desc="创建并选中未包含在初始选项中的条目">
 </demo>

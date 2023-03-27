@@ -2,7 +2,7 @@
 	<div class="select">
 		<section>
 			<div>自定义下拉列表内容-标签</div>
-			<m-select v-model="selectValue">
+			<m-select v-model="selectValue" :options="list">
 				<m-option v-for="item in list" :key="item.id" :value="item.id" :label="item.name">
 					<m-tag :color="item.color">{{ item.name }}</m-tag>
 				</m-option>
@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const selectValue = ref()
+const selectValue = ref('123123')
 
 const tabActive = ref('1')
 
