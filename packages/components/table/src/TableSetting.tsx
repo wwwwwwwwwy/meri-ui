@@ -32,6 +32,12 @@ const TableSetting = defineComponent({
             tbody
         } = toRefs(props);
 
+        // 是否是树形的设置
+        const isTree = computed(() => {
+            const item = columns.value.find(item => item.children && item.children.length);
+            return item ? true : false;
+        })
+
         // 拖拽过程中计算预判占位（拖拽的过程中需要动态显示最后落下的位置）（-1时不进行显示，0以上则需要显示对应得蓝线）
         const future_placeholder_index = ref(-1);
 
@@ -169,7 +175,7 @@ const TableSetting = defineComponent({
                 <div key={col.dataIndex} style={style} onDragend={(e) => dragend(col, e)} onDragover={(e) => dragover(e, col)} draggable={props.resizable && draggable.value} onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} class={classList}>
                     {props.resizable ? <img draggable="false" onMouseenter={() => draggable.value = true} onMouseout={() => draggable.value = false} class="column-item-img" src={dots} /> : null}
                     {/* 展开收起 */}
-                    {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : <div class="meri-table-body-arrow"></div>}
+                    {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={() => col.setViewOpen = !col.setViewOpen}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : isTree.value ? <div class="meri-table-body-arrow"></div> : null}
                     {/* 复选框操作显隐 */}
                     <CheckBox onClick={withModifiers(() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck), ["capture"])} disabled={col.onlyShow} modelValue={col.checked || CheckboxState.uncheck}>  <span class="column-item-title">{col.title}</span></CheckBox>
 
