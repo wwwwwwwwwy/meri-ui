@@ -46,7 +46,7 @@ sidebarDepth: 2
 
 ## 可自定义下拉列表内容
 
-<demo src="./test/custom.vue" langue="vue"  title="用法说明" desc="下拉面板一共有default, panelHeader. panelFooter. empty 共4个插槽, 可以满足各种形式的自定义, 比如示例里的tab下拉, 用到了panelHeader插槽">
+<demo src="./test/custom.vue" langue="vue"  title="用法说明" desc="下拉面板一共有default, panelHeader. panelFooter. empty 共4个插槽, 可以满足各种形式的自定义, 比如示例里的tab下拉, 用到了panelHeader插槽,如果使用m-option渲染内容的时候想要设置默认值, 则必须在m-select属性传入options选项">
 </demo>
 
 ## 自定义触发器
@@ -70,7 +70,7 @@ sidebarDepth: 2
 | 名称               | 类型                 | 可选值                                                                      | 默认值                      | 说明                                                                  |
 | ------------------ | -------------------- | --------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------- |
 | modelValue/v-model | string/string[]      | --                                                                          | ''/[]                       | 绑定值, 单选是字符串, 多选是字符串数组                                |
-| options            | Item[]               | --                                                                          | []                          | 下拉列表选项数组, item 类型`{id:string,name:string,disabled:boolean}` |
+| options            | Item[]               | --                                                                          | []                          | 下拉列表选项数组,如果要设置选项默认值, 则必须设置此选项, item 类型`{id:string,name:string,disabled:boolean}` |
 | disabled           | boolean              | --                                                                          | false                       | 禁用整个组件                                                          |
 | prefix             | string               | --                                                                          | ''                          | 前置标签                                                              |
 | clearable          | boolean              | --                                                                          | false                       | 是否可以清空                                                          |
