@@ -8,7 +8,7 @@
 import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick, computed, Ref } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
-import { IconMeriActionDone, IconMeriActionMinus } from 'meri-icon'
+import { IconMeriActionMinus, IconMeriComponentCheckboxDone } from 'meri-icon'
 import { CheckboxGroupKey } from "../../checkBoxGroup/src/CheckboxGroup"
 const CheckboxProps = {
     // 禁用
@@ -108,10 +108,10 @@ const Checkbox = defineComponent({
                 checkboxClass.push('border-gray')
                 checkboxClass.push('bg-white')
             } else if (checked.value === State.checked) {
-                icon = <IconMeriActionDone size={size}></IconMeriActionDone>
+                icon = <IconMeriComponentCheckboxDone size={24}></IconMeriComponentCheckboxDone>
                 checkboxClass.push('bg-blue')
             } else if (checked.value === State.notNull) {
-                icon = <IconMeriActionMinus size={size}></IconMeriActionMinus>
+                icon = <IconMeriActionMinus size={8}></IconMeriActionMinus>
                 checkboxClass.push('bg-blue')
             }
 

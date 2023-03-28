@@ -374,7 +374,10 @@ const Table = defineComponent({
 
             // 为了跟下面列中的复选框对其
             const CheckBoxStlye = {
-                paddingLeft: '1px'
+                paddingLeft: '8px',
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
             }
 
             return props.checkbox ? (<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th">
