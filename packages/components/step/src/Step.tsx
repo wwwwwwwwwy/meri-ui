@@ -63,13 +63,12 @@ const Step = defineComponent({
             ]
             const markContentClass = [
                 `m-step-mark-${size}-${category}-content`,
-                `${category == 'default'}` && `${status}` && `is-${status}`
+                `${category == 'default'}` && `${status}` && `m-step-${status}`
             ]
             if (category == 'icon') {
                 CurrenIcon = components[icon]
             }
-            let classNames = ['m-steps', `is-${layout}`]
-            const mainClassName = ['m-step-main', `is-${size}`]
+            const mainClassName = ['m-step-main', `m-step-${size}`]
             if (category !== 'default') {
                 if (readonly == 'true') {
                     mainClassName.push('m-step-main-not')
@@ -80,15 +79,9 @@ const Step = defineComponent({
             }
             // 间距设置
             titleSize = new Blob([title]).size
-            const stepsProps = {
-                ...attrs,
-                class: classNames
-            }
-            const classs = [`m-step-item-${layout}`]
-
             return (
                 <div
-                    class={classs}
+                    class={[`m-step-item-${layout}`]}
                     onClick={e => itemChange(props, e?.target)}
                     style={
                         {
@@ -114,7 +107,7 @@ const Step = defineComponent({
                                 class={markContentClass}
                                 class={[
                                     active.value == index && category !== 'default' && 'm-step-mark-active',
-                                    index < active.value && category !== 'default' && 'm-step-success'
+                                    index < active.value && category !== 'default' && 'm-step-mark-success'
                                 ]}
                                 style={{ backgroundColor: category === 'default' && !status ? color : '' }}
                             >
