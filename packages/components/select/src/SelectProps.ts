@@ -128,6 +128,10 @@ export const selectProps = {
 	allowCreate: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	popoverClass:{
+		type: String as PropType<string>,
+		default: ''
 	}
 } as const
 

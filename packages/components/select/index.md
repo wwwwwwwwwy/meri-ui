@@ -92,6 +92,7 @@ sidebarDepth: 2
 | virtual            | boolean              | --                                                                          | false                       | 是否开启虚拟列表                                                      |
 | isShowEmpty        | boolean              | --                                                                          | undefined                   | 自定义显示空插槽                                                      |
 | zIndex        | number              | --                                                                          | undefined                   | 设置下拉弹窗的z-index属性                                                      |
+| popoverClass | string | -- | -- | 弹出框自定义class |
 
 ### Events
 
