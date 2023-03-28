@@ -24,6 +24,7 @@ export * from './treeSelect'
 export * from './inputNumber'
 
 export * from './steps'
+export * from './step'
 export * from './tips'
 export * from './popConfirm'
 export * from './breadcrumb'
