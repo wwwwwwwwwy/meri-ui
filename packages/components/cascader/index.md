@@ -37,6 +37,12 @@ sidebarDepth: 2
 <demo src="./test/filterable.vue" langue="vue"  title="是否支持搜索" desc="通过filterable为true支持搜索">
 </demo>
 
+## 自定义宽度
+
+<demo src="./test/width.vue" langue="vue"  title="自定义宽度" desc="通过width设置选择框宽度">
+</demo>
+
+
 ## API
 
 ### Attributes
@@ -53,8 +59,9 @@ sidebarDepth: 2
 | placeholder        | string               | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                                                 |
 | maxTagCount        | number               | --                                                   | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
 | trigger            | string               | click/hover                                        | click                       | 触发方式 |
-| popoverClass            | string               | --                                        | ''                       | 设置穿梭框的class |
-| rangeSeparator            | string               | --                                        | ' / '                       | 连接符 |
+| popoverClass       | string               | --                                        | ''                       | 设置下拉框的class |
+| rangeSeparator     | string               | --                                        | ' / '                     | 选中结果连接符 |
+| width              | number               | --                                        | 300                       | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px) |
 
 ### Events
 
