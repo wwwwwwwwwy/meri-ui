@@ -5,11 +5,11 @@
  * @LastEditTime: 2022-09-11 16:06:10
  * @Description: 头像组件
  */
-import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick } from 'vue';
+import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick, computed, Ref } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
 import { IconMeriActionDone, IconMeriActionMinus } from 'meri-icon'
-import { FormItemContextKey } from '../../utils/injectionKey';
+import { CheckboxGroupKey } from "../../checkBoxGroup/src/CheckboxGroup"
 const CheckboxProps = {
     // 禁用
     disabled: {
@@ -19,9 +19,14 @@ const CheckboxProps = {
         type: String as PropType<State>,
         default: State.uncheck
     },
+    // 体积的大小
     size: {
         type: Number as PropType<number>,
         default: 14,
+    },
+    // 当前的标签 （ 配合Group 的时候需要使用 ）
+    label: {
+        type: [String, Number, Boolean] as PropType<string | number | boolean>,
     }
 } as const;
 
@@ -30,7 +35,28 @@ const Checkbox = defineComponent({
     props: CheckboxProps,
     emits: ['click', "input", "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
-        const FormItemContext = inject(FormItemContextKey);
+        // const FormItemContext = inject(FormItemContextKey);
+
+        // 获取父级的传递
+        const parent = inject<{
+            update: (val: string | number | boolean, state: State) => void;
+            checked: (string | number | boolean)[];
+        }>("CheckboxGroupKey");
+
+        // 当前复选框的选中状态
+        const checked = computed(() => {
+
+            // 如果父级广播的了对应得信息
+            if (parent && parent.checked && Array.isArray(parent.checked) && props.label) {
+                return parent.checked.includes(props.label) ? State.checked : State.uncheck;
+            }
+
+            // 获取当前的选中值
+            if (props.modelValue !== void 0) {
+                return props.modelValue;
+            }
+        })
+
         return () => {
             const onClick = (event: Event) => {
                 if (props.disabled) {
@@ -39,12 +65,20 @@ const Checkbox = defineComponent({
                 }
 
                 event.stopPropagation();
-                emit('click', props.modelValue === State.checked ? State.uncheck : State.checked, event);
-                emit('change', props.modelValue === State.checked ? State.uncheck : State.checked, event);
-                emit('update:modelValue', props.modelValue === State.checked ? State.uncheck : State.checked);
-                nextTick(() => {
-                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
-                })
+                // 获取当前选择的状态
+                const state = checked.value === State.checked ? State.uncheck : State.checked;
+                emit('click', state, event);
+                emit('change', state, event);
+                emit('update:modelValue', state);
+
+                if (parent && parent.update) {
+                    if (props.label !== void 0) {
+                        parent.update(props.label, state)
+                    }
+                }
+                // nextTick(() => {
+                //     FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                // })
             };
 
             // 获取最上级的Class
@@ -70,13 +104,13 @@ const Checkbox = defineComponent({
 
             let icon = null;
             let size = props.size - 6;
-            if (props.modelValue === State.uncheck) {
+            if (checked.value === State.uncheck) {
                 checkboxClass.push('border-gray')
                 checkboxClass.push('bg-white')
-            } else if (props.modelValue === State.checked) {
+            } else if (checked.value === State.checked) {
                 icon = <IconMeriActionDone size={size}></IconMeriActionDone>
                 checkboxClass.push('bg-blue')
-            } else if (props.modelValue === State.notNull) {
+            } else if (checked.value === State.notNull) {
                 icon = <IconMeriActionMinus size={size}></IconMeriActionMinus>
                 checkboxClass.push('bg-blue')
             }
@@ -86,7 +120,7 @@ const Checkbox = defineComponent({
                     <span class={checkboxClass}>
                         {icon}
                     </span>
-                    {slots.default?.()}
+                    {slots.default?.() || props.label}
                 </div>
             )
         }
