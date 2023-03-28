@@ -1,4 +1,4 @@
-import { PropType } from 'vue';
+import {PropType} from 'vue';
 
 export type Item = {
     id?: string | number;
@@ -22,14 +22,14 @@ export type TreeNode = {
 export type selectIds = string | number;
 
 const transfer = {
+    // 绑定值
+    modelValue: {
+        type: Array,
+        default: () => []
+    },
     // tree数据
     data: {
         type: Array as PropType<Array<TreeNode>>,
-        default: () => []
-    },
-    // 设置哪些项应该被选中
-    selectedIds: {
-        type: Array as PropType<Array<selectIds>>,
         default: () => []
     },
     // 搜索框占位符
