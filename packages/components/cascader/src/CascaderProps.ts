@@ -99,14 +99,16 @@ const CascaderProps = {
         type: String as PropType<Flow | undefined>,
         default: undefined
     },
+    // 弹出框class
     popoverClass: {
         type: String as PropType<string>,
         default: ''
     },
+    // 选中结果连接符
     rangeSeparator: {
         type: String as PropType<string>,
         default: ' / '
-    }
+    },
 }
 
 export {CascaderProps, Trigger};

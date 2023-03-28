@@ -482,7 +482,7 @@ const Select = defineComponent({
 					<Transition name="m-select-zoom">
 						<div
 							v-show={selfOpen.value}
-							class="m-select-window"
+							class={['m-select-window', props.popoverClass]}
 							placement={windowStyle.placement}
 							style={{
 								...windowStyle,

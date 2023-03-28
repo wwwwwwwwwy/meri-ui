@@ -1,37 +1,9 @@
 <template>
-	<m-steps style="margin: 0 auto" :source="activities" :layout="'horizontal'">
-		<template #title> 我是title插槽 </template>
-		<template #content> 我是content插槽 </template>
+	<m-steps :layout="'horizontal'" style="margin: 0 auto">
+		<m-step :index="0" :description="'提示文字'" :title="'第一次验收'"></m-step>
+		<m-step :index="1" :title="'第一次验收'"> <template #description> 我是插槽description</template></m-step>
+		<m-step :index="2" :description="'提示文字'">
+			<template #title> 我是插槽title</template>
+		</m-step>
 	</m-steps>
 </template>
-
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-	setup() {
-		const activities = ref([
-			{
-				type: 'success',
-				id: '1',
-				tips: '正常默认带状态的颜色',
-				title: '第一次验收',
-				status: 'finish'
-			},
-			{
-				id: '2',
-				tips: '完成带状态的默认颜色',
-				title: '第一次验收',
-				status: 'success'
-			},
-			{
-				id: '3',
-				tips: '未完成带状态的默认颜色',
-				title: '第一次验收',
-				status: 'error'
-			}
-		])
-		return { activities }
-	}
-})
-</script>

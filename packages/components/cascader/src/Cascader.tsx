@@ -21,7 +21,7 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 const Cascader: any = defineComponent({
     name: "Cascader",
     props: CascaderProps,
-    emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur'],
+    emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur', 'update:modelValue'],
     components: {
         IconMeriComponentArrowDown,
         IconMeriComponentChevronRight,
@@ -160,6 +160,7 @@ const Cascader: any = defineComponent({
                         // 关闭下拉框
                         selfOpen.value = false;
                         // 单选 - 触发选中事件
+                        emit('update:modelValue', item.id)
                         emit('change', item, event);
                         nextTick(()=>{
                             FormItemContext && FormItemContext?.validate('change').catch(() => { })
@@ -206,6 +207,7 @@ const Cascader: any = defineComponent({
                     // 数据回显到input框中：1. 选中；2. 取消选中
                     helpSetTagsData(item);
                 }
+                emit('update:modelValue', multipleSelected.value.map(val => val.id))
                 // 触发多选选中事件
                 emit('change', multipleSelected, event);
                 nextTick(()=>{
