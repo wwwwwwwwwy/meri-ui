@@ -182,7 +182,7 @@ const TableSetting = defineComponent({
                     class={classList}>
                     {props.resizable ? <img draggable="false" onMouseenter={() => draggable.value = true} onMouseout={() => draggable.value = false} class="column-item-img" src={dots} /> : null}
                     {/* 展开收起 */}
-                    {col.children && col.children.length ? <div class="meri-table-body-arrow" onClick={withModifiers(() => col.setViewOpen = !col.setViewOpen, ["stop"])}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : isTree.value ? <div class="meri-table-body-arrow"></div> : null}
+                    {col.children && col.children.length ? <div class="meri-table-body-arrow meri-table-body-arrow-hover" onClick={withModifiers(() => col.setViewOpen = !col.setViewOpen, ["stop"])}>{col.setViewOpen ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}</div> : isTree.value ? <div class="meri-table-body-arrow"></div> : null}
                     {/* 复选框操作显隐 */}
                     <CheckBox
                         onClick={() => onChange(col, col.checked === CheckboxState.uncheck ? CheckboxState.checked : CheckboxState.uncheck)}
