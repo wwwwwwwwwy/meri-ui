@@ -21,6 +21,7 @@ export interface LoadingOptions {
     loadTextOptions?: { text: string, style: CSSProperties };
     lottieName?: "plane" | "ball" | "circle",
     failText?: string,
+    loadIconStyle?: CSSProperties,
 }
 
 export  type LoadingReturn = {

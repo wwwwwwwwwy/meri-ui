@@ -4,7 +4,7 @@
  * @date: 2022/9/7
  * @fileName: lottie
  */
-import {defineComponent, h} from 'vue'
+import {CSSProperties, defineComponent, h, PropType} from 'vue'
 import {Vue3Lottie} from 'vue3-lottie'
 import "vue3-lottie/dist/style.css"
 
@@ -17,6 +17,10 @@ export default defineComponent({
         animationData: {
             default: {}
         },
+        loadIconStyle: {
+            default: {width: "220px", height: "220px"},
+            type: Object as PropType<CSSProperties>
+        }
     },
     render() {
         return (
@@ -24,8 +28,8 @@ export default defineComponent({
                 class="m-loading-animation--lottie"
                 animationData={this.$props.animationData}
                 loop={true}
-                height="220px"
-                width="220px"/>
+                style={this.$props.loadIconStyle}
+            />
         );
     },
 })
