@@ -5,7 +5,7 @@
  * @LastEditTime: 2023-03-16 17:27:45
  * @Description: 横幅组件
  */
-import { defineComponent, h, ref, Transition, onUnmounted, nextTick, toRefs, Teleport, CSSProperties, watch } from 'vue';
+import { defineComponent, h, ref, Transition, onUnmounted, nextTick, toRefs, Teleport, CSSProperties, watch, Fragment } from 'vue';
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriComponentClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
 import { useZIndex } from "../../utils/z-index"
@@ -24,13 +24,13 @@ const Modal = defineComponent({
         watch(
             () => props.visible,
             (val) => {
-              if (val) {
-                props.lockScroll && (lockScrollCb = lockScroll() as any);
-              } else {
-                removeBodyAdditions();
-              }
+                if (val) {
+                    props.lockScroll && (lockScrollCb = lockScroll() as any);
+                } else {
+                    removeBodyAdditions();
+                }
             }
-          );
+        );
         onUnmounted(removeBodyAdditions);
         const { visible, type, autoClose } = toRefs(props);
 
@@ -94,7 +94,7 @@ const Modal = defineComponent({
 
         return () => {
 
-            const mainHandleClassList:string[] = [];
+            const mainHandleClassList: string[] = [];
             if (isScroll.value) {
                 mainHandleClassList.push("m-main-handle-shadow");
             } else {
@@ -136,7 +136,7 @@ const Modal = defineComponent({
                     style.width = props.width
                 }
 
-                return <aside class='m-modal-main-type'>
+                return <aside class='m-modal-main-type m-modal-window'>
                     <section class='m-modal-info-svg'>
                         {is_error ? <IconMeriComponentDialogDelete size={24} /> : <IconMeriComponentDialogWarning size={24} />}
                     </section>
@@ -209,7 +209,7 @@ const Modal = defineComponent({
 
 
 
-                return <aside class='m-modal-main' style={style} ref='modal'>
+                return <aside class='m-modal-main m-modal-window' style={style} ref='modal'>
                     {/* 头部信息 */}
                     {genarate_header()}
                     {/* 内容信息 */}
@@ -223,13 +223,16 @@ const Modal = defineComponent({
 
             // 背景蒙层
             const bg = (children: () => JSX.Element) => {
-
-                return (<Teleport to="body">
-                    <Transition name='m-modalBox-fade'>
+                return (
+                    <>
                         {/* 渲染背景蒙层 */}
-                        <div class={['m-modal-bg', props.modalClassName]} style={bg_style}>{children()}</div>
-                    </Transition>
-                </Teleport>)
+                        <div class={['m-modal-bg', props.modalClassName]} style={bg_style}>
+                            <Transition name='m-model-window-show'>
+                                {children()}
+                            </Transition>
+                        </div>
+                    </>
+                )
             }
 
             const create_modal = () => {
@@ -245,7 +248,11 @@ const Modal = defineComponent({
 
             return (
                 <div class="m-modal">
-                    {visible.value ? bg(() => create_modal()) : null}
+                    <Teleport to="body">
+                        <Transition name='m-model-bg-show'>
+                            {visible.value ? bg(() => create_modal()) : null}
+                        </Transition>
+                    </Teleport>
                 </div>
             )
         }
