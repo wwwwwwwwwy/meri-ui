@@ -13,7 +13,7 @@ import {
     nextTick,
     inject,
     Transition,
-    watch,
+    watch, CSSProperties,
 } from 'vue';
 import {useZIndex} from "../../utils/z-index";
 import illustration from '../../illustration'
@@ -89,6 +89,11 @@ const loadingProps = {
     // 自定类名
     customClass: {
         type: String,
+    },
+    //加载图标样式
+    loadIconStyle: {
+        default: {width: "220px", height: "220px"},
+        type: Object as PropType<CSSProperties>
     }
 };
 
@@ -266,8 +271,9 @@ export default defineComponent({
 
                                     {/*加载中状态*/}
                                     <div v-Show={state.value === 0} class="m-loading-load">
-                                        <div class={['m-loading-animation', 'm-loading-lottieName-' + props.lottieName]}>
-                                            <lottie animationData={animationDataMap[props.lottieName]}/>
+                                        <div
+                                            class={['m-loading-animation', 'm-loading-lottieName-' + props.lottieName]}>
+                                            <lottie loadIconStyle={props.loadIconStyle} animationData={animationDataMap[props.lottieName]}/>
                                         </div>
                                         {
                                             !props.progressBar && props?.loadTextOptions?.text ?
