@@ -229,7 +229,7 @@
 
 .m-model-bg-show-enter-active,
 .m-model-bg-show-leave-active {
-	transition: all 0.3s ease-in-out;
+	transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
 }
 
 .m-model-bg-show-leave-active {
@@ -243,11 +243,11 @@
 
 .m-model-bg-show-enter-active .m-modal-window,
 .m-model-bg-show-leave-active .m-modal-window {
-	transition: all 0.3s ease-in-out;
+	transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
 }
 
 .m-model-bg-show-enter-from .m-modal-window,
 .m-model-bg-show-leave-to .m-modal-window {
-	top: 240px;
+	top: 160px;
 	opacity: 0;
 }
