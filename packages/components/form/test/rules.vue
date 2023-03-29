@@ -116,11 +116,11 @@ export default defineComponent({
 				{ required: true, message: '请输入邮箱', trigger: 'blur' },
 				{ type: 'email', message: '请输入正确的邮箱', trigger: 'blur' }
 			],
-			hobby: { required: true, message: '请选择爱好', trigger: 'change' },
+			hobby: { type: 'array', required: true, message: '请选择爱好', trigger: 'change' },
 			address: { required: true, message: '请选择地址', trigger: 'change' },
 			birthday: { required: true, message: '请选择生日', trigger: 'change' },
 			switch: { required: true, message: '请选择开关', trigger: 'change' },
-			treeSelect: { type: 'Array', required: true, validator: validateEmail, trigger: 'change' }
+			treeSelect: { type: 'array', required: true, validator: validateEmail, trigger: 'change' }
 		})
 
 		const Mform = ref<any>(null)
