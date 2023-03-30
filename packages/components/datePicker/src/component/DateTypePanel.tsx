@@ -170,6 +170,7 @@ const DateTypePanel = defineComponent({
                 }
                 list.push(item)
             }
+            console.log('list:', list)
             // 修改为二维数组
             return _.chunk(list, 7);
         });
