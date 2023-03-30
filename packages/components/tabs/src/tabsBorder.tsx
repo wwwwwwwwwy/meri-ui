@@ -116,6 +116,11 @@ export default defineComponent({
             await nextTick()
         })
 
+
+        watch(() => props.data, async (cb) => {
+            overflowScroll()
+        })
+
         // next
         void nextTick(() => {
             overflowScroll();

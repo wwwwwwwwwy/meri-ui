@@ -86,7 +86,7 @@
     "element-resize-detector": "^1.2.4",
     "less": "^4.1.2",
     "lodash": "^4.17.21",
-    "meri-icon": "^1.1.26",
+    "meri-icon": "^1.1.27",
     "npm-auto-bump-patch": "^1.0.4",
     "vite-plugin-dts": "^1.7.0",
     "vue3-lottie": "^2.3.0"

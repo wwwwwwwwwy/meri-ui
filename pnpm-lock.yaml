@@ -29,7 +29,7 @@ specifiers:
   gulp-typescript: ^6.0.0-alpha.1
   less: ^4.1.2
   lodash: ^4.17.21
-  meri-icon: ^1.1.26
+  meri-icon: ^1.1.27
   npm-auto-bump-patch: ^1.0.4
   postcss: ^8.3.9
   postcss-cli: ^9.0.1
@@ -54,7 +54,7 @@ dependencies:
   element-resize-detector: 1.2.4
   less: 4.1.3
   lodash: 4.17.21
-  meri-icon: 1.1.26
+  meri-icon: 1.1.27
   npm-auto-bump-patch: 1.0.4
   vite-plugin-dts: 1.7.3_vite@2.9.15
   vue3-lottie: 2.5.0_vue@3.2.47
@@ -5810,8 +5810,8 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
-  /meri-icon/1.1.26:
-    resolution: {integrity: sha512-CeJTFPTe5+PJA4eZDRqtR3BVTHfV+IwqkSUOUKN+4Ah32esPugCkNdHs++6hx6VvKsEuobOEBFTrOpsR8ksU3A==}
+  /meri-icon/1.1.27:
+    resolution: {integrity: sha512-MaL3lkbnPZ5OLWgmxrE2D+yPuMpw0sItOBWMDvvXnQweq/POHPlrx1QqmQYSHIuLcHybuvFMMIy7rGUrArgSlQ==}
     dependencies:
       core-js: 3.29.1
       vue: 3.2.47
