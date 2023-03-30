@@ -9,7 +9,6 @@
 				:lineType="lineTypeValue"
 				:space="spaceValue"
 				:defaultColor="defaultColorValue"
-				@change="onCurChanged"
 			>
 				<m-step
 					:index="0"
@@ -35,7 +34,6 @@
 				:lineType="lineTypeValue"
 				:space="spaceValue"
 				:defaultColor="defaultColorValue"
-				@change="onCurChanged"
 			>
 				<m-step :index="0" :title="'第一次验收第一次验收第一次验收'"></m-step>
 				<m-step :index="1" :title="'第二次验收'"></m-step>
@@ -215,9 +213,6 @@ export default defineComponent({
 		const change5 = (data: string, obj: any) => {
 			tipsValue.value = obj.label
 		}
-		const onCurChanged = (cur: any, e: any) => {
-			console.log(cur, e)
-		}
 		return {
 			sizeList,
 			spaceList,
@@ -237,8 +232,7 @@ export default defineComponent({
 			change1,
 			change3,
 			change4,
-			change5,
-			onCurChanged
+			change5
 		}
 	}
 })

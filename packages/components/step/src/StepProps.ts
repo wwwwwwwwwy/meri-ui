@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-11 16:30:14
+ * @LastEditTime: 2023-03-30 17:18:29
  * @Description:
  */
 import { PropType } from 'vue'
@@ -36,7 +36,7 @@ export const stepProps = {
 	// 节点状态
 	status: {
 		type: String as PropType<string>,
-		default: ''
+		default: null
 	}
 } as const
 export default stepProps

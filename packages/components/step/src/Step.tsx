@@ -2,31 +2,26 @@
 /*
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-27 18:50:33
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-03-30 18:44:12
  * @Description:
  */
-import { defineComponent, h, ref, PropType, computed, onMounted, inject, watch } from 'vue'
-
+import { defineComponent, h, computed, onMounted, inject } from 'vue'
 import { stepProps } from './StepProps'
 import * as components from 'meri-icon'
 import 'meri-icon/lib/style.css'
-import position from '../../utils/position'
+
 const Step = defineComponent({
     name: 'Step',
     props: stepProps,
     inject: ['stepsProps'],
-    setup(props, { slots, attrs, emit }) {
+    setup(props, { slots }) {
         const parentProps = inject('parentProps')
         const active = inject('activeStep')
-        const IconMeriActionDone = components['IconMeriActionDone']
         let titleSize: number
         let CurrenIcon: any
-        let activeStep: number
         onMounted(() => {
-            activeStep = active.value * 1
             let parentList = document.getElementsByClassName('m-steps')
-            let parentIndex = 0
             for (let i = 0; i < parentList.length; i++) {
                 let itemList = parentList[i].getElementsByClassName('m-step-line')
                 itemList.length ? (itemList[itemList.length - 1].style.display = 'none') : ''
@@ -36,10 +31,10 @@ const Step = defineComponent({
             }
         })
         // item点击事件
-        function itemChange(item: number, e: any) {
-            if (parentProps.readonly == 'true') return
+        function itemChange(item: number, event: any) {
+            if (parentProps.category === 'default' || parentProps.readonly == 'true') return
             // 将当前index赋值
-            parentProps.changeModel(item.index)
+            parentProps.changeModel(item, event)
         }
         // 设置间距padding
         const stylePadding = computed(() => {
@@ -47,38 +42,41 @@ const Step = defineComponent({
                 Number(props.space)
             }
             return {
-                '--padding-vertical': parentProps.layout == 'vertical' ? parentProps.space + 'px' : 0,
-                '--padding-horizontal': parentProps.layout == 'horizontal' ? parentProps.space / 2 + 'px' : 0
+                '--padding-vertical': parentProps.layout === 'vertical' ? parentProps.space + 'px' : 0,
+                '--padding-horizontal': parentProps.layout === 'horizontal' ? parentProps.space / 2 + 'px' : 0
             }
         })
+        const renderTitle = () => {
+            return <div class="m-step-title">{slots.title ? slots.title?.() : props.title}</div>
+        }
         return () => {
-            const { category, source, layout, size, lineType, defaultColor, readonly, space } = parentProps
+            const { category, layout, size, lineType, defaultColor, readonly } = parentProps
             const { title, description, color, status, icon, index } = props
             const lineClass = [`m-step-line-${category}-${size}`, 'm-step-line', `line-${lineType}`]
             const markClass = [
                 'm-step-item',
                 `m-step-mark-${size}-${category}`,
                 category !== 'default' && readonly == 'true' && 'm-step-label-not',
-                category !== 'default' && !readonly && 'm-step-label-hover'
+                category !== 'default' && readonly == 'false' && 'm-step-label-hover'
             ]
             const markContentClass = [
                 `m-step-mark-${size}-${category}-content`,
-                `${category == 'default'}` && `${status}` && `m-step-${status}`
+                `${category === 'default'}` && `${status}` && `is-${status}`
             ]
-            if (category == 'icon') {
-                CurrenIcon = components[icon]
-            }
+
             const mainClassName = ['m-step-main', `m-step-${size}`]
             if (category !== 'default') {
-                if (readonly == 'true') {
-                    mainClassName.push('m-step-main-not')
-
-                } else {
+                if (readonly == 'false') {
                     mainClassName.push('m-step-main-hover')
+                } else {
+                    mainClassName.push('m-step-main-not')
                 }
             }
-            // 间距设置
+            if (category === 'icon') {
+                CurrenIcon = components[icon]
+            }
             titleSize = slots.title ? new Blob([slots.title?.()[0].children]).size : new Blob([title]).size
+
             return (
                 <div
                     class={[`m-step-item-${layout}`]}
@@ -92,9 +90,9 @@ const Step = defineComponent({
                 >
                     <div class={lineClass}></div>
                     <div class={markClass}>
-                        {category == 'icon' ? (
+                        {category === 'icon' ? (
                             <CurrenIcon
-                                size={size == 'small' ? 16 : 20}
+                                size={size === 'small' ? 16 : 20}
                                 color={active.value >= index ? '#246FE5' : ''}
                             ></CurrenIcon>
                         ) : defaultColor == 'false' && category === 'default' && color ? (
@@ -111,11 +109,11 @@ const Step = defineComponent({
                                 ]}
                                 style={{ backgroundColor: category === 'default' && !status ? color : '' }}
                             >
-                                {category == 'number' ? (
+                                {category === 'number' ? (
                                     index < active.value ? (
                                         <svg
-                                            width={size == 'small' ? 8 : 10}
-                                            height={size == 'small' ? 8 : 10}
+                                            width={size === 'small' ? 8 : 10}
+                                            height={size === 'small' ? 8 : 10}
                                             viewBox="0 0 9 7"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
@@ -138,20 +136,20 @@ const Step = defineComponent({
                         class={mainClassName}
                         style={{
                             marginLeft:
-                                layout == 'vertical'
-                                    ? category == 'default'
+                                layout === 'vertical'
+                                    ? category === 'default'
                                         ? '16px'
-                                        : size == 'medium'
+                                        : size === 'medium'
                                             ? '32px'
                                             : '24px'
                                     : 0,
                             marginTop:
                                 layout == 'horizontal'
-                                    ? size == 'medium'
-                                        ? category == 'default'
+                                    ? size === 'medium'
+                                        ? category === 'default'
                                             ? '16px'
                                             : '28px'
-                                        : category == 'default'
+                                        : category === 'default'
                                             ? '14px'
                                             : '20px'
                                     : 0
@@ -159,11 +157,11 @@ const Step = defineComponent({
                     >
                         {titleSize >= 30 ? (
                             <m-tips content={slots.title ? slots.title?.()[0].children : title} showArrow={false} placement={'top-start'} theme="darkTransparent">
-                                <div class="m-step-title">{slots.title ? slots.title?.() : title}</div>
+                                {renderTitle()}
                             </m-tips>
-                        ) : (
-                            <div class="m-step-title">{slots.title ? slots.title?.() : title}</div>
-                        )}
+                        ) :
+                            renderTitle()
+                        }
                         <div class="m-step-description">{slots.description ? slots.description?.() : description}</div>
                     </div>
                 </div>

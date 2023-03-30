@@ -5,7 +5,6 @@
 			v-model="model1"
 			:readonly="readonlyValue"
 			:style="{ marginTop: layoutValue == 'horizontal' ? '100px' : '50px' }"
-			:source="activities"
 			:size="sizeValue"
 			:layout="layoutValue"
 			:lineType="lineTypeValue"

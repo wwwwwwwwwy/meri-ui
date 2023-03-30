@@ -1,320 +1,311 @@
 .m-step-index {
-	font-family: 'Microsoft YaHei UI';
-	font-style: normal;
-	font-weight: 400;
-	color: var(--gray-500);
+    font-family: 'Microsoft YaHei UI';
+    font-style: normal;
+    font-weight: 400;
+    color: var(--gray-500);
 }
 
 .m-step-medium {
-	font-size: 16px;
+    font-size: 16px;
 }
 
 .m-step-small {
-	font-size: 14px;
+    font-size: 14px;
 }
 
 .item-position(@left, @top) {
-	left: @left;
-	top: @top;
+    left: @left;
+    top: @top;
 }
 
 .node-status(@width, @height) {
-	width: @width;
-	height: @height;
-	border-radius: 90px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+    width: @width;
+    height: @height;
+    border-radius: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .item-content {
-	font-family: 'Microsoft YaHei';
-	height: 24px;
-	line-height: 24px;
-	color: var(--gray-900);
-	max-width: 160px;
-	min-width: 160px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+    font-family: 'Microsoft YaHei';
+    height: 24px;
+    line-height: 24px;
+    color: var(--gray-900);
+    max-width: 160px;
+    min-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .item-description {
-	line-height: 18px;
-	font-family: 'Arial';
-	font-size: 12px;
-	color: var(--gray-500);
-	max-width: 160px;
-	word-break: break-all;
+    line-height: 18px;
+    font-family: 'Arial';
+    font-size: 12px;
+    color: var(--gray-500);
+    max-width: 160px;
+    word-break: break-all;
 }
 
 .m-steps-vertical {
-	flex-direction: column;
+    flex-direction: column;
 
-	.m-step-item-vertical {
-		position: relative;
-		--padding-vertical: 0;
-		padding-bottom: var(--padding-vertical);
+    .m-step-item-vertical {
+        position: relative;
+        --padding-vertical: 0;
+        padding-bottom: var(--padding-vertical);
 
-		.m-step-line-default-medium {
-			position: absolute;
-			height: 100%;
-			.item-position(6px, 4px);
-		}
+        .m-step-line-default-medium {
+            position: absolute;
+            height: 100%;
+            .item-position(6px, 4px);
+        }
 
-		.m-step-line-number-medium,
-		.m-step-line-icon-medium {
-			position: absolute;
-			height: 100%;
-			.item-position(12px, 4px);
-		}
+        .m-step-line-number-medium,
+        .m-step-line-icon-medium {
+            position: absolute;
+            height: 100%;
+            .item-position(12px, 4px);
+        }
 
-		.m-step-line-default-small {
-			position: absolute;
-			height: 100%;
-			.item-position(5px, 4px);
-		}
+        .m-step-line-default-small {
+            position: absolute;
+            height: 100%;
+            .item-position(5px, 4px);
+        }
 
-		.m-step-line-number-small,
-		.m-step-line-icon-small {
-			position: absolute;
-			height: calc(100% - 2px);
-			.item-position(8px, 4px);
-		}
+        .m-step-line-number-small,
+        .m-step-line-icon-small {
+            position: absolute;
+            height: calc(100% - 2px);
+            .item-position(8px, 4px);
+        }
 
-		.line-dashed {
-			border-left: 1px dashed;
-			// border-color: var(--gray-400);
-		}
+        .line-dashed {
+            border-left: 1px dashed;
+        }
 
-		.line-solid {
-			border-left: 1px solid;
-			// border-color: var(--gray-400);
-		}
-		.m-step-line {
-			border-color: var(--gray-400);
-		}
+        .line-solid {
+            border-left: 1px solid;
+        }
 
-		.m-step-item {
-			position: absolute;
-			left: 0px;
-			top: 4px;
-			background: var(--gray-0);
-		}
+        .m-step-line {
+            border-color: var(--gray-400);
+        }
 
-		.m-step-main {
-			position: relative;
-			top: -4px;
-			padding: 4px 8px;
-			border-radius: 4px;
+        .m-step-item {
+            position: absolute;
+            left: 0px;
+            top: 4px;
+            background: var(--gray-0);
+        }
 
-			.m-step-title {
-				.item-content();
-			}
+        .m-step-main {
+            position: relative;
+            top: -4px;
+            padding: 4px 8px;
+            border-radius: 4px;
 
-			.m-step-description {
-				.item-description();
-			}
-		}
-	}
+            .m-step-title {
+                .item-content();
+            }
+
+            .m-step-description {
+                .item-description();
+            }
+        }
+    }
 }
 
 .m-steps-horizontal {
-	.m-step-item-horizontal {
-		position: relative;
-		--padding-horizontal: 0;
-		padding-left: var(--padding-horizontal);
-		padding-right: var(--padding-horizontal);
+    .m-step-item-horizontal {
+        position: relative;
+        --padding-horizontal: 0;
+        padding-left: var(--padding-horizontal);
+        padding-right: var(--padding-horizontal);
 
-		.m-step-line-default-medium {
-			position: absolute;
-			width: 100%;
-			.item-position(calc(50% - 6px), 6px);
-		}
+        .m-step-line-default-medium {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 6px), 6px);
+        }
 
-		.m-step-line-number-medium,
-		.m-step-line-icon-medium {
-			position: absolute;
-			width: 100%;
-			.item-position(calc(50% - 12px), 12px);
-		}
+        .m-step-line-number-medium,
+        .m-step-line-icon-medium {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 12px), 12px);
+        }
 
-		.m-step-line-default-small {
-			position: absolute;
-			width: 100%;
-			.item-position(calc(50% - 4px), 5px);
-		}
+        .m-step-line-default-small {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 4px), 5px);
+        }
 
-		.m-step-line-number-small,
-		.m-step-line-icon-small {
-			position: absolute;
-			width: 100%;
-			.item-position(calc(50% - 7px), 8px);
-		}
+        .m-step-line-number-small,
+        .m-step-line-icon-small {
+            position: absolute;
+            width: 100%;
+            .item-position(calc(50% - 7px), 8px);
+        }
 
-		.line-dashed {
-			border-top: 1px dashed;
-			// border-color: var(--gray-400);
-		}
+        .line-dashed {
+            border-top: 1px dashed;
+        }
 
-		.line-solid {
-			border-top: 1px solid;
-			// border-color: var(--gray-400);
-		}
-		.m-step-line {
-			border-color: var(--gray-400);
-		}
+        .line-solid {
+            border-top: 1px solid;
+        }
 
-		// .m-steps-dashed {
-		// 	border-top: 1px dashed;
-		// 	border-color: var(--gray-400);
-		// }
+        .m-step-line {
+            border-color: var(--gray-400);
+        }
 
-		// .m-steps-solid {
-		// 	border-top: 1px solid;
-		// 	border-color: var(--gray-400);
-		// }
+        .m-step-item {
+            position: absolute;
+            top: 0;
+            // left: calc(50% - 5px);
+            background: var(--gray-0);
+        }
 
-		.m-step-item {
-			position: absolute;
-			top: 0;
-			// left: calc(50% - 5px);
-			background: var(--gray-0);
-		}
+        .m-step-main {
+            position: relative;
+            padding: 4px 8px;
+            border-radius: 4px;
 
-		.m-step-main {
-			position: relative;
-			padding: 4px 8px;
-			border-radius: 4px;
+            .m-step-title {
+                .item-content();
+                text-align: center;
+            }
 
-			.m-step-title {
-				.item-content();
-				text-align: center;
-			}
-
-			.m-step-description {
-				.item-description();
-				text-align: center;
-			}
-		}
-	}
+            .m-step-description {
+                .item-description();
+                text-align: center;
+            }
+        }
+    }
 }
 
 .m-steps {
-	.m-step-mark-medium-default {
-		.node-status(12px, 12px);
-		background-color: var(--gray-0);
-		left: calc(50% - 6px);
-	}
+    .m-step-mark-medium-default {
+        .node-status(12px, 12px);
+        background-color: var(--gray-0);
+        left: calc(50% - 6px);
+    }
 
-	.m-step-mark-small-default {
-		.node-status(10px, 10px);
-		background-color: var(--gray-0);
-		left: calc(50% - 5px);
-	}
+    .m-step-mark-small-default {
+        .node-status(10px, 10px);
+        background-color: var(--gray-0);
+        left: calc(50% - 5px);
+    }
 
-	.m-step-mark-medium-number,
-	.m-step-mark-medium-icon {
-		.node-status(24px, 24px);
-		background-color: var(--gray-0);
-		left: calc(50% - 12px);
-	}
+    .m-step-mark-medium-number,
+    .m-step-mark-medium-icon {
+        .node-status(24px, 24px);
+        background-color: var(--gray-0);
+        left: calc(50% - 12px);
+    }
 
-	.m-step-mark-small-number,
-	.m-step-mark-small-icon {
-		.node-status(16px, 16px);
-		background-color: var(--gray-0);
-		left: calc(50% - 8px);
-	}
+    .m-step-mark-small-number,
+    .m-step-mark-small-icon {
+        .node-status(16px, 16px);
+        background-color: var(--gray-0);
+        left: calc(50% - 8px);
+    }
 
-	.m-step-mark-medium-default-content {
-		width: 8px;
-		height: 8px;
-		border-radius: 90px;
-	}
+    .m-step-mark-medium-default-content {
+        width: 8px;
+        height: 8px;
+        border-radius: 90px;
+    }
 
-	.m-step-mark-small-default-content {
-		width: 6px;
-		height: 6px;
-		border-radius: 90px;
-	}
+    .m-step-mark-small-default-content {
+        width: 6px;
+        height: 6px;
+        border-radius: 90px;
+    }
 
-	.m-step-mark-medium-number-content,
-	.m-step-mark-medium-icon-content {
-		.node-status(20px, 20px);
-		line-height: 24px;
-		font-size: 12px;
-		border: 1px solid;
-		border-color: var(--gray-500);
-	}
+    .m-step-mark-medium-number-content,
+    .m-step-mark-medium-icon-content {
+        .node-status(20px, 20px);
+        line-height: 24px;
+        font-size: 12px;
+        border: 1px solid;
+        border-color: var(--gray-500);
+    }
 
-	.m-step-mark-small-number-content,
-	.m-step-mark-small-icon-content {
-		.node-status(14px, 14px);
-		line-height: 14px;
-		font-size: 10px;
-		border: 1px solid;
-		border-color: var(--gray-500);
-	}
+    .m-step-mark-small-number-content,
+    .m-step-mark-small-icon-content {
+        .node-status(14px, 14px);
+        line-height: 14px;
+        font-size: 10px;
+        border: 1px solid;
+        border-color: var(--gray-500);
+    }
 
-	.m-step-mark-active {
-		border-color: var(--blue-500) !important;
-		background-color: var(--blue-500);
+    .m-step-mark-active {
+        border-color: var(--blue-500) !important;
+        background-color: var(--blue-500);
 
-		.m-step-index {
-			color: var(--gray-0);
-		}
-	}
+        .m-step-index {
+            color: var(--gray-0);
+        }
+    }
 
-	.m-step-mark-success {
-		border-color: var(--blue-500) !important;
+    .m-step-mark-success {
+        border-color: var(--blue-500) !important;
 
-		.m-step-index {
-			color: var(--gray-0);
-		}
-	}
+        .m-step-index {
+            color: var(--gray-0);
+        }
+    }
 
-	.m-bg-default {
-		background-color: var(--gray-400);
-	}
+    .m-bg-default {
+        background-color: var(--gray-400);
+    }
 
-	.m-step-main-hover {
-		&:hover {
-			cursor: pointer;
-			background-color: var(--gray-200);
-		}
-	}
+    .m-step-main-hover {
+        &:hover {
+            cursor: pointer;
+            background-color: var(--gray-200);
+        }
+    }
 
-	.m-step-main-not {
-		&:hover {
-			cursor: not-allowed;
-		}
-	}
+    .m-step-main-not {
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
 
-	.m-step-label-not {
-		&:hover {
-			cursor: not-allowed;
-		}
-	}
+    .m-step-label-not {
+        &:hover {
+            cursor: not-allowed;
+        }
+    }
 
-	.m-step-label-hover {
-		&:hover {
-			cursor: pointer;
-		}
-	}
-}
-.m-step-default {
-	background-color: var(--gray-400);
+    .m-step-label-hover {
+        &:hover {
+            cursor: pointer;
+        }
+    }
 }
 
-.m-step-finish {
-	background-color: var(--blue-500);
-}
+.m-step-item {
+    .is-default {
+        background-color: var(--gray-400);
+    }
 
-.m-step-error {
-	background-color: var(--red-500);
-}
+    .is-finish {
+        background-color: var(--blue-500);
+    }
 
-.m-step-success {
-	background-color: var(--green-500);
+    .is-error {
+        background-color: var(--red-500);
+    }
+
+    .is-success {
+        background-color: var(--green-500);
+    }
 }
