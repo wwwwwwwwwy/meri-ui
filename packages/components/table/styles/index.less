@@ -286,7 +286,15 @@
 		}
 
 		&::-webkit-scrollbar-thumb {
-			border-radius: 5px !important;
+			border-radius: 10px !important;
+			border-style: dashed !important;
+			border-color: transparent !important; // 滚动
+			border-width: 2px !important; // 往内压缩时注意 外部的宽高和这个宽高是否合适，否则有可能导致内压缩宽度不够显示不出来
+			background-clip: padding-box !important; // 背景将被限制在
+
+			&:hover {
+				background: var(--gray-400) !important;
+			}
 		}
 	}
 
