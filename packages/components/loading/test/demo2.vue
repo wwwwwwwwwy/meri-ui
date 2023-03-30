@@ -18,6 +18,13 @@ const l = loading.service({
   lottieName: "ball",
   loadTextOptions: {
     text: "加载中",
+    style:{
+      top: '-15px'
+    }
+  },
+  loadIconStyle: {
+    width: "100px",
+    height: "100px",
   },
 })
 loading.service({
@@ -25,6 +32,10 @@ loading.service({
   fullscreen: false,
   duration: 30000,
   lottieName: "ball",
+  loadIconStyle: {
+    width: "100px",
+    height: "100px",
+  },
 })
 
 
