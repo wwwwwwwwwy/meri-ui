@@ -150,26 +150,64 @@ const DaterangePanel = defineComponent({
 
 
         // 事件 - 第一个面板选中
-        const handleFirstPanelChange = (value: object, selectValue: string) => {
+        const handleFirstPanelChange = (value: object, selectValue: string, type: string) => {
+            // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
+            if (type && type === 'next') {
+                handleSecondPanelChange(value, selectValue, type)
+                return;
+            }
+            // 1. 开始、结束时间都已选中，需要重置开始时间
             if (helpGetSelectCount(2)) {
-                // 清空第二个面板选中项
+                // 1.1 清空第二个面板选中项
                 secondPanel.value = {startTime: '', endTime: ''};
+                // 1.2 给第一个面板赋开始时间
                 firstPanel.value = {startTime: selectValue, endTime: ''};
-                // 重置hover值
+                // 1.3 重置hover值
                 hoverLastValue.value = '';
             } else {
-                firstPanel.value = value as IRangeSelectTime;
+                // 2. 只有一个被选中或者都未选中
+                const {startTime} = firstPanel.value;
+                //    2.1 通过第二个面板触发第一个面板的选中：
+                //        2.1.1 当前选中的开始时间在第一个面板上：当前选中值赋给第一个看板的endTime
+                //        2.1.2 当前选中的开始时间在第二个面板上：当前选中值赋给第一个看板的startTime
+                if (type && type === 'prevent') {
+                    startTime ? firstPanel.value.endTime = selectValue : firstPanel.value.startTime = selectValue;
+                } else {
+                    // 2.2 常规触发第一个面板的选中，直接给第一个看板的开始、结束时间赋值
+                    firstPanel.value = value as IRangeSelectTime;
+                }
             }
         }
         // 事件 - 第二个面板选中
-        const handleSecondPanelChange = (value: object, selectValue: string) => {
+        const handleSecondPanelChange = (value: object, selectValue: string, type: string) => {
+            // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
+            if (type && type === 'prevent') {
+                handleFirstPanelChange(value, selectValue, type)
+                return;
+            }
+
+            // 1. 开始、结束时间都已选中，需要重置选中时间
             if (helpGetSelectCount(2)) {
+                // 1.1 清空第一个面板选中项
                 firstPanel.value = {startTime: '', endTime: ''};
+                // 1.2 给第二个面板赋开始时间
                 secondPanel.value = {startTime: selectValue, endTime: ''};
                 // 重置hover值
                 hoverLastValue.value = '';
             } else {
-                secondPanel.value = value as IRangeSelectTime;
+                // 2. 开始时间已选中，设置结束时间/开始、结束时间都未选中
+                const {startTime} = secondPanel.value;
+                // 2.1 通过第一个面板触发的第二个面板的选中：
+                //     2.1.1 当前选中的开始时间属于第二个面板，需要将原有的startTime赋值给endTime，startTime重新赋值为当前选中时间
+                //     2.1.2 当前选中的开始时间属于第一个面板，需要给第二看板的开始时间赋值
+                if (type && type === 'next') {
+                    startTime ?
+                        secondPanel.value = {startTime: selectValue, endTime: startTime} :
+                        secondPanel.value = {startTime: selectValue, endTime: ''};
+                } else {
+                    // 2.2 正常触发第二个面板的选中，直接赋当前的开始、结束时间
+                    secondPanel.value = value as IRangeSelectTime;
+                }
             }
         }
 
@@ -225,7 +263,6 @@ const DaterangePanel = defineComponent({
         }
 
         const renderUI = () => {
-            console.log(props.timePicker);
             return (
                 <div
                     class={[

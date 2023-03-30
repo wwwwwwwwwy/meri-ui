@@ -78,7 +78,7 @@ const Step = defineComponent({
                 }
             }
             // 间距设置
-            titleSize = new Blob([title]).size
+            titleSize = slots.title ? new Blob([slots.title?.()[0].children]).size : new Blob([title]).size
             return (
                 <div
                     class={[`m-step-item-${layout}`]}
@@ -158,7 +158,7 @@ const Step = defineComponent({
                         }}
                     >
                         {titleSize >= 30 ? (
-                            <m-tips content={title} showArrow={false} placement={'top-start'} theme="darkTransparent">
+                            <m-tips content={slots.title ? slots.title?.()[0].children : title} showArrow={false} placement={'top-start'} theme="darkTransparent">
                                 <div class="m-step-title">{slots.title ? slots.title?.() : title}</div>
                             </m-tips>
                         ) : (

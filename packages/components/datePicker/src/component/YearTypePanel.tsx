@@ -71,13 +71,13 @@ const YearTypePanel = defineComponent({
         // 行数据，展示10年，如（2020-2029年）
         let rows = computed(() => {
             let startYear = _.floor(bannerSelectedYear.value, -1);
-            let endYear = props.isRange ? startYear + 9 : startYear + 11;
+            let endYear = startYear + 11;
             let list = [];
             for (let i = startYear; i <= endYear; i++) {
                 list.push({
                     id: i.toString(),
                     name: `${i}年`,
-                    isNextPanel: !props.isRange && endYear - i < 2, // 是否是下个看板的年份
+                    type: endYear - i < 2 ? 'next' : '', // 是否是下个看板的年份
                     disabled: (!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) ||
                         (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string))
                 })
@@ -129,7 +129,7 @@ const YearTypePanel = defineComponent({
             }
         }
         // 事件 - 年点击
-        const handleYearClick = (value: string, disabled: boolean) => {
+        const handleYearClick = (value: string, disabled: boolean, type: string) => {
             if (disabled) return;
             // 1. 单选
             if (!props.isRange) {
@@ -138,7 +138,7 @@ const YearTypePanel = defineComponent({
             } else {
                 // 2. 时间区间
                 const {startTime, endTime} = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, value)
-                emit('change', {startTime, endTime}, value);
+                emit('change', {startTime, endTime}, value, type);
             }
         }
         // 事件 - 单元格鼠标移入事件
@@ -212,7 +212,9 @@ const YearTypePanel = defineComponent({
                                                         props.selectResult,
                                                         props.hoverLastValue,
                                                         props.rangeType,
-                                                        'YYYY') ? 'range' : '',
+                                                        'YYYY',
+                                                        tdItem.type
+                                                    ) ? 'range' : '',
                                                         helpGetTdCurrentClassName(
                                                             props.isRange,
                                                             props.selectResult,
@@ -226,11 +228,11 @@ const YearTypePanel = defineComponent({
                                                                 'year-node__text',
                                                                 (tdItem && tdItem.id === currentYear.toString()) && 'today',
                                                                 (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
-                                                                tdItem.isNextPanel && 'other',
+                                                                tdItem.type && 'other',
                                                                 tdItem.disabled && 'disabled'
                                                             ]}
                                                             onClick={() => {
-                                                                handleYearClick(tdItem.id, tdItem.disabled)
+                                                                handleYearClick(tdItem.id, tdItem.disabled, tdItem.type)
                                                             }}
                                                             onMouseenter={() => {
                                                                 handleNodeMouseenter(tdItem.id, tdItem.disabled)
