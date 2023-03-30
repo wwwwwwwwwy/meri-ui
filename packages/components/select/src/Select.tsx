@@ -264,7 +264,6 @@ const Select = defineComponent({
 				updateModelValue()
 				blur()
 				emit('change', getSelectIds.value, cacheSelectItems.value)
-
 				return
 			}
 			if (!getSelectIdsArray.value.includes(el.id)) {

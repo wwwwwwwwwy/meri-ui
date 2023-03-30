@@ -1,5 +1,5 @@
 <template>
-	<div class='container'>
+	<div class="container">
 		<m-steps
 			style='margin:0 auto'
 			v-model='model1'
@@ -18,23 +18,58 @@
 			<b>配置项</b>
 			<p>
 				<b>size：</b>
-				<m-dropdown :options='sizeList' :text='sizeValue' type='button' trigger='click' @change='change' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="sizeList"
+					:text="sizeValue"
+					type="button"
+					trigger="click"
+					@change="change"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>space：</b>
-				<m-dropdown :options='spaceList' :text='spaceValue' type='button' trigger='click' @change='change3' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="spaceList"
+					:text="spaceValue"
+					type="button"
+					trigger="click"
+					@change="change3"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>layout：</b>
-				<m-dropdown :options='layoutList' :text='layoutValue' type='button' trigger='click' @change='change0' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="layoutList"
+					:text="layoutValue"
+					type="button"
+					trigger="click"
+					@change="change0"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>lineType：</b>
-				<m-dropdown :options='lineTypeList' :text='lineTypeValue' type='button' trigger='click' @change='change1' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="lineTypeList"
+					:text="lineTypeValue"
+					type="button"
+					trigger="click"
+					@change="change1"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 			<p>
 				<b>readonly：</b>
-				<m-dropdown :options='readonlyList' :text='readonlyValue' type='button' trigger='click' @change='change5' placement='bottom-end'></m-dropdown>
+				<m-dropdown
+					:options="readonlyList"
+					:text="readonlyValue"
+					type="button"
+					trigger="click"
+					@change="change5"
+					placement="bottom-end"
+				></m-dropdown>
 			</p>
 		</div>
 	</div>
