@@ -120,7 +120,9 @@ const Checkbox = defineComponent({
                     <span class={checkboxClass}>
                         {icon}
                     </span>
-                    {slots.default?.() || props.label}
+                    <span class="checkbox-label">
+                        {slots.default?.() || props.label}
+                    </span>
                 </div>
             )
         }
