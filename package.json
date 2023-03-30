@@ -31,7 +31,7 @@
     "doc:dev": "vitepress dev --host",
     "build:docs": "vitepress build",
     "serve": "./node_modules/.bin/vitepress serve",
-    "dev": "pnpm -C play dev",
+    "dev": "pnpm -C play dev --force",
     "sync_version": "bump-version",
     "build": "gulp -f build/index.ts",
     "push_build": "npm run sync_version && gulp -f build/index.ts",
