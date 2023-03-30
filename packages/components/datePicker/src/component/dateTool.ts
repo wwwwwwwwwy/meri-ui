@@ -8,7 +8,12 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
     const {startTime = '', endTime = '', type = ''} = selectResult as IRangeSelectTime;
     const currentSelect = startTime || endTime;
 
-    if (!currentSelect || (!hoverLastValue && startTime && !endTime) || nodeType) return false;
+    if (!currentSelect // 1. 开始、结束时间都未选中
+        || (!hoverLastValue && startTime && !endTime)// 2. 只选中了开始时间，还未hover到任何节点
+        || (nodeType === 'next' && rangeType === 'start')// 3. 开始面板上，显示的下个月数据，hover时，背景色作用到下个月面板上
+        || (nodeType === 'prevent' && rangeType === 'end')// 4. 结束面板上，显示的上个月数据，hover时，背景色作用到上个月面板上
+    )
+        return false;
 
     let startValue = startTime;
     let endValue = endTime;

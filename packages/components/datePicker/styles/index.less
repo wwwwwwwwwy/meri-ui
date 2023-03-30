@@ -247,10 +247,10 @@
           cursor: not-allowed;
         }
 
-        //&:hover:not(.other,.current,.disabled) {
-        //  color: #fff;
-        //  background: var(--blue-400);
-        //}
+        &:hover:not(.current,.disabled) {
+          //color: #fff;
+          background: var(--gray-200);
+        }
       }
     }
 
@@ -262,6 +262,11 @@
     &.range {
       .date-node, .year-node {
         background: var(--blue-100);
+
+        .date-node__text:not(.current,.disabled), .year-node__text:not(.current,.disabled) {
+          background: var(--blue-100);
+        }
+
       }
 
       &.current-start {
