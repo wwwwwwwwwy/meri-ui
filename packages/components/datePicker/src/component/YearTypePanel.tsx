@@ -11,7 +11,7 @@ import {DaterangePanelProps} from './DaterangePanelProps'
 const YearTypePanel = defineComponent({
     name: "YearTypePanel",
     props: DaterangePanelProps,
-    emits: ['change', 'handleMouseenter'],
+    emits: ['change', 'handleMouseenter', 'handlePanelShowChange'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
@@ -88,7 +88,11 @@ const YearTypePanel = defineComponent({
         let bannerYearText = computed(() => {
             let startYear = _.floor(bannerSelectedYear.value, -1);
             let endYear = startYear + 9;
-            return `${startYear}年 - ${endYear}年`;
+            return {
+                startYear,
+                endYear,
+                title: `${startYear}年 - ${endYear}年`,
+            };
         })
         /*计算属性 - end*/
 
@@ -104,6 +108,12 @@ const YearTypePanel = defineComponent({
         watch(() => attrs.modelValue, (newValue: any, oldValue: any) => {
             selectedResult.value = newValue;
         })
+        // 监听顶部时间范围切换
+        watch(() => bannerYearText.value, (newValue) => {
+            const {startYear, endYear} = newValue;
+            emit('handlePanelShowChange', {startTime: startYear.toString(), endTime: endYear.toString()})
+        }, {deep: true, immediate: true})
+
 
         // 帮助 - 当前选中项
         let helpGetIsCurrent = (value: string) => {
@@ -189,7 +199,7 @@ const YearTypePanel = defineComponent({
                             {/*    v-model={selectedYear.value}*/}
                             {/*    options={years.value}*/}
                             {/*/>*/}
-                            <span>{bannerYearText.value}</span>
+                            <span>{bannerYearText.value.title}</span>
                             <IconMeriComponentArrowRight
                                 color='#8B949E'
                                 hoverColor='#246FE5'
@@ -213,7 +223,7 @@ const YearTypePanel = defineComponent({
                                                         props.hoverLastValue,
                                                         props.rangeType,
                                                         'YYYY',
-                                                        tdItem.type
+                                                        props.otherPanelShow
                                                     ) ? 'range' : '',
                                                         helpGetTdCurrentClassName(
                                                             props.isRange,

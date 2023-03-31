@@ -12,7 +12,7 @@ import {DaterangePanelProps} from './DaterangePanelProps'
 const DateTypePanel = defineComponent({
     name: "DateTypePanel",
     props: DaterangePanelProps,
-    emits: ['change', 'handleMouseenter'],
+    emits: ['change', 'handleMouseenter', 'handlePanelShowChange'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
@@ -130,27 +130,27 @@ const DateTypePanel = defineComponent({
                 // 1. 选择单独的某一天：前后补充临近月份的数据；2. 选择范围：前后补充空格
                 if (firstDayWeek > i) {
                     // if (!props.isRange) {
-                        // 1. 前面空白补充上个月的信息（当前选中月是否是1月份）
-                        let preventDayItem = preventMonthEndDay - (firstDayWeek - i) + 1;
-                        item = {
-                            id: preventDayItem,
-                            value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
-                            type: 'prevent',
-                            actualMonth: preventMonth,
-                            actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value),
-                        };
+                    // 1. 前面空白补充上个月的信息（当前选中月是否是1月份）
+                    let preventDayItem = preventMonthEndDay - (firstDayWeek - i) + 1;
+                    item = {
+                        id: preventDayItem,
+                        value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
+                        type: 'prevent',
+                        actualMonth: preventMonth,
+                        actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value),
+                    };
                     // }
                 } else if (currentMonthEndDay + firstDayWeek <= i) {
                     // if (!props.isRange) {
-                        // 2. 后面空白补充下个月的信息（当前选中月是否是12月份）
-                        let nextDayItem = i - (currentMonthEndDay + firstDayWeek) + 1;
-                        item = {
-                            id: nextDayItem,
-                            value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
-                            type: 'next',
-                            actualMonth: nextMonth,// 当前节点真实的月份，用于区分看板选中月
-                            actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
-                        }
+                    // 2. 后面空白补充下个月的信息（当前选中月是否是12月份）
+                    let nextDayItem = i - (currentMonthEndDay + firstDayWeek) + 1;
+                    item = {
+                        id: nextDayItem,
+                        value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
+                        type: 'next',
+                        actualMonth: nextMonth,// 当前节点真实的月份，用于区分看板选中月
+                        actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
+                    }
                     // }
                 } else {
                     const dayItem = i + 1 - firstDayWeek;
@@ -188,9 +188,27 @@ const DateTypePanel = defineComponent({
             }
         }, {deep: true})
 
+        // 监听年份变更
+        watch(() => selectedYear.value, (newValue: any) => {
+            // 当前选中月的第一天
+            let startTime = dayjs(`${newValue}.${selectedMonth.value}.01`).format('YYYY.MM.DD');
+            // 当前选中月的最后一天
+            let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
+            emit('handlePanelShowChange', {startTime, endTime})
+        }, {immediate: true})
+
+        // 监听月份变更
+        watch(() => selectedMonth.value, (newValue: any) => {
+            // 当前选中月的第一天
+            let startTime = dayjs(`${selectedYear.value}.${newValue}.01`).format('YYYY.MM.DD');
+            // 当前选中月的最后一天
+            let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
+            emit('handlePanelShowChange', {startTime, endTime})
+        }, {immediate: true})
+
         /*事件 - 开始*/
         // 事件 - 天选中事件
-        const handleDayClick = ({value, actualMonth, actualYear, disabled,type}: DayItem, event: Event) => {
+        const handleDayClick = ({value, actualMonth, actualYear, disabled, type}: DayItem, event: Event) => {
             // 空白、禁用直接返回
             if (!value || disabled) return;
             selectedDate.value = value;
@@ -206,7 +224,7 @@ const DateTypePanel = defineComponent({
                     endTime
                 } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, selectValue);
 
-                emit('change', {startTime, endTime}, selectValue,type);
+                emit('change', {startTime, endTime}, selectValue, type);
             }
         }
         // 事件 - 年份切换
@@ -352,7 +370,7 @@ const DateTypePanel = defineComponent({
                                                     props.hoverLastValue,
                                                     props.rangeType,
                                                     'YYYY.MM.DD',
-                                                    tdItem.type as string
+                                                    props.otherPanelShow
                                                 ) ? 'range' : '',
                                                     helpGetTdCurrentClassName(
                                                         props.isRange,

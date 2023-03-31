@@ -11,6 +11,9 @@ import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
 import {typeList, IRangeSelectTime} from "../DatePickerProps";
+import * as isBetween from 'dayjs/plugin/isBetween';
+
+dayjs.extend(isBetween)
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -39,6 +42,10 @@ const DaterangePanel = defineComponent({
         // 选中类型：1. 全部在开始面板；2. 全部在结束面板；3. 一个在开始面板、一个在结束面板
         let firstPanel = ref({startTime: '', endTime: ''});
         let secondPanel = ref({startTime: '', endTime: ''});
+        // 第一个面板上显示的数据（用于判断当前选中日期在另一个面板中是否存在）
+        let firstPanelShow = ref({startTime: '', endTime: ''});
+        // 第二个面板上显示的数据
+        let secondPanelShow = ref({startTime: '', endTime: ''});
         // 鼠标hover的最后一个时间点
         let hoverLastValue = ref('');
         // 天 + 时间点 - 范围 - 是否显示选择时间
@@ -148,11 +155,22 @@ const DaterangePanel = defineComponent({
             return resultList.filter(o => o && o.length).length === count;
         }
 
+        // 事件 - 第一个看板年、月（年）变更
+        const handleFirstPanelShowChange = (newValue) => {
+            firstPanelShow.value = newValue;
+        }
+
+        // 事件 - 第二个看板年、月（年）变更
+        const handleSecondPanelShowChange = (newValue) => {
+            secondPanelShow.value = newValue;
+        }
 
         // 事件 - 第一个面板选中
         const handleFirstPanelChange = (value: object, selectValue: string, type: string) => {
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
-            if (type && type === 'next') {
+            // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
+            const {startTime, endTime} = secondPanelShow.value;
+            if (type && type === 'next' && dayjs(selectValue).isBetween(startTime, endTime, '', '[]')) {
                 handleSecondPanelChange(value, selectValue, type)
                 return;
             }
@@ -181,7 +199,10 @@ const DaterangePanel = defineComponent({
         // 事件 - 第二个面板选中
         const handleSecondPanelChange = (value: object, selectValue: string, type: string) => {
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
-            if (type && type === 'prevent') {
+            // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
+            const {startTime, endTime} = firstPanelShow.value;
+
+            if (type && type === 'prevent' && dayjs(selectValue).isBetween(startTime, endTime, '', '[]')) {
                 handleFirstPanelChange(value, selectValue, type)
                 return;
             }
@@ -288,8 +309,10 @@ const DaterangePanel = defineComponent({
                                     hoverLastValue: hoverLastValue.value,
                                     scopeStart: attrs.scopeStart,
                                     scopeEnd: attrs.scopeEnd,
+                                    otherPanelShow: secondPanelShow.value,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
+                                    onHandlePanelShowChange: handleFirstPanelShowChange
                                 })
                             }
                             {
@@ -302,8 +325,10 @@ const DaterangePanel = defineComponent({
                                     hoverLastValue: hoverLastValue.value,
                                     scopeStart: attrs.scopeStart,
                                     scopeEnd: attrs.scopeEnd,
+                                    otherPanelShow: firstPanelShow.value,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
+                                    onHandlePanelShowChange: handleSecondPanelShowChange
                                 })
                             }
                         </div>)
