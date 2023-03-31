@@ -174,9 +174,11 @@ const Search = defineComponent({
     }
     // 清空
     const clearInp = () => {
-      modelValue.value = ''
-      // getSuggestions()
-      // inputRef.value.focus()
+      modelValue.value = '';
+      if(openPopup.value){
+          getSuggestions()
+          inputRef.value.focus()
+      }
       if (props.type === SearchType.REAL) {
         emit('change', modelValue.value)
       }
