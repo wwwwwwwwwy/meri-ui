@@ -137,6 +137,9 @@ const SelectHeader = defineComponent({
 
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
+			if (props.disabled) {
+				return
+			}
 			if (searchVal.value) {
 				searchVal.value = ''
 				emit('search', searchVal.value)
@@ -148,6 +151,9 @@ const SelectHeader = defineComponent({
 
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
+			if (props.disabled) {
+				return
+			}
 			const arr = [...getSelectItems.value]
 			const item = arr.splice(index, 1)
 			updateModelValue(arr)
@@ -289,7 +295,10 @@ const SelectHeader = defineComponent({
 			const onKeyupEnterHandle = () => {
 				if (!props.allowCreate) return
 				const arr = cloneDeep(getSelectItems.value)
-				if (!arr.find(item => item.id === searchVal.value) && !select?.optionsArray.find(item => item.id === searchVal.value)) {
+				if (
+					!arr.find(item => item.id === searchVal.value) &&
+					!select?.optionsArray.find(item => item.id === searchVal.value)
+				) {
 					arr.push({ id: searchVal.value, name: searchVal.value })
 					updateModelValue(arr)
 					if (searchVal.value) {

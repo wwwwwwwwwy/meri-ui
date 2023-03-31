@@ -5,14 +5,12 @@
 			status="success"
 			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
 			:title="'第一次验收第一次验收第一次验收'"
-			:key="1"
 		></m-step>
 		<m-step
 			:index="1"
 			status="finish"
 			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
 			:title="'第二次验收'"
-			:key="2"
 		>
 		</m-step>
 		<m-step
@@ -20,7 +18,6 @@
 			status="error"
 			:description="'提示文字提示文字提示文字提示文字提示文字提示文字'"
 			:title="'第三次验收'"
-			:key="3"
 		>
 		</m-step>
 	</m-steps>

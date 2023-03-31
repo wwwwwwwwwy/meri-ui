@@ -2,9 +2,10 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2022-08-11 16:30:14
+ * @LastEditTime: 2023-03-30 18:39:54
  * @Description:
  */
+
 import { PropType } from 'vue'
 
 export const stepsProps = {
@@ -30,8 +31,8 @@ export const stepsProps = {
 	},
 	// 是否只读 默认带交互 true不能点击
 	readonly: {
-		type: [String, Boolean] as PropType<string | boolean>,
-		default: false
+		type: String as PropType<string>,
+		default: 'false'
 	},
 	// 尺寸 small medium
 	size: {

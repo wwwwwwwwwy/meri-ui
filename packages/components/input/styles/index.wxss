@@ -19,6 +19,7 @@
 }
 .m-input .inner-input input {
   text-overflow: ellipsis;
+  font-size: 14px;
 }
 .m-input .inner-input input:-webkit-autofill {
   box-shadow: 0 0 0 1000px white inset;
@@ -440,11 +441,9 @@ textarea::-ms-input-placeholder {
 }
 .m-input .inner-input input,
 .m-input-textarea .inner-input input {
-  line-height: calc(98%);
   min-height: 30px;
   flex: 1;
   padding: 0 12px;
-  height: 100%;
 }
 .m-input .inner-input .prefix-icon,
 .m-input-textarea .inner-input .prefix-icon,

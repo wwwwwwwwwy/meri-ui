@@ -117,7 +117,7 @@ const Radio = defineComponent({
           <span class={checkboxClass} data-txt={slots.default?.()[0].children || props.label}>
             <span class="icon bg-blue"></span>
           </span>
-          <span>{slots.default?.() || props.label}</span>
+          <span class="m-radio-label">{slots.default?.() || props.label}</span>
         </div>
       )
     }

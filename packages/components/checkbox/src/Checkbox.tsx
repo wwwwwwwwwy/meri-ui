@@ -1,14 +1,14 @@
 /*
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: 高铭 gaoming@ccl-bj.com
- * @LastEditTime: 2022-09-11 16:06:10
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-03-30 18:05:37
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick, computed, Ref } from 'vue';
 import { Disabled } from '../../utils/types';
 import { State } from './CheckboxProps';
-import { IconMeriActionMinus, IconMeriComponentCheckboxDone } from 'meri-icon'
+import { IconMeriComponentCheckboxMinus, IconMeriComponentCheckboxDone } from 'meri-icon'
 import { CheckboxGroupKey } from "../../checkBoxGroup/src/CheckboxGroup"
 const CheckboxProps = {
     // 禁用
@@ -111,7 +111,7 @@ const Checkbox = defineComponent({
                 icon = <IconMeriComponentCheckboxDone size={24}></IconMeriComponentCheckboxDone>
                 checkboxClass.push('bg-blue')
             } else if (checked.value === State.notNull) {
-                icon = <IconMeriActionMinus size={8}></IconMeriActionMinus>
+                icon = <IconMeriComponentCheckboxMinus size={24}></IconMeriComponentCheckboxMinus>
                 checkboxClass.push('bg-blue')
             }
 
@@ -120,7 +120,9 @@ const Checkbox = defineComponent({
                     <span class={checkboxClass}>
                         {icon}
                     </span>
-                    {slots.default?.() || props.label}
+                    <span class="m-checkbox-label">
+                        {slots.default?.() || props.label}
+                    </span>
                 </div>
             )
         }
