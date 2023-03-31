@@ -13,15 +13,22 @@
     font-size: 14px;
 }
 
-.item-position(@left, @top) {
+.item-position(@width, @height, @left, @top) {
+    position: absolute;
+    width: @width;
+    height: @height;
     left: @left;
     top: @top;
 }
 
-.node-status(@width, @height) {
+.node-size(@width, @height) {
     width: @width;
     height: @height;
     border-radius: 90px;
+}
+
+.node-status(@width, @height) {
+    .node-size(@width, @height);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -57,29 +64,21 @@
         padding-bottom: var(--padding-vertical);
 
         .m-step-line-default-medium {
-            position: absolute;
-            height: 100%;
-            .item-position(6px, 4px);
+            .item-position(auto, 100%, 6px, 4px);
         }
 
         .m-step-line-number-medium,
         .m-step-line-icon-medium {
-            position: absolute;
-            height: 100%;
-            .item-position(12px, 4px);
+            .item-position(auto, 100%, 12px, 4px);
         }
 
         .m-step-line-default-small {
-            position: absolute;
-            height: 100%;
-            .item-position(5px, 4px);
+            .item-position(auto, 100%, 5px, 4px);
         }
 
         .m-step-line-number-small,
         .m-step-line-icon-small {
-            position: absolute;
-            height: calc(100% - 2px);
-            .item-position(8px, 4px);
+            .item-position(auto, calc(100% - 2px), 8px, 4px);
         }
 
         .line-dashed {
@@ -126,29 +125,21 @@
         padding-right: var(--padding-horizontal);
 
         .m-step-line-default-medium {
-            position: absolute;
-            width: 100%;
-            .item-position(calc(50% - 6px), 6px);
+            .item-position(100%, auto, calc(50% - 6px), 6px);
         }
 
         .m-step-line-number-medium,
         .m-step-line-icon-medium {
-            position: absolute;
-            width: 100%;
-            .item-position(calc(50% - 12px), 12px);
+            .item-position(100%, auto, calc(50% - 12px), 12px);
         }
 
         .m-step-line-default-small {
-            position: absolute;
-            width: 100%;
-            .item-position(calc(50% - 4px), 5px);
+            .item-position(100%, auto, calc(50% - 4px), 5px);
         }
 
         .m-step-line-number-small,
         .m-step-line-icon-small {
-            position: absolute;
-            width: 100%;
-            .item-position(calc(50% - 7px), 8px);
+            .item-position(100%, auto, calc(50% - 7px), 8px);
         }
 
         .line-dashed {
@@ -166,7 +157,6 @@
         .m-step-item {
             position: absolute;
             top: 0;
-            // left: calc(50% - 5px);
             background: var(--gray-0);
         }
 
@@ -216,15 +206,11 @@
     }
 
     .m-step-mark-medium-default-content {
-        width: 8px;
-        height: 8px;
-        border-radius: 90px;
+        .node-size(8px, 8px);
     }
 
     .m-step-mark-small-default-content {
-        width: 6px;
-        height: 6px;
-        border-radius: 90px;
+        .node-size(6px, 6px);
     }
 
     .m-step-mark-medium-number-content,
@@ -268,27 +254,13 @@
 
     .m-step-main-hover {
         &:hover {
-            cursor: pointer;
             background-color: var(--gray-200);
         }
+
     }
 
-    .m-step-main-not {
-        &:hover {
-            cursor: not-allowed;
-        }
-    }
-
-    .m-step-label-not {
-        &:hover {
-            cursor: not-allowed;
-        }
-    }
-
-    .m-step-label-hover {
-        &:hover {
-            cursor: pointer;
-        }
+    .is-disabled {
+        cursor: not-allowed;
     }
 }
 

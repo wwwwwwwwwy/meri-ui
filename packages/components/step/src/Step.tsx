@@ -3,7 +3,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-03-30 18:44:12
+ * @LastEditTime: 2023-03-31 18:19:45
  * @Description:
  */
 import { defineComponent, h, computed, onMounted, inject } from 'vue'
@@ -56,22 +56,13 @@ const Step = defineComponent({
             const markClass = [
                 'm-step-item',
                 `m-step-mark-${size}-${category}`,
-                category !== 'default' && readonly == 'true' && 'm-step-label-not',
-                category !== 'default' && readonly == 'false' && 'm-step-label-hover'
+                category !== 'default' && readonly == 'true' && 'is-disabled',
             ]
             const markContentClass = [
                 `m-step-mark-${size}-${category}-content`,
                 `${category === 'default'}` && `${status}` && `is-${status}`
             ]
-
-            const mainClassName = ['m-step-main', `m-step-${size}`]
-            if (category !== 'default') {
-                if (readonly == 'false') {
-                    mainClassName.push('m-step-main-hover')
-                } else {
-                    mainClassName.push('m-step-main-not')
-                }
-            }
+            const mainClassName = ['m-step-main', `m-step-${size}`, category !== 'default' && readonly == 'false' && 'm-step-main-hover', category !== 'default' && readonly == 'true' && 'is-disabled']
             if (category === 'icon') {
                 CurrenIcon = components[icon]
             }
