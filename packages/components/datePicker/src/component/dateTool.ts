@@ -1,9 +1,7 @@
 import dayjs from "dayjs";
 import _ from "lodash";
 import {IRangeSelectTime} from '../DatePickerProps'
-import * as isBetween from 'dayjs/plugin/isBetween';
 
-dayjs.extend(isBetween)
 
 // 帮助 - 当前是否在区间内
 export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string, otherPanalShow: IRangeSelectTime = {}) => {
@@ -12,10 +10,11 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
     const currentSelect = startTime || endTime;
     const otherStartTime = otherPanalShow.startTime;
     const otherEndTime = otherPanalShow.endTime;
+    const isBetween = !(dayjs(selectedValue).isAfter(otherEndTime) || dayjs(selectedValue).isBefore(otherStartTime));
 
     if (!currentSelect // 1. 开始、结束时间都未选中
         || (!hoverLastValue && startTime && !endTime)// 2. 只选中了开始时间，还未hover到任何节点
-        || dayjs(selectedValue).isBetween(otherStartTime, otherEndTime, '', '[]') // 3. 当前值在另一个看板上，hover效果作用到另一个看板
+        || isBetween // 3. 当前值在另一个看板上，hover效果作用到另一个看板
     )
         return false;
 

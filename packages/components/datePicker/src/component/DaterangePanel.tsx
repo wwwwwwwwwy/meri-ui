@@ -11,9 +11,6 @@ import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
 import {typeList, IRangeSelectTime} from "../DatePickerProps";
-import * as isBetween from 'dayjs/plugin/isBetween';
-
-dayjs.extend(isBetween)
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -170,7 +167,8 @@ const DaterangePanel = defineComponent({
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = secondPanelShow.value;
-            if (type && type === 'next' && dayjs(selectValue).isBetween(startTime, endTime, '', '[]')) {
+            const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
+            if (type && type === 'next' && isBetween) {
                 handleSecondPanelChange(value, selectValue, type)
                 return;
             }
@@ -201,8 +199,8 @@ const DaterangePanel = defineComponent({
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = firstPanelShow.value;
-
-            if (type && type === 'prevent' && dayjs(selectValue).isBetween(startTime, endTime, '', '[]')) {
+            const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
+            if (type && type === 'prevent' && isBetween) {
                 handleFirstPanelChange(value, selectValue, type)
                 return;
             }
