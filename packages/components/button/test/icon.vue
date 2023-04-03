@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2022-07-27 16:50:08
  * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-03-31 19:12:20
+ * @LastEditTime: 2023-04-03 11:58:07
  * @FilePath: \meri-ui\packages\components\button\test\icon.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -21,35 +21,35 @@
   <br />
   <m-button type="text" disabled size="large">
     <template #icon>
-      <IconMeriActionAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd>
+      <IconMeriComponentButtonAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriComponentButtonAdd>
     </template>
     图标按钮
   </m-button>
   <m-button type="text" size="large">
     <template #icon>
-      <IconMeriActionAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd>
+      <IconMeriComponentButtonAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriComponentButtonAdd>
     </template>
     图标按钮
   </m-button>
   <m-button type="text" size="medium">
     <template #icon>
-      <IconMeriActionAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd>
+      <IconMeriComponentButtonAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriComponentButtonAdd>
     </template>
     图标按钮
   </m-button>
   <m-button type="text" size="small">
     图标按钮
     <template #icon>
-      <IconMeriActionAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd>
+      <IconMeriComponentButtonAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriComponentButtonAdd>
     </template>
   </m-button>
 </template>
 <script lang="ts">
   import { defineComponent, ref } from "vue";
-  import { IconMeriActionAdd  } from 'meri-icon'
+  import { IconMeriComponentButtonAdd  } from 'meri-icon'
   import "meri-icon/lib/style.css"
   export default defineComponent({
-    components:{IconMeriActionAdd },
+    components:{IconMeriComponentButtonAdd },
     setup() {
     },
   });
