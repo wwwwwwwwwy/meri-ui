@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import {ref, h, render} from "vue";
-import MLogo from "../../logo";
+import MBadge from "../../badge";
 
 const on = ref("3")
 
@@ -79,7 +79,7 @@ const items2 = ref<any[]>([
     name: `页签三322`,
     disabled: false,
     renderSlot: {
-      component: h(MLogo, {count: 10, show: true}),
+      component: h(MBadge, {count: 10, show: true}),
       style: {
         margin: '-4px 0px 4px 16px'
       }

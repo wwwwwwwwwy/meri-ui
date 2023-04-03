@@ -7,19 +7,24 @@
 
   <m-button type="link" size="medium" >链接按钮</m-button>
 
-  <m-button type="icon" icon="IconMeriActionAdd" size="medium">图标按钮</m-button>
-  <m-button type="icon" icon-bg icon="IconMeriActionAdd" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon="IconMeriComponentButtonAdd" size="medium">图标按钮</m-button>
+  <m-button type="icon" icon-bg icon="IconMeriComponentButtonAdd" size="medium">图标按钮</m-button>
   <br />
   <br />
-  <m-button type="text" > <IconMeriActionAdd style="margin-right: 8px"  :size="12" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriActionAdd> 图标按钮</m-button>
+  <m-button type="text" >
+    <template #icon>
+      <IconMeriComponentButtonAdd style="margin-right: 4px"  :size="16" :color="'#1B2129'" :hoverColor="'#1B2129'" ></IconMeriComponentButtonAdd>
+    </template>
+    图标按钮
+  </m-button>
   <br />
 </template>
 <script lang="ts">
   import { defineComponent, ref } from "vue";
-  import { IconMeriActionAdd  } from 'meri-icon'
+  import { IconMeriComponentButtonAdd } from 'meri-icon'
   import "meri-icon/lib/style.css"
   export default defineComponent({
-    components:{IconMeriActionAdd },
+    components:{ IconMeriComponentButtonAdd },
     setup() {
     },
   });

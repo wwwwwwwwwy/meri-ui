@@ -45,6 +45,7 @@ const InputNumber = defineComponent({
             return s;
         }
         const actived = ref(props.autofocus);
+        
         const currentValue: any = ref(props.modelValue || props.defaultValue);
         if(props.precision>0&&new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
             currentValue.value = fomatFloat(currentValue.value,props.precision)
@@ -248,7 +249,7 @@ const InputNumber = defineComponent({
                     }
                     {prefix}
                     <div class='m-input-number-i-box' >
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
                     </div>
                     {suffix}
                     {<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}>
@@ -259,7 +260,7 @@ const InputNumber = defineComponent({
             }else if(props.controls=='rightButton'){
                 last =  <div  class={classVars.value as any} style={styleVars.value as any}>
                 <div class={rightButtonClass.value as any}>
-                    < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                    < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
                 </div>
                 {suffixText}
                 {message}
@@ -273,7 +274,7 @@ const InputNumber = defineComponent({
                     }
                     {prefix}
                     <div  class={iconBoxClass.value as any} >
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
                     </div>
                     {suffix}
                     {props.controls !== 'normal' ? (<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}>
