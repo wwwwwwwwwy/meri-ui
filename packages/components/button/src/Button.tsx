@@ -111,7 +111,9 @@ const Button = defineComponent({
             return (
                 <button   {...buttonProps} style={{width:props.width +'px'}}>
                     {loading?loading:icon} <div class={[textClass,iconClass,'m-button-span']}>
-                  {slots.default?.()}
+                    {slots.icon?.()}
+                  <span class="m-button-span-text">{slots.default?.()}</span>
+                  
                 </div>
                 </button>
             )

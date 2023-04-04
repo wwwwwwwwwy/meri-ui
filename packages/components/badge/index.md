@@ -1,11 +1,11 @@
 ---
 index: 0
-text: Logo 徽标
+text: 徽标 Badge
 componentIndex: 4
 sidebarDepth: 2
 ---
 
-# Logo 徽标
+# 徽标 Badge
 
 ### 展示文字和图标
 

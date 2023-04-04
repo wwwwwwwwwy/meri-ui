@@ -12,7 +12,7 @@
 	outline: none;
 	border-radius: 0;
 	background-color: transparent;
-	line-height: inherit;
+	line-height: 32px;
 	width: max-content;
 	border: none;
 	cursor: pointer;
@@ -20,12 +20,18 @@
 	color: var(--gray-900);
 
 	.m-button-span {
-		display: block;
-		//display: flex;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		display: flex;
+		line-height: 100%;
+		align-items: center;
 		overflow: hidden;
-		// line-height: 100%;
+		line-height: inherit;
+		&-text {
+			flex: 1;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			overflow: hidden;
+			line-height: inherit;
+		}
 	}
 
 	// 背景颜色
@@ -187,23 +193,23 @@
 	// 尺寸
 	&.large {
 		height: 40px;
-		line-height: initial;
+		// line-height: initial;
 		&.padding {
 			padding: 0 16px;
 		}
 
-		//line-height: 40px;
+		line-height: 40px;
 		font-size: 16px;
 	}
 
 	&.medium {
 		height: 32px;
-		line-height: initial;
+		// line-height: initial;
 		&.padding {
 			padding: 0 16px;
 		}
 
-		//line-height: 32px;
+		line-height: 32px;
 		font-size: 14px;
 	}
 	&.large.text,
@@ -216,12 +222,12 @@
 	}
 	&.small {
 		height: 28px;
-		line-height: initial;
+		// line-height: initial;
 		&.padding {
 			padding: 0 12px;
 		}
 
-		//line-height: 28px;
+		line-height: 28px;
 		font-size: 14px;
 	}
 	&.small.text,

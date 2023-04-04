@@ -8,6 +8,6 @@
     <m-tag color="#D72824" bg-color="#FFE6E5"> 差一点 </m-tag>
     <m-tag color="#A928B7" bg-color="#F7E3F5"> 看不到我 </m-tag>
     <m-tag color="#683BD6" bg-color="#F1E5FE"> 看不到我 </m-tag>
-    <m-tag color="#1B2129" bg-color="#EDF1F5"> 看不到我 </m-tag>
+    <m-tag color="#1B2129" bg-color="#E8ECF0"> 看不到我 </m-tag>
   </div>
 </template>

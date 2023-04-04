@@ -1,9 +1,16 @@
+/*
+ * @Author: guoxiaohuan
+ * @Date: 2023-03-27 20:52:16
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-04-03 10:57:12
+ * @Description: 
+ */
 // @ts-nocheck
 import { defineComponent, h, PropType } from 'vue';
 import { useElementSize, templateRef } from '@vueuse/core';
 
 
-const logoProps = {
+const badgeProps = {
     // 尺寸
     count: {
         type: Number as PropType<number>,
@@ -18,24 +25,22 @@ const logoProps = {
     }
 } as const;
 
-const Logo = defineComponent({
-    name: "Logo",
-    props: logoProps,
+const Badge = defineComponent({
+    name: "Badge",
+    props: badgeProps,
     emits: [],
     setup(props, { slots }) {
 
         const el = templateRef("el", null);
-        const logo = templateRef("logo", null);
+        const badge = templateRef("badge", null);
         const { width, } = useElementSize(el)
-        const { width: logoWidth } = useElementSize(logo)
+        const { width: badgeWidth } = useElementSize(badge)
 
         return () => {
             // 大圆的半径
             const R = width.value / 2;
             // 小圆的半径
-            const r = logoWidth.value / 2;
-
-            const skip = Math.cos(Math.PI / 180 * 45) * R - r;
+            const r = badgeWidth.value / 2;
 
             const stlyeVars = (props.count&&props.type != "dot")? {
                 top: `-6px`,
@@ -47,20 +52,20 @@ const Logo = defineComponent({
 
             const countStr = (props.count&&props.type != "dot" ) ? (props.count > 99 ? "99+" : props.count) : "";
 
-            const classList = ["logo"];
+            const classList = ["badge"];
             if (props.count && props.type != "dot") {
                 classList.push("has");
             }
 
-            const logo = ( props.show) ? <div ref="logo" style={stlyeVars} class={classList} type={props.type}>{countStr}</div> : null;
+            const badge = ( props.show) ? <div ref="badge" style={stlyeVars} class={classList} type={props.type}>{countStr}</div> : null;
 
             return (
-                <div class="m-logo" ref="el" >
-                    {logo}
+                <div class="m-badge" ref="el" >
+                    {badge}
                     {slots.default?.()}
                 </div>
             )
         }
     }
 })
-export default Logo;
+export default Badge;
