@@ -43,6 +43,10 @@ sidebarDepth: 2
 </demo>
 
 
+## 自定义分隔符
+<demo src="./test/separator.vue" langue="vue"  title="自定义分隔符" desc="通过rangeSeparator设置选中结果分隔符">
+</demo>
+
 ## API
 
 ### Attributes

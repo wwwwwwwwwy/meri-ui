@@ -104,7 +104,7 @@ const Cascader: any = defineComponent({
             if (item.checked === 'checked') {
                 let fullPath: [] = [];
                 helpGetFullPath(item, fullPath);
-                let fullPathText = fullPath.map((o: any) => o.name).reverse().join(' / ');
+                let fullPathText = fullPath.map((o: any) => o.name).reverse().join(props.rangeSeparator);
                 index < 0 && (multipleSelected.value.push({
                     id: item.id,
                     name: props.showAllLevels ? fullPathText : item.name
@@ -320,7 +320,7 @@ const Cascader: any = defineComponent({
                 let fullPath = []
                 o.name = o.name.replace(regName, `<span class="active">${searchValue}</span>`)
                 helpGetFullPath(o, fullPath);
-                fullPath = fullPath.map(o => o.name).reverse().join(' / ');
+                fullPath = fullPath.map(o => o.name).reverse().join(props.rangeSeparator);
                 return {
                     id: o.id,
                     name: o.name,
@@ -385,7 +385,7 @@ const Cascader: any = defineComponent({
                     let fullpath: any = [];
                     helpGetFullPath(selectItem, fullpath);
 
-                    inputValue.value = fullpath.map((o: any) => o.name).reverse().join(' / ');
+                    inputValue.value = fullpath.map((o: any) => o.name).reverse().join(props.rangeSeparator);
 
                     // 2. 设置选中状态
                     selectParentIds.value = fullpath.map((o: any) => o.id);
