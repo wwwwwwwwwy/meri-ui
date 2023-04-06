@@ -1,6 +1,5 @@
 <template>
-	<m-button id="btn" @click="click('btn')">点</m-button>
-	<m-button id="btn1" @click="click('btn1')">点</m-button>
+	<m-button v-for="item in 20" :id="'btn' + item" @click="click('btn')">触发点{{ item }}</m-button>
 	<br />
 	<br />
 	<br />
@@ -12,6 +11,7 @@
 import { ref } from 'vue'
 const Btn = ref()
 const isOpen = ref(false)
+const list = ref([{ id: 'btn' }])
 const click = (id: string) => {
 	Btn.value = document.querySelector('#' + id)
 	isOpen.value = !isOpen.value
