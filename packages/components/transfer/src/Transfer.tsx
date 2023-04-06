@@ -58,6 +58,7 @@ const Transfer = defineComponent({
          * @param parent 父级
          */
         const getParentName = (parent?: TreeNode | null): string => {
+            if (!props.showAllLevels) return ''
             if (parent) {
                 return `${getParentName(parent.parent)}${parent.name}/`;
             }

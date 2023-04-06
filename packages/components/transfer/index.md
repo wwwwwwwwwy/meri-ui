@@ -22,6 +22,11 @@ sidebarDepth: 2
 ## 右侧选中数量插槽
 
 <demo src="./test/slotSelectedCount.vue" langue="vue"  title="" desc="selectedCount右侧选中数量插槽"></demo>
+
+## 显示完整路径
+
+<demo src="./test/showAllLevels.vue" langue="vue"  title="" desc="showAllLevels设置为false，选中结果中不带父级路径"></demo>
+
 ## API
 
 ### 属性

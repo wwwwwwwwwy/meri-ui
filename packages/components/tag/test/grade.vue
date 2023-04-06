@@ -9,7 +9,7 @@
 		<m-tag color="#00A2A7" bg-color="#CBF7F3" size="large"> 正常完成 </m-tag>
 		<m-tag color="#1B4ACC" bg-color="#D9EBFF" size="large"> 未反馈 </m-tag>
 		<p>低</p>
-		<m-tag color="#1B2129" bg-color="#EDF1F5" size="large"> 严重影响 </m-tag>
-		<m-tag color="#1B2129" bg-color="#EDF1F5" size="large"> 一般影响 </m-tag>
+		<m-tag color="#1B2129" bg-color="#E8ECF0" size="large"> 严重影响 </m-tag>
+		<m-tag color="#1B2129" bg-color="#E8ECF0" size="large"> 一般影响 </m-tag>
 	</div>
 </template>
