@@ -122,7 +122,11 @@ export default defineComponent({
 					style={{ 'z-index': zIndex.value }}
 					lockScroll={props.lockScroll}
 				>
-					<div onClick={onClick} class={'m-messagebox ' + props.customClass} style={props.customStyle}>
+					<div
+						onClick={onClick}
+						class={'m-messagebox ' + (props.customClass || '')}
+						style={props.customStyle}
+					>
 						{props.title && closeTsx()}
 						<div class="m-messagebox__content">
 							{iconTsx()}
