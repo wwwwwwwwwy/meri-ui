@@ -51,7 +51,13 @@ const InputNumber = defineComponent({
             currentValue.value = props.modelValue|| props.defaultValue;
         })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
-            currentValue.value = fomatFloat(currentValue.value, props.precision)
+            if(currentValue.value){
+                if(parseInt(currentValue.value, 10) === currentValue.value){
+                    currentValue.value = currentValue.value
+                }else{
+                    currentValue.value = fomatFloat(currentValue.value, props.precision)
+                }
+            }
             //currentValue.value.toFixed(props.precision);
         } else if (props.precision != 0 && !new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
             console.error('精度需要输入正整数');
