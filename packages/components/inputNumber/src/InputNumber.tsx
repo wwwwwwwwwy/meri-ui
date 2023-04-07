@@ -45,20 +45,28 @@ const InputNumber = defineComponent({
             return s;
         }
         const actived = ref(props.autofocus);
-
         const currentValue: any = ref(props.modelValue || props.defaultValue);
+        if(typeof props.modelValue === 'number'){
+            currentValue.value = props.modelValue
+        }else if(typeof props.defaultValue === 'number'){
+            currentValue.value = props.defaultValue
+        }
         watch(()=>props.modelValue,() =>{
-            currentValue.value = props.modelValue|| props.defaultValue;
+            // currentValue.value = props.modelValue|| props.defaultValue;
+            if(typeof props.modelValue === 'number'){
+                currentValue.value = props.modelValue
+            }else if(typeof props.defaultValue === 'number'){
+                currentValue.value = props.defaultValue
+            }
         })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
-            if(currentValue.value){
+            if(typeof currentValue.value === 'number'){
                 if(parseInt(currentValue.value, 10) === currentValue.value){
                     currentValue.value = currentValue.value
                 }else{
-                    currentValue.value = fomatFloat(currentValue.value, props.precision)
+                    currentValue.value = currentValue.value == 0?0:fomatFloat(currentValue.value, props.precision)
                 }
             }
-            //currentValue.value.toFixed(props.precision);
         } else if (props.precision != 0 && !new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
             console.error('精度需要输入正整数');
         }
@@ -111,13 +119,17 @@ const InputNumber = defineComponent({
         // 失焦
         const onBlur = (event: Event) => {
             // 如果输入的非数字（--,++等）
-            currentValue.value = currentValue.value ? Number(currentValue.value) : null;
+            currentValue.value = currentValue.value || currentValue.value == 0 ? Number(currentValue.value) : null;
             if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
                 (event.target as HTMLInputElement).value = '';
             }
             //处理精度
             if (props.precision) {
-                currentValue.value = currentValue.value.toFixed(props.precision);
+                if(parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0){
+                    currentValue.value = currentValue.value
+                }else{
+                    currentValue.value = currentValue.value === 0?0:fomatFloat(currentValue.value, props.precision)
+                }
                 handelValue();
             }
             emit('blur', event);
