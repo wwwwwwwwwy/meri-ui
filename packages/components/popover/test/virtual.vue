@@ -1,5 +1,5 @@
 <template>
-	<m-button v-for="item in 20" :id="'btn' + item" @click="click('btn')">触发点{{ item }}</m-button>
+	<m-button v-for="item in 20" :id="'btn' + item" @click="click('btn' + item)">触发点{{ item }}</m-button>
 	<br />
 	<br />
 	<br />
