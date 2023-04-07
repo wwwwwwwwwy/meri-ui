@@ -47,6 +47,9 @@ const InputNumber = defineComponent({
         const actived = ref(props.autofocus);
 
         const currentValue: any = ref(props.modelValue || props.defaultValue);
+        watch(()=>props.modelValue,() =>{
+            currentValue.value = props.modelValue|| props.defaultValue;
+        })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
             currentValue.value = fomatFloat(currentValue.value, props.precision)
             //currentValue.value.toFixed(props.precision);
