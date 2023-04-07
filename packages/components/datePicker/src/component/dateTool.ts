@@ -4,7 +4,10 @@ import {IRangeSelectTime} from '../DatePickerProps'
 
 
 // 帮助 - 当前是否在区间内
-export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string, otherPanalShow: IRangeSelectTime = {}) => {
+export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string, otherPanalShow: IRangeSelectTime = {
+    startTime: '',
+    endTime: ''
+}) => {
     const selectedValue = dayjs(value).format(formatType);
     const {startTime = '', endTime = '', type = ''} = selectResult as IRangeSelectTime;
     const currentSelect = startTime || endTime;

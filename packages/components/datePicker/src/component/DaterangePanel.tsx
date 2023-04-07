@@ -20,12 +20,6 @@ const DaterangePanel = defineComponent({
             type: String,
             default: 'date'
         },
-        // 时间点格式类型
-        timeFormat: {
-            type: String,
-            default: 'hms'
-        },
-        timePicker: Object
     },
     emits: ['change', 'cancle'],
     components: {
@@ -252,15 +246,15 @@ const DaterangePanel = defineComponent({
                         start = `${startTime} ${st}`;
                         end = `${endTime} ${et}`;
                     }
-                    const {timeFormat} = props;
-                    let format = 'YYYY.MM.DD HH:mm:ss';
-                    if (timeFormat === 'hm') {
-                        format = 'YYYY.MM.DD HH:mm'
-                    } else if (props.timeFormat === 'h') {
-                        format = 'YYYY.MM.DD HH';
+                    const {format} = attrs.timePicker;
+                    let formatResult = 'YYYY.MM.DD HH:mm:ss';
+                    if (format === 'hm') {
+                        formatResult = 'YYYY.MM.DD HH:mm'
+                    } else if (format === 'h') {
+                        formatResult = 'YYYY.MM.DD HH';
                     }
-                    startResult = dayjs(start).format(format);
-                    endResult = dayjs(end).format(format);
+                    startResult = dayjs(start).format(formatResult);
+                    endResult = dayjs(end).format(formatResult);
                 }
                 // 开始时间>结束时间，调换选中结果
                 if (startResult > endResult) {
@@ -291,9 +285,8 @@ const DaterangePanel = defineComponent({
                     {isShowTimePicker.value ? (<div class='m-date-range-panel__content'>
                             <TimePickerPanel
                                 range
-                                format={props.timeFormat}
                                 v-model={timeValue.value}
-                                {...props.timePicker}
+                                {...attrs.timePicker}
                             />
                         </div>) :
                         (<div class='m-date-range-panel__content'>

@@ -57,6 +57,11 @@ const transfer = {
         type: Boolean as PropType<boolean>,
         default: false
     },
+    // 显示完整路径
+    showAllLevels: {
+        type: Boolean,
+        default: true
+    },
 } as const
 
 export default transfer;

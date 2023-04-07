@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-26 14:46:12
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-04-06 20:28:01
  */
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
@@ -16,7 +16,7 @@ export default defineConfig({
     jsxFragment: "Fragment",
   },
   server: {
-    port: 3000,
+    port: 3011,
     proxy:{
       "/api":"https://gapmdev.persagy.com"
     }

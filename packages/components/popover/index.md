@@ -23,6 +23,12 @@ sidebarDepth: 2
 
 <demo src="./test/default.vue" langue="vue"  title="触发演示" desc="可以通过trigger来设置触发方式，默认hover。"></demo>
 
+### 虚空触发 Popover
+
+ 触发元素和展示内容元素是分开的场景，用于多跟元素只需要展示一个popover
+
+<demo src="./test/virtual.vue" langue="vue"  title="虚空触发" desc="可以通过virtual-triggering来设置"></demo>
+
 ### 主题
 
 通过设置 `theme` 来修改主题，默认值为 `light`，`DarkTransparent` 取消了小箭头的展示
@@ -93,6 +99,8 @@ sidebarDepth: 2
 | display-directive | string  | show \| if                                                            | if          | 条件渲染使用的指令，if 会让内容被使用 v-if 渲染，show 会让内容被使用 v-show 渲染                                 |
 | show-arrow | boolean  | true \| false                                                            | true          | 是否显示箭头                                 |
 | width | string  | -                                                            |      -     | 自定义宽度                                 |
+| virtual-triggering | boolean | true \|false | false | 用来标识虚拟触发是否被启用 |
+| virtual-ref | HTMLElement \| templateRef | - | - | 标识虚拟触发时的触发元素 |
 
 ### Popover 插槽
 
