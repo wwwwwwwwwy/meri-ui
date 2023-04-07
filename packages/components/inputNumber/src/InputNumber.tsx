@@ -57,6 +57,8 @@ const InputNumber = defineComponent({
                 currentValue.value = props.modelValue
             }else if(typeof props.defaultValue === 'number'){
                 currentValue.value = props.defaultValue
+            }else{
+                currentValue.value = ''
             }
         })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
