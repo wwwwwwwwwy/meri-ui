@@ -55,6 +55,7 @@ componentIndex: 2
 | 名称        | 类型    | 可选值     | 默认值 | 说明                                                                     |
 | ----------- | ------- | ---------- | ------ | ------------------------------------------------------------------------ |
 | modelValue  | boolean | false/true | false  | 是否显示，类型：boolean（v-model绑定）                                   |
+| zInde  | number | -- | 1000  | 自定义层级                                   |
 | title       | string  | --         | ""     | 侧弹窗的标题(插槽优先级更高)                                             |
 | show        | boolean | false/true | false  | 是否显示，类型：boolean                                                  |
 | width       | string  | --         | 240px  | 可传入百分比/具体宽度                                                    |

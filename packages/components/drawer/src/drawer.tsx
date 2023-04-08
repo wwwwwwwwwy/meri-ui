@@ -46,6 +46,10 @@ const DrawerProps = {
     },
     drawerClass: {
         type: String as PropType<string>
+    },
+    zIndex: {
+        type: Number as PropType<number>,
+        default: 1000
     }
 } as const;
 
@@ -125,7 +129,7 @@ const Drawer = defineComponent({
                 <Teleport to="body">
                     <Transition name="m-drawer">
                         {(props.show || props.modelValue) ?
-                            <div class={["m-drawer", props.drawerClass]} >
+                            <div class={["m-drawer", props.drawerClass]} style={[{ "z-index": props.zIndex }]} >
                                 {/* 遮罩层 */}
                                 {props.shadow ? <div className="m-drawer-mask" onClick={clickShadow} style={{ height: props.height ? props.height : '100%' }}></div> : ""}
                                 <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto', height: props.height ? props.height : '100%' }}>
