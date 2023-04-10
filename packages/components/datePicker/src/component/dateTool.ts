@@ -148,17 +148,20 @@ export const helpGetTdCurrentClassName = (isRange: boolean, selectResult: IRange
 // 帮助 - 获取时间点dayjs格式
 export const helpGetTimeFormat = (timeFormat: string) => {
     let formatResult = '';
+    let completion = '';
     switch (timeFormat) {
         case 'hms':
             formatResult = 'HH:mm:ss';
             break;
         case 'hm':
             formatResult = 'HH:mm';
+            completion = ':00';
             break;
         case 'h':
             formatResult = 'HH';
+            completion = ':00:00';
         default:
             break;
     }
-    return formatResult;
+    return {formatResult,completion};
 }
