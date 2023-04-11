@@ -11,6 +11,7 @@ import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
 import {typeList, IRangeSelectTime} from "../DatePickerProps";
+import {helpGetTimeFormat} from './dateTool';
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -96,48 +97,51 @@ const DaterangePanel = defineComponent({
         const timeList = modelValue.split('-');
         const startTime = timeList.length ? timeList[0] : '';
         const endTime = timeList.length > 1 ? timeList[1] : '';
-        if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
+        // if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
+
+        if (props.type === typeList.DATETIMERANGE) {
+            // 3. 天 + 时间点
+            const sList = startTime.split(' ');
+            const eList = endTime.split(' ');
+            const sd = sList.length ? sList[0] : '';
+            const st = sList.length > 1 ? sList[1] : '';
+            const ed = eList.length ? eList[0] : '';
+            const et = eList.length > 1 ? eList[1] : '';
+            const startMonth = dayjs(sd).format('YYYY.MM');
+            const endMonth = dayjs(ed).format('YYYY.MM');
+
+            st && et && (timeValue.value = `${st}-${et}`);
+            if (startMonth === endMonth) {
+                firstPanel.value = {startTime: sd, endTime: ed}
+            } else {
+                firstPanel.value = {startTime: sd, endTime: ''};
+                secondPanel.value = {startTime: ed, endTime: ''};
+            }
+        } else {
+            if (!dayjs(startTime).isValid() && dayjs(endTime).isValid()) return;
             let start = '';
             let end = '';
-            if (props.type === typeList.DATETIMERANGE) {
-                // 3. 天 + 时间点
-                const sList = startTime.split(' ');
-                const eList = endTime.split(' ');
-                const sd = sList.length ? sList[0] : '';
-                const st = sList.length > 1 ? sList[1] : '';
-                const ed = eList.length ? eList[0] : '';
-                const et = eList.length > 1 ? eList[1] : '';
-                const startMonth = dayjs(sd).format('YYYY.MM');
-                const endMonth = dayjs(ed).format('YYYY.MM');
-                st && et && (timeValue.value = `${st}-${et}`);
-                if (startMonth === endMonth) {
-                    firstPanel.value = {startTime: sd, endTime: ed}
-                } else {
-                    firstPanel.value = {startTime: sd, endTime: ''};
-                    secondPanel.value = {startTime: ed, endTime: ''};
-                }
+            // 1. 年
+            if (props.type === typeList.YEARRANGE) {
+                start = _.floor(parseInt(startTime), -1).toString();
+                end = _.floor(parseInt(endTime), -1).toString();
             } else {
-                // 1. 年
-                if (props.type === typeList.YEARRANGE) {
-                    start = _.floor(parseInt(startTime), -1).toString();
-                    end = _.floor(parseInt(endTime), -1).toString();
-                } else {
-                    // 2. 日、月
-                    let formatType = 'YYYY.MM';
-                    props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
-                    start = dayjs(startTime).format(formatType);
-                    end = dayjs(endTime).format(formatType);
-                }
-                // 1. 选中项在同一个看板上：年、月相同
-                if (start === end) {
-                    firstPanel.value = {startTime, endTime}
-                } else {
-                    // 2. 选中项在两个不同的看板上，年月不同
-                    firstPanel.value = {startTime, endTime: ''};
-                    secondPanel.value = {startTime: endTime, endTime: ''};
-                }
+                // 2. 日、月
+                let formatType = 'YYYY.MM';
+                props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
+                start = dayjs(startTime).format(formatType);
+                end = dayjs(endTime).format(formatType);
+            }
+            // 1. 选中项在同一个看板上：年、月相同
+            if (start === end) {
+                firstPanel.value = {startTime, endTime}
+            } else {
+                // 2. 选中项在两个不同的看板上，年月不同
+                firstPanel.value = {startTime, endTime: ''};
+                secondPanel.value = {startTime: endTime, endTime: ''};
             }
         }
+        // }
 
 
         // 帮助方法 - 开始时间、结束时间选中数量
@@ -239,20 +243,16 @@ const DaterangePanel = defineComponent({
                 if (props.type === typeList.DATETIMERANGE) {
                     let start = startTime;
                     let end = endTime;
+                    let {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
                     // 是否选择了时间点
                     if (timeValue.value && timeValue.value.split('-').length > 1) {
                         let st = timeValue.value.split('-')[0];
                         let et = timeValue.value.split('-')[1];
-                        start = `${startTime} ${st}`;
-                        end = `${endTime} ${et}`;
+                        // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
+                        start = `${startTime} ${st}${completion}`;
+                        end = `${endTime} ${et}${completion}`;
                     }
-                    const {format} = attrs.timePicker;
-                    let formatResult = 'YYYY.MM.DD HH:mm:ss';
-                    if (format === 'hm') {
-                        formatResult = 'YYYY.MM.DD HH:mm'
-                    } else if (format === 'h') {
-                        formatResult = 'YYYY.MM.DD HH';
-                    }
+                    formatResult = `YYYY.MM.DD ${formatResult}`;
                     startResult = dayjs(start).format(formatResult);
                     endResult = dayjs(end).format(formatResult);
                 }
