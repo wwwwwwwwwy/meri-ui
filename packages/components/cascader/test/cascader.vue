@@ -19,7 +19,7 @@
       <div>带默认选中项</div>
       <m-cascader
           v-model="selectValue"
-          :options="list"
+          :options="list1"
           caption="标签"
           clearable
       >
@@ -34,7 +34,7 @@
 >
 import {ref} from 'vue'
 
-const selectValue = ref('1-1-1');
+let selectValue = ref('1-2');
 
 const list = ref([
   {
@@ -98,6 +98,76 @@ const list = ref([
     ]
   },
 ])
+
+let list1 = ref([])
+
+setTimeout(() => {
+  list1.value = [
+    {
+      id: '1',
+      name: '选项1',
+      children: [
+        {
+          id: '1-1',
+          name: '选项1-1',
+          children: [
+            {
+              id: '1-1-1',
+              name: '选项1-1-1'
+            }
+          ]
+        },
+        {
+          id: '1-2',
+          name: '选项1-2'
+        },
+        {
+          id: '1-3',
+          name: '选项1-3'
+        }
+      ]
+    },
+    {
+      id: '2',
+      name: '选项2',
+      children: [
+        {
+          id: '2-1',
+          name: '选项2-1'
+        },
+        {
+          id: '2-2',
+          name: '选项2-2'
+        },
+        {
+          id: '2-3',
+          name: '选项2-3'
+        }
+      ]
+    },
+    {
+      id: '3',
+      name: '选项3',
+      children: [
+        {
+          id: '3-1',
+          name: '选项3-1',
+        },
+        {
+          id: '3-2',
+          name: '选项3-2',
+        },
+        {
+          id: '3-3',
+          name: '选项3-3',
+        }
+      ]
+    },
+  ]
+  // selectValue.value = '1-1-1'
+}, 1000)
+
+
 </script>
 
 <style
