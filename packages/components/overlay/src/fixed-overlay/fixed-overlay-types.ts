@@ -1,22 +1,22 @@
-import type { ExtractPropTypes } from 'vue';
+import type { ExtractPropTypes, PropType } from 'vue'
 
 export const fixedOverlayProps = {
-  modelValue: {
-    type: Boolean,
-    default: false,
-  },
-  lockScroll: {
-    type: Boolean,
-    default: false,
-  },
-  closeOnClickOverlay: {
-    type: Boolean,
-    default: true,
-  },
-} as const;
+	modelValue: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	lockScroll: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	closeOnClickOverlay: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	}
+} as const
 
-export type FixedOverlayProps = ExtractPropTypes<typeof fixedOverlayProps>;
+export type FixedOverlayProps = ExtractPropTypes<typeof fixedOverlayProps>
 
 export interface UseFixedOverlay {
-  onClick: (e: Event) => void;
+	onClick: (e: Event) => void
 }
