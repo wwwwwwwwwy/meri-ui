@@ -48,6 +48,16 @@ export default defineComponent({
 		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
 			return [bem(), validateState.value ? 'is-' + validateState.value : '']
 		})
+		const showMessage = computed(() => {
+			if (props.showMessage === false) {
+				return false
+			} else {
+				if (Form?.showMessage === false) {
+					return false
+				}
+				return true
+			}
+		})
 		const _rules: ComputedRef<FormItemRule[]> = computed(() => {
 			const selfRules: FormItemRule[] = converArray(props.rules)
 			const formRules: Arrayable<FormItemRule> | undefined = Form?.rules
@@ -188,7 +198,7 @@ export default defineComponent({
 		}
 		const defaultContent = () => {
 			if (errorUsePopover.value) {
-				return (
+				return showMessage.value ? (
 					<Popover
 						style={{
 							'--m-popover-border': '1px solid var(--red-500)',
@@ -205,6 +215,8 @@ export default defineComponent({
 							content: () => slots.error?.({ error: validateMessage.value }) || validateMessage.value
 						}}
 					</Popover>
+				) : (
+					slots.default?.()
 				)
 			}
 			return slots.default?.()
@@ -223,7 +235,7 @@ export default defineComponent({
 				{labelRender()}
 				<div class={bem('content')} style={contentStyle.value}>
 					{defaultContent()}
-					{error()}
+					{showMessage.value ? error() : ''}
 				</div>
 			</div>
 		)
