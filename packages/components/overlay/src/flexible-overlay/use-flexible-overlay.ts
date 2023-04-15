@@ -76,7 +76,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 			top: y ? `${placement.includes('end') ? y - 5 : y}px` : '',
 			right: '',
 			bottom: '',
-			[staticSide]: '-5px'
+			[staticSide]: '-4px'
 		})
 	}
 	// 更新弹框的位置

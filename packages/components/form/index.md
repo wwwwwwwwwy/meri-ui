@@ -35,6 +35,20 @@ Form 组件提供了表单验证的功能，只需为 rules 属性传入约定�
 <demo src="./test/rules.vue" langue="vue" title="对齐方式">
 </demo>
 
+### 不同的error内容展示
+
+Form 组件提供了不同的error内容展示方式，你可以根据使用具体场景进行选择。
+
+<demo src="./test/error.vue" langue="vue" title="不同的error内容展示">
+</demo>
+
+### 单独表单项校验
+
+可单独使用m-form-item组件进行校验
+
+<demo src="./test/onlyItem.vue" langue="vue" title="单独表单项校验">
+</demo>
+
 ### 动态表单项
 
 除了一次通过表单组件上的所有验证规则外. 您也可以动态地通过验证规则或删除单个表单字段的规则。
@@ -56,6 +70,7 @@ Form 组件提供了表单验证的功能，只需为 rules 属性传入约定�
 | scroll-to-error | Boolean | true \| false | false | 当校验失败时，滚动到第一个错误表单项 |
 | require-asterisk-position | String | left \| right | left | 星号的位置 |
 | show-message | Boolean | true \| false | true | 是否显示校验错误信息 |
+| error-use-popover | Boolean | true \| false | true | 是否使用popover展示错误信息 |
 
 ### Form 方法
 
@@ -84,6 +99,7 @@ Form 组件提供了表单验证的功能，只需为 rules 属性传入约定�
 | rules          | Array              | any                  | -      | 表单验证规则                                                 |
 | show-message   | Boolean            | true \| false        | true   | 当是否显示校验错误信息                                       |
 | item-model     | any                | -                    | -      | 自定义校验的值                                               |
+| error-use-popover | Boolean | true \| false | true | 是否使用popover展示错误信息 |
 
 ### Form Item 插槽
 
@@ -97,7 +113,7 @@ Form 组件提供了表单验证的功能，只需为 rules 属性传入约定�
 
 | 名称    | 说明               | 类型                | 默认值 |
 | :------ | :----------------- | :------------------ | :----- |
-| trigger | 验证逻辑的触发方式 | `'blur' | 'change'` | —      |
+| trigger | 验证逻辑的触发方式 | `blur\|change` | —      |
 
 ### Form 方法
 

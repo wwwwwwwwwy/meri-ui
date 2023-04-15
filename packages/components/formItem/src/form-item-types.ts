@@ -11,7 +11,7 @@ export interface FormItemRule extends RuleItem {
 }
 
 export const formItemValidateState = ['success', 'error', ''] as const
-export type FormItemValidateState = typeof formItemValidateState[number]
+export type FormItemValidateState = (typeof formItemValidateState)[number]
 
 export const formItemProps = {
 	prop: {
@@ -33,6 +33,10 @@ export const formItemProps = {
 	},
 	itemModel: {
 		type: [String, Object, Array, Number, Boolean] as PropType<any>,
+		default: undefined
+	},
+	errorUsePopover: {
+		type: [Boolean] as PropType<any>,
 		default: undefined
 	}
 } as const

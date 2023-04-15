@@ -55,14 +55,16 @@
 				<m-button @click="clearValidate">取消</m-button>
 			</m-form-item>
 		</m-form>
-
+		<br>
 		<p>可单独使用<b>m-form-item</b>组件</p>
+		<p></p>
 		<m-form-item
 			label="邮箱"
 			:item-model="params.email"
-			:rules="{ required: true, message: '请输入邮箱', trigger: 'blur' }"
+			:rules="{ required: true, message: '请输入邮箱', trigger: ['blur', 'change'] }"
 			ref="item"
 			prop="email"
+			errorUsePopover
 		>
 			<m-input v-model="params.email"></m-input>
 		</m-form-item>

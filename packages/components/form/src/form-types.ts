@@ -24,7 +24,8 @@ export const formProps = {
 		type: String,
 		default: 'left'
 	},
-	inline: Boolean
+	inline: Boolean,
+	errorUsePopover: Boolean
 } as const
 // Partial => 全部属性选填
 export type FormPropsTypes = Partial<ExtractPropTypes<typeof formProps>>

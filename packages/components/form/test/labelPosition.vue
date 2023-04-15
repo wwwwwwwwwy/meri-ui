@@ -24,7 +24,7 @@ export default defineComponent({
 	setup() {
 		const params = ref({
 			username: '',
-			sex: ''
+			age: ''
 		})
 		const list = ref([
 			{

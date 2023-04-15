@@ -7,7 +7,7 @@
   --m-popover-border-radius: 4px;
   --m-popover-font-size: var(--font-m);
   --m-popover-border: 1px solid var(--gray-300);
-
+  --m-popover-arrow-border: 1px solid var(--gray-300);
 }
 
 .m-popover.m-flexible-overlay {
@@ -62,9 +62,6 @@
   .m-flexible-overlay__arrow {
     border: 6px solid;
     background-color: transparent;
-    
-
-    
   }
   .m-flexible-overlay__arrow[data-placement^=top] {
     border-top-color: rgba(var(--m-popover-dark-bg-color), 0.8);
@@ -105,7 +102,7 @@
 
 .m-popover {
   .m-flexible-overlay__arrow {
-    border: 1px solid var(--gray-300);
+    border: var(--m-popover-arrow-border);
   }
 
   #arrow()
