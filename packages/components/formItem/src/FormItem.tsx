@@ -197,19 +197,22 @@ export default defineComponent({
 			)
 		}
 		const defaultContent = () => {
+			const popoverProps: any = {
+				trigger: props.popoverTrigger,
+				style: {
+					'--m-popover-border': '1px solid var(--red-500)',
+					'--m-popover-arrow-border': '1px solid var(--red-500)',
+					'--m-popover-padding': '8px 12px',
+					'--m-popover-bg-color': '#FEF2F1',
+					'--m-popover-color': 'var(--red-500)'
+				}
+			}
+			if (props.popoverTrigger === 'manually') {
+				popoverProps.isOpen = validateMessage.value ? true : false
+			}
 			if (errorUsePopover.value) {
 				return showMessage.value ? (
-					<Popover
-						style={{
-							'--m-popover-border': '1px solid var(--red-500)',
-							'--m-popover-arrow-border': '1px solid var(--red-500)',
-							'--m-popover-padding': '8px 12px',
-							'--m-popover-bg-color': '#FEF2F1',
-							'--m-popover-color': 'var(--red-500)'
-						}}
-						isOpen={validateMessage.value ? true : false}
-						trigger="manually"
-					>
+					<Popover {...popoverProps}>
 						{{
 							default: () => slots.default?.(),
 							content: () => slots.error?.({ error: validateMessage.value }) || validateMessage.value

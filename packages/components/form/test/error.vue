@@ -1,10 +1,10 @@
 <template>
 	<div class="form-box">
-		<m-form ref="Mform" labelWidth="100px" :rules="rules" :model="params" errorUsePopover :showMessage="false">
+		<m-form ref="Mform" labelWidth="100px" :rules="rules" :model="params" errorUsePopover>
 			<m-form-item label="用户名" prop="username">
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
-			<m-form-item label="电话" prop="phone" :errorUsePopover="false">
+			<m-form-item label="电话" prop="phone" popoverTrigger="hover">
 				<m-input v-model="params.phone"></m-input>
 			</m-form-item>
 			<m-form-item label="邮箱" prop="email" :errorUsePopover="false">
