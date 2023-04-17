@@ -30,6 +30,7 @@ import MPopover from "../../popover";
 import MButton from "../../button";
 import _ from 'lodash';
 import {FormItemContextKey} from '../../utils/injectionKey';
+import {vEllipsis} from '../../utils/ellipsis'
 
 const Cascader: any = defineComponent({
     name: "Cascader",
@@ -42,6 +43,9 @@ const Cascader: any = defineComponent({
         MCheckbox,
         MPopover,
         MButton,
+    },
+    directives: {
+        ellipsis: vEllipsis
     },
     setup(props, {slots, attrs, emit}) {
         const FormItemContext = inject(FormItemContextKey);
@@ -89,6 +93,10 @@ const Cascader: any = defineComponent({
             // 有选中、hover选中框
             const isHasSelect = props.multiple ? !!multipleSelected.value.length : !!inputValue.value.length;
             return isHasSelect && isHoverInput.value && props.clearable;
+        })
+        // 是否是从右向左显示
+        let isFormRight = computed(() => {
+            return props.placement && props.placement.toLowerCase().includes('right');
         })
         /*计算属性 - end*/
 
@@ -200,16 +208,19 @@ const Cascader: any = defineComponent({
         // 事件 - 点击显示子级
         const handleClick = (item: any, level: number, event: Event) => {
             if (Array.isArray(itemList)) {
+                // 获取完整路径
                 let fullpath: any = [];
                 helpGetFullPath(item, fullpath);
-                level > -1 && itemList.splice(level + 1);
-                // 1. 展开子节点
-                if (level > -1 && Array.isArray(item.children) && item.children.length) {
-                    itemList.push(item.children)
+                // 1. 删除已有的展开项
+                isFormRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
+                // 2. 展开子节点
+                if (Array.isArray(item.children) && item.children.length) {
+                    // 2.1 从右往左;2.2 从左往右
+                    isFormRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
                     // 事件 - 展开子节点
                     emit('expandChange', item, event);
                 } else {
-                    //2. 叶子节点，带着父级路径回显到input框中
+                    //3. 叶子节点，带着父级路径回显到input框中
                     if (!props.multiple) {
                         props.showAllLevels ? (inputValue.value = fullpath.map((o: any) => o.name).reverse().join(props.rangeSeparator)) : (inputValue.value = item.name);
                         // 关闭下拉框
@@ -238,8 +249,8 @@ const Cascader: any = defineComponent({
                 if (index < 0 || !selectParentIds.value.length) {
                     // 1. 展开子节点
                     if (Array.isArray(item.children) && item.children.length) {
-                        itemList.splice(level + 1)
-                        itemList.push(item.children)
+                        isFormRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
+                        isFormRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
                         // 事件 - 展开子节点
                         emit('expandChange', item, event);
                     }
@@ -590,7 +601,10 @@ const Cascader: any = defineComponent({
                                                             />)
                                                         }
                                                         <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
-                                                            <span class='m-cascader__list_item-text'>{item.name}</span>
+                                                            <span
+                                                                class='m-cascader__list_item-text'
+                                                                v-ellipsis
+                                                            >{item.name}</span>
                                                             {/*有子集的显示右侧的展开箭头*/}
                                                             {Array.isArray(item.children) && item.children.length &&
                                                             <IconMeriComponentChevronRight color="#8B949E"/>}

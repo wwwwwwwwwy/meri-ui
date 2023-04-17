@@ -47,6 +47,10 @@ sidebarDepth: 2
 <demo src="./test/separator.vue" langue="vue"  title="自定义分隔符" desc="通过rangeSeparator设置选中结果分隔符">
 </demo>
 
+## 自定义弹出方向(待完善)
+<demo src="./test/placement.vue" langue="vue"  title="自定义弹出方向" desc="通过placement自定义下拉框弹出方向">
+</demo>
+
 ## API
 
 ### Attributes

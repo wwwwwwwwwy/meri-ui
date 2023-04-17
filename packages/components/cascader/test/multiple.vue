@@ -238,11 +238,13 @@ setTimeout(() => {
 >
 .select {
   display: flex;
-  justify-content: space-between;
+  //justify-content: space-between;
   font-size: var(--font-m);
+  flex-wrap: wrap;
 
   & > section {
     margin-right: 20px;
+    margin-bottom: 20px;
 
     > div {
       margin-bottom: 5px;

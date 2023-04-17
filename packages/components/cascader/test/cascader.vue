@@ -39,7 +39,7 @@ let selectValue = ref('1-2');
 const list = ref([
   {
     id: '1',
-    name: '选项1',
+    name: '选项1选项1选项1选项1选项1选项1选项1',
     children: [
       {
         id: '1-1',
@@ -176,11 +176,13 @@ setTimeout(() => {
 >
 .select {
   display: flex;
-  justify-content: space-between;
+  //justify-content: space-between;
   font-size: var(--font-m);
+  flex-wrap: wrap;
 
   & > section {
     margin-right: 20px;
+    margin-bottom: 20px;
 
     > div {
       margin-bottom: 5px;
