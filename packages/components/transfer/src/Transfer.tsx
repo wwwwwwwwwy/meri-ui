@@ -3,11 +3,15 @@ import {TreeNode, selectIds} from "./TransferProps"
 import TransferProps from "./TransferProps"
 import {IconMeriComponentCancel} from 'meri-icon'
 import _ from 'lodash'
+import {vEllipsis} from '../../utils/ellipsis'
 
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
     emits: ['change', 'update:modelValue'],
+    directives: {
+        ellipsis: vEllipsis
+    },
     setup(props, {slots, attrs, emit}) {
         const treeProps = {
             ...props,
@@ -321,7 +325,7 @@ const Transfer = defineComponent({
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
-                    <span>{name}</span>
+                    <span class='m-transfer-selected-item__text' v-ellipsis>{name}</span>
                     <IconMeriComponentCancel
                         class={'m-transfer-selected-item-clear'}
                         onClick={() => removeItem(index, item)}
