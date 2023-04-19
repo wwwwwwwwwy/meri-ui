@@ -495,6 +495,7 @@ const Cascader: any = defineComponent({
                         onInput={handleSearchInput}
                     />
                     {isShowClearIcon.value ? <IconMeriComponentCancel
+                        hoverColor={`var(--blue-500)`}
                         class="cancel-icon"
                         onclick={handleClear}
                     /> : <IconMeriComponentArrowDown
