@@ -196,9 +196,9 @@ const Cascader: any = defineComponent({
                         // 3. 展开到选中项
                         let resultList = [];
                         helpGetChildrenNodes(selectItem, resultList);
-                        resultList.reverse();
+                        !isFormRight.value && resultList.reverse();
                         if (!itemList.some(item => _.isEqual([item], resultList))) {
-                            itemList = itemList.concat(resultList);
+                            isFormRight.value ? itemList = resultList.concat(itemList) : itemList = itemList.concat(resultList);
                         }
                     }
                 }

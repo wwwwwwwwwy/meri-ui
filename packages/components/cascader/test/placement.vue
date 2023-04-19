@@ -28,7 +28,7 @@
 >
 import {ref} from 'vue'
 
-let selectValue = ref();
+let selectValue = ref('1-1-1');
 
 const list = ref([
   {
