@@ -214,7 +214,7 @@ const Cascader: any = defineComponent({
                 // 1. 删除已有的展开项
                 isFormRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
                 // 2. 展开子节点
-                if (Array.isArray(item.children) && item.children.length) {
+                if (Array.isArray(item.children) && item.children.length && (props.lastStage && props.trigger === Trigger.CLICK || props.multiple)) {
                     // 2.1 从右往左;2.2 从左往右
                     isFormRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
                     // 事件 - 展开子节点
@@ -266,14 +266,14 @@ const Cascader: any = defineComponent({
         const handleCheckChange = (item: any, event: Event) => {
             // 1. 非末级选中，更改所有子集的选中状态
             setTimeout(() => {
-                if (Array.isArray(item.children) && item.children.length) {
+                if (Array.isArray(item.children) && item.children.length && props.lastStage && props.linkage) {
                     helpSetChildrenChecked(item.children, item.checked);
                 } else {
                     // 数据回显到input框中：1. 选中；2. 取消选中
                     helpSetTagsData(item);
                 }
                 // 2. 末级选中，更改父级选中状态
-                item.parent && (helpSetParentChecked(item.parent.children, item.parent));
+                props.linkage && item.parent && (helpSetParentChecked(item.parent.children, item.parent));
                 emit('update:modelValue', multipleSelected.value.map(val => val.id))
                 // 触发多选选中事件
                 emit('change', multipleSelected, event);
