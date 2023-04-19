@@ -138,7 +138,8 @@ const Drawer = defineComponent({
                                             {slots.title ? slots.title() : props.title}
                                         </span>
                                         <span className="m-drawer-container-header-icon" onclick={onCloseDrawer}>
-                                            {slots.icon ? slots.icon() : <IconMeriActionClose size={20} color={color.gray[500]} />}
+                                            {/* color={color.gray[500]} */}
+                                            {slots.icon ? slots.icon() : <IconMeriActionClose size={20} />}
                                         </span>
                                     </div>
                                     {/* 内容部分 */}
