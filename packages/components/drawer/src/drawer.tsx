@@ -4,7 +4,7 @@ import MButton from '../../button/index';
 import { IconMeriActionClose } from 'meri-icon'
 import color from "../../utils/color";
 import { onClickOutside, useMutationObserver } from '@vueuse/core'
-
+import { useZIndex } from '../../utils/z-index'
 
 const DrawerProps = {
     //组件是否显示
@@ -48,8 +48,7 @@ const DrawerProps = {
         type: String as PropType<string>
     },
     zIndex: {
-        type: Number as PropType<number>,
-        default: 1000
+        type: Number as PropType<number>
     }
 } as const;
 
@@ -59,7 +58,7 @@ const Drawer = defineComponent({
     props: DrawerProps,
     emits: ['close', "update:modelValue"],
     setup(props, { slots, attrs, emit }) {
-
+        const zIndex = ref<Number>(props.zIndex || useZIndex().nextZIndex())
         const onCloseDrawer: any = (event: Event) => {
 
             emit("update:modelValue", false);
@@ -129,7 +128,7 @@ const Drawer = defineComponent({
                 <Teleport to="body">
                     <Transition name="m-drawer">
                         {(props.show || props.modelValue) ?
-                            <div class={["m-drawer", props.drawerClass]} style={[{ "z-index": props.zIndex }]} >
+                            <div class={["m-drawer", props.drawerClass]} style={[{ "z-index": zIndex.value }]} >
                                 {/* 遮罩层 */}
                                 {props.shadow ? <div className="m-drawer-mask" onClick={clickShadow} style={{ height: props.height ? props.height : '100%' }}></div> : ""}
                                 <div class="m-drawer-container" ref={drawerRef} style={{ width: props.width ? props.width : 'auto', height: props.height ? props.height : '100%' }}>
