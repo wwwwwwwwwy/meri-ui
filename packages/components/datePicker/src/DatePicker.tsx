@@ -194,6 +194,7 @@ const DatePicker = defineComponent({
                 {props.caption && <span>{props.caption}</span>}
                 <span class={['m-date-picker__result_text', inputValue.value ? '' : 'empty']}>{inputValue.value ? inputValue.value : props.placeholder}</span>
                 {isShowClearIcon.value && <IconMeriComponentCancel
+                    hoverColor={`var(--blue-500)`}
                     class='clear-icon'
                     onClick={handleClear}
                 />}

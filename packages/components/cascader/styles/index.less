@@ -147,6 +147,16 @@
         border-left: 1px solid #E4E6E7;
       }
 
+      &.fromright {
+        border-radius: 4px 0 0 4px;
+        border-left:none;
+
+        &:not(:last-child) {
+          border-right: 1px solid #E4E6E7;
+        }
+      }
+
+
       &_item {
         cursor: pointer;
         display: flex;
@@ -156,7 +166,7 @@
         width: 100%;
 
         &:hover {
-          background: #EFF0F1;
+          background: var(--gray-200);
         }
 
         &.active {
