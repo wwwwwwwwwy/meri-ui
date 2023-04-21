@@ -13,12 +13,12 @@ const Transfer = defineComponent({
         ellipsis: vEllipsis
     },
     setup(props, {slots, attrs, emit}) {
-        const treeProps = {
+        const treeProps = reactive({
             ...props,
             multiple: true,
             checkStrictly: !props.linkage,
             data: _.cloneDeep(props.data)
-        }
+        })
         // 左侧树组件绑定的modelValue值
         let treeModelValue = [] as string[];
         let isNextTick = false;
@@ -159,9 +159,9 @@ const Transfer = defineComponent({
             if (!data.selectedData.length) return;
 
             if (flat.value === 'mt') {
-                setMulDataUncheck(props.data)
+                setMulDataUncheck(treeProps.data)
             } else {
-                setMulDataUnSelected(props.data);
+                setMulDataUnSelected(treeProps.data);
             }
             data.selectedData = []
             emit('update:modelValue', [])

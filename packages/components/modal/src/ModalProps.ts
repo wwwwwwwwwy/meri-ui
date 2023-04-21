@@ -1,8 +1,8 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-03-16 17:29:04
- * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-04-20 14:43:54
+ * @LastEditors: guoxiaohuan
  * @Description:
  */
 import { PropType } from 'vue'
@@ -37,6 +37,11 @@ const ModalProps = {
 	title: {
 		type: String as PropType<String>,
 		default: null
+	},
+	// 弹窗标题超出隐藏或者换行
+	titleOverflow: {
+		type: Boolean as PropType<boolean>,
+		default: true
 	},
 	// 弹窗宽度
 	width: {

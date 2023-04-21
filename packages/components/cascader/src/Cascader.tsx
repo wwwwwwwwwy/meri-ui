@@ -95,7 +95,7 @@ const Cascader: any = defineComponent({
             return isHasSelect && isHoverInput.value && props.clearable;
         })
         // 是否是从右向左显示
-        let isFormRight = computed(() => {
+        let isFromRight = computed(() => {
             return props.placement && props.placement.toLowerCase().includes('right');
         })
         /*计算属性 - end*/
@@ -196,9 +196,9 @@ const Cascader: any = defineComponent({
                         // 3. 展开到选中项
                         let resultList = [];
                         helpGetChildrenNodes(selectItem, resultList);
-                        !isFormRight.value && resultList.reverse();
+                        !isFromRight.value && resultList.reverse();
                         if (!itemList.some(item => _.isEqual([item], resultList))) {
-                            isFormRight.value ? itemList = resultList.concat(itemList) : itemList = itemList.concat(resultList);
+                            isFromRight.value ? itemList = resultList.concat(itemList) : itemList = itemList.concat(resultList);
                         }
                     }
                 }
@@ -212,11 +212,11 @@ const Cascader: any = defineComponent({
                 let fullpath: any = [];
                 helpGetFullPath(item, fullpath);
                 // 1. 删除已有的展开项
-                isFormRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
+                isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
                 // 2. 展开子节点
                 if (Array.isArray(item.children) && item.children.length && (props.lastStage && props.trigger === Trigger.CLICK || props.multiple)) {
                     // 2.1 从右往左;2.2 从左往右
-                    isFormRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
+                    isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
                     // 事件 - 展开子节点
                     emit('expandChange', item, event);
                 } else {
@@ -249,8 +249,8 @@ const Cascader: any = defineComponent({
                 if (index < 0 || !selectParentIds.value.length) {
                     // 1. 展开子节点
                     if (Array.isArray(item.children) && item.children.length) {
-                        isFormRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
-                        isFormRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
+                        isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
+                        isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children);
                         // 事件 - 展开子节点
                         emit('expandChange', item, event);
                     }
@@ -580,7 +580,7 @@ const Cascader: any = defineComponent({
                             {
                                 itemList.map((o: any, level: number) => {
                                     return (<div
-                                        class='m-cascader__list'
+                                        class={['m-cascader__list',isFromRight.value ? 'fromright':'']}
                                         style={{width: `${props.width / 2}px`}}
                                     >
                                         {
