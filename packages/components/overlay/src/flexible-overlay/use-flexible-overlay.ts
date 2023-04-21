@@ -73,10 +73,10 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 
 		Object.assign(arrowEl.style, {
 			left: x ? `${x}px` : '',
-			top: y ? `${placement.includes('end') ? y - 4 : y}px` : '',
+			top: y ? `${placement.includes('end') ? y - 5 : y}px` : '',
 			right: '',
 			bottom: '',
-			[staticSide]: '-4px'
+			[staticSide]: '-5px'
 		})
 	}
 	// 更新弹框的位置
