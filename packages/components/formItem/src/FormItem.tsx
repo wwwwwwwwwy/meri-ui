@@ -15,6 +15,7 @@ import { FormContextKey, FormItemContextKey } from '../../utils/injectionKey'
 import { FormItemContext, formItemProps, FormItemValidateState, FormItemRule, Arrayable } from './form-item-types'
 import AsyncValidator, { Values } from 'async-validator'
 import { clone, isNumber, isString } from 'lodash'
+import Popover from '../../popover'
 const FORMITEMClASSBEM = 'm-form-item' // 组件公共的class
 function bem(classStr?: string) {
 	if (classStr) {
@@ -41,10 +42,22 @@ export default defineComponent({
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
 		const labelWidth = ref<string>(props.labelWidth || Form?.labelWidth!) // Label的宽度 默认为form-item本身的props内的
+		const errorUsePopover = ref<boolean>(
+			typeof props.errorUsePopover !== 'undefined' ? props.errorUsePopover : Form?.errorUsePopover!
+		)
 		const formItemClassComputed: ComputedRef<string[]> = computed(() => {
 			return [bem(), validateState.value ? 'is-' + validateState.value : '']
 		})
-		const { itemModel } = toRefs(props)
+		const showMessage = computed(() => {
+			if (props.showMessage === false) {
+				return false
+			} else {
+				if (Form?.showMessage === false) {
+					return false
+				}
+				return true
+			}
+		})
 		const _rules: ComputedRef<FormItemRule[]> = computed(() => {
 			const selfRules: FormItemRule[] = converArray(props.rules)
 			const formRules: Arrayable<FormItemRule> | undefined = Form?.rules
@@ -174,6 +187,43 @@ export default defineComponent({
 				''
 			)
 		}
+		const error = () => {
+			return !errorUsePopover.value ? (
+				<div class={[bem('error')]}>
+					{slots.error?.({ error: validateMessage.value }) || validateMessage.value}
+				</div>
+			) : (
+				''
+			)
+		}
+		const defaultContent = () => {
+			const popoverProps: any = {
+				trigger: props.popoverTrigger,
+				style: {
+					'--m-popover-border': '1px solid var(--red-500)',
+					'--m-popover-arrow-border': '1px solid var(--red-500)',
+					'--m-popover-padding': '8px 12px',
+					'--m-popover-bg-color': '#FEF2F1',
+					'--m-popover-color': 'var(--red-500)'
+				}
+			}
+			if (props.popoverTrigger === 'manually') {
+				popoverProps.isOpen = validateMessage.value ? true : false
+			}
+			if (errorUsePopover.value) {
+				return showMessage.value ? (
+					<Popover {...popoverProps}>
+						{{
+							default: () => slots.default?.(),
+							content: () => slots.error?.({ error: validateMessage.value }) || validateMessage.value
+						}}
+					</Popover>
+				) : (
+					slots.default?.()
+				)
+			}
+			return slots.default?.()
+		}
 		const FormItem = ref<HTMLDivElement>()
 		const context: FormItemContext = reactive({
 			...toRefs(props),
@@ -187,10 +237,8 @@ export default defineComponent({
 			<div class={formItemClassComputed.value} ref={FormItem}>
 				{labelRender()}
 				<div class={bem('content')} style={contentStyle.value}>
-					{slots.default?.()}
-					<div class={[bem('error')]}>
-						{slots.error?.({ error: validateMessage.value }) || validateMessage.value}
-					</div>
+					{defaultContent()}
+					{showMessage.value ? error() : ''}
 				</div>
 			</div>
 		)

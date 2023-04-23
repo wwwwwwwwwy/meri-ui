@@ -14,6 +14,7 @@
     -khtml-user-select:none; // 早期浏览器
     -webkit-user-select:none;
     display: inline-block;
+    width:100%;
     &.m-tree_select{
         padding: 0;
         .is-selected{
@@ -46,6 +47,7 @@
                 border-radius: 4px;
                 display: inline-flex;
                 align-items: center;
+                width:calc(100% - 28px);
             }
             &.default-content{
                 .hover({
@@ -101,10 +103,12 @@
                 }
             }
             .label{
-                padding-right: 20px;
+                //padding-right: 20px;
                 text-overflow: ellipsis;
                 white-space: nowrap;
                 overflow: hidden;
+                height: 40px;
+                line-height: 40px;
             }
         }
         &__label{

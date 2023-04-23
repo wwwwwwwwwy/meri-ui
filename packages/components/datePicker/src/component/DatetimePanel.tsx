@@ -55,10 +55,14 @@ const DatetimePanel = defineComponent({
         }
 
         // 设置默认选中项
-        const modelValue = attrs.modelValue || '';
-        if (modelValue && dayjs(modelValue).isValid()) {
-            dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
-            timeResult.value = dayjs(modelValue).format(helpGetTimeFormat(attrs.timePicker.format));
+        if (attrs.modelValue) {
+            let modelValue = attrs.modelValue || '';
+            const {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
+            modelValue = `${modelValue}${completion}`
+            if (dayjs(modelValue).isValid()) {
+                dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
+                timeResult.value = dayjs(modelValue).format(formatResult);
+            }
         }
 
         // 事件 - 日期变更

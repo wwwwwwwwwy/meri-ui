@@ -293,18 +293,16 @@ const SelectHeader = defineComponent({
 			}
 
 			const onKeyupEnterHandle = () => {
-				if (!props.allowCreate) return
+				if (!props.allowCreate && !searchVal.value) return
 				const arr = cloneDeep(getSelectItems.value)
 				if (
-					!arr.find(item => item.id === searchVal.value) &&
 					!select?.optionsArray.find(item => item.id === searchVal.value)
 				) {
 					arr.push({ id: searchVal.value, name: searchVal.value })
 					updateModelValue(arr)
-					if (searchVal.value) {
-						searchVal.value = ''
-						emit('search', searchVal.value)
-					}
+					emit('create', { id: searchVal.value, name: searchVal.value })
+					searchVal.value = ''
+					emit('search', searchVal.value)
 				}
 			}
 			// 输入框

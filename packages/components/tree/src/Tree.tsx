@@ -8,10 +8,14 @@ import {State} from'../../checkbox/src/CheckboxProps'
 import {IconMeriComponentArrowDown} from 'meri-icon'
 import _, { isEqual,cloneDeep } from 'lodash'
 import { FormItemContextKey } from '../../utils/injectionKey';
+import {vEllipsis} from '../../utils/ellipsis'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
     emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit"],
+    directives: {
+        ellipsis: vEllipsis
+    },
     setup(props, { slots, attrs, emit }) {
         const FormItemContext = inject(FormItemContextKey)
         //获取容器高度赋值给虚拟列表
@@ -532,7 +536,7 @@ const Tree = defineComponent({
                 :<span class="icon"></span>
             )
 
-            const label = (text:string)=><span class="label">{text}</span>
+            const label = (text:string)=><span class="label" v-ellipsis>{text}</span>
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点

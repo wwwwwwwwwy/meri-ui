@@ -15,10 +15,12 @@ export default defineComponent({
 				.$messageBox({
 					title: '标题',
 					customClass: 'customClass',
+					hasLoading: true,
 					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
 					beforeClose: (action: any, data, done: () => void) => {
-						window.alert(action)
-						done()
+						setTimeout(() => {
+							done()
+						}, 3000)
 					}
 				})
 				.then(() => {

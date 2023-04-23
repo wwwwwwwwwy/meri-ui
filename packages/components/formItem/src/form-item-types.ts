@@ -3,6 +3,7 @@
 import { ExtractPropTypes, InjectionKey, PropType } from 'vue'
 
 import type { RuleItem } from 'async-validator'
+import { TriggerType } from '../../popover'
 
 export type Arrayable<T> = T | T[] // 类型转换 传入一个类型，转换为本身或者他的数组
 
@@ -11,7 +12,7 @@ export interface FormItemRule extends RuleItem {
 }
 
 export const formItemValidateState = ['success', 'error', ''] as const
-export type FormItemValidateState = typeof formItemValidateState[number]
+export type FormItemValidateState = (typeof formItemValidateState)[number]
 
 export const formItemProps = {
 	prop: {
@@ -34,6 +35,14 @@ export const formItemProps = {
 	itemModel: {
 		type: [String, Object, Array, Number, Boolean] as PropType<any>,
 		default: undefined
+	},
+	errorUsePopover: {
+		type: [Boolean] as PropType<any>,
+		default: undefined
+	},
+	popoverTrigger: {
+		type: String as PropType<TriggerType | undefined>,
+		default: 'manually'
 	}
 } as const
 // Partial => 全部属性选填

@@ -1,36 +1,38 @@
 <template>
 	<div class="content">
-		<m-modal type='default' v-model:visible='show' :title="'demo设置有esc按键关闭'" @close='close' :width="550">
+		<m-modal type="default" v-model:visible="show" :title="'demo设置有esc按键关闭'" @close="close" :width="550">
 			<template #content>
 				<div>
 					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。
-					<m-modal type='info' v-model:visible='shows' :title="'我是一个小弹窗'"
-						:content='"高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。"' @close='close'>
+					<m-modal
+						type="info"
+						v-model:visible="shows"
+						:title="'我是一个小弹窗'"
+						:content="'高举中国特色社会主义伟大旗帜'"
+						@close="close"
+					>
 						<template #footer>
 							<div>
-								<div class='footers'>
+								<div class="footers">
 									<m-button @click="closeModals" type="primary">关闭弹窗</m-button>
 								</div>
 							</div>
 						</template>
 					</m-modal>
-					<m-button type="primary" @click="openModals" style="margin-right:10px">再次确认</m-button>
+					<m-button type="primary" @click="openModals" style="margin-right: 10px">再次确认</m-button>
 				</div>
 			</template>
 			<template #footer>
-
 				<m-button @click="closeModal" type="danger">关闭弹窗</m-button>
 			</template>
 		</m-modal>
 
 		<div>
-			<m-button type="primary" @click="openModal">打开普通类型的</m-button>
-
+			<m-button type="primary" @click="openModal">打开弹框</m-button>
 		</div>
-
 	</div>
 </template>
-  
+
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 
@@ -43,27 +45,23 @@ export default defineComponent({
 			showError.value = true
 		}
 		const closeModal = () => {
-
 			show.value = false
 		}
 		const closeModals = () => {
-
 			shows.value = false
 		}
-		const close = () => { }
+		const close = () => {}
 		const openModal = () => {
-
 			show.value = true
 		}
 		const openModals = () => {
-
 			shows.value = true
 		}
 		return { showError, openModalError, show, shows, openModals, closeModal, closeModals, close, openModal }
 	}
 })
 </script>
-  
+
 <style lang="less" scoped>
 html,
 body,

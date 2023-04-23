@@ -17,6 +17,7 @@ export default defineComponent({
 			type: 'confirm'
 		})
 		const { visible } = toRefs(state)
+		const loading = ref(false)
 		const { nextZIndex } = useZIndex()
 		const zIndex = ref<number>(nextZIndex())
 		// 设置显示隐藏
@@ -31,6 +32,9 @@ export default defineComponent({
 		const confirmButtonClick = () => {
 			state.type = 'confirm'
 			if (props.beforeClose) {
+				if (props.hasLoading) {
+					loading.value = true
+				}
 				props.beforeClose?.(state.type, { state, setVisible }, () => {
 					setVisible(false)
 				})
@@ -82,7 +86,13 @@ export default defineComponent({
 					) : null}
 					{props.showConfirmButton && (
 						<MButton
-							{...({ size: 'small', type: props.type, class: props.confirmButtonClass } as any)}
+							{...({
+								size: 'small',
+								type: props.type,
+								class: props.confirmButtonClass,
+								disabled: loading.value,
+								loading: loading.value
+							} as any)}
 							onClick={confirmButtonClick}
 						>
 							{props.confirmButtonText}
@@ -114,14 +124,13 @@ export default defineComponent({
 				zIndex.value = nextZIndex()
 			}
 		})
+		const FixedOverlayProps = {
+			closeOnClickOverlay: props.closeOnClickModal && props.field === 'confirm',
+			lockScroll: props.lockScroll
+		}
 		return () => (
 			<Teleport to="body">
-				<FixedOverlay
-					closeOnClickOverlay={props.closeOnClickModal && props.field === 'confirm'}
-					v-model={visible.value}
-					style={{ 'z-index': zIndex.value }}
-					lockScroll={props.lockScroll}
-				>
+				<FixedOverlay v-model={visible.value} style={{ 'z-index': zIndex.value }} {...FixedOverlayProps}>
 					<div
 						onClick={onClick}
 						class={'m-messagebox ' + (props.customClass || '')}

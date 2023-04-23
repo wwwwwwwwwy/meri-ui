@@ -1,12 +1,12 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-16 17:27:45
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-04-20 15:47:12
  * @Description: 横幅组件
  */
 import { defineComponent, h, ref, Transition, onUnmounted, nextTick, toRefs, Teleport, CSSProperties, watch, Fragment } from 'vue';
-import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriComponentClose } from 'meri-icon'
+import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriActionClose } from 'meri-icon'
 import ModalProps from "./ModalProps"
 import { useZIndex } from "../../utils/z-index"
 import { useMutationObserver } from '@vueuse/core'
@@ -107,9 +107,9 @@ const Modal = defineComponent({
                     <aside class='m-modal-full'>
                         <header class="m-modal-header">
                             {/* 文字标题 */}
-                            <div class='m-modal-header-title'>{props.title}</div>
+                            <div class='m-modal-header-title' class={props.titleOverflow ? 'header-overflow-tooltip' : ''} title={props.titleOverflow ? props.title : ''}>{props.title}</div>
                             {/* 关闭图标 */}
-                            <div class='m-modal-header-close' onClick={close}><IconMeriComponentClose size={24} /></div>
+                            <div class='m-modal-header-close' onClick={close}><IconMeriActionClose size={24} /></div>
                         </header>
                         {/* 内容区域 */}
                         <div class='m-modal-full-content' ref='content' style={{ minHeight: 0 + 'px' }}>
@@ -181,9 +181,9 @@ const Modal = defineComponent({
 
                     return <header>
                         {/* 标题信息 */}
-                        <div class='m-modal-main-title'>{props.title}</div>
+                        <div class='m-modal-main-title' class={props.titleOverflow ? 'header-overflow-tooltip' : ''} title={props.titleOverflow ? props.title : ''}>{props.title}</div>
                         {/* 关闭按钮信息 */}
-                        {props.closeable ? <div class='m-modal-main-svg' onClick={close}><IconMeriComponentClose size={24} /></div> : null}
+                        {props.closeable ? <div class='m-modal-main-svg' onClick={close}><IconMeriActionClose size={24} /></div> : null}
                     </header>
                 }
 

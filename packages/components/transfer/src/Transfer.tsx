@@ -3,17 +3,25 @@ import {TreeNode, selectIds} from "./TransferProps"
 import TransferProps from "./TransferProps"
 import {IconMeriComponentCancel} from 'meri-icon'
 import _ from 'lodash'
+import {vEllipsis} from '../../utils/ellipsis'
 
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
     emits: ['change', 'update:modelValue'],
+    directives: {
+        ellipsis: vEllipsis
+    },
     setup(props, {slots, attrs, emit}) {
-        const treeProps = {
+        const treeProps = reactive({
             ...props,
             multiple: true,
             checkStrictly: !props.linkage,
-        }
+            data: _.cloneDeep(props.data)
+        })
+        // 左侧树组件绑定的modelValue值
+        let treeModelValue = [] as string[];
+        let isNextTick = false;
 
         const data = reactive({
             selectedData: [] as Array<TreeNode>,
@@ -51,7 +59,8 @@ const Transfer = defineComponent({
             })
             return arr
         }
-        const nodeList = computed(() => flatten(props.data, 0, null)).value;
+        // 树节点一维数组
+        let nodeList = [] as Array<TreeNode>;
 
         /**
          * 获取父级的名称
@@ -104,7 +113,7 @@ const Transfer = defineComponent({
                     if (!row) return;
                     if (props.linkage) {
                         // 联动
-                        data.selectedData = setSelectedData([], props.data)
+                        data.selectedData = setSelectedData([], treeProps.data)
                     } else {
                         // 不联动
                         // lastStage为true表示只能选择末级，处理方式与不联动一样
@@ -115,6 +124,21 @@ const Transfer = defineComponent({
                             data.selectedData = data.selectedData.filter(d => d.id !== row?.id);
                         }
                     }
+                })
+            }
+        }
+
+        // 帮助方法 - 设置默认选中项
+        const helpSetDefaultValue = () => {
+            if (Array.isArray(props.modelValue) && props.modelValue.length) {
+                treeModelValue = _.cloneDeep(props.modelValue);
+                let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
+                // 设置子集选中
+                props.linkage && helpSetChildrenChecked(selectedRows)
+                nextTick(() => {
+                    // 设置右侧选中
+                    helpGetSelected(selectedRows)
+                    isNextTick = true;
                 })
             }
         }
@@ -135,9 +159,9 @@ const Transfer = defineComponent({
             if (!data.selectedData.length) return;
 
             if (flat.value === 'mt') {
-                setMulDataUncheck(props.data)
+                setMulDataUncheck(treeProps.data)
             } else {
-                setMulDataUnSelected(props.data);
+                setMulDataUnSelected(treeProps.data);
             }
             data.selectedData = []
             emit('update:modelValue', [])
@@ -283,19 +307,17 @@ const Transfer = defineComponent({
             }
         }
 
-        // 设置默认选中项
-        let treeModelValue = [] as string[];
-        let isNextTick = false;
-        if (Array.isArray(props.modelValue) && props.modelValue.length) {
-            treeModelValue = _.cloneDeep(props.modelValue);
-            let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
-            props.linkage && helpSetChildrenChecked(selectedRows)
-            nextTick(() => {
-                helpGetSelected(selectedRows)
-                isNextTick = true;
-            })
-        }
+        // 1. 监听数据变化
+        watch(() => props.data, (newData) => {
+            treeProps.data = _.cloneDeep(newData);
+            nodeList = flatten(treeProps.data, 0, null);
+            helpSetDefaultValue();
+        }, {deep: true, immediate: true})
 
+        // 2. 监听选中项变化
+        watch(() => props.modelValue, (newValue) => {
+            helpSetDefaultValue();
+        })
 
         return () => {
             const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
@@ -303,7 +325,7 @@ const Transfer = defineComponent({
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
-                    <span>{name}</span>
+                    <span class='m-transfer-selected-item__text' v-ellipsis>{name}</span>
                     <IconMeriComponentCancel
                         class={'m-transfer-selected-item-clear'}
                         onClick={() => removeItem(index, item)}

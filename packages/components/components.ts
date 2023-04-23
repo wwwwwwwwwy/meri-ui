@@ -54,5 +54,6 @@ export * from './formItem'
 export * from './checkBoxGroup'
 
 export * from './radioGroup'
+export * from './monthDayPicker'
 
 export * from './listSkeleton'

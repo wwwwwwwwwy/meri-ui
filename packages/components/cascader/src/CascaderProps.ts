@@ -109,6 +109,16 @@ const CascaderProps = {
         type: String as PropType<string>,
         default: ' / '
     },
+    // 仅末级可选，若配置为false,单选仅trigger===hover生效
+    lastStage: {
+        type: Boolean,
+        default: true
+    },
+    // 是否联动，仅多选且lastStage为false时生效
+    linkage: {
+        type: Boolean,
+        default: true
+    }
 }
 
 export {CascaderProps, Trigger};

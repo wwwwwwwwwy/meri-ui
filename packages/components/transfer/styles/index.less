@@ -88,7 +88,7 @@
 
 
       .m-transfer-selected-body {
-        padding:0 4px;
+        padding: 0 4px;
 
         ul {
           list-style: none;
@@ -111,6 +111,14 @@
 
           &:hover {
             background-color: var(--operation-hover-bg-color);
+          }
+
+          &__text {
+            width: calc(100% - 24px);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
           }
 
           .m-transfer-selected-item-clear {

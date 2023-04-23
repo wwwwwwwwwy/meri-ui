@@ -72,7 +72,13 @@ export default defineComponent({
     })
 
     const transferData1 = reactive({
-      treeData: [
+      treeData: [],
+      value: '',
+      selectedIds: []
+    })
+
+    setTimeout(() => {
+      transferData1.treeData = [
         {
           id: '0', name: '顶级', open: true, checked: 'uncheck',
           children: [
@@ -110,10 +116,9 @@ export default defineComponent({
             }
           ]
         }
-      ],
-      value: '',
-      selectedIds: ['1']
-    })
+      ]
+      transferData1.selectedIds = ['1']
+    }, 1000)
 
     const handleChange = (row: TreeNode, selectNode: Array<TreeNode>) => {
       console.log(row, selectNode)

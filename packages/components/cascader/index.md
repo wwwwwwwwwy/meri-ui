@@ -47,6 +47,14 @@ sidebarDepth: 2
 <demo src="./test/separator.vue" langue="vue"  title="自定义分隔符" desc="通过rangeSeparator设置选中结果分隔符">
 </demo>
 
+## 自定义弹出方向(待完善)
+<demo src="./test/placement.vue" langue="vue"  title="自定义弹出方向" desc="通过placement自定义下拉框弹出方向">
+</demo>
+
+## 是否仅末级可选
+<demo src="./test/lastStage.vue" langue="vue"  title="是否仅末级可选" desc="设置lastStage为false，所有节点均可选">
+</demo>
+
 ## API
 
 ### Attributes
@@ -66,6 +74,8 @@ sidebarDepth: 2
 | popoverClass       | string               | --                                        | ''                       | 设置下拉框的class |
 | rangeSeparator     | string               | --                                        | ' / '                     | 选中结果连接符 |
 | width              | number               | --                                        | 300                       | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px) |
+| lastStage          | boolean              | --                                        | true                       | 仅末级可选，若配置为false,单选仅trigger===hover生效 |
+| linkage           | boolean              | --                                        | true                       | 是否联动，仅多选且lastStage为false时生效 |
 
 ### Events
 

@@ -5,7 +5,13 @@
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
 			<m-form-item label="年龄" prop="age">
-				<m-input-number v-model="params.age" textAlign="left" placeholder="输入数字" controls="rightButton" :step="6">
+				<m-input-number
+					v-model="params.age"
+					textAlign="left"
+					placeholder="输入数字"
+					controls="rightButton"
+					:step="6"
+				>
 					<template #suffix> 元 </template>
 				</m-input-number>
 				<!-- <m-input-number v-model="params.age" style="width: 200px"></m-input-number> -->
@@ -28,8 +34,12 @@
 				</m-checkbox-group>
 			</m-form-item>
 			<m-form-item label="地址" prop="address">
-				<m-cascader v-model="params.address" :options="listAddress" clearable
-					@change="(data: any) => { params.address = data.id }"></m-cascader>
+				<m-cascader
+					v-model="params.address"
+					:options="listAddress"
+					clearable
+					@change="(data: any) => { params.address = data.id }"
+				></m-cascader>
 			</m-form-item>
 			<m-form-item label="生日" prop="birthday">
 				<m-date-picker v-model="params.birthday" clearable></m-date-picker>
@@ -45,10 +55,17 @@
 				<m-button @click="clearValidate">取消</m-button>
 			</m-form-item>
 		</m-form>
-
+		<br>
 		<p>可单独使用<b>m-form-item</b>组件</p>
-		<m-form-item label="邮箱" :item-model="params.email" :rules="{ required: true, message: '请输入邮箱', trigger: 'blur' }"
-			ref="item" prop="email">
+		<p></p>
+		<m-form-item
+			label="邮箱"
+			:item-model="params.email"
+			:rules="{ required: true, message: '请输入邮箱', trigger: ['blur', 'change'] }"
+			ref="item"
+			prop="email"
+			errorUsePopover
+		>
 			<m-input v-model="params.email"></m-input>
 		</m-form-item>
 		<m-button @click="checkForm">单独校验</m-button>
@@ -106,7 +123,10 @@ export default defineComponent({
 				{ required: true, message: '请输入用户名', trigger: 'blur' },
 				{ min: 3, max: 5, message: '长度3 ~ 5', trigger: ['blur', 'change'] }
 			],
-			age: { type: 'number', required: true, message: '请输入年龄', trigger: ['blur', 'change'] },
+			age: [
+				{ type: 'number', required: true, message: '请输入年龄', trigger: ['blur', 'change'] },
+				{ type: 'number', min: 10, max: 50, message: '10-50', trigger: ['blur', 'change'] }
+			],
 			sex: { required: true, message: '请选择性别', trigger: 'change' },
 			phone: [
 				{ required: true, message: '请输入手机号', trigger: 'blur' },

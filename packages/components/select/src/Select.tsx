@@ -92,9 +92,27 @@ const Select = defineComponent({
 				cachedOptions.value.splice(index, 1)
 			}
 		}
+		const createOptions = () => {
+			const arr = []
+			try {
+				const optionsArray = props.options ? props.options : cachedOptions.value
+				const optionsId = optionsArray.map(item => item.id)
+				props.modelValue?.forEach(item => {
+					if (!optionsId.includes(item)) {
+						arr.push({ id: item, name: item })
+					}
+				})
+			} catch (error) {}
 
+			return arr
+		}
 		const optionsArray = computed(() => {
-			return props.options ? props.options : cachedOptions.value
+			if (props.allowCreate) {
+				const options = props.options ? props.options : cachedOptions.value
+				return [...options, ...createOptions()]
+			} else {
+				return props.options ? props.options : cachedOptions.value
+			}
 		})
 
 		// 搜索逻辑
@@ -197,14 +215,23 @@ const Select = defineComponent({
 				FormItemContext && FormItemContext?.validate('change').catch(() => {})
 			})
 		}
-
 		watch(
 			() => props.modelValue,
 			newVal => {
 				// console.log('newVal', isEqual(newVal, getSelectIds.value), optionsArray.value)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds: Array<string | number> = Array.isArray(newVal) ? newVal : [newVal]
-				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				// 保证tag显示顺序
+				selectItems.value = []
+				newIds.forEach(item => {
+					optionsArray.value.forEach(val => {
+						if (val.id === item) {
+							selectItems.value.push(val)
+						}
+					})
+				})
+				// selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				// console.log(selectItems.value);
 				cacheSelectItems.value = [...selectItems.value]
 			},
 			{ immediate: true, deep: true }
@@ -216,7 +243,15 @@ const Select = defineComponent({
 				const newIds: Array<string | number> = Array.isArray(props.modelValue)
 					? props.modelValue
 					: [props.modelValue]
-				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				selectItems.value = []
+				newIds.forEach(item => {
+					optionsArray.value.forEach(val => {
+						if (val.id === item) {
+							selectItems.value.push(val)
+						}
+					})
+				})
+				// selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
 			},
 			{ immediate: true, deep: true }
@@ -290,6 +325,12 @@ const Select = defineComponent({
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
 			emit('remove', item)
+		}
+
+		const handleCreate = item => {
+			selectItems.value = [...cacheSelectItems.value]
+			updateModelValue()
+			emit('create', item)
 		}
 
 		const handleCheckBoxClick = (event: MouseEvent, el: ItemType) => {
@@ -383,7 +424,8 @@ const Select = defineComponent({
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,
-				onClick: handleClickTrigger
+				onClick: handleClickTrigger,
+				onCreate: handleCreate
 			}
 
 			const selectHeaderSlots = {

@@ -11,14 +11,14 @@
 		<section>
 			<div>带Tab下拉</div>
 			<m-select
-				v-model="selectValue"
+				v-model="selectValue1"
 				clearable
 				searchable
-				allow-create
 				mode="tags"
 				:maxTagCount="2"
 				:maxTagWidth="78"
 				multiple
+				:options="[...list1, ...list2]"
 			>
 				<div class="tab">
 					<m-tabs :data="items" v-model="tabActive" style="margin: auto; margin-bottom: 8px"></m-tabs>
@@ -37,6 +37,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 const selectValue = ref('123123')
+const selectValue1 = ref(['111', '222'])
 
 const tabActive = ref('1')
 
