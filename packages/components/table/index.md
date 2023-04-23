@@ -19,6 +19,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableDesc.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
 </demo>
 
+### 表头注释自定义图标
+
+<demo src="./test/BaseTableDescIcon.vue" langue="vue"  title="自定义注释图标" desc="通过descIcon属性进行自定义图标，（图标名称从图标库中获取）">
+</demo>
+
 ### 表格文字朝向
 
 <demo src="./test/BaseTableAlign.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
