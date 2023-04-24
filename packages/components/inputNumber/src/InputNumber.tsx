@@ -110,7 +110,6 @@ const InputNumber = defineComponent({
         const leftDisable = computed(() =>
             (props.disabled || currentValue.value <= props.min)
         )
-        //typeof currentValue.value === 'number' && 
         const rightDisable = computed(() =>
             (props.disabled || currentValue.value >= props.max)
         )
@@ -121,7 +120,7 @@ const InputNumber = defineComponent({
         // 失焦
         const onBlur = (event: Event) => {
             // 如果输入的非数字（--,++等）
-            currentValue.value = currentValue.value || currentValue.value == 0 ? Number(currentValue.value) : null;
+            currentValue.value = currentValue.value || currentValue.value === 0 ? Number(currentValue.value) : null;
             if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
                 (event.target as HTMLInputElement).value = '';
             }
@@ -203,33 +202,20 @@ const InputNumber = defineComponent({
             if (!currentValue.value && currentValue.value !== 0) {
                 currentValue.value = props.step;
             } else if (opreate === '+') {
-                // currentValue.value = roundFractional(currentValue.value + props.step,props.precision);
                 currentValue.value = plus(currentValue.value, props.step)
             } else if (opreate === '-') {
-                // currentValue.value = roundFractional(currentValue.value - props.step,props.precision);
                 currentValue.value = subtract(currentValue.value, props.step)
             }
-            currentValue.value = fomatFloat(currentValue.value, props.precision)
-            // debugger
-            // if(props.precision>0&&new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
-            //     currentValue.value = currentValue.value.toFixed(props.precision);
-            // }    
+            currentValue.value = fomatFloat(currentValue.value, props.precision)  
             // 解决计算精度问题
             console.log(currentValue.value);
             console.log(typeof currentValue.value);
-            // currentValue.value = parseFloat(currentValue.value.toFixed(12));
             handelValue();
         }
         // 处理值
         const handelValue = (isCheckedFormItemContext = true) => {
-
-            // if (typeof currentValue.value === 'number') {
             currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
             currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
-            // }
-            // if(props.precision>0) {
-            //     currentValue.value = currentValue.value.toFixed(props.precision);
-            // }
             const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {

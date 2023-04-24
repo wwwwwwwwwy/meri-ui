@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-04-20 15:47:12
+ * @LastEditors: chenpeng chenpeng1@persagy.com
+ * @LastEditTime: 2023-04-23 19:15:07
  * @Description: 横幅组件
  */
 import { defineComponent, h, ref, Transition, onUnmounted, nextTick, toRefs, Teleport, CSSProperties, watch, Fragment } from 'vue';
@@ -191,7 +191,7 @@ const Modal = defineComponent({
                 const genarate_footer = () => {
 
                     if (slots.footer) {
-                        return <div class={['m-main-handle', mainHandleClassList]} style='height:64px'>
+                        return <div class={['m-main-handle', mainHandleClassList]}>
                             {slots.footer?.()}
                         </div>
                     }

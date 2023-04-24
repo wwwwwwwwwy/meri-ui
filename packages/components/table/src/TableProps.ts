@@ -68,6 +68,8 @@ export type Column = {
 	children?: Column[]
 	// 描述信息
 	desc?: string
+	// 描述信息的图标
+	descIcon?: string
 	// 父级
 	parent?: Column
 	// 等级

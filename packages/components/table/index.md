@@ -19,6 +19,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableDesc.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
 </demo>
 
+### 表头注释自定义图标
+
+<demo src="./test/BaseTableDescIcon.vue" langue="vue"  title="自定义注释图标" desc="通过descIcon属性进行自定义图标，（图标名称从图标库中获取）">
+</demo>
+
 ### 表格文字朝向
 
 <demo src="./test/BaseTableAlign.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
@@ -148,6 +153,7 @@ sidebarDepth: 2
 | resizable    | boolean                                               | false                                | false   | 是否可拖动调整宽度，此时                                                                                        |
 | children     | Column[]                                              | []                                   | []      | 子列，合并表头时进行使用                                                                                        |
 | desc         | string                                                |                                      | false   | 描述信息                                                                                                        |
+| descIcon     | string                                                |                                      | false   | 描述信息的图标                                                                                                        |
 | onlyShow     | boolean                                               | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                              |
 | checked      | string                                                | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                        |
 | align        | string                                                | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                    |
