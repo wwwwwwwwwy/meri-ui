@@ -59,7 +59,7 @@ const Tag = defineComponent({
 		const getTagProp = computed(() => {
 			if (!getIsSetWidth.value) return {}
 			return {
-				width: props.maxTagWidth < 55 ? '55px' : `${props.maxTagWidth}px`
+				maxWidth: props.maxTagWidth < 55 ? '55px' : `${props.maxTagWidth}px`
 			}
 		})
 

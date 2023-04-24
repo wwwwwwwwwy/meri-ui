@@ -62,11 +62,18 @@
 		min-height: 30px;
 		outline: none;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		&-tags {
 			margin-right: 4px;
 			height: fit-content;
-			flex-basis: 60%;
+			// flex-basis: auto;
+			// width: max-content;
+			// flex-shrink: 0;
+			display: inline-block;
+			// grid-template-columns: repeat(auto-fill, auto);
+			// gap: 4px;
+			// max-width: 100%;
 			&[searchable='false'] {
 				flex-basis: 100%;
 			}
@@ -115,13 +122,12 @@
 			}
 		}
 		&-input {
-			height: 30px;
-			line-height: 30px;
-			flex-basis: 40%;
+			height: 32px;
+			line-height: 32px;
 			display: inline-block;
 			border: none;
 			outline: none;
-			min-width: 10%;
+			width: 1%;
 			flex-grow: 1;
 			font-weight: 400;
 			font-size: var(--font-m);
