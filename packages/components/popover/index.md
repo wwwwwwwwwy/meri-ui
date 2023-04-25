@@ -104,14 +104,22 @@ sidebarDepth: 2
 
 ### Popover 插槽
 
-| 名称名  | 说明                        |
+| 名称  | 说明                        |
 | :------ | :-------------------------- |
 | default | 触发 Popover 显示的元素内容 |
 | content | 自定义弹出内容              |
 
 ### Popover 事件
 
-| 名称名 | 类型 | 说明                   |
+| 名称 | 类型 | 说明                   |
 | :----- | :--- | :--------------------- |
 | show   | -    | Popover 显示后触发事件 |
 | hide   | -    | Popover 隐藏后触发事件 |
+
+### Popover 方法
+
+| 名称 | 类型 | 说明                   |
+| :----- | :--- | :--------------------- |
+| manuallyHide   | -    | 手动隐藏Popover |
+| manuallyOpen   | -    | 手动展开Popover |
+| popoverRef   | -    | Popover的ref |
