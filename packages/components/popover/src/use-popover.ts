@@ -56,7 +56,6 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
 	const isEnter: Ref<boolean> = ref(false)
 
 	const onClick = () => {
-		console.log(props.virtualRef)
 		if (disabled.value) {
 			return
 		}
@@ -98,6 +97,9 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
 	const manuallyHide = () => {
 		visible.value = false
 	}
+	const manuallyOpen = () => {
+		visible.value = true
+	}
 	const addEvent = () => {
 		if (trigger.value === 'click') {
 			origin.value?.addEventListener('click', onClick)
@@ -117,5 +119,12 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
 		addEvent()
 	})
 
-	return { placement: placementDefault.value, handlePositionChange, onMouseenter, onMouseleave, manuallyHide }
+	return {
+		placement: placementDefault.value,
+		handlePositionChange,
+		onMouseenter,
+		onMouseleave,
+		manuallyHide,
+		manuallyOpen
+	}
 }
