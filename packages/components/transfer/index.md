@@ -51,4 +51,5 @@ sidebarDepth: 2
 
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
-| onChange | (row:TreeNode,selectNode: TreeNode[]) | 勾选/删除内容回调 <br> row : 当前操作的数据<br>selectNode : 操作后选中的数据 |
+| change | (row:TreeNode,selectNode: TreeNode[]) | 勾选/删除内容回调 <br> row : 当前操作的数据<br>selectNode : 操作后选中的数据 |
+| clear  | e:Event | 点击右上角清空按钮 | 
