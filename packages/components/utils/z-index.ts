@@ -15,7 +15,7 @@ function useGlobalConfig(key?: string, defaultValue: number | undefined = undefi
   }
 }
 export const useZIndex = () => {
-  const initialZIndex = useGlobalConfig("zIndex", 2000);
+  const initialZIndex = useGlobalConfig('zIndex', 4000)
 
   const currentZIndex = computed(() => initialZIndex.value + zIndex.value);
 

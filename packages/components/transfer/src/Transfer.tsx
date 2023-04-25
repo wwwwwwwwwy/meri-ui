@@ -194,7 +194,9 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
-            removeChecked(row, props.data);
+            console.log("删除：",i,row,data.selectedData)
+
+            removeChecked(row, treeProps.data);
             emit('update:modelValue', data.selectedData.map(o => o.id));
             emit("change", row, data.selectedData);
         }
