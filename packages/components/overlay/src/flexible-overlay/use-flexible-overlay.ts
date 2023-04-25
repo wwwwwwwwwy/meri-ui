@@ -59,6 +59,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	const arrowRef = ref<HTMLElement | undefined>()
 	const placementChange = ref<Placement>(props.placement)
 	let originParent: any = null
+	const observer = ref()
 
 	// 更新小箭头的位置
 	const updateArrowPosition = (arrowEl: HTMLElement, placement: Placement, point: Point, overlayEl: HTMLElement) => {
@@ -140,26 +141,34 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 
 		props.showArrow && updateArrowPosition(arrowEl, placement, { x: arrowX, y: arrowY }, overlayEl)
 	}
+	const watchChange = () => {
+		if (props.modelValue && props.origin) {
+			originParent = getScrollParent(props.origin)
+			nextTick(updatePosition)
+			originParent?.addEventListener('scroll', updatePosition)
+			originParent !== window && window.addEventListener('scroll', updatePosition)
+			window.addEventListener('resize', updatePosition)
+		} else {
+			originParent?.removeEventListener('scroll', updatePosition)
+			originParent !== window && window.removeEventListener('scroll', updatePosition)
+			window.removeEventListener('resize', updatePosition)
+		}
+	}
 	watch(
 		() => props.modelValue,
 		() => {
-			if (props.modelValue && props.origin) {
-				originParent = getScrollParent(props.origin)
-				nextTick(updatePosition)
-				originParent?.addEventListener('scroll', updatePosition)
-				originParent !== window && window.addEventListener('scroll', updatePosition)
-				window.addEventListener('resize', updatePosition)
-			} else {
-				originParent?.removeEventListener('scroll', updatePosition)
-				originParent !== window && window.removeEventListener('scroll', updatePosition)
-				window.removeEventListener('resize', updatePosition)
-			}
+			observer.value = new ResizeObserver(watchChange)
+			observer.value.observe(props.origin)
+			watchChange()
 		}
 	)
+
 	onUnmounted(() => {
 		originParent?.removeEventListener('scroll', updatePosition)
 		originParent !== window && window.removeEventListener('scroll', updatePosition)
 		window.removeEventListener('resize', updatePosition)
+		observer.value.disconnect()
+		observer.value = null
 	})
 
 	return { arrowRef, overlayRef, updatePosition, placement: placementChange }
