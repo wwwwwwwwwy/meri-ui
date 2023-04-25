@@ -7,6 +7,7 @@
           :data="transferData.treeData"
           v-model="transferData.selectedIds"
           @change="handleChange"
+          @clear="handleClear"
       ></m-transfer>
     </section>
     <section>
@@ -124,7 +125,11 @@ export default defineComponent({
       console.log(row, selectNode)
     }
 
-    return {transferData, transferData1, handleChange};
+    const handleClear = (e:Event) => {
+      console.log("点击右上角清空按钮",e)
+    }
+
+    return {transferData, transferData1, handleChange,handleClear};
   }
 });
 </script>
