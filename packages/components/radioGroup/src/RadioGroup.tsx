@@ -19,13 +19,12 @@ const RadioGroup = defineComponent({
         const { modelValue } = toRefs(props)
 
         const update = (val: string, state: State) => {
-
-            // 如果是选中则添加，取消则删除
-            let newValue = state === State.checked ? val : null;
-
-            emit('change', newValue)
-            emit('update:modelValue', newValue)
-        }
+			// 只有选中的时候才会触发
+			if (state === State.checked) {
+				emit('change', val)
+				emit('update:modelValue', val)
+			}
+		}
 
         // 广播
         provide("RadioGroupKey", reactive({

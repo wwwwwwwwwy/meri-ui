@@ -79,9 +79,10 @@ const Message = defineComponent({
 		)
 
 		return () => {
+			console.log('useZIndex().nextZIndex()')
 			// console.log(state.arr)
 			return (
-				<ul class="m-message" style={{ zIndex: useZIndex().nextZIndex() }}>
+				<ul class="m-message" style={{ zIndex: 100000 }}>
 					<TransitionGroup
 						name="move"
 						appear
@@ -292,10 +293,6 @@ function handleData(type: string, obj: Object): void {
 	setTimeout(() => {
 		if (state.messageList.length > 0) {
 			closeMessage(0, id)
-		} else {
-			if (div && instance.value) {
-				document.body.remove(div)
-			}
 		}
 	}, obj.duration || timer.value)
 
