@@ -175,9 +175,9 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		originParent?.removeEventListener('scroll', updatePosition)
 		originParent !== window && window.removeEventListener('scroll', updatePosition)
 		window.removeEventListener('resize', updatePosition)
-		originObserver.value.disconnect()
+		originObserver.value?.disconnect()
 		originObserver.value = null
-		overlayObserver.value.disconnect()
+		overlayObserver.value?.disconnect()
 		overlayObserver.value = null
 	})
 
