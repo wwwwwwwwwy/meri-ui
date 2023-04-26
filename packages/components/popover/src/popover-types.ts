@@ -94,4 +94,5 @@ export interface UsePopoverEvent {
 	onMouseenter: () => void
 	onMouseleave: () => void
 	manuallyHide: () => void
+	manuallyOpen: () => void
 }

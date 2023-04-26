@@ -8,7 +8,7 @@ import {vEllipsis} from '../../utils/ellipsis'
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
-    emits: ['change', 'update:modelValue'],
+    emits: ['change', 'update:modelValue','clear'],
     directives: {
         ellipsis: vEllipsis
     },
@@ -155,7 +155,7 @@ const Transfer = defineComponent({
         }
 
         // 清空选中的数据
-        const handleEmpty = () => {
+        const handleEmpty = (event: Event) => {
             if (!data.selectedData.length) return;
 
             if (flat.value === 'mt') {
@@ -165,7 +165,7 @@ const Transfer = defineComponent({
             }
             data.selectedData = []
             emit('update:modelValue', [])
-            emit("change", data.selectedData, [])
+            emit("clear",event)
         }
 
         // 设置树形结构全部取消选中
@@ -194,7 +194,9 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
-            removeChecked(row, props.data);
+            console.log("删除：",i,row,data.selectedData)
+
+            removeChecked(row, treeProps.data);
             emit('update:modelValue', data.selectedData.map(o => o.id));
             emit("change", row, data.selectedData);
         }
@@ -383,7 +385,7 @@ const Transfer = defineComponent({
                     type="link"
                     size="medium"
                     disabled={!data.selectedData.length}
-                    onClick={() => handleEmpty()}
+                    onClick={handleEmpty}
                 >清空
                 </m-button>
 

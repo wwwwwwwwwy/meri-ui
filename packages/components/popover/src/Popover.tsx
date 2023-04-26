@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2023-04-06 20:52:21
+ * @LastEditTime: 2023-04-25 16:41:07
  * @LastEditors: chenpeng 1983029606@qq.com
  * @Reference:
  */
@@ -36,13 +36,10 @@ export default defineComponent({
 		const origin = ref<HTMLElement>()
 		const popoverRef = ref<HTMLElement>()
 		const visible = ref(false)
-		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide } = usePopoverEvent(
-			props,
-			visible,
-			origin
-		)
+		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen } =
+			usePopoverEvent(props, visible, origin)
 		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef)
-		expose({ manuallyHide, popoverRef })
+		expose({ manuallyHide, manuallyOpen, popoverRef })
 		// 将ortgin放到PopperTrigger组件进行赋值
 		if (!props.virtualTriggering) {
 			provide(POPPER_TRIGGER_TOKEN, origin)
