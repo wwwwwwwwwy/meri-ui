@@ -36,20 +36,11 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 		useElementBounding(target, { reset: false, windowResize: false, windowScroll: false, immediate: true })
 	)
 
-	watch(isShow, value => {
-		if (value) {
-			cleanup.value = autoUpdate(target.value, target.value, rect.update, { animationFrame: true })
-		}
-		if (!value && cleanup.value) {
-			cleanup.value()
-		}
-	})
-
 	onMounted(() => {})
 
 	// 获取最新的z-index
 	const { nextZIndex } = useZIndex()
-	const index = nextZIndex()
+	const index = ref(nextZIndex())
 
 	const windowsize = reactive(useWindowSize())
 
@@ -72,7 +63,7 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 
 		const cssStyleVars: CSSProperties & { placement?: string } = reactive({
 			position: strategy,
-			'z-index': index,
+			'z-index': index.value,
 			placement
 		})
 
@@ -105,6 +96,16 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 				break
 		}
 		return cssStyleVars
+	})
+
+	watch(isShow, value => {
+		if (value) {
+			index.value = nextZIndex()
+			cleanup.value = autoUpdate(target.value, target.value, rect.update, { animationFrame: true })
+		}
+		if (!value && cleanup.value) {
+			cleanup.value()
+		}
 	})
 
 	return { windowStyle: cssStyleVars }
