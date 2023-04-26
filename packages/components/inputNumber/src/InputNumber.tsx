@@ -22,6 +22,9 @@ const InputNumber = defineComponent({
             return Math.round(x * Math.pow(10, n)) / Math.pow(10, n);
         }
         const fomatFloat = function (value: number, n: number) {
+            if(currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined'){
+                return value
+            }
             if (n == 0) {
                 return value
             }
@@ -205,9 +208,14 @@ const InputNumber = defineComponent({
         }
         // 处理值
         const handelValue = (isCheckedFormItemContext = true) => {
-            currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
-            currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
-            const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
+            let value = ''
+            if(currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ){
+                value = currentValue.value 
+            }else{
+                currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
+                currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
+                value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
+            }
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
                 nextTick(() => {
