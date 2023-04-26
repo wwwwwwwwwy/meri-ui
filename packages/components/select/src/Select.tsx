@@ -353,7 +353,6 @@ const Select = defineComponent({
 			level: props.level || 'Left',
 			isShow: selfOpen
 		})
-
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
