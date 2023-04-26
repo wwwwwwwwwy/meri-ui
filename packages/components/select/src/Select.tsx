@@ -28,8 +28,8 @@ import Option from './Option'
 import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
 import { FormItemContextKey } from '../../utils/injectionKey'
-import 'meri-icon/lib/style.css'
 import { useZIndex } from '../../utils/z-index'
+import 'meri-icon/lib/style.css'
 
 const Select = defineComponent({
 	components: {
@@ -528,7 +528,9 @@ const Select = defineComponent({
 							style={{
 								...windowStyle,
 								...getMenuSizeProp.value,
-								...{ 'z-index': props.zIndex || useZIndex().nextZIndex() }
+								...(props.zIndex
+									? { 'z-index': props.zIndex }
+									: { 'z-index': useZIndex().nextZIndex() })
 							}}
 						>
 							{popup}
