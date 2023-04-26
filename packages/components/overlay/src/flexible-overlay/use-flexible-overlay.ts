@@ -162,8 +162,10 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 				originObserver.value = new ResizeObserver(watchChange)
 				originObserver.value.observe(props.origin)
 				nextTick(() => {
-					overlayObserver.value = new ResizeObserver(watchChange)
-					overlayObserver.value.observe(overlayRef.value)
+					try {
+						overlayObserver.value = new ResizeObserver(watchChange)
+						overlayObserver.value.observe(overlayRef.value)
+					} catch (error) {}
 				})
 			} catch (error) {}
 
