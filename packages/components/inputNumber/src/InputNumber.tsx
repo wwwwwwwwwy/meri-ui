@@ -1,11 +1,3 @@
-// @ts-nocheck
-/*
- * @Author: yanyongkai
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-22 19:38:11
- * @Description: 数字输入框 InputNumber
- */
 import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
@@ -52,7 +44,6 @@ const InputNumber = defineComponent({
             currentValue.value = props.defaultValue
         }
         watch(()=>props.modelValue,() =>{
-            // currentValue.value = props.modelValue|| props.defaultValue;
             if(typeof props.modelValue === 'number'){
                 currentValue.value = props.modelValue
             }else if(typeof props.defaultValue === 'number'){
@@ -134,6 +125,7 @@ const InputNumber = defineComponent({
                 handelValue();
             }
             emit('blur', event);
+            emit('update:modelValue', currentValue.value)
             nextTick(() => {
                 FormItemContext && FormItemContext?.validate('blur').catch(() => { })
             })
