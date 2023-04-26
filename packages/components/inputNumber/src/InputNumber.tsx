@@ -125,7 +125,6 @@ const InputNumber = defineComponent({
                 handelValue();
             }
             emit('blur', event);
-            emit('update:modelValue', currentValue.value)
             nextTick(() => {
                 FormItemContext && FormItemContext?.validate('blur').catch(() => { })
             })
