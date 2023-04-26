@@ -29,6 +29,7 @@ import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
 import { FormItemContextKey } from '../../utils/injectionKey'
 import 'meri-icon/lib/style.css'
+import { useZIndex } from '../../utils/z-index'
 
 const Select = defineComponent({
 	components: {
@@ -352,7 +353,6 @@ const Select = defineComponent({
 			level: props.level || 'Left',
 			isShow: selfOpen
 		})
-
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
@@ -528,7 +528,7 @@ const Select = defineComponent({
 							style={{
 								...windowStyle,
 								...getMenuSizeProp.value,
-								...(props.zIndex ? { 'z-index': props.zIndex } : {})
+								...{ 'z-index': props.zIndex || useZIndex().nextZIndex() }
 							}}
 						>
 							{popup}
