@@ -20,16 +20,10 @@ componentIndex: 4
 <demo src="./test/grade.vue" langue="vue" >
 </demo>
 
-## 小小小标签
-常用于提醒意义的区域，一般直接跟在文本内容后面
-
-<demo src="./test/small.vue" langue="vue" >
-</demo>
-
-## 大大大标签
+## 标签大小
 有点东西，但东西不多
 
-<demo src="./test/large.vue" langue="vue" >
+<demo src="./test/size.vue" langue="vue" >
 </demo>
 
 ## 颜色随心所欲
@@ -64,7 +58,7 @@ componentIndex: 4
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
 | color    | string   | -                                                            | -                             | 设置字体颜色 |
 | bg-color | string   | -                                                            | 默认取字体颜色并设置透明为0.15 | 设置背景颜色 |
-| size     | string   | `small` \| `large`                                            | `small`                       | 尺寸         |
+| size     | string   | `small` \| `medium` \| `large`                                            | `small`                       | 尺寸         |
 | type     | string   | `processing` \| `canceled` \| `completed` \| `rejected` \| `error` | -                             | 类型         |
 | dot      | boolean  | `true`\| `false`                                              | `false`                       |              |
 | icon     | string   | -                                                            | -                             | 图标         |

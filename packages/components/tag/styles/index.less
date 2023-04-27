@@ -8,6 +8,8 @@
 	display: inline-flex;
 	color: var(--m-tag-color);
 	background-color: var(--m-tag-bg-color);
+	height: var(--m-tag-height);
+	line-height: var(--m-tag-height);
 	.m-tag__prefix {
 		display: flex;
 		justify-content: center;
@@ -39,21 +41,15 @@
 }
 
 .m-tag.m-tag-small {
-	height: 20px;
 	font-size: var(--font-sm);
-	line-height: var(--line-xxl);
 }
 
 .m-tag.m-tag-medium {
-	height: 24px;
 	font-size: var(--font-m);
-	line-height: var(--line-xxxl);
 }
 
 .m-tag.m-tag-large {
-	height: 30px;
 	font-size: var(--font-m);
-	line-height: var(--line-xxxxl);
 }
 
 
@@ -72,6 +68,10 @@
 
 .m-tag-large + .m-tag-large {
 	margin-left: 8px;
+}
+
+.m-tag-medium + .m-tag-medium {
+	margin-left: 6px;
 }
 
 .m-tag-type + .m-tag-type {

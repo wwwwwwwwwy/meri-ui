@@ -9,6 +9,11 @@ import { PropType } from 'vue';
 export type MaybeArray<T> = T | T[];
 export type TagType = 'processing' | 'canceled' | 'completed' | 'rejected' | 'error' | 'dot';
 export type TagSize = 'small' | 'medium' | 'large';
+export enum TagHeight {
+  small = '20px',
+  medium = '24px',
+  large = '32px',
+}
 export const commonProps = {
   color: {
     type: String

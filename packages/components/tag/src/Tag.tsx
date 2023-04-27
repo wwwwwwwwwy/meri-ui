@@ -2,10 +2,10 @@
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
  * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-04-27 15:00:03
+ * @LastEditTime: 2023-04-27 18:40:17
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
-import { commonProps } from './props'
+import { commonProps, TagHeight } from './props'
 import type { ExtractPropTypes } from 'vue'
 import { resolveWrappedSlot } from './resolve-slot'
 import { getbgColorVar, typebBgColor, typeColor, typeIcon } from './tools'
@@ -37,7 +37,8 @@ export default defineComponent({
 				'--m-tag-bg-color': dot
 					? 'initial'
 					: bgColor.value || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
-				'--m-tag-border-radius': type ? '12px' : size === 'large' ? 'var(--big-radius)' : 'var(--small-radius)'
+				'--m-tag-border-radius': type ? '12px' : size === 'small' ? 'var(--small-radius)' : 'var(--big-radius)',
+				'--m-tag-height': TagHeight[size]
 			}
 		})
 		// 状态标签对应的tag样式
