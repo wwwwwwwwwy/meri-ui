@@ -1,13 +1,27 @@
 <template>
-  <div style="gap: 0">
-    <m-tag size="large" color="#215DD9" bg-color="#D9EBFF"> 悉心 </m-tag>
-    <m-tag size="large" color="#00A2A7" bg-color="#CBF7F3"> 悉心 </m-tag>
-    <m-tag size="large" color="#0F8843" bg-color="#DAF7E1"> 瑟斯 </m-tag>
-    <m-tag size="large" color="#D96C00" bg-color="#FFF0CC"> 生活就是一半烟火 </m-tag>
-    <m-tag size="large" color="#E0A800" bg-color="#FCF8B8"> 生活 </m-tag>
-    <m-tag size="large" color="#D72824" bg-color="#FFE6E5"> 差一点 </m-tag>
-    <m-tag size="large" color="#A928B7" bg-color="#F7E3F5"> 看不到我 </m-tag>
-    <m-tag size="large" color="#683BD6" bg-color="#F1E5FE"> 看不到我 </m-tag>
-    <m-tag size="large" color="#1B2129" bg-color="#E8ECF0"> 看不到我 </m-tag>
-  </div>
+	<div style="gap: 0">
+		<m-button @click="add"> add </m-button>
+		<br>
+		<br>
+		<m-tag v-for="(item, i) in list" size="large" :color="item.color" hasPrefix @clickPrefix="del(i)"
+			>标签 {{ item.color }}
+		</m-tag>
+	</div>
 </template>
+<script lang="ts" setup>
+import { ref } from 'vue'
+const getRandomColor = () => {
+	const r = Math.floor(Math.random() * 255)
+	const g = Math.floor(Math.random() * 255)
+	const b = Math.floor(Math.random() * 255)
+	return `rgb(${r},${g},${b})`
+}
+
+const list = ref(Array.from({ length: 5 }, (i, j) => ({ color: getRandomColor() })))
+const add = () => {
+	list.value.push({ color: getRandomColor() })
+}
+const del = (i: number) => {
+	list.value.splice(i, 1)
+}
+</script>

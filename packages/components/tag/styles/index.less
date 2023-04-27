@@ -8,6 +8,22 @@
 	display: inline-flex;
 	color: var(--m-tag-color);
 	background-color: var(--m-tag-bg-color);
+	.m-tag__prefix {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		cursor: pointer;
+		margin-left: 4px;
+		&:hover {
+			background-color: var(--gray-300);
+		}
+	}
+	.m-tag__suffix {
+		margin-right: 4px;
+		display:flex;
+		align-items: center;
+		justify-content: center;
+	}
 }
 
 .m-tag.m-tag-dot {
@@ -23,11 +39,24 @@
 }
 
 .m-tag.m-tag-small {
-	height: 18px;
+	height: 20px;
 	font-size: var(--font-sm);
+	line-height: var(--line-xxl);
 }
 
-.m-tag.m-tag-large,
+.m-tag.m-tag-medium {
+	height: 24px;
+	font-size: var(--font-m);
+	line-height: var(--line-xxxl);
+}
+
+.m-tag.m-tag-large {
+	height: 30px;
+	font-size: var(--font-m);
+	line-height: var(--line-xxxxl);
+}
+
+
 .m-tag.m-tag-type,
 .m-tag.m-tag-dot {
 	height: 24px;
@@ -53,9 +82,3 @@
 	margin-left: 12px;
 }
 
-.m-tag__icon {
-	margin-right: 4px;
-	display:flex;
-	align-items: center;
-	justify-content: center;
-}
