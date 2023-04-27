@@ -51,8 +51,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
 				: innerCurrentPage.value
 		},
 		set(v) {
-			console.log(v);
-			
 			let newCurrentPage = v
 			innerCurrentPage.value = newCurrentPage
 			if (hasCurrentPageListener) {
