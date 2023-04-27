@@ -51,16 +51,23 @@ export const usePagination = (props: PaginationType, emit: any) => {
 				: innerCurrentPage.value
 		},
 		set(v) {
+			console.log(v);
+			
 			let newCurrentPage = v
 			innerCurrentPage.value = newCurrentPage
+			if (hasCurrentPageListener) {
+				emit('update:page-num', innerCurrentPage.value)
+				emit('page-change', innerCurrentPage.value)
+			}
 		}
 	})
-	watch(innerCurrentPage, () => {
-		if (hasCurrentPageListener) {
-			emit('update:page-num', innerCurrentPage.value)
-			emit('page-change', innerCurrentPage.value)
-		}
-	})
+	// watch(() => innerCurrentPage.value, () => {
+	// 	console.log(innerCurrentPage.value);
+	// 	if (hasCurrentPageListener) {
+	// 		emit('update:page-num', innerCurrentPage.value)
+	// 		emit('page-change', innerCurrentPage.value)
+	// 	}
+	// })
 	/**
 	 * 每页显示的条数
 	 */
@@ -84,7 +91,7 @@ export const usePagination = (props: PaginationType, emit: any) => {
 	const setCurrentPage = (type: string, pageNum: number = 1, isEmit: boolean = true) => {
 		let num = currentPage.value
 		type === 'prev' ? num-- : type === 'next' ? num++ : (num = Number(pageNum))
-
+		console.log(num);
 		// 限制页码的边界值，最小为 1，最大不超过总页数
 		currentPage.value = num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num
 	}
