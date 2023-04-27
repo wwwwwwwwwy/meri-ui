@@ -5,7 +5,6 @@
   left: 50%;
   transform: translate(-50%, -50%);
   min-height: 154px;
-  max-height: 198px;
   width: 420px;
   box-shadow: var(--shadow-4);
   padding: 20px 32px;
@@ -38,14 +37,15 @@
 
     .m-messagebox__main {
       flex: 1;
-
+      overflow: hidden;
       &-title {
         margin-bottom: 8px;
         font-size: var(--font-xl);
         font-weight: 700;
         line-height: 24px;
-        height: 24px;
+        min-height: 24px;
         color: #1F2329;
+        width: calc(100% - 20px);
       }
 
       &-text {

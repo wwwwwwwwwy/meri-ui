@@ -64,6 +64,10 @@ export const messageBoxProps = {
 	title: {
 		type: String
 	},
+	titleHidden: {
+		type: Boolean,
+		default: false
+	},
 	message: {
 		type: String,
 		default: 'MessageBox content'
