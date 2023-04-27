@@ -125,8 +125,14 @@ export default defineComponent({
 			}
 		})
 		const FixedOverlayProps = {
-			closeOnClickOverlay: props.closeOnClickModal && props.field === 'confirm',
-			lockScroll: props.lockScroll
+			closeOnClickOverlay: false,
+			lockScroll: props.lockScroll,
+			onClick: () => clickFixedOverlay()
+		}
+		const clickFixedOverlay = () => {
+			if (props.closeOnClickModal && props.field === 'confirm') {
+				cancelButtonClick('modal')
+			}
 		}
 		return () => (
 			<Teleport to="body">

@@ -3,7 +3,7 @@ import { Component, ComponentPublicInstance, CSSProperties, ExtractPropTypes, Pr
 export type FieldType = 'confirm' | 'alert'
 
 export type MessageType = 'primary' | 'default' | 'danger'
-export type Action = 'confirm' | 'close' | 'cancel'
+export type Action = 'confirm' | 'close' | 'cancel' | 'modal'
 export type Callback = ((action: Action, instance: ComponentPublicInstance) => any) | ((action: Action) => any)
 export interface MessageBoxProps {
 	customClass?: string
