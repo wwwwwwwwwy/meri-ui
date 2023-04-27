@@ -182,15 +182,14 @@ const Tree = defineComponent({
                 if(props.defaultExpandAll){
                     treeChangeField(source.value,'open',true)
                 }
+                changeSelectedNode()
             }
-            
         },{immediate:true,deep:true})
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
             
             let oldSelected = Array.from(selected.value).map(i=>i[props.nodeKey])
-            console.log(2,selected.value)
             if(!isEqual(newVal,oldSelected)){
                 // treeChangeField(source.value,'checked','uncheck')
                 // for(let i = 0;i<props.modelValue.length;i++){
@@ -488,7 +487,7 @@ const Tree = defineComponent({
                     tempList = [...tempList,...current.parent[nodeChildren]]
                     current = current.parent
                 }
-                let maxHeight:Number = props.isTreeSelect?props.maxScrollHeight:treeHeight
+                let maxHeight:number = props.isTreeSelect?props.maxScrollHeight:treeHeight
                 if(props.virtual){
                     tempList.forEach((i)=>i.visible = true)
                     nextTick(()=>{
