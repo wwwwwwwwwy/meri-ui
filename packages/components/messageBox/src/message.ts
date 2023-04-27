@@ -41,6 +41,9 @@ function showMessageBox(
 					case 'close':
 						reject()
 						break
+					case 'modal':
+						reject()
+						break
 					case 'confirm':
 						resolve?.()
 						break

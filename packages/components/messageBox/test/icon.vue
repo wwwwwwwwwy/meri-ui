@@ -19,7 +19,9 @@ export default defineComponent({
 					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`
 				})
 				.then(() => {})
-				.catch(() => {})
+				.catch(() => {
+					console.log(1231);
+				})
 		}
 		const openalert = () => {
 			_this
