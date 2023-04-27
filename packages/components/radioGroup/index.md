@@ -12,13 +12,19 @@ sidebarDepth: 2
 <demo src="./test/base.vue" langue="vue"  title="状态演示" desc="通过RadioGroup 组件管理的Radio 必须指定对应得lable，RadioGroup 需要根据Radio的label 值进行对比">
 </demo>
 
+### 开启取消选中
+
+<demo src="./test/cancel.vue" langue="vue"  title="状态演示" desc="通过RadioGroup 组件管理的Radio 必须指定对应得lable，RadioGroup 需要根据Radio的label 值进行对比">
+</demo>
+
 ## API
 
 ### Attributes
 
-| 名称       | 类型             | 可选值        | 默认值   | 说明     |
-| ---------- | ---------------- | ------------- | -------- | -------- |
-| modelValue | String \| Number | String/Number | undefind | 选中属性 |
+| 名称       | 类型             | 可选值        | 默认值   | 说明             |
+| ---------- | ---------------- | ------------- | -------- | ---------------- |
+| modelValue | String \| Number | String/Number | undefind | 选中属性         |
+| cancel     | Boolean          | Boolean       | false    | 是否可以取消选中 |
 
 ### Events
 
