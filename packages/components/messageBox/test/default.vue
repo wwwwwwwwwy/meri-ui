@@ -13,9 +13,10 @@ export default defineComponent({
 		const open = () => {
 			_this
 				.$messageBox({
-					title: '标题',
+					title: '标题标题标题标题标题标题标题标题标题标题标题标题标题标题标题',
 					customClass: 'customClass',
 					hasLoading: true,
+					titleHidden: true,
 					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
 					beforeClose: (action: any, data, done: () => void) => {
 						setTimeout(() => {

@@ -64,8 +64,23 @@ componentIndex: 4
 | -------- | -------- | ------------------------------------------------------------ | ----------------------------- | ------------ |
 | color    | string   | -                                                            | -                             | 设置字体颜色 |
 | bg-color | string   | -                                                            | 默认取字体颜色并设置透明为0.15 | 设置背景颜色 |
-| size     | string   | `small` | `large`                                            | `small`                       | 尺寸         |
-| type     | string   | `processing` | `canceled` | `completed` | `rejected` | `error` | -                             | 类型         |
-| dot      | boolean  | `true`| `false`                                              | `false`                       |              |
+| size     | string   | `small` \| `large`                                            | `small`                       | 尺寸         |
+| type     | string   | `processing` \| `canceled` \| `completed` \| `rejected` \| `error` | -                             | 类型         |
+| dot      | boolean  | `true`\| `false`                                              | `false`                       |              |
 | icon     | string   | -                                                            | -                             | 图标         |
+| has-prefix     | boolean   | `true` \| `false`                                                            | `false`                             | 是否默认有尾部icon         |
 
+
+### Tag 事件
+
+| 名称 | 类型 | 说明                   |
+| :----- | :--- | :--------------------- |
+| clickSuffix   | -    | 点击头部icon事件 |
+| clickPrefix   | -    | 点击尾部icon事件 |
+
+### Tag 插槽
+
+| 插槽名  | 说明                   | 插槽作用域  |
+| :------ | :--------------------- | :---------- |
+| `suffix` | 头部内容icon     | `{ color }` |
+| `prefix` | 尾部内容icon | `{ color }` |

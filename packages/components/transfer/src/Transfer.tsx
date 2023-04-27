@@ -8,7 +8,7 @@ import {vEllipsis} from '../../utils/ellipsis'
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
-    emits: ['change', 'update:modelValue','clear'],
+    emits: ['change', 'update:modelValue', 'clear'],
     directives: {
         ellipsis: vEllipsis
     },
@@ -22,6 +22,7 @@ const Transfer = defineComponent({
         // 左侧树组件绑定的modelValue值
         let treeModelValue = [] as string[];
         let isNextTick = false;
+        let isNeedSetDefault = true;
 
         const data = reactive({
             selectedData: [] as Array<TreeNode>,
@@ -150,7 +151,10 @@ const Transfer = defineComponent({
          */
         const treeChange = (selected: any, row: TreeNode) => {
             helpGetSelected([row])
-            isNextTick && emit('update:modelValue', data.selectedData.map(o => o.id))
+            if (isNextTick) {
+                emit('update:modelValue', data.selectedData.map(o => o.id))
+                isNeedSetDefault = false;
+            }
             emit("change", row, data.selectedData)
         }
 
@@ -164,8 +168,9 @@ const Transfer = defineComponent({
                 setMulDataUnSelected(treeProps.data);
             }
             data.selectedData = []
+            isNeedSetDefault = false
             emit('update:modelValue', [])
-            emit("clear",event)
+            emit("clear", event)
         }
 
         // 设置树形结构全部取消选中
@@ -194,9 +199,8 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
-            console.log("删除：",i,row,data.selectedData)
-
             removeChecked(row, treeProps.data);
+            isNeedSetDefault = false;
             emit('update:modelValue', data.selectedData.map(o => o.id));
             emit("change", row, data.selectedData);
         }
@@ -303,7 +307,8 @@ const Transfer = defineComponent({
 
         const changeSearch = () => {
             if (data.searchValue.trim() !== '') {
-                data.isSearchList = nodeList.some(item => (item.name + '')?.includes(data.searchValue))
+                const filterList = nodeList.filter(item => (item.name + '')?.includes(data.searchValue));
+                data.isSearchList = props.lastStage ? filterList.some(item => !(item.children && item.children.length)) : !!filterList.length;
             } else {
                 data.isSearchList = true
             }
@@ -317,8 +322,11 @@ const Transfer = defineComponent({
         }, {deep: true, immediate: true})
 
         // 2. 监听选中项变化
-        watch(() => props.modelValue, (newValue) => {
+        watch(() => props.modelValue, (newValue, oldValue) => {
+            // 通过内部操作更新的modelValue值，不需要再执行一遍
+            if (!isNeedSetDefault) return;
             helpSetDefaultValue();
+            isNeedSetDefault = true;
         })
 
         return () => {
@@ -327,7 +335,10 @@ const Transfer = defineComponent({
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
-                    <span class='m-transfer-selected-item__text' v-ellipsis>{name}</span>
+                    <span
+                        class='m-transfer-selected-item__text'
+                        v-ellipsis
+                    >{name}</span>
                     <IconMeriComponentCancel
                         class={'m-transfer-selected-item-clear'}
                         onClick={() => removeItem(index, item)}

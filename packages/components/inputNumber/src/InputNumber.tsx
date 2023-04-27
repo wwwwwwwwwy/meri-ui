@@ -1,11 +1,3 @@
-// @ts-nocheck
-/*
- * @Author: yanyongkai
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-22 19:38:11
- * @Description: 数字输入框 InputNumber
- */
 import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
@@ -30,6 +22,9 @@ const InputNumber = defineComponent({
             return Math.round(x * Math.pow(10, n)) / Math.pow(10, n);
         }
         const fomatFloat = function (value: number, n: number) {
+            if(currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined'){
+                return value
+            }
             if (n == 0) {
                 return value
             }
@@ -52,7 +47,6 @@ const InputNumber = defineComponent({
             currentValue.value = props.defaultValue
         }
         watch(()=>props.modelValue,() =>{
-            // currentValue.value = props.modelValue|| props.defaultValue;
             if(typeof props.modelValue === 'number'){
                 currentValue.value = props.modelValue
             }else if(typeof props.defaultValue === 'number'){
@@ -214,9 +208,14 @@ const InputNumber = defineComponent({
         }
         // 处理值
         const handelValue = (isCheckedFormItemContext = true) => {
-            currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
-            currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
-            const value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
+            let value = ''
+            if(currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ){
+                value = currentValue.value 
+            }else{
+                currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
+                currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
+                value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
+            }
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
                 nextTick(() => {

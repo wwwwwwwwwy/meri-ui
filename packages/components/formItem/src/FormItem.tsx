@@ -5,6 +5,7 @@ import {
 	h,
 	inject,
 	nextTick,
+	onBeforeUnmount,
 	onMounted,
 	provide,
 	reactive,
@@ -14,8 +15,9 @@ import {
 import { FormContextKey, FormItemContextKey } from '../../utils/injectionKey'
 import { FormItemContext, formItemProps, FormItemValidateState, FormItemRule, Arrayable } from './form-item-types'
 import AsyncValidator, { Values } from 'async-validator'
-import { clone, isNumber, isString } from 'lodash'
+import { clone, isNumber, isString, uniqueId } from 'lodash'
 import Popover from '../../popover'
+import dayjs from 'dayjs'
 const FORMITEMClASSBEM = 'm-form-item' // 组件公共的class
 function bem(classStr?: string) {
 	if (classStr) {
@@ -168,6 +170,10 @@ export default defineComponent({
 			Form?.addField(context)
 			initialValue = clone(Form?.model)
 		})
+		// 组件卸载时清空检验项
+		onBeforeUnmount(() =>{
+			Form?.delField(context.id)
+		})
 
 		const labelRender = () => {
 			return slots.label?.() || props.label ? (
@@ -229,7 +235,8 @@ export default defineComponent({
 			...toRefs(props),
 			validate,
 			clearValidate,
-			FormItem
+			FormItem,
+			id: uniqueId('form-item-') + '-' + Date.now()
 		})
 		provide(FormItemContextKey, context)
 		expose({ validate, clearValidate })

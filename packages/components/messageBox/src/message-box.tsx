@@ -140,7 +140,12 @@ export default defineComponent({
 						<div class="m-messagebox__content">
 							{iconTsx()}
 							<div class="m-messagebox__main">
-								{props.title && <div class="m-messagebox__main-title">{props.title}</div>}
+								{props.title &&
+									(props.titleHidden ? (
+										<div class="m-messagebox__main-title m-ellipsis" v-ellipsis>{props.title}</div>
+									) : (
+										<div class="m-messagebox__main-title">{props.title}</div>
+									))}
 								{isVNodeTextTsx()}
 							</div>
 						</div>

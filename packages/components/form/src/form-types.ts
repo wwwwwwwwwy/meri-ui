@@ -31,6 +31,7 @@ export const formProps = {
 export type FormPropsTypes = Partial<ExtractPropTypes<typeof formProps>>
 export interface FormContext extends FormPropsTypes {
 	addField: (context: FormItemContext) => void // 添加子级
+	delField: (id: string) => void // 删除子级
 	clearValidate: (props?: Arrayable<string>) => void
 	validateField: (
 		props?: Arrayable<string>,
