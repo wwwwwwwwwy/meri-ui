@@ -1,6 +1,8 @@
 <template>
 	<div style="gap: 0">
 		<m-button @click="add"> add </m-button>
+		<br>
+		<br>
 		<m-tag v-for="(item, i) in list" size="large" :color="item.color" hasPrefix @clickPrefix="del(i)"
 			>标签 {{ item.color }}
 		</m-tag>

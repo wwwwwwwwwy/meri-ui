@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
  * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-04-27 14:58:26
+ * @LastEditTime: 2023-04-27 15:00:03
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps } from './props'
@@ -61,7 +61,7 @@ export default defineComponent({
 				{dot ? (
 					<div class="m-tag__dot" style={{ '--m-tag-dot-bg-color': textColor } as CSSProperties}></div>
 				) : type || icon || this.$slots.suffix ? (
-					<div class="m-tag__icon" onClick={() => this.$emit('clickSuffix')}>
+					<div class="m-tag__suffix" onClick={() => this.$emit('clickSuffix')}>
 						{this.$slots.suffix?.({ color: this.textColor }) || (
 							<TypeStyleIcon size={14} color={textColor} />
 						)}
@@ -70,7 +70,16 @@ export default defineComponent({
 				<span class={`m-tag__content`} ref="contentRef">
 					{this.$slots.default?.()}
 				</span>
-				{this.hasPrefix ? this.$slots.prefix?.({ color: this.textColor }) || <IconMeriComponentClose></IconMeriComponentClose> : ''}
+
+				{this.hasPrefix ? (
+					<span class="m-tag__prefix" onClick={() => this.$emit('clickPrefix')}>
+						{this.$slots.prefix?.({ color: this.textColor }) || (
+							<IconMeriComponentClose></IconMeriComponentClose>
+						)}
+					</span>
+				) : (
+					''
+				)}
 			</div>
 		)
 	}

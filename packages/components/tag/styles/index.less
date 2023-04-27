@@ -8,7 +8,7 @@
 	display: inline-flex;
 	color: var(--m-tag-color);
 	background-color: var(--m-tag-bg-color);
-	.m-tag__close {
+	.m-tag__prefix {
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -17,6 +17,12 @@
 		&:hover {
 			background-color: var(--gray-300);
 		}
+	}
+	.m-tag__suffix {
+		margin-right: 4px;
+		display:flex;
+		align-items: center;
+		justify-content: center;
 	}
 }
 
@@ -63,9 +69,3 @@
 	margin-left: 12px;
 }
 
-.m-tag__icon {
-	margin-right: 4px;
-	display:flex;
-	align-items: center;
-	justify-content: center;
-}
