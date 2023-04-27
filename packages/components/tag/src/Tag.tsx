@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
  * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-22 17:30:08
+ * @LastEditTime: 2023-04-27 14:58:26
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps } from './props'
@@ -10,7 +10,8 @@ import type { ExtractPropTypes } from 'vue'
 import { resolveWrappedSlot } from './resolve-slot'
 import { getbgColorVar, typebBgColor, typeColor, typeIcon } from './tools'
 import * as components from 'meri-icon'
-import { IconMeriComponentTagProcessing } from 'meri-icon'
+import { IconMeriComponentClose } from 'meri-icon'
+import props from '../../dropdown/src/props'
 const tagProps = {
 	...commonProps
 }
@@ -22,11 +23,11 @@ export default defineComponent({
 	setup(props) {
 		const { type, size, icon, dot } = props
 		let padding = ref(type ? '0 var(--padding-3)' : size === 'large' ? '0 var(--padding-2)' : '0 var(--padding-1)')
-		const {color,bgColor} = toRefs(props);
+		const { color, bgColor } = toRefs(props)
 		let textColor = ref(color.value || typeColor[type])
 
-		watch(color,(color)=>{
-			textColor.value = color || typeColor[type];
+		watch(color, color => {
+			textColor.value = color || typeColor[type]
 		})
 		// 计算css变量
 		const cssVarsRef = computed(() => {
@@ -36,7 +37,7 @@ export default defineComponent({
 				'--m-tag-bg-color': dot
 					? 'initial'
 					: bgColor.value || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
-				'--m-tag-border-radius': type ? '12px' : 'var(--big-radius)'
+				'--m-tag-border-radius': type ? '12px' : size === 'large' ? 'var(--big-radius)' : 'var(--small-radius)'
 			}
 		})
 		// 状态标签对应的tag样式
@@ -59,18 +60,17 @@ export default defineComponent({
 			<div class={Classes} style={cssVars as CSSProperties}>
 				{dot ? (
 					<div class="m-tag__dot" style={{ '--m-tag-dot-bg-color': textColor } as CSSProperties}></div>
-				) : type || icon || this.$slots.icon ? (
-						<div class="m-tag__icon">
-							 {this.$slots.icon?.({color:this.textColor}) ||  <TypeStyleIcon size={14} color={textColor} />}
-						</div>
+				) : type || icon || this.$slots.suffix ? (
+					<div class="m-tag__icon" onClick={() => this.$emit('clickSuffix')}>
+						{this.$slots.suffix?.({ color: this.textColor }) || (
+							<TypeStyleIcon size={14} color={textColor} />
+						)}
+					</div>
 				) : null}
 				<span class={`m-tag__content`} ref="contentRef">
 					{this.$slots.default?.()}
 				</span>
-				{resolveWrappedSlot(
-					this.$slots.close,
-					children => children && <span class="m-tag__close">{children}</span>
-				)}
+				{this.hasPrefix ? this.$slots.prefix?.({ color: this.textColor }) || <IconMeriComponentClose></IconMeriComponentClose> : ''}
 			</div>
 		)
 	}

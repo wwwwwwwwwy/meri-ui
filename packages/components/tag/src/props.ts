@@ -25,5 +25,6 @@ export const commonProps = {
   dot: Boolean,
   hasIcon: { type: Boolean, default: true },
   icon: String,
-  onClose: [Array, Function] as PropType<MaybeArray<(e: MouseEvent) => void>>
+  onClose: [Array, Function] as PropType<MaybeArray<(e: MouseEvent) => void>>,
+  hasPrefix: Boolean
 };

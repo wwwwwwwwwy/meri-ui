@@ -8,6 +8,16 @@
 	display: inline-flex;
 	color: var(--m-tag-color);
 	background-color: var(--m-tag-bg-color);
+	.m-tag__close {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		cursor: pointer;
+		margin-left: 4px;
+		&:hover {
+			background-color: var(--gray-300);
+		}
+	}
 }
 
 .m-tag.m-tag-dot {
