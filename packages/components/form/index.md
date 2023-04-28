@@ -65,7 +65,7 @@ Form 组件提供了不同的error内容展示方式，你可以根据使用具�
 | model | Object | any | - | 表单数据对象 |
 | rules | Array | any | - | 表单验证规则 |
 | inline | Boolean | true \|false | false | 行内表单模式 |
-| label-position | String | left \| right \| top | hover | 表单域标签的位置， 当设置为 `left` 或 `right` 时，则也需要设置 `label-width` 属性 |
+| label-position | String | left \| right \| top | right | 表单域标签的位置， 当设置为 `left` 或 `right` 时，则也需要设置 `label-width` 属性 |
 | label-width | String | - | - | 标签的长度，例如 `'50px'`。 作为 Form 直接子元素的 form-item 会继承该值。 可以使用 `auto` |
 | scroll-to-error | Boolean | true \| false | false | 当校验失败时，滚动到第一个错误表单项 |
 | require-asterisk-position | String | left \| right | left | 星号的位置 |
@@ -94,7 +94,6 @@ Form 组件提供了不同的error内容展示方式，你可以根据使用具�
 | :------------- | :----------------- | :------------------- | :----- | :----------------------------------------------------------- |
 | prop           | string \| strung[] | any                  | ''     | `model` 的键名。 它可以是一个路径数组(例如 `['a', 'b', 0]`)。 在定义了 `validate` 的方法时，该属性是必填的 |
 | label          | string             | any                  | -      | 标签文本                                                     |
-| label-position | String             | left \| right \| top | hover  | 表单域标签的位置， 当设置为 `left` 或 `right` 时，则也需要设置 `label-width` 属性 |
 | label-width    | String             | -                    | -      | 标签的长度，例如 `'50px'`。 作为 Form 直接子元素的 form-item 会继承该值。 可以使用 `auto` |
 | rules          | Array              | any                  | -      | 表单验证规则                                                 |
 | show-message   | Boolean            | true \| false        | true   | 当是否显示校验错误信息                                       |
