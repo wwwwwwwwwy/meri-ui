@@ -101,6 +101,7 @@ sidebarDepth: 2
 | width | string  | -                                                            |      -     | 自定义宽度                                 |
 | virtual-triggering | boolean | true \|false | false | 用来标识虚拟触发是否被启用 |
 | virtual-ref | HTMLElement \| templateRef | - | - | 标识虚拟触发时的触发元素 |
+| auto-update-position | boolean | - | true | 当触发元素或者popover弹框变化时是否需要自动更新popover位置 |
 
 ### Popover 插槽
 

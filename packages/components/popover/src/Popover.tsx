@@ -86,6 +86,7 @@ export default defineComponent({
 							is-arrow-center={false}
 							style={overlayStyles.value}
 							showArrow={props.showArrow}
+							autoUpdatePosition={props.autoUpdatePosition}
 							{...attrs}
 							{...flexFun}
 						>

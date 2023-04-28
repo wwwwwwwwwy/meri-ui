@@ -159,14 +159,16 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		() => props.modelValue,
 		() => {
 			try {
-				originObserver.value = new ResizeObserver(watchChange)
-				originObserver.value.observe(props.origin)
-				nextTick(() => {
-					try {
-						overlayObserver.value = new ResizeObserver(watchChange)
-						overlayObserver.value.observe(overlayRef.value)
-					} catch (error) {}
-				})
+				if (props.autoUpdatePosition) {
+					originObserver.value = new ResizeObserver(watchChange)
+					originObserver.value.observe(props.origin)
+					nextTick(() => {
+						try {
+							overlayObserver.value = new ResizeObserver(watchChange)
+							overlayObserver.value.observe(overlayRef.value)
+						} catch (error) {}
+					})
+				}
 			} catch (error) {}
 
 			watchChange()
@@ -177,10 +179,12 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		originParent?.removeEventListener('scroll', updatePosition)
 		originParent !== window && window.removeEventListener('scroll', updatePosition)
 		window.removeEventListener('resize', updatePosition)
-		originObserver.value?.disconnect()
-		originObserver.value = null
-		overlayObserver.value?.disconnect()
-		overlayObserver.value = null
+		if (props.autoUpdatePosition) {
+			originObserver.value?.disconnect()
+			originObserver.value = null
+			overlayObserver.value?.disconnect()
+			overlayObserver.value = null
+		}
 	})
 
 	return { arrowRef, overlayRef, updatePosition, placement: placementChange }

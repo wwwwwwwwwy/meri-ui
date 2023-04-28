@@ -174,18 +174,18 @@ export default defineComponent({
 		onBeforeUnmount(() =>{
 			Form?.delField(context.id)
 		})
-
+		const requireAsteriskPosition = computed(() => props.requireAsteriskPosition || Form?.requireAsteriskPosition)
 		const labelRender = () => {
 			return slots.label?.() || props.label ? (
 				<label class={bem('label')} style={{ width: labelWidth.value }}>
-					{isRequired.value && Form?.requireAsteriskPosition === undefined && (
+					{isRequired.value && requireAsteriskPosition.value === undefined && (
 						<span class={[bem('label-required'), bem('label-required-left')]}>*</span>
 					)}
-					{isRequired.value && Form?.requireAsteriskPosition === 'left' && (
+					{isRequired.value && requireAsteriskPosition.value === 'left' && (
 						<span class={[bem('label-required'), bem('label-required-left')]}>*</span>
 					)}
 					{slots.label?.({ label: props.label }) || props.label}
-					{isRequired.value && Form?.requireAsteriskPosition === 'right' && (
+					{isRequired.value && requireAsteriskPosition.value === 'right' && (
 						<span class={[bem('label-required'), bem('label-required-right')]}>*</span>
 					)}
 				</label>

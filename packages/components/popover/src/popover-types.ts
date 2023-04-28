@@ -83,7 +83,11 @@ export const popoverProps = {
 		default: true
 	},
 	virtualRef: Object as PropType<HTMLElement>,
-	virtualTriggering: Boolean as PropType<boolean>
+	virtualTriggering: Boolean as PropType<boolean>,
+	autoUpdatePosition: {
+		type: Boolean,
+		default: true
+	}
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>

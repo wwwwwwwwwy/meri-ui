@@ -43,7 +43,8 @@ export const formItemProps = {
 	popoverTrigger: {
 		type: String as PropType<TriggerType | undefined>,
 		default: 'manually'
-	}
+	},
+	requireAsteriskPosition: String
 } as const
 // Partial => 全部属性选填
 export type FormItemPropsTypes = Partial<ExtractPropTypes<typeof formItemProps>>
