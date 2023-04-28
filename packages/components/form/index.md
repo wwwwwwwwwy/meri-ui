@@ -100,6 +100,7 @@ Form 组件提供了不同的error内容展示方式，你可以根据使用具�
 | show-message   | Boolean            | true \| false        | true   | 当是否显示校验错误信息                                       |
 | item-model     | any                | -                    | -      | 自定义校验的值                                               |
 | error-use-popover | Boolean | true \| false | true | 是否使用popover展示错误信息 |
+| require-asterisk-position | String | left \| right | left | 星号的位置 |
 
 ### Form Item 插槽
 
