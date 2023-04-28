@@ -65,6 +65,7 @@
 			ref="item"
 			prop="email"
 			errorUsePopover
+			requireAsteriskPosition="right"
 		>
 			<m-input v-model="params.email"></m-input>
 		</m-form-item>
