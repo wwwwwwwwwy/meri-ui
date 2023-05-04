@@ -18,11 +18,8 @@ const InputNumber = defineComponent({
  * @param n 小数点后第 n 位
  * @returns 近似处理后的数 
  */
-        const roundFractional = (x: number, n: number) => {
-            return Math.round(x * Math.pow(10, n)) / Math.pow(10, n);
-        }
         const fomatFloat = function (value: number, n: number) {
-            if(value === '' || value === null || typeof value === 'undefined'){
+            if (value === '' || value === null || typeof value === 'undefined') {
                 return value
             }
             var f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n);
@@ -38,29 +35,29 @@ const InputNumber = defineComponent({
         }
         const actived = ref(props.autofocus);
         const currentValue: any = ref(props.modelValue || props.defaultValue);
-        if(typeof props.modelValue === 'number'){
+        if (typeof props.modelValue === 'number') {
             currentValue.value = props.modelValue
-        }else if(typeof props.defaultValue === 'number'){
+        } else if (typeof props.defaultValue === 'number') {
             currentValue.value = props.defaultValue
         }
-        watch(()=>props.modelValue,() =>{
-            if(typeof props.modelValue === 'number'){
+        watch(() => props.modelValue, () => {
+            if (typeof props.modelValue === 'number') {
                 currentValue.value = props.modelValue
-            }else if(typeof props.defaultValue === 'number'){
+            } else if (typeof props.defaultValue === 'number') {
                 currentValue.value = props.defaultValue
-            }else{
+            } else {
                 currentValue.value = ''
-            } 
+            }
         })
-        watch(() => [props.max, props.min, props.precision],()=>{
+        watch(() => [props.max, props.min, props.precision], () => {
             handelValue();
         })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
-            if(typeof currentValue.value === 'number'){
-                if(parseInt(currentValue.value, 10) === currentValue.value){
+            if (typeof currentValue.value === 'number') {
+                if (parseInt(currentValue.value, 10) === currentValue.value) {
                     currentValue.value = currentValue.value
-                }else{
-                    currentValue.value = currentValue.value == 0?0:fomatFloat(currentValue.value, props.precision)
+                } else {
+                    currentValue.value = currentValue.value == 0 ? 0 : fomatFloat(currentValue.value, props.precision)
                 }
             }
         } else if (props.precision != 0 && !new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
@@ -119,14 +116,14 @@ const InputNumber = defineComponent({
                 (event.target as HTMLInputElement).value = '';
             }
             //处理精度
-            if (props.precision || props.precision===0) {
-                if(parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0){
+            if (props.precision || props.precision === 0) {
+                if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
                     currentValue.value = currentValue.value
-                }else{
-                    currentValue.value = currentValue.value === 0?0:fomatFloat(currentValue.value, props.precision)
+                } else {
+                    currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
                 }
-                handelValue();
             }
+            handelValue();
             emit('blur', event);
             nextTick(() => {
                 FormItemContext && FormItemContext?.validate('blur').catch(() => { })
@@ -140,7 +137,13 @@ const InputNumber = defineComponent({
         const onInput = (event: Event) => {
             const value = (event.target as HTMLInputElement)?.value;
             currentValue.value = value;
-            handelValue();
+            // handelValue();
+        }
+        // change   
+        const onChange = (event: Event) => {
+            const value = (event.target as HTMLInputElement)?.value;
+            currentValue.value = value;
+            // handelValue();
         }
         // 操作-- 鼠标按下
         let mouseTime: any;
@@ -200,29 +203,28 @@ const InputNumber = defineComponent({
             } else if (opreate === '-') {
                 currentValue.value = subtract(currentValue.value, props.step)
             }
-            currentValue.value = fomatFloat(currentValue.value, props.precision)  
+            currentValue.value = fomatFloat(currentValue.value, props.precision)
             // 解决计算精度问题
-            console.log(currentValue.value);
-            console.log(typeof currentValue.value);
             handelValue();
         }
         // 处理值
         const handelValue = (isCheckedFormItemContext = true) => {
             let value = ''
-            if(currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ){
-                value = currentValue.value 
-            }else{
+            if (currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined') {
+                value = currentValue.value
+            } else {
                 currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
                 currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
                 value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
             }
+            // console.log('handelValue',value)
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
                 nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
                 })
             }
-            emit('change', props.modelValue)
+            emit('change', value)
         }
         handelValue(false);
 
@@ -257,7 +259,7 @@ const InputNumber = defineComponent({
                     }
                     {prefix}
                     <div class='m-input-number-i-box' >
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
                     </div>
                     {suffix}
                     {<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}>
@@ -268,7 +270,7 @@ const InputNumber = defineComponent({
             } else if (props.controls == 'rightButton') {
                 last = <div class={classVars.value as any} style={styleVars.value as any}>
                     <div class={rightButtonClass.value as any}>
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
                     </div>
                     {suffixText}
                     {message}
@@ -282,7 +284,7 @@ const InputNumber = defineComponent({
                     }
                     {prefix}
                     <div class={iconBoxClass.value as any} >
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} ></input >
+                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
                     </div>
                     {suffix}
                     {props.controls !== 'normal' ? (<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}>
