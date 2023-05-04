@@ -22,16 +22,13 @@ const InputNumber = defineComponent({
             return Math.round(x * Math.pow(10, n)) / Math.pow(10, n);
         }
         const fomatFloat = function (value: number, n: number) {
-            if(currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined'){
-                return value
-            }
-            if (n == 0) {
+            if(value === '' || value === null || typeof value === 'undefined'){
                 return value
             }
             var f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n);
             var s = f.toString();
             var rs = s.indexOf('.');
-            if (rs < 0) {
+            if (rs < 0 && n > 0) {
                 s += '.';
             }
             for (var i = s.length - s.indexOf('.'); i <= n; i++) {
@@ -53,7 +50,10 @@ const InputNumber = defineComponent({
                 currentValue.value = props.defaultValue
             }else{
                 currentValue.value = ''
-            }
+            } 
+        })
+        watch(() => [props.max, props.min, props.precision],()=>{
+            handelValue();
         })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
             if(typeof currentValue.value === 'number'){
@@ -119,7 +119,7 @@ const InputNumber = defineComponent({
                 (event.target as HTMLInputElement).value = '';
             }
             //处理精度
-            if (props.precision) {
+            if (props.precision || props.precision===0) {
                 if(parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0){
                     currentValue.value = currentValue.value
                 }else{
