@@ -1,57 +1,22 @@
 <template>
-	<div>
-		<m-radio-group v-model="value" cancel>
-			<div class="list">
-				<m-radio v-for="item in options" :label="item.value">
-					名称：{{ item.label }}，值：{{ item.value }}</m-radio
-				>
-			</div>
-			当前选中的值为：{{ value }}
-		</m-radio-group>
+	<div class="abc">
+		<MMonthDayPicker v-model="data" @change="change"></MMonthDayPicker>
 	</div>
 </template>
 
-<script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-	components: {},
-	setup() {
-		const options = ref([
-			{
-				label: 'A',
-				value: 1
-			},
-			{
-				label: 'B',
-				value: 2
-			},
-			{
-				label: 'C',
-				value: 3
-			},
-			{
-				label: 'D',
-				value: 4
-			}
-		])
+<script lang="ts" setup>
+import { ref } from 'vue'
 
-		const value = ref(1)
-
-		return { options, value }
-	}
-})
-</script>
-
-<style scoped>
-.list {
-	display: flex;
-	flex-flow: column nowrap;
-	justify-content: flex-start;
-	align-items: flex-start;
+const data = ref('')
+const change = value => {
+	console.log(value)
 }
-
-.list > * {
-	margin: 8px 0;
+</script>
+<style lang="less" scoped>
+.abc {
+	height: 80vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 </style>
