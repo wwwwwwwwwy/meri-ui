@@ -13,7 +13,7 @@ export default defineComponent({
 		const refMonth = ref()
 		const initData = () => {
 			if (MonthDay.modelValue) {
-				
+				console.log(MonthDay.modelValue);
 			} else {
 				dayList.value = timeOptions.value[0].children
 			}
