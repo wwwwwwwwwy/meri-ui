@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
  * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-04-27 18:40:17
+ * @LastEditTime: 2023-05-05 10:14:40
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps, TagHeight } from './props'
@@ -22,7 +22,15 @@ export default defineComponent({
 	props: tagProps,
 	setup(props) {
 		const { type, size, icon, dot } = props
-		let padding = ref(type ? '0 var(--padding-3)' : size === 'large' ? '0 var(--padding-2)' : '0 var(--padding-1)')
+		let padding = ref(
+			type
+				? '0 var(--padding-3)'
+				: size === 'large'
+				? '0 var(--padding-3)'
+				: size === 'medium'
+				? '0 var(--padding-2)'
+				: '0 var(--padding-1)'
+		)
 		const { color, bgColor } = toRefs(props)
 		let textColor = ref(color.value || typeColor[type])
 
