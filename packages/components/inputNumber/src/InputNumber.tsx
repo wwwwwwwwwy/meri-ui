@@ -50,7 +50,7 @@ const InputNumber = defineComponent({
             }
         })
         watch(() => [props.max, props.min, props.precision], () => {
-            handelValue();
+            handelValue(true, true);
         })
         if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
             if (typeof currentValue.value === 'number') {
@@ -123,7 +123,7 @@ const InputNumber = defineComponent({
                     currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
                 }
             }
-            handelValue();
+            handelValue(false, true);
             emit('blur', event);
             nextTick(() => {
                 FormItemContext && FormItemContext?.validate('blur').catch(() => { })
@@ -137,13 +137,13 @@ const InputNumber = defineComponent({
         const onInput = (event: Event) => {
             const value = (event.target as HTMLInputElement)?.value;
             currentValue.value = value;
-            // handelValue();
+            handelValue(true, false);
         }
-        // change   
+        // change
         const onChange = (event: Event) => {
             const value = (event.target as HTMLInputElement)?.value;
             currentValue.value = value;
-            // handelValue();
+            handelValue(true, false);
         }
         // 操作-- 鼠标按下
         let mouseTime: any;
@@ -205,19 +205,20 @@ const InputNumber = defineComponent({
             }
             currentValue.value = fomatFloat(currentValue.value, props.precision)
             // 解决计算精度问题
-            handelValue();
+            handelValue(true, true);
         }
         // 处理值
-        const handelValue = (isCheckedFormItemContext = true) => {
+        const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
             let value = ''
             if (currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined') {
                 value = currentValue.value
             } else {
-                currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
-                currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
+                if(type) {
+                    currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
+                    currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
+                }
                 value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
             }
-            // console.log('handelValue',value)
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
                 nextTick(() => {
@@ -226,7 +227,7 @@ const InputNumber = defineComponent({
             }
             emit('change', value)
         }
-        handelValue(false);
+        handelValue(false, true);
 
         return () => {
             // 带数字输入框的后插槽内容
