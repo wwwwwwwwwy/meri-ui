@@ -121,6 +121,28 @@ const InputNumber = defineComponent({
                 }
             }
         }
+        // 处理值
+        const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
+            let value:string | number = ''
+            if (isNull.value) {
+                value = currentValue.value
+            } else {
+                if(type) {
+                    value = handelCurrentValue(currentValue.value)
+                } else {
+                    value = currentValue.value
+                }
+            }
+            emit('update:modelValue', value)
+            if (isCheckedFormItemContext) {
+                nextTick(() => {
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
+            } else {
+                currentValue.value = value
+            }
+            emit('change', value)
+        }
         // 失焦
         const onBlur = (event: Event) => {
             // 如果输入的非数字（--,++等）
@@ -215,34 +237,17 @@ const InputNumber = defineComponent({
             handelValue(true, true);
         }
         const isNull = computed(() => currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined')
-        // 处理值
-        const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
-            let value:string | number = ''
-            if (isNull.value) {
-                value = currentValue.value
+        function handelCurrentValue(value:string | number) {
+            currentValue.value > props.max ? currentValue.value = props.max : null;
+            currentValue.value < props.min ? currentValue.value = props.min : null;
+            if (typeof props.precision !== 'undefined') {
+                value = Number(currentValue.value).toFixed(props.precision)
             } else {
-                if(type) {
-                    currentValue.value > props.max ? currentValue.value = props.max : null;
-                    currentValue.value < props.min ? currentValue.value = props.min : null;
-                    if (typeof props.precision !== 'undefined') {
-                        value = Number(currentValue.value).toFixed(props.precision)
-                    } else {
-                        value = Number(currentValue.value)
-                    }
-                } else {
-                    value = currentValue.value
-                }
+                value = Number(currentValue.value)
             }
-            emit('update:modelValue', value)
-            if (isCheckedFormItemContext) {
-                nextTick(() => {
-                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
-                })
-            } else {
-                currentValue.value = value
-            }
-            emit('change', value)
+            return value
         }
+        
         handelValue(false, true);
 
         return () => {

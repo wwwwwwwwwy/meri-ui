@@ -12,6 +12,11 @@ export default {
     blur(){
       console.log('211')
     }
+  },
+  watch:{
+    dataVal(){
+      console.log(this.dataVal);
+    }
   }
 }
 </script>
