@@ -36,18 +36,18 @@ const InputNumber = defineComponent({
         const inputRef = ref()
         const actived = ref(props.autofocus);
         const currentValue: any = ref(props.modelValue || props.defaultValue);
-        if (typeof props.modelValue === 'number') {
+        if (props.modelValue) {
             currentValue.value = props.modelValue
-        } else if (typeof props.defaultValue === 'number') {
+        } else if (props.defaultValue) {
             currentValue.value = props.defaultValue
         }
         watch(() => props.modelValue, () => {
-            if (typeof props.modelValue === 'number') {
+            if (props.modelValue) {
                 currentValue.value = props.modelValue
-            } else if (typeof props.defaultValue === 'number') {
+            } else if (props.defaultValue) {
                 currentValue.value = props.defaultValue
             } else {
-                // currentValue.value = ''
+                currentValue.value = ''
             }
         })
         watch(() => [props.max, props.min, props.precision], () => {
@@ -221,8 +221,9 @@ const InputNumber = defineComponent({
                     currentValue.value > props.max ? currentValue.value = props.max : null;
                     currentValue.value < props.min ? currentValue.value = props.min : null;
                     value = Number(currentValue.value)
+                } else {
+                    value = currentValue.value
                 }
-                value = currentValue.value
             }
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
