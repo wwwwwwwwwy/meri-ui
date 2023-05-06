@@ -125,7 +125,7 @@ export default defineComponent({
 				{ min: 3, max: 5, message: '长度3 ~ 5', trigger: ['blur', 'change'] }
 			],
 			age: [
-				{ type: 'number', required: true, message: '请输入年龄', trigger: ['blur', 'change'] },
+				{ type: 'number', required: true, message: '请输入年龄', trigger: ['blur'] },
 				{ type: 'number', min: 10, max: 50, message: '10-50', trigger: ['blur', 'change'] }
 			],
 			sex: { required: true, message: '请选择性别', trigger: 'change' },
