@@ -12,13 +12,13 @@ const InputNumber = defineComponent({
     setup(props, { slots, attrs, emit }) {
         const FormItemContext = inject(FormItemContextKey)
         /**
- * 小数点后面保留第 n 位
- *
- * @param x 做近似处理的数
- * @param n 小数点后第 n 位
- * @returns 近似处理后的数 
- */
-        const fomatFloat = function (value: number, n: number) {
+         * 小数点后面保留第 n 位
+         *
+         * @param x 做近似处理的数
+         * @param n 小数点后第 n 位
+         * @returns 近似处理后的数
+         */
+        const fomatFloat = function (value: any, n: number) {
             if (value === '' || value === null || typeof value === 'undefined') {
                 return value
             }
@@ -33,6 +33,7 @@ const InputNumber = defineComponent({
             }
             return s;
         }
+        const inputRef = ref()
         const actived = ref(props.autofocus);
         const currentValue: any = ref(props.modelValue || props.defaultValue);
         if (typeof props.modelValue === 'number') {
@@ -46,22 +47,24 @@ const InputNumber = defineComponent({
             } else if (typeof props.defaultValue === 'number') {
                 currentValue.value = props.defaultValue
             } else {
-                currentValue.value = ''
+                // currentValue.value = ''
             }
         })
         watch(() => [props.max, props.min, props.precision], () => {
             handelValue(true, true);
         })
-        if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
-            if (typeof currentValue.value === 'number') {
-                if (parseInt(currentValue.value, 10) === currentValue.value) {
-                    currentValue.value = currentValue.value
-                } else {
-                    currentValue.value = currentValue.value == 0 ? 0 : fomatFloat(currentValue.value, props.precision)
+        if (typeof props.precision !== 'undefined') {
+            if (props.precision > 0 && new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
+                if (typeof currentValue.value === 'number') {
+                    if (parseInt(currentValue.value, 10) === currentValue.value) {
+                        currentValue.value = currentValue.value
+                    } else {
+                        currentValue.value = currentValue.value == 0 ? 0 : fomatFloat(currentValue.value, props.precision)
+                    }
                 }
+            } else if (props.precision != 0 && !new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
+                console.error('精度需要输入正整数');
             }
-        } else if (props.precision != 0 && !new RegExp("^[0-9]*[1-9][0-9]*$").test(String(props.precision))) {
-            console.error('精度需要输入正整数');
         }
         const classVars = computed(() => [
             props.controls != 'operatorIcon' && 'm-input-number',
@@ -203,21 +206,23 @@ const InputNumber = defineComponent({
             } else if (opreate === '-') {
                 currentValue.value = subtract(currentValue.value, props.step)
             }
-            currentValue.value = fomatFloat(currentValue.value, props.precision)
+            currentValue.value = fomatFloat(currentValue.value, props.precision || 0)
             // 解决计算精度问题
             handelValue(true, true);
         }
+        const isNull = computed(() => currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined')
         // 处理值
         const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
-            let value = ''
-            if (currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined') {
+            let value:string | number = ''
+            if (isNull.value) {
                 value = currentValue.value
             } else {
                 if(type) {
-                    currentValue.value > props.max ? currentValue.value = fomatFloat(props.max, props.precision) : null;
-                    currentValue.value < props.min ? currentValue.value = fomatFloat(props.min, props.precision) : null;
+                    currentValue.value > props.max ? currentValue.value = props.max : null;
+                    currentValue.value < props.min ? currentValue.value = props.min : null;
+                    value = Number(currentValue.value)
                 }
-                value = currentValue.value === '' || currentValue.value === null || typeof currentValue.value === 'undefined' ? currentValue.value : Number(currentValue.value)
+                value = currentValue.value
             }
             emit('update:modelValue', value)
             if (isCheckedFormItemContext) {
@@ -260,7 +265,7 @@ const InputNumber = defineComponent({
                     }
                     {prefix}
                     <div class='m-input-number-i-box' >
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
+                        <input ref={inputRef} type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
                     </div>
                     {suffix}
                     {<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}>
@@ -271,7 +276,7 @@ const InputNumber = defineComponent({
             } else if (props.controls == 'rightButton') {
                 last = <div class={classVars.value as any} style={styleVars.value as any}>
                     <div class={rightButtonClass.value as any}>
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
+                        <input ref={inputRef} type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
                     </div>
                     {suffixText}
                     {message}
@@ -285,7 +290,7 @@ const InputNumber = defineComponent({
                     }
                     {prefix}
                     <div class={iconBoxClass.value as any} >
-                        < input type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
+                        <input ref={inputRef} type='number' min={props.min} max={props.max} value={currentValue.value} autofocus={props.autofocus} readonly={props.disabled} placeholder={props.placeholder} onFocusin={onFocuChange} onFocusout={onFocuChange} onBlur={onBlur} onFocus={onFocus} onInput={onInput} onChange={onChange}></input >
                     </div>
                     {suffix}
                     {props.controls !== 'normal' ? (<span class={rightControlsClass.value as any} onMousedown={() => onMousedown("+")} onMouseup={onMouseup} onMousemove={onMouseup}>

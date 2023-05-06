@@ -1,8 +1,8 @@
 /*
  * @Author: yanyongkai
  * @Date: 2022-07-18 10:16:12
- * @LastEditors: yanyongkai
- * @LastEditTime: 2022-07-18 17:17:34
+ * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-05-06 15:32:23
  * @Description: InputNumberProps
  */
 import { PropType } from 'vue';
@@ -44,10 +44,9 @@ export default {
     },
     // 数值精度
     precision: {
-        type: Number||String,
-        default: 0
+        type: Number||String
     },
-    // 是否禁用		
+    // 是否禁用
     disabled: {
         type: Boolean,
         default: false
@@ -62,7 +61,7 @@ export default {
         type: String,
         default: 'center'
     },
-    // 快捷操作按钮 
+    // 快捷操作按钮
     //normal 是正常无按钮的状态   operator 是两侧有button的按钮 operatorIcon两侧只有图标的类型  rightButton 是右侧带单位输入框
     controls: {
         type: String as PropType<'normal' | 'operator' |'operatorIcon'| 'rightButton'>,
