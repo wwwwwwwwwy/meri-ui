@@ -5,6 +5,7 @@ import { MButton } from '../../button'
 import * as components from "meri-icon";
 import "meri-icon/lib/style.css"
 import { FormItemContextKey } from '../../utils/injectionKey';
+import { toNumber } from 'lodash';
 const InputNumber = defineComponent({
     name: 'InputNumber',
     props,
@@ -31,7 +32,7 @@ const InputNumber = defineComponent({
             for (var i = s.length - s.indexOf('.'); i <= n; i++) {
                 s += "0";
             }
-            return s;
+            return s
         }
         const inputRef = ref()
         const actived = ref(props.autofocus);
@@ -111,6 +112,15 @@ const InputNumber = defineComponent({
         const onFocuChange = () => {
             actived.value = !actived.value;
         }
+        function handelPrecision(){
+            if (props.precision || props.precision === 0) {
+                if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
+                    currentValue.value = currentValue.value
+                } else {
+                    currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
+                }
+            }
+        }
         // 失焦
         const onBlur = (event: Event) => {
             // 如果输入的非数字（--,++等）
@@ -119,13 +129,7 @@ const InputNumber = defineComponent({
                 (event.target as HTMLInputElement).value = '';
             }
             //处理精度
-            if (props.precision || props.precision === 0) {
-                if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
-                    currentValue.value = currentValue.value
-                } else {
-                    currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
-                }
-            }
+            // handelPrecision()
             handelValue(false, true);
             emit('blur', event);
             nextTick(() => {
@@ -220,7 +224,11 @@ const InputNumber = defineComponent({
                 if(type) {
                     currentValue.value > props.max ? currentValue.value = props.max : null;
                     currentValue.value < props.min ? currentValue.value = props.min : null;
-                    value = Number(currentValue.value)
+                    if (typeof props.precision !== 'undefined') {
+                        value = Number(currentValue.value).toFixed(props.precision)
+                    } else {
+                        value = Number(currentValue.value)
+                    }
                 } else {
                     value = currentValue.value
                 }
@@ -230,6 +238,8 @@ const InputNumber = defineComponent({
                 nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
                 })
+            } else {
+                currentValue.value = value
             }
             emit('change', value)
         }
