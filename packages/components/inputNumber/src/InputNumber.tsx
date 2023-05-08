@@ -39,15 +39,15 @@ const InputNumber = defineComponent({
         const currentValue: any = ref(props.modelValue || props.defaultValue);
         const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
         if (!modelIsNull.value(props.modelValue)) {
-            currentValue.value = props.modelValue
+            currentValue.value = props.modelValue + ''
         } else if (!modelIsNull.value(props.defaultValue)) {
-            currentValue.value = props.defaultValue
+            currentValue.value = props.defaultValue + ''
         }
         watch(() => [props.modelValue, props.defaultValue], () => {
             if (!modelIsNull.value(props.modelValue)) {
-                currentValue.value = props.modelValue
+                currentValue.value = props.modelValue + ''
             } else if (!modelIsNull.value(props.defaultValue)) {
-                currentValue.value = props.defaultValue
+                currentValue.value = props.defaultValue + ''
             } else {
                 currentValue.value = ''
             }
@@ -134,7 +134,7 @@ const InputNumber = defineComponent({
                     value = currentValue.value
                 }
             }
-            emit('update:modelValue', value)
+            emit('update:modelValue', toNumber(value))
             if (isCheckedFormItemContext) {
                 nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
