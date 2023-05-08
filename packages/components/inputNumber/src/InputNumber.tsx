@@ -37,15 +37,16 @@ const InputNumber = defineComponent({
         const inputRef = ref()
         const actived = ref(props.autofocus);
         const currentValue: any = ref(props.modelValue || props.defaultValue);
-        if (props.modelValue) {
+        const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
+        if (!modelIsNull.value(props.modelValue)) {
             currentValue.value = props.modelValue
-        } else if (props.defaultValue) {
+        } else if (!modelIsNull.value(props.defaultValue)) {
             currentValue.value = props.defaultValue
         }
-        watch(() => props.modelValue, () => {
-            if (props.modelValue) {
+        watch(() => [props.modelValue, props.defaultValue], () => {
+            if (!modelIsNull.value(props.modelValue)) {
                 currentValue.value = props.modelValue
-            } else if (props.defaultValue) {
+            } else if (!modelIsNull.value(props.defaultValue)) {
                 currentValue.value = props.defaultValue
             } else {
                 currentValue.value = ''
@@ -247,7 +248,6 @@ const InputNumber = defineComponent({
             }
             return value
         }
-        
         handelValue(false, true);
 
         return () => {
