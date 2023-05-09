@@ -19,7 +19,7 @@ export default defineComponent({
 	setup() {
 		const state = reactive({
 			pageNum: 1,
-			total: 200
+			total: 10000
 		})
 		const changePageNum = () => {
 			state.pageNum = 7
