@@ -134,7 +134,7 @@ const InputNumber = defineComponent({
                     value = currentValue.value
                 }
             }
-            emit('update:modelValue', toNumber(value))
+            emit('update:modelValue', isNull.value ? value : toNumber(value))
             if (isCheckedFormItemContext) {
                 nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => { })
