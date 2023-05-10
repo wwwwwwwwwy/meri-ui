@@ -45,6 +45,8 @@ export interface MessageBoxProps {
 	beforeClose?: Function
 
 	hasLoading?: boolean
+
+	zIndex?: number
 }
 
 export type ElMessageBoxShortcutMethod = ((options?: MessageBoxProps) => Promise<Action>) &
@@ -116,5 +118,6 @@ export const messageBoxProps = {
 	icon: [String, Object],
 	lockScroll: Boolean,
 	beforeClose: Function,
-	hasLoading: Boolean
+	hasLoading: Boolean,
+	zIndex: Number
 }

@@ -121,7 +121,7 @@ export default defineComponent({
 		}
 		watch(visible, () => {
 			if (visible.value) {
-				zIndex.value = nextZIndex()
+				zIndex.value = props.zIndex || nextZIndex()
 			}
 		})
 		const FixedOverlayProps = {
