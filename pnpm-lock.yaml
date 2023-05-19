@@ -43,6 +43,7 @@ specifiers:
   vue: ^3.2.47
   vue-router: 4.0.2
   vue3-lottie: ^2.5.0
+  vuedraggable: ^2.24.3
 
 dependencies:
   '@floating-ui/dom': 1.2.6
@@ -60,6 +61,7 @@ dependencies:
   npm-auto-bump-patch: 1.0.4
   vite-plugin-dts: 1.7.3_vite@2.9.15
   vue3-lottie: 2.5.0_vue@3.2.47
+  vuedraggable: 2.24.3
 
 devDependencies:
   '@babel/types': 7.21.4
@@ -3740,7 +3742,7 @@ packages:
     resolution: {integrity: sha512-oWb1Z6mkHIskLzEJ/XWX0srkpkTQ7vaopMQkyaEIoq0fmtFVxOthb8cCxeT+p3ynTdkk/RZwbgG4brR5BeWECw==}
     engines: {node: '>= 4.0'}
     os: [darwin]
-    deprecated: fsevents 1 will break on node v14+ and could be using insecure binaries. Upgrade to fsevents 2.
+    deprecated: The v1 package contains DANGEROUS / INSECURE binaries. Upgrade to safe fsevents v2
     requiresBuild: true
     dependencies:
       bindings: 1.5.0
@@ -7205,6 +7207,10 @@ packages:
       - supports-color
     dev: true
 
+  /sortablejs/1.10.2:
+    resolution: {integrity: sha512-YkPGufevysvfwn5rfdlGyrGjt7/CRHwvRPogD/lC+TnvcN29jDpCifKP+rBqf+LRldfXSTh+0CGLcSg0VIxq3A==}
+    dev: false
+
   /source-map-js/1.0.2:
     resolution: {integrity: sha512-R0XvVJ9WusLiqTCEiGCmICCMplcCkIwwR11mOSD9CR5u+IXYdiseeEuXCVAjS54zqwkLcPNnmU4OeJ6tUrWhDw==}
     engines: {node: '>=0.10.0'}
@@ -8222,6 +8228,12 @@ packages:
       lodash-es: 4.17.21
       lottie-web: 5.11.0
       vue: 3.2.47
+    dev: false
+
+  /vuedraggable/2.24.3:
+    resolution: {integrity: sha512-6/HDXi92GzB+Hcs9fC6PAAozK1RLt1ewPTLjK0anTYguXLAeySDmcnqE8IC0xa7shvSzRjQXq3/+dsZ7ETGF3g==}
+    dependencies:
+      sortablejs: 1.10.2
     dev: false
 
   /w3c-hr-time/1.0.2:

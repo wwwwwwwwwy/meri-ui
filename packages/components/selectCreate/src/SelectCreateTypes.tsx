@@ -1,0 +1,63 @@
+import { ExtractPropTypes, PropType } from 'vue'
+import { PopoverProps } from '../../popover/src/popover-types'
+
+export interface ListItem {
+	id: any
+	name: string
+	type?: string
+}
+
+export const selectCreateProps = {
+	modelValue: {
+		type: Array as PropType<ListItem[]>,
+		required: true,
+		default: () => []
+	},
+	searchValue: {
+		type: String as PropType<string>
+	},
+	clearable: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	options: {
+		type: Array as PropType<ListItem[]>,
+		default: () => []
+	},
+	width: {
+		type: String as PropType<string>,
+		default: '240px'
+	},
+	disabled: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	placeholder: {
+		type: String as PropType<string>,
+		default: '请选择'
+	},
+	optionTypeTab: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	tabDataAndOptions: {
+		type: Object as PropType<
+			{ id: string; name: string; disabled: boolean; renderSlot: any; options: ListItem[] }[]
+		>,
+		default: () => ({ options: [] })
+	},
+	tabAttrs: {
+		type: Object as PropType<any>,
+		default: () => ({})
+	},
+	maxHeight: {
+		type: String as PropType<string>,
+		default: '300px'
+	},
+	popoverAttrs: {
+		type: Object as PropType<PopoverProps>,
+		default: () => ({})
+	}
+}
+
+export type SelectCreateProps = ExtractPropTypes<typeof selectCreateProps>
