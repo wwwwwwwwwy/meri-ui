@@ -2,7 +2,7 @@
 	<div class="select">
 		<section>
 			<div>自定义下拉列表内容-标签</div>
-			<m-select v-model="selectValue">
+			<m-select v-model="selectValue" :options="list">
 				<m-option v-for="item in list" :key="item.id" :value="item.id" :label="item.name">
 					<m-tag :color="item.color">{{ item.name }}</m-tag>
 				</m-option>
@@ -10,7 +10,16 @@
 		</section>
 		<section>
 			<div>带Tab下拉</div>
-			<m-select v-model="selectValue" clearable>
+			<m-select
+				v-model="selectValue1"
+				clearable
+				searchable
+				mode="tags"
+				:maxTagCount="2"
+				:maxTagWidth="78"
+				multiple
+				:options="[...list1, ...list2]"
+			>
 				<div class="tab">
 					<m-tabs :data="items" v-model="tabActive" style="margin: auto; margin-bottom: 8px"></m-tabs>
 				</div>
@@ -27,7 +36,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const selectValue = ref()
+const selectValue = ref('123123')
+const selectValue1 = ref(['111', '222'])
 
 const tabActive = ref('1')
 
@@ -105,7 +115,7 @@ const list2 = ref([
 		}
 	}
 }
-.tab{
+.tab {
 	display: flex;
 	align-items: center;
 }

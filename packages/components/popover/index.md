@@ -23,6 +23,12 @@ sidebarDepth: 2
 
 <demo src="./test/default.vue" langue="vue"  title="触发演示" desc="可以通过trigger来设置触发方式，默认hover。"></demo>
 
+### 虚空触发 Popover
+
+ 触发元素和展示内容元素是分开的场景，用于多跟元素只需要展示一个popover
+
+<demo src="./test/virtual.vue" langue="vue"  title="虚空触发" desc="可以通过virtual-triggering来设置"></demo>
+
 ### 主题
 
 通过设置 `theme` 来修改主题，默认值为 `light`，`DarkTransparent` 取消了小箭头的展示
@@ -93,17 +99,28 @@ sidebarDepth: 2
 | display-directive | string  | show \| if                                                            | if          | 条件渲染使用的指令，if 会让内容被使用 v-if 渲染，show 会让内容被使用 v-show 渲染                                 |
 | show-arrow | boolean  | true \| false                                                            | true          | 是否显示箭头                                 |
 | width | string  | -                                                            |      -     | 自定义宽度                                 |
+| virtual-triggering | boolean | true \|false | false | 用来标识虚拟触发是否被启用 |
+| virtual-ref | HTMLElement \| templateRef | - | - | 标识虚拟触发时的触发元素 |
+| auto-update-position | boolean | - | true | 当触发元素或者popover弹框变化时是否需要自动更新popover位置 |
 
 ### Popover 插槽
 
-| 名称名  | 说明                        |
+| 名称  | 说明                        |
 | :------ | :-------------------------- |
 | default | 触发 Popover 显示的元素内容 |
 | content | 自定义弹出内容              |
 
 ### Popover 事件
 
-| 名称名 | 类型 | 说明                   |
+| 名称 | 类型 | 说明                   |
 | :----- | :--- | :--------------------- |
 | show   | -    | Popover 显示后触发事件 |
 | hide   | -    | Popover 隐藏后触发事件 |
+
+### Popover 方法
+
+| 名称 | 类型 | 说明                   |
+| :----- | :--- | :--------------------- |
+| manuallyHide   | -    | 手动隐藏Popover |
+| manuallyOpen   | -    | 手动展开Popover |
+| popoverRef   | -    | Popover的ref |

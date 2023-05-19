@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 18:40:26
- * @LastEditors: Devin
- * @LastEditTime: 2022-10-21 19:01:45
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2023-02-21 14:56:23
  */
 export function getMouseCoordinate(event?: MouseEvent) {
 	const e: undefined | MouseEvent = event || (window.event as MouseEvent)
@@ -110,7 +110,7 @@ export const countNumber = (setpH: number, setpM: number, setpS: number) => {
 	const hours = countTime(24, setpH)
 	const minutes = countTime(60, setpM),
 		seconds = countTime(60, setpS)
-	return [hours, minutes, seconds]
+	return [[...hours,...hours,...hours], [...minutes,...minutes,...minutes], [...seconds,...seconds,...seconds]]
 }
 
 /**

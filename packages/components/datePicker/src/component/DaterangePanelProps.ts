@@ -1,5 +1,6 @@
-import {IRangeSelectTime } from '../DatePickerProps'
+import {IRangeSelectTime} from '../DatePickerProps'
 import {PropType} from "vue";
+
 export const DaterangePanelProps = {
     // 是否是选择范围
     isRange: {
@@ -23,6 +24,11 @@ export const DaterangePanelProps = {
     },
     // 时间范围 - 当前面板选中的开始、结束时间
     selectTime: {
+        type: Object as PropType<IRangeSelectTime>,
+        default: () => ({})
+    },
+    // 另一个看板显示的开始、结束时间
+    otherPanelShow: {
         type: Object as PropType<IRangeSelectTime>,
         default: () => ({})
     }

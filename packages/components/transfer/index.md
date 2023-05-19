@@ -16,6 +16,16 @@ sidebarDepth: 2
 ## 仅末级可选
 
 <demo src="./test/lastStage.vue" langue="vue"  title="树仅末级可选" desc="左侧树仅可以选择末级数据 , 右侧只显示选中的末级数据"></demo>
+## 自定义搜索占位符
+
+<demo src="./test/placeholderSearch.vue" langue="vue"  title="" desc="placeholderSearch属性设置搜索占位符"></demo>
+## 右侧选中数量插槽
+
+<demo src="./test/slotSelectedCount.vue" langue="vue"  title="" desc="selectedCount右侧选中数量插槽"></demo>
+
+## 显示完整路径
+
+<demo src="./test/showAllLevels.vue" langue="vue"  title="" desc="showAllLevels设置为false，选中结果中不带父级路径"></demo>
 
 ## API
 
@@ -23,13 +33,23 @@ sidebarDepth: 2
 
 | 名称     | 类型    | 可选值/示例                                   | 默认值  | 说明                                                       |
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
+| modelValue | Array |                         | []      | 绑定值，节点id集合 |                                       |
 | data     | Array   |                         | []      | 树结构数据  |                                       |
 | notNull  | Boolean | true/ false                                   | false   | 是否返回半选状态的数据
 | linkage  | Boolean | true/ false                             | true   | 是否严格的遵循父子互相关联的做法
 | lastStage  | Boolean | true/ false                                  | false   | 是否仅末级可选
+| placeholderSearch | String |                                   | '请输入'   | 搜索框占位符
+
+### slots
+
+| 名称    | 默认       | 说明         |
+| :------ | :--------- | :----------- |
+| selectedCount |已选+数量|右侧选中数量插槽
+
 
 ### 事件
 
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
-| onChange | (row:TreeNode,selectNode: TreeNode[]) | 勾选/删除内容回调 <br> row : 当前操作的数据<br>selectNode : 操作后选中的数据 |
+| change | (row:TreeNode,selectNode: TreeNode[]) | 勾选/删除内容回调 <br> row : 当前操作的数据<br>selectNode : 操作后选中的数据 |
+| clear  | e:Event | 点击右上角清空按钮 | 

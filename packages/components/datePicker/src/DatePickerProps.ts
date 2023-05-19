@@ -1,4 +1,7 @@
 // 日期类型
+import {PropType} from "vue";
+import {Flow} from "../../utils/types";
+
 enum typeList {
     YEAR = 'year',// 年
     MONTH = 'month',// 月
@@ -8,6 +11,12 @@ enum typeList {
     MONTHRANGE = 'monthrange',// 月 + 区间
     DATERANGE = 'daterange',// 日 + 区间
     DATETIMERANGE = 'datetimerange',// 时间点 + 区间
+}
+
+enum timeFormat {
+    h = 'HH',// 小时
+    hm = 'HH:mm',//小时 + 分钟
+    hms = 'HH:mm:ss' // 小时 + 分钟 + 秒
 }
 
 export interface IRangeSelectTime {
@@ -49,12 +58,27 @@ const DatePickerProps = {
         type: Boolean,
         default: true
     },
-    // 时间选择格式
-    timeFormat: {
+    // 时间组件
+    timePicker: {
+        type: Object,
+        default: () => ({format: 'hms'})
+    },
+    // 错误信息
+    errorInfo: {
         type: String,
-        default: 'hms'
+        default: ''
+    },
+    // 下拉框弹出方向
+    placement: {
+        type: String as PropType<Flow | undefined>,
+        default: undefined
+    },
+    // 可选择的范围，以"-"分割（eg:2021.01.01-2024.01.01）
+    scope: {
+        type: String,
+        default: ''
     }
 }
 
-export {DatePickerProps, typeList};
+export {DatePickerProps, typeList, timeFormat};
 

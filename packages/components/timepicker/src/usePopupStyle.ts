@@ -2,8 +2,8 @@
  * @FilePath: usePopupStyle.ts
  * @Author: zhangjiaqi
  * @Date: 2022-08-04 16:50:11
- * @LastEditors: 
- * @LastEditTime: 2022-08-12 18:34:14
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2023-02-21 15:10:49
  * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion: 
  */
@@ -35,7 +35,7 @@ export const usePopupStyle = (target: Ref<HTMLElement>, options: OptionsType) =>
 	const cssStyleVars = reactiveComputed(() => {
 		// 获取各种位置信息
 		const { width, height, left, right, top, bottom, x, y } = rect
-		console.log()
+
 		const { width: widthScreen, height: heightScreen } = windowsize
 		// 获取组件的中心点
 		const centerY = Math.floor(top + height / 2)

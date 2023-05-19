@@ -81,6 +81,11 @@ export const selectHeaderProps = {
 	maxTagWidth: {
 		type: Number as PropType<number>,
 		default: 0
+	},
+	// 创建新的选项
+	allowCreate: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 

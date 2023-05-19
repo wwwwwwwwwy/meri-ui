@@ -1,7 +1,7 @@
 import { ValidateFieldsError, Values } from 'async-validator'
 import { isFunction } from 'lodash'
 import { computed, ComputedRef, defineComponent, h, onMounted, provide, reactive, toRefs } from 'vue'
-import { Arrayable, FormItemContext } from '../../form-item/src/form-item-types'
+import { Arrayable, FormItemContext } from '../../formItem/src/form-item-types'
 import { FormContextKey } from '../../utils/injectionKey'
 import { converArray } from '../../utils/tools'
 import { FormContext, formProps } from './form-types'
@@ -30,14 +30,19 @@ export default defineComponent({
 			}
 			return hasModel
 		})
-		const fields: FormItemContext[] = [] // 子级的容器
+		let fields: FormItemContext[] = [] // 子级的容器
 		const addField: FormContext['addField'] = context => {
 			fields.push(context)
 		}
+		const delField: FormContext['delField'] = id => {
+			fields = fields.filter(item => item.id !== id)
+		}
 		// form 校验，在父级中调用所有子级的校验方法
 		const validate = async (callback?: (isValid: boolean, fields?: Values) => void) => {
+			console.log(fields)
 			let errors: Values = {}
 			for (const field of fields) {
+				console.log(field)
 				try {
 					await field.validate('')
 				} catch (error) {
@@ -120,9 +125,13 @@ export default defineComponent({
 			}
 			return filteredFields
 		}
-		const context: FormContext = reactive({ ...toRefs(props), addField, clearValidate, validateField })
+		const context: FormContext = reactive({ ...toRefs(props), addField, delField, clearValidate, validateField })
 		provide(FormContextKey, context)
 		expose({ validate, clearValidate, validateField })
-		return () => <form class={formClass.value} action="javascript:">{slots.default?.()}</form>
+		return () => (
+			<form class={formClass.value} action="javascript:">
+				{slots.default?.()}
+			</form>
+		)
 	}
 })

@@ -97,3 +97,4 @@ sidebarDepth: 2
 | focus                   | (event: Event) | 在组件 Input 获得焦点时触发 |
 | clear                   | (event: Event) | 在组件 Input 点击清空触发 |
 | keyup                   | (event: Event) | 输入框keyup事件 |
+| pressEnter              | (event: Event) | 输入框回车事件 |

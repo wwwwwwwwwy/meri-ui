@@ -59,7 +59,7 @@ const Tag = defineComponent({
 		const getTagProp = computed(() => {
 			if (!getIsSetWidth.value) return {}
 			return {
-				width: props.maxTagWidth < 55 ? '55px' : `${props.maxTagWidth}px`
+				maxWidth: props.maxTagWidth < 55 ? '55px' : `${props.maxTagWidth}px`
 			}
 		})
 
@@ -75,7 +75,7 @@ const Tag = defineComponent({
 			}
 
 			const tag = (
-				<span class="m-select-tag" style={getTagProp.value} onClick={handleClick}>
+				<span class="m-select-tag" closable={props.closable} style={getTagProp.value} onClick={handleClick}>
 					<span ref="content" class="m-select-tag-content" is-set-width={getIsSetWidth.value}>
 						{slots.default?.() || getTagText.value}
 					</span>
@@ -92,7 +92,14 @@ const Tag = defineComponent({
 			}
 			// 渲染内容
 			return (
-				<Tips v-slots={tipsSlots} trigger="manually" isOpen={getIsShowTip.value} placement="top" showArrow>
+				<Tips
+					v-slots={tipsSlots}
+					trigger="manually"
+					style="padding:8px;"
+					isOpen={getIsShowTip.value}
+					placement="top"
+					showArrow
+				>
 					{tag}
 				</Tips>
 			)

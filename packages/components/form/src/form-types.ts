@@ -1,6 +1,6 @@
 import { Values } from 'async-validator'
 import { ExtractPropTypes, InjectionKey, PropType } from 'vue'
-import { Arrayable, FormItemContext, FormItemRule } from '../../form-item/src/form-item-types'
+import { Arrayable, FormItemContext, FormItemRule } from '../../formItem/src/form-item-types'
 
 export const formProps = {
 	model: Object,
@@ -24,12 +24,14 @@ export const formProps = {
 		type: String,
 		default: 'left'
 	},
-	inline: Boolean
+	inline: Boolean,
+	errorUsePopover: Boolean
 } as const
 // Partial => 全部属性选填
 export type FormPropsTypes = Partial<ExtractPropTypes<typeof formProps>>
 export interface FormContext extends FormPropsTypes {
 	addField: (context: FormItemContext) => void // 添加子级
+	delField: (id: string) => void // 删除子级
 	clearValidate: (props?: Arrayable<string>) => void
 	validateField: (
 		props?: Arrayable<string>,

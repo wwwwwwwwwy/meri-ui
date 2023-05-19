@@ -107,6 +107,7 @@ export interface Options {
     maxCount?: number;//单个类型最大展示数量
     footer?: Array<FooterType>;//底部操作按钮
     appendTo?: VNodeChild;//要插入的dom
+    zIndex?: number;//层级
 }
 
 const iconTypes: IconType[] = ['success', 'info', 'warning', 'error'];

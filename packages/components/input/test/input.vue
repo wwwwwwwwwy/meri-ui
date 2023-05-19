@@ -1,11 +1,11 @@
 <template>
-  <m-input  :clearable="true" v-model="value" @clear="clear"> </m-input>
+  <m-input v-model="value" @clear="clear" @pressEnter="pressEnter"> </m-input>
 </template>
 
 
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
+import { defineComponent, reactive, ref } from "vue";
 
 export default defineComponent({
   setup() {
@@ -13,7 +13,10 @@ export default defineComponent({
     let clear = ()=>{
       console.log('hhh');
     }
-    return { value ,clear};
+    const pressEnter = () => {
+      console.log('回车')
+    }
+    return { value ,clear, pressEnter };
   },
 });
 </script>

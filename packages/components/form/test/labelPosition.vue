@@ -19,12 +19,12 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, toRefs, ref } from '@vue/runtime-core'
+import { defineComponent, reactive, toRefs, ref } from 'vue'
 export default defineComponent({
 	setup() {
 		const params = ref({
 			username: '',
-			sex: ''
+			age: null
 		})
 		const list = ref([
 			{

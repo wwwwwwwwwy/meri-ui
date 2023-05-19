@@ -1,12 +1,13 @@
 /*
  * @Description: 开关组件
  */
-import {defineComponent, h, PropType} from 'vue';
+import { defineComponent, h, inject, nextTick, PropType } from 'vue';
 // @ts-ignore
-import {isPromise} from '@vue/shared'
-import {SwitchState, SwitchSize} from "./SwitchProps";
+import { isPromise } from '@vue/shared'
+import { SwitchState, SwitchSize } from "./SwitchProps";
 import MIcon from "../../icon";
-
+import { FormItemContextKey } from '../../utils/injectionKey';
+import { IconMeriComponentButtonGrey } from "meri-icon";
 const SwitchProps = {
     // 是否是禁用状态
     disabled: Boolean,
@@ -35,19 +36,23 @@ const Switch = defineComponent({
     components: {
         MIcon,
     },
-    setup(props, {slots, attrs, emit}) {
+    setup(props, { slots, attrs, emit }) {
+        const FormItemContext = inject(FormItemContextKey)
         return () => {
             const handleValueChange = (event: Event | null) => {
                 if (props.disabled) return;
-                const {uncheck, checked} = SwitchState;
+                const { uncheck, checked } = SwitchState;
                 emit('update:modelValue', props.modelValue === uncheck ? checked : uncheck);
                 emit('change', props.modelValue, event);
+                nextTick(()=>{
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
             // 事件 - 切换
             const handleChange = (event: Event): void => {
                 if (props.disabled || props.loading) return;
 
-                const {beforeChange} = props
+                const { beforeChange } = props
                 if (!beforeChange) {
                     handleValueChange(event)
                     return
@@ -65,13 +70,13 @@ const Switch = defineComponent({
                     // 类型断言为promise
                     handleBeforeChange = handleBeforeChange as Promise<true>;
                     handleBeforeChange
-                        .then((result:any) => {
+                        .then((result: any) => {
                             // 返回成功后执行切换
                             if (result) {
                                 handleValueChange(event)
                             }
                         })
-                        .catch((e:any) => {
+                        .catch((e: any) => {
                             // 切换失败 - 异步操作reject
                             console.warn(Error(`some error occurred: ${e}`));
                         })
@@ -93,7 +98,7 @@ const Switch = defineComponent({
                 >
                     <div class="m-switch__content">
                         <div class="m-switch__content_circle">
-            
+                            {props.loading ? <IconMeriComponentButtonGrey size={18}></IconMeriComponentButtonGrey> : null}
                         </div>
                     </div>
                 </div>

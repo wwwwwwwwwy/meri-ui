@@ -1,4 +1,3 @@
-
 import { toRefs, ref, computed, watch, onUnmounted, onMounted } from 'vue'
 import type { Ref, ComputedRef } from 'vue'
 import { debounce } from 'lodash'
@@ -38,13 +37,13 @@ export function usePopover(
 
 	watch(visible, () => {
 		if (visible.value && trigger.value !== 'manually') {
-			document.addEventListener('click', onDocumentClick)
+			document.addEventListener('click', onDocumentClick, props.userCapture)
 		} else {
-			document.removeEventListener('click', onDocumentClick)
+			document.removeEventListener('click', onDocumentClick, props.userCapture)
 		}
 	})
 	onUnmounted(() => {
-		document.removeEventListener('click', onDocumentClick)
+		document.removeEventListener('click', onDocumentClick, props.userCapture)
 	})
 
 	return { overlayStyles, popoverClass }
@@ -52,7 +51,7 @@ export function usePopover(
 
 export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, origin: Ref): UsePopoverEvent {
 	const { trigger, mouseEnterDelay, mouseLeaveDelay, disabled } = toRefs(props)
-  const placementDefault = ref<Placement>(props.placement);
+	const placementDefault = ref<Placement>(props.placement)
 	const isClick: ComputedRef<boolean> = computed(() => trigger.value === 'click')
 	const isEnter: Ref<boolean> = ref(false)
 
@@ -98,14 +97,34 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
 	const manuallyHide = () => {
 		visible.value = false
 	}
-	onMounted(() => {
+	const manuallyOpen = () => {
+		visible.value = true
+	}
+	const addEvent = () => {
 		if (trigger.value === 'click') {
 			origin.value?.addEventListener('click', onClick)
 		} else if (trigger.value === 'hover') {
 			origin.value?.addEventListener('mouseenter', onMouseenter)
 			origin.value?.addEventListener('mouseleave', onMouseleave)
 		}
+	}
+	watch(
+		() => origin.value,
+		() => {
+			addEvent()
+		},
+		{ deep: true }
+	)
+	onMounted(() => {
+		addEvent()
 	})
 
-	return { placement: placementDefault.value, handlePositionChange, onMouseenter, onMouseleave, manuallyHide }
+	return {
+		placement: placementDefault.value,
+		handlePositionChange,
+		onMouseenter,
+		onMouseleave,
+		manuallyHide,
+		manuallyOpen
+	}
 }

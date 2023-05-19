@@ -1,18 +1,13 @@
 .m-popover.d-popover__dropdown{
   padding: 8px 0;
   border-radius: 4px;
+  min-width: 120px;
 }
 .m-dropdown {
   --svg-hover-color: var(--primary-color);
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  &:hover {
-    .m-dropdown-text,
-    .m-dropdown-arrow {
-      color: var(--blue-500);
-    }
-  }
   .m-dropdown-text {
     margin-right: 7px;
   }
@@ -60,15 +55,28 @@
 }
 
 .m-dropdown.open {
-  .m-dropdown-text {
-    color: var(--blue-500);
-  }
-
   .m-dropdown-arrow {
-    color: var(--blue-500);
     transform: rotate(-180deg);
   }
 }
+
+.m-dropdown.dropdown-text {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 4px;
+  &.open, &:hover {
+    background-color: var(--gray-200);
+  }
+
+}
+.m-dropdown.dropdown-button {
+  &:hover {
+    .m-dropdown-arrow {
+      color: var(--blue-500);
+    }
+  }
+}
+
 .m-dropdown-input {
   margin-bottom: 4px;
   padding: 0 9px;
@@ -85,7 +93,7 @@
     max-height: 310px;
   }
   .m-dropdown-item {
-    height: 40px;
+    min-height: 40px;
     padding: 9px 12px;
     cursor: pointer;
 

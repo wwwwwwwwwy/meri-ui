@@ -6,7 +6,7 @@
     <m-button>click</m-button>
   </m-popover>
   <m-popover content="我是提示文字" :isOpen="isOpen" trigger="manually">
-    <m-button @click="isOpen = !isOpen">manually</m-button>
+    <m-button @click="isOpen = !isOpen" style="height: 50px;">manually</m-button>
   </m-popover>
 </template>
 

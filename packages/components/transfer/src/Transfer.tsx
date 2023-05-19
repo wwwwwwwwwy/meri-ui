@@ -1,20 +1,34 @@
-import { defineComponent, h, ref, PropType, computed, reactive, watch, nextTick } from 'vue';
-import { TreeNode, selectIds } from "./TransferProps"
+import {defineComponent, h, ref, PropType, computed, reactive, watch, nextTick} from 'vue';
+import {TreeNode, selectIds} from "./TransferProps"
 import TransferProps from "./TransferProps"
-import { IconMeriComponentCancel } from 'meri-icon'
+import {IconMeriComponentCancel} from 'meri-icon'
+import _ from 'lodash'
+import {vEllipsis} from '../../utils/ellipsis'
 
 const Transfer = defineComponent({
     name: "Transfer",
     props: TransferProps,
-    emits: ['change'],
-    setup(props, { slots, attrs, emit }) {
-        const treeProps = {
+    emits: ['change', 'update:modelValue', 'clear'],
+    directives: {
+        ellipsis: vEllipsis
+    },
+    setup(props, {slots, attrs, emit}) {
+        const treeProps = reactive({
             ...props,
             multiple: true,
-            checkStrictly: !props.linkage
-        }
+            checkStrictly: !props.linkage,
+            data: _.cloneDeep(props.data)
+        })
+        // 左侧树组件绑定的modelValue值
+        let treeModelValue = [] as string[];
+        let isNextTick = false;
+        let isNeedSetDefault = true;
 
-        const data = reactive({ selectedData: [] as Array<TreeNode>, searchValue: '' as string, isSearchList: true as boolean })
+        const data = reactive({
+            selectedData: [] as Array<TreeNode>,
+            searchValue: '' as string,
+            isSearchList: true as boolean
+        })
 
         /*
          *   mt-多选树形结构
@@ -25,6 +39,15 @@ const Transfer = defineComponent({
             if (tree) return 'mt';
             return 'mn';
         })
+
+        // 帮助 - 设置子集选中
+        const helpSetChildrenChecked = (list: Array<TreeNode>) => {
+            list.forEach(item => {
+                item.checked = 'checked';
+                !item.disabled && treeModelValue.push(item.id as string);
+                item.children && helpSetChildrenChecked(item.children)
+            })
+        }
 
         //将树扁平化转为一维数组
         const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
@@ -37,44 +60,117 @@ const Transfer = defineComponent({
             })
             return arr
         }
-        const nodeList = computed(() => flatten(props.data, 0, null)).value;
+        // 树节点一维数组
+        let nodeList = [] as Array<TreeNode>;
 
-        /** 
+        /**
+         * 获取父级的名称
+         * @param parent 父级
+         */
+        const getParentName = (parent?: TreeNode | null): string => {
+            if (!props.showAllLevels) return ''
+            if (parent) {
+                return `${getParentName(parent.parent)}${parent.name}/`;
+            }
+            return '';
+        }
+        /**
+         * 联动-设置选中的数据
+         * @param data 接收的结果
+         * @param tree 遍历列表
+         */
+        const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>): any => {
+            tree.forEach(d => {
+
+                if (!d.disabled) {
+                    if (props.notNull && props.returnParentNode) {
+                        if (d.checked === 'checked' || d.checked === 'notNull') {
+                            data.push({
+                                id: d.id,
+                                name: `${getParentName(d.parent)}${d.name}`
+                            });
+                        }
+                    } else {
+                        if (!d.children) {
+                            if (d.checked === 'checked') {
+                                data.push({
+                                    id: d.id,
+                                    name: `${getParentName(d.parent)}${d.name}`
+                                });
+
+                            }
+                        }
+                    }
+                }
+                if (d.children && d.children.length) setSelectedData(data, d.children);
+            });
+            return data;
+        }
+
+        // 帮助方法 - 设置右侧选中项
+        const helpGetSelected = (list: Array<TreeNode>) => {
+            if (Array.isArray(list)) {
+                list.forEach((row: TreeNode) => {
+                    if (!row) return;
+                    if (props.linkage) {
+                        // 联动
+                        data.selectedData = setSelectedData([], treeProps.data)
+                    } else {
+                        // 不联动
+                        // lastStage为true表示只能选择末级，处理方式与不联动一样
+
+                        if (row?.checked === 'checked') {
+                            data.selectedData.push({id: row.id, name: `${getParentName(row.parent)}${row.name}`});
+                        } else {
+                            data.selectedData = data.selectedData.filter(d => d.id !== row?.id);
+                        }
+                    }
+                })
+            }
+        }
+
+        // 帮助方法 - 设置默认选中项
+        const helpSetDefaultValue = () => {
+            if (Array.isArray(props.modelValue) && props.modelValue.length) {
+                treeModelValue = _.cloneDeep(props.modelValue);
+                let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
+                // 设置子集选中
+                props.linkage && helpSetChildrenChecked(selectedRows)
+                nextTick(() => {
+                    // 设置右侧选中
+                    helpGetSelected(selectedRows)
+                    isNextTick = true;
+                })
+            }
+        }
+
+        /**
          * 左侧tree勾选改变
          * @param selected 全部选中的数据
          * @param row 当前选中的数据
          */
         const treeChange = (selected: any, row: TreeNode) => {
-            if(!row) return;
-            if (props.linkage) {
-                // 联动
-                data.selectedData = setSelectedData([], props.data)
-            } else {
-                // 不联动
-                // lastStage为true表示只能选择末级，处理方式与不联动一样
-                
-                if (row?.checked === 'checked') {
-                    data.selectedData.push({ id: row.id, name: `${getParentName(row.parent)}${row.name}` });
-                } else {
-                    data.selectedData = data.selectedData.filter(d => d.id !== row?.id);
-                }
+            helpGetSelected([row])
+            if (isNextTick) {
+                emit('update:modelValue', data.selectedData.map(o => o.id))
+                isNeedSetDefault = false;
             }
             emit("change", row, data.selectedData)
         }
 
-
         // 清空选中的数据
-        const handleEmpty = () => {
+        const handleEmpty = (event: Event) => {
             if (!data.selectedData.length) return;
 
             if (flat.value === 'mt') {
-                setMulDataUncheck(props.data)
+                setMulDataUncheck(treeProps.data)
             } else {
-                setMulDataUnSelected(props.data);
+                setMulDataUnSelected(treeProps.data);
             }
-
-            emit("change", data.selectedData, [])
             data.selectedData = []
+            isNeedSetDefault = false
+            emit('update:modelValue', [])
+            emit("clear", event)
         }
 
         // 设置树形结构全部取消选中
@@ -103,7 +199,9 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
-            removeChecked(row, props.data);
+            removeChecked(row, treeProps.data);
+            isNeedSetDefault = false;
+            emit('update:modelValue', data.selectedData.map(o => o.id));
             emit("change", row, data.selectedData);
         }
 
@@ -114,7 +212,7 @@ const Transfer = defineComponent({
          * @return {*}
          */
         const removeChecked = (row: TreeNode, mulData: Array<TreeNode>) => {
-            const { id } = row
+            const {id} = row
             if (flat.value === 'mt') {
                 if (props.linkage) {
                     /* 上下级联动 */
@@ -174,8 +272,7 @@ const Transfer = defineComponent({
                     item.checked = 'uncheck';
                     changeChildrenStatus(item)
                 })
-            }
-            else {
+            } else {
                 changeParentStatus(childrData.parent || [])
             }
         }
@@ -207,98 +304,116 @@ const Transfer = defineComponent({
             data.selectedData = setSelectedData([], mulData)
         }
 
-        /** 
-         * 获取父级的名称
-         * @param parent 父级 
-         */
-        const getParentName = (parent?: TreeNode | null): string => {
-            if (parent) {
-                return `${getParentName(parent.parent)}${parent.name}/`;
-            }
-            return '';
-        }
-
-        /**
-         * 联动-设置选中的数据
-         * @param data 接收的结果
-         * @param tree 遍历列表
-         */
-        const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>): any => {
-            tree.forEach(d => {
-
-                if (!d.disabled) {
-                    if (props.notNull && props.returnParentNode) {
-                        if (d.checked === 'checked' || d.checked === 'notNull') {
-                            data.push({
-                                id: d.id,
-                                name: `${getParentName(d.parent)}${d.name}`
-                            });
-                        }
-                    } else {
-                        if (!d.children) {
-                            if (d.checked === 'checked') {
-                                data.push({
-                                    id: d.id,
-                                    name: `${getParentName(d.parent)}${d.name}`
-                                });
-                            }
-                        }
-                    }
-                }
-                if (d.children && d.children.length) setSelectedData(data, d.children);
-            });
-            return data;
-        }
 
         const changeSearch = () => {
             if (data.searchValue.trim() !== '') {
-                data.isSearchList = nodeList.some(item => (item.name + '')?.includes(data.searchValue))
+                const filterList = nodeList.filter(item => (item.name + '')?.includes(data.searchValue));
+                data.isSearchList = props.lastStage ? filterList.some(item => !(item.children && item.children.length)) : !!filterList.length;
             } else {
                 data.isSearchList = true
             }
         }
 
+        // 1. 监听数据变化
+        watch(() => props.data, (newData) => {
+            treeProps.data = _.cloneDeep(newData);
+            nodeList = flatten(treeProps.data, 0, null);
+            helpSetDefaultValue();
+        }, {deep: true, immediate: true})
+
+        // 2. 监听选中项变化
+        watch(() => props.modelValue, (newValue, oldValue) => {
+            // 通过内部操作更新的modelValue值，不需要再执行一遍
+            if (!isNeedSetDefault) return;
+            helpSetDefaultValue();
+            isNeedSetDefault = true;
+        })
+
         return () => {
             const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
 
             const transferSelectedList = data.selectedData.map((item, index) => {
-                const { name, id } = item;
+                const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
-                    <span>{name}</span>
-                    <IconMeriComponentCancel class={'m-transfer-selected-item-clear'} onClick={() => removeItem(index, item)} hoverColor={'#246fe5'}></IconMeriComponentCancel>
+                    <span
+                        class='m-transfer-selected-item__text'
+                        v-ellipsis
+                    >{name}</span>
+                    <IconMeriComponentCancel
+                        class={'m-transfer-selected-item-clear'}
+                        onClick={() => removeItem(index, item)}
+                        hoverColor={'#246fe5'}
+                    />
                 </li>
             })
 
             // 左侧选择
             const transferLeft = <div class={['m-transfer-main-child', 'm-transfer-left']}>
                 <section class={'m-transfer-left-input'}>
-                    <m-input prefix-icon="IconMeriActionSearch" placeholder={props.placeholder} clearable={true} v-model={data.searchValue} onInput={changeSearch} width="200"></m-input>
+                    <mInput
+                        width="200"
+                        prefix-icon="IconMeriActionSearch"
+                        placeholder={props.placeholderSearch}
+                        clearable={true}
+                        v-model={data.searchValue}
+                        onInput={changeSearch}
+                        onClear={changeSearch}
+                    />
                 </section>
-                <section class={['m-transfer-left-content']} style="display: flex;     align-items: center;">
-
-                    {data.isSearchList ? <m-tree {...treeProps} filterNodeMethod={data.searchValue} onChange={treeChange.bind(this)}></m-tree>
-                        : <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration>}
-
+                <div
+                    class={['m-transfer-left-content']}
+                    style="display: flex;     align-items: center;"
+                >
+                    <m-scrollbar
+                        ref="Mscrollbar"
+                        scrollClass="transfer-scroll-box"
+                    >
+                        {data.isSearchList ?
+                            <mTree
+                                {...treeProps}
+                                filterNodeMethod={data.searchValue}
+                                onChange={treeChange.bind(this)}
+                                v-model={treeModelValue}
+                            />
+                            : <div class="no-data">没有找到任何内容</div>}
+                    </m-scrollbar>
                     {/* <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration> */}
-                </section>
+                </div>
             </div>
 
             // 右侧头部区域
             const transferRightHead = <section class={['m-transfer-right-header']}>
-                <article class={'m-transfer-right-header-text'}>
-                    已选
-                    <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
-                </article>
-                <article class={clearNames} onClick={() => handleEmpty()}>清空</article>
+                <div>
+                    {
+                        slots.selectedCount ? slots.selectedCount() : <article class={'m-transfer-right-header-text'}>
+                            已选
+                            <span class={'m-transfer-right-header-text-number'}>{data.selectedData.length}</span>
+                        </article>
+                    }
+                </div>
+
+                <m-button
+                    type="link"
+                    size="medium"
+                    disabled={!data.selectedData.length}
+                    onClick={handleEmpty}
+                >清空
+                </m-button>
 
             </section>
 
             // 右侧选中内容
-            const transferSelectedListBody = <div class={'m-transfer-selected-body'}>
-                <ul class={'m-transfer-selected-list'}>
-                    {transferSelectedList}
-                </ul>
-            </div>
+            const transferSelectedListBody =
+                <div class={'m-transfer-selected-body'}>
+                    <m-scrollbar
+                        ref="Mscrollbar"
+                        scrollClass="transfer-scroll-box"
+                    >
+                        <ul class={'m-transfer-selected-list'}>
+                            {transferSelectedList}
+                        </ul>
+                    </m-scrollbar>
+                </div>
 
             // 右侧展示
             const transferRight = <div class={['m-transfer-main-child', 'm-transfer-right']}>

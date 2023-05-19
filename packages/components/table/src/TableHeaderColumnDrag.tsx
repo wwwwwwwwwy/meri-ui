@@ -28,9 +28,6 @@ const TableHeaderColumnDrag = defineComponent({
             }
         }
 
-
-
-
         // 当前鼠标是否被按下
         const { pressed } = useMousePressed({ target: el })
         // 鼠标移动的距离
@@ -40,7 +37,7 @@ const TableHeaderColumnDrag = defineComponent({
 
         // 用于记录当前整个文档的手型
         let cursor: string = move;
-
+        // 监听鼠标的按压事件
         watch([pressed], ([pressed]) => {
 
             if (pressed) {
@@ -72,6 +69,7 @@ const TableHeaderColumnDrag = defineComponent({
         })
 
         watch([pressed, x], (newVal, oldVal) => {
+            // 获取移动的距离
             const diff = newVal[1] - oldVal[1];
 
             if (newVal[0]) {
@@ -89,26 +87,21 @@ const TableHeaderColumnDrag = defineComponent({
                     // 添加最后的子集
                     deepLastChild(column.value, (col) => cols.push(col));
                 }
-
+                // 获取表头的最下一行中的列
                 const lastCol = cols.at(-1);
 
                 if (lastCol && lastCol.colWidth) {
                     // 改变之后的结果
-                    const result = lastCol.colWidth + diff;
-
-                    console.log(diff);
-
-                    if (diff) {
-                        if (lastCol.maxWidth && result > lastCol.maxWidth) console.log(">")
-                        if (lastCol.maxWidth && result > lastCol.maxWidth) return;
-                    } else {
-                        if (lastCol.maxWidth && result > lastCol.maxWidth) console.log("<")
-                        if (lastCol.minWidth && result < lastCol.minWidth) return;
-                    }
-
+                    let result = lastCol.colWidth + diff;
+                    // 计算最后实际的值
+                    if (lastCol.minWidth) result = Math.max(result, lastCol.minWidth);
+                    if (lastCol.maxWidth) result = Math.min(result, lastCol.maxWidth);
+                    // 获取需要同步的变化值
+                    const change_size = result - lastCol.colWidth;
+                    // 同步所有的宽度
                     for (const col of cols) {
                         if (col.colWidth) {
-                            col.colWidth += diff;
+                            col.colWidth += change_size;
                         }
                     }
                 }

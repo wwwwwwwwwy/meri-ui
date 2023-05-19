@@ -61,6 +61,7 @@ sidebarDepth: 2
 | textAlign | string   | left/center/right |  —  |数字的显示位置	|
 | errorText | string   | — |  —  |错误提示文字	|
 | size | string   | large/medium |  medium  |size大小	|
+| autofocus | boolean   | — |  false  |是否自动获取焦点	|
 
 ### Events
 

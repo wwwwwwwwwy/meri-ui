@@ -1,11 +1,10 @@
 .m-messagebox {
   background-color: white;
   position: absolute;
-  top: 50%;
+  top: 120px;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   min-height: 154px;
-  max-height: 198px;
   width: 420px;
   box-shadow: var(--shadow-4);
   padding: 20px 32px;
@@ -16,13 +15,14 @@
 
   .m-messagebox__close {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 16px;
-    height: 16px;
+    top: 32px;
+    right: 32px;
+    width: 18px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
+    transform: translateY(-50%);
     cursor: pointer;
   }
 
@@ -37,14 +37,15 @@
 
     .m-messagebox__main {
       flex: 1;
-
+      overflow: hidden;
       &-title {
         margin-bottom: 8px;
         font-size: var(--font-xl);
         font-weight: 700;
         line-height: 24px;
-        height: 24px;
+        min-height: 24px;
         color: #1F2329;
+        width: calc(100% - 20px);
       }
 
       &-text {
@@ -61,9 +62,19 @@
   }
 
   .m-messagebox__footer {
-    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    [class^=m-].loading.m-button.bg-blue {
+      pointer-events: all;
+    }
     text-align: right;
-
+    .m-button.loading .loading-icon {
+      position: static;
+    }
+    .m-button .m-button-span {
+      opacity: 1;
+    }
     .m-button {
       width: 80px;
       box-sizing: border-box;

@@ -39,6 +39,9 @@
 		align-items: center;
 		transition: transform 0.2s;
 		color: var(--gray-500);
+		&[mode='clear'] {
+			transition: none;
+		}
 	}
 	&-placeholder {
 		color: var(--gray-400);
@@ -59,10 +62,13 @@
 		min-height: 30px;
 		outline: none;
 		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		overflow: hidden;
 		&-tags {
 			margin-right: 4px;
 			height: fit-content;
-			flex-basis: 60%;
+			display: inline-block;
 			&[searchable='false'] {
 				flex-basis: 100%;
 			}
@@ -71,6 +77,7 @@
 			overflow: hidden;
 			flex-shrink: 0;
 			white-space: nowrap;
+			// line-height: 30px;
 			&-num {
 				padding: 0 4px;
 				color: var(--primary-color);
@@ -81,16 +88,17 @@
 				gap: 4px;
 				flex-wrap: wrap;
 				max-width: 420px;
+				max-height: 480px;
+				overflow-y: auto;
 			}
 		}
 		&-value {
 			display: inline-block;
-			flex-basis: 60%;
+			flex-grow: 1;
+			width: 60px;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-			flex-shrink: 0;
-			flex-grow: 1;
 		}
 		&-prefix {
 			display: inline-flex;
@@ -98,7 +106,7 @@
 			font-weight: 400;
 			color: var(--notes-color);
 			flex-shrink: 0;
-			max-width: 40%;
+			// max-width: 40%;
 			overflow: hidden;
 			white-space: nowrap;
 			text-overflow: ellipsis;
@@ -108,24 +116,30 @@
 			}
 		}
 		&-input {
-			flex-basis: 40%;
+			height: 30px;
+			font-weight: 400;
+			line-height: 30px;
+			box-sizing: border-box;
 			display: inline-block;
 			border: none;
 			outline: none;
-			min-width: 10%;
+			width: 1%;
+			padding: 0;
 			flex-grow: 1;
 			font-weight: 400;
 			font-size: var(--font-m);
 			color: var(--gray-900);
 			caret-color: var(--primary-color);
 			background: inherit;
-			padding-top: 3px;
+			// vertical-align: -1px;
 			&:focus {
 				border: none;
 				outline: none;
 			}
 			&::placeholder {
+				font-size: var(--font-m);
 				color: var(--gray-400);
+				line-height: 30px;
 			}
 		}
 
@@ -134,7 +148,16 @@
 		}
 		&[disabled='true'] {
 			background-color: var(--gray-200);
-			cursor: not-allowed;
+		}
+		&[disabled='true']::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			cursor: not-allowed ;
+			z-index: 1;
 		}
 		&[disabled='true']:hover {
 			border: 1px solid var(--gray-400);
@@ -143,9 +166,9 @@
 		&[active='true'] {
 			border: 1px solid var(--blue-600);
 		}
-		&[mode='tags'] {
-			padding-left: 4px;
-		}
+		// &[mode='tags'] {
+		// 	padding-left: 4px;
+		// }
 		.m-select-tag {
 			margin-right: 4px;
 			&:last-child {

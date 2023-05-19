@@ -1,58 +1,106 @@
 <template>
-  <m-tabs :data="items" v-model="on" size="large"/>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" v-model="on"></m-tabs>
-  <div style="width: 100%"/>
-  <m-tabs :data="items" :item-width="158" v-model="on" size="large"/>
+  <div style="width: 100%">
+    <span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
+    <m-tabs :data="items1" :style="{width:'375px'}"  v-model="on"/>
+  </div>
+
+  <div style="width: 100%">
+    <span style="color: #ffa53d">size：large + 插槽：</span>
+    <m-tabs :data="items2"  size="large"  v-model="on"/>
+  </div>
+  <div style="width: 100%"></div>
+  <!--  <m-tabs :data="items" v-model="on" size="large"/>-->
 </template>
 
-<script lang="ts">
-import {defineComponent, ref, h} from "vue";
-import MLogo from "../../logo";
+<script setup lang="ts">
+import {ref, h, render} from "vue";
+import MBadge from "../../badge";
 
-export default defineComponent({
-  setup() {
+const on = ref("3")
 
-
-    const items = ref<any[]>([
-      {
-        id: "1",
-        name: `标签一1221`,
-        disabled: false,
-      },
-      {
-        id: "2",
-        name: `标签二`,
-        disabled: true,
-      },
-      {
-        id: "3",
-        name: `标签三`,
-        disabled: false,
-        renderSlot: {
-          html: `<div>(<span style="color: red">23</span>/100)</div>`,
-        }
-      },
-      {
-        id: "4",
-        name: `标签四`,
-        disabled: false,
-        tip: 4,
-        renderSlot: {
-          component: h(MLogo, {count: 10}),
-          style: "margin: -2px 0px 4px 8px"
-        },
-      },
-      {
-        id: "5",
-        name: `标签五`,
-      },
-    ]);
-
-    const on = ref("1");
-
-
-    return {items, on};
+const items1 = ref<any[]>([
+  {
+    id: "1",
+    name: `页签一`,
+    disabled: false,
   },
-});
+  {
+    id: "2",
+    name: `页签二`,
+    disabled: true,
+  },
+  {
+    id: "3",
+    name: `页签三322`,
+    disabled: false,
+    // renderSlot: {
+    //   html: `<div>(<span style="color: red">23</span>/100)</div>`,
+    // }
+    // renderSlot: {
+    //   component: h(MLogo, {count: 10, show: true}),
+    //   style: {
+    //     margin: '-7px 0px 4px 16px'
+    //   }
+    // },
+  },
+  {
+    id: "4",
+    name: `页签四`,
+    disabled: false,
+  },
+  {
+    id: "5",
+    name: `页签五`,
+  },
+  {
+    id: "6",
+    name: `页签六333`,
+  },
+  {
+    id: "7",
+    name: `页签七`,
+  },
+]);
+
+const items2 = ref<any[]>([
+  {
+    id: "1",
+    name: `页签一`,
+    disabled: false,
+  },
+  {
+    id: "2",
+    name: `页签二`,
+    disabled: true,
+
+  },
+  {
+    id: "3",
+    name: `页签三322`,
+    disabled: false,
+    renderSlot: {
+      component: h(MBadge, {count: 10, show: true}),
+      style: {
+        margin: '-4px 0px 4px 16px'
+      }
+    },
+  },
+  {
+    id: "4",
+    name: `页签四`,
+    disabled: false,
+  },
+  {
+    id: "5",
+    name: `页签五`,
+    renderSlot: {
+      html: `<div>(<span style="color: red">23</span>/100)</div>`,
+    }
+  },
+  {
+    id: "6",
+    name: `页签六333`,
+  },
+]);
+
 </script>

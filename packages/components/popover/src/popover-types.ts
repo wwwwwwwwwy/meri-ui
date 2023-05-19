@@ -77,6 +77,16 @@ export const popoverProps = {
 	transition: {
 		type: String as PropType<string>,
 		default: ''
+	},
+	userCapture: {
+		type: Boolean,
+		default: true
+	},
+	virtualRef: Object as PropType<HTMLElement>,
+	virtualTriggering: Boolean as PropType<boolean>,
+	autoUpdatePosition: {
+		type: Boolean,
+		default: true
 	}
 }
 
@@ -88,4 +98,5 @@ export interface UsePopoverEvent {
 	onMouseenter: () => void
 	onMouseleave: () => void
 	manuallyHide: () => void
+	manuallyOpen: () => void
 }

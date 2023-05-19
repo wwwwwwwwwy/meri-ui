@@ -131,6 +131,10 @@ const treeProps = {
     isTreeSelect:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    maxScrollHeight:{
+        type:Number as PropType<number>,
+        default:308
     }
 
 };

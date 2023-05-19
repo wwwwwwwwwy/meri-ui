@@ -91,5 +91,5 @@ export type FileType = {
 | :----- | :----------------------------------- | :--------------------------------------------------- |
 |        |
 | delete | (files:FileType[], item:FileType)    | 删除后的回调，files删除后剩余文件，item:被删除的文件 |
-| uploda | (files:FileType[], items:FileType[]) | 上传后的回调，files上传后所有文件，item:被上传的文件 |
+| upload | (files:FileType[], items:FileType[]) | 上传后的回调，files上传后所有文件，item:被上传的文件 |
 

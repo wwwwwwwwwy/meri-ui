@@ -46,12 +46,21 @@ sidebarDepth: 2
 
 ## 可自定义下拉列表内容
 
-<demo src="./test/custom.vue" langue="vue"  title="用法说明" desc="下拉面板一共有default, panelHeader. panelFooter. empty 共4个插槽, 可以满足各种形式的自定义, 比如示例里的tab下拉, 用到了panelHeader插槽">
+<demo src="./test/custom.vue" langue="vue"  title="用法说明" desc="下拉面板一共有default, panelHeader. panelFooter. empty 共4个插槽, 可以满足各种形式的自定义, 比如示例里的tab下拉, 用到了panelHeader插槽,如果使用m-option渲染内容的时候想要设置默认值, 则必须在m-select属性传入options选项">
 </demo>
 
 ## 自定义触发器
 
 <demo src="./test/trigger.vue" langue="vue"  title="用法说明" desc="通过trigger插槽可以自定义整个触发器, 比如将触发器换成按钮">
+</demo>
+
+## 创建新的选项
+
+创建并选中未包含在初始选项中的条目
+
+通过使用 allow-create 属性，用户可以通过输入框创建新项目。 为了使 allow-create 正常工作， searchable 的值必须为 true，点击回车确认。
+
+<demo src="./test/allowCreate.vue" langue="vue"  title="用法说明" desc="创建并选中未包含在初始选项中的条目">
 </demo>
 
 ## API
@@ -61,7 +70,7 @@ sidebarDepth: 2
 | 名称               | 类型                 | 可选值                                                                      | 默认值                      | 说明                                                                  |
 | ------------------ | -------------------- | --------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------- |
 | modelValue/v-model | string/string[]      | --                                                                          | ''/[]                       | 绑定值, 单选是字符串, 多选是字符串数组                                |
-| options            | Item[]               | --                                                                          | []                          | 下拉列表选项数组, item 类型`{id:string,name:string,disabled:boolean}` |
+| options            | Item[]               | --                                                                          | []                          | 下拉列表选项数组,如果要设置选项默认值, 则必须设置此选项, item 类型`{id:string,name:string,disabled:boolean}` |
 | disabled           | boolean              | --                                                                          | false                       | 禁用整个组件                                                          |
 | prefix             | string               | --                                                                          | ''                          | 前置标签                                                              |
 | clearable          | boolean              | --                                                                          | false                       | 是否可以清空                                                          |
@@ -77,11 +86,13 @@ sidebarDepth: 2
 | maxScrollHeight    | number &#124;        | --                                                                          | --                          | 设置下拉菜单可滚动区域的最大高度                                      |
 | maxTagCount        | number               | --                                                                          | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
 | maxTagTextLength   | number               | <br />                                                                      | 0                           | 最大显示的 tag 文本长度                                               |
-| maxTagWidth        | number               | <br />                                                                      | 0                           | 最大 tag 宽度                                                         |
+| maxTagWidth        | number               | <br />                                                                      | 0                           | 最大 tag 宽度，例子:设置100,则tag最大宽是100px                                                        |
 | placement          | string               | Flow                                                                        | --                          | 设定下拉框的弹出方向                                                  |
+| level          | string               | "Left",'Right'                                                                        | --                          | 设定下拉框的弹出方向(仅控制水平方向, 左对齐或者右对齐触发器)                                                  |
 | virtual            | boolean              | --                                                                          | false                       | 是否开启虚拟列表                                                      |
 | isShowEmpty        | boolean              | --                                                                          | undefined                   | 自定义显示空插槽                                                      |
 | zIndex        | number              | --                                                                          | undefined                   | 设置下拉弹窗的z-index属性                                                      |
+| popoverClass | string | -- | -- | 弹出框自定义class |
 
 ### Events
 

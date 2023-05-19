@@ -15,11 +15,13 @@ sidebarDepth: 2
 ### segment状态
 
 <demo src="./test/segment.vue" langue="vue"  title="Demo演示" desc="type为segment状态下显示">
+
 </demo>
 
 ### border状态
 
 <demo src="./test/border.vue" langue="vue"  title="Demo演示" desc="type为border状态下显示">
+
 </demo>
 
 ## API

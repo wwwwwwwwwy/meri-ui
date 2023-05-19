@@ -11,7 +11,8 @@ import {
 	nextTick,
 	withModifiers,
 	provide,
-	reactive
+	reactive,
+	inject
 } from 'vue'
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
 import { escapeRegExp, isEqual, isNil } from 'lodash'
@@ -26,7 +27,8 @@ import { ButtonType } from '../../button/src/ButtonProps'
 import Option from './Option'
 import Button from '../../button/src/Button'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
-
+import { FormItemContextKey } from '../../utils/injectionKey'
+import { useZIndex } from '../../utils/z-index'
 import 'meri-icon/lib/style.css'
 
 const Select = defineComponent({
@@ -40,6 +42,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
+		const FormItemContext = inject(FormItemContextKey)
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
@@ -50,20 +53,15 @@ const Select = defineComponent({
 
 		// 私有的展开收起状态
 		const selfOpen = ref(false)
-		const selfOpenDelay = ref(false)
 
 		watch(selfOpen, () => {
 			if (selfOpen.value) {
-				selfOpenDelay.value = selfOpen.value
 				// refTrigger.value.focus()
 				emit('focus')
 				setTimeout(() => {
 					scrollToChecked()
 				}, 0)
 			} else {
-				setTimeout(() => {
-					selfOpenDelay.value = selfOpen.value
-				}, 200)
 				refTrigger.value.blur()
 				emit('blur')
 			}
@@ -95,9 +93,27 @@ const Select = defineComponent({
 				cachedOptions.value.splice(index, 1)
 			}
 		}
+		const createOptions = () => {
+			const arr = []
+			try {
+				const optionsArray = props.options ? props.options : cachedOptions.value
+				const optionsId = optionsArray.map(item => item.id)
+				props.modelValue?.forEach(item => {
+					if (!optionsId.includes(item)) {
+						arr.push({ id: item, name: item })
+					}
+				})
+			} catch (error) {}
 
+			return arr
+		}
 		const optionsArray = computed(() => {
-			return props.options ? props.options : cachedOptions.value
+			if (props.allowCreate) {
+				const options = props.options ? props.options : cachedOptions.value
+				return [...options, ...createOptions()]
+			} else {
+				return props.options ? props.options : cachedOptions.value
+			}
 		})
 
 		// 搜索逻辑
@@ -196,18 +212,50 @@ const Select = defineComponent({
 
 		const updateModelValue = () => {
 			emit('update:modelValue', getSelectIds.value)
+			nextTick(() => {
+				FormItemContext && FormItemContext?.validate('change').catch(() => {})
+			})
 		}
-
 		watch(
 			() => props.modelValue,
 			newVal => {
-				// console.log('newVal', isEqual(newVal, getSelectIds.value))
+				// console.log('newVal', isEqual(newVal, getSelectIds.value), optionsArray.value)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds: Array<string | number> = Array.isArray(newVal) ? newVal : [newVal]
-				selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				// 保证tag显示顺序
+				selectItems.value = []
+				newIds.forEach(item => {
+					optionsArray.value.forEach(val => {
+						if (val.id === item) {
+							selectItems.value.push(val)
+						}
+					})
+				})
+				// selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				// console.log(selectItems.value);
 				cacheSelectItems.value = [...selectItems.value]
 			},
-			{ immediate: true }
+			{ immediate: true, deep: true }
+		)
+
+		watch(
+			() => props.options,
+			newVal => {
+				const newIds: Array<string | number> = Array.isArray(props.modelValue)
+					? props.modelValue
+					: [props.modelValue]
+				selectItems.value = []
+				newIds.forEach(item => {
+					optionsArray.value.forEach(val => {
+						if (val.id === item) {
+							selectItems.value.push(val)
+						}
+					})
+				})
+				// selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
+				cacheSelectItems.value = [...selectItems.value]
+			},
+			{ immediate: true, deep: true }
 		)
 
 		const handleConfirm = () => {
@@ -233,6 +281,9 @@ const Select = defineComponent({
 			}
 			// refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
+			if (!selfOpen.value && props.hasConfirm) {
+				emit('cancel', getSelectIds.value)
+			}
 		}
 
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
@@ -248,7 +299,7 @@ const Select = defineComponent({
 				cacheSelectItems.value = [el]
 				updateModelValue()
 				blur()
-				emit('change', getSelectIds.value)
+				emit('change', getSelectIds.value, cacheSelectItems.value)
 				return
 			}
 			if (!getSelectIdsArray.value.includes(el.id)) {
@@ -261,7 +312,7 @@ const Select = defineComponent({
 			if (!props.hasConfirm) {
 				cacheSelectItems.value = [...selectItems.value]
 				updateModelValue()
-				emit('change', getSelectIds.value)
+				emit('change', getSelectIds.value, cacheSelectItems.value)
 			}
 		}
 
@@ -275,6 +326,12 @@ const Select = defineComponent({
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
 			emit('remove', item)
+		}
+
+		const handleCreate = item => {
+			selectItems.value = [...cacheSelectItems.value]
+			updateModelValue()
+			emit('create', item)
 		}
 
 		const handleCheckBoxClick = (event: MouseEvent, el: ItemType) => {
@@ -293,9 +350,9 @@ const Select = defineComponent({
 		const { windowStyle } = usePopupStyle(target, {
 			topOffset: 8,
 			align: props.placement,
-			level: 'Left'
+			level: props.level || 'Left',
+			isShow: selfOpen
 		})
-
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
@@ -362,10 +419,13 @@ const Select = defineComponent({
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
 				maxTagWidth: props.maxTagWidth,
+				triggerTipsProps: props.triggerTipsProps,
+				allowCreate: props.allowCreate,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,
-				onClick: handleClickTrigger
+				onClick: handleClickTrigger,
+				onCreate: handleCreate
 			}
 
 			const selectHeaderSlots = {
@@ -463,12 +523,14 @@ const Select = defineComponent({
 					<Transition name="m-select-zoom">
 						<div
 							v-show={selfOpen.value}
-							class="m-select-window"
+							class={['m-select-window', props.popoverClass]}
 							placement={windowStyle.placement}
 							style={{
-								...(selfOpenDelay.value ? windowStyle : {}),
+								...windowStyle,
 								...getMenuSizeProp.value,
-								...(props.zIndex ? { 'z-index': props.zIndex } : {})
+								...(props.zIndex
+									? { 'z-index': props.zIndex }
+									: { 'z-index': useZIndex().nextZIndex() })
 							}}
 						>
 							{popup}

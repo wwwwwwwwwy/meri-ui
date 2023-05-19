@@ -3,7 +3,7 @@
     输入页码跳转
     <m-pagination
       background
-      :page-num="pageNum"
+      v-model:page-num="pageNum"
       :total="200"
       layout="total,prev,pager,next,jumper"
     ></m-pagination>

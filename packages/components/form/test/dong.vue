@@ -5,17 +5,17 @@
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
 			<m-form-item
-        :label="'爱好' + index"
+        :label="'爱好' + index + item.hobby"
 				:prop="'item.' + index + '.hobby'"
 				v-for="(item, index) in params.list"
         :itemModel="item.hobby"
 				:rules="{
 					required: true,
 					message: '爱好不可为空' + index,
-					trigger: 'blur'
+					trigger: ['change', 'blur']
 				}"
 			>
-				<m-input v-model="item.hobby" style="width: 200px"></m-input>
+				<m-input v-model="item.hobby" @input="input(item)" style="width: 200px"></m-input>
 			</m-form-item>
 			<m-form-item>
 				<m-button type="primary" @click="sumbit">提交</m-button>
@@ -28,7 +28,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, toRefs, ref } from '@vue/runtime-core'
+import { defineComponent, reactive, toRefs, ref } from 'vue'
 export default defineComponent({
 	setup() {
 		const params = ref({
@@ -86,11 +86,16 @@ export default defineComponent({
 				console.log(error)
 			})
 		}
+		function input(item){
+			console.log(item.hobby);
+			
+		}
 		return {
 			params,
 			list,
 			rules,
 			Mform,
+			input,
 			sumbit,
       add,
       deleteItem,

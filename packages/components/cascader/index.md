@@ -37,6 +37,24 @@ sidebarDepth: 2
 <demo src="./test/filterable.vue" langue="vue"  title="是否支持搜索" desc="通过filterable为true支持搜索">
 </demo>
 
+## 自定义宽度
+
+<demo src="./test/width.vue" langue="vue"  title="自定义宽度" desc="通过width设置选择框宽度">
+</demo>
+
+
+## 自定义分隔符
+<demo src="./test/separator.vue" langue="vue"  title="自定义分隔符" desc="通过rangeSeparator设置选中结果分隔符">
+</demo>
+
+## 自定义弹出方向(待完善)
+<demo src="./test/placement.vue" langue="vue"  title="自定义弹出方向" desc="通过placement自定义下拉框弹出方向">
+</demo>
+
+## 是否仅末级可选
+<demo src="./test/lastStage.vue" langue="vue"  title="是否仅末级可选" desc="设置lastStage为false，所有节点均可选">
+</demo>
+
 ## API
 
 ### Attributes
@@ -47,12 +65,17 @@ sidebarDepth: 2
 | options            | Item[]               | --                                                   | []                          | 下拉列表选项数组, item 类型`{id:string,name:string}` |
 | disabled           | boolean              | --                                                   | false                       | 禁用整个组件                                                          |
 | caption             | string               | --                                                   | ''                          | 前置标签                                                              |
-| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          | 
+| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          |
 | multiple           | boolean              | --                                                   | false                       | 是否多选                                                              |
 | showSelectCount    | boolean               |true/false                                            | true                     | 仅开启多选有效,是否仅仅显示选中数量                           |
 | placeholder        | string               | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                                                 |
 | maxTagCount        | number               | --                                                   | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
-| trigger            | string               | click/hover                                        | click                       | 触发方式                                                      |
+| trigger            | string               | click/hover                                        | click                       | 触发方式 |
+| popoverClass       | string               | --                                        | ''                       | 设置下拉框的class |
+| rangeSeparator     | string               | --                                        | ' / '                     | 选中结果连接符 |
+| width              | number               | --                                        | 300                       | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px) |
+| lastStage          | boolean              | --                                        | true                       | 仅末级可选，若配置为false,单选仅trigger===hover生效 |
+| linkage           | boolean              | --                                        | true                       | 是否联动，仅多选且lastStage为false时生效 |
 
 ### Events
 

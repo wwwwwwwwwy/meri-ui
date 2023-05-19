@@ -55,13 +55,15 @@ componentIndex: 2
 | 名称        | 类型    | 可选值     | 默认值 | 说明                                                                     |
 | ----------- | ------- | ---------- | ------ | ------------------------------------------------------------------------ |
 | modelValue  | boolean | false/true | false  | 是否显示，类型：boolean（v-model绑定）                                   |
+| zInde  | number | -- | 1000  | 自定义层级                                   |
 | title       | string  | --         | ""     | 侧弹窗的标题(插槽优先级更高)                                             |
 | show        | boolean | false/true | false  | 是否显示，类型：boolean                                                  |
 | width       | string  | --         | 240px  | 可传入百分比/具体宽度                                                    |
 | shadow      | boolean | --         | false  | 是否显示蒙层                                                             |
 | shadowClick | boolean | --         | false  | 点击蒙层是否关闭弹窗，若设置没有蒙层时，点击区域外的内容也会导致弹窗关闭 |
-| footFixed   | boolean | --         | true   | 底部是否固定                                                             |
+| footFixed   | boolean | --         | true   | 底部是否固定（与#handle冲突）                                                          |
 | height  | string  | --         | 100%   | 弹窗高度（是否需要留出顶部栏）         |
+| drawerClass  | string  | --         | ""   | 侧弹窗的class         |
 
 ### Events
 

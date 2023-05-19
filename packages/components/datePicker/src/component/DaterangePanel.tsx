@@ -10,7 +10,8 @@ import DateTypePanel from "./DateTypePanel";
 import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
-import {typeList,IRangeSelectTime} from "../DatePickerProps";
+import {typeList, IRangeSelectTime} from "../DatePickerProps";
+import {helpGetTimeFormat} from './dateTool';
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -20,11 +21,6 @@ const DaterangePanel = defineComponent({
             type: String,
             default: 'date'
         },
-        // 时间点格式类型
-        timeFormat: {
-            type: String,
-            default: 'hms'
-        }
     },
     emits: ['change', 'cancle'],
     components: {
@@ -38,6 +34,10 @@ const DaterangePanel = defineComponent({
         // 选中类型：1. 全部在开始面板；2. 全部在结束面板；3. 一个在开始面板、一个在结束面板
         let firstPanel = ref({startTime: '', endTime: ''});
         let secondPanel = ref({startTime: '', endTime: ''});
+        // 第一个面板上显示的数据（用于判断当前选中日期在另一个面板中是否存在）
+        let firstPanelShow = ref({startTime: '', endTime: ''});
+        // 第二个面板上显示的数据
+        let secondPanelShow = ref({startTime: '', endTime: ''});
         // 鼠标hover的最后一个时间点
         let hoverLastValue = ref('');
         // 天 + 时间点 - 范围 - 是否显示选择时间
@@ -97,48 +97,51 @@ const DaterangePanel = defineComponent({
         const timeList = modelValue.split('-');
         const startTime = timeList.length ? timeList[0] : '';
         const endTime = timeList.length > 1 ? timeList[1] : '';
-        if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
+        // if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
+
+        if (props.type === typeList.DATETIMERANGE) {
+            // 3. 天 + 时间点
+            const sList = startTime.split(' ');
+            const eList = endTime.split(' ');
+            const sd = sList.length ? sList[0] : '';
+            const st = sList.length > 1 ? sList[1] : '';
+            const ed = eList.length ? eList[0] : '';
+            const et = eList.length > 1 ? eList[1] : '';
+            const startMonth = dayjs(sd).format('YYYY.MM');
+            const endMonth = dayjs(ed).format('YYYY.MM');
+
+            st && et && (timeValue.value = `${st}-${et}`);
+            if (startMonth === endMonth) {
+                firstPanel.value = {startTime: sd, endTime: ed}
+            } else {
+                firstPanel.value = {startTime: sd, endTime: ''};
+                secondPanel.value = {startTime: ed, endTime: ''};
+            }
+        } else {
+            if (!dayjs(startTime).isValid() && dayjs(endTime).isValid()) return;
             let start = '';
             let end = '';
-            if (props.type === typeList.DATETIMERANGE) {
-                // 3. 天 + 时间点
-                const sList = startTime.split(' ');
-                const eList = endTime.split(' ');
-                const sd = sList.length ? sList[0] : '';
-                const st = sList.length > 1 ? sList[1] : '';
-                const ed = eList.length ? eList[0] : '';
-                const et = eList.length > 1 ? eList[1] : '';
-                const startMonth = dayjs(sd).format('YYYY.MM');
-                const endMonth = dayjs(ed).format('YYYY.MM');
-                st && et && (timeValue.value = `${st}-${et}`);
-                if (startMonth === endMonth) {
-                    firstPanel.value = {startTime: sd, endTime: ed}
-                } else {
-                    firstPanel.value = {startTime: sd, endTime: ''};
-                    secondPanel.value = {startTime: ed, endTime: ''};
-                }
+            // 1. 年
+            if (props.type === typeList.YEARRANGE) {
+                start = _.floor(parseInt(startTime), -1).toString();
+                end = _.floor(parseInt(endTime), -1).toString();
             } else {
-                // 1. 年
-                if (props.type === typeList.YEARRANGE) {
-                    start = _.floor(parseInt(startTime), -1).toString();
-                    end = _.floor(parseInt(endTime), -1).toString();
-                } else {
-                    // 2. 日、月
-                    let formatType = 'YYYY.MM';
-                    props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
-                    start = dayjs(startTime).format(formatType);
-                    end = dayjs(endTime).format(formatType);
-                }
-                // 1. 选中项在同一个看板上：年、月相同
-                if (start === end) {
-                    firstPanel.value = {startTime, endTime}
-                } else {
-                    // 2. 选中项在两个不同的看板上，年月不同
-                    firstPanel.value = {startTime, endTime: ''};
-                    secondPanel.value = {startTime: endTime, endTime: ''};
-                }
+                // 2. 日、月
+                let formatType = 'YYYY.MM';
+                props.type === typeList.MONTHRANGE && (formatType = 'YYYY');
+                start = dayjs(startTime).format(formatType);
+                end = dayjs(endTime).format(formatType);
+            }
+            // 1. 选中项在同一个看板上：年、月相同
+            if (start === end) {
+                firstPanel.value = {startTime, endTime}
+            } else {
+                // 2. 选中项在两个不同的看板上，年月不同
+                firstPanel.value = {startTime, endTime: ''};
+                secondPanel.value = {startTime: endTime, endTime: ''};
             }
         }
+        // }
 
 
         // 帮助方法 - 开始时间、结束时间选中数量
@@ -147,29 +150,81 @@ const DaterangePanel = defineComponent({
             return resultList.filter(o => o && o.length).length === count;
         }
 
+        // 事件 - 第一个看板年、月（年）变更
+        const handleFirstPanelShowChange = (newValue) => {
+            firstPanelShow.value = newValue;
+        }
 
+        // 事件 - 第二个看板年、月（年）变更
+        const handleSecondPanelShowChange = (newValue) => {
+            secondPanelShow.value = newValue;
+        }
 
         // 事件 - 第一个面板选中
-        const handleFirstPanelChange = (value: object, selectValue: string) => {
+        const handleFirstPanelChange = (value: object, selectValue: string, type: string) => {
+            // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
+            // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
+            const {startTime, endTime} = secondPanelShow.value;
+            const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
+            if (type && type === 'next' && isBetween) {
+                handleSecondPanelChange(value, selectValue, type)
+                return;
+            }
+            // 1. 开始、结束时间都已选中，需要重置开始时间
             if (helpGetSelectCount(2)) {
-                // 清空第二个面板选中项
+                // 1.1 清空第二个面板选中项
                 secondPanel.value = {startTime: '', endTime: ''};
+                // 1.2 给第一个面板赋开始时间
                 firstPanel.value = {startTime: selectValue, endTime: ''};
-                // 重置hover值
+                // 1.3 重置hover值
                 hoverLastValue.value = '';
             } else {
-                firstPanel.value = value as IRangeSelectTime;
+                // 2. 只有一个被选中或者都未选中
+                const {startTime} = firstPanel.value;
+                //    2.1 通过第二个面板触发第一个面板的选中：
+                //        2.1.1 当前选中的开始时间在第一个面板上：当前选中值赋给第一个看板的endTime
+                //        2.1.2 当前选中的开始时间在第二个面板上：当前选中值赋给第一个看板的startTime
+                if (type && type === 'prevent') {
+                    startTime ? firstPanel.value.endTime = selectValue : firstPanel.value.startTime = selectValue;
+                } else {
+                    // 2.2 常规触发第一个面板的选中，直接给第一个看板的开始、结束时间赋值
+                    firstPanel.value = value as IRangeSelectTime;
+                }
             }
         }
         // 事件 - 第二个面板选中
-        const handleSecondPanelChange = (value: object, selectValue: string) => {
+        const handleSecondPanelChange = (value: object, selectValue: string, type: string) => {
+            // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
+            // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
+            const {startTime, endTime} = firstPanelShow.value;
+            const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
+            if (type && type === 'prevent' && isBetween) {
+                handleFirstPanelChange(value, selectValue, type)
+                return;
+            }
+
+            // 1. 开始、结束时间都已选中，需要重置选中时间
             if (helpGetSelectCount(2)) {
+                // 1.1 清空第一个面板选中项
                 firstPanel.value = {startTime: '', endTime: ''};
+                // 1.2 给第二个面板赋开始时间
                 secondPanel.value = {startTime: selectValue, endTime: ''};
                 // 重置hover值
                 hoverLastValue.value = '';
             } else {
-                secondPanel.value = value as IRangeSelectTime;
+                // 2. 开始时间已选中，设置结束时间/开始、结束时间都未选中
+                const {startTime} = secondPanel.value;
+                // 2.1 通过第一个面板触发的第二个面板的选中：
+                //     2.1.1 当前选中的开始时间属于第二个面板，需要将原有的startTime赋值给endTime，startTime重新赋值为当前选中时间
+                //     2.1.2 当前选中的开始时间属于第一个面板，需要给第二看板的开始时间赋值
+                if (type && type === 'next') {
+                    startTime ?
+                        secondPanel.value = {startTime: selectValue, endTime: startTime} :
+                        secondPanel.value = {startTime: selectValue, endTime: ''};
+                } else {
+                    // 2.2 正常触发第二个面板的选中，直接赋当前的开始、结束时间
+                    secondPanel.value = value as IRangeSelectTime;
+                }
             }
         }
 
@@ -188,22 +243,18 @@ const DaterangePanel = defineComponent({
                 if (props.type === typeList.DATETIMERANGE) {
                     let start = startTime;
                     let end = endTime;
+                    let {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
                     // 是否选择了时间点
                     if (timeValue.value && timeValue.value.split('-').length > 1) {
                         let st = timeValue.value.split('-')[0];
                         let et = timeValue.value.split('-')[1];
-                        start = `${startTime} ${st}`;
-                        end = `${endTime} ${et}`;
+                        // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
+                        start = `${startTime} ${st}${completion}`;
+                        end = `${endTime} ${et}${completion}`;
                     }
-                    const {timeFormat} = props;
-                    let format = 'YYYY.MM.DD HH:mm:ss';
-                    if (timeFormat === 'hm') {
-                        format = 'YYYY.MM.DD HH:mm'
-                    } else if (props.timeFormat === 'h') {
-                        format = 'YYYY.MM.DD HH';
-                    }
-                    startResult = dayjs(start).format(format);
-                    endResult = dayjs(end).format(format);
+                    formatResult = `YYYY.MM.DD ${formatResult}`;
+                    startResult = dayjs(start).format(formatResult);
+                    endResult = dayjs(end).format(formatResult);
                 }
                 // 开始时间>结束时间，调换选中结果
                 if (startResult > endResult) {
@@ -232,11 +283,11 @@ const DaterangePanel = defineComponent({
                     ]}
                 >
                     {isShowTimePicker.value ? (<div class='m-date-range-panel__content'>
-                            (<TimePickerPanel
-                            range
-                            format={props.timeFormat}
-                            v-model={timeValue.value}
-                        />)
+                            <TimePickerPanel
+                                range
+                                v-model={timeValue.value}
+                                {...attrs.timePicker}
+                            />
                         </div>) :
                         (<div class='m-date-range-panel__content'>
                             {
@@ -247,8 +298,12 @@ const DaterangePanel = defineComponent({
                                     selectTime: firstPanel.value,
                                     selectResult: selectResult.value,
                                     hoverLastValue: hoverLastValue.value,
+                                    scopeStart: attrs.scopeStart,
+                                    scopeEnd: attrs.scopeEnd,
+                                    otherPanelShow: secondPanelShow.value,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
+                                    onHandlePanelShowChange: handleFirstPanelShowChange
                                 })
                             }
                             {
@@ -259,8 +314,12 @@ const DaterangePanel = defineComponent({
                                     selectTime: secondPanel.value,
                                     selectResult: selectResult.value,
                                     hoverLastValue: hoverLastValue.value,
+                                    scopeStart: attrs.scopeStart,
+                                    scopeEnd: attrs.scopeEnd,
+                                    otherPanelShow: firstPanelShow.value,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
+                                    onHandlePanelShowChange: handleSecondPanelShowChange
                                 })
                             }
                         </div>)
@@ -272,7 +331,10 @@ const DaterangePanel = defineComponent({
                             onClick={handleTimePickerSwitch}
                         >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
                         <div class='m-date-range-panel__operate_btn'>
-                            <MButton onClick={handleCancle} size="small">取消</MButton>
+                            <MButton
+                                onClick={handleCancle}
+                                size="small"
+                            >取消</MButton>
                             <MButton
                                 type="primary"
                                 size="small"

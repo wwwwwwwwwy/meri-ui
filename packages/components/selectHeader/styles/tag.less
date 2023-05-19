@@ -14,12 +14,18 @@
 	font-size: var(--font-m);
 	color: var(--title-color);
 	min-height: 22px;
+	// min-width: 55px;
 	background-color: var(--gray-200);
 	border-radius: var(--small-radius);
+	&[closable='true'] {
+		padding: 2px 2px 2px 8px;
+	}
 	&-content {
 		line-height: var(--line-xl);
 		word-wrap: break-word;
 		word-break: break-all;
+		width: 100%;
+		// text-align: center;
 		&[is-set-width='true'] {
 			overflow: hidden;
 			text-overflow: ellipsis;

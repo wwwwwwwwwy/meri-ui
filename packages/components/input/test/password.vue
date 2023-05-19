@@ -1,5 +1,5 @@
 <template>
-  <m-input type="password" show-password :prefix-icon="'IconMeriActionLock'"  :height="40"  v-model="value" >
+  <m-input type="password" clearable show-password :prefix-icon="'IconMeriActionLock'"  :height="40"  v-model="value" >
   </m-input>
 </template>
 

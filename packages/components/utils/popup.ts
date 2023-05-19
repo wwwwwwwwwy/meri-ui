@@ -9,7 +9,7 @@ import { Flow } from './types'
  * @param padding 当前弹窗的边距
  */
 export const popupParentVarsStyle = (target: Ref<HTMLElement>, topOffset: number = 0) => {
-	console.log('tareget===>', target)
+
 	return popupParentVarsStyleByElementBounding(useElementBounding(target.value), undefined, undefined, topOffset)
 }
 
@@ -127,7 +127,7 @@ export const popupParentVarsStyleByElementBounding = (
 	let vertical = centerY > screenHeight ? 'top' : 'bottom'
 	let level = centerX > screenWidth ? 'Left' : 'Right'
 	let flow = `${vertical}${level}`
-	console.log('flow', flow)
+
 	// 当前矩形的宽高
 	const cssObj: Ref<CSSProperties> = computed(() => {
 		const cssStyleVars: CSSProperties = {
@@ -164,6 +164,6 @@ export const popupParentVarsStyleByElementBounding = (
 		return cssStyleVars
 	})
 
-	console.log(cssObj)
+
 	return cssObj
 }

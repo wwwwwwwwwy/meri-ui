@@ -235,7 +235,7 @@ export default defineComponent({
     watch(selected,()=>{
       console.log(selected.value)
     })
-		selected.value = ['OT','OTXX','XXUA']
+		selected.value = ['XXUA']
 		const treeSelect = ref<InstanceType<typeof TreeSelect>>()
 		const checkAll = (status?:boolean) =>{
 			treeSelect.value!.checkAll(status)

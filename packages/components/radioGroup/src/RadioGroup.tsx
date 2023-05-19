@@ -1,67 +1,68 @@
-import { defineComponent, h, PropType, provide, ref } from 'vue'
-import { Disabled } from '../../utils/types'
-const CheckboxProps = {
-  // 禁用
-  disabled: {
-      type: Boolean as PropType<Disabled>,
-      default: false
-  },
-  modelValue: {
-      type: String,
-      default: ''
-  },
-  size: {
-      type: Number as PropType<number>,
-      default: 16
-  }
+import {
+	defineComponent,
+	PropType,
+	h,
+	Fragment,
+	toRefs,
+	onMounted,
+	defineExpose,
+	getCurrentInstance,
+	provide,
+	reactive
+} from 'vue'
+import { State } from '../../checkbox/src/CheckboxProps'
+
+const radioGroupProps = {
+	// 当前的值
+	modelValue: {
+		type: String as PropType<string | number | boolean>,
+		required: true
+	},
+	cancel: {
+		type: Boolean as PropType<boolean>,
+		required: false
+		// default: false
+	}
 } as const
 
 const RadioGroup = defineComponent({
-  name: 'RadioGroup',
-  props: CheckboxProps,
-  emits: ['click', 'input', 'change', 'update:modelValue'],
-  setup(props, { slots, attrs, emit }) {
-    const RadioGroupValue = ref(props.modelValue)
+	name: 'RadioGroup',
+	props: radioGroupProps,
+	emits: ['update:modelValue', 'change'],
+	setup(props, { emit, slots }) {
+		// 获取当前的值
+		const { modelValue } = toRefs(props)
 
-    provide ('RadioGroupValue', RadioGroupValue)
-    const onClick = (event: any) => {
-      
-      if (props.disabled) {
-        event.preventDefault()
-        return
-      }
-      emit('click', event)
-      emit('input', event)
-      emit('change', event)
-      
-      if (event.target.innerText) {
-        emit('update:modelValue', event.target.innerText)
-        RadioGroupValue.value = event.target.innerText
-      } else {
-        emit('update:modelValue', event.target.dataset.txt)
-        RadioGroupValue.value = event.target.dataset.txt
-      }
+		const update = (val: string, state: State) => {
+			debugger
+			// 如果单选框组允许取消选中
+			if (props.cancel) {
+				// 如果是选中则添加，取消则删除
+				let newValue = state === State.checked ? val : null
+				emit('change', newValue)
+				emit('update:modelValue', newValue)
+			} else {
+				// 只有选中的时候才会触发
+				if (state === State.checked) {
+					emit('change', val)
+					emit('update:modelValue', val)
+				}
+			}
+		}
 
-    }
-    return () => {
+		// 广播
+		provide(
+			'RadioGroupKey',
+			reactive({
+				update,
+				checked: modelValue
+			})
+		)
 
-      const CheckboxProps = {
-        ...attrs,
-        onClick,
-        // style: style,
-        // class: classNames,
-      }
-
-      // const checkboxClass = ['radio', checkedClass, 'border-gray', 'bg-gray']
-      return (
-        <div {...CheckboxProps}>
-          {/* <span class={checkboxClass}>
-              <span class="icon bg-blue"></span>
-          </span> */}
-          {slots.default?.()}
-        </div>
-      )
-    }
-  }
+		return () => {
+			// 渲染子模块
+			return <>{slots.default && slots.default()}</>
+		}
+	}
 })
 export default RadioGroup

@@ -1,6 +1,6 @@
 <template>
   <m-button type="primary" @click="openDrawer">底部跟随</m-button>
-  <m-drawer :show='drawerStatus' @close="closeDrawer" shadowClick={true} shadow={true} footNotFixed={true}>
+  <m-drawer :show='drawerStatus' @close="closeDrawer" shadowClick={true} :footFixed='false' shadow={true} >
     <template #title>
         标题111
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
@@ -19,13 +19,13 @@
 
 
   <m-button type="primary" @click="openDrawer2">底部固定+mask高度</m-button>
-  <m-drawer :show='drawerStatus2' @close="closeDrawer2" shadowClick={true} shadow={true} height='calc(100vh - 60px)'>
+  <m-drawer :show='drawerStatus2' @close="closeDrawer2" shadowClick={true} shadow={true}  height='calc(100vh - 60px)'>
     <template #title>
         标题222
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
     </template>
     <template #content>
-        <div style="font-size: 20px;width: 500px;height:100vh; padding: 16px">
+        <div style="font-size: 20px;width: 500px;height:100vh;">
           标题222
         </div>
     </template>
@@ -45,13 +45,25 @@
         <!-- <m-button type="default" size="small">默认按钮</m-button> -->
     </template>
     <template #content>
-        <div style="font-size: 20px;width: 500px;height:100vh; padding: 16px">
+        <div style="font-size: 20px;width: 500px;height:100vh;">
           标题222
         </div>
     </template>
     <template #handle>
         <m-button type="primary" size="medium" >主要按钮</m-button>
         <m-button type="default" size="medium">主要按钮</m-button>
+    </template>
+  </m-drawer>
+  <m-button type="primary" @click="openDrawer4">无底部</m-button>
+  <m-drawer :show='drawerStatus4' @close="closeDrawer4" shadowClick={true}>
+    <template #title>
+        标题222
+        <!-- <m-button type="default" size="small">默认按钮</m-button> -->
+    </template>
+    <template #content>
+        <div style="font-size: 20px;width: 500px;height:100vh;">
+          标题444
+        </div>
     </template>
   </m-drawer>
 </template>
@@ -66,6 +78,7 @@ export default defineComponent({
     const drawerStatus = ref<boolean>(false)
     const drawerStatus2 = ref<boolean>(false)
     const drawerStatus3 = ref<boolean>(false)
+    const drawerStatus4 = ref<boolean>(false)
     const openDrawer =()=>{
       drawerStatus.value = true
     };
@@ -80,14 +93,19 @@ export default defineComponent({
       drawerStatus2.value = false
     }
 
-
+    const openDrawer4 =()=>{
+      drawerStatus4.value = true
+    };
+    const closeDrawer4 = () =>{
+      drawerStatus4.value = false
+    }
     const openDrawer3 =()=>{
       drawerStatus3.value = true
     };
     const closeDrawer3 = () =>{
       drawerStatus3.value = false
     }
-    return {openDrawer, drawerStatus, closeDrawer, openDrawer2, closeDrawer2, drawerStatus2, drawerStatus3, closeDrawer3, openDrawer3}
+    return {openDrawer, drawerStatus, closeDrawer, openDrawer2, closeDrawer2, drawerStatus2, drawerStatus3, drawerStatus4, closeDrawer3, openDrawer3, openDrawer4, closeDrawer4}
   },
 });
 </script>

@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
+ * @LastEditors: Devin
+ * @LastEditTime: 2023-02-20 10:49:38
  * @Description: 横幅组件
  */
 import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, PropType, CSSProperties, computed, } from 'vue';
@@ -55,10 +55,6 @@ const Preview = defineComponent({
         //  获取图片地址
         const getSrc = (i: number) => {
 
-            console.log(index.value);
-
-            // i = i || index.value;
-
             const item = files.value[i];
             // 如果找不到则为空
             if (!item) return "";
@@ -101,9 +97,7 @@ const Preview = defineComponent({
 
         // 图片的宽高样式用于被放大缩小
         const scaleStyle = computed<CSSProperties>(() => {
-            debugger;
             if (img.value) {
-                debugger;
                 const { width: imgW, height: imgH } = img.value;
                 const width = imgW * scale.value;
                 const height = imgH * scale.value;
@@ -153,8 +147,6 @@ const Preview = defineComponent({
         const onLoad = () => {
             if (img.value) {
 
-                console.dir(img.value);
-                debugger;
                 // 获取图片的宽高
                 const { width: imgW, height: imgH } = img.value;
                 // 获取屏幕宽高

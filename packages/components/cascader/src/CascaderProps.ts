@@ -1,5 +1,5 @@
 import type {PropType} from 'vue'
-import number from "../../Steps/test/number.vue";
+import {Flow} from "../../utils/types";
 
 type CascaderNodeValue = string | number;
 type CascaderNodePathValue = CascaderNodeValue[]
@@ -93,6 +93,31 @@ const CascaderProps = {
     hasConfirm: {
         type: Boolean,
         default: false
+    },
+    // 下拉框弹出方向
+    placement: {
+        type: String as PropType<Flow | undefined>,
+        default: undefined
+    },
+    // 弹出框class
+    popoverClass: {
+        type: String as PropType<string>,
+        default: ''
+    },
+    // 选中结果连接符
+    rangeSeparator: {
+        type: String as PropType<string>,
+        default: ' / '
+    },
+    // 仅末级可选，若配置为false,单选仅trigger===hover生效
+    lastStage: {
+        type: Boolean,
+        default: true
+    },
+    // 是否联动，仅多选且lastStage为false时生效
+    linkage: {
+        type: Boolean,
+        default: true
     }
 }
 

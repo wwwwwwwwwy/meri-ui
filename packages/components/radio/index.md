@@ -31,15 +31,15 @@ sidebarDepth: 2
 <demo src="./test/size.vue" langue="vue"  title="尺寸" desc="通过 size 控制组件的大小。">
 </demo>
 
-
 ## API
 
 ### Attributes
 
-| 名称       | 类型   | 可选值            | 默认值  | 说明           |
-| :--------- | :----- | :---------------- | :------ | :------------- |
-| modelValue | String | checked / uncheck | uncheck | 选中状态       |
-| size       | number | 1-999             | 16      | 当前组件的大小 |
+| 名称       | 类型             | 可选值            | 默认值   | 说明           |
+| :--------- | :--------------- | :---------------- | :------- | :------------- |
+| modelValue | String           | checked / uncheck | uncheck  | 选中状态       |
+| size       | number           | 1-999             | 16       | 当前组件的大小 |
+| label      | string \| number | 任意基础类型      | undefind | 当前组件的大小 |
 
 ### Events
 

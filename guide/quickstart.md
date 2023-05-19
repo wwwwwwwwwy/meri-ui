@@ -29,6 +29,7 @@ $ pnpm install meri-plus -S
 import { createApp } from 'vue';
 import Meri from 'meri-plus';
 import App from './App';
+import  'meri-plus/theme/index.css';
 
 const app = createApp(App);
 

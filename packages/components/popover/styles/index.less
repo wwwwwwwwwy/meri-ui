@@ -4,10 +4,10 @@
   --m-popover-bg-color: var(--gray-0);
   --m-popover-dark-bg-color: 27, 33, 41;
   --m-popover-padding: var(--padding-3) var(--padding-5);
-  --m-popover-border-radius: 8px;
+  --m-popover-border-radius: 4px;
   --m-popover-font-size: var(--font-m);
   --m-popover-border: 1px solid var(--gray-300);
-
+  --m-popover-arrow-border: 1px solid var(--gray-300);
 }
 
 .m-popover.m-flexible-overlay {
@@ -56,19 +56,53 @@
 
 .m-popover.m-popover-darkTransparent {
   background-color: rgba(var(--m-popover-dark-bg-color), 0.8);
-  border: 1px solid rgba(var(--m-popover-dark-bg-color), 0.8);
+  border: none;
   color: var(--m-popover-dark-color);
 
   .m-flexible-overlay__arrow {
-    display: none;
+    border: 6px solid;
+    background-color: transparent;
+  }
+  .m-flexible-overlay__arrow[data-placement^=top] {
+    border-top-color: rgba(var(--m-popover-dark-bg-color), 0.8);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    transform: rotate(0);
+    bottom: -11.5px !important;
   }
 
-  #arrow()
+  .m-flexible-overlay__arrow[data-placement^=bottom] {
+    border-bottom-color: rgba(var(--m-popover-dark-bg-color), 0.8);
+    border-top-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    transform: rotate(0);
+    top: -11.5px !important;
+  }
+
+  .m-flexible-overlay__arrow[data-placement^=right] {
+    border-right-color: rgba(var(--m-popover-dark-bg-color), 0.8);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-top-color: transparent;
+    transform: rotate(0);
+    left: -12.5px !important;
+  }
+
+  .m-flexible-overlay__arrow[data-placement^=left] {
+    border-left-color: rgba(var(--m-popover-dark-bg-color), 0.8);
+    border-bottom-color: transparent;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    transform: rotate(0);
+    right: -11.5px !important;
+  }
 }
 
 .m-popover {
   .m-flexible-overlay__arrow {
-    border: 1px solid var(--gray-300);
+    border: var(--m-popover-arrow-border);
   }
 
   #arrow()

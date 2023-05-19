@@ -32,8 +32,10 @@
 
       > input {
         flex: 1;
-        height: 100%;
         border: none;
+        height: 30px;
+        line-height: 30px;
+        font-size: 14px;
 
         &:focus-visible {
           outline: none;
@@ -99,11 +101,19 @@
       cursor: not-allowed;
 
       div, input, span {
-        cursor: not-allowed;
+        cursor: not-allowed !important;
       }
 
       &:hover {
         border-color: var(--gray-400);
+      }
+    }
+
+    &.readonly {
+      cursor: pointer;
+
+      .m-cascader__result_input > input {
+        cursor: pointer;
       }
     }
 
@@ -131,10 +141,21 @@
       border-radius: 0 4px 4px 0;
       float: left;
       overflow: auto;
+      min-width: 120px;
 
       &:not(:first-child) {
         border-left: 1px solid #E4E6E7;
       }
+
+      &.fromright {
+        border-radius: 4px 0 0 4px;
+        border-left:none;
+
+        &:not(:last-child) {
+          border-right: 1px solid #E4E6E7;
+        }
+      }
+
 
       &_item {
         cursor: pointer;
@@ -145,7 +166,7 @@
         width: 100%;
 
         &:hover {
-          background: #EFF0F1;
+          background: var(--gray-200);
         }
 
         &.active {
@@ -179,9 +200,9 @@
     color: var(--gray-900);
     padding: 8px 0;
 
-    .search-list{
+    .search-list {
       max-height: 100%;
-      overflow:auto;
+      overflow: auto;
     }
 
     .search-item {

@@ -3,7 +3,7 @@ import { Component, ComponentPublicInstance, CSSProperties, ExtractPropTypes, Pr
 export type FieldType = 'confirm' | 'alert'
 
 export type MessageType = 'primary' | 'default' | 'danger'
-export type Action = 'confirm' | 'close' | 'cancel'
+export type Action = 'confirm' | 'close' | 'cancel' | 'modal'
 export type Callback = ((action: Action, instance: ComponentPublicInstance) => any) | ((action: Action) => any)
 export interface MessageBoxProps {
 	customClass?: string
@@ -41,6 +41,12 @@ export interface MessageBoxProps {
 	callback?: Callback
 
 	lockScroll?: boolean
+
+	beforeClose?: Function
+
+	hasLoading?: boolean
+
+	zIndex?: number
 }
 
 export type ElMessageBoxShortcutMethod = ((options?: MessageBoxProps) => Promise<Action>) &
@@ -59,6 +65,10 @@ export const messageBoxProps = {
 	},
 	title: {
 		type: String
+	},
+	titleHidden: {
+		type: Boolean,
+		default: false
 	},
 	message: {
 		type: String,
@@ -106,5 +116,8 @@ export const messageBoxProps = {
 	cancelButtonClass: String,
 	confirmButtonClass: String,
 	icon: [String, Object],
-	lockScroll: Boolean
+	lockScroll: Boolean,
+	beforeClose: Function,
+	hasLoading: Boolean,
+	zIndex: Number
 }

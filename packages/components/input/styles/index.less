@@ -5,27 +5,29 @@
     flex-flow: row nowrap;
     align-items: stretch;
     justify-content: flex-start;
-    //border: 1px solid var(--gray-400);
     width: 200px;
-    //line-height: 30px;
     min-width: 96px;
     min-height: 30px;
     box-sizing: content-box;
     position: relative;
-    // overflow: hidden;
-
-
-
-
-    .prefix-border{
+    .inner-input.prefix-border{
         border-top-left-radius: 0px;
         border-bottom-left-radius: 0px;
     }
-    .suffix-border{
+    .inner-input.suffix-border{
         border-top-right-radius: 0px;
         border-bottom-right-radius: 0px;
     }
-
+    .inner-input{  
+        input{
+            text-overflow: ellipsis; 
+            font-size: 14px;
+        }
+        input:-webkit-autofill {
+            box-shadow:0 0 0 1000px white inset;
+        }
+    } 
+    
     // 前后文字的颜色
     .prefix-text,
     .suffix-text {
@@ -124,21 +126,15 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
 
 
 .m-input-textarea {
-    //min-width: 512px;
-    //max-width: 600px;
     border-radius: 4px;
-    //border: 1px solid var(--gray-400);
     position: relative;
     display: inline-block;
     font-size:12px;
 
     textarea {
         border-radius: 4px;
-        //min-width: 512px;
-        //max-width: 598px;
         position: relative;
         display: block;
-        //resize: vertical;
         padding: 5px 12px 27px 12px;
         line-height: 1.5;
         width: 100%;
@@ -151,12 +147,13 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         -webkit-box-sizing: border-box;
         -moz-box-sizing: border-box;
         .g-disabled-bg();
-
         :hover {
             border: none;
         }
-
         .g-disabled-text();
+    }
+    textarea::-webkit-scrollbar {
+        width: 10px !important;    
     }
     .total {
         position: absolute;
@@ -211,7 +208,6 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         justify-content: space-around;
         border-radius: 4px;
         border: 1px solid var(--gray-400);
-
         &:hover,
         &.active,
         &.focus {
@@ -227,7 +223,6 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
             height: 0;
             border-radius: 4px;
             box-sizing: content-box;
-
             .g-disabled-bg();
 
             :hover {
@@ -247,11 +242,13 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
 
         // 普通文本框
         input {
-            line-height: calc(100% - 2px);
+            // line-height: calc(100% - 2px);
             min-height: 30px;
             flex: 1;
             padding: 0 12px;
-            height: 100%;
+            // height: 100%;
+            // line-height: 100%;
+            // text-overflow:ellipsis;
         }
 
         // 前图标定位
@@ -286,5 +283,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         .suffix-icon-right {
             margin-left: -8px;
         }
+        
     }
+
 }

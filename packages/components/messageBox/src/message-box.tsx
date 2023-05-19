@@ -1,4 +1,4 @@
-import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch,h } from 'vue'
+import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch, h } from 'vue'
 import { FixedOverlay } from '../../overlay'
 import { useZIndex } from '../../utils/z-index'
 import { Action, messageBoxProps } from './message-box-type'
@@ -17,6 +17,7 @@ export default defineComponent({
 			type: 'confirm'
 		})
 		const { visible } = toRefs(state)
+		const loading = ref(false)
 		const { nextZIndex } = useZIndex()
 		const zIndex = ref<number>(nextZIndex())
 		// 设置显示隐藏
@@ -30,12 +31,27 @@ export default defineComponent({
 		// 点击确定按钮
 		const confirmButtonClick = () => {
 			state.type = 'confirm'
-			setVisible(false)
+			if (props.beforeClose) {
+				if (props.hasLoading) {
+					loading.value = true
+				}
+				props.beforeClose?.(state.type, { state, setVisible }, () => {
+					setVisible(false)
+				})
+			} else {
+				setVisible(false)
+			}
 		}
 		// 点击取消按钮
 		const cancelButtonClick = (type: Action) => {
 			state.type = type
-			setVisible(false)
+			if (props.beforeClose) {
+				props.beforeClose?.(state.type, { state, setVisible }, () => {
+					setVisible(false)
+				})
+			} else {
+				setVisible(false)
+			}
 		}
 		const isVNodeComputed = computed(() => {
 			return isVNode(props.message)
@@ -43,7 +59,7 @@ export default defineComponent({
 		const closeTsx = () => {
 			return props.showClose && props.field == 'confirm' ? (
 				<div class="m-messagebox__close" onClick={() => cancelButtonClick('close')}>
-					<IconMeriComponentClose></IconMeriComponentClose>
+					<IconMeriComponentClose size={18}></IconMeriComponentClose>
 				</div>
 			) : null
 		}
@@ -70,7 +86,13 @@ export default defineComponent({
 					) : null}
 					{props.showConfirmButton && (
 						<MButton
-							{...({ size: 'small', type: props.type, class: props.confirmButtonClass } as any)}
+							{...({
+								size: 'small',
+								type: props.type,
+								class: props.confirmButtonClass,
+								disabled: loading.value,
+								loading: loading.value
+							} as any)}
 							onClick={confirmButtonClick}
 						>
 							{props.confirmButtonText}
@@ -99,23 +121,37 @@ export default defineComponent({
 		}
 		watch(visible, () => {
 			if (visible.value) {
-				zIndex.value = nextZIndex()
+				zIndex.value = props.zIndex || nextZIndex()
 			}
 		})
+		const FixedOverlayProps = {
+			closeOnClickOverlay: false,
+			lockScroll: props.lockScroll,
+			onClick: () => clickFixedOverlay()
+		}
+		const clickFixedOverlay = () => {
+			if (props.closeOnClickModal && props.field === 'confirm') {
+				cancelButtonClick('modal')
+			}
+		}
 		return () => (
 			<Teleport to="body">
-				<FixedOverlay
-					closeOnClickOverlay={props.closeOnClickModal && props.field === 'confirm'}
-					v-model={visible.value}
-					style={{ 'z-index': zIndex.value }}
-					lockScroll={props.lockScroll}
-				>
-					<div class="m-messagebox" onClick={onClick}>
-						{closeTsx()}
+				<FixedOverlay v-model={visible.value} style={{ 'z-index': zIndex.value }} {...FixedOverlayProps}>
+					<div
+						onClick={onClick}
+						class={'m-messagebox ' + (props.customClass || '')}
+						style={props.customStyle}
+					>
+						{props.title && closeTsx()}
 						<div class="m-messagebox__content">
 							{iconTsx()}
 							<div class="m-messagebox__main">
-								{props.title && <div class="m-messagebox__main-title">{props.title}</div>}
+								{props.title &&
+									(props.titleHidden ? (
+										<div class="m-messagebox__main-title m-ellipsis" v-ellipsis>{props.title}</div>
+									) : (
+										<div class="m-messagebox__main-title">{props.title}</div>
+									))}
 								{isVNodeTextTsx()}
 							</div>
 						</div>

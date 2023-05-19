@@ -6,8 +6,8 @@ import dayjs from "dayjs";
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult,helpGetTdCurrentClassName} from './dateTool';
-import { DaterangePanelProps } from './DaterangePanelProps'
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult, helpGetTdCurrentClassName} from './dateTool';
+import {DaterangePanelProps} from './DaterangePanelProps'
 
 const MonthTypePanel = defineComponent({
     name: "MonthTypePanel",
@@ -85,9 +85,12 @@ const MonthTypePanel = defineComponent({
         let rows = computed(() => {
             let list = [];
             for (let i = 1; i <= 12; i++) {
+                let actualValue = `${selectedYear.value}.${i}`;
                 list.push({
                     id: i.toString(),
-                    name: `${i}月`
+                    name: `${i}月`,
+                    disabled: (!!attrs.scopeStart && dayjs(actualValue).isBefore(dayjs(attrs.scopeStart as string))) ||
+                        (!!attrs.scopeEnd && dayjs(actualValue).isAfter(dayjs(attrs.scopeEnd as string)))
                 })
             }
             return _.chunk(list, 3);
@@ -118,7 +121,8 @@ const MonthTypePanel = defineComponent({
             }
         }
         // 事件 - 月点击
-        const handleMonthClick = (value: string) => {
+        const handleMonthClick = (value: string, disabled: boolean) => {
+            if (disabled) return;
             const result = dayjs(`${selectedYear.value}.${value}.01`).format('YYYY.MM');
             if (!props.isRange) {
                 selectedMonth.value = value;
@@ -126,15 +130,18 @@ const MonthTypePanel = defineComponent({
                 emit('change', result);
             } else {
                 // 2. 时间区间
-                const {startTime,endTime} = helpGetRangeSelectResult(startTimeResult.value,endTimeResult.value,result);
+                const {
+                    startTime,
+                    endTime
+                } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, result);
                 emit('change', {startTime, endTime}, result);
             }
         }
 
         // 事件 - 单元格鼠标移入事件
-        const handleDayMouseenter = (value: string) => {
+        const handleNodeMouseenter = (value: string, disabled: boolean) => {
             const {startTime, endTime} = props.selectResult || {};
-            if (!props.isRange || (startTime && endTime)) return;
+            if (!props.isRange || (startTime && endTime) || disabled) return;
 
             if (value) {
                 let hoverLastValue = dayjs(`${selectedYear.value}.${value}`).format('YYYY.MM');
@@ -214,13 +221,14 @@ const MonthTypePanel = defineComponent({
                                                         <span
                                                             class={['year-node__text',
                                                                 helpIsCurrentMonth(tdItem.id) && 'today',
-                                                                helpIsSelectMonth(tdItem.id) && 'current'
+                                                                helpIsSelectMonth(tdItem.id) && 'current',
+                                                                tdItem.disabled && 'disabled'
                                                             ]}
                                                             onClick={() => {
-                                                                handleMonthClick(tdItem.id)
+                                                                handleMonthClick(tdItem.id, tdItem.disabled)
                                                             }}
                                                             onMouseenter={() => {
-                                                                handleDayMouseenter(tdItem.id)
+                                                                handleNodeMouseenter(tdItem.id, tdItem.disabled)
                                                             }}
                                                         >{tdItem.name}</span>
                                                         {helpIsCurrentMonth(tdItem.id) &&

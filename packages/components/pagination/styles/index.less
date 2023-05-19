@@ -27,7 +27,7 @@
 
 
 .m-pagination-size {
-  width: var(--pagination-size);
+  // width: var(--pagination-size);
   height: var(--pagination-size);
   min-width: var(--pagination-size);
   min-height: var(--pagination-size);
@@ -81,6 +81,7 @@
       text-align: center;
       margin: 0 2px;
       border-radius: 4px;
+      padding: 0 4px;
       cursor: pointer;
       .no-select;
 
@@ -117,16 +118,13 @@
     .ri-more-fill {
       .m-pagination-size;
       .m-page-layout;
+      min-width:auto;
       list-style: none;
       float: left;
       font-weight: normalF;
       color: var(--pagination-text-color);
       cursor: pointer;
       .no-select;
-
-      &.more {
-        margin-top: 2px;
-      }
       &.IconOpen {
         font-size: 12px;
       }

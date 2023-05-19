@@ -2,21 +2,15 @@
 /*
  * @Description: 日、时间点组件
  */
-import {defineComponent, h, PropType, computed, ref} from 'vue';
+import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import DateTypePanel from "./DateTypePanel";
 import MButton from '../../../button';
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
 import dayjs from "dayjs";
-import { helpGetTimeFormat } from './dateTool';
+import {helpGetTimeFormat} from './dateTool';
 
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
-    props: {
-        timeFormat: {
-            type: String,
-            default: 'hms'
-        }
-    },
     emits: ['change', 'cancle'],
     components: {
         DateTypePanel,
@@ -25,9 +19,35 @@ const DatetimePanel = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         // 当前选中的时间点
-        const timeResult = ref('');
+        let timeResult = ref('');
         // 当前选中的日期
-        const dateResult = ref('');
+        let dateResult = ref('');
+        // 时间控件选择范围
+        let scopeData = computed(() => {
+            let startArr = attrs.scopeStart.split(' ');
+            let endArr = attrs.scopeEnd.split(' ');
+            // 日期开始时间
+            let dateStart = startArr.length ? startArr[0] : '';
+            // 日期结束时间
+            let dateEnd = endArr.length ? endArr[0] : '';
+            // 时间点开始时间
+            let timeStart = startArr.length > 1 ? startArr[1] : '';
+            // 时间点结束时间
+            let timeEnd = endArr.length > 1 ? endArr[1] : '';
+            let scopeTime = '';
+
+            // 日期看板已选择
+            if (dateResult.value) {
+                dateStart === dateResult.value && (scopeTime = `${timeStart}-23:59:59`);
+                dateEnd === dateResult.value && (scopeTime = `00:00:00-${timeEnd}`);
+            }
+
+            return {
+                scopeDateStart: dateStart,
+                scopeDateEnd: dateEnd,
+                scopeTime
+            }
+        })
 
         // 事件 - 时间点变更
         const handleTimeChange = (value: string) => {
@@ -35,10 +55,14 @@ const DatetimePanel = defineComponent({
         }
 
         // 设置默认选中项
-        const modelValue = attrs.modelValue || '';
-        if (modelValue && dayjs(modelValue).isValid()) {
-            dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
-            timeResult.value = dayjs(modelValue).format(helpGetTimeFormat(props.timeFormat));
+        if (attrs.modelValue) {
+            let modelValue = attrs.modelValue || '';
+            const {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
+            modelValue = `${modelValue}${completion}`
+            if (dayjs(modelValue).isValid()) {
+                dateResult.value = dayjs(modelValue).format('YYYY.MM.DD');
+                timeResult.value = dayjs(modelValue).format(formatResult);
+            }
         }
 
         // 事件 - 日期变更
@@ -47,13 +71,18 @@ const DatetimePanel = defineComponent({
         }
         // 事件 - 确定
         const handleConfim = (event: Event) => {
-            if (!timeResult.value) return;
+            if (!(timeResult.value && dateResult.value)) return;
             emit('change', `${dateResult.value} ${timeResult.value}`, event);
         }
         // 事件 - 取消
         const handleCancle = () => {
             emit('cancle');
         }
+        // timePicker组件属性
+        let timePickerProps = Object.assign(attrs.timePicker, {
+            modelValue: timeResult.value,
+            scopeTime: scopeData.value.scopeTime,
+        })
         const renderUI = () => {
             return (
                 <div
@@ -63,14 +92,15 @@ const DatetimePanel = defineComponent({
                 >
                     <div class='m-date-time-panel__content'>
                         <DateTypePanel
+                            scopeStart={scopeData.value.scopeDateStart}
+                            scopeEnd={scopeData.value.scopeDateEnd}
                             v-model={dateResult.value}
                             onChange={handleDateChange}
                         />
                         <div class='time-picker'>
                             <div class='time-picker__banner'>选择时间</div>
                             <TimePickerPanel
-                                v-model={timeResult.value}
-                                format={props.timeFormat}
+                                {...timePickerProps}
                                 onChange={handleTimeChange}
                             />
                         </div>

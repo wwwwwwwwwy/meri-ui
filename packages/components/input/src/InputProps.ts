@@ -16,6 +16,7 @@ const inputProps = {
     },
     height: {
         type: [ Number,String] as PropType<number | string>,
+        default:32
     },
     // 当前输入框的值
     modelValue: {
@@ -42,6 +43,7 @@ const inputProps = {
     },
     clearable: {
         type: Boolean as PropType<boolean>,
+        default: true
     },
     disabled: {
         type: Boolean as PropType<boolean>,

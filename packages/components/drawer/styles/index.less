@@ -1,4 +1,7 @@
 .m-drawer {
+    // z-index: 1000;
+    position: relative;
+
     &-mask {
         position: fixed;
         left: 0;
@@ -26,12 +29,11 @@
         background-color: var(--gray-0);
         box-shadow: var(--small-shadow);
         z-index: 6001;
-        transition: all 0.8s;
 
         &-header {
             height: 56px;
             width: 100%;
-            padding: 16px 32px;
+            padding: 16px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -44,15 +46,20 @@
                 white-space: nowrap;
                 color: var(--gray-900);
                 font-weight: 700;
-                font-size: 16px;
+                font-size: 18px;
             }
 
             &-icon {
                 width: 20px;
+                height: 20px;
                 cursor: pointer;
                 display: flex;
                 justify-content: center;
                 align-items: center;
+
+                &:hover {
+                    background-color: var(--gray-200);
+                }
             }
         }
 
@@ -63,7 +70,7 @@
         &-content {
             width: auto;
             overflow-y: auto;
-            padding: 0 32px;
+            padding: 0 24px;
         }
 
         &-content.draw_fixed {
@@ -75,34 +82,56 @@
             width: 100%;
             height: 72px;
             background: var(--gray-0);
-            padding: 20px 32px;
+            padding: 20px 24px;
             bottom: 0;
             left: 0;
 
             &.shadow {
-                box-shadow: 0px -4px 4px rgb(27 33 41 / 12%);
+                box-shadow: var(--shadow-2)
             }
 
             &.line {
                 border-top: 1px solid var(--gray-200);
+                // box-shadow: var(--shadow-2)
             }
         }
 
 
     }
 
+
     &-enter-active,
     &-leave-active {
-        transition: opacity 1s;
+        transition: all .5s;
+
+        .m-drawer-mask {
+            transition: all .5s;
+        }
+
+        .m-drawer-container {
+            transition: all .5s;
+        }
     }
 
     &-enter-from,
     &-leave-to {
-        opacity: 0;
+        .m-drawer-mask {
+            opacity: 0;
+        }
+
+        .m-drawer-container {
+            right: -960px;
+        }
     }
 
     &-enter-to,
     &-leave-from {
-        opacity: 1;
+        .m-drawer-mask {
+            opacity: .5;
+        }
+
+        .m-drawer-container {
+            right: 0;
+        }
     }
 }

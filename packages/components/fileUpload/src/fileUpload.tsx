@@ -1,27 +1,20 @@
-/*
- * @Author: yaoyujian
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: yaoyujian
- * @LastEditTime: 2021-10-19 14:40:20
- * @Description: 横幅组件
- */
-import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, } from 'vue';
+import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, CSSProperties, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
 import { IconMeriComponentFileTypeZip, IconMeriComponentFileTypeMov, IconMeriComponentFileTypeMp3, IconMeriComponentFileTypePpt, IconMeriComponentFileTypeExcel, IconMeriComponentFileTypePdf, IconMeriComponentFileTypeWord, IconMeriComponentFileTypePngjpggif, IconMeriComponentFileTypeUnknown, IconMeriComponentFileTypeCad, IconMeriActionDownload, IconMeriActionClose, IconMeriActionRefresh } from 'meri-icon'
 import fileUploadProps, { FileType, FileMessage } from "./fileUploadProps"
 import DropIcon from './icon/dropIcon';
 import Preview from "../../imageUpload/src/preview";
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const FileUpload = defineComponent({
     name: "FileUpload",
     props: fileUploadProps,
-    emits: ['delete', 'upload'],
+    emits: ['delete', 'upload', 'update:files'],
     components: {
         Button,
     },
     setup(props, { slots, emit, expose }) {
-
+        const FormItemContext = inject(FormItemContextKey)
         let {
             limit,
             multiple,
@@ -37,7 +30,8 @@ const FileUpload = defineComponent({
             files: propsFiles,
             fileListStyle,
             fileItemStyle,
-            uplaodStlye
+            uplaodStlye,
+            errorText
         } = toRefs(props);
 
         // 文件上传的DOM
@@ -94,6 +88,7 @@ const FileUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
+                    Object.assign(item, res.data);
                     // 下载完成
                     item.state = "resolve";
 
@@ -147,7 +142,7 @@ const FileUpload = defineComponent({
         }
 
         // 文件改变的回调
-        const fileChange = (...argu: any) => {
+        const fileChange = async (...argu: any) => {
             if (refFile.value && refFile.value.files) {
                 const fileList = Array.from(refFile.value.files).map(file => {
                     const item: FileType = {
@@ -177,7 +172,7 @@ const FileUpload = defineComponent({
                     fileList.forEach(item => {
                         if (item.size && item.size > fileSize.value) {
                             item.state = "reject";
-                            item.message = FileMessage.oversize;
+                            item.message = errorText?.value || FileMessage.oversize;
                         }
                     });
                 }
@@ -194,12 +189,17 @@ const FileUpload = defineComponent({
                 // 清空当前的文件
                 refFile.value.value = "";
                 // 返回当前的文件集合
-                fileList.forEach(file => {
+                for (const file of fileList) {
                     files.push(file);
-                    props.upload ? props.upload(file) : upload(file);
-                });
+                    const upload_method = props.upload || upload;
+                    await upload_method(file);
+                }
 
                 emit("upload", files, fileList);
+                emit("update:files", files);
+                nextTick(() => {
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
         }
 
@@ -210,19 +210,28 @@ const FileUpload = defineComponent({
 
         return () => {
             // 渲染真实的文件组件
-            const renderUploadInput = () => {
-                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" accept={accepts.value} multiple={multiple.value} type="file" />;
+            const renderUploadInput = (show = true) => {
+                // 因为type="file" 无法添加手型，需要显示手型的时候只用先将DOM隐藏，通过Button 调用Click 进行触发
+                const style: CSSProperties = {};
+                if (!show) style.display = 'none';
+                return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-file-upload-file-input" style={style} accept={accepts.value} multiple={multiple.value} title="" type="file" />;
             }
 
             // 展示按钮的上传
             const renderButtonUpload = () => {
-                return <Button disabled={disabled.value} size={size.value} style={uplaodStlye.value}>
+
+                // 通过Button 触发 upload 上传事件
+                const click = () => {
+                    refFile.value?.click()
+                }
+
+                return <Button disabled={disabled.value} onClick={click} size={size.value} style={uplaodStlye.value}>
                     <div class="m-file-upload-btn">
                         点击上传
                         <span class="desc">
                             {`${files.length || 0}/${limit.value || 1}`}
                         </span>
-                        {renderUploadInput()}
+                        {renderUploadInput(false)}
                     </div>
                 </Button>
             }
@@ -232,7 +241,7 @@ const FileUpload = defineComponent({
 
                 const desc = dropContent.value ? dropContent.value : `支持文件类型：${accepts.value}`;
 
-                return <div class="m-file-upload-drag" style={uplaodStlye.value}>
+                return <div class={['m-file-upload-drag', props.disabled ? "disabled" : null]} style={uplaodStlye.value}>
                     <div class="m-file-upload-drag-title">
                         <span class="m-file-upload-drag-title-icon">
                             <DropIcon></DropIcon>
@@ -263,13 +272,13 @@ const FileUpload = defineComponent({
 
             // 预览当前图片
             const previewImage = (item: FileType) => {
-                console.log(item);
+
                 if (item.state === "reject") return;
 
                 if (isPdfByType(item)) {
                     const href = getSrc(item);
                     window.open(href);
-                    // console.log(getSrc(item));
+
                 }
 
                 if (!isImageByType(item)) return;

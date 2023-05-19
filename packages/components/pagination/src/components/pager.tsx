@@ -23,7 +23,6 @@ export default defineComponent({
     watchEffect(() => {
       const { pages, currentPage, pagerCount } = props;
       pageList.value = [];
-
       if (pages < pagerCount + 1) {
         for (let i = 1; i < pages + 1; i++) {
           pageList.value.push({ index: i, type: "number" });

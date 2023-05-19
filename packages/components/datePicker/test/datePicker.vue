@@ -14,6 +14,14 @@
           @change="handleChange"
       ></m-date-picker>
     </section>
+    <section>
+      <div>报错信息</div>
+      <m-date-picker
+          v-model="selectValue1"
+          errorInfo="必填项不可为空"
+          @change="handleChange"
+      ></m-date-picker>
+    </section>
   </div>
 
 </template>
@@ -30,7 +38,7 @@ export default defineComponent({
   },
   methods: {
     handleChange(value) {
-      console.log("时间变更", value);
+      console.log("时间变更2222", `value:${value}`, `this.selectValue1:${this.selectValue1}`);
     }
   }
 });

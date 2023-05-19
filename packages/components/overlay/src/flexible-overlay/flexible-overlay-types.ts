@@ -71,6 +71,10 @@ export const flexibleOverlayProps = {
 	displayDirective: {
 		type: String as PropType<'if' | 'show'>,
 		default: 'if'
+	},
+	autoUpdatePosition: {
+		type: Boolean,
+		default: true
 	}
 }
 

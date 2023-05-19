@@ -59,6 +59,8 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	const arrowRef = ref<HTMLElement | undefined>()
 	const placementChange = ref<Placement>(props.placement)
 	let originParent: any = null
+	const originObserver = ref()
+	const overlayObserver = ref()
 
 	// 更新小箭头的位置
 	const updateArrowPosition = (arrowEl: HTMLElement, placement: Placement, point: Point, overlayEl: HTMLElement) => {
@@ -140,26 +142,49 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 
 		props.showArrow && updateArrowPosition(arrowEl, placement, { x: arrowX, y: arrowY }, overlayEl)
 	}
+	const watchChange = () => {
+		if (props.modelValue && props.origin) {
+			originParent = getScrollParent(props.origin)
+			nextTick(updatePosition)
+			originParent?.addEventListener('scroll', updatePosition)
+			originParent !== window && window.addEventListener('scroll', updatePosition)
+			window.addEventListener('resize', updatePosition)
+		} else {
+			originParent?.removeEventListener('scroll', updatePosition)
+			originParent !== window && window.removeEventListener('scroll', updatePosition)
+			window.removeEventListener('resize', updatePosition)
+		}
+	}
 	watch(
 		() => props.modelValue,
 		() => {
-			if (props.modelValue && props.origin) {
-				originParent = getScrollParent(props.origin)
-				nextTick(updatePosition)
-				originParent?.addEventListener('scroll', updatePosition)
-				originParent !== window && window.addEventListener('scroll', updatePosition)
-				window.addEventListener('resize', updatePosition)
-			} else {
-				originParent?.removeEventListener('scroll', updatePosition)
-				originParent !== window && window.removeEventListener('scroll', updatePosition)
-				window.removeEventListener('resize', updatePosition)
-			}
+			try {
+				if (props.autoUpdatePosition) {
+					originObserver.value = new ResizeObserver(watchChange)
+					originObserver.value.observe(props.origin)
+					nextTick(() => {
+						try {
+							overlayObserver.value = new ResizeObserver(watchChange)
+							overlayObserver.value.observe(overlayRef.value)
+						} catch (error) {}
+					})
+				}
+			} catch (error) {}
+
+			watchChange()
 		}
 	)
+
 	onUnmounted(() => {
 		originParent?.removeEventListener('scroll', updatePosition)
 		originParent !== window && window.removeEventListener('scroll', updatePosition)
 		window.removeEventListener('resize', updatePosition)
+		if (props.autoUpdatePosition) {
+			originObserver.value?.disconnect()
+			originObserver.value = null
+			overlayObserver.value?.disconnect()
+			overlayObserver.value = null
+		}
 	})
 
 	return { arrowRef, overlayRef, updatePosition, placement: placementChange }

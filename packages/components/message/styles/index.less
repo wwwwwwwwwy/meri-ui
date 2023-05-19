@@ -3,17 +3,23 @@
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
+    z-index: 8000;
     display: flex;
     flex-flow: column nowrap;
     justify-content: flex-start;
     align-items: center;
-    // margin: 0;
+    margin: 0;
+    padding-top: 1rem;
+    transition: .2s;
+    // &:first-child {
+    //     margin-top: 1rem;
+    // }
+
     .message-item {
         display: inline-block;
         padding: 6px 14px 6px 16px;
         max-width: 600px;
-        margin: 10px 0;
+        margin: 0 0 10px 0;
         width: auto;
         min-width: 248px;
         background-color: #e6f3ff;
@@ -45,19 +51,21 @@
                 display: inline-block;
                 margin: 0;
                 flex: 1;
-                padding-top:2px
+                padding-top: 2px
             }
         }
-        .message-item-whiteMask{
+
+        .message-item-whiteMask {
             position: absolute;
             width: 100%;
             height: 100%;
             position: absolute;
-            right:0;
+            right: 0;
             top: 0;
             border-radius: 4px;
             // background-color: rgba(255, 255, 255, .5);
         }
+
         .message-item-closeIcon {
             min-height: 40px;
             display: flex;
@@ -67,6 +75,7 @@
             cursor: pointer;
             // margin-top: 6px;
             margin-right: 8px;
+
             >.message-item-button_container {
                 width: 20px;
                 height: 20px;
@@ -74,9 +83,10 @@
                 display: flex;
                 justify-content: center;
                 align-items: center;
+
                 &:hover {
                     background: rgba(255, 255, 255, 0.15);
-                    border-radius: 4px;
+                    border-radius: var(--big-radius);
                 }
             }
 
@@ -147,23 +157,26 @@
             }
 
         }
-        .message-item-whiteMask{
+
+        .message-item-whiteMask {
             position: absolute;
             width: 100%;
             height: 100%;
             position: absolute;
-            right:0;
+            right: 0;
             top: 0;
             background-color: rgba(255, 255, 255, .5);
             display: flex;
             justify-content: flex-end;
             border-radius: 4px;
-            .right_flex{
+
+            .right_flex {
                 position: absolute;
                 bottom: 12px;
                 margin: 0 44px 0 0;
             }
         }
+
         .message-item-button_container {
             width: 20px;
             height: 20px;
@@ -171,22 +184,28 @@
             line-height: 20px;
             cursor: pointer;
             position: absolute;
-            right:14px;
+            right: 14px;
             top: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
             &:hover {
                 background: rgba(255, 255, 255, 0.15);
                 border-radius: 4px;
             }
         }
-        .seizeSseat{
+
+        .seizeSseat {
             padding-right: 38px;
         }
-        
+
     }
-    .buttonContainer{
+
+    .buttonContainer {
         padding-bottom: 44px;
     }
-    
+
     .message-item,
     .area-message-item {
         &.message-item-success {
@@ -267,12 +286,14 @@
             opacity: 1;
             transform: translateY(0)
         }
+
         50% {
             max-height: 150px;
             margin-bottom: 0;
             opacity: 0.5;
             transform: translateY(50%)
         }
+
         to {
             max-height: 150px;
             margin-bottom: 0;
@@ -281,22 +302,53 @@
         }
     }
 
+
+
+    @keyframes moves {
+        0% {
+            max-height: 150px;
+            opacity: 0;
+            transform: translateY(-100%)
+        }
+
+        40% {
+            max-height: 150px;
+            transform: translateY(-50%);
+            opacity: .5;
+        }
+
+        to {
+            max-height: 150px;
+            opacity: 1;
+            transform: translateY(0%)
+        }
+    }
+
+    .active_message_animate {
+        animation: moves .3s;
+    }
+
+    .leave_message_animate {
+        animation: hiddens .3s;
+    }
+
+
     /* 1. 声明过渡效果 */
-    .move-move,
-    .move-enter-active,
-    .move-leave-active {
-        transition: all .3s;
-    }
+    // .move-move,
+    // .move-enter-active,
+    // .move-leave-active {
+    //     transition: all .3s;
+    // }
 
-    /* 2. 声明进入和离开的状态 */
-    .move-enter-from,
-    .move-leave-to {
-        animation: hiddens .3s ease-in-out;
-    }
+    // /* 2. 声明进入和离开的状态 */
+    // .move-enter-from,
+    // .move-leave-to {
+    //     animation: hiddens .3s linear;
+    // }
 
-    /* 3. 确保离开的项目被移除出了布局流
-        以便正确地计算移动时的动画效果。 */
-    .move-leave-active {
-        // position: absolute;
-    }
+    // /* 3. 确保离开的项目被移除出了布局流
+    //     以便正确地计算移动时的动画效果。 */
+    // .move-leave-active {
+    //     // position: absolute;
+    // }
 }

@@ -109,9 +109,11 @@ const Button = defineComponent({
             const icon = props.type=='icon' && attrs.icon ? <div class='m-button-icon'> <CurrenIcon  class='svg' size={iconSize} ></CurrenIcon> </div>: null;
             const textClass = props.loading ? ["opacity-0"] : [];
             return (
-                <button   {...buttonProps}>
-                    {loading?loading:icon} <div  style={{width:props.width +'px'}} class={[textClass,iconClass,'m-button-span']}>
-                  {slots.default?.()}
+                <button   {...buttonProps} style={{width:props.width +'px'}}>
+                    {loading?loading:icon} <div class={[textClass,iconClass,'m-button-span']}>
+                    {slots.icon?.()}
+                  <span class="m-button-span-text">{slots.default?.()}</span>
+                  
                 </div>
                 </button>
             )

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-04 11:00:51
+ * @LastEditTime: 2022-12-26 15:22:19
  */
 import { upperFirst } from 'lodash';
 import { computed, defineComponent, h } from 'vue';
@@ -12,7 +12,7 @@ import props from './Props';
 export default defineComponent({
   name: 'Pagination',
   props,
-  emits: ['page-change', 'size-change'],
+  emits: ['page-change', 'size-change', 'update:page-num'],
   setup(props, { emit }) {
     const { componentsList, hidePagination } = usePagination(props, emit);
     const className = computed(() => {

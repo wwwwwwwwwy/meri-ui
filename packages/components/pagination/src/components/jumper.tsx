@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-07-06 10:09:28
  * @LastEditors: Devin
- * @LastEditTime: 2022-08-04 11:06:43
+ * @LastEditTime: 2022-12-26 14:26:09
  */
 import { defineComponent, reactive, ref, watchEffect, h } from "vue";
 import { beInteger } from "../../../utils/tools";
@@ -50,8 +50,8 @@ export default defineComponent({
           value={jumperValue.value}
           size={props.size}
           disabled={props.disabled}
-          onInput={(e: any) => {
-            jumperValue.value = e.target.value;
+          onInput={(value: string) => {
+            jumperValue.value = value;
           }}
           onBlur={() => {
             handleJumperBlur();

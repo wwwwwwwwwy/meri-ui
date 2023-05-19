@@ -1,18 +1,18 @@
 // @ts-nocheck
-import { defineComponent, h, ref, computed } from 'vue'
+import { defineComponent, h, ref, computed, inject } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
-import type { ItemType } from '../../select/src/token'
+import { ItemType, selectKey } from '../../select/src/token'
 // @ts-ignore
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
 // import Tips from '../../popover/src/Popover'
 import Tips from '../../tips/src/Tips'
-import Scrollbar from "../../scrollbar/src/scrollbar";
-
 
 import { useIsShowTips } from '../../select/src/useIsShowTips'
+import { withEventModifiers } from '../../utils/withEventModifiers'
+import { cloneDeep } from 'lodash'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
@@ -20,6 +20,7 @@ const SelectHeader = defineComponent({
 	emits: selectHeaderEmits,
 	slots: selectHeaderSlots,
 	setup(props, { slots, attrs, emit, expose }) {
+		const select = inject(selectKey)
 		// 当前组件
 		const target = templateRef<HTMLElement>('target', null)
 
@@ -114,7 +115,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getIsShowClear = computed(() => {
-			return isShowValue.value && props.clearable && isHovered.value && !props.disabled
+			return (isShowValue.value && props.clearable && isHovered.value && !props.disabled) || searchVal.value
 		})
 
 		const getHideNum = computed(() => {
@@ -122,7 +123,8 @@ const SelectHeader = defineComponent({
 		})
 
 		const handleClickTrigger = (event: Event) => {
-			event.stopPropagation()
+			//取消阻止事件与popover事件监听冲突
+			// event.stopPropagation()
 			if (props.disabled) {
 				event.preventDefault()
 				emit('click', event)
@@ -135,12 +137,23 @@ const SelectHeader = defineComponent({
 
 		const handleClear = (event: MouseEvent) => {
 			event.stopPropagation()
+			if (props.disabled) {
+				return
+			}
+			if (searchVal.value) {
+				searchVal.value = ''
+				emit('search', searchVal.value)
+				return
+			}
 			updateModelValue([])
 			emit('clear')
 		}
 
 		const handleTagClose = (event: MouseEvent, index: number) => {
 			event.stopPropagation()
+			if (props.disabled) {
+				return
+			}
 			const arr = [...getSelectItems.value]
 			const item = arr.splice(index, 1)
 			updateModelValue(arr)
@@ -210,7 +223,13 @@ const SelectHeader = defineComponent({
 							default: () => {
 								return (
 									<span>
-										<Tag closable={false} isShowTip={false}>
+										<Tag
+											closable={false}
+											isShowTip={false}
+											onClick={e => {
+												handleClickTrigger(e)
+											}}
+										>
 											+{getHideNum.value}
 										</Tag>
 									</span>
@@ -218,7 +237,9 @@ const SelectHeader = defineComponent({
 							}
 						}
 						const endTag =
-							getHideNum.value > 0 ? <Tips v-slots={tipsSlots} placement="top"></Tips> : null
+							getHideNum.value > 0 ? (
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+							) : null
 						return (
 							<span searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
@@ -251,7 +272,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} placement="top"></Tips>
+						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 					}
 					default:
 						return (
@@ -260,6 +281,7 @@ const SelectHeader = defineComponent({
 								trigger="manually"
 								isOpen={isSingleTips.value}
 								placement="top"
+								style="padding:8px;"
 								theme="darkTransparent"
 							>
 								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
@@ -270,6 +292,19 @@ const SelectHeader = defineComponent({
 				}
 			}
 
+			const onKeyupEnterHandle = () => {
+				if (!props.allowCreate && !searchVal.value) return
+				const arr = cloneDeep(getSelectItems.value)
+				if (
+					!select?.optionsArray.find(item => item.id === searchVal.value)
+				) {
+					arr.push({ id: searchVal.value, name: searchVal.value })
+					updateModelValue(arr)
+					emit('create', { id: searchVal.value, name: searchVal.value })
+					searchVal.value = ''
+					emit('search', searchVal.value)
+				}
+			}
 			// 输入框
 			const input = (
 				<div
@@ -294,6 +329,12 @@ const SelectHeader = defineComponent({
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
 							oninput={onSearchChange}
+							{...withEventModifiers(
+								{
+									onKeyup: onKeyupEnterHandle
+								},
+								['enter']
+							)}
 						/>
 					) : (
 						<span v-show={!isShowValue.value} class="m-select-placeholder">
@@ -313,11 +354,12 @@ const SelectHeader = defineComponent({
 			const clearIcon = slots.clearIcon?.() || (
 				<span
 					class="m-select-icon"
+					mode="clear"
 					onClick={(e: MouseEvent) => {
 						handleClear(e)
 					}}
 				>
-					<IconMeriComponentCancel></IconMeriComponentCancel>
+					<IconMeriComponentCancel hoverColor={'#246FE5'}></IconMeriComponentCancel>
 				</span>
 			)
 

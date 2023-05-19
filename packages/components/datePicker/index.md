@@ -36,6 +36,10 @@ sidebarDepth: 2
 <demo src="./test/caption.vue" langue="vue"  title="提示文案" desc="通过设置placeholder和caption属性，设置提示文案">
 </demo>
 
+### 限定可选时间段
+<demo src="./test/scope.vue" langue="vue"  title="" desc="scope属性限定选择范围，中间以'-'分隔">
+</demo>
+
 ### 选择范围（天）
 <demo src="./test/dateRange.vue" langue="vue"  title="" desc="以'天'为基本单位，选择范围">
 </demo>
@@ -56,6 +60,7 @@ sidebarDepth: 2
 <demo src="./test/datetimerange.vue" langue="vue"  title="" desc="时间点+区间">
 </demo>
 
+
 ## API
 
 ### Attributes
@@ -68,8 +73,9 @@ sidebarDepth: 2
 | caption             | string               | --                                                   | ''                          | 前置标签                                                              |
 | clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          | 
 | type               | string              |year/month/date/datetime/yearrange/monthrange/daterange/datetimerange | date         | 日期类型                                                              |
-| timeFormat         | string               |hms/hm/h                                           | hms                     | 带有时间点选择类型的时间点格式                           |
 | placeholder        | string               | --                                                    |选择日期              | 提示文案                                                  |
+| scope              | string               | --                                                    |''                | 限定可选时间段                                                |
+| timePicker         | object               | '{format:"hms",stepH:1,stepM:15,stepS:15}'     |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                                                |
 
 ### Events
 

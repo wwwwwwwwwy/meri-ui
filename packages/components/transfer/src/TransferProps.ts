@@ -1,4 +1,4 @@
-import { PropType } from 'vue';
+import {PropType} from 'vue';
 
 export type Item = {
     id?: string | number;
@@ -22,20 +22,20 @@ export type TreeNode = {
 export type selectIds = string | number;
 
 const transfer = {
+    // 绑定值
+    modelValue: {
+        type: Array,
+        default: () => []
+    },
     // tree数据
     data: {
         type: Array as PropType<Array<TreeNode>>,
         default: () => []
     },
-    // 设置哪些项应该被选中
-    selectedIds: {
-        type: Array as PropType<Array<selectIds>>,
-        default: () => []
-    },
-    // 占位符
-    placeholder: {
+    // 搜索框占位符
+    placeholderSearch: {
         type: String as PropType<string>,
-        default: '请选择'
+        default: '请输入'
     },
     // 是否返回半选状态父对象数据
     returnParentNode: {
@@ -56,7 +56,12 @@ const transfer = {
     lastStage: {
         type: Boolean as PropType<boolean>,
         default: false
-    }
+    },
+    // 显示完整路径
+    showAllLevels: {
+        type: Boolean,
+        default: true
+    },
 } as const
 
 export default transfer;

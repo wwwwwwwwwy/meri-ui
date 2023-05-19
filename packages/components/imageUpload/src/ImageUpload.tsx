@@ -5,24 +5,24 @@
  * @LastEditTime: 2021-10-19 14:40:20
  * @Description: 横幅组件
  */
-import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, } from 'vue';
+import { defineComponent, h, Fragment, ref, reactive, toRefs, watch, Teleport, inject, nextTick, } from 'vue';
 import Button from "../../button/src/Button";
 import axios from 'axios';
-import { IconMeriActionAdd, IconMeriComponentCancel } from 'meri-icon'
+import { IconMeriActionAdd, IconMeriComponentCancelFill } from 'meri-icon'
 import imageUploadProps, { FileType, FileMessage } from "./ImageUploadProps"
 import color from "../../utils/color";
 import { useDraggable } from '@vueuse/core';
 import Preview from "./preview";
-
+import { FormItemContextKey } from '../../utils/injectionKey';
 const ImageUpload = defineComponent({
     name: "ImageUpload",
     props: imageUploadProps,
-    emits: ['delete', 'upload'],
+    emits: ['delete', 'upload', 'update:files'],
     components: {
         Button,
     },
     setup(props, { slots, emit, expose }) {
-
+        const FormItemContext = inject(FormItemContextKey)
         let {
             limit,
             multiple,
@@ -34,8 +34,6 @@ const ImageUpload = defineComponent({
             dropTitle,
             files: propsFiles,
         } = toRefs(props);
-
-        console.log(accepts);
 
 
         // 文件上传的DOM
@@ -92,13 +90,7 @@ const ImageUpload = defineComponent({
                             item.progress = ((e.loaded / e.total) * 100) >>> 0;
                         }
                     })
-
-                    try {
-
-                    } catch (error) {
-
-                    }
-
+                    Object.assign(item, res.data);
                     // 下载完成
                     item.state = "resolve";
 
@@ -146,7 +138,7 @@ const ImageUpload = defineComponent({
         }
 
         // 文件改变的回调
-        const fileChange = (...argu: any) => {
+        const fileChange = async (...argu: any) => {
             if (refFile.value && refFile.value.files) {
                 const fileList = Array.from(refFile.value.files).map(file => {
                     const item: FileType = {
@@ -193,23 +185,31 @@ const ImageUpload = defineComponent({
                 // 清空当前的文件
                 refFile.value.value = "";
                 // 返回当前的文件集合
-                fileList.forEach(file => {
+                for (const file of fileList) {
                     files.push(file);
-                    props.upload ? props.upload(file) : upload(file);
-                });
+                    const upload_method = props.upload || upload;
+                    await upload_method(file);
+                }
 
                 emit("upload", files, fileList);
+                emit("update:files", files);
+                nextTick(() => {
+                    FormItemContext && FormItemContext?.validate('change').catch(() => { })
+                })
             }
         }
 
         // 渲染真实的文件组件
         const renderUploadInput = () => {
             // 禁用是不使用上传组件
-            return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-image-upload-item-file" accept={accepts.value} multiple={multiple.value} type="file" />;
+            return disabled.value ? null : <input ref={refFile} onChange={fileChange} class="m-image-upload-item-file" accept={accepts.value} multiple={multiple.value} title="" type="file" />;
         }
 
         // 渲染上传模块
         const renderUpload = () => {
+            // 上传图标的颜色
+            let IconMeriActionAddColor = color.gray[500];
+
             // 判断是否还可以进行上传，剩余上传的文件数量是否正确
             const result = limit.value ? ((limit.value - files.length > 0)) : false;
 
@@ -217,13 +217,14 @@ const ImageUpload = defineComponent({
 
             if (disabled.value) {
                 classList.push("m-image-upload-item-disabled")
+                IconMeriActionAddColor = color.gray[400];
             }
 
             return result ? <div class={classList}>
                 {/* 渲染上传文件组件 */}
                 {renderUploadInput()}
                 <div class="m-image-upload-item-input-icon">
-                    <IconMeriActionAdd color={color.gray[500]}></IconMeriActionAdd>
+                    <IconMeriActionAdd color={IconMeriActionAddColor}></IconMeriActionAdd>
                 </div>
                 <div class="m-image-upload-item-input-tilte">{dropTitle.value}</div>
                 <div class="m-image-upload-item-input-num">{`${files.length || 0}/${limit.value || 1}`}</div>
@@ -277,7 +278,7 @@ const ImageUpload = defineComponent({
             return <div class={classList}>
                 {/* 删除按钮 */}
                 <div class="m-image-upload-item-image-delete" onClick={() => remove(item)}>
-                    <IconMeriComponentCancel size={16}></IconMeriComponentCancel>
+                    {/* <IconMeriComponentCancelFill size={16}></IconMeriComponentCancelFill> */}
                 </div>
                 {/* 上传中 */}
                 {

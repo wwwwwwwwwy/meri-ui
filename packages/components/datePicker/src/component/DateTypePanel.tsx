@@ -12,7 +12,7 @@ import {DaterangePanelProps} from './DaterangePanelProps'
 const DateTypePanel = defineComponent({
     name: "DateTypePanel",
     props: DaterangePanelProps,
-    emits: ['change', 'handleMouseenter'],
+    emits: ['change', 'handleMouseenter', 'handlePanelShowChange'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
@@ -38,9 +38,24 @@ const DateTypePanel = defineComponent({
         // 区间 - 结束时间选中结果
         const endTimeResult = ref('');
 
+        interface DayItem {
+            id: number,
+            value: string,
+            type?: string,
+            actualMonth?: number,
+            actualYear?: number,
+            disabled?: Boolean
+        }
+
         // 范围 - 结束日期年、月下拉框选中项
         if (props.isRange && props.rangeType === 'end') {
-            selectedMonth.value = (currentMonth + 1).toString();
+            // 跨年
+            if (currentMonth === 12) {
+                selectedMonth.value = '1';
+                selectedYear.value = (currentYear + 1).toString()
+            } else {
+                selectedMonth.value = (currentMonth + 1).toString();
+            }
         }
 
         // 设置默认选中项
@@ -64,18 +79,18 @@ const DateTypePanel = defineComponent({
         }
 
         // 帮助 - 是否是今天
-        const helpGetIsToday = (day: string) => {
-            const selectedDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
-            return day && (dayjs().format('YYYY.MM.DD')) === selectedDay;
+        const helpGetIsToday = ({value, actualMonth, actualYear}: DayItem) => {
+            const selectedDay = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
+            return dayjs().format('YYYY.MM.DD') === selectedDay;
         }
 
         // 帮助 - 是否是当前选中天
-        const helpGetIsCurrent = (day: string) => {
-            const currentDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
+        const helpGetIsCurrent = ({value, actualMonth, actualYear}: DayItem) => {
+            const currentDay = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
-                return day && (selectedResult.value === currentDay);
+                return selectedResult.value === currentDay;
             }
-            return day && (startTimeResult.value === currentDay || endTimeResult.value === currentDay);
+            return startTimeResult.value === currentDay || endTimeResult.value === currentDay;
         }
 
         /*计算属性 - start*/
@@ -95,22 +110,67 @@ const DateTypePanel = defineComponent({
             }
             return list;
         })
+
+
         // 某一月的日列表
         let rows = computed(() => {
+            // 后一个月
+            const nextMonth = parseInt(selectedMonth.value) + 1 > 12 ? 1 : parseInt(selectedMonth.value) + 1;
+            // 前一个月
+            const preventMonth = parseInt(selectedMonth.value) - 1 === 0 ? 12 : parseInt(selectedMonth.value) - 1;
+            // 前一个月的最后一天
+            const preventMonthEndDay = dayjs(`${selectedYear.value}.${preventMonth}.01`).endOf('month').date();
             // 当前选中月的最后一天
-            const monthEndDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).endOf('month').date()
+            const currentMonthEndDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).endOf('month').date();
             // 选中月第一天为周几
             const firstDayWeek = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).day();
-            let list = [];
+            let list: DayItem[] = [];
             for (let i = 0; i < 42; i++) {
-                // 前后补充空格
-                if (firstDayWeek > i || monthEndDay + firstDayWeek <= i) {
-                    list.push('');
+                let item: DayItem = {id: 0, value: ''}
+                // 1. 选择单独的某一天：前后补充临近月份的数据；2. 选择范围：前后补充空格
+                if (firstDayWeek > i) {
+                    // if (!props.isRange) {
+                    // 1. 前面空白补充上个月的信息（当前选中月是否是1月份）
+                    let preventDayItem = preventMonthEndDay - (firstDayWeek - i) + 1;
+                    item = {
+                        id: preventDayItem,
+                        value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
+                        type: 'prevent',
+                        actualMonth: preventMonth,
+                        actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value),
+                    };
+                    // }
+                } else if (currentMonthEndDay + firstDayWeek <= i) {
+                    // if (!props.isRange) {
+                    // 2. 后面空白补充下个月的信息（当前选中月是否是12月份）
+                    let nextDayItem = i - (currentMonthEndDay + firstDayWeek) + 1;
+                    item = {
+                        id: nextDayItem,
+                        value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
+                        type: 'next',
+                        actualMonth: nextMonth,// 当前节点真实的月份，用于区分看板选中月
+                        actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
+                    }
+                    // }
                 } else {
                     const dayItem = i + 1 - firstDayWeek;
-                    list.push(dayItem < 10 ? `0${dayItem}` : (dayItem).toString());
+                    item = {
+                        id: dayItem,
+                        value: dayItem < 10 ? `0${dayItem}` : (dayItem).toString(),
+                        type: '',
+                        actualMonth: parseInt(selectedMonth.value),
+                        actualYear: parseInt(selectedYear.value)
+                    }
                 }
+                // 3.判断是否禁用
+                if (item.value) {
+                    const actualValue = `${item.actualYear}.${item.actualMonth}.${item.value}`;
+                    item.disabled = (!!attrs.scopeStart && dayjs(actualValue).isBefore(dayjs(attrs.scopeStart as string))) ||
+                        (!!attrs.scopeEnd && dayjs(actualValue).isAfter(dayjs(attrs.scopeEnd as string)))
+                }
+                list.push(item)
             }
+            console.log('list:', list)
             // 修改为二维数组
             return _.chunk(list, 7);
         });
@@ -129,11 +189,31 @@ const DateTypePanel = defineComponent({
             }
         }, {deep: true})
 
+        // 监听年份变更
+        watch(() => selectedYear.value, (newValue: any) => {
+            // 当前选中月的第一天
+            let startTime = dayjs(`${newValue}.${selectedMonth.value}.01`).format('YYYY.MM.DD');
+            // 当前选中月的最后一天
+            let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
+            emit('handlePanelShowChange', {startTime, endTime})
+        }, {immediate: true})
+
+        // 监听月份变更
+        watch(() => selectedMonth.value, (newValue: any) => {
+            // 当前选中月的第一天
+            let startTime = dayjs(`${selectedYear.value}.${newValue}.01`).format('YYYY.MM.DD');
+            // 当前选中月的最后一天
+            let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
+            emit('handlePanelShowChange', {startTime, endTime})
+        }, {immediate: true})
+
         /*事件 - 开始*/
         // 事件 - 天选中事件
-        const handleDayClick = (day: string, event: Event) => {
-            selectedDate.value = day;
-            const selectValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
+        const handleDayClick = ({value, actualMonth, actualYear, disabled, type}: DayItem, event: Event) => {
+            // 空白、禁用直接返回
+            if (!value || disabled) return;
+            selectedDate.value = value;
+            const selectValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
                 // 1. 单选
                 selectedResult.value = selectValue;
@@ -144,7 +224,8 @@ const DateTypePanel = defineComponent({
                     startTime,
                     endTime
                 } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, selectValue);
-                emit('change', {startTime, endTime}, selectValue);
+
+                emit('change', {startTime, endTime}, selectValue, type);
             }
         }
         // 事件 - 年份切换
@@ -169,14 +250,13 @@ const DateTypePanel = defineComponent({
         }
 
         // 事件(区间) - 单元格鼠标移入事件
-        const handleDayMouseenter = (day: string) => {
+        const handleDayMouseenter = ({value, actualMonth, actualYear, disabled}: DayItem) => {
             const {startTime, endTime} = props.selectResult || {};
-            if (!props.isRange || (startTime && endTime)) return;
+            // 无需处理鼠标移入事件：1.日期单选；2.开始、结束时间都已选择；3.前后补充的非本月数据；4.禁用
+            if ((startTime && endTime) || !value || disabled) return;
 
-            if (day) {
-                let hoverLastValue = dayjs(`${selectedYear.value}.${selectedMonth.value}.${day}`).format('YYYY.MM.DD');
-                emit('handleMouseenter', hoverLastValue)
-            }
+            let hoverLastValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
+            emit('handleMouseenter', hoverLastValue)
         }
 
         /*事件 - 结束*/
@@ -286,16 +366,17 @@ const DateTypePanel = defineComponent({
                                         <tr>
                                             {o.map(tdItem => (<td
                                                 class={[helpGetIsRange(
-                                                    tdItem ? `${selectedYear.value}.${selectedMonth.value}.${tdItem}` : "",
+                                                    `${tdItem.actualYear}.${tdItem.actualMonth}.${tdItem.value}`,
                                                     props.selectResult,
                                                     props.hoverLastValue,
                                                     props.rangeType,
-                                                    'YYYY.MM.DD'
+                                                    'YYYY.MM.DD',
+                                                    props.otherPanelShow
                                                 ) ? 'range' : '',
                                                     helpGetTdCurrentClassName(
                                                         props.isRange,
                                                         props.selectResult,
-                                                        `${selectedYear.value}.${selectedMonth.value}.${tdItem}`
+                                                        `${tdItem.actualYear}.${tdItem.actualMonth}.${tdItem.value}`
                                                     )
                                                 ]}
                                             >
@@ -307,7 +388,9 @@ const DateTypePanel = defineComponent({
                                                         class={[
                                                             "date-node__text",
                                                             helpGetIsToday(tdItem) && 'today',
-                                                            helpGetIsCurrent(tdItem) && 'current'
+                                                            helpGetIsCurrent(tdItem) && 'current',
+                                                            tdItem.type && 'other',
+                                                            tdItem.disabled && 'disabled'
                                                         ]}
                                                         onClick={(event: Event) => {
                                                             handleDayClick(tdItem, event)
@@ -315,8 +398,9 @@ const DateTypePanel = defineComponent({
                                                         onMouseenter={() => {
                                                             handleDayMouseenter(tdItem)
                                                         }}
-                                                    >{tdItem}</span>
-                                                    {helpGetIsToday(tdItem) && <span class='date-node__dot'></span>}
+                                                    >{tdItem.value}</span>
+                                                    {helpGetIsToday(tdItem) &&
+                                                    <span class='date-node__dot'></span>}
                                                 </div>
                                             </td>))}
                                         </tr>

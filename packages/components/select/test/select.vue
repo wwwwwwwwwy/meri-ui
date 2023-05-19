@@ -1,5 +1,6 @@
 <template>
 	<div class="select">
+		<!-- <div v-if="isShow" style="width: 100px; height: 300px"></div> -->
 		<section>
 			<div>单选选择器</div>
 			<m-select v-model="selectValue" :options="list"> </m-select>
@@ -16,10 +17,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { testList } from './test'
 const selectValue = ref('999')
 const list = ref(testList)
+const isShow = ref(false)
+onMounted(() => {
+	setTimeout(() => {
+		isShow.value = true
+	}, 3000)
+})
 </script>
 
 <style lang="less" scoped>

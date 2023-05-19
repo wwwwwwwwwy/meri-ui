@@ -14,8 +14,12 @@
     -khtml-user-select:none; // 早期浏览器
     -webkit-user-select:none;
     display: inline-block;
+    width:100%;
     &.m-tree_select{
         padding: 0;
+        .is-selected{
+            font-weight: 500;
+        }
     }
     &.isMenuSize{
         display: block !important;
@@ -29,11 +33,13 @@
         width: 100%;
         &__content{
             align-items: center;
+            // padding: 9px 12px 9px;
             height: 40px;
             position: relative;
             display: inline-flex;
             width: 100%;
             border-radius: 4px;
+            box-sizing: border-box;
             .container{
                 flex: 1;
                 height: 100%;
@@ -41,6 +47,7 @@
                 border-radius: 4px;
                 display: inline-flex;
                 align-items: center;
+                width:calc(100% - 28px);
             }
             &.default-content{
                 .hover({
@@ -96,11 +103,18 @@
                 }
             }
             .label{
-                padding-right: 20px;
+                //padding-right: 20px;
                 text-overflow: ellipsis;
                 white-space: nowrap;
                 overflow: hidden;
+                height: 40px;
+                line-height: 40px;
             }
+        }
+        &__label{
+            display: inline-block;
+            word-break: break-all;
+            white-space: nowrap;
         }
         &__children{
             // transition: all 0.2s ease-in-out;
@@ -114,6 +128,7 @@
             }
         }
         .is-selected{
+            font-weight: 700;
             background-color: #D9EBFF !important;
             &.detach-content{
                 background-color: unset !important;
@@ -131,7 +146,12 @@
         }
 
     }
-    .search-list .m-tree-node__content{
+    .search-list .m-tree-node__content{	
         padding: 0 12px;
+        .m-tree-node__label{
+            line-height: 20px;
+            display: inline-block;
+            white-space: nowrap;
+        }
     }
 }
