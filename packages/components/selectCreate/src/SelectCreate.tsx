@@ -11,7 +11,7 @@ export default defineComponent({
 	name: 'SelectCreate',
 	props: selectCreateProps,
 	emits: ['update:modelValue', 'update:searchValue', 'clear', 'input', 'change', 'moveEnd', 'show', 'hide'],
-	setup(props, { emit, slots }) {
+	setup(props, { emit, slots, expose }) {
 		const FormItemContext = inject(FormItemContextKey)
 		const modelValue = computed({
 			get() {
@@ -61,6 +61,7 @@ export default defineComponent({
 		const origin = ref()
 		const hasValue = computed(() => modelValue.value?.length > 0)
 		const openPopoverFun = () => {
+			console.log(12312312312)
 			active.value = true
 			isOpen.value = true
 			window.addEventListener('click', closePopover, true)
@@ -124,6 +125,7 @@ export default defineComponent({
 			validate()
 		}
 		const closePopover = (e: any) => {
+			console.log(123123)
 			const popover = document.querySelector('.tag-select-popover')
 			if (!origin.value?.targetDomElement?.contains(e.target) && !popover?.contains(e.target) && active.value) {
 				isOpen.value = false
@@ -145,7 +147,7 @@ export default defineComponent({
 				FormItemContext?.validate('change')
 			})
 		}
-		defineExpose({ openPopoverFun })
+		expose({ openPopoverFun })
 		const draggable = () => {
 			const classDraggable = {
 				'tag-select': true,
@@ -163,13 +165,13 @@ export default defineComponent({
 					onEnd={() => moveEndTag}
 					{...withEventModifiers(
 						{
-							onKeyup: () => createTagFun
+							onKeydown: createTagFun
 						},
 						['enter']
 					)}
 					{...withEventModifiers(
 						{
-							onKeyup: () => deleteTagFun
+							onKeydown: deleteTagFun
 						},
 						['delete']
 					)}
@@ -196,14 +198,15 @@ export default defineComponent({
 									<input
 										value={searchValue.value}
 										placeholder={modelValue.value.length > 0 ? '' : props.placeholder}
-										onInput={() => inputSearchFun}
+										onInput={inputSearchFun}
 									></input>
 									{props.clearable && hasValue.value ? (
 										<div
 											class="tag-select_clear"
-											onClick={withModifiers(() => {
-												clearFun
-											}, ['stop'])}
+											onClick={even => {
+												even.stopPropagation()
+												clearFun()
+											}}
 										>
 											<IconMeriComponentCancel />
 										</div>
@@ -215,58 +218,59 @@ export default defineComponent({
 				</Draggable>
 			)
 		}
-		const content = () => {}
+		const content = () => {
+			return (
+				slots.options?.(options.value) || (
+					<Fragment>
+						{props.optionTypeTab ? (
+							<m-tabs v-model={tabActive} data={props.tabDataAndOptions} {...props.tabAttrs} />
+						) : null}
+						{hasSearchOptions.value ? (
+							<Scrollbar
+								content-max-height={`calc(${props.maxHeight} - ${props.optionTypeTab ? 57 : 16}px)`}
+							>
+								<div class="tag-select_options">
+									{options.value.map(item => {
+										if (item.name.includes(searchValue.value)) {
+											return (
+												<div
+													v-ellipsis
+													class={[
+														'opiton-item',
+														'm-ellipsis',
+														isActive.value(item.id) ? 'opiton-item-active' : ''
+													]}
+													onClick={() => addTagFun(item)}
+												>
+													{item.name}
+												</div>
+											)
+										}
+										return ''
+									})}
+								</div>
+							</Scrollbar>
+						) : slots.empty?.() ? (
+							<div class="empty-box">暂无内容</div>
+						) : (
+							''
+						)}
+					</Fragment>
+				)
+			)
+		}
 		return () => (
 			<Popover
 				{...props.popoverAttrs}
 				trigger="manually"
 				isOpen={isOpen.value}
 				class="tag-select-popover"
-				onShow={() => openPopoverFun}
-				onHide={() => hidePopoverFun}
+				onShow={openPopoverFun}
+				onHide={hidePopoverFun}
 			>
 				{{
 					default: () => draggable(),
-					content: () =>
-						slots.options?.(options.value) || (
-							<Fragment>
-								{props.optionTypeTab ? (
-									<m-tabs v-model={tabActive} data={props.tabDataAndOptions} {...props.tabAttrs} />
-								) : null}
-								{hasSearchOptions.value ? (
-									<Scrollbar
-										content-max-height={`calc(${props.maxHeight} - ${
-											props.optionTypeTab ? 57 : 16
-										}px)`}
-									>
-										<div class="tag-select_options">
-											{options.value.map(item => {
-												if (item.name.includes(searchValue.value)) {
-													return (
-														<div
-															v-ellipsis
-															class={[
-																'opiton-item',
-																'm-ellipsis',
-																isActive.value(item.id) ? 'opiton-item-active' : ''
-															]}
-															onClick={() => addTagFun(item)}
-														>
-															{item.name}
-														</div>
-													)
-												}
-												return ''
-											})}
-										</div>
-									</Scrollbar>
-								) : slots.empty?.() ? (
-									<div class="empty-box">暂无内容</div>
-								) : (
-									''
-								)}
-							</Fragment>
-						)
+					content: () => content()
 				}}
 			</Popover>
 		)

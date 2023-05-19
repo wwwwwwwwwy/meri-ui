@@ -43,7 +43,7 @@ specifiers:
   vue: ^3.2.47
   vue-router: 4.0.2
   vue3-lottie: ^2.5.0
-  vuedraggable: ^2.24.3
+  vuedraggable: ^4.1.0
 
 dependencies:
   '@floating-ui/dom': 1.2.6
@@ -61,7 +61,7 @@ dependencies:
   npm-auto-bump-patch: 1.0.4
   vite-plugin-dts: 1.7.3_vite@2.9.15
   vue3-lottie: 2.5.0_vue@3.2.47
-  vuedraggable: 2.24.3
+  vuedraggable: 4.1.0_vue@3.2.47
 
 devDependencies:
   '@babel/types': 7.21.4
@@ -7207,8 +7207,8 @@ packages:
       - supports-color
     dev: true
 
-  /sortablejs/1.10.2:
-    resolution: {integrity: sha512-YkPGufevysvfwn5rfdlGyrGjt7/CRHwvRPogD/lC+TnvcN29jDpCifKP+rBqf+LRldfXSTh+0CGLcSg0VIxq3A==}
+  /sortablejs/1.14.0:
+    resolution: {integrity: sha512-pBXvQCs5/33fdN1/39pPL0NZF20LeRbLQ5jtnheIPN9JQAaufGjKdWduZn4U7wCtVuzKhmRkI0DFYHYRbB2H1w==}
     dev: false
 
   /source-map-js/1.0.2:
@@ -8230,10 +8230,13 @@ packages:
       vue: 3.2.47
     dev: false
 
-  /vuedraggable/2.24.3:
-    resolution: {integrity: sha512-6/HDXi92GzB+Hcs9fC6PAAozK1RLt1ewPTLjK0anTYguXLAeySDmcnqE8IC0xa7shvSzRjQXq3/+dsZ7ETGF3g==}
+  /vuedraggable/4.1.0_vue@3.2.47:
+    resolution: {integrity: sha512-FU5HCWBmsf20GpP3eudURW3WdWTKIbEIQxh9/8GE806hydR9qZqRRxRE3RjqX7PkuLuMQG/A7n3cfj9rCEchww==}
+    peerDependencies:
+      vue: ^3.0.1
     dependencies:
-      sortablejs: 1.10.2
+      sortablejs: 1.14.0
+      vue: 3.2.47
     dev: false
 
   /w3c-hr-time/1.0.2:
