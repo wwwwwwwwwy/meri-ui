@@ -79,7 +79,7 @@ const InputNumber = defineComponent({
             let textAlignVar = props.textAlign;
             if (!props.textAlign && props.controls === 'operator') textAlignVar = 'center';
             return {
-                '--width': props.width,
+                '--width': isPercentage(props.width),
                 '--text-align': textAlignVar,
                 'height': props.size == 'large' ? '40px' : '32px',
             }
@@ -249,6 +249,20 @@ const InputNumber = defineComponent({
             return value
         }
         handelValue(false, true);
+
+        // 组件宽度计算函数
+        const isPercentage = (value:string | number) => {
+            if (typeof value === 'string') {
+              if (value.endsWith('%')) {
+                return value;
+              } else if (value.endsWith('px')) {
+                return value;
+              }
+              return value + 'px';
+            }else if(typeof value === 'number'){
+                return value + 'px';
+            }
+        }
 
         return () => {
             // 带数字输入框的后插槽内容

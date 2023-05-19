@@ -214,6 +214,20 @@ const Input = defineComponent({
                 style: {}
             }
 
+            // 组件宽度计算函数
+            const isPercentage = (value:string | number) => {
+                if (typeof value === 'string') {
+                  if (value.endsWith('%')) {
+                    return value;
+                  } else if (value.endsWith('px')) {
+                    return value;
+                  }
+                  return value + 'px';
+                }else if(typeof value === 'number'){
+                    return value + 'px';
+                }
+            }
+            
             // 输入框
             let input = null;
             let total = null;
@@ -226,12 +240,12 @@ const Input = defineComponent({
             } else if (props.type === "vericode") {
                 input = <input ref="input" style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
-                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth: Number(props.width) - 2 + 'px' }} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth:`calc(${isPercentage(props.width)} - 2px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
                 input = <input ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             }
             return (
-                <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? props.width + 'px' : '' }} >
+                <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? isPercentage(props.width) : '' }} >
                     {prefixText}
                     <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
                         {prefixIcon}
