@@ -9,7 +9,7 @@ export interface ListItem {
 
 export const selectCreateProps = {
 	modelValue: {
-		type: Array as PropType<ListItem[]>,
+		type: [Array, String] as PropType<ListItem[] | string>,
 		required: true,
 		default: () => []
 	},
@@ -57,6 +57,18 @@ export const selectCreateProps = {
 	popoverAttrs: {
 		type: Object as PropType<PopoverProps>,
 		default: () => ({})
+	},
+	multiple: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	repeat: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	disabledDraggable: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 }
 

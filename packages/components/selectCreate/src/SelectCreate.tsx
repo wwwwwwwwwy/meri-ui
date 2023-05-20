@@ -3,9 +3,10 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 import { selectCreateProps, ListItem } from './SelectCreateTypes'
 import Popover from '../../popover'
 import Scrollbar from '../../scrollbar'
-import { IconMeriComponentClose, IconMeriComponentCancel } from 'meri-icon'
+import { IconMeriComponentClose, IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import Draggable from 'vuedraggable'
 import { withEventModifiers } from '../../utils/withEventModifiers'
+import { isString, uniqueId } from 'lodash'
 
 export default defineComponent({
 	name: 'SelectCreate',
@@ -15,7 +16,10 @@ export default defineComponent({
 		const FormItemContext = inject(FormItemContextKey)
 		const modelValue = computed({
 			get() {
-				return props.modelValue || []
+				if (props.multiple) {
+					return props.modelValue || []
+				}
+				return isString(props.modelValue) ? props.modelValue : ''
 			},
 			set(val) {
 				emit('update:modelValue', val)
@@ -60,8 +64,10 @@ export default defineComponent({
 		const isOpen = ref(false)
 		const origin = ref()
 		const hasValue = computed(() => modelValue.value?.length > 0)
+		const clickHandle = () => {
+			isOpen.value = true
+		}
 		const openPopoverFun = () => {
-			console.log(12312312312)
 			active.value = true
 			isOpen.value = true
 			window.addEventListener('click', closePopover, true)
@@ -76,21 +82,61 @@ export default defineComponent({
 
 		const isActive = computed(() => (id: any) => {
 			let flag = false
-			modelValue.value.forEach(item => {
-				if (item.id === id) {
+			if (props.multiple) {
+				;(modelValue.value as ListItem[]).forEach(item => {
+					if (item.id === id) {
+						flag = true
+					}
+				})
+			} else {
+				if (id === modelValue.value) {
 					flag = true
 				}
-			})
+			}
 			return flag
 		})
+		const draggableList = computed(() => {
+			if (props.multiple) {
+				return modelValue.value
+			}
+			return [{ id: modelValue.value, name: modelValue.value }]
+		})
+		const disabledDraggable = computed(() => {
+			if (props.multiple) {
+				return props.disabledDraggable
+			}
+			return false
+		})
 		const addTagFun = (data: ListItem) => {
-			modelValue.value?.push(data)
+			if (props.multiple) {
+				// 如果可以重复选择的话直接添加进去
+				if (props.repeat) {
+					;(modelValue.value as ListItem[])?.push(data)
+				} else {
+					// 找到重复的项进行删除
+					const findIndex = (modelValue.value as ListItem[]).findIndex(item => data.id === item.id)
+					if (findIndex !== -1) {
+						;(modelValue.value as ListItem[])?.splice(findIndex, 1)
+					} else {
+						;(modelValue.value as ListItem[])?.push(data)
+					}
+				}
+			} else {
+				modelValue.value = data.id
+			}
 			updateModelValue()
 			changeModelValue()
 		}
 		const createTagFun = () => {
 			if (searchValue.value) {
-				modelValue.value?.push({ id: searchValue.value, name: searchValue.value, type: 'enter' })
+				if (props.multiple) {
+					;(modelValue.value as ListItem[])?.push({
+						id: uniqueId('create') + '-' + searchValue.value,
+						name: searchValue.value,
+						type: 'create'
+					})
+				}
+
 				searchValue.value = ''
 				updateModelValue()
 				changeModelValue()
@@ -98,7 +144,7 @@ export default defineComponent({
 		}
 		const deleteTagFun = () => {
 			if (!searchValue.value && modelValue.value.length > 0) {
-				modelValue.value.pop()
+				;(modelValue.value as ListItem[]).pop()
 				updateModelValue()
 				changeModelValue()
 			}
@@ -114,18 +160,21 @@ export default defineComponent({
 			emit('input', e)
 		}
 		const deleteOneFun = (index: number) => {
-			modelValue.value?.splice(index, 1)
+			;(modelValue.value as ListItem[])?.splice(index, 1)
 			updateModelValue()
 			changeModelValue()
 		}
 		const clearFun = () => {
 			searchValue.value = ''
-			modelValue.value = []
+			if (props.multiple) {
+				modelValue.value = []
+			} else {
+				modelValue.value = ''
+			}
 			emit('clear')
 			validate()
 		}
 		const closePopover = (e: any) => {
-			console.log(123123)
 			const popover = document.querySelector('.tag-select-popover')
 			if (!origin.value?.targetDomElement?.contains(e.target) && !popover?.contains(e.target) && active.value) {
 				isOpen.value = false
@@ -135,11 +184,16 @@ export default defineComponent({
 			emit('update:modelValue', modelValue.value)
 		}
 		const changeModelValue = () => {
-			emit(
-				'change',
-				modelValue.value,
-				modelValue.value.map(item => item.id)
-			)
+			if (props.multiple) {
+				emit(
+					'change',
+					modelValue.value,
+					(modelValue.value as ListItem[]).map(item => item.id)
+				)
+			} else {
+				emit('change', modelValue.value)
+			}
+
 			validate()
 		}
 		const validate = () => {
@@ -147,7 +201,7 @@ export default defineComponent({
 				FormItemContext?.validate('change')
 			})
 		}
-		expose({ openPopoverFun })
+		expose({ openPopoverFun, origin })
 		const draggable = () => {
 			const classDraggable = {
 				'tag-select': true,
@@ -155,25 +209,32 @@ export default defineComponent({
 				active: active,
 				disabled: props.disabled
 			}
+			const DraggableProps = {
+				onClick: clickHandle,
+				onEnd: moveEndTag,
+				disabled: disabledDraggable.value
+			}
+			const deleteKeydownHandle = props.multiple
+				? withEventModifiers(
+						{
+							onKeydown: deleteTagFun
+						},
+						['delete']
+				  )
+				: {}
 			return (
 				<Draggable
-					ref={origin.value}
-					list={modelValue.value}
+					ref={origin}
+					list={draggableList.value as ListItem[]}
 					class={classDraggable}
 					style={{ width: props.width }}
-					onClick={() => (isOpen.value = true)}
-					onEnd={() => moveEndTag}
+					{...DraggableProps}
+					{...deleteKeydownHandle}
 					{...withEventModifiers(
 						{
 							onKeydown: createTagFun
 						},
 						['enter']
-					)}
-					{...withEventModifiers(
-						{
-							onKeydown: deleteTagFun
-						},
-						['delete']
 					)}
 				>
 					{{
@@ -200,6 +261,11 @@ export default defineComponent({
 										placeholder={modelValue.value.length > 0 ? '' : props.placeholder}
 										onInput={inputSearchFun}
 									></input>
+
+									<div class={['tag-select_arrow', isOpen.value ? ' is-active' : '']}>
+										<IconMeriComponentArrowDown />
+									</div>
+
 									{props.clearable && hasValue.value ? (
 										<div
 											class="tag-select_clear"
@@ -250,10 +316,8 @@ export default defineComponent({
 									})}
 								</div>
 							</Scrollbar>
-						) : slots.empty?.() ? (
-							<div class="empty-box">暂无内容</div>
 						) : (
-							''
+							slots.empty?.() || <div class="empty-box">暂无内容</div>
 						)}
 					</Fragment>
 				)

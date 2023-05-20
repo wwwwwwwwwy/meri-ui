@@ -10,6 +10,7 @@
   transition: border-color 0.2s;
   background-color: #fff;
   box-sizing: border-box;
+  cursor: pointer;
   &:hover {
     border: 1px solid var(--blue-600);
   }
@@ -83,8 +84,25 @@
       display: flex;
     }
   }
+  .tag-select_arrow {
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    z-index: 1;
+    height: 16px;
+    svg {
+      transition: transform 0.2s;
+    }
+    &.is-active svg{
+      transform: rotate(-180deg);
+    }
+  }
   .tag-select_clear {
+    background-color: #fff;
     cursor: pointer;
+    z-index: 2;
     display: none;
     align-items: center;
     position: absolute;
@@ -127,7 +145,7 @@
   }
   .empty-box {
     color: var(--describe-color);
-    height: 32px;
+    min-height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
