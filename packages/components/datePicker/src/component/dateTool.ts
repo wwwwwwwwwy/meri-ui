@@ -116,6 +116,13 @@ export const helpGetDefaultValue = (modelValue: string, isRange: boolean, select
             } else {
                 selectedYear = dayjs(selectResultStartTime).year().toString();
                 formatType === 'YYYY.MM.DD' && (selectedMonth = (dayjs(selectResultStartTime).month() + 2).toString());
+                if (Number(selectedMonth) > 12) {
+                    selectedYear = (Number(selectedYear) + 1).toString()
+                    selectedMonth = '1'
+                } else {
+                    selectedYear = selectedYear.toString()
+                    selectedMonth = selectedMonth.toString()
+                }
             }
         }
     }
