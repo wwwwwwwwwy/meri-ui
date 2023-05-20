@@ -7,11 +7,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const select = ref([
-	{ id: 1, name: '第一个' },
-	{ id: 2, name: '第二个' },
-	{ id: 3, name: '第三个' }
-])
+const select = ref('')
 const options = ref([
 	{ id: 11, name: '第一个111111111111111111111111111' },
 	{ id: 2, name: '第二个' },

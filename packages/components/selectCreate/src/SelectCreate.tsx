@@ -6,7 +6,7 @@ import Scrollbar from '../../scrollbar'
 import { IconMeriComponentClose, IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import Draggable from 'vuedraggable'
 import { withEventModifiers } from '../../utils/withEventModifiers'
-import { isString, uniqueId } from 'lodash'
+import { isNumber, isString, uniqueId } from 'lodash'
 
 export default defineComponent({
 	name: 'SelectCreate',
@@ -19,7 +19,7 @@ export default defineComponent({
 				if (props.multiple) {
 					return props.modelValue || []
 				}
-				return isString(props.modelValue) ? props.modelValue : ''
+				return props.modelValue
 			},
 			set(val) {
 				emit('update:modelValue', val)
@@ -99,7 +99,8 @@ export default defineComponent({
 			if (props.multiple) {
 				return modelValue.value
 			}
-			return [{ id: modelValue.value, name: modelValue.value }]
+			const option = options.value.find(item => item.id === modelValue.value)
+			return modelValue.value ? [option] : []
 		})
 		const disabledDraggable = computed(() => {
 			if (props.multiple) {
@@ -121,10 +122,10 @@ export default defineComponent({
 						;(modelValue.value as ListItem[])?.push(data)
 					}
 				}
+				updateModelValue()
 			} else {
 				modelValue.value = data.id
 			}
-			updateModelValue()
 			changeModelValue()
 		}
 		const createTagFun = () => {
@@ -151,7 +152,6 @@ export default defineComponent({
 		}
 		const moveEndTag = (evt: any, originalEvent: any) => {
 			emit('moveEnd', evt, originalEvent)
-			console.log(modelValue.value)
 			updateModelValue()
 			changeModelValue()
 		}

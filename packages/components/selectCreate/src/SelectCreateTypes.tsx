@@ -60,7 +60,7 @@ export const selectCreateProps = {
 	},
 	multiple: {
 		type: Boolean as PropType<boolean>,
-		default: true
+		default: false
 	},
 	repeat: {
 		type: Boolean as PropType<boolean>,
