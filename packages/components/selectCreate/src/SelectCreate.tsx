@@ -1,4 +1,4 @@
-import { defineComponent, computed, ref, nextTick, inject, h, withModifiers, Fragment } from 'vue'
+import { defineComponent, computed, ref, nextTick, inject, h, withModifiers, Fragment, onMounted } from 'vue'
 import { FormItemContextKey } from '../../utils/injectionKey'
 import { selectCreateProps, ListItem } from './SelectCreateTypes'
 import Popover from '../../popover'
@@ -6,8 +6,8 @@ import Scrollbar from '../../scrollbar'
 import { IconMeriComponentClose, IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import Draggable from 'vuedraggable'
 import { withEventModifiers } from '../../utils/withEventModifiers'
-import { isNumber, isString, uniqueId } from 'lodash'
-
+import { escapeRegExp, uniqueId } from 'lodash'
+import Msearch from '../../search'
 export default defineComponent({
 	name: 'SelectCreate',
 	props: selectCreateProps,
@@ -29,6 +29,8 @@ export default defineComponent({
 			get() {
 				if (props.multiple) {
 					return props.modelValue || []
+				} else {
+					searchValue.value = activeName.value
 				}
 				return props.modelValue
 			},
@@ -56,10 +58,8 @@ export default defineComponent({
 			}
 			return [...options.value, ...createOptions.value]
 		})
+		const activeName = computed(() => optionsList.value.find(item => item.id === props.modelValue)?.name || '')
 		const search = ref('')
-		if (!props.multiple) {
-			search.value = optionsList.value.find(item => item.name === props.modelValue)?.name || ''
-		}
 		const searchValue = computed({
 			get() {
 				if (typeof props.searchValue !== 'undefined') {
@@ -68,11 +68,11 @@ export default defineComponent({
 				return search.value
 			},
 			set(val: string) {
+				search.value = val
 				if (typeof props.searchValue !== 'undefined') {
 					emit('update:searchValue', val)
 					return val
 				}
-				search.value = val
 				return val
 			}
 		})
@@ -86,8 +86,12 @@ export default defineComponent({
 		const origin = ref()
 		const hasValue = computed(() => draggableList.value?.length > 0)
 		const clickHandle = () => {
+			if (props.disabled) {
+				return
+			}
 			isOpen.value = true
 		}
+		const scrollbarRef = ref()
 		const openPopoverFun = () => {
 			searchValue.value = ''
 			active.value = true
@@ -140,7 +144,14 @@ export default defineComponent({
 			}
 			return draggableList.value.length > 0 ? (draggableList.value[0] as ListItem)?.name : props.placeholder
 		})
-
+		const readonly = computed(() => {
+			if (props.multiple) {
+				return !active.value
+			} else if (props.panelHeader) {
+				return true
+			}
+			return false
+		})
 		const addTagFun = (data: ListItem) => {
 			if (props.multiple) {
 				// 如果可以重复选择的话直接添加进去
@@ -192,7 +203,11 @@ export default defineComponent({
 			changeModelValue()
 		}
 		const inputSearchFun = (e: any) => {
-			searchValue.value = e.target.value
+			if (props.panelHeader) {
+				searchValue.value = e
+			} else {
+				searchValue.value = e?.target?.value
+			}
 			emit('input', e)
 		}
 		const deleteOneFun = (index: number) => {
@@ -238,6 +253,17 @@ export default defineComponent({
 			})
 		}
 		expose({ openPopoverFun, origin })
+		const onScrollbarMounted = () => {
+			if (!props.multiple) {
+				nextTick(() => {
+					const index = options.value.findIndex(item => item.id === props.modelValue)
+					if (index >= 2) {
+						const scrollTop = (index - 2) * 40
+						scrollbarRef.value.scrollTo(0, scrollTop)
+					}
+				})
+			}
+		}
 		const items = (data: { element: { name: any }; index: number }) => {
 			return (
 				<div class="select-create_tag-box">
@@ -250,7 +276,7 @@ export default defineComponent({
 							deleteOneFun(data.index)
 						}, ['stop'])}
 					>
-						<IconMeriComponentClose />
+						{props.disabled ? '' : <IconMeriComponentClose />}
 					</div>
 				</div>
 			)
@@ -258,14 +284,16 @@ export default defineComponent({
 		const draggable = () => {
 			const classDraggable = {
 				'select-create': true,
+				'panel-header': props.panelHeader,
 				clearable: props.clearable,
+				'search-value': !!props.modelValue,
 				active: active.value,
 				disabled: props.disabled
 			}
 			const DraggableProps = {
 				onClick: clickHandle,
 				onEnd: moveEndTag,
-				disabled: disabledDraggable.value
+				disabled: props.disabled || disabledDraggable.value
 			}
 			const deleteKeydownHandle = props.multiple
 				? withEventModifiers(
@@ -301,17 +329,17 @@ export default defineComponent({
 							<Fragment>
 								<div class="select-create_input">
 									<input
-										value={searchValue.value}
+										value={props.panelHeader && !props.multiple ? activeName.value : searchValue.value}
 										placeholder={placeholder.value}
 										onInput={inputSearchFun}
-										readonly={!active.value}
+										readonly={readonly.value}
 									></input>
 
 									<div class={['select-create_arrow', isOpen.value ? ' is-active' : '']}>
 										<IconMeriComponentArrowDown />
 									</div>
 
-									{props.clearable && hasValue.value ? (
+									{props.clearable && hasValue.value && !props.disabled ? (
 										<div
 											class="select-create_clear"
 											onClick={even => {
@@ -329,6 +357,46 @@ export default defineComponent({
 				</Draggable>
 			)
 		}
+		const panelHeader = () => {
+			return props.panelHeader ? (
+				<div class="select-create_search">
+					<Msearch placeholder={props.searchPlaceholder} clearable={false} onChange={inputSearchFun} />
+				</div>
+			) : null
+		}
+		const scrollbar = () => {
+			return hasSearchOptions.value ? (
+				<Scrollbar content-max-height={props.maxHeight} ref={scrollbarRef} onMounted={onScrollbarMounted}>
+					<div class="select-create_options">
+						{optionsList.value.map(item => {
+							if (item.name.includes(searchValue.value)) {
+								return (
+									<div
+										v-ellipsis
+										class={[
+											'opiton-item',
+											'm-ellipsis',
+											isActive.value(item.id) ? 'opiton-item-active' : ''
+										]}
+										onClick={() => addTagFun(item)}
+									>
+										<span
+											innerHTML={item.name.replace(
+												new RegExp(escapeRegExp(searchValue.value), 'gi'),
+												`<span style="color:var(--primary-color)">$&</span>`
+											)}
+										></span>
+									</div>
+								)
+							}
+							return ''
+						})}
+					</div>
+				</Scrollbar>
+			) : (
+				slots.empty?.() || <div class="empty-box">暂无内容</div>
+			)
+		}
 		const content = () => {
 			return (
 				slots.options?.(options.value) || (
@@ -336,46 +404,22 @@ export default defineComponent({
 						{props.optionTypeTab ? (
 							<m-tabs v-model={tabActive} data={props.tabDataAndOptions} {...props.tabAttrs} />
 						) : null}
-						{hasSearchOptions.value ? (
-							<Scrollbar
-								content-max-height={`calc(${props.maxHeight} - ${props.optionTypeTab ? 57 : 16}px)`}
-							>
-								<div class="select-create_options">
-									{options.value.map(item => {
-										if (item.name.includes(searchValue.value)) {
-											return (
-												<div
-													v-ellipsis
-													class={[
-														'opiton-item',
-														'm-ellipsis',
-														isActive.value(item.id) ? 'opiton-item-active' : ''
-													]}
-													onClick={() => addTagFun(item)}
-												>
-													{item.name}
-												</div>
-											)
-										}
-										return ''
-									})}
-								</div>
-							</Scrollbar>
-						) : (
-							slots.empty?.() || <div class="empty-box">暂无内容</div>
-						)}
+						{panelHeader()}
+						{scrollbar()}
 					</Fragment>
 				)
 			)
 		}
+		const maxHeight = props.panelHeader ? props.maxHeight + 48 : props.maxHeight + 16
 		return () => (
 			<Popover
 				{...props.popoverAttrs}
 				trigger="manually"
 				isOpen={isOpen.value}
-				class="select-create-popover"
+				class={{ 'select-create-popover': true, 'panel-header': props.panelHeader }}
 				onShow={openPopoverFun}
 				onHide={hidePopoverFun}
+				style={{ '--select-create-popover-max-height': maxHeight + 'px' }}
 			>
 				{{
 					default: () => draggable(),

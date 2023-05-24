@@ -2,6 +2,7 @@
 	<div class="abc">
 		<m-select-create ref="aaa" v-model="select" :options="options" />
 		<m-select-create ref="aaa" v-model="select1" :options="options" :multiple="false" />
+		<m-select-create ref="aaa" v-model="select2" :options="options" :multiple="false" panelHeader />
 	</div>
 </template>
 
@@ -12,7 +13,9 @@ const select = ref([
 	{ id: 1, name: '11111111111111111111111111111' },
 	{ id: 2, name: '2222222222222222222' }
 ])
-const select1 = ref(2)
+
+const select1 = ref(7)
+const select2 = ref(6)
 const options = ref([
 	{ id: 1, name: '11111111111111111111111111111' },
 	{ id: 2, name: '2222222222222222222' },
