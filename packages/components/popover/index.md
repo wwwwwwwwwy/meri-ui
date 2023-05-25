@@ -124,3 +124,13 @@ sidebarDepth: 2
 | manuallyHide   | -    | 手动隐藏Popover |
 | manuallyOpen   | -    | 手动展开Popover |
 | popoverRef   | -    | Popover的ref |
+
+### v-ellipsis指令参数
+
+| **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
+| ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
+| disabled | boolean | - | false | 是否禁用 |
+| theme | string | 'light' | false | 主题 |
+| title | string | - | innerHTML | 显示的内容 |
+| enterable | boolean | - | true | 鼠标是否可移入tips |
+| time | munber | - | 300 | 延迟的时间 |
