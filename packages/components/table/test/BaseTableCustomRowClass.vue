@@ -6,7 +6,15 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :rowClassName="rowClassName" :checkbox="true">
+		<m-table
+			:columns="list"
+			:dataSource="data"
+			:setting="true"
+			:activeRows="activeRow"
+			:rowClassName="rowClassName"
+			:checkbox="true"
+			@rowClick="rowClick"
+		>
 		</m-table>
 	</div>
 </template>
@@ -44,11 +52,24 @@ export default defineComponent({
 			}))
 		)
 
-		const rowClassName = (row: Row, rowIndex: number) => {
-			return rowIndex % 5 ? 'on' : ''
+		const activeRow = ref(['id-4', 'id-5'])
+
+		// 点击事件
+		const rowClick = (e:Event,row: Row) => {
+			console.log(row);
+			if (activeRow.value.includes(row.id)) {
+				activeRow.value = activeRow.value.filter(item => item !== row.id)
+				return
+			} else {
+				activeRow.value.push(row.id)
+			}
 		}
 
-		return { list, data, rowClassName }
+		const rowClassName = (row: Row, rowIndex: number) => {
+			return rowIndex === 7 ? 'on' : ''
+		}
+
+		return { list, data, rowClassName, activeRow, rowClick }
 	}
 })
 </script>
@@ -58,7 +79,7 @@ export default defineComponent({
 	height: 450px;
 }
 
-.on.meri-table-element-tr .meri-table-element-td{
-	background: red;
+.on.meri-table-element-tr .meri-table-element-td {
+	background: var(--blue-300);
 }
 </style>

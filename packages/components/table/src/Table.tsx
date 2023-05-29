@@ -663,15 +663,26 @@ const Table = defineComponent({
 		}
 
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
-			let customRowClass = ''
+			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
 
-			if (props.rowClassName) customRowClass = props.rowClassName(row, rowIndex)
+			console.log(row.id)
 
-			customRowClass = `meri-table-element-tr meri-table-body-tr ${customRowClass}`
+			// 如果有自定义样式则添加
+			if (props.rowClassName) {
+				const customRowClass = props.rowClassName(row, rowIndex)
+				if (customRowClass) {
+					rowClass.push(customRowClass)
+				}
+			}
+
+			// 如果当前行高亮则添加对应得高亮样式
+			if (props.activeRows?.includes(row.id)) {
+				rowClass.push('meri-table-body-tr-active')
+			}
 
 			return (
 				<>
-					<tr class={customRowClass} key={row.id} onClick={e => rowClick(e, row)}>
+					<tr class={rowClass} key={row.id} onClick={e => rowClick(e, row)}>
 						{row.slot && slots.row ? (
 							slots.row({ row, index: rowIndex })
 						) : (

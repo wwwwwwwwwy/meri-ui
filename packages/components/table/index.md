@@ -146,6 +146,7 @@ sidebarDepth: 2
 | resizable        | Boolean                                                                                             | true/ false                          | false     | 是否可以通过设置面板拖拽列的排序（合并表头的情况下无效） |
 | disableSelectAll | Boolean                                                                                             | true/ false                          | false     | 禁用全选 CheckBox                                        |
 | rowClassName     | `(row: Row, rowIndex: number) => string`                                                            |                                      | undefined | 自定义行样式                                             |
+| activeRows       | String[]                                                                                            | 例如：`["id-1"]`                     | undefined | 需要高亮显示的行                                         |
 
 ### Column Attr
 
