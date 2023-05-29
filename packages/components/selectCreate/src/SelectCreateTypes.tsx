@@ -36,6 +36,14 @@ export const selectCreateProps = {
 		type: String as PropType<string>,
 		default: '请选择'
 	},
+	searchPlaceholder :{
+		type: String as PropType<string>,
+		default: '搜索或添加选项'
+	},
+	panelHeader:{
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 	optionTypeTab: {
 		type: Boolean as PropType<boolean>,
 		default: false
@@ -52,7 +60,7 @@ export const selectCreateProps = {
 	},
 	maxHeight: {
 		type: String as PropType<string>,
-		default: '300px'
+		default: 280
 	},
 	popoverAttrs: {
 		type: Object as PropType<PopoverProps>,
