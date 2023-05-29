@@ -58,7 +58,7 @@ sidebarDepth: 2
 
 创建并选中未包含在初始选项中的条目
 
-通过使用 allow-create 属性，用户可以通过输入框创建新项目。 为了使 allow-create 正常工作， searchable 的值必须为 true，点击回车确认。
+点击回车确认。多选的绑定值格式为[{id,name}]形式
 
 <demo src="./test/allowCreate.vue" langue="vue"  title="用法说明" desc="创建并选中未包含在初始选项中的条目">
 </demo>
@@ -152,3 +152,38 @@ sidebarDepth: 2
 | label    | string  | --     | ''     | 选项展示的值, 一般绑定 name                 |
 | html     | string  | --     | ''     | 选项可以渲染 html 字符串, 优先级比 label 高 |
 | disabled | boolean | --     | false  | 是否禁用该选项                              |
+
+## SelectCreate Props
+
+### Attributes
+
+| 名称                               | 类型                                                         | 可选值 | 默认值         | 说明                      |
+| ---------------------------------- | ------------------------------------------------------------ | ------ | -------------- | ------------------------- |
+| v-model                            | string \| { id: string \| number；name: string \| number }[] | --     | ''             | 选项的值,一般绑定 id 值   |
+| searchValue \| v-model:searchValue | string                                                       | --     | ''             | 搜索框的值                |
+| clearable                          | boolean                                                      | --     | true           | 是否可以清空              |
+| disabled                           | boolean                                                      | --     | false          | 禁用整个组件              |
+| placeholder                        | string                                                       | --     | 请选择         |                           |
+| searchPlaceholder                  | string                                                       | --     | 搜索或添加选项 |                           |
+| panelHeader                        | boolean                                                      | --     | false          | 是否再下拉框中搜索        |
+| maxHeight                          | number                                                       | --     | 280            | 下拉框高度                |
+| popoverAttrs                       | PopoverProps                                                 | --     | {}             | popover组件的属性         |
+| multiple                           | boolean                                                      | --     | true           | 是否多选                  |
+| repeat                             | boolean                                                      | --     | false          | 是否可以重复选择          |
+| disabledDraggable                  | boolean                                                      | --     | false          | 是否禁用排序              |
+| optionTypeTab                      | boolean                                                      | --     | false          | 是否使用Tab形式的下拉选项 |
+| tabDataAndOptions                  | object                                                       | --     | {}             | tab的data属性             |
+| tabAttrs                           | object                                                       | --     | {}             | tab组件的属性             |
+
+### SelectCreate 事件
+
+| 名称 | 说明                   | **回调参数**           |
+| :----- | :--------------------- | ---------------------- |
+| clear | 点击清空按钮触发事件 | -- |
+| input | 搜索框输入触发事件 | 输入框值 |
+| change | 选中值改变触发事件 | val，目前的选中值 |
+| moveEnd | 移动排序触发事件 | val，移动元素的对象 |
+| show | Popover 显示后触发事件 | -- |
+| hide | Popover 隐藏后触发事件 | -- |
+| createSelect | 创建标签后触发的事件 | val，创建的值 |
+| deleteSelect | 删除tag的事件 | val，当前删除的值 |

@@ -43,6 +43,7 @@ export default defineComponent({
 		const options = computed({
 			get() {
 				if (props.optionTypeTab) {
+					console.log(searchValue.value);
 					return props.tabDataAndOptions?.find(item => item.id === tabActive.value)?.options || []
 				}
 				return props.options
@@ -53,9 +54,6 @@ export default defineComponent({
 		})
 		const createOptions = ref<ListItem[]>([])
 		const optionsList = computed(() => {
-			if (props.multiple) {
-				return options.value
-			}
 			return [...options.value, ...createOptions.value]
 		})
 		const activeName = computed(() => optionsList.value.find(item => item.id === props.modelValue)?.name || '')
@@ -78,12 +76,13 @@ export default defineComponent({
 		})
 		const hasSearchOptions = computed(
 			() =>
-				options.value.filter((item: { name: string | string[] }) => item.name.includes(searchValue.value))
+				optionsList.value.filter((item: { name: string | string[] }) => item.name.includes(searchValue.value))
 					.length > 0
 		)
 		const active = ref(false)
 		const isOpen = ref(false)
 		const origin = ref()
+		const MsearchRef = ref()
 		const hasValue = computed(() => draggableList.value?.length > 0)
 		const clickHandle = () => {
 			if (props.disabled) {
@@ -98,6 +97,11 @@ export default defineComponent({
 			isOpen.value = true
 			window.addEventListener('click', closePopover, true)
 			emit('show')
+			if (props.panelHeader) {
+				nextTick(() => {
+					MsearchRef.value.inputRef.focus()
+				})
+			}
 		}
 		const hidePopoverFun = () => {
 			window.removeEventListener('click', closePopover, true)
@@ -129,8 +133,16 @@ export default defineComponent({
 			if (props.multiple) {
 				return modelValue.value
 			}
-			const option = optionsList.value.find(item => item.id === modelValue.value)
-			return modelValue.value ? [option] : []
+			let arrTab: any[] = []
+			if (props.optionTypeTab) {
+				props.tabDataAndOptions.forEach(item => {
+					if (item.id !== tabActive.value) {
+						arrTab = [...arrTab, ...item.options]
+					}
+				})
+			}
+			const option = [...optionsList.value, ...arrTab].find(item => item.id === modelValue.value)
+			return modelValue.value ? option ? [option] : [] : []
 		})
 		const disabledDraggable = computed(() => {
 			if (props.multiple) {
@@ -150,7 +162,7 @@ export default defineComponent({
 			} else if (props.panelHeader) {
 				return true
 			}
-			return false
+			return !active.value
 		})
 		const addTagFun = (data: ListItem) => {
 			if (props.multiple) {
@@ -174,7 +186,7 @@ export default defineComponent({
 			changeModelValue()
 		}
 		const createSelectFun = () => {
-			if (searchValue.value) {
+			if (searchValue.value && !hasSearchOptions.value) {
 				const params = {
 					id: uniqueId('create') + '-' + searchValue.value,
 					name: searchValue.value,
@@ -183,9 +195,9 @@ export default defineComponent({
 				addTagFun(params)
 				if (props.multiple) {
 					searchValue.value = ''
-				} else {
-					createOptions.value.push(params)
 				}
+				searchValue.value = ''
+				createOptions.value.push(params)
 				emit('createSelect', params)
 			}
 		}
@@ -198,6 +210,8 @@ export default defineComponent({
 			}
 		}
 		const moveEndTag = (evt: any, originalEvent: any) => {
+			console.log(evt)
+			console.log(originalEvent)
 			emit('moveEnd', evt, originalEvent)
 			updateModelValue()
 			changeModelValue()
@@ -256,7 +270,7 @@ export default defineComponent({
 		const onScrollbarMounted = () => {
 			if (!props.multiple) {
 				nextTick(() => {
-					const index = options.value.findIndex(item => item.id === props.modelValue)
+					const index = optionsList.value.findIndex(item => item.id === props.modelValue)
 					if (index >= 2) {
 						const scrollTop = (index - 2) * 40
 						scrollbarRef.value.scrollTo(0, scrollTop)
@@ -329,7 +343,9 @@ export default defineComponent({
 							<Fragment>
 								<div class="select-create_input">
 									<input
-										value={props.panelHeader && !props.multiple ? activeName.value : searchValue.value}
+										value={
+											props.panelHeader && !props.multiple ? activeName.value : searchValue.value
+										}
 										placeholder={placeholder.value}
 										onInput={inputSearchFun}
 										readonly={readonly.value}
@@ -359,8 +375,21 @@ export default defineComponent({
 		}
 		const panelHeader = () => {
 			return props.panelHeader ? (
-				<div class="select-create_search">
-					<Msearch placeholder={props.searchPlaceholder} clearable={false} onChange={inputSearchFun} />
+				<div
+					class="select-create_search"
+					{...withEventModifiers(
+						{
+							onKeydown: createSelectFun
+						},
+						['enter']
+					)}
+				>
+					<Msearch
+						ref={MsearchRef}
+						placeholder={props.searchPlaceholder}
+						clearable={false}
+						onChange={inputSearchFun}
+					/>
 				</div>
 			) : null
 		}
@@ -394,7 +423,13 @@ export default defineComponent({
 					</div>
 				</Scrollbar>
 			) : (
-				slots.empty?.() || <div class="empty-box">暂无内容</div>
+				slots.empty?.() || (
+					<div class="select-create_options">
+						<div class={['opiton-item', 'm-ellipsis']} onClick={createSelectFun}>
+							添加「<b>{searchValue.value}</b>」为选项
+						</div>
+					</div>
+				)
 			)
 		}
 		const content = () => {
@@ -402,7 +437,7 @@ export default defineComponent({
 				slots.options?.(options.value) || (
 					<Fragment>
 						{props.optionTypeTab ? (
-							<m-tabs v-model={tabActive} data={props.tabDataAndOptions} {...props.tabAttrs} />
+							<m-tabs v-model={tabActive.value} data={props.tabDataAndOptions} {...props.tabAttrs} />
 						) : null}
 						{panelHeader()}
 						{scrollbar()}
@@ -410,7 +445,13 @@ export default defineComponent({
 				)
 			)
 		}
-		const maxHeight = props.panelHeader ? props.maxHeight + 48 : props.maxHeight + 16
+		const maxHeight = props.panelHeader
+			? props.optionTypeTab
+				? props.maxHeight + 48 + 46
+				: props.maxHeight + 48
+			: props.optionTypeTab
+			? props.maxHeight + 16 + 46
+			: props.maxHeight + 16
 		return () => (
 			<Popover
 				{...props.popoverAttrs}
