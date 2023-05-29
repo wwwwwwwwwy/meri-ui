@@ -54,6 +54,7 @@ import * as Icons from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
+import { String } from 'lodash'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -431,9 +432,9 @@ const Table = defineComponent({
 			// 单元格上的样式
 			const thClassList = GetScrollClass(col, ['meri-table-element-th', col.sorter ? 'operate' : ''])
 
-            const bind = { theme: 'dark', 'mouse-leave-delay': 30000 }
-            
-            const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips;
+			const bind = { theme: 'dark', 'mouse-leave-delay': 30000 }
+
+			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
 
 			return (
 				<th
@@ -662,9 +663,15 @@ const Table = defineComponent({
 		}
 
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
+			let customRowClass = ''
+
+			if (props.rowClassName) customRowClass = props.rowClassName(row, rowIndex)
+
+			customRowClass = `meri-table-element-tr meri-table-body-tr ${customRowClass}`
+
 			return (
 				<>
-					<tr class="meri-table-element-tr meri-table-body-tr" key={row.id} onClick={e => rowClick(e, row)}>
+					<tr class={customRowClass} key={row.id} onClick={e => rowClick(e, row)}>
 						{row.slot && slots.row ? (
 							slots.row({ row, index: rowIndex })
 						) : (

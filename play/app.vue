@@ -1,3 +1,9 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
 	<div class="abc">
 		<m-select-create ref="aaa" v-model="select" :options="options" />
@@ -6,8 +12,29 @@
 	</div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
+import { Row } from '../dist/dist/table/src/TableProps'
+export default defineComponent({
+	components: {},
+	setup() {
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
 
 const select = ref([
 	{ id: 1, name: '11111111111111111111111111111' },
@@ -30,11 +57,13 @@ const options = ref([
 	{ id: 11, name: '11' }
 ])
 </script>
-<style lang="less" scoped>
-.abc {
-	height: 80vh;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+<style>
+.container {
+	width: 100%;
+	height: 450px;
+}
+
+.on.meri-table-element-tr .meri-table-element-td{
+	background: red;
 }
 </style>

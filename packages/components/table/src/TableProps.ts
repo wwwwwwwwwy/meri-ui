@@ -269,6 +269,11 @@ export type Parent<T> = {
 	parent?: T
 }
 
+// 当前行样式
+export const rowClassName = {
+	type: Function as PropType<(row: Row, rowIndex: number) => string>
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -281,5 +286,6 @@ export default {
 	dragColumn,
 	mergeMethod,
 	columnLine,
-	resizable
+	resizable,
+	rowClassName
 }
