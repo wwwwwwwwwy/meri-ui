@@ -1,122 +1,94 @@
 <template>
 	<div class="select">
-		<section>
-			<div>自定义下拉列表内容-标签</div>
-			<m-select v-model="selectValue" :options="list" multiple allow-create searchable mode="tags">
-				<m-option v-for="item in list" :key="item.id" :value="item.id" :label="item.name"> </m-option>
-			</m-select>
-		</section>
-		<section>
-			<div>带Tab下拉</div>
-			<m-select
-				v-model="selectValue1"
-				clearable
-				searchable
-				allow-create
-				mode="tags"
-				:maxTagCount="5"
-				:maxTagWidth="78"
-				multiple
-				:options="[...list2, ...list1]"
-			>
-			<!-- <m-option v-for="item in list1" :key="item.id" :value="item.id" :label="item.name"> </m-option> -->
-				<div class="tab">
-					<m-tabs :data="items" v-model="tabActive" style="margin: auto; margin-bottom: 8px"></m-tabs>
-				</div>
-				<section v-show="tabActive === '1'">
-					<m-option v-for="item in list1" :key="item.id" :value="item.id" :label="item.name"> </m-option>
-				</section>
-				<section v-show="tabActive === '2'">
-					<m-option v-for="item in list2" :key="item.id" :value="item.id" :label="item.name"> </m-option>
-				</section>
-			</m-select>
-		</section>
+		<div class="">
+			<span>多选</span>
+			<m-select-create v-model="select" :options="options" />
+		</div>
+		<div class="">
+			<span>单选，触发器搜索</span>
+			<m-select-create v-model="select1" :options="options" :multiple="false" />
+		</div>
+		<div class="">
+			<span>单选，下拉框内搜索</span>
+			<m-select-create v-model="select2" :options="options" :multiple="false" panelHeader />
+		</div>
+		<div class="">
+			<span>tab类型</span>
+			<m-select-create  v-model="select3" option-type-tab :tab-data-and-options="items" :multiple="false" />
+		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const selectValue = ref(['1231231'])
-const selectValue1 = ref(['11','aaa'])
-
-const tabActive = ref('1')
+const select = ref([
+	{ id: 1, name: '11111111111111111111111111111' },
+	{ id: 2, name: '2222222222222222222' }
+])
+const select1 = ref(7)
+const select2 = ref(6)
+const select3 = ref('')
+const options = ref([
+	{ id: 1, name: '11111111111111111111111111111' },
+	{ id: 2, name: '2222222222222222222' },
+	{ id: 3, name: '33333333333333333' },
+	{ id: 4, name: '3444444444444444' },
+	{ id: 5, name: '5555555555' },
+	{ id: 6, name: '666666666' },
+	{ id: 7, name: '7' },
+	{ id: 8, name: '8' },
+	{ id: 9, name: '9' },
+	{ id: 10, name: '10' },
+	{ id: 11, name: '11' }
+])
 const items = ref<any[]>([
-	{
-		id: '1',
-		name: `专用信息`,
-		disabled: false
-	},
-	{
-		id: '2',
-		name: `通用信息`,
-		disabled: false
-	}
+  {
+    id: '1',
+    name: '指标',
+    disabled: false,
+    options: options.value
+  },
+  {
+    id: '2',
+    name: '运算符号',
+    disabled: false,
+    options: [
+      {
+        id: '+',
+        name: '+'
+      },
+      {
+        id: '-',
+        name: '-'
+      },
+      {
+        id: 'x',
+        name: 'x'
+      },
+      {
+        id: '÷',
+        name: '÷'
+      },
+      {
+        id: '(',
+        name: '('
+      },
+      {
+        id: ')',
+        name: ')'
+      }
+    ]
+  }
 ])
-
-const list = ref([
-	{
-		id: '123123',
-		name: '选项1',
-		color: '#0091ff'
-	},
-	{
-		id: '22222',
-		name: '选项2',
-		color: '#237B19'
-	},
-	{
-		id: '33333',
-		name: '选项3',
-		color: '#AA7803'
-	}
-])
-
-const list1 = ref([
-	{
-		id: 'a',
-		name: '专用选项1'
-	},
-	{
-		id: 'ba',
-		name: '专用选项2'
-	},
-	{
-		id: 'asd',
-		name: '专用选项3'
-	}
-])
-
-const list2 = ref([
-	{
-		id: 'asdasd',
-		name: '通用选项1'
-	},
-	{
-		id: 'aaa',
-		name: '通用选项2'
-	},
-	{
-		id: 'zzzz',
-		name: '通用选项3'
-	}
-])
-const list3 = ref([...list1.value,...list2.value])
 </script>
 
 <style lang="less" scoped>
 .select {
 	display: flex;
-	justify-content: space-between;
-	font-size: var(--font-m);
-	& > section {
-		margin-right: 20px;
-		> div {
-			margin-bottom: 5px;
-		}
+	& > div {
+		display: flex;
+		flex-direction: column;
+		margin-right: 100px;
 	}
-}
-.tab {
-	display: flex;
-	align-items: center;
 }
 </style>

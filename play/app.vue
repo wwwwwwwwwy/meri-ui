@@ -55,8 +55,8 @@ export default defineComponent({
 		const activeRow = ref(['id-4', 'id-5'])
 
 		// 点击事件
-		const rowClick = (e:Event,row: Row) => {
-			console.log(row);
+		const rowClick = (e: Event, row: Row) => {
+			console.log(row)
 			if (activeRow.value.includes(row.id)) {
 				activeRow.value = activeRow.value.filter(item => item !== row.id)
 				return

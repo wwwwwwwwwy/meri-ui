@@ -176,7 +176,7 @@ export default defineComponent({
 			// </div>
 		)
 	},
-	emits: ['onHStart', 'onHEnd', 'onScroll', 'onWStart', 'onWEnd'],
+	emits: ['hStart', 'hEnd', 'scroll', 'wStart', 'wEnd', 'mounted'],
 	setup(props, { emit, slots, expose }) {
 		const data: any = reactive({
 			observer: null, // 监听变化
@@ -224,6 +224,7 @@ export default defineComponent({
 			// 监听鼠标拖动事件
 			document.addEventListener('mousemove', onBarDragMove, false)
 			document.addEventListener('mouseup', onMouseUp, false)
+			emit('mounted')
 		})
 		const theWidth = computed(() => {
 			return Number(props.width) ? `${props.width}px` : props.width
@@ -555,9 +556,9 @@ export default defineComponent({
 				if (canEmited) {
 					if (newV === 0) {
 						canEmited = false
-						emit('onHStart', p, dom)
+						emit('hStart', p, dom)
 					} else if (data.trickH - data.barHTall - newV <= props.scrollOffset) {
-						emit('onHEnd', p, dom)
+						emit('hEnd', p, dom)
 						canEmited = false
 					}
 				} else {
@@ -565,7 +566,7 @@ export default defineComponent({
 						canEmited = true
 					}
 				}
-				emit('onScroll', p, dom)
+				emit('scroll', p, dom)
 			}
 		)
 		watch(
@@ -589,10 +590,10 @@ export default defineComponent({
 				if (canEmited) {
 					if (newV === 0) {
 						canEmited = false
-						emit('onWStart', p, dom)
+						emit('wStart', p, dom)
 					} else if (data.trickW - data.barWTall - newV <= props.scrollOffset) {
 						canEmited = false
-						emit('onWEnd', p, dom)
+						emit('wEnd', p, dom)
 					}
 				} else {
 					if (!(data.trickW - data.barWTall - newV <= props.scrollOffset)) {
@@ -600,7 +601,7 @@ export default defineComponent({
 					}
 				}
 
-				emit('onScroll', p, dom)
+				emit('scroll', p, dom)
 			}
 		)
 		watch(

@@ -91,6 +91,7 @@
     "meri-icon": "^1.2.5",
     "npm-auto-bump-patch": "^1.0.4",
     "vite-plugin-dts": "^1.7.3",
-    "vue3-lottie": "^2.5.0"
+    "vue3-lottie": "^2.5.0",
+    "vuedraggable": "^4.1.0"
   }
 }

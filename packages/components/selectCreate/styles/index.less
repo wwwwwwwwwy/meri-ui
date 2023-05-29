@@ -1,0 +1,201 @@
+.select-create {
+	display: inline-flex;
+	min-height: 32px;
+	border: 1px solid var(--gray-400);
+	border-radius: var(--big-radius);
+	padding: 4px 8px;
+	flex-wrap: wrap;
+	position: relative;
+	transition: border-color 0.2s;
+	background-color: #fff;
+	box-sizing: border-box;
+	cursor: pointer;
+	&:hover {
+		border: 1px solid var(--blue-600);
+	}
+	&.clearable {
+		padding-right: 20px;
+	}
+	&.active {
+		border: 1px solid var(--blue-600);
+	}
+	&.disabled {
+		border: 1px solid var(--gray-400);
+		background-color: var(--gray-200);
+		cursor: not-allowed;
+
+		.select-create_tag-box {
+			background-color: var(--gray-100);
+			cursor: not-allowed;
+			color: var(--gray-400);
+		}
+		.select-create_input {
+			cursor: not-allowed;
+			input {
+				color: var(--gray-400);
+				cursor: not-allowed;
+			}
+		}
+	}
+  &.panel-header.active.search-value {
+    .select-create_input input::placeholder {
+      color: var(--gray-900);
+    }
+  }
+	.select-create_tag {
+		max-width: 100%;
+		&-box {
+			height: 20px;
+			box-sizing: border-box;
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			padding: 0px 8px;
+			font-weight: 400;
+			font-size: var(--font-m);
+			color: var(--title-color);
+			background-color: var(--gray-200);
+			border-radius: var(--small-radius);
+			margin: 1px 6px 1px 0;
+			margin-right: 4px;
+			max-width: 100%;
+			cursor: move;
+			user-select: none;
+			&.sortable-chosen {
+				background: var(--blue-100);
+			}
+			.tag-box-text {
+				flex: 1;
+				line-height: 20px;
+				height: 100%;
+			}
+			.tag-box-colse {
+				display: flex;
+				align-items: center;
+				cursor: pointer;
+				&:hover {
+					background-color: var(--gray-300);
+				}
+			}
+		}
+	}
+	.select-create_input {
+		display: flex;
+		flex: 1;
+		flex-grow: 1;
+		border: none;
+		color: var(--gray-900);
+		caret-color: var(--primary-color);
+		height: 24px;
+		background-color: transparent;
+		min-width: 20px;
+		max-width: calc(100% - 4px);
+		cursor: pointer;
+		input {
+			cursor: pointer;
+			appearance: none;
+			text-align: left;
+			width: 100%;
+			background-color: initial;
+			border: 0;
+			box-sizing: border-box;
+			height: 100%;
+			line-height: 24px;
+			padding: 0;
+			outline-offset: 0;
+			outline: none;
+			font-size: 14px;
+		}
+	}
+	&:hover {
+		.select-create_clear {
+			display: flex;
+		}
+	}
+	.select-create_arrow {
+		align-items: center;
+		position: absolute;
+		top: 50%;
+		right: 4px;
+		transform: translateY(-50%);
+		z-index: 1;
+		height: 16px;
+		svg {
+			transition: transform 0.2s;
+		}
+		&.is-active svg {
+			transform: rotate(-180deg);
+		}
+	}
+	.select-create_clear {
+		background-color: #fff;
+		cursor: pointer;
+		z-index: 2;
+		display: none;
+		align-items: center;
+		position: absolute;
+		top: 50%;
+		right: 4px;
+		transform: translateY(-50%);
+	}
+}
+
+.select-create_clear:hover path.fill_color {
+	fill: var(--blue-400);
+}
+.m-popover.select-create-popover {
+	--m-popover-padding: var(--padding-2) 0;
+	min-width: 240px;
+	max-height: var(--select-create-popover-max-height);
+	min-height: 48px;
+	.select-create_search {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+		.m-search {
+			width: calc(100% - 24px);
+		}
+	}
+	.select-create_options {
+		.opiton-item {
+			box-sizing: border-box;
+			width: 100%;
+			height: 40px;
+			padding: 0 12px;
+			font-size: var(--font-m);
+			font-weight: 400;
+			color: var(--title-color);
+			line-height: 40px;
+			cursor: pointer;
+			user-select: none;
+			&:hover {
+				background: var(--divider-color);
+			}
+			&-active {
+				background: var(--blue-100);
+				color: var(--primary-color);
+			}
+		}
+	}
+	.empty-box {
+		color: var(--describe-color);
+		min-height: 48px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.m-tabs-scroll {
+		position: relative;
+		&:after {
+			content: ' ';
+			display: block;
+			position: absolute;
+			width: 100%;
+			left: 0;
+			bottom: 0.6px;
+			height: 1.2px;
+			background-color: var(--gray-300);
+		}
+	}
+}
