@@ -50,6 +50,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableScope.vue" langue="vue"  title="自定义内容单元格" desc="适配规则
 通过插槽完成表格内容的单元格自定义"> </demo>
 
+### 自定义行样式
+
+<demo src="./test/BaseTableCustomRowClass.vue" langue="vue"  title="自定义行样式" desc="通过回调函数完成自定义行样式">
+</demo>
+
 ### 禁用全选 Checkbox
 
 <demo src="./test/BaseTableDisableSelectAll.vue" langue="vue"  title="禁用表格权限" desc="通过disableSelectAll属性控制表格全选">
@@ -140,6 +145,7 @@ sidebarDepth: 2
 | columnLine       | Boolean                                                                                             | true/ false                          | false     | 是否显示列的竖线                                         |
 | resizable        | Boolean                                                                                             | true/ false                          | false     | 是否可以通过设置面板拖拽列的排序（合并表头的情况下无效） |
 | disableSelectAll | Boolean                                                                                             | true/ false                          | false     | 禁用全选 CheckBox                                        |
+| rowClassName     | `(row: Row, rowIndex: number) => string`                                                            |                                      | undefined | 自定义行样式                                             |
 
 ### Column Attr
 
@@ -153,7 +159,7 @@ sidebarDepth: 2
 | resizable    | boolean                                               | false                                | false   | 是否可拖动调整宽度，此时                                                                                        |
 | children     | Column[]                                              | []                                   | []      | 子列，合并表头时进行使用                                                                                        |
 | desc         | string                                                |                                      | false   | 描述信息                                                                                                        |
-| descIcon     | string                                                |                                      | false   | 描述信息的图标                                                                                                        |
+| descIcon     | string                                                |                                      | false   | 描述信息的图标                                                                                                  |
 | onlyShow     | boolean                                               | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                              |
 | checked      | string                                                | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                        |
 | align        | string                                                | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                    |
