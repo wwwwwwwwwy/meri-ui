@@ -1,107 +1,57 @@
 <template>
-	<div class="select">
-		<section>
-			<div>设置默认选中项</div>
-			<m-transfer
-				:linkage="true"
-				:data="transferData.treeData"
-				v-model="transferData.selectedIds"
-				@change="handleChange"
-			></m-transfer>
-		</section>
+	<div class="file">
+		<div class="upload-style">
+			<m-image-upload
+				:preview="true"
+				:limit="3"
+				:multiple="true"
+				:files="files"
+				action="https://gapmdev.persagy.com/api/upload/fms"
+			></m-image-upload>
+		</div>
 	</div>
 </template>
-
 <script lang="ts">
-import { defineComponent, reactive } from 'vue'
-type TreeNode = any
+import { defineComponent } from 'vue'
 
 export default defineComponent({
 	setup() {
+		const files = [
+			{
+				src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
+				name: '日志',
+				size: 93586,
+				type: 'imgage',
+				suffix: 'png',
+				state: 'resolve'
+			},
+			{
+				src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
+				name: '日志2',
+				size: 93586,
+				type: 'imgage',
+				suffix: 'png',
+				state: 'resolve'
+			}
+		]
 
-		const transferData = reactive({
-			treeData: [
-				{
-					id: '0',
-					name: '2顶级',
-					open: true,
-					checked: 'uncheck',
-					children: [
-						{
-							id: '1',
-							name: '一级1',
-							open: true,
-							checked: 'uncheck',
-							children: [
-								{ id: '12', name: '一二级2', checked: 'uncheck' },
-								{ id: '121', name: '一二级3', checked: 'uncheck' },
-								{ id: '122', name: '一二级4', checked: 'uncheck' },
-								{
-									id: '1321',
-									name: '二级1',
-									open: true,
-									checked: 'uncheck',
-									children: [
-										{ id: '13', name: '二三级2', checked: 'uncheck' },
-										{ id: '131', name: '二三级3', checked: 'uncheck' },
-										{ id: '132', name: '二三级4', checked: 'uncheck' }
-									]
-								}
-							]
-						},
-						{
-							id: '2',
-							name: '一级2',
-							open: true,
-							checked: 'uncheck',
-							children: [
-								{ id: '222', name: '二二级2', checked: 'uncheck', disabled: true },
-								{ id: '2221', name: '二二级1', checked: 'uncheck' },
-								{ id: '2222', name: '二二级3', checked: 'uncheck' }
-							]
-						},
-						{
-							id: '3',
-							name: '一级3',
-							open: true,
-							checked: 'uncheck',
-							children: [
-								{ id: '3220', name: '三二级0', checked: 'uncheck' },
-								{ id: '3221', name: '三二级1', checked: 'uncheck' },
-								{ id: '322', name: '三二级2', checked: 'uncheck', disabled: true }
-							]
-						}
-					]
-				}
-			],
-			value: '',
-			selectedIds: ['1', '322']
-		})
-
-		const handleChange = (row: TreeNode, selectNode: Array<TreeNode>) => {
-			console.log(row, selectNode)
-		}
-
-		const handleClear = (e: Event) => {
-			console.log('点击右上角清空按钮', e)
-		}
-
-		return { transferData, handleChange, handleClear }
+		return { files }
 	}
 })
 </script>
+<style scoped lang="less">
+.file {
+	width: 100%;
 
-<style lang="less">
-.select {
-	display: flex;
-	justify-content: space-between;
-	font-size: var(--font-m);
+	.upload-style {
+		margin-top: 10px;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
 
-	& > section {
-		margin-right: 20px;
-
-		> div {
-			margin-bottom: 5px;
+		& > * {
+			margin: 0 20px;
 		}
 	}
 }
