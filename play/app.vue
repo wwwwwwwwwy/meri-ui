@@ -1,85 +1,108 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table
-			:columns="list"
-			:dataSource="data"
-			:setting="true"
-			:activeRows="activeRow"
-			:rowClassName="rowClassName"
-			:checkbox="true"
-			@rowClick="rowClick"
-		>
-		</m-table>
+	<div class="select">
+		<section>
+			<div>设置默认选中项</div>
+			<m-transfer
+				:linkage="true"
+				:data="transferData.treeData"
+				v-model="transferData.selectedIds"
+				@change="handleChange"
+			></m-transfer>
+		</section>
 	</div>
 </template>
 
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-import { Row } from '../dist/dist/table/src/TableProps'
+import { defineComponent, reactive } from 'vue'
+type TreeNode = any
+
 export default defineComponent({
-	components: {},
 	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
+
+		const transferData = reactive({
+			treeData: [
+				{
+					id: '0',
+					name: '2顶级',
+					open: true,
+					checked: 'uncheck',
+					children: [
+						{
+							id: '1',
+							name: '一级1',
+							open: true,
+							checked: 'uncheck',
+							children: [
+								{ id: '12', name: '一二级2', checked: 'uncheck' },
+								{ id: '121', name: '一二级3', checked: 'uncheck' },
+								{ id: '122', name: '一二级4', checked: 'uncheck' },
+								{
+									id: '1321',
+									name: '二级1',
+									open: true,
+									checked: 'uncheck',
+									children: [
+										{ id: '13', name: '二三级2', checked: 'uncheck' },
+										{ id: '131', name: '二三级3', checked: 'uncheck' },
+										{ id: '132', name: '二三级4', checked: 'uncheck' }
+									]
+								}
+							]
+						},
+						{
+							id: '2',
+							name: '一级2',
+							open: true,
+							checked: 'uncheck',
+							children: [
+								{ id: '222', name: '二二级2', checked: 'uncheck', disabled: true },
+								{ id: '2221', name: '二二级1', checked: 'uncheck' },
+								{ id: '2222', name: '二二级3', checked: 'uncheck' }
+							]
+						},
+						{
+							id: '3',
+							name: '一级3',
+							open: true,
+							checked: 'uncheck',
+							children: [
+								{ id: '3220', name: '三二级0', checked: 'uncheck' },
+								{ id: '3221', name: '三二级1', checked: 'uncheck' },
+								{ id: '322', name: '三二级2', checked: 'uncheck', disabled: true }
+							]
+						}
+					]
 				}
-			})
-		)
+			],
+			value: '',
+			selectedIds: ['1', '322']
+		})
 
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				sorter: !index,
-				weight: 1
-			}))
-		)
-
-		const activeRow = ref(['id-4', 'id-5'])
-
-		// 点击事件
-		const rowClick = (e: Event, row: Row) => {
-			console.log(row)
-			if (activeRow.value.includes(row.id)) {
-				activeRow.value = activeRow.value.filter(item => item !== row.id)
-				return
-			} else {
-				activeRow.value.push(row.id)
-			}
+		const handleChange = (row: TreeNode, selectNode: Array<TreeNode>) => {
+			console.log(row, selectNode)
 		}
 
-		const rowClassName = (row: Row, rowIndex: number) => {
-			return rowIndex === 7 ? 'on' : ''
+		const handleClear = (e: Event) => {
+			console.log('点击右上角清空按钮', e)
 		}
 
-		return { list, data, rowClassName, activeRow, rowClick }
+		return { transferData, handleChange, handleClear }
 	}
 })
 </script>
-<style>
-.container {
-	width: 100%;
-	height: 450px;
-}
 
-.on.meri-table-element-tr .meri-table-element-td {
-	background: var(--blue-300);
+<style lang="less">
+.select {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--font-m);
+
+	& > section {
+		margin-right: 20px;
+
+		> div {
+			margin-bottom: 5px;
+		}
+	}
 }
 </style>

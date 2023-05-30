@@ -387,7 +387,8 @@ const Table = defineComponent({
 		// 渲染表头中的复选框
 		const renderHeaderCheckBox = () => {
 			const style: CSSProperties = {
-				paddingLeft: 1
+				paddingLeft: 1,
+				cursor: disableSelectAll.value ? 'not-allowed' : 'pointer'
 			}
 			if (hasFixedLeft.value) {
 				style.left = 0
@@ -402,8 +403,13 @@ const Table = defineComponent({
 			}
 
 			return props.checkbox ? (
-				<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th">
-					<div style={CheckBoxStlye} onClick={() => headerCheckChange()}>
+				<th
+					onClick={() => headerCheckChange()}
+					style={style}
+					rowspan={levelGroupColumns.value.length}
+					class="meri-table-element-th operate"
+				>
+					<div style={CheckBoxStlye}>
 						<CheckBox
 							disabled={disableSelectAll.value}
 							onClick={() => headerCheckChange()}
