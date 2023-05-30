@@ -14,5 +14,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 - 🌟 正式发版了
 
-- 0.1.101: Table 新增 activeRows 属性，完成表格多行高亮显示
+- 0.1.102: Table 新增 activeRows 属性，完成表格多行高亮显示
 
