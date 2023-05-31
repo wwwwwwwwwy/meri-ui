@@ -15,4 +15,12 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 🌟 正式发版了
 
 - 0.1.102: Table 新增 activeRows 属性，完成表格多行高亮显示
+- 0.1.103:
+ - Table:复选框表头触发区域修改为整个单元格
+ - Radio:
+  - 样式修改：单选框选中原点尺寸放大的比例修改为50%，diabled 状态下未选中单选框圆圈背景颜色修改为gray-0
+ - UploadFile & UploadImage : 
+  -  preview:上传组件的新增预览属性preview
+  - Bug修复:修改初始化默认值不显示默认图片的Bug
+  - 样式修改:修改报错文字的间距以及字体大小
 

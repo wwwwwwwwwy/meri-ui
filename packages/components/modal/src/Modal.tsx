@@ -120,9 +120,11 @@ const Modal = defineComponent({
 							<header class="m-modal-header">
 								{/* 文字标题 */}
 								<div
-									class="m-modal-header-title"
-									class={props.titleOverflow ? 'header-overflow-tooltip' : ''}
-									title={props.titleOverflow ? props.title : ''}
+									class={[
+										'm-modal-header-title',
+										props.titleOverflow ? 'header-overflow-tooltip' : ''
+									]}
+									title={(props.titleOverflow ? props.title : '') as string}
 								>
 									{props.title}
 								</div>
@@ -217,9 +219,8 @@ const Modal = defineComponent({
 						<header>
 							{/* 标题信息 */}
 							<div
-								class="m-modal-main-title"
-								class={props.titleOverflow ? 'header-overflow-tooltip' : ''}
-								title={props.titleOverflow ? props.title : ''}
+								class={['m-modal-main-title', props.titleOverflow ? 'header-overflow-tooltip' : '']}
+								title={(props.titleOverflow ? props.title : '') as string}
 							>
 								{props.title}
 							</div>
