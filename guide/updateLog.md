@@ -23,4 +23,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
   -  preview:上传组件的新增预览属性preview
   - Bug修复:修改初始化默认值不显示默认图片的Bug
   - 样式修改:修改报错文字的间距以及字体大小
+- 0.1.104:
+ - 修复编译：import require$$0 from 'vue' 导致的问题
 
