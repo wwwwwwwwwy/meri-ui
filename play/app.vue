@@ -1,58 +1,40 @@
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload
-				:preview="true"
-				:limit="3"
-				:multiple="true"
-				:files="files"
-				action="https://gapmdev.persagy.com/api/upload/fms"
-			></m-image-upload>
-		</div>
-	</div>
+  <div class="file">
+    当前限制的文件的大小为 40 * 1024 B = 40KB,只有体积为40KB以下的组件才能进行上传
+    <div class="upload-style">
+      <m-fileUpload :fileSize="40960" :limit="3" errorText="文件太大了" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
+    </div>
+  </div>
 </template>
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, reactive } from 'vue'
 
 export default defineComponent({
-	setup() {
-		const files = [
-			{
-				src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
-				name: '日志',
-				size: 93586,
-				type: 'imgage',
-				suffix: 'png',
-				state: 'resolve'
-			},
-			{
-				src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
-				name: '日志2',
-				size: 93586,
-				type: 'imgage',
-				suffix: 'png',
-				state: 'resolve'
-			}
-		]
-
-		return { files }
-	}
+  setup() {
+    const change = (file: any) => {
+      console.log(file, 'file')
+    }
+    const changList = (arrs: Array<string>) => {
+      console.log(arrs, 'urllist')
+    }
+    return { changList, change }
+  }
 })
 </script>
-<style scoped lang="less">
+<style scoped lang="less" >
 .file {
-	width: 100%;
+  width: 100%;
 
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
+  .upload-style {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 
-		& > * {
-			margin: 0 20px;
-		}
-	}
+    &>* {
+      margin: 0 20px;
+    }
+  }
 }
 </style>

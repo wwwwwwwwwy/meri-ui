@@ -29,14 +29,12 @@ sidebarDepth: 2
 ### 自定义触发上传事件
 
 <demo src="./test/dispatch.vue" langue="vue"  title="自定义触发上传事件" desc="上传文件的触发器支持自定义
-">
-</demo>
+"> </demo>
 
 ### 自定义样式
 
 <demo src="./test/style.vue" langue="vue"  title="自定义样式" desc="上传文件的卡片高宽度可自定义，上传文件的布局排版可自定义
-">
-</demo>
+"> </demo>
 
 ### 尺寸
 
@@ -53,6 +51,10 @@ sidebarDepth: 2
 <demo src="./test/drag1.vue" langue="vue"  title="type属性" desc="通过 type 属性来显示不同的上传组件">
 </demo>
 
+### 预览展示
+
+<demo src="./test/preview.vue" langue="vue"  title="preview" desc="通过 preview 属性来控制只进行展示，不进行上传，删除等操作">
+</demo>
 
 ## API
 
@@ -60,7 +62,7 @@ sidebarDepth: 2
 
 | 名称          | 类型                       | 可选值             | 默认值           | 说明                                                                     |
 | :------------ | :------------------------- | :----------------- | :--------------- | :----------------------------------------------------------------------- |
-| host          | String                     | 无                 | 无               | 文件请求服务根地址 需要满足host+FileType 能访问到                        |
+| host          | String                     | 无                 | 无               | 文件请求服务根地址 需要满足 host+FileType 能访问到                       |
 | action        | String                     | 无                 | 无               | 文件上传请求的接口                                                       |
 | fileSize      | Number                     | Number             | 5242880          | 文件最大上传的字节数                                                     |
 | multiple      | Boolean                    | true/false         | false            | 上传是否可以选择多个                                                     |
@@ -78,50 +80,48 @@ sidebarDepth: 2
 | files         | FileType[]                 | 无                 | []               | 已经上传的文件集合                                                       |
 | upload        | (item: FileType) => void   | 无                 | 无               | 自定义上传的方法度                                                       |
 | valite        | (item: FileType) => string | void               | 无               | 自定义校验方法，校验完成后可以将错误提示信息返回                         |
-        
+| preview       | boolean                    | true/false         | false            | 只进行预览不进行操作                                                     |
 
-### FileType 
+### FileType
 
 ```typescript
 // 当前已经上传的文件集合
 export type FileType = {
-    // 文件服务器对应得Key
-    key?: string,
-    // 文件的完成路径
-    src?: string,
-    // 文件名称
-    name: string,
-    // 文件的体积
-    size?: number,
-    // 文件类型(标准文件类型)
-    type?: string,
-    // 文件的后缀
-    suffix?: string,
-    // 当前文件对象
-    file?: File,
-    // 状态
-    state: "wait" | "pending" | "resolve" | "reject",
-    // 进度
-    progress?: number,
-    // 校验失败的信息
-    message?: string,
+	// 文件服务器对应得Key
+	key?: string
+	// 文件的完成路径
+	src?: string
+	// 文件名称
+	name: string
+	// 文件的体积
+	size?: number
+	// 文件类型(标准文件类型)
+	type?: string
+	// 文件的后缀
+	suffix?: string
+	// 当前文件对象
+	file?: File
+	// 状态
+	state: 'wait' | 'pending' | 'resolve' | 'reject'
+	// 进度
+	progress?: number
+	// 校验失败的信息
+	message?: string
 }
 ```
 
 ### expose
 
-| 名称  | 类型       | 说明                    |
-| :---- | :--------- | :---------------------- |
+| 名称  | 类型       | 说明                     |
+| :---- | :--------- | :----------------------- |
 |       |
-| files | FileType[] | 当前组件中的的所有文件  |
-| input | input:file | 组件中的input:file 对象 |
+| files | FileType[] | 当前组件中的的所有文件   |
+| input | input:file | 组件中的 input:file 对象 |
 
 ### Events
 
-| 名称   | 参数                                 | 说明                                                 |
-| :----- | :----------------------------------- | :--------------------------------------------------- |
+| 名称   | 参数                                 | 说明                                                  |
+| :----- | :----------------------------------- | :---------------------------------------------------- |
 |        |
-| delete | (files:FileType[], item:FileType)    | 删除后的回调，files删除后剩余文件，item:被删除的文件 |
-| upload | (files:FileType[], items:FileType[]) | 上传后的回调，files上传后所有文件，item:被上传的文件 |
-
-
+| delete | (files:FileType[], item:FileType)    | 删除后的回调，files 删除后剩余文件，item:被删除的文件 |
+| upload | (files:FileType[], items:FileType[]) | 上传后的回调，files 上传后所有文件，item:被上传的文件 |

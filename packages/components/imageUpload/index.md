@@ -48,6 +48,7 @@ sidebarDepth: 2
 | files     | FileType[]                 | 无         | []                      | 已经上传的文件集合                                 |
 | upload    | (item: FileType) => void   | 无         | 无                      | 自定义上传的方法度                                 |
 | valite    | (item: FileType) => string | void       | 无                      | 自定义校验方法，校验完成后可以将错误提示信息返回   |
+| preview   | boolean                    | true/false | false                   | 只进行预览不进行操作                               |
 
 ### FileType
 
