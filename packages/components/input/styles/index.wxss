@@ -324,7 +324,7 @@ textarea::-ms-input-placeholder {
 }
 [class^=m-].disabled.m-input,
 [class^=m-].disabled.m-input-textarea {
-  border-color: var(--gray-400);
+  border-color: var(--gray-200);
   cursor: not-allowed;
 }
 [class^=m-].disabled.m-input *,
@@ -333,7 +333,7 @@ textarea::-ms-input-placeholder {
 }
 [class^=m-][disabled]:not([disabled=false]).m-input,
 [class^=m-][disabled]:not([disabled=false]).m-input-textarea {
-  border-color: var(--gray-400);
+  border-color: var(--gray-200);
   cursor: not-allowed;
 }
 [class^=m-][disabled]:not([disabled=false]).m-input *,
@@ -350,6 +350,7 @@ textarea::-ms-input-placeholder {
   justify-content: space-around;
   border-radius: 4px;
   border: 1px solid var(--gray-400);
+  background: #fff;
 }
 .m-input .inner-input:hover,
 .m-input-textarea .inner-input:hover,
