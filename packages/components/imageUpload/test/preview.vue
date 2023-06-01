@@ -12,11 +12,11 @@
 	</div>
 </template>
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const files = [
+		const files = ref([
 			{
 				src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
 				name: '日志',
@@ -33,7 +33,7 @@ export default defineComponent({
 				suffix: 'png',
 				state: 'resolve'
 			}
-		]
+		])
 
 		return { files }
 	}

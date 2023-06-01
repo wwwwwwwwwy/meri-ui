@@ -2,9 +2,11 @@
 	<div class="file">
 		<div class="upload-style">
 			<m-image-upload
-				:preview="true"
+				:preview="false"
 				:limit="3"
 				:multiple="true"
+				@upload="upload"
+        @delete="upload"
 				:files="files"
 				action="https://gapmdev.persagy.com/api/upload/fms"
 			></m-image-upload>
@@ -12,12 +14,14 @@
 	</div>
 </template>
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
+import { FileType } from '../packages/components/imageUpload/src/ImageUploadProps'
 
 export default defineComponent({
 	setup() {
-		const files = [
-			{
+		const files = ref([
+      {
+        id:1,
 				src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
 				name: '日志',
 				size: 93586,
@@ -25,7 +29,8 @@ export default defineComponent({
 				suffix: 'png',
 				state: 'resolve'
 			},
-			{
+      {
+        id:2,
 				src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
 				name: '日志2',
 				size: 93586,
@@ -33,9 +38,14 @@ export default defineComponent({
 				suffix: 'png',
 				state: 'resolve'
 			}
-		]
+		])
 
-		return { files }
+		const upload = (files:any,item:FileType) => {
+      console.log(item)
+      files.value = files;
+		}
+
+		return { files, upload }
 	}
 })
 </script>
