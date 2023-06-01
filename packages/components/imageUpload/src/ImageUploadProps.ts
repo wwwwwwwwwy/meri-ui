@@ -31,6 +31,8 @@ export type FileType = {
 	progress?: number
 	// 校验失败的信息
 	message?: string
+	// 其他用户自定义属性
+	[key: string]: any
 }
 
 const imageUploadProps = {

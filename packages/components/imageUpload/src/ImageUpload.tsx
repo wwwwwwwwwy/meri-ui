@@ -47,7 +47,7 @@ const ImageUpload = defineComponent({
 		// 同步外部参数中的文件列表
 		const synchronizationFiles = (propsFiles: FileType[]) => {
 			files = propsFiles.map(item => {
-				let { name, key = '', src = '', size = 0, suffix, type } = item
+				let { name, key = '', src = '', size = 0, suffix, type, ...there } = item
 
 				return {
 					name,
@@ -56,8 +56,9 @@ const ImageUpload = defineComponent({
 					size,
 					type,
 					suffix: suffix ? suffix : getSuffixByName(name),
-					state: 'resolve',
-					progress: 100
+					progress: 100,
+					...there,
+					state: 'resolve'
 				}
 			})
 		}
