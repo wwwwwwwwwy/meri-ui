@@ -78,6 +78,13 @@
 			}
 		}
 	}
+	&.panel-header {
+		.select-create_input {
+			input {
+				cursor: pointer;
+			}
+		}
+	}
 	.select-create_input {
 		display: flex;
 		flex: 1;
@@ -91,7 +98,6 @@
 		max-width: calc(100% - 4px);
 		cursor: pointer;
 		input {
-			cursor: pointer;
 			appearance: none;
 			text-align: left;
 			width: 100%;
@@ -154,6 +160,9 @@
     margin-bottom: 8px;
 		.m-search {
 			width: calc(100% - 24px);
+			& > input {
+				cursor: text;
+			}
 		}
 	}
 	.select-create_options {
