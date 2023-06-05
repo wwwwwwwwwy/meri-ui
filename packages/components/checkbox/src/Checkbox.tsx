@@ -1,8 +1,8 @@
 /*
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-30 18:05:37
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-06-05 14:36:04
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick, computed, Ref } from 'vue';
@@ -120,7 +120,7 @@ const Checkbox = defineComponent({
                     <span class={checkboxClass}>
                         {icon}
                     </span>
-                    <span class="m-checkbox-label">
+                    <span v-ellipsis class="m-checkbox-label">
                         {slots.default?.() || props.label}
                     </span>
                 </div>
