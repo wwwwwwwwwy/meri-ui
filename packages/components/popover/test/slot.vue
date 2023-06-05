@@ -1,7 +1,7 @@
 <template>
 	<div style="width: 100%" class="one">
 		<div style="width: 200%" class="two">
-			<m-popover content="我是提示文字" trigger="click" width="1000px" :shiftOffset="2" placement="top">
+			<m-popover :arrowOverflow="false" content="我是提示文字" trigger="click" width="1000px" :shiftOffset="2" placement="top">
 				<template #content>
 					<m-tag color="#871951">我是提示文字</m-tag><br />
 					<m-tag color="#8719aa">我是提示文字</m-tag><br />
@@ -12,7 +12,7 @@
 				</template>
 				<m-button>tags</m-button>
 			</m-popover>
-			<m-popover content="我是提示文字" trigger="click" placement="right" :shiftOffset="2">
+			<m-popover :arrowOverflow="false" content="我是提示文字" trigger="click" placement="bottom" :shiftOffset="2">
 				<template #content>
 					<table>
 						<tr>

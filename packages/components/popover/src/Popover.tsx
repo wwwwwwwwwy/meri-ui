@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2023-04-25 16:41:07
- * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-06-05 19:31:22
+ * @LastEditors: chenpeng chenpeng@persagy.com
  * @Reference:
  */
 import {
@@ -87,6 +87,7 @@ export default defineComponent({
 							style={overlayStyles.value}
 							showArrow={props.showArrow}
 							autoUpdatePosition={props.autoUpdatePosition}
+							arrowOverflow={props.arrowOverflow}
 							{...attrs}
 							{...flexFun}
 						>
