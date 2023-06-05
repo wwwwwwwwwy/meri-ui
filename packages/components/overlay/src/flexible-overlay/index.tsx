@@ -23,6 +23,7 @@ export const FlexibleOverlay = defineComponent({
 			props.modelValue || props.displayDirective === 'show' ? (
 				<div
 					ref={overlayRef}
+					placement={placement.value}
 					class="m-flexible-overlay"
 					style={{ 'z-index': zIndex.value, display: props.modelValue ? '' : 'none' } as CSSProperties}
 					{...attrs}
