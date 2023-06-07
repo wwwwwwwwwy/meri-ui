@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng chenpeng1@persagy.com
- * @LastEditTime: 2023-04-23 19:15:07
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-06-07 14:13:26
  * @Description: 横幅组件
  */
 import {
@@ -134,7 +134,7 @@ const Modal = defineComponent({
 								</div>
 							</header>
 							{/* 内容区域 */}
-							<div class="m-modal-full-content" ref="content" style={{ minHeight: 0 + 'px' }}>
+							<div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
 								{slots.content?.()}
 								{slots.contentFooter?.()}
 							</div>
