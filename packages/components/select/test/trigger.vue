@@ -1,12 +1,13 @@
 <template>
 	<div class="select">
 		<section>
-			<div>样式覆盖</div>
+			<div>无边框模式</div>
 			<m-select
 				class="custom-select"
 				v-model="selectValue"
 				prefix="设备状态："
-				:size="180"
+				noborder
+				size="auto"
 				:options="list"
 				multiple
 			>
@@ -50,15 +51,6 @@ const list = ref(testList)
 		flex-basis: 50%;
 		> div {
 			margin-bottom: 5px;
-		}
-	}
-}
-.custom-select {
-	:deep(.m-select-inner) {
-		border: none;
-		background: transparent;
-		&:hover {
-			background: var(--gray-200);
 		}
 	}
 }

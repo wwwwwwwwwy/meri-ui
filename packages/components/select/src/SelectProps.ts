@@ -129,9 +129,14 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
-	popoverClass:{
+	popoverClass: {
 		type: String as PropType<string>,
 		default: ''
+	},
+	// 无边框模式
+	noborder: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 
