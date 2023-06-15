@@ -117,6 +117,7 @@ sidebarDepth: 2
 | :----- | :--- | :--------------------- |
 | show   | -    | Popover 显示后触发事件 |
 | hide   | -    | Popover 隐藏后触发事件 |
+| clickEvent   | (e: Event, type: boolean) => void    | Popover 的点击事件，e当前点击项，type点击区域是否和当前组件相关 |
 
 ### Popover 方法
 
