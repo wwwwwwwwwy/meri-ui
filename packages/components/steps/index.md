@@ -71,5 +71,5 @@ sidebarDepth: 2
 | :---------- | :----------------- |
 | title       | 标题文字填充的内容 |
 | description | 辅助文字填充的内容 |
-| defaultImg | 自定义图片默认 |
-| activeImg | 自定义图片激活 |
+| defaultImg | 自定义图片默认（category为icon生效） |
+| activeImg | 自定义图片激活（category为icon生效） |
