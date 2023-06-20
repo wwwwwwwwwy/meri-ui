@@ -11,6 +11,11 @@
 				action="https://gapmdev.persagy.com/api/upload/fms"
 			></m-image-upload>
 		</div>
+
+		<m-file-upload
+			multiple
+			:limit="2"
+		/>
 	</div>
 </template>
 <script lang="ts">
