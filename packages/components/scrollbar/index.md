@@ -24,6 +24,9 @@ sidebarDepth: 2
 ### 手动滚动
 通过使用 setScrollTop 与 setScrollLeft 方法，可以手动控制滚动条滚动。
 <demo src="./test/manual.vue" langue="vue"></demo>
+
+### 使用原生滚动条样式
+<demo src="./test/native.vue" langue="vue"></demo>
 ### Attributes
 
 | 属性名       | 类型          | 默认值      | 描述                                                         |
