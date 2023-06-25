@@ -5,30 +5,14 @@
  * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<m-button type="primary" @click="openDrawer">底部跟随</m-button>
-
-	<m-drawer
-		:show="drawerStatus"
-		width="1300px"
-		@close="closeDrawer"
-		shadowClick="{true}"
-		:footFixed="false"
-		shadow="{true}"
-	>
-		<template #title>
-			标题111
-			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
-		</template>
-		<template #content>
-			<div class="container" style="width: 1200px">
-				<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"> </m-table>
+	<div class="container" style="width: 1200px">
+		<!-- <m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"> </m-table> -->
+		<div class="one">
+			<div class="two">
+				内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容
 			</div>
-		</template>
-		<template #handle>
-			<m-button type="primary" size="medium">主要按钮</m-button>
-			<m-button type="default" size="medium">主要按钮</m-button>
-		</template>
-	</m-drawer>
+		</div>
+	</div>
 </template>
 
 <script lang="ts">
@@ -364,6 +348,21 @@ export default defineComponent({
 })
 </script>
 <style>
+.one {
+	display: block;
+	height: 500px;
+	width: 300px;
+	border: 1px solid blue;
+	overflow: scroll;
+}
+
+.two {
+	display: block;
+	height: 800px;
+	width: 400px;
+	border: 1px solid red;
+}
+
 .container {
 	width: 100%;
 	height: 450px;
