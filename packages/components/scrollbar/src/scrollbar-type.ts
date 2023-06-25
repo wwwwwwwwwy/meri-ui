@@ -1,31 +1,61 @@
-const scorllbarProps = {
-	id: { type: [String, Number], default: () => Date.now() + Math.random() },
-	noVer: { type: Boolean, default: false }, // 是否禁用垂直滚动条
-	noHor: { type: Boolean, default: false }, // 是否禁用横向滚动条
-	left: { type: Boolean, default: false }, // 垂直滚动条是否依附于容器左边
-	top: { type: Boolean, default: false }, // 横向滚动条是否依附于容器顶部
-	breadth: { type: Number, default: 6 }, // bar宽窄
-	trackColor: { type: String, default: 'transparent' }, // 轨道背景色
-	thumbColor: { type: String, default: 'var(--border-color)' }, // 滑块背景色
-	autoHide: { type: Boolean, default: true }, // 是否自动隐藏滚动条
-	minLength: { type: Number, default: 20 }, // 滑块最小长度
-	width: { type: [Number, String], default: '100%' }, // ohyeah容器宽度
-	height: { type: [Number, String], default: '100%' }, // ohyeah容器高度
-	contentMaxHeight: { type: [Number, String], default: '' }, // 容器内容高度
-	resizeObject: { type: Boolean, default: false }, // resize模式，默认scroll
-	scrollClass: { type: String, default: '' }, // 设置滚动盒子的class
-	scrollOffset: { type: Number, default: 1 } // 滚动到底部的误差值
+import { isNumber } from '../../utils/types'
+import type { ExtractPropTypes, PropType, StyleValue } from 'vue'
+import type Scrollbar from './scrollbar.vue'
+export const definePropType = <T>(val: any): PropType<T> => val
+export const scrollbarProps = {
+  height: {
+    type: [String, Number],
+    default: '',
+  },
+  maxHeight: {
+    type: [String, Number],
+    default: '',
+  },
+  native: {
+    type: Boolean,
+    default: false,
+  },
+  wrapStyle: {
+    type: definePropType<StyleValue>([String, Object, Array]),
+    default: '',
+  },
+  wrapClass: {
+    type: [String, Array],
+    default: '',
+  },
+  viewClass: {
+    type: [String, Array],
+    default: '',
+  },
+  viewStyle: {
+    type: [String, Array, Object],
+    default: '',
+  },
+  noresize: Boolean, // 如果 container 尺寸不会发生变化，最好设置它可以优化性能
+  tag: {
+    type: String,
+    default: 'div',
+  },
+  always: {
+    type: Boolean,
+    default: false,
+  },
+  minSize: {
+    type: Number,
+    default: 20,
+  },
 }
-export interface ScrollInfoType {
-	height?: Number
-	width?: Number
-	clientHeight?: Number
-	clientWidth?: Number
-	offsetHeight?: Number
-	offsetWidth?: Number
-	scrollTop?: Number
-	scrollLeft?: Number
-	scrollHeight?: Number
-	scrollWidth?: Number
+export type ScrollbarProps = ExtractPropTypes<typeof scrollbarProps>
+
+export const scrollbarEmits = {
+  scroll: ({
+    scrollTop,
+    scrollLeft,
+  }: {
+    scrollTop: number
+    scrollLeft: number
+  }) => [scrollTop, scrollLeft].every(isNumber),
 }
-export default scorllbarProps
+export type ScrollbarEmits = typeof scrollbarEmits
+
+export type ScrollbarInstance = InstanceType<typeof Scrollbar>
