@@ -441,6 +441,7 @@ export default defineComponent({
 		 * @params targetNum 目标位置，用于在轨道上点击时瞬间记录最终位置，因为滚动可能为平滑滚动
 		 * */
 		function onBarMousedown(e: MouseEvent, type: number, targetNum: number) {
+			debugger
 			e.preventDefault()
 			// 是否来自点击轨道，点击轨道需要保持平滑
 			const isTargetSmooth = targetNum || targetNum === 0
@@ -448,7 +449,6 @@ export default defineComponent({
 			if (!isTargetSmooth || (isTargetSmooth && !data.isBehavior)) {
 				data.needSmooth = false
 			}
-
 			data.barHDown = type === 1
 			data.barWDown = type === 2
 			data.startX = e.clientX
