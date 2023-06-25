@@ -54,7 +54,7 @@ import * as Icons from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
-import MScrollbar from '../../scrollbar'
+import { String } from 'lodash'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -77,8 +77,6 @@ const Table = defineComponent({
 		const hasFixedLeft = ref(false)
 		// 当前表格的尺寸
 		const tableSize = useElementBounding(refTable)
-		// 当前表格体的大小
-		const tableBodySize = useElementBounding(refBody)
 		// 获取公用的变量
 		const cssVars = GetStyleVarsBySize(props)
 		// 表格的样式类
@@ -673,6 +671,8 @@ const Table = defineComponent({
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
 			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
 
+			console.log(row.id)
+
 			// 如果有自定义样式则添加
 			if (props.rowClassName) {
 				const customRowClass = props.rowClassName(row, rowIndex)
@@ -714,26 +714,24 @@ const Table = defineComponent({
 		const renderBody = () => {
 			return (
 				<div class="meri-table-body" ref={refBody} onScroll={scroll}>
-					<m-scrollbar autoHide={true} height={tableBodySize.height.value} width={tableBodySize.width.value}>
-						<table class="meri-table-element" cellpadding="0" cellspacing="0">
-							{/* 渲染每行的宽 */}
-							{colgroup()}
-							<tbody key={tbodyKey.value}>
-								{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
-							</tbody>
-						</table>
+					<table class="meri-table-element" cellpadding="0" cellspacing="0">
+						{/* 渲染每行的宽 */}
+						{colgroup()}
+						<tbody key={tbodyKey.value}>
+							{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
+						</tbody>
+					</table>
 
-						{/* 暂无数据的显示 */}
-						{tableDataSource.value.length === 0 ? (
-							<div class="meri-table-body-nodata">
-								{slots.nodata ? (
-									slots.nodata()
-								) : (
-									<m-illustration title="暂无数据" type="noContent"></m-illustration>
-								)}
-							</div>
-						) : null}
-					</m-scrollbar>
+					{/* 暂无数据的显示 */}
+					{tableDataSource.value.length === 0 ? (
+						<div class="meri-table-body-nodata">
+							{slots.nodata ? (
+								slots.nodata()
+							) : (
+								<m-illustration title="暂无数据" type="noContent"></m-illustration>
+							)}
+						</div>
+					) : null}
 				</div>
 			)
 		}
