@@ -87,7 +87,11 @@ export const popoverProps = {
 	autoUpdatePosition: {
 		type: Boolean,
 		default: true
-	}
+	},
+	arrowOverflow: {
+		type: Boolean,
+		default: true
+	},
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>

@@ -54,6 +54,7 @@ import * as Icons from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
+import { String } from 'lodash'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -386,7 +387,8 @@ const Table = defineComponent({
 		// 渲染表头中的复选框
 		const renderHeaderCheckBox = () => {
 			const style: CSSProperties = {
-				paddingLeft: 1
+				paddingLeft: 1,
+				cursor: disableSelectAll.value ? 'not-allowed' : 'pointer'
 			}
 			if (hasFixedLeft.value) {
 				style.left = 0
@@ -401,8 +403,13 @@ const Table = defineComponent({
 			}
 
 			return props.checkbox ? (
-				<th style={style} rowspan={levelGroupColumns.value.length} class="meri-table-element-th">
-					<div style={CheckBoxStlye} onClick={() => headerCheckChange()}>
+				<th
+					onClick={() => headerCheckChange()}
+					style={style}
+					rowspan={levelGroupColumns.value.length}
+					class="meri-table-element-th operate"
+				>
+					<div style={CheckBoxStlye}>
 						<CheckBox
 							disabled={disableSelectAll.value}
 							onClick={() => headerCheckChange()}
@@ -431,9 +438,9 @@ const Table = defineComponent({
 			// 单元格上的样式
 			const thClassList = GetScrollClass(col, ['meri-table-element-th', col.sorter ? 'operate' : ''])
 
-            const bind = { theme: 'dark', 'mouse-leave-delay': 30000 }
-            
-            const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips;
+			const bind = { theme: 'dark', 'mouse-leave-delay': 30000 }
+
+			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
 
 			return (
 				<th
@@ -662,9 +669,26 @@ const Table = defineComponent({
 		}
 
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
+			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
+
+			console.log(row.id)
+
+			// 如果有自定义样式则添加
+			if (props.rowClassName) {
+				const customRowClass = props.rowClassName(row, rowIndex)
+				if (customRowClass) {
+					rowClass.push(customRowClass)
+				}
+			}
+
+			// 如果当前行高亮则添加对应得高亮样式
+			if (props.activeRows?.includes(row.id)) {
+				rowClass.push('meri-table-body-tr-active')
+			}
+
 			return (
 				<>
-					<tr class="meri-table-element-tr meri-table-body-tr" key={row.id} onClick={e => rowClick(e, row)}>
+					<tr class={rowClass} key={row.id} onClick={e => rowClick(e, row)}>
 						{row.slot && slots.row ? (
 							slots.row({ row, index: rowIndex })
 						) : (

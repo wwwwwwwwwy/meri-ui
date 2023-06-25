@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:27
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-03-30 17:18:29
+ * @LastEditTime: 2023-06-15 18:18:19
  * @Description:
  */
 import { PropType } from 'vue'
@@ -20,6 +20,14 @@ export const stepProps = {
 	},
 	// 节点描述文案
 	description: {
+		type: String as PropType<string>,
+		default: ''
+	},
+	defaultImg: {
+		type: String as PropType<string>,
+		default: ''
+	},
+	activeImg: {
 		type: String as PropType<string>,
 		default: ''
 	},

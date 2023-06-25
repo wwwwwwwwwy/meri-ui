@@ -269,6 +269,16 @@ export type Parent<T> = {
 	parent?: T
 }
 
+// 当前行样式
+export const rowClassName = {
+	type: Function as PropType<(row: Row, rowIndex: number) => string>
+}
+
+// 当前显示高亮的行ID
+export const activeRows = {
+	type: Array as PropType<String[]>
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -281,5 +291,7 @@ export default {
 	dragColumn,
 	mergeMethod,
 	columnLine,
-	resizable
+	resizable,
+	rowClassName,
+	activeRows
 }

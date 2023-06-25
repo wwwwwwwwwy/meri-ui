@@ -150,8 +150,9 @@
 
 				&-message {
 					position: absolute;
-					top: 90%;
+					top: 100%;
 					left: 0;
+					font-size: 12px;
 					height: 0;
 					color: var(--red-500);
 				}
@@ -199,6 +200,7 @@
 				}
 
 				&-delete {
+					position: relative;
 					width: 16px;
 					height: 16px;
 					margin-left: 16px;
@@ -210,6 +212,17 @@
 
 					& * {
 						fill: var(--gray-900);
+					}
+
+					&::before {
+						position: absolute;
+						content: ' ';
+						width: 1px;
+						height: 12px;
+						background: var(--gray-300);
+						// top: 50%;
+						// transform: translateX(-50%);
+						left: -16px;
 					}
 				}
 
@@ -235,16 +248,16 @@
 						}
 					}
 
-					&::after {
-						position: absolute;
-						content: ' ';
-						width: 1px;
-						height: 12px;
-						background: var(--gray-300);
-						// top: 50%;
-						// transform: translateX(-50%);
-						right: -16px;
-					}
+					// &::after {
+					// 	position: absolute;
+					// 	content: ' ';
+					// 	width: 1px;
+					// 	height: 12px;
+					// 	background: var(--gray-300);
+					// 	// top: 50%;
+					// 	// transform: translateX(-50%);
+					// 	right: -16px;
+					// }
 				}
 			}
 		}

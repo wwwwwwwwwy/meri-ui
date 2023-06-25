@@ -16,7 +16,8 @@ export function usePopover(
 	visible: Ref<boolean>,
 	placement: Ref<string>,
 	origin: Ref<HTMLElement | undefined>,
-	popoverRef: Ref
+	popoverRef: Ref,
+	emit: (event: "show" | "hide" | "clickEvent", ...args: any[]) => void
 ): { overlayStyles: ComputedRef; popoverClass: PopoverClass[] } {
 	const { trigger, isOpen, zIndex, width } = toRefs(props)
 	const overlayStyles = computed(() => ({
@@ -27,7 +28,12 @@ export function usePopover(
 	const popoverClass: PopoverClass[] = ['m-popover', 'm-popover-' + props.theme, props.popoverClass]
 	const onDocumentClick: (e: Event) => void = (e: Event) => {
 		if (!origin.value?.contains(<HTMLElement>e.target) && !popoverRef.value.$el?.contains(e.target)) {
-			visible.value = false
+			if (trigger.value !== 'manually') {
+				visible.value = false
+			}
+			emit('clickEvent', e, false)
+		} else {
+			emit('clickEvent', e, true)
 		}
 	}
 
@@ -36,7 +42,7 @@ export function usePopover(
 	})
 
 	watch(visible, () => {
-		if (visible.value && trigger.value !== 'manually') {
+		if (visible.value) {
 			document.addEventListener('click', onDocumentClick, props.userCapture)
 		} else {
 			document.removeEventListener('click', onDocumentClick, props.userCapture)

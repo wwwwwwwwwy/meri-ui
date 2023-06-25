@@ -59,6 +59,10 @@ export const flexibleOverlayProps = {
 		type: [Number, Boolean],
 		default: 2
 	},
+	arrowOverflow: {
+		type: Boolean,
+		default: true
+	},
 	showArrow: {
 		type: Boolean,
 		default: false

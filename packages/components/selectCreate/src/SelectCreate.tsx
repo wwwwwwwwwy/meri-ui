@@ -454,7 +454,10 @@ export default defineComponent({
 			: props.maxHeight + 16
 		return () => (
 			<Popover
+				placement='bottom'
+				showArrow={false}
 				{...props.popoverAttrs}
+				transition="m-select-zoom"
 				trigger="manually"
 				isOpen={isOpen.value}
 				class={{ 'select-create-popover': true, 'panel-header': props.panelHeader }}

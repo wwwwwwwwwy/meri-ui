@@ -246,7 +246,7 @@ const DatePicker = defineComponent({
 					<Transition name="m-select-zoom">
 						{selfOpen.value ? (
 							<div
-								class="m-select-window"
+								class={["m-select-window", props.popoverClass]}
 								style={{ ...windowStyle, ...{ 'z-index': useZIndex().nextZIndex() } }}
 								v-show={selfOpen.value}
 								placement={windowStyle.placement}

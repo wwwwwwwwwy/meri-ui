@@ -91,9 +91,10 @@ const SelectHeader = defineComponent({
 		})
 
 		const getTriggerSizeProp = computed(() => {
-			return props.mode === 'tags' || props.size === 'auto'
-				? { width: `${getSize.value}px` }
-				: { width: `${getSize.value}px` }
+			if ((props.size === 'auto')) {
+				return { width: 'auto' }
+			}
+			return props.mode === 'tags' ? { width: `${getSize.value}px` } : { width: `${getSize.value}px` }
 		})
 
 		const updateModelValue = (val: ItemType[]) => {
@@ -291,20 +292,6 @@ const SelectHeader = defineComponent({
 						)
 				}
 			}
-
-			const onKeyupEnterHandle = () => {
-				if (!props.allowCreate && !searchVal.value) return
-				const arr = cloneDeep(getSelectItems.value)
-				if (
-					!select?.optionsArray.find(item => item.id === searchVal.value)
-				) {
-					arr.push({ id: searchVal.value, name: searchVal.value })
-					updateModelValue(arr)
-					emit('create', { id: searchVal.value, name: searchVal.value })
-					searchVal.value = ''
-					emit('search', searchVal.value)
-				}
-			}
 			// 输入框
 			const input = (
 				<div
@@ -314,6 +301,7 @@ const SelectHeader = defineComponent({
 					size={props.size}
 					mode={props.mode}
 					active={isActive.value}
+					noborder={props.noborder}
 				>
 					{slots.prefix || props.prefix ? (
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
@@ -329,12 +317,6 @@ const SelectHeader = defineComponent({
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
 							oninput={onSearchChange}
-							{...withEventModifiers(
-								{
-									onKeyup: onKeyupEnterHandle
-								},
-								['enter']
-							)}
 						/>
 					) : (
 						<span v-show={!isShowValue.value} class="m-select-placeholder">

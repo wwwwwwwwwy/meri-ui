@@ -1,7 +1,10 @@
 @import '../../../theme/tools.less';
 
+// 表格
+@meri-radio: m-radio;
+
 // 素有按钮的标签
-.m-radio {
+.@{meri-radio} {
 	display: inline-flex;
 	margin-right: var(--margin);
 	vertical-align: middle;
@@ -38,14 +41,12 @@
 
 	.border-gray {
 		border-color: var(--gray-500);
+		background: var(--gray-0);
 
 		.g-hover({
       border-color:var(--blue-500);
     });
 
-		// .g-active({
-		//   border-color:var(--blue-600);
-		// });
 		.g-disabled-border();
 		border-width: 1px;
 		border-style: solid;
@@ -72,11 +73,11 @@
 		&.checked {
 			border-color: var(--blue-500);
 
-			.icon {
+			.@{meri-radio}-icon {
 				display: block;
 				background: var(--blue-500);
-				width: calc(var(--size) - 8px);
-				height: calc(var(--size) - 8px);
+				width: calc(var(--size) / 2);
+				height: calc(var(--size) / 2);
 				border-radius: 50%;
 			}
 		}

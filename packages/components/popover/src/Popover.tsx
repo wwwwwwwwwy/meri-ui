@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2023-04-25 16:41:07
- * @LastEditors: chenpeng 1983029606@qq.com
+ * @LastEditTime: 2023-06-05 19:31:22
+ * @LastEditors: chenpeng chenpeng@persagy.com
  * @Reference:
  */
 import {
@@ -29,7 +29,7 @@ export default defineComponent({
 	name: 'Popover',
 	inheritAttrs: false,
 	props: popoverProps,
-	emits: ['show', 'hide'],
+	emits: ['show', 'hide', 'clickEvent'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
 		const { content, offset, showAnimation } = toRefs(props)
 		// 定义
@@ -38,7 +38,7 @@ export default defineComponent({
 		const visible = ref(false)
 		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen } =
 			usePopoverEvent(props, visible, origin)
-		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef)
+		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef, emit)
 		expose({ manuallyHide, manuallyOpen, popoverRef })
 		// 将ortgin放到PopperTrigger组件进行赋值
 		if (!props.virtualTriggering) {
@@ -87,6 +87,7 @@ export default defineComponent({
 							style={overlayStyles.value}
 							showArrow={props.showArrow}
 							autoUpdatePosition={props.autoUpdatePosition}
+							arrowOverflow={props.arrowOverflow}
 							{...attrs}
 							{...flexFun}
 						>

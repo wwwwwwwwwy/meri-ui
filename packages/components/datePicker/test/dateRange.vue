@@ -6,6 +6,7 @@
           type="daterange"
           v-model="selectValue1"
           @change="handleChange"
+          popoverClass="popoverClass"
       ></m-date-picker>
     </section>
     <!--<section>-->

@@ -1,21 +1,20 @@
 <template>
-  <m-popover content="我是提示文字">
-    <m-button>hover</m-button>
-  </m-popover>
-  <m-popover content="我是提示文字" trigger="click">
-    <m-button>click</m-button>
-  </m-popover>
-  <m-popover content="我是提示文字" :isOpen="isOpen" trigger="manually">
-    <m-button @click="isOpen = !isOpen" style="height: 50px;">manually</m-button>
-  </m-popover>
+	<m-popover content="我是提示文字" @clickEvent="clickEvent">
+		<m-button>hover</m-button>
+	</m-popover>
+	<m-popover content="我是提示文字" trigger="click" @clickEvent="clickEvent">
+		<m-button>click</m-button>
+	</m-popover>
+	<m-popover content="我是提示文字" @clickEvent="clickEvent" :isOpen="isOpen" trigger="manually">
+		<m-button @click="isOpen = !isOpen" style="height: 50px">manually</m-button>
+	</m-popover>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue';
-export default defineComponent({
-  setup() {
-    const isOpen = ref<boolean>(false);
-    return { isOpen };
-  }
-});
+<script lang="ts" setup>
+import { defineComponent, ref } from 'vue'
+const isOpen = ref<boolean>(false)
+const clickEvent = (e:Event, type: boolean) => {
+	console.log(e)
+	console.log(type)
+}
 </script>

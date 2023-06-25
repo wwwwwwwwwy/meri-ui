@@ -7,11 +7,9 @@
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps, TagHeight } from './props'
 import type { ExtractPropTypes } from 'vue'
-import { resolveWrappedSlot } from './resolve-slot'
 import { getbgColorVar, typebBgColor, typeColor, typeIcon } from './tools'
 import * as components from 'meri-icon'
 import { IconMeriComponentClose } from 'meri-icon'
-import props from '../../dropdown/src/props'
 const tagProps = {
 	...commonProps
 }

@@ -86,6 +86,11 @@ export const selectHeaderProps = {
 	allowCreate: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	// 无边框模式
+	noborder: {
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 } as const
 

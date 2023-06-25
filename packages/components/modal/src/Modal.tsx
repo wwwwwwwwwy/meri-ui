@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng chenpeng1@persagy.com
- * @LastEditTime: 2023-04-23 19:15:07
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-06-07 14:13:26
  * @Description: 横幅组件
  */
 import {
@@ -120,9 +120,11 @@ const Modal = defineComponent({
 							<header class="m-modal-header">
 								{/* 文字标题 */}
 								<div
-									class="m-modal-header-title"
-									class={props.titleOverflow ? 'header-overflow-tooltip' : ''}
-									title={props.titleOverflow ? props.title : ''}
+									class={[
+										'm-modal-header-title',
+										props.titleOverflow ? 'header-overflow-tooltip' : ''
+									]}
+									title={(props.titleOverflow ? props.title : '') as string}
 								>
 									{props.title}
 								</div>
@@ -132,7 +134,7 @@ const Modal = defineComponent({
 								</div>
 							</header>
 							{/* 内容区域 */}
-							<div class="m-modal-full-content" ref="content" style={{ minHeight: 0 + 'px' }}>
+							<div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
 								{slots.content?.()}
 								{slots.contentFooter?.()}
 							</div>
@@ -217,9 +219,8 @@ const Modal = defineComponent({
 						<header>
 							{/* 标题信息 */}
 							<div
-								class="m-modal-main-title"
-								class={props.titleOverflow ? 'header-overflow-tooltip' : ''}
-								title={props.titleOverflow ? props.title : ''}
+								class={['m-modal-main-title', props.titleOverflow ? 'header-overflow-tooltip' : '']}
+								title={(props.titleOverflow ? props.title : '') as string}
 							>
 								{props.title}
 							</div>

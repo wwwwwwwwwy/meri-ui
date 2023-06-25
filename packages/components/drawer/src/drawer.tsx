@@ -7,49 +7,49 @@ import { onClickOutside, useMutationObserver } from '@vueuse/core'
 import { useZIndex } from '../../utils/z-index'
 
 const DrawerProps = {
-    //组件是否显示
-    show: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    },
-    //宽度
-    width: {
-        type: Number as PropType<number>,
-    },
-    // 弹窗的标题
-    title: {
-        type: String as PropType<string>,
-        default: ""
-    },
-    //蒙层是否显示
-    shadow: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    },
-    //是否开启点击蒙层关闭
-    shadowClick: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    },
-    //底部是否固定
-    footFixed: {
-        type: Boolean as PropType<boolean>,
-        default: true
-    },
-    // 是否显示侧弹窗
-    modelValue: {
-        type: Boolean as PropType<boolean>,
-        default: false
-    },
-    height: {
-        type: String as PropType<string>
-    },
-    drawerClass: {
-        type: String as PropType<string>
-    },
-    zIndex: {
-        type: Number as PropType<number>
-    }
+	//组件是否显示
+	show: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	//宽度
+	width: {
+		type: Number as PropType<number>,
+	},
+	// 弹窗的标题
+	title: {
+		type: String as PropType<string>,
+		default: ""
+	},
+	//蒙层是否显示
+	shadow: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	//是否开启点击蒙层关闭
+	shadowClick: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	//底部是否固定
+	footFixed: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
+	// 是否显示侧弹窗
+	modelValue: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	height: {
+		type: String as PropType<string>
+	},
+	drawerClass: {
+		type: String as PropType<string>
+	},
+	zIndex: {
+		type: Number as PropType<number>
+	}
 } as const;
 
 const Drawer = defineComponent({
@@ -72,11 +72,12 @@ const Drawer = defineComponent({
 		// 整个弹窗的组件
 		const drawerRef = ref()
 
-		if (!props.shadow && props.shadowClick) {
-			onClickOutside(drawerRef, () => {
+
+		onClickOutside(drawerRef, () => {
+			if (!props.shadow && props.shadowClick) {
 				onCloseDrawer()
-			})
-		}
+			}
+		})
 
 		// 内容对象用来计算的是否有滚动条
 		const contentRef = ref()
@@ -191,13 +192,13 @@ const Drawer = defineComponent({
 })
 
 interface DrawerProps {
-    closeDrawer: any
+	closeDrawer: any
 }
 
 class DrawerClass implements DrawerProps {
-    closeDrawer() {
+	closeDrawer() {
 
-    }
+	}
 }
 
 export default Drawer;

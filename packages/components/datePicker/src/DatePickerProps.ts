@@ -77,6 +77,10 @@ const DatePickerProps = {
     scope: {
         type: String,
         default: ''
+    },
+    popoverClass: {
+        type: String,
+        default: ''
     }
 }
 

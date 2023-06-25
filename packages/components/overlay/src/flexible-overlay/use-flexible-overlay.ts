@@ -98,8 +98,12 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		isDetectOverflow.value = detectOverflow(hostEl, placementOverflow)?.isDetectOverflow
 		placementOverflow = detectOverflow(hostEl, placementOverflow)?.placement
 		const shiftOffset: any = props.shiftOffset as number
-		const pushShift = shiftOffset != false && !isDetectOverflow.value
-		pushShift && middleware.push(shift())
+		const pushShift = shiftOffset !== false && !isDetectOverflow.value
+		if (!props.arrowOverflow) {
+			middleware.push(shift({crossAxis: true}))
+		} else {
+			pushShift && middleware.push(shift())
+		}
 
 		// 该函数返回和 坐标以将浮动元素放置在给定参考元素旁边。
 		const { x, y, placement, middlewareData } = (await computePosition(hostEl, overlayEl, {

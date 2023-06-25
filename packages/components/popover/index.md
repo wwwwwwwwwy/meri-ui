@@ -35,7 +35,7 @@ sidebarDepth: 2
 
 <demo src="./test/theme.vue" langue="vue"  title="主题" desc="显示和隐藏的事件"></demo>
 
-### 自定义内容、优先采用传入的弹出框位置再计算最优位置
+### 自定义内容、优先采用传入的弹出框位置再计算最优位置，触发内容始终再屏幕内
 
  通过`content`可以设置`popover`中的内容
 
@@ -102,6 +102,7 @@ sidebarDepth: 2
 | virtual-triggering | boolean | true \|false | false | 用来标识虚拟触发是否被启用 |
 | virtual-ref | HTMLElement \| templateRef | - | - | 标识虚拟触发时的触发元素 |
 | auto-update-position | boolean | - | true | 当触发元素或者popover弹框变化时是否需要自动更新popover位置 |
+| arrow-overflow| boolean | - | true | 是否允许内容超出屏幕 |
 
 ### Popover 插槽
 
@@ -116,6 +117,7 @@ sidebarDepth: 2
 | :----- | :--- | :--------------------- |
 | show   | -    | Popover 显示后触发事件 |
 | hide   | -    | Popover 隐藏后触发事件 |
+| clickEvent   | (e: Event, type: boolean) => void    | Popover 的点击事件，e当前点击项，type点击区域是否和当前组件相关 |
 
 ### Popover 方法
 

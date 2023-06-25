@@ -51,7 +51,7 @@ sidebarDepth: 2
 
 ## 自定义触发器
 
-<demo src="./test/trigger.vue" langue="vue"  title="用法说明" desc="通过trigger插槽可以自定义整个触发器, 比如将触发器换成按钮">
+<demo src="./test/trigger.vue" langue="vue"  title="用法说明" desc="通过设置属性size='auto',使得触发器宽度自适应跟随填充内容;通过trigger插槽可以自定义整个触发器, 比如将触发器换成按钮">
 </demo>
 
 ## 创建新的选项
@@ -93,6 +93,7 @@ sidebarDepth: 2
 | isShowEmpty        | boolean              | --                                                                          | undefined                   | 自定义显示空插槽                                                      |
 | zIndex        | number              | --                                                                          | undefined                   | 设置下拉弹窗的z-index属性                                                      |
 | popoverClass | string | -- | -- | 弹出框自定义class |
+| noborder | boolean | -- | false | 设定无边框模式 |
 
 ### Events
 

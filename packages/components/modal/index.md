@@ -52,17 +52,17 @@ componentIndex: 2
 
 | 名称             | 类型    | 可选值                      | 默认值            | 说明                                                     |
 | :--------------- | :------ | :-------------------------- | :---------------- | :------------------------------------------------------- |
-| type             | String  | info / error / deafult/full | info              | 类型控制                                                 |
+| type             | String  | info/error/deafult/full     | info              | 类型控制                                                 |
 | closeable        | Boolean | true/false                  | false             | 是否关闭按                                               |
-| autoClose        | Boolean | true/false                  | true              | 是否自动关闭弹窗（执行 update:visible）                  |
+| autoClose        | Boolean | true/false                  | true              | 是否自动关闭弹窗               |
 | v-model:visible  | Boolean | true/false                  | 默认关闭          | 弹窗的打开和开起                                         |
 | title            | String  | ''                          | 默认值为空        | 弹窗标题                                                 |
 | titleOverflow    | Boolean | true/false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
-| content          | String  | ''                          | 默认值为空        | 二次弹窗内容                                             |
+| content          | String  | ''                          | 默认值为空         | 二次弹窗内容                                             |
 | escable          | Boolean | true/false                  | true              | 是否支持按键 esc 关闭                                    |
 | topY             | Number  | 0                           | true              | 距离顶部距离                                             |
-| zIndex           | Number  | 大于 0                      | 组件计算的 zIndex | 层级                                                     |
+| zIndex           | Number  | 大于 0                      | 组件计算的zIndex    | 层级                                                     |
 | footer           | Boolean | true/false                  | true              | type 类型为 deafult 时，需要隐藏 footer 部分的情况下使用 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
 | contentClassName | String  | ''                          | ''                | 内容区域自定义类名                                       |
@@ -71,12 +71,14 @@ componentIndex: 2
 
 | 名称   | 参数       | 说明                                         |
 | :----- | :--------- | :------------------------------------------- |
-| close  | (e: Event) | 关闭回调（包括确定，取消，以及点右上角关闭） |
-| cancel | ()=>void   | 取消，以及点右上角关闭事件                   |
-| submit | ()=>void   | 确定按钮点击回调                             |
+| close  | (e: Event) | 关闭图标点击回调                             |
+| cancel | (e: Event) | 取消按钮点击回调                   |
+| submit | (e: Event) | 确定按钮点击回调                             |
 
 ### Slot
 
 | 名称    | 说明         |
 | :------ | :----------- |
-| default | 任意内容插入 |
+| header | Modal标题区自定义 |
+| content | Modal内容区自定义 |
+| footer | Modal按钮操作区自定义 |
