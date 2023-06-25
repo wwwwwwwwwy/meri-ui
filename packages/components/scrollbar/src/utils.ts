@@ -2,6 +2,8 @@ import { CSSProperties } from "vue"
 import { ThumbProps } from "./thumb-types"
 
 export const BAROFFSET = 4 // 滚动条差值
+export const BOUNDARY = 'end'
+export type BOUNDARY = 'end'
 
 export const BAR_VAR = {
   vertical: { // y轴使用的值

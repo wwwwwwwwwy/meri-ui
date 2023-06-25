@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
- * @LastEditors: Devin
- * @LastEditTime: 2022-12-26 18:26:08
+ * @LastEditors: chenpeng chenpeng1@persagy.com
+ * @LastEditTime: 2023-06-25 23:25:16
  */
 import { computed, defineComponent, h, PropType, ref, watch, Fragment, onMounted, nextTick } from 'vue'
 import { resolveWrappedSlot } from '../../utils/resolve-slot'
@@ -78,12 +78,12 @@ export default defineComponent({
 				if (maxIndex - activeIndex >= 5) {
 					let scrollTo = (activeIndex + 4) * 40 - 270
 					nextTick(() => {
-						ScorllbarRef.value?.scrollTo(null, scrollTo, false)
+						ScorllbarRef.value?.setScrollTop(scrollTo)
 					})
 				} else {
 					nextTick(() => {
-						ScorllbarRef.value?.scrollTo(null, 'end', false)
-					}) 
+						ScorllbarRef.value?.setScrollTop('end')
+					})
 				}
 
 
@@ -110,7 +110,7 @@ export default defineComponent({
 
 				<div class="m-dropdown-menu" ref="DropdownMenuRef">
 					{this.optionList.length !== 0 ? (
-						<Scorllbar scrollClass="m-dropdown-menu_warp" ref="ScorllbarRef">
+						<Scorllbar maxHeight={320} ref="ScorllbarRef">
 							{this.options.map((dropdownitem: any) => {
 								const classItem = {
 									'is-active': this.active === dropdownitem.key,

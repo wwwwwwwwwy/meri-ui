@@ -1,10 +1,10 @@
 import { computed, defineComponent, ref, h, watch, nextTick, provide, reactive, onMounted, onUpdated } from 'vue'
 import type { CSSProperties, StyleValue } from 'vue'
-import { scrollbarEmits, scrollbarProps } from './scrollbar-type'
+import { scrollbarProps } from './scrollbar-type'
 import { isNumber, isStringNumber, isString, isObject } from '../../utils/types'
 import { BarInstance } from './bar-types'
 import Bar from './bar'
-import { BAROFFSET, classNamespace } from './utils'
+import { BAROFFSET, BOUNDARY, classNamespace } from './utils'
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { scrollbarContextKey } from './constants'
 let stopResizeObserver: (() => void) | undefined = undefined
@@ -20,13 +20,15 @@ export function addUnit(value?: string | number, defaultUnit = 'px') {
 export default defineComponent({
 	name: 'Scrollbar',
 	props: scrollbarProps,
-	emits: scrollbarEmits,
+	emits: ['scroll', 'scrollToBoundary'],
 	setup(props, { emit, expose, slots }) {
 		const scrollbarRef = ref<HTMLDivElement>()
 		const wrapRef = ref<HTMLDivElement>()
 		const resizeRef = ref<HTMLElement>()
 		const sizeWidth = ref('0')
 		const sizeHeight = ref('0')
+		const scrollTop = ref(0)
+		const scrollLeft = ref(0)
 		const barRef = ref<BarInstance>()
 		const ratioY = ref(1)
 		const ratioX = ref(1)
@@ -49,7 +51,8 @@ export default defineComponent({
 		const handleScroll = () => {
 			if (wrapRef.value) {
 				barRef.value?.handleScroll(wrapRef.value)
-
+				scrollTop.value = wrapRef.value.scrollTop
+				scrollLeft.value = wrapRef.value.scrollLeft
 				emit('scroll', {
 					scrollTop: wrapRef.value.scrollTop,
 					scrollLeft: wrapRef.value.scrollLeft
@@ -65,11 +68,17 @@ export default defineComponent({
 				wrapRef.value!.scrollTo(arg1, arg2)
 			}
 		}
-		const setScrollTop = (value: number) => {
+		const setScrollTop = (value: number | BOUNDARY) => {
+			if (value === BOUNDARY) {
+				wrapRef.value!.scrollTop = wrapRef.value?.scrollHeight!
+			}
 			if (!isNumber(value)) return
 			wrapRef.value!.scrollTop = value
 		}
-		const setScrollLeft = (value: number) => {
+		const setScrollLeft = (value: number | BOUNDARY) => {
+			if (value === BOUNDARY) {
+				wrapRef.value!.scrollLeft = wrapRef.value?.scrollWidth!
+			}
 			if (!isNumber(value)) return
 			wrapRef.value!.scrollLeft = value
 		}
@@ -105,7 +114,7 @@ export default defineComponent({
 		)
 		provide(
 			scrollbarContextKey,
-			reactive({
+			reactive<any>({
 				scrollbarElement: scrollbarRef,
 				wrapElement: wrapRef
 			})
@@ -120,6 +129,26 @@ export default defineComponent({
 							barRef.value?.handleScroll(wrapRef.value)
 						}
 					})
+			}
+		)
+		watch(
+			() => scrollLeft.value,
+			() => {
+				if (scrollLeft.value === 0) {
+					emit('scrollToBoundary', 'left')
+				} else if (scrollLeft.value === wrapRef.value?.scrollWidth! - wrapRef.value?.clientWidth!) {
+					emit('scrollToBoundary', 'right')
+				}
+			}
+		)
+		watch(
+			() => scrollTop.value,
+			() => {
+				if (scrollTop.value === 0) {
+					emit('scrollToBoundary', 'top')
+				} else if (scrollTop.value === wrapRef.value?.scrollHeight! - wrapRef.value?.clientHeight!) {
+					emit('scrollToBoundary', 'bottom')
+				}
 			}
 		)
 		onMounted(() => {

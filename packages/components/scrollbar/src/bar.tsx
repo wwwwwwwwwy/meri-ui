@@ -11,7 +11,6 @@ export default defineComponent({
 			if (wrap) {
 				const offsetHeight = wrap.offsetHeight - BAROFFSET
 				const offsetWidth = wrap.offsetWidth - BAROFFSET
-
 				moveY.value = ((wrap.scrollTop * 100) / offsetHeight) * props.ratioY
 				moveX.value = ((wrap.scrollLeft * 100) / offsetWidth) * props.ratioX
 			}

@@ -1,4 +1,3 @@
-import { isNumber } from '../../utils/types'
 import type { ExtractPropTypes, PropType, StyleValue } from 'vue'
 import type Scrollbar from './scrollbar.vue'
 export const definePropType = <T>(val: any): PropType<T> => val
@@ -46,16 +45,5 @@ export const scrollbarProps = {
   },
 }
 export type ScrollbarProps = ExtractPropTypes<typeof scrollbarProps>
-
-export const scrollbarEmits = {
-  scroll: ({
-    scrollTop,
-    scrollLeft,
-  }: {
-    scrollTop: number
-    scrollLeft: number
-  }) => [scrollTop, scrollLeft].every(isNumber),
-}
-export type ScrollbarEmits = typeof scrollbarEmits
 
 export type ScrollbarInstance = InstanceType<typeof Scrollbar>
