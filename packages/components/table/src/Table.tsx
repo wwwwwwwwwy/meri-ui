@@ -322,7 +322,6 @@ const Table = defineComponent({
 
 				const lastLeft = showlastLevelColumns.value.filter(col => col.fixed === 'left').at(-1)
 				const firstRight = showlastLevelColumns.value.filter(col => col.fixed === 'right').at(0)
-				console.log(el.scrollLeft);
 				if (lastLeft) {
 					lastLeft.scrollLeft = el.scrollLeft > 0
 				}
