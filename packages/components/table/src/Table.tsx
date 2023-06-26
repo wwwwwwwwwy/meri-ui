@@ -54,7 +54,7 @@ import * as Icons from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
-import Scrollbar from '../../scrollbar'
+import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -82,6 +82,7 @@ const Table = defineComponent({
 		// 表格的样式类
 		const tableClassList = ['meri-table']
 		//
+		const refScrollbar = ref<ScrollbarInstance>()
 		if (props.columnLine) {
 			tableClassList.push('x-line')
 		}
@@ -314,14 +315,14 @@ const Table = defineComponent({
 
 		// 计算两边是否显示阴影
 		const computedSrollArrived = () => {
-			const el = refBody.value
+			const el = refScrollbar.value.boxRef
 			if (el) {
 				// 滚动至右边
 				const arriveRight = (el.scrollWidth - el.scrollLeft - el.clientWidth) >>> 0
 
 				const lastLeft = showlastLevelColumns.value.filter(col => col.fixed === 'left').at(-1)
 				const firstRight = showlastLevelColumns.value.filter(col => col.fixed === 'right').at(0)
-
+				console.log(el.scrollLeft);
 				if (lastLeft) {
 					lastLeft.scrollLeft = el.scrollLeft > 0
 				}
@@ -333,7 +334,7 @@ const Table = defineComponent({
 		}
 
 		const scroll = ({ scrollLeft }: { scrollLeft: number }) => {
-			if (scrollLeft) {
+			if (typeof scrollLeft !== 'undefined') {
 					// 同步滚动条
 				if (refHeader.value) {
 					refHeader.value.scrollLeft = scrollLeft
@@ -711,7 +712,7 @@ const Table = defineComponent({
 		const renderBody = () => {
 			return (
 				<div class="meri-table-body" ref={refBody}>
-					<Scrollbar onScroll={scroll}>
+					<Scrollbar onScroll={scroll} ref={refScrollbar}>
 						<table class="meri-table-element" cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
 							{colgroup()}
