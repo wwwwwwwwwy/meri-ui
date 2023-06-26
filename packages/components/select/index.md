@@ -11,7 +11,7 @@ sidebarDepth: 2
 
 ## 基础用法
 
-<demo src="./test/select.vue" langue="vue"  title="用法说明" desc="适用广泛的基础单选 v-model 的值为当前被选中的  item  的  id  属性值, 如果使用 template 风格则选中值为 m-option 的 value 属性值, 「选择内容需要滚动才可查看时，再次打开后会自动定位到已选内容」">
+<demo src="./test/select.vue" langue="vue"  title="用法说明" desc="适用广泛的基础单选 v-model 的值为当前被选中的  item  的  id  属性值, 如果使用 template 风格则选中值为 m-option 的 value 属性值, teleport属性可以将下拉菜单渲染到指定元素下. 「选择内容需要滚动才可查看时，再次打开后会自动定位到已选内容」">
 </demo>
 
 ## 搜索功能
@@ -94,6 +94,7 @@ sidebarDepth: 2
 | zIndex        | number              | --                                                                          | undefined                   | 设置下拉弹窗的z-index属性                                                      |
 | popoverClass | string | -- | -- | 弹出框自定义class |
 | noborder | boolean | -- | false | 设定无边框模式 |
+| teleport | string/Ref | -- | body | 将下拉菜单渲染到指定元素, 传值同teleport元素的to属性 |
 
 ### Events
 

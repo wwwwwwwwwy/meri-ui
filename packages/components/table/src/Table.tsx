@@ -54,7 +54,7 @@ import * as Icons from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
-import { String } from 'lodash'
+import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -82,6 +82,7 @@ const Table = defineComponent({
 		// 表格的样式类
 		const tableClassList = ['meri-table']
 		//
+		const refScrollbar = ref<ScrollbarInstance>()
 		if (props.columnLine) {
 			tableClassList.push('x-line')
 		}
@@ -314,14 +315,13 @@ const Table = defineComponent({
 
 		// 计算两边是否显示阴影
 		const computedSrollArrived = () => {
-			const el = refBody.value
+			const el = refScrollbar.value.boxRef
 			if (el) {
 				// 滚动至右边
 				const arriveRight = (el.scrollWidth - el.scrollLeft - el.clientWidth) >>> 0
 
 				const lastLeft = showlastLevelColumns.value.filter(col => col.fixed === 'left').at(-1)
 				const firstRight = showlastLevelColumns.value.filter(col => col.fixed === 'right').at(0)
-
 				if (lastLeft) {
 					lastLeft.scrollLeft = el.scrollLeft > 0
 				}
@@ -332,10 +332,9 @@ const Table = defineComponent({
 			}
 		}
 
-		const scroll = (e: Event) => {
-			if (e.target) {
-				const { scrollLeft } = e.target as HTMLInputElement
-				// 同步滚动条
+		const scroll = ({ scrollLeft }: { scrollLeft: number }) => {
+			if (typeof scrollLeft !== 'undefined') {
+					// 同步滚动条
 				if (refHeader.value) {
 					refHeader.value.scrollLeft = scrollLeft
 				}
@@ -345,7 +344,7 @@ const Table = defineComponent({
 				}
 
 				computedSrollArrived()
-			}
+				}
 		}
 
 		// 复现的弹窗
@@ -671,8 +670,6 @@ const Table = defineComponent({
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
 			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
 
-			console.log(row.id)
-
 			// 如果有自定义样式则添加
 			if (props.rowClassName) {
 				const customRowClass = props.rowClassName(row, rowIndex)
@@ -713,14 +710,16 @@ const Table = defineComponent({
 		// 渲染表格体
 		const renderBody = () => {
 			return (
-				<div class="meri-table-body" ref={refBody} onScroll={scroll}>
-					<table class="meri-table-element" cellpadding="0" cellspacing="0">
-						{/* 渲染每行的宽 */}
-						{colgroup()}
-						<tbody key={tbodyKey.value}>
-							{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
-						</tbody>
-					</table>
+				<div class="meri-table-body" ref={refBody}>
+					<Scrollbar onScroll={scroll} ref={refScrollbar}>
+						<table class="meri-table-element" cellpadding="0" cellspacing="0">
+							{/* 渲染每行的宽 */}
+							{colgroup()}
+							<tbody key={tbodyKey.value}>
+								{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
+							</tbody>
+						</table>
+					</Scrollbar>
 
 					{/* 暂无数据的显示 */}
 					{tableDataSource.value.length === 0 ? (

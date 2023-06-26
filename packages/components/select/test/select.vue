@@ -1,9 +1,9 @@
 <template>
-	<div class="select">
+	<div ref="modal" class="select">
 		<!-- <div v-if="isShow" style="width: 100px; height: 300px"></div> -->
 		<section>
 			<div>单选选择器</div>
-			<m-select v-model="selectValue" :options="list"> </m-select>
+			<m-select v-model="selectValue" :teleport="modal" :options="list"> </m-select>
 		</section>
 		<section>
 			<div>可清空</div>
@@ -22,6 +22,8 @@ import { testList } from './test'
 const selectValue = ref('999')
 const list = ref(testList)
 const isShow = ref(false)
+
+const modal = ref(null)
 onMounted(() => {
 	setTimeout(() => {
 		isShow.value = true
