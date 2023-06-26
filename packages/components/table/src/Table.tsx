@@ -332,10 +332,9 @@ const Table = defineComponent({
 			}
 		}
 
-		const scroll = (e: Event) => {
-			if (e.target) {
-				const { scrollLeft } = e.target as HTMLInputElement
-				// 同步滚动条
+		const scroll = ({ scrollLeft }: { scrollLeft: number }) => {
+			if (scrollLeft) {
+					// 同步滚动条
 				if (refHeader.value) {
 					refHeader.value.scrollLeft = scrollLeft
 				}
@@ -345,7 +344,7 @@ const Table = defineComponent({
 				}
 
 				computedSrollArrived()
-			}
+				}
 		}
 
 		// 复现的弹窗
@@ -711,8 +710,8 @@ const Table = defineComponent({
 		// 渲染表格体
 		const renderBody = () => {
 			return (
-				<div class="meri-table-body" ref={refBody} onScroll={scroll}>
-					<Scrollbar>
+				<div class="meri-table-body" ref={refBody}>
+					<Scrollbar onScroll={scroll}>
 						<table class="meri-table-element" cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
 							{colgroup()}
