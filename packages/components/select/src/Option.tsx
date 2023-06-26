@@ -4,7 +4,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-08-09 14:34:45
+ * @LastEditTime: 2023-06-25 14:30:47
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -122,7 +122,8 @@ const Option = defineComponent({
 					style="padding:8px;"
 					isOpen={isShowTip.value}
 					placement="top"
-					showArrow
+					theme="darkTransparent"
+					showArrow={false}
 				>
 					{slots.default ? slotsRender : normalRender}
 				</Tips>

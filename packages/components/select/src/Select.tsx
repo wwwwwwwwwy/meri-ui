@@ -520,7 +520,7 @@ const Select = defineComponent({
 			)
 			// window
 			const window = (
-				<Teleport to="body">
+				<Teleport to={props.teleport || 'body'}>
 					<Transition name="m-select-zoom">
 						<div
 							v-show={selfOpen.value}

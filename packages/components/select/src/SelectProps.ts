@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import { PropType, Ref } from 'vue'
 import { Flow } from '../../utils/types'
 import { Disabled, Item } from '../../utils/types'
 import type { ItemType } from './token'
@@ -137,6 +137,11 @@ export const selectProps = {
 	noborder: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	// 下拉菜单渲染到指定元素的id, 默认渲染到body里
+	teleport: {
+		type: [String, Object] as PropType<string | Ref<HTMLElement>>,
+		default: 'body'
 	}
 } as const
 
