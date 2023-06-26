@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref, h, Transition, inject, onBeforeUnmount, toRef, watch } from 'vue'
+import { computed, defineComponent, ref, h, Transition, inject, onBeforeUnmount, toRef, watch, CSSProperties } from 'vue'
 import { thumbProps } from './thumb-types'
 import { BAROFFSET, BAR_VAR, classNamespace, renderThumbStyle } from './utils'
 import { scrollbarContextKey } from './constants'
@@ -18,7 +18,7 @@ export default defineComponent({
 			: null
 		const bar = computed(() => BAR_VAR[props.vertical ? 'vertical' : 'horizontal'])
 		const barStyle = computed(() => {
-			const style: any = {
+			const style: CSSProperties = {
 				backgroundColor: props.barBackgroundColor,
 				'--m-scrollbar-bar-size': props.barSize,
 				'--m-scrollbar-hover-bar-size': props.barHoverString,
