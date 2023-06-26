@@ -23,7 +23,7 @@ export default defineComponent({
 	emits: ['scroll', 'scrollToBoundary'],
 	setup(props, { emit, expose, slots }) {
 		const scrollbarRef = ref<HTMLDivElement>()
-		const wrapRef = ref<HTMLDivElement>()
+		const boxRef = ref<HTMLDivElement>()
 		const resizeRef = ref<HTMLElement>()
 		const sizeWidth = ref('0')
 		const sizeHeight = ref('0')
@@ -36,26 +36,26 @@ export default defineComponent({
 			const style: CSSProperties = {}
 			if (props.height) style.height = addUnit(props.height)
 			if (props.maxHeight) style.maxHeight = addUnit(props.maxHeight)
-			return [props.wrapStyle, style]
+			return [props.boxStyle, style]
 		})
-		const wrapClass = computed(() => {
+		const boxClass = computed(() => {
 			return [
-				props.wrapClass,
-				classNamespace('wrap'),
-				{ [classNamespace('wrap--hidden-default')]: !props.native }
+				props.boxClass,
+				classNamespace('box'),
+				{ [classNamespace('box--hidden-default')]: !props.native }
 			]
 		})
 		const resizeClass = computed(() => {
-			return [classNamespace('view'), props.viewClass]
+			return [classNamespace('content'), props.contentClass]
 		})
 		const handleScroll = () => {
-			if (wrapRef.value) {
-				barRef.value?.handleScroll(wrapRef.value)
-				scrollTop.value = wrapRef.value.scrollTop
-				scrollLeft.value = wrapRef.value.scrollLeft
+			if (boxRef.value) {
+				barRef.value?.handleScroll(boxRef.value)
+				scrollTop.value = boxRef.value.scrollTop
+				scrollLeft.value = boxRef.value.scrollLeft
 				emit('scroll', {
-					scrollTop: wrapRef.value.scrollTop,
-					scrollLeft: wrapRef.value.scrollLeft
+					scrollTop: boxRef.value.scrollTop,
+					scrollLeft: boxRef.value.scrollLeft
 				})
 			}
 		}
@@ -63,33 +63,33 @@ export default defineComponent({
 		function scrollTo(options: ScrollToOptions): void
 		function scrollTo(arg1: unknown, arg2?: number) {
 			if (isObject(arg1)) {
-				wrapRef.value!.scrollTo(arg1)
+				boxRef.value!.scrollTo(arg1)
 			} else if (isNumber(arg1) && isNumber(arg2)) {
-				wrapRef.value!.scrollTo(arg1, arg2)
+				boxRef.value!.scrollTo(arg1, arg2)
 			}
 		}
 		const setScrollTop = (value: number | BOUNDARY) => {
 			if (value === BOUNDARY) {
-				wrapRef.value!.scrollTop = wrapRef.value?.scrollHeight!
+				boxRef.value!.scrollTop = boxRef.value?.scrollHeight!
 			}
 			if (!isNumber(value)) return
-			wrapRef.value!.scrollTop = value
+			boxRef.value!.scrollTop = value
 		}
 		const setScrollLeft = (value: number | BOUNDARY) => {
 			if (value === BOUNDARY) {
-				wrapRef.value!.scrollLeft = wrapRef.value?.scrollWidth!
+				boxRef.value!.scrollLeft = boxRef.value?.scrollWidth!
 			}
 			if (!isNumber(value)) return
-			wrapRef.value!.scrollLeft = value
+			boxRef.value!.scrollLeft = value
 		}
 		// 更新滚动条状态
 		const update = () => {
-			if (!wrapRef.value) return
-			const offsetHeight = wrapRef.value.offsetHeight - BAROFFSET
-			const offsetWidth = wrapRef.value.offsetWidth - BAROFFSET
+			if (!boxRef.value) return
+			const offsetHeight = boxRef.value.offsetHeight - BAROFFSET
+			const offsetWidth = boxRef.value.offsetWidth - BAROFFSET
 
-			const originalHeight = offsetHeight ** 2 / wrapRef.value.scrollHeight
-			const originalWidth = offsetWidth ** 2 / wrapRef.value.scrollWidth
+			const originalHeight = offsetHeight ** 2 / boxRef.value.scrollHeight
+			const originalWidth = offsetWidth ** 2 / boxRef.value.scrollWidth
 			const height = Math.max(originalHeight, props.minSize)
 			const width = Math.max(originalWidth, props.minSize)
 
@@ -116,7 +116,7 @@ export default defineComponent({
 			scrollbarContextKey,
 			reactive<any>({
 				scrollbarElement: scrollbarRef,
-				wrapElement: wrapRef
+				boxElement: boxRef
 			})
 		)
 		watch(
@@ -125,8 +125,8 @@ export default defineComponent({
 				if (!props.native)
 					nextTick(() => {
 						update()
-						if (wrapRef.value) {
-							barRef.value?.handleScroll(wrapRef.value)
+						if (boxRef.value) {
+							barRef.value?.handleScroll(boxRef.value)
 						}
 					})
 			}
@@ -136,7 +136,7 @@ export default defineComponent({
 			() => {
 				if (scrollLeft.value === 0) {
 					emit('scrollToBoundary', 'left')
-				} else if (scrollLeft.value === wrapRef.value?.scrollWidth! - wrapRef.value?.clientWidth!) {
+				} else if (scrollLeft.value === boxRef.value?.scrollWidth! - boxRef.value?.clientWidth!) {
 					emit('scrollToBoundary', 'right')
 				}
 			}
@@ -146,7 +146,7 @@ export default defineComponent({
 			() => {
 				if (scrollTop.value === 0) {
 					emit('scrollToBoundary', 'top')
-				} else if (scrollTop.value === wrapRef.value?.scrollHeight! - wrapRef.value?.clientHeight!) {
+				} else if (scrollTop.value === boxRef.value?.scrollHeight! - boxRef.value?.clientHeight!) {
 					emit('scrollToBoundary', 'bottom')
 				}
 			}
@@ -160,7 +160,7 @@ export default defineComponent({
 		onUpdated(() => update())
 		expose({
 			// 滚动条包裹的 ref 对象
-			wrapRef,
+			boxRef,
 			// 手动更新滚动条状态
 			update,
 			// 滚动到一组特定坐标
@@ -174,8 +174,8 @@ export default defineComponent({
 		})
 		return () => (
 			<div ref={scrollbarRef} class="m-scrollbar">
-				<div ref={wrapRef} class={wrapClass.value} style={style.value} onScroll={handleScroll}>
-					<div ref={resizeRef} class={resizeClass.value} style={props.viewStyle as any}>
+				<div ref={boxRef} class={boxClass.value} style={style.value} onScroll={handleScroll}>
+					<div ref={resizeRef} class={resizeClass.value} style={props.contentStyle as any}>
 						{slots.default?.()}
 					</div>
 				</div>
@@ -190,6 +190,8 @@ export default defineComponent({
 						barBackgroundColor={props.barBackgroundColor}
 						barSize={props.barSize}
 						barHoverString={props.barHoverString}
+						thumbColor={props.thumbColor}
+						thumbHoverColor={props.thumbHoverColor}
 					></Bar>
 				)}
 			</div>

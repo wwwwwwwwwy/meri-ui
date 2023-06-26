@@ -27,6 +27,7 @@ sidebarDepth: 2
 
 ### 使用原生滚动条样式
 <demo src="./test/native.vue" langue="vue"></demo>
+
 ### Attributes
 
 | 属性名       | 类型          | 默认值      | 描述                                                         |
@@ -34,13 +35,18 @@ sidebarDepth: 2
 | height     | string \| number | 100%   | 容器高度                               |
 | max-height | string \| number | —  | 容器最大高度 |
 | native | boolean | false    | 是否使用原生滚动条样式 |
-| wrap-style | string  | —      | 包裹容器的自定义样式 |
-| wrap-class | string  | —      | 包裹容器的自定义类名                               |
-| view-style | string        | —      | 视图的自定义样式                    |
-| view-class | string  | —      | 视图的自定义类名                    |
+| box-style | string  | —      | 包裹容器的自定义样式 |
+| box-class | string  | —      | 包裹容器的自定义类名                               |
+| content-style | string        | —      | 内容区域的自定义样式                |
+| content-class | string  | —      | 内容区域的自定义类名                |
 | noresize | Boolean       | false    | 不响应容器尺寸变化，如果容器尺寸不会发生变化，最好设置它可以优化性能 |
 | always   | Boolean       | false       | 滚动条总是显示                        |
-| min-size | number  | 20      | 滚动条最小尺寸                 |
+| min-size | number  | 20      | 滑块最小尺寸             |
+| barBackgroundColor | string | transparent | 滚动条区域背景 |
+| barSize | string | 6px | 滚动条大小 |
+| barHoverString | string | 8px | 滚动条悬浮大小 |
+| thumbColor | string | rgba(196, 201, 207, 0.8) | 滑块颜色 |
+| thumbHoverColor | string | rgba(196, 201, 207, 1) | 滑块悬浮颜色 |
 
 ### Events
 
@@ -64,4 +70,4 @@ sidebarDepth: 2
 | setScrollTop  | 设置滚动条到顶部的距离 | `(scrollTop: number \| 'end') => void`                    |
 | setScrollLeft | 设置滚动条到左边的距离 | `(scrollLeft: number \| 'end') => void`                   |
 | update        | 手动更新滚动条状态     | `() => void`                                              |
-| wrapRef       | 滚动条包裹的 ref 对象  | `Ref<HTMLDivElement>`                                     |
+| boxRef       | 滚动条包裹的 ref 对象  | `Ref<HTMLDivElement>`                                     |

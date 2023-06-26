@@ -22,6 +22,8 @@ export default defineComponent({
 				backgroundColor: props.barBackgroundColor,
 				'--m-scrollbar-bar-size': props.barSize,
 				'--m-scrollbar-hover-bar-size': props.barHoverString,
+				'--m-scrollbar-bg-color': props.thumbColor,
+				'--m-scrollbar-hover-bg-color': props.thumbHoverColor
 			}
 			if (props.always || visible.value) {
 			} else {
@@ -40,9 +42,9 @@ export default defineComponent({
 			() =>
 				// offsetRatioX = 滑块的初始宽度 / 滑块的当前宽度 / ratioX
 				// offsetRatioY = 滑块的初始高度 / 滑块的初始高度 / ratioY
-				// instance height = wrap高度 - BAROFFSET
+				// instance height = box高度 - BAROFFSET
 				instance.value![bar.value.offset] ** 2 /
-				scrollbar.wrapElement![bar.value.scrollSize] /
+				scrollbar.boxElement![bar.value.scrollSize] /
 				props.ratio! /
 				thumb.value![bar.value.offset]
 		)
@@ -62,7 +64,7 @@ export default defineComponent({
 		}
 		// 点击轨道事件
 		const clickTrackHandler = (e: MouseEvent) => {
-			if (!thumb.value || !instance.value || !scrollbar.wrapElement) return
+			if (!thumb.value || !instance.value || !scrollbar.boxElement) return
 
 			const offset = Math.abs(
 				(e.target as HTMLElement).getBoundingClientRect()[bar.value.direction] - e[bar.value.client]
@@ -71,8 +73,8 @@ export default defineComponent({
 			const thumbPositionPercentage =
 				((offset - thumbHalf) * 100 * offsetRatio.value) / instance.value[bar.value.offset]
 
-			scrollbar.wrapElement[bar.value.scroll] =
-				(thumbPositionPercentage * scrollbar.wrapElement[bar.value.scrollSize]) / 100
+			scrollbar.boxElement[bar.value.scroll] =
+				(thumbPositionPercentage * scrollbar.boxElement[bar.value.scrollSize]) / 100
 		}
 		const startDrag = (e: MouseEvent) => {
 			e.stopImmediatePropagation()
@@ -93,8 +95,8 @@ export default defineComponent({
 			const thumbClickPosition = thumb.value[bar.value.offset] - prevPage
 			const thumbPositionPercentage =
 				((offset - thumbClickPosition) * 100 * offsetRatio.value) / instance.value[bar.value.offset]
-			scrollbar.wrapElement[bar.value.scroll] =
-				(thumbPositionPercentage * scrollbar.wrapElement[bar.value.scrollSize]) / 100
+			scrollbar.boxElement[bar.value.scroll] =
+				(thumbPositionPercentage * scrollbar.boxElement[bar.value.scrollSize]) / 100
 		}
 
 		const mouseUpDocumentHandler = () => {
@@ -126,21 +128,19 @@ export default defineComponent({
 		useEventListener(toRef(scrollbar, 'scrollbarElement'), 'mousemove', mouseMoveScrollbarHandler)
 		useEventListener(toRef(scrollbar, 'scrollbarElement'), 'mouseleave', mouseLeaveScrollbarHandler)
 		return () => (
-			<Transition name="m-scrollbar-fade">
+			<div
+				style={barStyle.value}
+				ref={instance}
+				class={[classNamespace('bar'), `is-${bar.value.key}`]}
+				onMousedown={clickTrackHandler}
+			>
 				<div
-					style={barStyle.value}
-					ref={instance}
-					class={[classNamespace('bar'), `is-${bar.value.key}`]}
-					onMousedown={clickTrackHandler}
-				>
-					<div
-						ref={thumb}
-						class={classNamespace('thumb')}
-						style={thumbStyle.value}
-						onMousedown={clickThumbHandler}
-					></div>
-				</div>
-			</Transition>
+					ref={thumb}
+					class={classNamespace('thumb')}
+					style={thumbStyle.value}
+					onMousedown={clickThumbHandler}
+				></div>
+			</div>
 		)
 	}
 })

@@ -7,12 +7,12 @@ export default defineComponent({
 	setup(props, { expose }) {
 		const moveX = ref(0)
 		const moveY = ref(0)
-		const handleScroll = (wrap: HTMLDivElement) => {
-			if (wrap) {
-				const offsetHeight = wrap.offsetHeight - BAROFFSET
-				const offsetWidth = wrap.offsetWidth - BAROFFSET
-				moveY.value = ((wrap.scrollTop * 100) / offsetHeight) * props.ratioY
-				moveX.value = ((wrap.scrollLeft * 100) / offsetWidth) * props.ratioX
+		const handleScroll = (box: HTMLDivElement) => {
+			if (box) {
+				const offsetHeight = box.offsetHeight - BAROFFSET
+				const offsetWidth = box.offsetWidth - BAROFFSET
+				moveY.value = ((box.scrollTop * 100) / offsetHeight) * props.ratioY
+				moveX.value = ((box.scrollLeft * 100) / offsetWidth) * props.ratioX
 			}
 		}
 		expose({ handleScroll })

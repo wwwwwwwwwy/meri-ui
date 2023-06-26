@@ -14,19 +14,19 @@ export const scrollbarProps = {
 		type: Boolean,
 		default: false
 	},
-	wrapStyle: {
+	boxStyle: {
 		type: definePropType<StyleValue>([String, Object, Array]),
 		default: ''
 	},
-	wrapClass: {
+	boxClass: {
 		type: [String, Array],
 		default: ''
 	},
-	viewClass: {
+	contentClass: {
 		type: [String, Array],
 		default: ''
 	},
-	viewStyle: {
+	contentStyle: {
 		type: [String, Array, Object],
 		default: ''
 	},
@@ -57,11 +57,11 @@ export const scrollbarProps = {
 	},
   thumbColor: {
 		type: String,
-		default: '8px'
+		default: 'rgba(196, 201, 207, 0.8)'
 	},
 	thumbHoverColor: {
 		type: String,
-		default: '8px'
+		default: 'rgba(196, 201, 207, 1)'
 	},
 }
 export type ScrollbarProps = ExtractPropTypes<typeof scrollbarProps>

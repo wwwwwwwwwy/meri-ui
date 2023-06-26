@@ -1,21 +1,15 @@
 .m-scrollbar {
-	--m-scrollbar-opacity: 0.8;
-	--m-scrollbar-bg-color: var(--border-color);
-	--m-scrollbar-hover-opacity: 1;
-	--m-scrollbar-hover-bg-color: var(--border-color);
-}
-.m-scrollbar {
 	overflow: hidden;
 	position: relative;
 	height: 100%;
-	.m-scrollbar__wrap {
+	.m-scrollbar__box {
 		overflow: auto;
 		height: 100%;
 	}
-	.m-scrollbar__wrap--hidden-default {
+	.m-scrollbar__box--hidden-default {
 		scrollbar-width: none;
 	}
-	.m-scrollbar__wrap--hidden-default::-webkit-scrollbar {
+	.m-scrollbar__box--hidden-default::-webkit-scrollbar {
 		display: none;
 	}
 	.m-scrollbar__bar.is-horizontal {
@@ -53,26 +47,9 @@
 		cursor: pointer;
 		border-radius: inherit;
 		background-color: var(--m-scrollbar-bg-color);
-		transition: var(--m-transition-duration) background-color;
-		opacity: var(--m-scrollbar-opacity, 0.3);
-		&:hover{
+		transition: 0.3s background-color;
+		&:hover {
 			background-color: var(--m-scrollbar-hover-bg-color);
-    	opacity: var(--m-scrollbar-hover-opacity,.5);
 		}
-	}
-}
-
-.m-scrollbar-fade {
-	&-enter-active {
-		transition: opacity 0.3 ease-out;
-	}
-
-	&-leave-active {
-		transition: opacity 0.1 ease-out;
-	}
-
-	&-enter-from,
-	&-leave-active {
-		opacity: 0;
 	}
 }
