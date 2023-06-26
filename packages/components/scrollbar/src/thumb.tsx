@@ -5,7 +5,7 @@ import { scrollbarContextKey } from './constants'
 import { isClient, useEventListener } from '@vueuse/core'
 export default defineComponent({
 	props: thumbProps,
-	setup(props, { expose }) {
+	setup(props, { expose, attrs }) {
 		const instance = ref<HTMLDivElement>()
 		const thumb = ref<HTMLDivElement>()
 		const visible = ref(false)
@@ -17,6 +17,18 @@ export default defineComponent({
 			? document.onselectstart
 			: null
 		const bar = computed(() => BAR_VAR[props.vertical ? 'vertical' : 'horizontal'])
+		const barStyle = computed(() => {
+			const style: any = {
+				backgroundColor: props.barBackgroundColor,
+				'--m-scrollbar-bar-size': props.barSize,
+				'--m-scrollbar-hover-bar-size': props.barHoverString,
+			}
+			if (props.always || visible.value) {
+			} else {
+				style.display = 'none'
+			}
+			return style
+		})
 		const thumbStyle = computed(() =>
 			renderThumbStyle({
 				size: props.size,
@@ -116,7 +128,7 @@ export default defineComponent({
 		return () => (
 			<Transition name="m-scrollbar-fade">
 				<div
-					style={props.always || visible.value ? {} : { display: 'none' }}
+					style={barStyle.value}
 					ref={instance}
 					class={[classNamespace('bar'), `is-${bar.value.key}`]}
 					onMousedown={clickTrackHandler}

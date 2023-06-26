@@ -2,47 +2,67 @@ import type { ExtractPropTypes, PropType, StyleValue } from 'vue'
 import type Scrollbar from './scrollbar.vue'
 export const definePropType = <T>(val: any): PropType<T> => val
 export const scrollbarProps = {
-  height: {
-    type: [String, Number],
-    default: '',
-  },
-  maxHeight: {
-    type: [String, Number],
-    default: '',
-  },
-  native: {
-    type: Boolean,
-    default: false,
-  },
-  wrapStyle: {
-    type: definePropType<StyleValue>([String, Object, Array]),
-    default: '',
-  },
-  wrapClass: {
-    type: [String, Array],
-    default: '',
-  },
-  viewClass: {
-    type: [String, Array],
-    default: '',
-  },
-  viewStyle: {
-    type: [String, Array, Object],
-    default: '',
-  },
-  noresize: Boolean, // 如果 container 尺寸不会发生变化，最好设置它可以优化性能
-  tag: {
-    type: String,
-    default: 'div',
-  },
-  always: {
-    type: Boolean,
-    default: false,
-  },
-  minSize: {
-    type: Number,
-    default: 20,
-  },
+	height: {
+		type: [String, Number],
+		default: ''
+	},
+	maxHeight: {
+		type: [String, Number],
+		default: ''
+	},
+	native: {
+		type: Boolean,
+		default: false
+	},
+	wrapStyle: {
+		type: definePropType<StyleValue>([String, Object, Array]),
+		default: ''
+	},
+	wrapClass: {
+		type: [String, Array],
+		default: ''
+	},
+	viewClass: {
+		type: [String, Array],
+		default: ''
+	},
+	viewStyle: {
+		type: [String, Array, Object],
+		default: ''
+	},
+	noresize: Boolean, // 如果 container 尺寸不会发生变化，最好设置它可以优化性能
+	tag: {
+		type: String,
+		default: 'div'
+	},
+	always: {
+		type: Boolean,
+		default: false
+	},
+	minSize: {
+		type: Number,
+		default: 20
+	},
+	barBackgroundColor: {
+		type: String,
+		default: 'transparent'
+	},
+  barSize: {
+		type: String,
+		default: '6px'
+	},
+  barHoverString: {
+		type: String,
+		default: '8px'
+	},
+  thumbColor: {
+		type: String,
+		default: '8px'
+	},
+	thumbHoverColor: {
+		type: String,
+		default: '8px'
+	},
 }
 export type ScrollbarProps = ExtractPropTypes<typeof scrollbarProps>
 

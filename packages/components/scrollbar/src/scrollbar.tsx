@@ -187,6 +187,9 @@ export default defineComponent({
 						ratioX={ratioX.value}
 						ratioY={ratioY.value}
 						always={props.always}
+						barBackgroundColor={props.barBackgroundColor}
+						barSize={props.barSize}
+						barHoverString={props.barHoverString}
 					></Bar>
 				)}
 			</div>

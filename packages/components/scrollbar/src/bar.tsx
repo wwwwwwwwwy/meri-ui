@@ -18,8 +18,29 @@ export default defineComponent({
 		expose({ handleScroll })
 		return () => (
 			<>
-				<Thumb move={moveX.value} ratio={props.ratioX} size={props.width} always={props.always}></Thumb>
-				<Thumb move={moveY.value} ratio={props.ratioY} size={props.height} always={props.always} vertical></Thumb>
+				<Thumb
+					move={moveX.value}
+					ratio={props.ratioX}
+					size={props.width}
+					always={props.always}
+					barBackgroundColor={props.barBackgroundColor}
+					barSize={props.barSize}
+					barHoverString={props.barHoverString}
+					thumbColor={props.thumbColor}
+					thumbHoverColor={props.thumbHoverColor}
+				></Thumb>
+				<Thumb
+					move={moveY.value}
+					ratio={props.ratioY}
+					size={props.height}
+					always={props.always}
+					vertical
+					barBackgroundColor={props.barBackgroundColor}
+					barSize={props.barSize}
+					barHoverString={props.barHoverString}
+					thumbColor={props.thumbColor}
+					thumbHoverColor={props.thumbHoverColor}
+				></Thumb>
 			</>
 		)
 	}

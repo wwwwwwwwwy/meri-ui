@@ -34,9 +34,9 @@ sidebarDepth: 2
 | height     | string \| number | 100%   | 容器高度                               |
 | max-height | string \| number | —  | 容器最大高度 |
 | native | boolean | false    | 是否使用原生滚动条样式 |
-| wrap-style | CSSSProperties \|  CSSSProperties[] \| string[] | —      | 包裹容器的自定义样式 |
+| wrap-style | string  | —      | 包裹容器的自定义样式 |
 | wrap-class | string  | —      | 包裹容器的自定义类名                               |
-| view-style | CSSSProperties \|  CSSSProperties[] \| string[]        | —      | 视图的自定义样式                    |
+| view-style | string        | —      | 视图的自定义样式                    |
 | view-class | string  | —      | 视图的自定义类名                    |
 | noresize | Boolean       | false    | 不响应容器尺寸变化，如果容器尺寸不会发生变化，最好设置它可以优化性能 |
 | always   | Boolean       | false       | 滚动条总是显示                        |

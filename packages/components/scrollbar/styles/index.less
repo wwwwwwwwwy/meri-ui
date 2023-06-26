@@ -19,23 +19,23 @@
 		display: none;
 	}
 	.m-scrollbar__bar.is-horizontal {
-		height: 6px;
+		height: var(--m-scrollbar-bar-size, 6px);
 		left: 2px;
 		& > div {
 			height: 100%;
 		}
 		&:hover {
-			height: 8px;
+			height: var(--m-scrollbar-hover-bar-size, 8px);
 		}
 	}
 	.m-scrollbar__bar.is-vertical {
-		width: 6px;
+		width: var(--m-scrollbar-bar-size, 6px);
 		top: 2px;
 		& > div {
 			width: 100%;
 		}
 		&:hover {
-			width: 8px;
+			width: var(--m-scrollbar-hover-bar-size, 8px);
 		}
 	}
 	.m-scrollbar__bar {
@@ -52,11 +52,11 @@
 		height: 0;
 		cursor: pointer;
 		border-radius: inherit;
-		background-color: var(--m-scrollbar-bg-color, var(--m-text-color-secondary));
+		background-color: var(--m-scrollbar-bg-color);
 		transition: var(--m-transition-duration) background-color;
 		opacity: var(--m-scrollbar-opacity, 0.3);
 		&:hover{
-			background-color: var(--m-scrollbar-hover-bg-color,var(--el-text-color-secondary));
+			background-color: var(--m-scrollbar-hover-bg-color);
     	opacity: var(--m-scrollbar-hover-opacity,.5);
 		}
 	}
