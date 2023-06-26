@@ -1,4 +1,4 @@
-import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, CSSProperties } from 'vue'
+import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, CSSProperties, computed } from 'vue'
 import Button from '../../button/src/Button'
 import axios from 'axios'
 import {
@@ -87,6 +87,10 @@ const FileUpload = defineComponent({
 			synchronizationFiles(propsFiles)
 		})
 
+		const uploadBtnDisabled = computed(() => {
+			return disabled.value || (!!limit.value && files.length >= limit.value);
+		});
+
 		// 上传方法
 		const upload = async (item: FileType) => {
 			if (action.value && item.file) {
@@ -166,29 +170,23 @@ const FileUpload = defineComponent({
 		// 文件改变的回调
 		const fileChange = async (...argu: any) => {
 			if (refFile.value && refFile.value.files) {
-				const fileList = Array.from(refFile.value.files).map(file => {
-					const item: FileType = {
-						name: file.name,
-						size: file.size,
-						state: 'wait',
-						progress: 0,
-						type: file.type,
-						suffix: getSuffixByName(file.name),
-						file
-					}
-					return reactive(item)
-				})
-
-				// 判断文件超出数量限制
-				if (limit.value) {
-					// 剩余可以上传的数量
-					const residue = limit.value - files.length
-					// 上传的数量超过剩余的数量则不可以进行上传
-					if (fileList.length > residue) {
-						return
-					}
-				}
-
+				const fileList = Array.from(refFile.value.files)
+					.filter((file, index) => {
+						// 判断文件超出数量限制, 超出的部分直接截断
+						return !limit.value || index + files.length < limit.value
+					})
+					.map(file => {
+						const item: FileType = {
+							name: file.name,
+							size: file.size,
+							state: 'wait',
+							progress: 0,
+							type: file.type,
+							suffix: getSuffixByName(file.name),
+							file
+						}
+						return reactive(item)
+					})
 				// 判断文件大小超过文件大小限制
 				if (fileSize.value) {
 					fileList.forEach(item => {
@@ -220,7 +218,7 @@ const FileUpload = defineComponent({
 				emit('upload', files, fileList)
 				emit('update:files', files)
 				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => {})
+					FormItemContext && FormItemContext?.validate('change').catch(() => { })
 				})
 			}
 		}
@@ -256,9 +254,8 @@ const FileUpload = defineComponent({
 				const click = () => {
 					refFile.value?.click()
 				}
-
 				return (
-					<Button disabled={disabled.value} onClick={click} size={size.value} style={uplaodStlye.value}>
+					<Button disabled={uploadBtnDisabled.value} onClick={click} size={size.value} style={uplaodStlye.value}>
 						<div class="m-file-upload-btn">
 							点击上传
 							<span class="desc">{`${files.length || 0}/${limit.value || 1}`}</span>
@@ -278,9 +275,7 @@ const FileUpload = defineComponent({
 							<span class="m-file-upload-drag-title-icon">
 								<DropIcon></DropIcon>
 							</span>
-							{`${dropTitle.value || '点击或将文件拖拽到此处上传'} ${files.length || 0}/${
-								limit.value || 1
-							}`}
+							{`${dropTitle.value || '点击或将文件拖拽到此处上传'} ${files.length || 0}/${limit.value || 1}`}
 						</div>
 						<div class="m-file-upload-drag-desc" title={desc}>
 							{dropContent.value || accepts.value ? desc : ''}
@@ -344,7 +339,7 @@ const FileUpload = defineComponent({
 				}
 
 				if (item.suffix) {
-					return /\.(jpg|png|gif)$/.test(item.suffix)
+					return /\.(jpg|jpeg|png|gif)$/.test(item.suffix)
 				}
 
 				return false
@@ -422,7 +417,7 @@ const FileUpload = defineComponent({
 					if (/\.(xlsx|xls)$/.test(item.suffix))
 						return <IconMeriComponentFileTypeExcel width={20} height={24} />
 
-					if (/\.(jpg|png|gif)$/.test(item.suffix))
+					if (/\.(jpg|jpeg|png|gif)$/.test(item.suffix))
 						return <IconMeriComponentFileTypePngjpggif width={20} height={24} />
 
 					if (/\.(mov)$/.test(item.suffix)) return <IconMeriComponentFileTypeMov width={20} height={24} />

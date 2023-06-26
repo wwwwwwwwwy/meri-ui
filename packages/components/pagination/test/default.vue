@@ -18,7 +18,7 @@ import { defineComponent, reactive, toRefs } from 'vue'
 export default defineComponent({
 	setup() {
 		const state = reactive({
-			pageNum: 1,
+			pageNum: 3,
 			total: 10000
 		})
 		const changePageNum = () => {
@@ -32,6 +32,7 @@ export default defineComponent({
 		const sizeChange = () => {
 			console.log(123)
 		}
+
 		return { ...toRefs(state), changePageNum, pageChange, sizeChange }
 	}
 })

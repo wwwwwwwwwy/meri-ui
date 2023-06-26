@@ -1,101 +1,55 @@
-  .m-scorllbar-body {
-    height: 100%;
-    width: 100%;
-    outline: none;
-    overflow: overlay;
-    position: relative;
-    outline: none;
-    -webkit-overflow-scrolling: touch;
-
-    * {
-      -ms-overflow-style: auto;
-    }
-
-    /* PC端时生效 隐藏默认滚动条 */
-    &.isPc {
-      -ms-overflow-style: none !important; // IE/Edge
-      scrollbar-width: none; // Firefox
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    /* 移动端时生效 解决安卓默认不显示dom滚动条 */
-    &.isAndroid {
-      &::-webkit-scrollbar {
-        width: 2px;
-        height: 2px;
-        background-color: transparent;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background-color: rgba(200, 200, 200, 0.4);
-      }
-    }
-
-    &.isSmooth {
-      scroll-behavior: smooth;
-    }
-  }
-  .m-scorllbar-body:hover {
-    .m-scorllbar-vertical-track-h, .m-scorllbar-vertical-track-w {
-      opacity: 1 !important;
-    }
-  }
-  .m-scorllbar-content {
-    // width: fit-content;
-  }
-  .m-scorllbar-vertical-track-disabled {
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .m-scorllbar-vertical-track-h {
-    position: absolute;
-    box-sizing: border-box;
-    height: 100%;
-    cursor: pointer;
-    transition: opacity 200ms, width 200ms;
-    overflow-y: auto;
-
-    &.show {
-      opacity: 1 !important;
-    }
-
-    &.left {
-      left: 0;
-      right: auto;
-    }
-
-    &>div {
-      border-radius: 999px;
-    }
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-  }
-
-  .m-scorllbar-vertical-track-w {
-    position: absolute;
-    box-sizing: border-box;
-    width: 100%;
-    z-index: 9;
-    cursor: pointer;
-    transition: opacity 200ms, height 200ms;
-
-    &.show {
-      opacity: 1 !important;
-    }
-
-    &.top {
-      top: 0;
-      bottom: auto;
-    }
-
-    &>div {
-      border-radius: 999px;
-    }
-  }
+.m-scrollbar {
+	overflow: hidden;
+	position: relative;
+	height: 100%;
+	.m-scrollbar__box {
+		overflow: auto;
+		height: 100%;
+	}
+	.m-scrollbar__box--hidden-default {
+		scrollbar-width: none;
+	}
+	.m-scrollbar__box--hidden-default::-webkit-scrollbar {
+		display: none;
+	}
+	.m-scrollbar__bar.is-horizontal {
+		height: var(--m-scrollbar-bar-size, 6px);
+		left: 2px;
+		& > div {
+			height: 100%;
+		}
+		&:hover {
+			height: var(--m-scrollbar-hover-bar-size, 8px);
+		}
+	}
+	.m-scrollbar__bar.is-vertical {
+		width: var(--m-scrollbar-bar-size, 6px);
+		top: 2px;
+		& > div {
+			width: 100%;
+		}
+		&:hover {
+			width: var(--m-scrollbar-hover-bar-size, 8px);
+		}
+	}
+	.m-scrollbar__bar {
+		position: absolute;
+		right: 2px;
+		bottom: 2px;
+		z-index: 1;
+		border-radius: 4px;
+	}
+	.m-scrollbar__thumb {
+		position: relative;
+		display: block;
+		width: 0;
+		height: 0;
+		cursor: pointer;
+		border-radius: inherit;
+		background-color: var(--m-scrollbar-bg-color);
+		transition: 0.3s background-color;
+		&:hover {
+			background-color: var(--m-scrollbar-hover-bg-color);
+		}
+	}
+}

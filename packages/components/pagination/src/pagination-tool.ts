@@ -89,7 +89,6 @@ export const usePagination = (props: PaginationType, emit: any) => {
 	const setCurrentPage = (type: string, pageNum: number = 1, isEmit: boolean = true) => {
 		let num = currentPage.value
 		type === 'prev' ? num-- : type === 'next' ? num++ : (num = Number(pageNum))
-		console.log(num);
 		// 限制页码的边界值，最小为 1，最大不超过总页数
 		currentPage.value = num < 1 ? 1 : num > totalPagesNum.value ? totalPagesNum.value : num
 	}
@@ -105,9 +104,9 @@ export const usePagination = (props: PaginationType, emit: any) => {
 	const changeTotalOrSize = (isInit: boolean = false) => {
 		// 根据传入的 total 计算总页数
 		totalPagesNum.value = Math.ceil((props.total as number) / currentPageSize.value)
-
 		// 相应的，在每页条数和总页数有变化时，需要重新设定当前激活页，以防止溢出边界值的情况
-		if (totalPagesNum.value && !isInit) {
+		const exceed = currentPage.value > totalPagesNum.value
+		if (exceed && !isInit) {
 			setCurrentPage('page', currentPage.value)
 		}
 	}

@@ -29,7 +29,7 @@ export default defineComponent({
 	name: 'Popover',
 	inheritAttrs: false,
 	props: popoverProps,
-	emits: ['show', 'hide'],
+	emits: ['show', 'hide', 'clickEvent'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
 		const { content, offset, showAnimation } = toRefs(props)
 		// 定义
@@ -38,7 +38,7 @@ export default defineComponent({
 		const visible = ref(false)
 		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen } =
 			usePopoverEvent(props, visible, origin)
-		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef)
+		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef, emit)
 		expose({ manuallyHide, manuallyOpen, popoverRef })
 		// 将ortgin放到PopperTrigger组件进行赋值
 		if (!props.virtualTriggering) {

@@ -3,7 +3,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-03-31 18:19:45
+ * @LastEditTime: 2023-06-15 18:19:39
  * @Description:
  */
 import { defineComponent, h, computed, onMounted, inject } from 'vue'
@@ -82,10 +82,11 @@ const Step = defineComponent({
                     <div class={lineClass}></div>
                     <div class={markClass}>
                         {category === 'icon' ? (
-                            <CurrenIcon
+                            slots.defaultImg || slots.activeImg ? <span class={[size === 'small' ? 'item-img16' : 'item-img20']}>{active.value >= index ? slots.defaultImg?.() : slots.activeImg?.()}</span> : (<CurrenIcon
                                 size={size === 'small' ? 16 : 20}
                                 color={active.value >= index ? '#246FE5' : ''}
-                            ></CurrenIcon>
+                            ></CurrenIcon>)
+
                         ) : defaultColor == 'false' && category === 'default' && color ? (
                             <div
                                 class={markContentClass}
