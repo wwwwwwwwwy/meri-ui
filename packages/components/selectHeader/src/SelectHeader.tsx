@@ -91,7 +91,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getTriggerSizeProp = computed(() => {
-			if ((props.size === 'auto')) {
+			if (props.size === 'auto') {
 				return { width: 'auto' }
 			}
 			return props.mode === 'tags' ? { width: `${getSize.value}px` } : { width: `${getSize.value}px` }
@@ -284,6 +284,7 @@ const SelectHeader = defineComponent({
 								placement="top"
 								style="padding:8px;"
 								theme="darkTransparent"
+								showArrow={false}
 							>
 								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
 									{getSelectNames.value}
