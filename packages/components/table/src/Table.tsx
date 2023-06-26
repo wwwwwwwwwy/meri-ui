@@ -54,7 +54,7 @@ import * as Icons from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
-import { String } from 'lodash'
+import Scrollbar from '../../scrollbar'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -671,8 +671,6 @@ const Table = defineComponent({
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
 			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
 
-			console.log(row.id)
-
 			// 如果有自定义样式则添加
 			if (props.rowClassName) {
 				const customRowClass = props.rowClassName(row, rowIndex)
@@ -714,13 +712,15 @@ const Table = defineComponent({
 		const renderBody = () => {
 			return (
 				<div class="meri-table-body" ref={refBody} onScroll={scroll}>
-					<table class="meri-table-element" cellpadding="0" cellspacing="0">
-						{/* 渲染每行的宽 */}
-						{colgroup()}
-						<tbody key={tbodyKey.value}>
-							{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
-						</tbody>
-					</table>
+					<Scrollbar>
+						<table class="meri-table-element" cellpadding="0" cellspacing="0">
+							{/* 渲染每行的宽 */}
+							{colgroup()}
+							<tbody key={tbodyKey.value}>
+								{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
+							</tbody>
+						</table>
+					</Scrollbar>
 
 					{/* 暂无数据的显示 */}
 					{tableDataSource.value.length === 0 ? (
