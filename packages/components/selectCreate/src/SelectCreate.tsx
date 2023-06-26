@@ -102,6 +102,7 @@ export default defineComponent({
 					MsearchRef.value.inputRef.focus()
 				})
 			}
+			onScrollbarMounted()
 		}
 		const hidePopoverFun = () => {
 			window.removeEventListener('click', closePopover, true)
@@ -210,8 +211,6 @@ export default defineComponent({
 			}
 		}
 		const moveEndTag = (evt: any, originalEvent: any) => {
-			console.log(evt)
-			console.log(originalEvent)
 			emit('moveEnd', evt, originalEvent)
 			updateModelValue()
 			changeModelValue()
@@ -273,7 +272,8 @@ export default defineComponent({
 					const index = optionsList.value.findIndex(item => item.id === props.modelValue)
 					if (index >= 2) {
 						const scrollTop = (index - 2) * 40
-						scrollbarRef.value.scrollTo(0, scrollTop)
+						console.log(scrollbarRef.value);
+						scrollbarRef.value.setScrollTop(scrollTop)
 					}
 				})
 			}
@@ -395,7 +395,7 @@ export default defineComponent({
 		}
 		const scrollbar = () => {
 			return hasSearchOptions.value ? (
-				<Scrollbar content-max-height={props.maxHeight} ref={scrollbarRef} onMounted={onScrollbarMounted}>
+				<Scrollbar max-height={props.maxHeight} ref={scrollbarRef}>
 					<div class="select-create_options">
 						{optionsList.value.map(item => {
 							if (item.name.includes(searchValue.value)) {
