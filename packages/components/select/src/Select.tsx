@@ -382,7 +382,7 @@ const Select = defineComponent({
 		}
 
 		const scrollToPos = (top: number) => {
-			refPopupContent.value && (refPopupContent.value.scrollTop = top)
+			refPopupContent.value && refPopupContent.value.setScrollTop(top)
 		}
 
 		// 依赖注入
