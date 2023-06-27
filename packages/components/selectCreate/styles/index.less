@@ -144,7 +144,6 @@
 		transform: translateY(-50%);
 	}
 }
-
 .select-create_clear:hover path.fill_color {
 	fill: var(--blue-400);
 }
@@ -166,6 +165,7 @@
 		}
 	}
 	.select-create_options {
+		padding: 0 6px;
 		.opiton-item {
 			box-sizing: border-box;
 			width: 100%;
@@ -177,12 +177,17 @@
 			line-height: 40px;
 			cursor: pointer;
 			user-select: none;
+			+ .opiton-item {
+				margin-top: 1px;
+			}
 			&:hover {
 				background: var(--divider-color);
+				border-radius: var(--big-radius);
 			}
 			&-active {
 				background: var(--blue-100);
 				color: var(--primary-color);
+				border-radius: var(--big-radius);
 			}
 		}
 	}
