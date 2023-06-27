@@ -26,6 +26,7 @@ import { ButtonType } from '../../button/src/ButtonProps'
 
 import Option from './Option'
 import Button from '../../button/src/Button'
+import Scrollbar from '../../scrollbar'
 import SelectHeader from '../../selectHeader/src/SelectHeader'
 import { FormItemContextKey } from '../../utils/injectionKey'
 import { useZIndex } from '../../utils/z-index'
@@ -252,7 +253,6 @@ const Select = defineComponent({
 						}
 					})
 				})
-				// selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
 				cacheSelectItems.value = [...selectItems.value]
 			},
 			{ immediate: true, deep: true }
@@ -377,7 +377,7 @@ const Select = defineComponent({
 				}
 				const el = refPopup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = (el?.offsetTop || 0) - 60
-				refPopupContent.value.scrollTop = top
+				refPopupContent.value.setScrollTop(top)
 			})
 		}
 
@@ -468,12 +468,7 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				<section
-					ref="content"
-					class="m-select-menu-content"
-					style={getScrollSizeProp.value}
-					isEmpty={getIsEmpty.value}
-				>
+				<Scrollbar ref="content" max-height={308} isEmpty={getIsEmpty.value}>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							notRequiredFilter
@@ -483,7 +478,15 @@ const Select = defineComponent({
 							disabled={el.disabled || false}
 						></Option>
 					))}
-				</section>
+				</Scrollbar>
+				// <section
+				// 	ref="content"
+				// 	class="m-select-menu-content"
+				// 	style={getScrollSizeProp.value}
+				// 	isEmpty={getIsEmpty.value}
+				// >
+
+				// </section>
 			)
 
 			// footer
@@ -503,15 +506,17 @@ const Select = defineComponent({
 				<div ref="popup" class="m-select-menu" size={props.size} virtual={props.virtual}>
 					{slots.panelHeader?.()}
 					{slots.default ? (
-						<section
-							ref="content"
-							class="m-select-menu-content"
-							style={getScrollSizeProp.value}
-							isEmpty={getIsEmpty.value}
-						>
+						<Scrollbar max-height={308} ref="content">
 							{slots.default?.()}
-						</section>
+						</Scrollbar>
 					) : (
+						// <section
+						// 	ref="content"
+						// 	class="m-select-menu-content"
+						// 	style={getScrollSizeProp.value}
+						// 	isEmpty={getIsEmpty.value}
+						// >
+						// </section>
 						option
 					)}
 					{getIsEmpty.value ? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div> : null}
@@ -529,9 +534,7 @@ const Select = defineComponent({
 							style={{
 								...windowStyle,
 								...getMenuSizeProp.value,
-								...(props.zIndex
-									? { 'z-index': props.zIndex }
-									: { 'z-index': useZIndex().nextZIndex() })
+								...{ 'z-index': props.zIndex || useZIndex().nextZIndex() }
 							}}
 						>
 							{popup}
