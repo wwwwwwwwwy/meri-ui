@@ -377,12 +377,15 @@ const Select = defineComponent({
 				}
 				const el = refPopup.value?.querySelectorAll('.m-select-menu-item')[index] as HTMLElement
 				const top = (el?.offsetTop || 0) - 60
-				refPopupContent.value.setScrollTop(top)
+				scrollToPos(top)
 			})
 		}
 
 		const scrollToPos = (top: number) => {
-			refPopupContent.value && refPopupContent.value.setScrollTop(top)
+			if (refPopupContent.value) {
+				refPopupContent.value.setScrollTop(top)
+				refPopupContent.value.update()
+			}
 		}
 
 		// 依赖注入
