@@ -366,7 +366,7 @@ const Transfer = defineComponent({
                 >
                     <m-scrollbar
                         ref="Mscrollbar"
-                        scrollClass="transfer-scroll-box"
+                        class="transfer-scroll-box"
                     >
                         {data.isSearchList ?
                             <mTree
@@ -407,7 +407,7 @@ const Transfer = defineComponent({
                 <div class={'m-transfer-selected-body'}>
                     <m-scrollbar
                         ref="Mscrollbar"
-                        scrollClass="transfer-scroll-box"
+                        class="transfer-scroll-box"
                     >
                         <ul class={'m-transfer-selected-list'}>
                             {transferSelectedList}
