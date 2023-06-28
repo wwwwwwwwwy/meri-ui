@@ -26,7 +26,10 @@ sidebarDepth: 2
 
 #### 在树结构中有多个插槽，插入状态和操作
 
-<demo src="./test/radio-tree-slot.vue" langue="vue"  title="节点前后插槽" desc="在节点前后，以及节点行末尾留有插槽可供使用，作用域内可以获取到当前节点信息并自定义渲染"></demo>
+<figure style="display:flex">
+    <demo src="./test/radio-tree-slot.vue" style="flex:1;flex-shrink:0;margin-right:20px;" langue="vue"  title="节点前后插槽" desc="在节点前后，以及节点行末尾留有插槽可供使用，作用域内可以获取到当前节点信息并自定义渲染"></demo>
+    <demo src="./test/radio-tree-nodeSlot.vue" style="flex:1;flex-shrink:0;" langue="vue"  title="节点自定义渲染" desc="通过插槽方式对当前节点进行自定义渲染"></demo>
+</figure>
 
 ### 多选树
 
@@ -87,7 +90,6 @@ sidebarDepth: 2
 | notNull           | Boolean         | true/ false                                                | true   | 是否返回半选状态的数据                                                                                                 |
 | checkStrictly     | Boolean         | true/ false                                                | false  | 在多选的情况下是否严格的遵循父子不互相关联的做法                                                                       |
 | lastStage         | Boolean         | true/ false                                                | false  | 是否仅末级可选                                                                                                         |
-<!-- | returnParentNode  | Boolean         | true/ false                                                | true   | 多选情况下是否返回父级节点信息                                                                                         | -->
 | virtual           | Boolean         | true/ false                                                | false  | 是否启用虚拟列表                                                                                                       |
 | filterNodeMethod  | String/Function |                                                            |        | 树筛选关键字或过滤函数                                                                                                 |
 | filterValue       | String          |                                                            |        | 树筛选关键字                                                                                                           |

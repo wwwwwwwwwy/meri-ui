@@ -559,6 +559,15 @@ const Tree = defineComponent({
                 return style
             }
 
+            // 节点插槽
+            const nodeSlot = (node:TreeNode)=>{
+                if (slots.nodeSlot) {
+                    return <div class="nodeSlot">{slots.nodeSlot(node)}</div>
+                }else{
+                    return null
+                }
+            }
+
             // 前插槽
             const prefixSlot = (node:TreeNode)=>{
                 if (slots.nodePrefix) {
@@ -674,7 +683,7 @@ const Tree = defineComponent({
                                     <div class="container">
                                         {checkbox(node)}
                                         {prefixSlot(node)}
-                                        {label(node[nodeLabel])}
+                                        {slots.nodeSlot?nodeSlot(node):label(node[nodeLabel])}
                                         {suffixSlot(node)}
                                         {rowSuffixSlot(node)}
                                     </div>
@@ -716,7 +725,7 @@ const Tree = defineComponent({
                                             <div class="container">
                                                 {checkbox(data)}
                                                 {prefixSlot(data)}
-                                                {label(data[nodeLabel])}
+                                                {slots.nodeSlot?nodeSlot(data):label(data[nodeLabel])}
                                                 {suffixSlot(data)}
                                                 {rowSuffixSlot(data)}
                                             </div>
