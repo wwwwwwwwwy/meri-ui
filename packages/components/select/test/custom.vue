@@ -21,7 +21,7 @@
 				:options="[...list1, ...list2]"
 			>
 				<div class="tab">
-					<m-tabs :data="items" v-model="tabActive" style="margin: auto; margin-bottom: 8px"></m-tabs>
+					<m-tabs :data="items" v-model="tabActive"></m-tabs>
 				</div>
 				<section v-show="tabActive === '1'">
 					<m-option v-for="item in list1" :key="item.id" :value="item.id" :label="item.name"> </m-option>
@@ -118,5 +118,8 @@ const list2 = ref([
 .tab {
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	border-bottom: 1px solid var(--gray-200);
+	margin-bottom: 8px;
 }
 </style>
