@@ -471,7 +471,12 @@ const Select = defineComponent({
 					</div>
 				</div>
 			) : (
-				<Scrollbar ref="content" max-height={308} isEmpty={getIsEmpty.value}>
+				<Scrollbar
+					ref="content"
+					class="m-select-menu-content"
+					max-height={props.maxScrollHeight || 308}
+					isEmpty={getIsEmpty.value}
+				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<Option
 							notRequiredFilter
@@ -509,7 +514,11 @@ const Select = defineComponent({
 				<div ref="popup" class="m-select-menu" size={props.size} virtual={props.virtual}>
 					{slots.panelHeader?.()}
 					{slots.default ? (
-						<Scrollbar max-height={308} ref="content">
+						<Scrollbar
+							class="m-select-menu-content"
+							max-height={props.maxScrollHeight || 308}
+							ref="content"
+						>
 							{slots.default?.()}
 						</Scrollbar>
 					) : (
