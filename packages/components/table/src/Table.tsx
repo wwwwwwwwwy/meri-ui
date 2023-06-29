@@ -334,7 +334,7 @@ const Table = defineComponent({
 
 		const scroll = ({ scrollLeft }: { scrollLeft: number }) => {
 			if (typeof scrollLeft !== 'undefined') {
-					// 同步滚动条
+				// 同步滚动条
 				if (refHeader.value) {
 					refHeader.value.scrollLeft = scrollLeft
 				}
@@ -344,7 +344,7 @@ const Table = defineComponent({
 				}
 
 				computedSrollArrived()
-				}
+			}
 		}
 
 		// 复现的弹窗
@@ -406,7 +406,7 @@ const Table = defineComponent({
 					onClick={() => headerCheckChange()}
 					style={style}
 					rowspan={levelGroupColumns.value.length}
-					class="meri-table-element-th operate"
+					class="meri-table-element-th operate checkbox-cell"
 				>
 					<div style={CheckBoxStlye}>
 						<CheckBox
@@ -719,18 +719,18 @@ const Table = defineComponent({
 								{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
 							</tbody>
 						</table>
-					</Scrollbar>
 
-					{/* 暂无数据的显示 */}
-					{tableDataSource.value.length === 0 ? (
-						<div class="meri-table-body-nodata">
-							{slots.nodata ? (
-								slots.nodata()
-							) : (
-								<m-illustration title="暂无数据" type="noContent"></m-illustration>
-							)}
-						</div>
-					) : null}
+						{/* 暂无数据的显示 */}
+						{tableDataSource.value.length === 0 ? (
+							<div class="meri-table-body-nodata">
+								{slots.nodata ? (
+									slots.nodata()
+								) : (
+									<m-illustration title="暂无数据" type="noContent"></m-illustration>
+								)}
+							</div>
+						) : null}
+					</Scrollbar>
 				</div>
 			)
 		}
