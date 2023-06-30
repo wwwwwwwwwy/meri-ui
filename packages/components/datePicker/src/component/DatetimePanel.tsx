@@ -45,6 +45,8 @@ const DatetimePanel = defineComponent({
             return {
                 scopeDateStart: dateStart,
                 scopeDateEnd: dateEnd,
+                timeStart:timeStart,
+                timeEnd:timeEnd,
                 scopeTime
             }
         })
@@ -68,6 +70,14 @@ const DatetimePanel = defineComponent({
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
             dateResult.value = value;
+            if(scopeData.value.scopeDateStart===value){
+                scopeData.value.scopeTime = `${scopeData.value.timeStart}-23:59:59`
+            }else if(scopeData.value.scopeDateEnd===value){
+                scopeData.value.scopeTime = `00:00:00-${scopeData.value.timeEnd}`
+            }else{
+                scopeData.value.scopeTime = `00:00:00-23:59:59`
+            }
+            timePickerProps.scopeTime = scopeData.value.scopeTime
         }
         // 事件 - 确定
         const handleConfim = (event: Event) => {
