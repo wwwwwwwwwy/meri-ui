@@ -3,7 +3,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-06-15 18:19:39
+ * @LastEditTime: 2023-06-30 11:06:30
  * @Description:
  */
 import { defineComponent, h, computed, onMounted, inject } from 'vue'
@@ -55,6 +55,7 @@ const Step = defineComponent({
             const lineClass = [`m-step-line-${category}-${size}`, 'm-step-line', `line-${lineType}`]
             const markClass = [
                 'm-step-item',
+                `m-step-item-${size}-${category}`,
                 `m-step-mark-${size}-${category}`,
                 category !== 'default' && readonly == 'true' && 'is-disabled',
             ]
