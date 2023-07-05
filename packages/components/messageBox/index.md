@@ -37,7 +37,7 @@ componentIndex: 2
 
 ### MessageBox Options	
 
-| **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
+| **名称**            | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
 | ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
 | title      | string                    | —                                                           | —         | MessageBox 的标题                               |
 | message    | `string |  VNode | (() => VNode)` | —                                              | —  | MessageBox 的正文内容                             |
@@ -46,6 +46,7 @@ componentIndex: 2
 | show-cancel-button | boolean | true \| false | true | 是否显示取消按钮 |
 | show-confirm-button | boolean | true \| false | true | 是否显示确定按钮 |
 | show-close | boolean | true \| false | true | 是否显示关闭按钮 |
+| zIndex  | number | -- | 0  | 自定义层级  
 | cancel-button-text | string | — | 取消 | 取消按钮的文本内容 |
 | confirm-button-text | string | — | 确认 | 确定按钮的文本内容 |
 | cancel-button-class | string | — | — | 取消按钮的自定义类名 |
