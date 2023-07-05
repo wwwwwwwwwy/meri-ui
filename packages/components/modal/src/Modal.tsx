@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-06-07 14:13:26
+ * @LastEditTime: 2023-07-05 09:38:04
  * @Description: 横幅组件
  */
 import {
@@ -276,7 +276,7 @@ const Modal = defineComponent({
 			// 背景蒙层
 			const bg = (children: () => JSX.Element) => {
 				const bg_style: CSSProperties = {
-					zIndex: useZIndex().nextZIndex() //  获取index
+					zIndex:props.zIndex || useZIndex().nextZIndex() //  获取index
 				}
 
 				return (
