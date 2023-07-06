@@ -103,7 +103,6 @@ sidebarDepth: 2
 | filterNodeMethod  | String/Function |                                                            |        | 树筛选关键字或过滤函数                                                                                                 |
 | filterValue       | String          |                                                            |        | 树筛选关键字                                                                                                           |
 | detachCheckAction | Boolean         | true/ false                                                | false  | 多选状态下是否将 check 动作与行点击事件分离                                                                            |
-| ignoreDisabled    | Boolean         | true/ false                                                | false  | 父子关联状态下是否忽略禁用项计算，为 true 时，子级有禁用项时，当所有其他可选子级都选中后父级也可展示全选状态而不是半选 |
 | readonly          | Boolean         | true/ false                                                | false  | 是否只读，该树只做展示                                                                                                 |
 | height            | Number          |                                                            | 0      | 默认高度 100%                                                                                                          |
 | itemHeight        | Number          |                                                            | 40     | 节点默认高度，虚拟列表渲染时计算使用                                                                                   |

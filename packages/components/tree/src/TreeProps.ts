@@ -7,7 +7,8 @@ export type TreeNode = {
     checked?:string,
     visible?:boolean,
     children?:Array<TreeNode>,
-    parent?:TreeNode| null
+    parent?:TreeNode| null,
+    uncheckable?:boolean,
     [key:string]:any
 }
 export type NodeProps = {
