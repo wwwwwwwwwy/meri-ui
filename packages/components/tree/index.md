@@ -68,6 +68,15 @@ sidebarDepth: 2
 </demo>
 </figure>
 
+### 分段hover样式
+
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/radio-tree-detachHoverAction.vue" langue="vue"  title="单选" desc="节点hover样式和选择器分离">
+</demo>
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-checkStrictly-detachHoverAction.vue" langue="vue"  title="多选" desc="节点hover样式和选择器分离">
+</demo>
+</figure>
+
 ## 虚拟树
 
 ### virtual 为 true 启用虚拟 tree
@@ -99,7 +108,7 @@ sidebarDepth: 2
 | height            | Number          |                                                            | 0      | 默认高度 100%                                                                                                          |
 | itemHeight        | Number          |                                                            | 40     | 节点默认高度，虚拟列表渲染时计算使用                                                                                   |
 | indent            | Number          |                                                            | 14     | 水平缩进长度                                                                                                           |
-
+| detachHoverAction | Boolean         | true/ false                                                | false  | 是否将hover动作分离
 ### 事件
 
 | 名称     | 参数                                 | 说明                                                                |
@@ -113,3 +122,4 @@ sidebarDepth: 2
 | nodePrefix | 节点前缀   |
 | nodeSuffix | 节点后缀   |
 | rowSuffix  | 节点行后缀 |
+| nodeSlot | 节点插槽,用于自定义渲染节点 |

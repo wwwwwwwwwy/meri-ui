@@ -529,7 +529,8 @@ const Tree = defineComponent({
             //icon 展开图标
             const icon = (node:TreeNode)=>(
                 node[nodeChildren]?.length?
-                <span class={['icon icon-arrow',node.open?'icon-open':'',(props.detachHoverAction && (!props.multiple || props.lastStage))?'icon-arrow-unset':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
+                // <span class={['icon icon-arrow',node.open?'icon-open':'',(props.detachHoverAction && (!props.multiple || props.lastStage))?'icon-arrow-unset':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
+                <span class={['icon icon-arrow',node.open?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
                     <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
                 </span>
                 :<span class="icon"></span>

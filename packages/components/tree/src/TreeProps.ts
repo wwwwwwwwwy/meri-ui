@@ -115,7 +115,7 @@ const treeProps = {
         type: String as PropType<string>,
         default:''
     },
-    // 多选状态下是否将hover动作分离
+    // 是否将hover动作分离
     detachHoverAction:{
         type:Boolean as PropType<boolean>,
         default:false
