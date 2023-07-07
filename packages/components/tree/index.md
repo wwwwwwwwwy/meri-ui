@@ -81,7 +81,7 @@ sidebarDepth: 2
 
 ### virtual 为 true 启用虚拟 tree
 
-<demo src="./test/virtual-tree.vue" langue="vue"  title="分离前" desc="点击父级，点击箭头（即为展开和收起树级）、点击Checkbox和点击文字内容（即为选中内容）为两个事件；点击子级，点击Checkbox和点击文字内容（即为选中内容）为一个事件。">
+<demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
 </demo>
 
 ## API

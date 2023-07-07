@@ -25,6 +25,13 @@
         display: block !important;
         .m-tree-node{
             display: block !important;
+            min-width: 100%;
+            width: max-content;
+            &__content{
+                .container{
+                    flex: unset;
+                }
+            }
         }
     }
     &-node{
