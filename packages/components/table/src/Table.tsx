@@ -164,6 +164,9 @@ const Table = defineComponent({
 				tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value, lienHeight))
 				// 对计算完后的数据进行备份（用于还原默认排序）
 				tableDataSourceBak.value = [...tableDataSource.value]
+				nextTick(() => {
+					resetScrollbar();
+				})
 			},
 			{ immediate: true, deep: true }
 		)
@@ -227,6 +230,13 @@ const Table = defineComponent({
 
 			return state
 		})
+
+		// 恢复滚动条的位置
+		const resetScrollbar = () => {
+			scroll({ scrollLeft: 0 });
+			refScrollbar?.value?.setScrollTop(0);
+			refScrollbar?.value?.setScrollLeft(0);
+		}
 
 		// 表头复选框改变
 		const headerCheckChange = (checkState?: CheckboxState) => {
