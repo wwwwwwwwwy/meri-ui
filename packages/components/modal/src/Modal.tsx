@@ -214,17 +214,28 @@ const Modal = defineComponent({
 					if (!has_header) return null
 
 					// 如果有插槽则渲染插槽
-					if (slots.header) return <header>{slots.header()}</header>
 
 					return (
 						<header>
 							{/* 标题信息 */}
-							<div
-								class={['m-modal-main-title', props.titleOverflow ? 'header-overflow-tooltip' : '']}
-								title={(props.titleOverflow ? props.title : '') as string}
-							>
-								{props.title}
-							</div>
+							{
+								slots.header ? (
+									<div
+										class='m-modal-main-title'
+									>
+										{slots.header()}
+									</div>
+								) : (
+									<div
+										class={['m-modal-main-title', props.titleOverflow ? 'header-overflow-tooltip' : '']}
+										title={(props.titleOverflow ? props.title : '') as string}
+									>
+										{props.title}
+									</div>
+								)
+							}
+
+
 							{/* 关闭按钮信息 */}
 							{props.closeable ? (
 								<div class="m-modal-main-svg" onClick={close}>
@@ -244,7 +255,7 @@ const Modal = defineComponent({
 					// 判断是否需要隐藏底部
 					if (props.footer) {
 						return (
-							<div class="m-modal-footer">
+							<div class={['m-main-handle', mainHandleClassList]}>
 								<m-button onClick={cancel}>取消</m-button>
 								<m-button type={props.type == 'error' ? 'danger' : 'primary'} onClick={submit}>
 									确定

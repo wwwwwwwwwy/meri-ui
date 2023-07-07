@@ -7,6 +7,22 @@
 <template>
 	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"> </m-table>
+
+		<m-button @click="updateShowModal(true)"> 查看Modal弹窗 </m-button>
+		<m-modal
+			v-model:visible="showModal"
+			@close="updateShowModal(false)"
+			type="default"
+		>
+			<template #header>
+				<div style="display: flex; word-wrap: break-word; word-break: break-all;">
+					<div> sdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsdsdfsdfsd </div>
+				</div>
+			</template>
+			<template #content>
+				sdfsdfdsfd
+			</template>
+		</m-modal>
 	</div>
 </template>
 
@@ -45,7 +61,10 @@ export default defineComponent({
 			}))
 		)
 
-		return { list, data }
+		const showModal = ref(false);
+		const updateShowModal = (flag: any) => showModal.value = flag;
+
+		return { list, data, showModal, updateShowModal }
 	}
 })
 </script>
