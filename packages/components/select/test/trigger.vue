@@ -9,7 +9,6 @@
 				noborder
 				size="auto"
 				:options="list"
-				multiple
 			>
 			</m-select>
 		</section>
