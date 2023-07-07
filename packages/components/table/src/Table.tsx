@@ -164,9 +164,6 @@ const Table = defineComponent({
 				tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value, lienHeight))
 				// 对计算完后的数据进行备份（用于还原默认排序）
 				tableDataSourceBak.value = [...tableDataSource.value]
-				nextTick(() => {
-					resetScrollbar();
-				})
 			},
 			{ immediate: true, deep: true }
 		)
@@ -758,7 +755,9 @@ const Table = defineComponent({
 			headerCheckChange,
 			RowCheckChange,
 			tableSortChange,
-			arrowChange
+			arrowChange,
+			resetScrollbar,
+			refScrollbar
 		})
 
 		return () => {

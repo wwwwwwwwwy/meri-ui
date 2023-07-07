@@ -203,3 +203,10 @@ sidebarDepth: 2
 | sortChange    | `({col:Column,state:string}) => void`            |             | null   | 排序点击事件                                                                                                         |
 | rowClick      | `(e: Event, row: Row) => void`                   |             | null   | 行点击事件                                                                                                           |
 | expandChange  | `(e: Event, openState:boolean,row: Row) => void` |             | false  | 树形展开收起的回调                                                                                                   |
+
+### Exposes
+
+| 名称          | 说明                   | 类型                                                      |
+| :------------ | :--------------------- | :-------------------------------------------------------- |
+| resetScrollbar  | 恢复滚动条的位置           | `() => void`                                              |
+| refScrollbar  | 滚动条的 ref 对象           | `Ref<HTMLDivElement>`                                              |
