@@ -286,7 +286,12 @@ const SelectHeader = defineComponent({
 								theme="darkTransparent"
 								showArrow={false}
 							>
-								<span ref="single" searchable={props.searchable} class="m-select-inner-value">
+								<span
+									ref="single"
+									searchable={props.searchable}
+									size={props.size}
+									class="m-select-inner-value"
+								>
 									{getSelectNames.value}
 								</span>
 							</Tips>

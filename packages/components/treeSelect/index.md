@@ -31,6 +31,14 @@ sidebarDepth: 2
 </figure>
 &emsp;
 
+### 禁用
+
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-radio-disabled.vue" langue="vue"  title="单选禁用" desc="禁用状态下禁止用户ui层面操作"></demo>
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-check-disabled.vue" langue="vue"  title="多选禁用" desc="禁用状态下禁止用户ui层面操作。注：如有需要类disabled功能，可以使用字段uncheckable为true,该状态下节点禁止勾选，点击节点能正常展开收起，且禁用样式可自定义处理"></demo>
+</figure>
+&emsp;
+
 #### mode 默认值为 multiple 显示已选个数,值为 tags 展示已选中选项 tag
 
 <figure style="display:flex">

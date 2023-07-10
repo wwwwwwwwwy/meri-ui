@@ -25,6 +25,13 @@
         display: block !important;
         .m-tree-node{
             display: block !important;
+            min-width: 100%;
+            width: max-content;
+            &__content{
+                .container{
+                    flex: unset;
+                }
+            }
         }
     }
     &-node{
@@ -142,6 +149,14 @@
             &>.m-tree-node__content{
                 color: var(--gray-400);
                 background-color: transparent;
+                cursor:not-allowed;
+            }
+        }
+        &.is-uncheckable{
+            &>.m-tree-node__content{
+                color: var(--gray-500);
+                background-color: transparent;
+                cursor:pointer;
             }
         }
 

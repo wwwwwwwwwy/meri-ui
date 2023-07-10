@@ -47,6 +47,7 @@ const Tree = defineComponent({
                 node.lv = lv
                 node.visible = props.defaultExpandAll || lv===0
                 node.parent = parent
+                node.disabled = node.disabled || node.uncheckable || false
                 arr.push(node)
                 if(node[nodeChildren]&&node[nodeChildren].length){
                     arr = [...arr,...flatten(node[nodeChildren],lv+1,node)]
@@ -55,16 +56,19 @@ const Tree = defineComponent({
             return arr
         }
         //改变节点下子级数据
-        const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,ignoreDisabled:boolean = false,once:boolean=false) =>{
+        const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,once:boolean=false) =>{
             let ids:selectIds[] = []
             list.map((node)=>{
                 //忽略禁用项
                 ids.push(node[props.nodeKey])
-                if(!(node.disabled && ignoreDisabled)){
+                // if(!(node.disabled && ignoreDisabled)){
+                //     node[field] = value
+                // }
+                if(!(node.disabled)){
                     node[field] = value
                 }
                 if(!once && node[nodeChildren] && node[nodeChildren].length){
-                    ids = [...ids,...treeChangeField(node[nodeChildren],field,value,ignoreDisabled)]
+                    ids = [...ids,...treeChangeField(node[nodeChildren],field,value)]
                 }
             })
             return ids
@@ -89,20 +93,20 @@ const Tree = defineComponent({
                         let num = 0
                         children.some((i:TreeNode)=>{
                             //正常节点判断勾选状态
-                            if(i.checked ==='notNull' || (i.disabled && i.childrenCheck==='notNull')){
+                            if(i.checked ==='notNull'){
                                 num=-1
                                 return true
-                            }else if(i.checked === 'checked' ||(i.disabled && i.childrenCheck==='checked')){
+                            }else if(i.checked === 'checked'){
                                 num++
                             }
                         })
-                        let list = props.ignoreDisabled?children.filter(k=>!k.disabled || (k.disabled && k.childrenCheck)):children
+                        let list = children
                         if(num===0){
-                            item.disabled?item.childrenCheck='uncheck':item.checked = 'uncheck'
+                            item.checked = 'uncheck'
                         }else if(num<0 || num!==list.length){
-                            item.disabled?item.childrenCheck='notNull':item.checked = 'notNull'
+                            item.checked = 'notNull'
                         }else{
-                            item.disabled?item.childrenCheck='checked':item.checked = 'checked'
+                            item.checked = 'checked'
                         }
                     }
                 }
@@ -283,10 +287,10 @@ const Tree = defineComponent({
             if(node[nodeChildren]?.length){
                 node.open = !node.open
                 if(node.open){
-                    treeChangeField(node[nodeChildren],'visible',true,false,true)
+                    treeChangeField(node[nodeChildren],'visible',true,true)
                 }else{
-                    treeChangeField(node[nodeChildren],'visible',false,false,false)
-                    treeChangeField(node[nodeChildren],'open',false,false,false)
+                    treeChangeField(node[nodeChildren],'visible',false,false)
+                    treeChangeField(node[nodeChildren],'open',false,false)
                 }
             }
         }
@@ -294,6 +298,10 @@ const Tree = defineComponent({
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
+            if(node.uncheckable && node[nodeChildren]?.length){
+                handleOpen(node)
+                return
+            }
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
@@ -382,6 +390,7 @@ const Tree = defineComponent({
             node.open && iClassNames.add('is-expanded')
             // node===currentNode.value && iClassNames.add('is-current')
             node.disabled && iClassNames.add('is-disabled')
+            node.uncheckable && iClassNames.add('is-uncheckable')
             !props.widthAuto && iClassNames.add('isBlock')
             return Array.from(iClassNames)
         }
@@ -390,15 +399,15 @@ const Tree = defineComponent({
             //判断是否需要关联父子状态
             if(!props.checkStrictly){
                 if(node.checked === 'checked') {
-                    treeChangeField([node],'checked','uncheck',true)
+                    treeChangeField([node],'checked','uncheck')
                 }else if(node.checked === 'notNull'){
                     if(allChecked(node)){
-                        treeChangeField([node],'checked','uncheck',true)
+                        treeChangeField([node],'checked','uncheck')
                     }else{
-                        treeChangeField([node],'checked','checked',true)
+                        treeChangeField([node],'checked','checked')
                     }
                 }else{
-                    treeChangeField([node],'checked','checked',true)
+                    treeChangeField([node],'checked','checked')
                 }
                 //关联父子关系时更新状态
                 !props.lastStage && updateTree()
@@ -778,7 +787,7 @@ const Tree = defineComponent({
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
             const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             return (
-                <div class={["m-tree",props.isTreeSelect?'m-tree_select':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
+                <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {
                         showSearch?searchList():props.virtual?virtualList():deepDom(source.value,0)
                     }

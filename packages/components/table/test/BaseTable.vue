@@ -1,13 +1,14 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
+ * @LastEditors: chenpeng chenpeng1@persagy.com
+ * @LastEditTime: 2023-07-07 18:55:16
 -->
 <template>
 	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
 		</m-table>
+		<m-button @click="add" style="width: 100%;">add</m-button>
 	</div>
 </template>
 
@@ -17,7 +18,7 @@ import { defineComponent, h, reactive, ref } from 'vue'
 import _ from 'lodash'
 export default defineComponent({
 	components: {
-		
+
 	},
 	setup() {
 		const data = ref(
@@ -45,8 +46,22 @@ export default defineComponent({
 				weight: 1
 			}))
 		)
-
-		return { list, data }
+		const add = () => {
+			const index = data.value.length
+			data.value.push({
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				})
+		}
+		return { list, data , add}
 	}
 })
 </script>

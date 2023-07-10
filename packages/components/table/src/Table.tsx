@@ -228,6 +228,13 @@ const Table = defineComponent({
 			return state
 		})
 
+		// 恢复滚动条的位置
+		const resetScrollbar = () => {
+			scroll({ scrollLeft: 0 });
+			refScrollbar?.value?.setScrollTop(0);
+			refScrollbar?.value?.setScrollLeft(0);
+		}
+
 		// 表头复选框改变
 		const headerCheckChange = (checkState?: CheckboxState) => {
 			console.log('组件内部的值', disableSelectAll.value)
@@ -748,7 +755,9 @@ const Table = defineComponent({
 			headerCheckChange,
 			RowCheckChange,
 			tableSortChange,
-			arrowChange
+			arrowChange,
+			resetScrollbar,
+			refScrollbar
 		})
 
 		return () => {
