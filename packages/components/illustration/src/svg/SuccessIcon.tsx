@@ -1,18 +1,17 @@
+/*
+ * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @Date: 2022-12-28 14:26:51
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2023-07-10 15:52:34
+ * @FilePath: \meri-ui\packages\components\illustration\src\svg\SuccessIcon.tsx
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 import { defineComponent, PropType, h } from "vue";
-
-const IconProps = {
-    size: {
-        type: String as PropType<string>,
-        default: "normal"
-    },
-
-} as const;
 export default defineComponent({
     name: "SuccessIcon",
-    props: IconProps,
     setup(props) {
         return () => {
-            let svgDom = props.size === 'small' ?
+            let svgDom =
                 <svg width="90" height="76" viewBox="0 0 90 76" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_12320_58305)">
                         <path d="M73.2751 75.5318V21.3164C73.2751 18.0027 70.5888 15.3164 67.2751 15.3164H61.5059H26.7866H22.1943C18.8806 15.3164 16.1943 18.0027 16.1943 21.3164V75.5318H73.2751Z" fill="white" stroke="#1F2429" stroke-width="0.8" />
@@ -29,26 +28,6 @@ export default defineComponent({
                     <defs>
                         <clipPath id="clip0_12320_58305">
                             <rect width="90" height="76" fill="white" />
-                        </clipPath>
-                    </defs>
-                </svg>
-                :
-                <svg width="120" height="102" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g clip-path="url(#clip0_12320_57982)">
-                        <path d="M97.7 101.372V26.5562C97.7 23.2424 95.0137 20.5562 91.7 20.5562H82.0077H35.7154H27.5923C24.2786 20.5562 21.5923 23.2424 21.5923 26.5561V101.372H97.7Z" fill="white" stroke="#1F2429" stroke-width="0.8" />
-                        <path d="M-6 101.372L3.87593 101.372M114 101.372L10.3275 101.372" stroke="#1F2429" stroke-width="0.8" stroke-linecap="round" />
-                        <path d="M27.8691 29.8152C27.8691 28.0819 29.2743 26.6768 31.0076 26.6768H89.0691C90.8025 26.6768 92.2076 28.0819 92.2076 29.8152V50.2152C92.2076 51.9485 90.8025 53.3537 89.0691 53.3537H31.0076C29.2743 53.3537 27.8691 51.9485 27.8691 50.2152V29.8152Z" fill="#EFF0F1" />
-                        <path d="M37.2847 65.1233C37.2847 62.9566 39.0411 61.2002 41.2077 61.2002H77.3001C79.4667 61.2002 81.2231 62.9566 81.2231 65.1233C81.2231 67.2899 79.4667 69.0463 77.3001 69.0463H41.2077C39.0411 69.0463 37.2847 67.2899 37.2847 65.1233Z" fill="#1F2429" />
-                        <path d="M38.0693 82.3848L81.2232 82.3848" stroke="#1F2429" stroke-width="0.8" stroke-dasharray="1.57 1.57" />
-                        <path d="M34.0693 91.0151L77.2232 91.0151" stroke="#1F2429" stroke-width="0.8" stroke-dasharray="1.57 1.57" />
-                        <ellipse cx="59.058" cy="24.0489" rx="19.4198" ry="18.5567" fill="#246FE5" />
-                        <path d="M68.226 15.6919C62.3148 19.4222 58.0273 24.1326 56.0926 26.4929L51.3676 22.6825L49.2773 24.4127L57.4343 32.9534C58.8343 29.2531 63.2871 22.0225 68.7218 16.882L68.226 15.6919Z" fill="white" />
-                        <path d="M74.7131 2.15182L73.2973 7.57813C73.1968 7.96335 73.6677 8.23602 73.9517 7.95711L78.0673 3.91633C78.2583 3.72889 78.2097 3.40953 77.9716 3.28737L75.2718 1.90183C75.0484 1.78722 74.7764 1.90893 74.7131 2.15182Z" fill="#F55047" />
-                        <path d="M81.09 7.49744L76.2983 10.1571C75.9403 10.3558 76.0879 10.9012 76.4972 10.8923L82.2175 10.7681C82.4864 10.7622 82.6698 10.4936 82.5773 10.241L81.6488 7.70554C81.5659 7.47932 81.3006 7.38052 81.09 7.49744Z" fill="#F55047" />
-                    </g>
-                    <defs>
-                        <clipPath id="clip0_12320_57982">
-                            <rect width="120" height="102" fill="white" />
                         </clipPath>
                     </defs>
                 </svg>

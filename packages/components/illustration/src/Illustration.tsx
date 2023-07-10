@@ -10,16 +10,18 @@ import NoSearchResultIcon from './svg/NoSearchResultIcon'
 import NoDataIcon from './svg/NoDataIcon'
 import PageLoadFailureIcon from './svg/PageLoadFailureIcon'
 import SuccessIcon from './svg/SuccessIcon'
+import ErrorIcon from './svg/ErrorIcon'
 
 const iconRenderMap = {
-    noContent: (size:any) => <NocontentIcon size={size}/>,
-    noAccess: (size:any) => <NoAccessIcon size={size}/>,
-    noMessage: (size:any) => <NoMessageIcon size={size} />,
-    networkDisconnected: (size:any) => <NetworkDisconnectedIcon size={size}/>,
-    noSearchResult: (size:any) => <NoSearchResultIcon size={size}/>,
-    noData: (size:any) => <NoDataIcon size={size} />,
-    pageLoadFailure: (size:any) => <PageLoadFailureIcon size={size}/>,
-    success: (size:any) => <SuccessIcon size={size} />
+    noContent: (size:any) => <NocontentIcon />,
+    noAccess: (size:any) => <NoAccessIcon />,
+    noMessage: (size:any) => <NoMessageIcon/>,
+    networkDisconnected: (size:any) => <NetworkDisconnectedIcon />,
+    noSearchResult: (size:any) => <NoSearchResultIcon />,
+    noData: (size:any) => <NoDataIcon />,
+    pageLoadFailure: (size:any) => <PageLoadFailureIcon />,
+    success: (size:any) => <SuccessIcon />,
+    error: (size:any) => <ErrorIcon />
 }
 const Illustration = defineComponent({
     name: "Illustration",
