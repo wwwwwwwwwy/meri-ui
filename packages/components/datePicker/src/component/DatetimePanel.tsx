@@ -78,6 +78,7 @@ const DatetimePanel = defineComponent({
                 scopeData.value.scopeTime = `00:00:00-23:59:59`
             }
             timePickerProps.scopeTime = scopeData.value.scopeTime
+            timeResult.value = scopeData.value.timeStart || '00:00:00'
         }
         // 事件 - 确定
         const handleConfim = (event: Event) => {
