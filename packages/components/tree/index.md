@@ -107,7 +107,8 @@ sidebarDepth: 2
 | height            | Number          |                                                            | 0      | 默认高度 100%                                                                                                          |
 | itemHeight        | Number          |                                                            | 40     | 节点默认高度，虚拟列表渲染时计算使用                                                                                   |
 | indent            | Number          |                                                            | 14     | 水平缩进长度                                                                                                           |
-| detachHoverAction | Boolean         | true/ false                                                | false  | 是否将hover动作分离
+| detachHoverAction | Boolean         | true/ false                                                | false  | 是否将hover动作分离                                                                                                    |
+| widthAuto         | Boolean         | true/ false                                                | false  | 树宽度是否自适应                                                                                                       |
 ### 事件
 
 | 名称     | 参数                                 | 说明                                                                |
