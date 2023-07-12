@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2022-07-21 10:35:55
  * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-07-10 15:49:59
+ * @LastEditTime: 2023-07-11 10:17:08
  * @FilePath: \meri-ui\packages\components\illustration\test\normal.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -78,9 +78,8 @@ export default defineComponent({
     justify-content: flex-start;
 }
 .illustration-box{
-        margin-bottom: 30px;
-        justify-content: space-between;
-        width: 300px;
-        
+    margin: 0 62px 62px 0;
+    justify-content: space-between;
+    width: 168px;
 }
 </style>
