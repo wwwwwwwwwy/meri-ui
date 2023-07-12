@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-10 17:29:41
- * @LastEditors: Devin
- * @LastEditTime: 2022-07-30 22:15:30
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-07-12 17:23:57
  */
 interface TypeIcon {
 	processing: string
@@ -19,11 +19,11 @@ export const typeIcon: TypeIcon = {
 	canceled: 'IconMeriComponentTagCanceled'
 }
 export const typeColor: TypeIcon = {
-	processing: 'var(--primary-color)',
-	error: 'var(--danger-color)',
-	completed: 'var(--success-color)',
-	rejected: 'var(--warning-color)',
-	canceled: 'var(--disable-text-color)'
+	processing: 'var(--blue-700)',
+	error: 'var(--red-700)',
+	completed: 'var(--green-700)',
+	rejected: 'var(--orange-700)',
+	canceled: 'var(--gray-500)'
 }
 export const typebBgColor: TypeIcon = {
 	processing: 'var(--blue-100)',

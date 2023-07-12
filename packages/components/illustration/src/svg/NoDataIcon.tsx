@@ -1,18 +1,17 @@
+/*
+ * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @Date: 2022-12-28 14:26:51
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2023-07-10 15:53:43
+ * @FilePath: \meri-ui\packages\components\illustration\src\svg\NoDataIcon.tsx
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 import {defineComponent, PropType, h} from "vue";
-
-const IconProps = {
-    size: {
-        type: String as PropType<string>,
-        default: "normal"
-    },
-    
-} as const;
 export default defineComponent({
     name: "NoDataIcon",
-    props: IconProps,
     setup(props) {
         return () => {
-            let svgDom = props.size === 'small' ?
+            let svgDom =
             <svg width="90" height="76" viewBox="0 0 90 76" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clip-path="url(#clip0_12320_58179)">
                 <path d="M18.0693 19.2002C18.0693 16.9911 19.8602 15.2002 22.0693 15.2002H71.1501C73.3592 15.2002 75.1501 16.9911 75.1501 19.2002V75.4156H18.0693V19.2002Z" fill="white" stroke="#1F2429" stroke-width="0.8"/>
@@ -36,33 +35,6 @@ export default defineComponent({
                 <defs>
                 <clipPath id="clip0_12320_58179">
                 <rect width="90" height="76" fill="white"/>
-                </clipPath>
-                </defs>
-            </svg>
-            :
-            <svg width="120" height="102" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g clip-path="url(#clip0_12320_57856)">
-                <path d="M24.0923 26.3999C24.0923 23.0862 26.7786 20.3999 30.0923 20.3999H94.2C97.5137 20.3999 100.2 23.0862 100.2 26.3999V101.215H24.0923V26.3999Z" fill="white" stroke="#1F2429" stroke-width="0.8"/>
-                <path d="M32.7231 74.5385C32.7231 73.6718 33.4257 72.9692 34.2924 72.9692H40.5693C41.436 72.9692 42.1385 73.6718 42.1385 74.5385V101.215H32.7231V74.5385Z" fill="#EFF0F1"/>
-                <path d="M82.1538 74.5385C82.1538 73.6718 82.8564 72.9692 83.723 72.9692H90C90.8666 72.9692 91.5692 73.6718 91.5692 74.5385V101.215H82.1538V74.5385Z" fill="#EFF0F1"/>
-                <path d="M49.2002 55.7079C49.2002 54.8412 49.9028 54.1387 50.7694 54.1387H57.0463C57.913 54.1387 58.6156 54.8412 58.6156 55.7079V101.216H49.2002V55.7079Z" fill="#EFF0F1"/>
-                <path d="M65.6768 65.9076C65.6768 65.0409 66.3793 64.3384 67.246 64.3384H73.5229C74.3896 64.3384 75.0921 65.0409 75.0921 65.9076V101.215H65.6768V65.9076Z" fill="#EFF0F1"/>
-                <path d="M-0.446289 101.215L9.42964 101.215M119.554 101.215L15.8813 101.215" stroke="#1F2429" stroke-width="0.8" stroke-linecap="round"/>
-                <path d="M17.0308 29.8154C17.0308 27.2154 19.1385 25.1077 21.7385 25.1077H90C92.6 25.1077 94.7077 27.2154 94.7077 29.8154C94.7077 32.4153 92.6 34.5231 90 34.5231H21.7385C19.1385 34.5231 17.0308 32.4153 17.0308 29.8154Z" fill="#1F2429"/>
-                <circle cx="22.5228" cy="29.8153" r="1.56923" fill="white"/>
-                <circle cx="27.2309" cy="29.8153" r="1.56923" fill="white"/>
-                <circle cx="31.9384" cy="29.8153" r="1.56923" fill="white"/>
-                <circle cx="30.9534" cy="51.7844" r="3.92308" fill="#F55047"/>
-                <circle cx="61.6218" cy="76.3191" r="3.92308" fill="#F55047"/>
-                <circle cx="88.883" cy="51.7844" r="3.92308" fill="#1F2429"/>
-                <circle cx="3.69212" cy="76.3191" r="3.92308" fill="#1F2429"/>
-                <path d="M4.53955 76.1444L26.523 54.161C29.2586 51.4254 33.686 51.4002 36.4525 54.1045L56.7952 73.9901C59.5617 76.6944 63.9891 76.6693 66.7247 73.9337L89.0489 51.6095" stroke="#1F2429" stroke-width="0.8" stroke-dasharray="1.26 1.26"/>
-                <circle cx="95.1" cy="59.2382" r="20.0077" fill="#246FE5"/>
-                <path d="M118.445 56.4522C118.128 48.5108 113.261 41.7387 106.372 38.6265C105.439 38.2048 104.389 38.6749 104.021 39.574L104.946 39.9532L104.021 39.574L97.3644 55.8152C96.8832 56.9895 97.7467 58.2766 99.0157 58.2766H116.677C117.652 58.2766 118.486 57.4788 118.445 56.4522Z" fill="#1F2429" stroke="white" stroke-width="2"/>
-                </g>
-                <defs>
-                <clipPath id="clip0_12320_57856">
-                <rect width="120" height="102" fill="white"/>
                 </clipPath>
                 </defs>
             </svg>
