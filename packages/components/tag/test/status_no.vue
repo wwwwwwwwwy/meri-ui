@@ -1,6 +1,6 @@
 <template>
   <div style="gap:0">
-    <m-tag type="processing" dot>Processing</m-tag>
+    <m-tag type="processing" size="small" dot>Processing</m-tag>
     <m-tag type="error" dot>Error</m-tag>
     <m-tag type="completed" dot>Completed</m-tag>
     <m-tag type="rejected" dot>Rejected</m-tag>
