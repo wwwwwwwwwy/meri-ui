@@ -113,23 +113,27 @@
     .m-search-ellipsis {
       z-index: 1;
       line-height: 1;
-      background: var(--gray-200);
+      background: var(--alpha-30);
     }
 
     &:hover,
     &.active,
     &.focus {
-      border-color: var(--gray-200);
-      background: var(--gray-200);
+      border-color: var(--alpha-30);
+      background: var(--alpha-30);
 
       >input {
-        background: var(--gray-200);
+        background: var(--alpha-30);
       }
 
       .m-search-ellipsis {
-        background: var(--gray-200) !important;
+        background: var(--alpha-30) !important;
+      }
+      .search,.clear {
+        background-color: var(--alpha-30);
       }
     }
+    
 
   }
 }
