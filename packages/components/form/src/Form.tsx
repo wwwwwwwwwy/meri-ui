@@ -39,10 +39,8 @@ export default defineComponent({
 		}
 		// form 校验，在父级中调用所有子级的校验方法
 		const validate = async (callback?: (isValid: boolean, fields?: Values) => void) => {
-			console.log(fields)
 			let errors: Values = {}
 			for (const field of fields) {
-				console.log(field)
 				try {
 					await field.validate('')
 				} catch (error) {
