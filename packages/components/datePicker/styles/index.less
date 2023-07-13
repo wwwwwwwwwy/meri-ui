@@ -81,7 +81,8 @@
         justify-content: space-between;
       }
 
-      .year, .month {
+      .year,
+      .month {
         display: flex;
         align-items: center;
         cursor: pointer;
@@ -89,7 +90,7 @@
 
         &__select {
 
-          > .select-item {
+          >.select-item {
             display: inline-block;
             width: 60px;
             height: 36px;
@@ -98,14 +99,15 @@
             text-align: center;
 
             &:hover {
-              background: var(--gray-100);
+              // background: var(--gray-100);
+              background: var(--alpha-30)
             }
           }
         }
       }
 
       .month .month__select {
-        > .select-item {
+        >.select-item {
           width: 38px;
         }
       }
@@ -192,7 +194,9 @@
   font-size: 14px;
   margin: 20px auto 0;
 
-  tr, td, th {
+  tr,
+  td,
+  th {
     border: none;
     background: #fff;
     text-align: center;
@@ -206,7 +210,9 @@
   }
 
   td {
-    .date-node, .year-node {
+
+    .date-node,
+    .year-node {
       margin-bottom: 10px;
       position: relative;
 
@@ -247,9 +253,10 @@
           cursor: not-allowed;
         }
 
-        &:hover:not(.current,.disabled) {
+        &:hover:not(.current, .disabled) {
           //color: #fff;
-          background: var(--gray-200);
+          // background: var(--gray-200);
+          background: var(--alpha-30)
         }
       }
     }
@@ -260,24 +267,31 @@
     //}
 
     &.range {
-      .date-node, .year-node {
+
+      .date-node,
+      .year-node {
         background: var(--blue-100);
 
-        .date-node__text:not(.current,.disabled), .year-node__text:not(.current,.disabled) {
+        .date-node__text:not(.current, .disabled),
+        .year-node__text:not(.current, .disabled) {
           background: var(--blue-100);
         }
 
       }
 
       &.current-start {
-        .date-node, .year-node {
+
+        .date-node,
+        .year-node {
           border-top-left-radius: 8px;
           border-bottom-left-radius: 8px;
         }
       }
 
       &.current-end {
-        .date-node, .year-node {
+
+        .date-node,
+        .year-node {
           border-top-right-radius: 8px;
           border-bottom-right-radius: 8px;
         }
@@ -297,11 +311,10 @@
   }
 
   tr:last-child td {
-    .date-node, .year-node {
+
+    .date-node,
+    .year-node {
       margin-bottom: 0;
     }
   }
 }
-
-
-
