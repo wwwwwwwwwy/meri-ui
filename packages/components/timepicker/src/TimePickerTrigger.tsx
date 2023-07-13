@@ -3,7 +3,7 @@
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-03-23 18:18:48
+ * @LastEditTime: 2023-07-13 11:22:54
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue, ref, Teleport, Transition, watch, computed, onMounted } from 'vue'
@@ -157,9 +157,9 @@ const TimePickerTrigger = defineComponent({
 			const hiddenClearIcon = () => {
 				clearStatus.value = false
 			}
-			const lefticon = (
+			const lefticon =(
 				<span class="m-time-picker-trigger-left">
-					<IconMeriActionTime></IconMeriActionTime>
+					 {props.disabled?<IconMeriActionTime color="var(--gray-400)"></IconMeriActionTime>:<IconMeriActionTime></IconMeriActionTime>}
 				</span>
 			)
 			const content = (
@@ -167,7 +167,7 @@ const TimePickerTrigger = defineComponent({
 					{props.modelValue || selfOpen.value ? (
 						<div
 							class="m-time-picker-trigger-center"
-							style={{ color: selfOpen.value ? `var(--gray-500)` : `var(--gray-900)` }}
+							style={{ color: selfOpen.value ? `var(--gray-500)` : props.disabled?`var(--gray-400)`:`var(--gray-900)` }}
 						>
 							{initStartTime.value}
 							{props.range ? <span class="">-</span> : null}
