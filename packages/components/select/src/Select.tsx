@@ -289,30 +289,37 @@ const Select = defineComponent({
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
 			// refTrigger.value.focus()
 			// debugger
-			event.stopPropagation()
-			if (el.disabled) {
+			const done = () => {
 				event.stopPropagation()
-				return
+				if (el.disabled) {
+					event.stopPropagation()
+					return
+				}
+				if (!props.multiple) {
+					selectItems.value = [el]
+					cacheSelectItems.value = [el]
+					updateModelValue()
+					blur()
+					emit('change', getSelectIds.value, cacheSelectItems.value)
+					return
+				}
+				if (!getSelectIdsArray.value.includes(el.id)) {
+					if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
+					selectItems.value.push(el)
+				} else {
+					const index = selectItems.value.findIndex(item => item.id === el.id)
+					selectItems.value.splice(index, 1)
+				}
+				if (!props.hasConfirm) {
+					cacheSelectItems.value = [...selectItems.value]
+					updateModelValue()
+					emit('change', getSelectIds.value, cacheSelectItems.value)
+				}
 			}
-			if (!props.multiple) {
-				selectItems.value = [el]
-				cacheSelectItems.value = [el]
-				updateModelValue()
-				blur()
-				emit('change', getSelectIds.value, cacheSelectItems.value)
-				return
-			}
-			if (!getSelectIdsArray.value.includes(el.id)) {
-				if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
-				selectItems.value.push(el)
+			if (props.beforeClickItem) {
+				props.beforeClickItem(el, done)
 			} else {
-				const index = selectItems.value.findIndex(item => item.id === el.id)
-				selectItems.value.splice(index, 1)
-			}
-			if (!props.hasConfirm) {
-				cacheSelectItems.value = [...selectItems.value]
-				updateModelValue()
-				emit('change', getSelectIds.value, cacheSelectItems.value)
+				done()
 			}
 		}
 
