@@ -15,7 +15,7 @@ import {
 	inject
 } from 'vue'
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
-import { escapeRegExp, isEqual, isNil } from 'lodash'
+import { cloneDeep, escapeRegExp, isEqual, isNil } from 'lodash'
 
 import type { SelectContext, ItemType } from './token'
 import { Size } from '../../utils/types'
@@ -212,7 +212,7 @@ const Select = defineComponent({
 		})
 
 		const updateModelValue = () => {
-			emit('update:modelValue', getSelectIds.value)
+			emit('update:modelValue', cloneDeep(getSelectIds.value))
 			nextTick(() => {
 				FormItemContext && FormItemContext?.validate('change').catch(() => {})
 			})
@@ -220,7 +220,7 @@ const Select = defineComponent({
 		watch(
 			() => props.modelValue,
 			newVal => {
-				// console.log('newVal', isEqual(newVal, getSelectIds.value), optionsArray.value)
+				// console.log('newVal', isEqual(newVal, getSelectIds.value), newVal, getSelectIds.value)
 				if (isEqual(newVal, getSelectIds.value)) return
 				const newIds: Array<string | number> = Array.isArray(newVal) ? newVal : [newVal]
 				// 保证tag显示顺序
@@ -260,17 +260,17 @@ const Select = defineComponent({
 
 		const handleConfirm = () => {
 			cacheSelectItems.value = [...selectItems.value]
-			updateModelValue()
 			blur()
+			updateModelValue()
 			emit('confirm', getSelectIds.value)
 		}
 
 		const handleCancel = () => {
+			blur()
 			if (!isEqual(selectItems.value, cacheSelectItems.value)) {
 				selectItems.value = [...cacheSelectItems.value]
 				updateModelValue()
 			}
-			blur()
 			emit('cancel', getSelectIds.value)
 		}
 
@@ -298,8 +298,8 @@ const Select = defineComponent({
 				if (!props.multiple) {
 					selectItems.value = [el]
 					cacheSelectItems.value = [el]
-					updateModelValue()
 					blur()
+					updateModelValue()
 					emit('change', getSelectIds.value, cacheSelectItems.value)
 					return
 				}
