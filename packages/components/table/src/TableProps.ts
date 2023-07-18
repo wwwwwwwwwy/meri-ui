@@ -114,6 +114,14 @@ export const columnLine = {
 	default: false
 }
 
+/**
+ * 是否显示行的分割线
+ */
+export const rowLine = {
+	type: Boolean as PropType<boolean>,
+	default: false
+}
+
 export const index = {
 	type: Number as PropType<number>,
 	default: 0
@@ -256,7 +264,8 @@ export const mergeMethod = {
 
 // 是否可以拖拽改变列的排序
 export const resizable = {
-	type: Boolean as PropType<boolean>
+	type: Boolean as PropType<boolean>,
+	default: true
 }
 
 // 拥有子集
