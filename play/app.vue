@@ -23,7 +23,7 @@ export default defineComponent({
 					id: `id-${index}`,
 					'0': index,
 					'1': 100 - index,
-					'2': index,
+					'2': `占位文字-${index}`,
 					'3': `占位文字-${index}`,
 					'4': `占位文字-${index}`,
 					'5': `占位文字`,
@@ -34,31 +34,15 @@ export default defineComponent({
 			})
 		)
 
-		const list = ref([
-			{
-				dataIndex: '0',
-				title: `纯文字表头`,
-				weight: 1
-			},
-			{
-				dataIndex: '1',
-				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
-				ellipsis: true,
-				width: 200
-			},
-			{
-				dataIndex: '2',
-				title: `排序表头`,
-				sorter: true,
-				weight: 2
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头`,
-				desc: '注释内容注释内容注释内容注释内容',
-				weight: 3
-			}
-		])
+		const list = ref(
+			_.range(6).map(index => ({
+				dataIndex: index.toString(),
+				fixed: !index ? 'left' : index === 5 ? 'right' : 'center',
+				title: `占位文字-${index}`,
+				resizable: index != 3,
+				width: 300
+			}))
+		)
 
 		return { list, data }
 	}
