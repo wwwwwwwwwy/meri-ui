@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-07-05 16:11:48
- * @LastEditors: Devin
- * @LastEditTime: 2022-12-26 15:22:19
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-07-12 17:14:18
  */
 import { upperFirst } from 'lodash';
 import { computed, defineComponent, h } from 'vue';
@@ -39,7 +39,7 @@ export default defineComponent({
         '--pagination-disabled-icon-color': 'var(--gray-400)',
         '--pagination-disabled-bg-icon-color': 'var(--gray-400)',
         '--pagination-disabled-bg-color': 'var(--gray-200)',
-        '--pagination-nobg-color-hover': 'var(--gray-100)'
+        '--pagination-nobg-color-hover': 'var(--alpha-30)'
       };
     });
     return { componentsList, hidePagination, className, cssVars };

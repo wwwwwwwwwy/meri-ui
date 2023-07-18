@@ -58,14 +58,14 @@
             }
             &.default-content{
                 .hover({
-                    background-color:var(--gray-200);
+                    background-color:var(--alpha-30);
                     cursor: pointer;
                 });
             }
             &.detach-content{
                 .container{
                     .hover({
-                        background-color:var(--gray-200);
+                        background-color:var(--alpha-30);
                         cursor: pointer;
                     });
                 }
@@ -96,7 +96,7 @@
                     transform-origin: center;
                 }
                 &-arrow:hover{
-                    background-color:var(--gray-300);
+                    background-color:var(--alpha-30);
                     border-radius: var(--big-radius);
                 };
                 &-arrow-unset:hover{
@@ -129,11 +129,11 @@
         &.is-expanded{
 
         }
-        &.is-current{
-            >.m-tree-node__content{
-                background-color: var(--gray-200);
-            }
-        }
+        // &.is-current{
+        //     >.m-tree-node__content{
+        //         background-color: var(--alpha-30);
+        //     }
+        // }
         .is-selected{
             font-weight: 700;
             background-color: #D9EBFF !important;
