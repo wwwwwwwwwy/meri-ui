@@ -787,7 +787,7 @@ const Tree = defineComponent({
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
             const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             return (
-                <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
+                <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'',props.readonly?'m-tree_readonly':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {
                         showSearch?searchList():props.virtual?virtualList():deepDom(source.value,0)
                     }
