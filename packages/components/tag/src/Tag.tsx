@@ -50,7 +50,7 @@ export default defineComponent({
 		// 状态标签对应的tag样式
 		const typeStyle = ref({
 			icon: icon || typeIcon[type],
-			class: [`m-tag-type`, `m-tag-type-${type}`]
+			class: [`m-tag-type`, `m-tag-type-${type}`, `m-tag-${size}`]
 		})
 		const TypeStyleIcon = components[typeStyle.value.icon]
 

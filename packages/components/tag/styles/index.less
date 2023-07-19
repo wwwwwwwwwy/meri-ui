@@ -52,16 +52,6 @@
 	font-size: var(--font-m);
 }
 
-
-.m-tag.m-tag-type,
-.m-tag.m-tag-dot {
-	height: 24px;
-	font-size: var(--font-m);
-	min-width: 40px;
-	line-height: var(--line-xxxl);
-	justify-content: center;
-}
-
 .m-tag-small + .m-tag-small {
 	margin-left: 4px;
 }
@@ -83,5 +73,8 @@
 }
 .m-tag-type {
 	font-weight: 700;
+	&.m-tag-dot {
+		font-weight: 400;
+	}
 }
 

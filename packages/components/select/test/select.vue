@@ -3,7 +3,8 @@
 		<!-- <div v-if="isShow" style="width: 100px; height: 300px"></div> -->
 		<section>
 			<div>单选选择器</div>
-			<m-select v-model="selectValue" :teleport="modal" :options="list"> </m-select>
+			<m-select v-model="selectValue" :teleport="modal" :beforeClickItem="beforeClick" :options="list">
+			</m-select>
 		</section>
 		<section>
 			<div>可清空</div>
@@ -24,6 +25,12 @@ const list = ref(testList)
 const isShow = ref(false)
 
 const modal = ref(null)
+
+const beforeClick = (el: any, done: () => void) => {
+	console.log('el', el)
+	done()
+}
+
 onMounted(() => {
 	setTimeout(() => {
 		isShow.value = true
