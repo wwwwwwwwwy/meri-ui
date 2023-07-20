@@ -212,26 +212,19 @@ export const GetStyleOfRect = (rect: Column) => {
  * @param size 
  */
 export const GetStyleVarsBySize = ({
-    size = Size.medium,
-    columnLine = false
+	size = Size.medium,
+	columnLine = false
 }: {
-    size?: Size,
-    columnLine?: boolean
+	size?: Size
+	columnLine?: boolean
 }) => {
+	const vars = {}
 
-    const vars = {};
+	if (columnLine) {
+		vars['--border-x'] = '.5px'
+	}
 
-    if (size === Size.medium) {
-        vars['--line-height'] = "38px";
-    } else {
-        vars['--line-height'] = "28px";
-    }
-
-    if (columnLine) {
-        vars['--border-x'] = ".5px";
-    }
-
-    return vars;
+	return vars
 }
 
 /**
@@ -240,20 +233,19 @@ export const GetStyleVarsBySize = ({
  * @param {*} fontSize 字号
  * @param {*} fontWeight 字体加粗
  * @param {*} fontFamily 字体
- * @returns 
+ * @returns
  */
-export const CreateGetTextWidth = (fontSize = 12, fontWeight = 'normal', fontFamily = "Robot") => {
+export const CreateGetTextWidth = (fontSize = 12, fontWeight = 'normal', fontFamily = 'Robot') => {
+	if (!document) return 0
+	const canvas = document.createElement('canvas')
+	const context = canvas.getContext('2d')
+	context!.font = `${fontWeight} ${fontSize}px ${fontFamily}`
 
-    if (!document) return 0;
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d');
-    context!.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
-
-    return (text: string) => {
-        if (!context) return 0;
-        const metrics = context!.measureText(text);
-        return metrics.width;
-    }
+	return (text: string) => {
+		if (!context) return 0
+		const metrics = context!.measureText(text)
+		return metrics.width
+	}
 }
 
 /**
@@ -261,13 +253,13 @@ export const CreateGetTextWidth = (fontSize = 12, fontWeight = 'normal', fontFam
  * @param value 锁定列的值
  */
 export const initFixedValue = (value?: Fixed) => {
-    if (value === true || value === "left") {
-        return "left"
-    } else if (value === "right") {
-        return "right"
-    } else {
-        return "center";
-    }
+	if (value === true || value === 'left') {
+		return 'left'
+	} else if (value === 'right') {
+		return 'right'
+	} else {
+		return 'center'
+	}
 }
 
 /**
@@ -275,122 +267,120 @@ export const initFixedValue = (value?: Fixed) => {
  * @param col 列对象
  */
 export const defineColumn = (col: Column) => {
-    const newCol = { ...col };
-    if (isUndefined(newCol.sorter)) {
-        newCol.sorter = false;
-    }
-    if (isUndefined(newCol.fixed)) {
-        newCol.fixed = "center";
-    }
-    if (isUndefined(newCol.children)) {
-        newCol.children = [];
-    }
-    if (isUndefined(newCol.onReSize)) {
-        newCol.onReSize = false;
-    }
+	const newCol = { ...col }
+	if (isUndefined(newCol.sorter)) {
+		newCol.sorter = false
+	}
+	if (isUndefined(newCol.fixed)) {
+		newCol.fixed = 'center'
+	}
+	if (isUndefined(newCol.children)) {
+		newCol.children = []
+	}
+	if (isUndefined(newCol.onReSize)) {
+		newCol.onReSize = false
+	}
 
-    if (isUndefined(newCol.checked)) {
-        newCol.checked = CheckboxState.checked;
-    }
+	if (isUndefined(newCol.checked)) {
+		newCol.checked = CheckboxState.checked
+	}
 
-    if (isUndefined(newCol.setViewOpen)) {
-        newCol.setViewOpen = true;
-    }
+	if (isUndefined(newCol.setViewOpen)) {
+		newCol.setViewOpen = true
+	}
 
-    if (isUndefined(newCol.minWidth)) {
-        newCol.minWidth = 98;
-    }
+	if (isUndefined(newCol.minWidth)) {
+		newCol.minWidth = 98
+	}
 
-    if (isUndefined(newCol.ellipsis)) {
-        newCol.ellipsis = false;
-    }
+	if (isUndefined(newCol.ellipsis)) {
+		newCol.ellipsis = false
+	}
 
-    if (isUndefined(newCol.align)) {
-        newCol.align = "left";
-    }
+	if (isUndefined(newCol.align)) {
+		newCol.align = 'left'
+	}
 
-    // 如果没有传宽也没有传比例则默认比例为1
-    if (isUndefined(col.weight) && isUndefined(col.width)) {
-        col.weight = 1;
-    }
+	// 如果没有传宽也没有传比例则默认比例为1
+	if (isUndefined(col.weight) && isUndefined(col.width)) {
+		col.weight = 1
+	}
 
-    return newCol;
-
+	return newCol
 }
 
 /**
  * 对表头数据进行格式化
  */
 export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column>) => {
-    // 格式化后的树形表头
-    let groupColumns: Column[] = [];
-    // 最末级表头集合
-    const lastLevelColumns: Column[] = [];
-    // 按照分组的集合
-    const levelGroupColumns: Column[][] = [];
-    // 表头的索引平铺
-    columnMap.clear();
+	// 格式化后的树形表头
+	let groupColumns: Column[] = []
+	// 最末级表头集合
+	const lastLevelColumns: Column[] = []
+	// 按照分组的集合
+	const levelGroupColumns: Column[][] = []
+	// 表头的索引平铺
+	columnMap.clear()
 
-    // 整体有多少个单元格
-    const deep = (cols: Column[], parent?: Column) => {
+	// 整体有多少个单元格
+	const deep = (cols: Column[], parent?: Column) => {
+		const total = []
 
-        const total = [];
+		for (const item of cols) {
+			// 继承父级得层级和对应得定位
+			const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0
+			const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : 'center'
 
-        for (const item of cols) {
+			const col = { level, fixed, parent, ...defineColumn(item) }
 
-            // 继承父级得层级和对应得定位
-            const level = parent && !isUndefined(parent.level) ? parent.level + 1 : 0;
-            const fixed = parent && !isUndefined(parent.fixed) ? parent.fixed : "center";
+			// 按照层级进行划分
+			if (levelGroupColumns[col.level]) {
+				levelGroupColumns[col.level].push(col)
+			} else {
+				levelGroupColumns[col.level] = [col]
+			}
 
+			total.push(col)
 
-            const col = { level, fixed, parent, ...defineColumn(item) };
+			// 保存到字典中
+			columnMap.set(col.dataIndex, col)
 
-            // 按照层级进行划分
-            if (levelGroupColumns[col.level]) {
-                levelGroupColumns[col.level].push(col)
-            } else {
-                levelGroupColumns[col.level] = [col]
-            }
+			if (Array.isArray(col.children) && col.children.length) {
+				col.children = deep(col.children, col)
+			} else {
+				// 保存到末级中
+				lastLevelColumns.push(col)
+			}
+		}
 
-            total.push(col);
+		return total
+	}
 
-            // 保存到字典中
-            columnMap.set(col.dataIndex, col);
+	// 先对固定列进行排序
+	//  groupColumns = deep(columns);
 
-            if (Array.isArray(col.children) && col.children.length) {
-                col.children = deep(col.children, col)
-            } else {
-                // 保存到末级中
-                lastLevelColumns.push(col);
-            }
-        }
+	// 先对固定列进行排序
+	groupColumns = deep(
+		columns.sort((a, b) => {
+			const fixed = {
+				left: -100,
+				center: 0,
+				right: 1100
+			}
 
-        return total;
-    }
+			let aValue = fixed[initFixedValue(a.fixed)]
+			let bValue = fixed[initFixedValue(b.fixed)]
 
-    // 先对固定列进行排序
-    //  groupColumns = deep(columns);
+			return aValue - bValue
+		})
+	)
 
-    // 先对固定列进行排序
-    groupColumns = deep(columns.sort((a, b) => {
-        const fixed = {
-            left: -100,
-            center: 0,
-            right: 1100
-        }
-
-        let aValue = fixed[initFixedValue(a.fixed)];
-        let bValue = fixed[initFixedValue(b.fixed)];
-
-        return aValue - bValue;
-    }));
-
-    return {
-        groupColumns,
-        lastLevelColumns,
-        columnMap,
-        levelGroupColumns
-    }
+	return {
+		groupColumns,
+		lastLevelColumns,
+		columnMap,
+		levelGroupColumns
+	}
 }
 
 /**
@@ -399,50 +389,48 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
  * @param tableWidth 表格的宽度
  */
 export const computedAvgWidth = (columns: Column[], tableWidth: number, ignoreWidth = 0) => {
-    // 计算单个单元格的宽度
-    let usedWidth = ignoreWidth;
-    let usedFlex = 0;
-    for (const col of columns) {
-        // 如果该列进行展示则进行计算
-        if (GetShowOfColumn(col)) {
-            if (col.weight) {
-                usedFlex += col.weight;
-            } else if (col.width) {
-                usedWidth += col.width;
-            } else {
-                usedFlex += 1;
-            }
-        }
-    }
+	// 计算单个单元格的宽度
+	let usedWidth = ignoreWidth
+	let usedFlex = 0
+	for (const col of columns) {
+		// 如果该列进行展示则进行计算
+		if (GetShowOfColumn(col)) {
+			if (col.weight) {
+				usedFlex += col.weight
+			} else if (col.width) {
+				usedWidth += col.width
+			} else {
+				usedFlex += 1
+			}
+		}
+	}
 
-    const avg = (tableWidth - usedWidth) / usedFlex;
+	const avg = (tableWidth - usedWidth) / usedFlex
 
-    return avg;
+	return avg
 }
-
 
 /**
  * 从上往下计算纵向合并的列
  * @param columns 最底层的列集合
  */
 export const setRowSpan = (rows: Column[][]) => {
-    for (const columns of rows) {
-        for (const col of columns) {
-            // 如果是是最后一级则填充剩余所有的纵向列
-            if (isNumber(col.level)) {
-
-                if (Array.isArray(col.children)) {
-                    if (col.children.length) {
-                        col.rowspan = 1;
-                    } else {
-                        col.rowspan = rows.length - col.level;
-                    }
-                } else {
-                    col.rowspan = rows.length - col.level;
-                }
-            }
-        }
-    }
+	for (const columns of rows) {
+		for (const col of columns) {
+			// 如果是是最后一级则填充剩余所有的纵向列
+			if (isNumber(col.level)) {
+				if (Array.isArray(col.children)) {
+					if (col.children.length) {
+						col.rowspan = 1
+					} else {
+						col.rowspan = rows.length - col.level
+					}
+				} else {
+					col.rowspan = rows.length - col.level
+				}
+			}
+		}
+	}
 }
 
 /**
@@ -450,20 +438,22 @@ export const setRowSpan = (rows: Column[][]) => {
  * @param columns 最底层的列集合
  */
 export const setColSpan = (cols: Column[][]) => {
-    for (const columns of [...cols].reverse()) {
-        for (const col of columns) {
-
-            if (Array.isArray(col.children)) {
-                if (col.children.length) {
-                    col.colspan = col.children.reduce((con, item) => con += GetShowOfColumn(item) ? (item.colspan || 0) : 0, 0);
-                } else {
-                    col.colspan = 1;
-                }
-            } else {
-                col.colspan = 1;
-            }
-        }
-    }
+	for (const columns of [...cols].reverse()) {
+		for (const col of columns) {
+			if (Array.isArray(col.children)) {
+				if (col.children.length) {
+					col.colspan = col.children.reduce(
+						(con, item) => (con += GetShowOfColumn(item) ? item.colspan || 0 : 0),
+						0
+					)
+				} else {
+					col.colspan = 1
+				}
+			} else {
+				col.colspan = 1
+			}
+		}
+	}
 }
 
 /**
@@ -471,14 +461,12 @@ export const setColSpan = (cols: Column[][]) => {
  * @param cols 表头集合
  */
 export const setChecked = (cols: Column[][]) => {
-    for (const columns of [...cols].reverse()) {
-        for (const col of columns) {
-            col.checked = getCheckStateFromChildren(col, CheckboxState.checked);
-        }
-    }
+	for (const columns of [...cols].reverse()) {
+		for (const col of columns) {
+			col.checked = getCheckStateFromChildren(col, CheckboxState.checked)
+		}
+	}
 }
-
-
 
 /**
  * 自动补齐单元格以及的宽度
@@ -486,32 +474,30 @@ export const setChecked = (cols: Column[][]) => {
  * @param avgWidth 平均默认的宽度
  */
 export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: number = 98) => {
-    // 计算所有列的宽度
-    for (const col of columns) {
-        if (GetShowOfColumn(col)) {
+	// 计算所有列的宽度
+	for (const col of columns) {
+		if (GetShowOfColumn(col)) {
+			const mWidth = col.minWidth || minWidth
 
-            const mWidth = col.minWidth || minWidth;
+			// 先计算自身的宽度
+			if (col.weight) {
+				// 给出默认的最小值
+				col.colWidth = Math.max(mWidth, col.weight * avgWidth)
+			} else if (col.width) {
+				col.colWidth = Math.max(mWidth, col.width)
+			} else {
+				col.colWidth = Math.max(mWidth, 1 * avgWidth)
+			}
+			// 对父级得宽度进行累加
+			DeepParent<Column>(col, (parent, item) => {
+				parent.colWidth = (parent.colWidth || 0) + item.colWidth!
+			})
+		} else {
+			col.colWidth = 0
+		}
+	}
 
-            // 先计算自身的宽度
-            if (col.weight) {
-                // 给出默认的最小值
-                col.colWidth = Math.max(mWidth, (col.weight) * avgWidth);
-            } else if (col.width) {
-                col.colWidth = Math.max(mWidth, col.width);
-            } else {
-                col.colWidth = Math.max(mWidth, 1 * avgWidth);
-            }
-            // 对父级得宽度进行累加
-            DeepParent<Column>(col, (parent, item) => {
-                parent.colWidth = (parent.colWidth || 0) + item.colWidth!
-            })
-        } else {
-            col.colWidth = 0;
-        }
-
-    }
-
-    return columns;
+	return columns
 }
 
 /**
@@ -520,75 +506,84 @@ export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: numb
  * @param left 左边的偏移量
  */
 export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
-    // 计算所有固定列的定位
-    for (const groupColumns of levelGroupColumns) {
+	// 计算所有固定列的定位
+	for (const groupColumns of levelGroupColumns) {
+		groupColumns
+			.filter(item => item.fixed === 'left' && GetShowOfColumn(item))
+			.forEach((item, index, content) => {
+				// 前端一个的定位
+				const before = content[index - 1]
+				if (before) {
+					item.left = before.left! + before.colWidth!
+				} else {
+					item.left = left
+				}
+			})
 
-        groupColumns.filter(item => item.fixed === "left" && GetShowOfColumn(item)).forEach((item, index, content) => {
-            // 前端一个的定位
-            const before = content[index - 1];
-            if (before) {
-                item.left = before.left! + before.colWidth!;
-            } else {
-                item.left = left;
-            }
-        })
-
-        groupColumns.filter(item => item.fixed === "right" && GetShowOfColumn(item)).reverse().forEach((item, index, content) => {
-            // 前端一个的定位
-            const before = content[index - 1];
-            if (before) {
-                item.right = before.right! + before.colWidth!;
-            } else {
-                item.right = 0;
-            }
-        })
-    }
+		groupColumns
+			.filter(item => item.fixed === 'right' && GetShowOfColumn(item))
+			.reverse()
+			.forEach((item, index, content) => {
+				// 前端一个的定位
+				const before = content[index - 1]
+				if (before) {
+					item.right = before.right! + before.colWidth!
+				} else {
+					item.right = 0
+				}
+			})
+	}
 }
 
 /**
  * 对表格的数据进行格式化(会修改原始数据)
  * @param rows 行集合
  */
-export const getGroupRows = (rows: Row[], dataSourceMap: Map<string, Row>, lienHeight: number, borderWidth = 1) => {
-    // 清空原有内容
-    dataSourceMap.clear();
+export const getGroupRows = (
+	rows: Row[],
+	dataSourceMap: Map<string, Row>,
+	lienHeight: number,
+	headerLineHeight: number,
+	borderWidth = 1
+) => {
+	// 清空原有内容
+	dataSourceMap.clear()
 
-    const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
+	const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
+		const total = []
 
-        const total = [];
+		for (const item of rows) {
+			const row = { ...item }
+			// 给当前行附加对应得行
+			row.level = level
+			// 给当前行附加对应得父级
+			row.parent = parent
+			// 给每行高以固定的值
+			row.height = row.height || lienHeight + borderWidth
+			// 给当前行添加高度
+			row.size = row.height
 
-        for (const item of rows) {
-            const row = { ...item };
-            // 给当前行附加对应得行
-            row.level = level;
-            // 给当前行附加对应得父级
-            row.parent = parent;
-            // 给每行高以固定的值
-            row.height = row.height || (lienHeight + borderWidth);
-            // 给当前行添加高度
-            row.size = row.height;
+			total.push(row)
+			// 保存每行的数据
+			dataSourceMap.set(row.id, row)
 
-            total.push(row);
-            // 保存每行的数据
-            dataSourceMap.set(row.id, row);
+			if (Array.isArray(row.children) && row.children.length) {
+				// 如果当前行存在子行继续进行递归
+				row.children = deep(row.children, {
+					level: level + 1,
+					parent: row
+				})
+			}
 
-            if (Array.isArray(row.children) && row.children.length) {
-                // 如果当前行存在子行继续进行递归
-                row.children = deep(row.children, {
-                    level: level + 1,
-                    parent: row,
-                })
-            }
+			// // 给父级添加高度
+			if (parent && parent.open && parent.size) {
+				parent.size += row.size
+			}
+		}
+		return total
+	}
 
-            // // 给父级添加高度
-            if (parent && parent.open && parent.size) {
-                parent.size += row.size;
-            }
-        }
-        return total;
-    }
-
-    return deep(rows, { level: 0 });
+	return deep(rows, { level: 0 })
 }
 
 /**

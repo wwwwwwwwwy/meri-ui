@@ -3,6 +3,9 @@ import { Flow } from '../../utils/types'
 import { Disabled, Item } from '../../utils/types'
 import type { ItemType } from './token'
 
+type DoneFn = (cancel?: boolean) => void
+export type BeforeClickItemFn = (el: ItemType, done: DoneFn) => void
+
 // 下拉框的属性
 export const selectProps = {
 	// 当前下拉框的值
@@ -142,6 +145,10 @@ export const selectProps = {
 	teleport: {
 		type: [String, Object] as PropType<string | Ref<HTMLElement>>,
 		default: 'body'
+	},
+	// 点击选项触发事件,可以拦截点击事件
+	beforeClickItem: {
+		type: Function as PropType<BeforeClickItemFn>
 	}
 } as const
 

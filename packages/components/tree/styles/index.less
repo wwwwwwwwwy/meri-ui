@@ -58,7 +58,7 @@
             }
             &.default-content{
                 .hover({
-                    background-color:var(--alpha-30);
+                    background-color:var(--alpha-30) !important;
                     cursor: pointer;
                 });
             }
@@ -157,6 +157,9 @@
                 color: var(--gray-500);
                 background-color: transparent;
                 cursor:pointer;
+                &:hover{
+                    background-color:var(--alpha-30)
+                }
             }
         }
 
@@ -167,6 +170,17 @@
             line-height: 20px;
             display: inline-block;
             white-space: nowrap;
+        }
+    }
+    // 只读状态下 去除选中样式
+    &_readonly{
+        .is-selected{
+            background-color: unset !important;
+            color: unset !important;
+            font-weight: unset !important;
+            .container{
+                background-color: unset !important;
+            }
         }
     }
 }

@@ -95,6 +95,7 @@ sidebarDepth: 2
 | popoverClass | string | -- | -- | 弹出框自定义class |
 | noborder | boolean | -- | false | 设定无边框模式 |
 | teleport | string/Ref | -- | body | 将下拉菜单渲染到指定元素, 传值同teleport元素的to属性 |
+| beforeClickItem | (Item,done)=>void | -- | undefined | 选项点击的前置事件,可以阻拦点击事件 |
 
 ### Events
 

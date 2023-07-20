@@ -1,13 +1,18 @@
 {
   "name": "meri-plus",
-  "version": "0.1.124",
+  "version": "0.1.126",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
   "main": "dist/meri.umd.js",
   "module": "dist/meri.es.js",
   "types": "dist/index.d.ts",
-  "sideEffects": false,
+  "sideEffects": [
+    "dist/*",
+    "theme/**/*.css",
+    "styles/**/*.css"
+  ],
+  "style": "theme/index.css",
   "files": [
     "dist",
     "styles",
