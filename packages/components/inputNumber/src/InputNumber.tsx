@@ -361,6 +361,7 @@ const InputNumber = defineComponent({
 					<div class={classVars.value as any} style={styleVars.value as any}>
 						<div class={rightButtonClass.value as any}>
 							<input
+								title={attrs.title as any}
 								ref={inputRef}
 								type="number"
 								min={props.min}
@@ -404,6 +405,7 @@ const InputNumber = defineComponent({
 						{prefix}
 						<div class={iconBoxClass.value as any}>
 							<input
+
 								ref={inputRef}
 								type="number"
 								min={props.min}
@@ -412,6 +414,7 @@ const InputNumber = defineComponent({
 								autofocus={props.autofocus}
 								readonly={props.disabled}
 								placeholder={props.placeholder}
+								title={attrs.title as any}
 								onFocusin={onFocuChange}
 								onFocusout={onFocuChange}
 								onBlur={onBlur}
