@@ -737,7 +737,15 @@ const Table = defineComponent({
 						{/* 暂无数据的显示 */}
 						{tableDataSource.value.length === 0 ? (
 							<div class="meri-table-body-nodata">
-								{slots.nodata ? slots.nodata() : <span>暂无数据</span>}
+								{slots.nodata ? (
+									slots.nodata()
+								) : (
+									<m-illustration
+										title="暂无数据"
+										class="meri-table-nodata-icon"
+										type="noContent"
+									></m-illustration>
+								)}
 							</div>
 						) : null}
 					</Scrollbar>
