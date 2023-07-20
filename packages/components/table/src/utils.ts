@@ -221,7 +221,7 @@ export const GetStyleVarsBySize = ({
 	const vars = {}
 
 	if (columnLine) {
-		vars['--border-x'] = '.5px'
+		vars['--border-x'] = '1px'
 	}
 
 	return vars
