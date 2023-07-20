@@ -11,6 +11,10 @@
 					placeholder="输入数字"
 					controls="rightButton"
 					:step="6"
+					:min="0.1"
+					:max="9999.9"
+					:precision="1"
+					title=""
 				>
 					<template #suffix> 元 </template>
 				</m-input-number>
