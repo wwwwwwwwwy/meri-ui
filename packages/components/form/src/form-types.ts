@@ -25,7 +25,11 @@ export const formProps = {
 		default: 'left'
 	},
 	inline: Boolean,
-	errorUsePopover: Boolean
+	errorUsePopover: Boolean,
+	novalidate: {
+		type: Boolean,
+		default: true
+	}
 } as const
 // Partial => 全部属性选填
 export type FormPropsTypes = Partial<ExtractPropTypes<typeof formProps>>

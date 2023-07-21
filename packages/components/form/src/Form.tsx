@@ -127,7 +127,7 @@ export default defineComponent({
 		provide(FormContextKey, context)
 		expose({ validate, clearValidate, validateField })
 		return () => (
-			<form class={formClass.value} action="javascript:">
+			<form class={formClass.value} action="javascript:" novalidate={props.novalidate}>
 				{slots.default?.()}
 			</form>
 		)
