@@ -6,7 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true">
+		<m-table :columns="list" :dataSource="data" :columnLine="true" :setting="true">
 			<template #tooltip="{ checkeds }">
 				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
 				<m-button>下载</m-button>
