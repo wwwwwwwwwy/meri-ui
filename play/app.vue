@@ -88,5 +88,6 @@ export default defineComponent({
 .container {
 	width: 100%;
 	height: 450px;
+	padding-top: 300px;
 }
 </style>
