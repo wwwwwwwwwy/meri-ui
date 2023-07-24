@@ -121,15 +121,15 @@ const InputNumber = defineComponent({
 		const onFocuChange = () => {
 			actived.value = !actived.value
 		}
-		function handelPrecision() {
-			if (props.precision || props.precision === 0) {
-				if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
-					currentValue.value = currentValue.value
-				} else {
-					currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
-				}
-			}
-		}
+		// function handelPrecision() {
+		// 	if (props.precision || props.precision === 0) {
+		// 		if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
+		// 			currentValue.value = currentValue.value
+		// 		} else {
+		// 			currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
+		// 		}
+		// 	}
+		// }
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
 			let value: string | number = ''
@@ -252,7 +252,10 @@ const InputNumber = defineComponent({
 			currentValue.value > props.max ? (currentValue.value = props.max) : null
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
-				value = Number(currentValue.value).toFixed(props.precision)
+				console.log('value1',currentValue.value,props.precision)
+				// value = Number(currentValue.value).toFixed(props.precision)
+				value = fomatFloat(Number(currentValue.value),props.precision||0)
+				console.log('value2',value)
 			} else {
 				value = Number(currentValue.value)
 			}

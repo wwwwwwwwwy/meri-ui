@@ -1,5 +1,5 @@
 <template>
-  <m-input-number v-model="dataVal" placeholder="输入数字" :precision="3"></m-input-number>
+  <m-input-number v-model="dataVal" placeholder="输入数字" :precision="1"></m-input-number>
 </template>
 <script>
 export default {
@@ -10,7 +10,7 @@ export default {
   },
   methods:{
     blur(){
-      console.log('211')
+      console.log('blur')
     }
   },
   watch:{
