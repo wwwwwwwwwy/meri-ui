@@ -58,10 +58,6 @@ export const selectCreateProps = {
 		type: Object as PropType<any>,
 		default: () => ({})
 	},
-	maxHeight: {
-		type: String as PropType<string>,
-		default: 280
-	},
 	popoverAttrs: {
 		type: Object as PropType<PopoverProps>,
 		default: () => ({})
