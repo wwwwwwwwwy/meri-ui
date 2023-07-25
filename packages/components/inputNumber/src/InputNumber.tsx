@@ -46,10 +46,10 @@ const InputNumber = defineComponent({
 			currentValue.value = props.defaultValue + ''
 		}
 		watch(
-			() => [props.modelValue, props.defaultValue],
+			() => [props.modelValue, props.defaultValue,props.precision],
 			() => {
 				if (!modelIsNull.value(props.modelValue)) {
-					currentValue.value = props.modelValue + ''
+					currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
 				} else if (!modelIsNull.value(props.defaultValue)) {
 					currentValue.value = props.defaultValue + ''
 				} else {

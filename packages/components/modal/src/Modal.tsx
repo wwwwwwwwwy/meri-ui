@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-07-05 10:37:08
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-07-24 16:53:59
  * @Description: 横幅组件
  */
 import {
@@ -315,9 +315,9 @@ const Modal = defineComponent({
 			return (
 				<div class="m-modal">
 					<Teleport to="body">
-						<Transition name="m-model-bg-show">
+						{/* <Transition name="m-model-bg-show"> */}
 							{visible.value ? bg(() => create_modal()) : null}
-						</Transition>
+						{/* </Transition> */}
 					</Teleport>
 				</div>
 			)
