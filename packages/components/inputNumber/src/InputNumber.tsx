@@ -41,17 +41,19 @@ const InputNumber = defineComponent({
 		const currentValue: any = ref(props.modelValue || props.defaultValue)
 		const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
 		if (!modelIsNull.value(props.modelValue)) {
-			currentValue.value = props.modelValue + ''
+			// currentValue.value = props.modelValue + ''
+			currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
 		} else if (!modelIsNull.value(props.defaultValue)) {
-			currentValue.value = props.defaultValue + ''
+			// currentValue.value = props.defaultValue + ''
+			currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
 		}
 		watch(
 			() => [props.modelValue, props.defaultValue,props.precision],
 			() => {
 				if (!modelIsNull.value(props.modelValue)) {
-					currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
+					currentValue.value = props.modelValue + ''
 				} else if (!modelIsNull.value(props.defaultValue)) {
-					currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
+					currentValue.value = props.defaultValue + ''
 				} else {
 					currentValue.value = ''
 				}
