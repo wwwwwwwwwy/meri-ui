@@ -313,7 +313,7 @@ const SelectHeader = defineComponent({
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
 					) : null}
 					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
-					{props.searchable ? (
+					{props.searchable && !props.disabled ? (
 						<input
 							ref="input"
 							v-show={!isShowValue.value || props.multiple}
@@ -322,6 +322,7 @@ const SelectHeader = defineComponent({
 							active={isActive.value}
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
+							disabled={props.disabled}
 							oninput={onSearchChange}
 						/>
 					) : (

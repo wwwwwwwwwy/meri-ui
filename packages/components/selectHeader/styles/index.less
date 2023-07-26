@@ -23,6 +23,12 @@
 	position: relative;
 	font-weight: 400;
 	height: 32px;
+	&[disabled='true'] {
+		cursor: not-allowed;
+	}
+	&[disabled='true'] span {
+		color: var(--gray-400) !important;
+	}
 	&[mode='tags'] {
 		height: auto;
 		min-height: 32px;
@@ -151,17 +157,18 @@
 		}
 		&[disabled='true'] {
 			background-color: var(--gray-200);
+			color: var(--gray-400);
 		}
-		&[disabled='true']::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			cursor: not-allowed;
-			z-index: 1;
-		}
+		// &[disabled='true']::before {
+		// 	content: '';
+		// 	position: absolute;
+		// 	top: 0;
+		// 	left: 0;
+		// 	right: 0;
+		// 	bottom: 0;
+		// 	cursor: not-allowed;
+		// 	z-index: 1;
+		// }
 		&[disabled='true']:hover {
 			border: 1px solid var(--gray-400);
 		}
