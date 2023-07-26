@@ -130,7 +130,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
     position: relative;
     display: inline-block;
     font-size:12px;
-
+    width: 100%;
     textarea {
         border-radius: 4px;
         position: relative;
@@ -196,6 +196,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
 }
 
 .m-input,.m-input-textarea {
+    width: 100%;
     .g-disabled-bg();
     .g-disabled-border();
 
@@ -231,6 +232,9 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
             }
 
             .g-disabled-text();
+        }
+        textarea{
+            width: 100%;
         }
         &.error {
             position: relative;
