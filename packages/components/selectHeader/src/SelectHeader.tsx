@@ -187,6 +187,7 @@ const SelectHeader = defineComponent({
 			// 当前显示选中的内容
 			const valueRender = (mode: 'multiple' | 'tags' | 'default') => {
 				switch (mode) {
+					// tag形式展示多选值
 					case 'tags': {
 						const tags = (getSelectNames.value as unknown as string[])
 							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
@@ -195,6 +196,7 @@ const SelectHeader = defineComponent({
 									<Tag
 										maxTagWidth={props.maxTagWidth}
 										maxTagTextLength={props.maxTagTextLength}
+										disabled={props.disabled}
 										content={name}
 										onClose={e => {
 											handleTagClose(e, index)
@@ -227,6 +229,7 @@ const SelectHeader = defineComponent({
 										<Tag
 											closable={false}
 											isShowTip={false}
+											disabled={props.disabled}
 											onClick={e => {
 												handleClickTrigger(e)
 											}}
@@ -248,6 +251,7 @@ const SelectHeader = defineComponent({
 							</span>
 						)
 					}
+					// 多选状态显示,有数字的形式
 					case 'multiple': {
 						const tipsSlots = {
 							content: () => {
@@ -275,6 +279,7 @@ const SelectHeader = defineComponent({
 
 						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 					}
+					// 单选状态值显示/默认显示
 					default:
 						return (
 							<Tips
@@ -313,7 +318,7 @@ const SelectHeader = defineComponent({
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
 					) : null}
 					{isShowValue.value ? valueRender(props.multiple ? props.mode : 'default') : null}
-					{props.searchable ? (
+					{props.searchable && !props.disabled ? (
 						<input
 							ref="input"
 							v-show={!isShowValue.value || props.multiple}
@@ -322,6 +327,7 @@ const SelectHeader = defineComponent({
 							active={isActive.value}
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
+							disabled={props.disabled}
 							oninput={onSearchChange}
 						/>
 					) : (
