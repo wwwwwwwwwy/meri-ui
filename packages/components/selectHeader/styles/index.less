@@ -158,19 +158,10 @@
 			border: 1px solid var(--blue-400);
 		}
 		&[disabled='true'] {
-			background-color: var(--gray-200) !important;
+			background-color: var(--gray-200);
 			color: var(--gray-400);
 		}
-		// &[disabled='true']::before {
-		// 	content: '';
-		// 	position: absolute;
-		// 	top: 0;
-		// 	left: 0;
-		// 	right: 0;
-		// 	bottom: 0;
-		// 	cursor: not-allowed;
-		// 	z-index: 1;
-		// }
+
 		&[disabled='true']:hover {
 			border: 1px solid var(--gray-400);
 		}
@@ -184,6 +175,10 @@
 			background: transparent;
 		}
 		&[noborder='true']:hover {
+			background: transparent;
+			border-color: transparent !important;
+		}
+		&[noborderHover='true']:hover {
 			background: var(--alpha-30);
 			border-color: transparent !important;
 		}
