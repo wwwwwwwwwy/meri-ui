@@ -81,13 +81,20 @@ const Table = defineComponent({
 		const cssVars = GetStyleVarsBySize(props)
 		// 表格的样式类
 		const tableClassList = ['meri-table']
+
+		tableClassList.push(`meri-table-${props.size}`)
 		//
 		const refScrollbar = ref<ScrollbarInstance>()
+		// 增加横线分割线
 		if (props.columnLine) {
 			tableClassList.push('x-line')
 		}
 
-		const lienHeight = computed(() => {
+		const lineHeight = computed(() => {
+			return props.size === 'small' ? 36 : 48
+		})
+
+		const headerLineHeight = computed(() => {
 			return props.size === 'small' ? 28 : 38
 		})
 
@@ -159,9 +166,11 @@ const Table = defineComponent({
 
 		// 监听外部传入的表格数据对数据类型进行处理
 		watch(
-			[dataSource, lienHeight],
-			([dataSource, lienHeight]) => {
-				tableDataSource.value = Array.from(getGroupRows(dataSource, dataSourceMap.value, lienHeight))
+			[dataSource, lineHeight, headerLineHeight],
+			([dataSource, lineHeight, headerLineHeight]) => {
+				tableDataSource.value = Array.from(
+					getGroupRows(dataSource, dataSourceMap.value, lineHeight, headerLineHeight)
+				)
 				// 对计算完后的数据进行备份（用于还原默认排序）
 				tableDataSourceBak.value = [...tableDataSource.value]
 			},
@@ -188,8 +197,6 @@ const Table = defineComponent({
 
 		// 重新计算表头
 		const reInitTableHeaderColumns = () => {
-			console.log('watch2')
-
 			// 单行表格改变表头列排序的时候需要统一
 			if (levelGroupColumns.value.length === 1) {
 				lastLevelColumns.value = groupColumns.value
@@ -230,9 +237,9 @@ const Table = defineComponent({
 
 		// 恢复滚动条的位置
 		const resetScrollbar = () => {
-			scroll({ scrollLeft: 0 });
-			refScrollbar?.value?.setScrollTop(0);
-			refScrollbar?.value?.setScrollLeft(0);
+			scroll({ scrollLeft: 0 })
+			refScrollbar?.value?.setScrollTop(0)
+			refScrollbar?.value?.setScrollLeft(0)
 		}
 
 		// 表头复选框改变
@@ -733,7 +740,11 @@ const Table = defineComponent({
 								{slots.nodata ? (
 									slots.nodata()
 								) : (
-									<m-illustration title="暂无数据" type="noContent"></m-illustration>
+									<m-illustration
+										title="暂无数据"
+										class="meri-table-nodata-icon"
+										type="noContent"
+									></m-illustration>
 								)}
 							</div>
 						) : null}

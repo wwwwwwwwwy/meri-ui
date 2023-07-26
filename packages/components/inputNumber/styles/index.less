@@ -352,6 +352,7 @@
 		cursor: var(--cursor);
 		background-color: var(--gray-200);
 		border-color: var(--gray-400);
+		color: var(--gray-400);
 	}
 
 	&:hover {
@@ -361,9 +362,11 @@
 	&.actived {
 		border-color: var(--blue-500);
 	}
+	&.disabled,&.actived {
+		border-color: var(--gray-400);
+	}
 	&.error {
 		border-color: var(--red-500);
-
 		.m-input-tips {
 			max-width: 100%;
 			font-size: 12px;

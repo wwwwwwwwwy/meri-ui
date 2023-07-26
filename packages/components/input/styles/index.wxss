@@ -140,6 +140,7 @@ textarea::-ms-input-placeholder {
   position: relative;
   display: inline-block;
   font-size: 12px;
+  width: 100%;
 }
 .m-input-textarea textarea {
   border-radius: 4px;
@@ -304,6 +305,10 @@ textarea::-ms-input-placeholder {
 [class^=m-][disabled]:not([disabled=false]).error-total.over-color * {
   pointer-events: none;
 }
+.m-input,
+.m-input-textarea {
+  width: 100%;
+}
 [class^=m-].disabled.m-input,
 [class^=m-].disabled.m-input-textarea {
   background: var(--gray-200);
@@ -430,6 +435,10 @@ textarea::-ms-input-placeholder {
 [class^=m-][disabled]:not([disabled=false]).m-input .inner-input textarea *,
 [class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input textarea * {
   pointer-events: none;
+}
+.m-input .inner-input textarea,
+.m-input-textarea .inner-input textarea {
+  width: 100%;
 }
 .m-input .inner-input.error,
 .m-input-textarea .inner-input.error {

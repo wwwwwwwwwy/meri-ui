@@ -445,13 +445,6 @@ export default defineComponent({
 				)
 			)
 		}
-		const maxHeight = props.panelHeader
-			? props.optionTypeTab
-				? props.maxHeight + 48 + 46
-				: props.maxHeight + 48
-			: props.optionTypeTab
-			? props.maxHeight + 16 + 46
-			: props.maxHeight + 16
 		return () => (
 			<Popover
 				placement='bottom'
@@ -463,7 +456,6 @@ export default defineComponent({
 				class={{ 'select-create-popover': true, 'panel-header': props.panelHeader }}
 				onShow={openPopoverFun}
 				onHide={hidePopoverFun}
-				style={{ '--select-create-popover-max-height': maxHeight + 'px' }}
 			>
 				{{
 					default: () => draggable(),

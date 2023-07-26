@@ -46,12 +46,12 @@ const InputNumber = defineComponent({
 			currentValue.value = props.defaultValue + ''
 		}
 		watch(
-			() => [props.modelValue, props.defaultValue],
+			() => [props.modelValue, props.defaultValue,props.precision],
 			() => {
 				if (!modelIsNull.value(props.modelValue)) {
-					currentValue.value = props.modelValue + ''
+					currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
 				} else if (!modelIsNull.value(props.defaultValue)) {
-					currentValue.value = props.defaultValue + ''
+					currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
 				} else {
 					currentValue.value = ''
 				}
@@ -121,15 +121,15 @@ const InputNumber = defineComponent({
 		const onFocuChange = () => {
 			actived.value = !actived.value
 		}
-		function handelPrecision() {
-			if (props.precision || props.precision === 0) {
-				if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
-					currentValue.value = currentValue.value
-				} else {
-					currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
-				}
-			}
-		}
+		// function handelPrecision() {
+		// 	if (props.precision || props.precision === 0) {
+		// 		if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
+		// 			currentValue.value = currentValue.value
+		// 		} else {
+		// 			currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
+		// 		}
+		// 	}
+		// }
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
 			let value: string | number = ''
@@ -252,7 +252,10 @@ const InputNumber = defineComponent({
 			currentValue.value > props.max ? (currentValue.value = props.max) : null
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
-				value = Number(currentValue.value).toFixed(props.precision)
+				console.log('value1',currentValue.value,props.precision)
+				// value = Number(currentValue.value).toFixed(props.precision)
+				value = fomatFloat(Number(currentValue.value),props.precision||0)
+				console.log('value2',value)
 			} else {
 				value = Number(currentValue.value)
 			}
@@ -361,6 +364,7 @@ const InputNumber = defineComponent({
 					<div class={classVars.value as any} style={styleVars.value as any}>
 						<div class={rightButtonClass.value as any}>
 							<input
+								title={attrs.title as any}
 								ref={inputRef}
 								type="number"
 								min={props.min}
@@ -404,6 +408,7 @@ const InputNumber = defineComponent({
 						{prefix}
 						<div class={iconBoxClass.value as any}>
 							<input
+
 								ref={inputRef}
 								type="number"
 								min={props.min}
@@ -412,6 +417,7 @@ const InputNumber = defineComponent({
 								autofocus={props.autofocus}
 								readonly={props.disabled}
 								placeholder={props.placeholder}
+								title={attrs.title as any}
 								onFocusin={onFocuChange}
 								onFocusout={onFocuChange}
 								onBlur={onBlur}

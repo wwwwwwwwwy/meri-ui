@@ -87,7 +87,7 @@
 		}
 
 		&:hover {
-			background: var(--gray-200);
+			background: rgb(236,239,240);
 
 			.column-item-img {
 				display: block;
@@ -117,12 +117,24 @@
 	// height: 100%;
 	display: flex;
 	flex-flow: column nowrap;
-	// 当前的行高
-	--line-height: 38px;
 	// 滚动条宽度
 	--scroll-width: @scroll-width;
 
-	border-bottom: 1px solid var(--gray-300);
+	&-medium{
+		--header-line-height: 38px;
+		--line-height: 48px;
+	}
+
+	&-small{
+		--header-line-height: 28px;
+		--line-height: 36px;
+	}
+
+	border-radius: calc(4 * var(--border-x));
+	border: solid var(--border-x) var(--gray-300);
+	// overflow: hidden;
+
+	// border-bottom: 1px solid var(--gray-300);
 
 	&.x-line {
 		--border-x: 1px;
@@ -130,6 +142,12 @@
 		.@{meri-table-header}-drag {
 			border: none !important;
 		}
+	}
+
+	&-nodata-icon{
+		position: absolute;
+		top: 45%;
+		transform: translateY(-50%);
 	}
 }
 
@@ -142,8 +160,14 @@
 	font-size: 12px;
 	// 为了给设置按钮做定位
 	display: flex;
-	// overflow: hidden;
+	overflow: hidden;
 	color: var(--gray-600);
+
+	border-radius: calc(4 * var(--border-x));
+
+	.@{meri-element}{
+		border-bottom: 1px solid var(--gray-300);
+	}
 
 	&-scroll {
 		position: relative;
@@ -157,6 +181,8 @@
 	}
 
 	&-tr {
+		height: var(--header-line-height);
+		max-height: var(--header-line-height);
 		background: var(--gray-100);
 	}
 
@@ -212,7 +238,7 @@
 		position: absolute;
 		display: flex;
 		top: 0;
-		bottom: calc(@scroll-width - 2px);
+		bottom: calc(@scroll-width + 1px);
 		right: 0;
 		justify-content: center;
 		align-items: center;
@@ -221,8 +247,7 @@
 		min-width: 48px;
 		z-index: 1;
 		background: var(--gray-100);
-		border: 1px solid var(--gray-300);
-		border-left: none;
+		border: none;
 		cursor: pointer;
 		// box-shadow: 0px -2px 8px rgba(31, 36, 41, 0.2);
 
@@ -240,7 +265,7 @@
 		}
 
 		&:hover {
-			background: var(--gray-200);
+			background: rgb(236,239,240);
 
 			* {
 				fill: var(--blue-500);
@@ -316,12 +341,16 @@
 	}
 
 	&-nodata {
+		position: absolute;
 		height: 100%;
 		width: 100%;
 		display: flex;
 		flex-flow: row nowarp;
 		justify-content: center;
 		align-items: center;
+		font-size: 14px;
+		line-height: 22px;
+		color: var(--notes-color);
 	}
 
 	&-arrow {
@@ -369,8 +398,8 @@
 	// 表格行hover Active 显示高亮
 	&-tr:hover {
 		.@{meri-element}-td {
-			background: var(--gray-200);
-			border-top-color: transparent;
+			background: rgb(236,239,240);
+			// border-top-color: transparent;
 
 			&:first-child {
 				border-top-left-radius: 4px;
@@ -385,12 +414,14 @@
 
 		& + tr {
 			.@{meri-element}-td {
-				border-top-color: transparent;
+				// border-top-color: transparent;
 			}
 		}
 	}
 
 	&-tr {
+		height: var(--line-height);
+		max-height: var(--line-height);
 		&&-active {
 			.@{meri-element}-td {
 				background: var(--blue-100);
@@ -430,11 +461,25 @@
 		border: none;
 	}
 
+	&-tr:nth-child(1){
+		.@{meri-element}-td,
+		.@{meri-element}-th{
+			border-top: none;
+		}
+	}
+
 	// 表格行
 	&-tr {
 		position: relative;
-		height: var(--line-height);
-		max-height: var(--line-height);
+		// height: var(--header-line-height);
+		// max-height: var(--header-line-height);
+
+		.@{meri-element}-td{
+			&:last-child {
+				border-right: none;
+				// border-right: var(--border-x) solid var(--gray-300);
+			}
+		}
 
 		.@{meri-element}-td,
 		.@{meri-element}-th {
@@ -443,6 +488,11 @@
 			padding: 0 16px;
 			border-top: 1px solid var(--gray-300);
 			border-right: var(--border-x) solid var(--gray-300);
+
+			// &:last-child {
+			// 	border-right: none;
+			// 	// border-right: var(--border-x) solid var(--gray-300);
+			// }
 
 			// border: .5px solid lightblue;
 
@@ -499,7 +549,7 @@
 				cursor: pointer;
 
 				&:hover {
-					background: var(--gray-200);
+					background: rgb(236,239,240);
 				}
 			}
 		}
@@ -521,7 +571,7 @@
 	}
 
 	&:hover {
-		background: var(--gray-200);
+		background: rgb(236,239,240);
 	}
 
 	& > * {
