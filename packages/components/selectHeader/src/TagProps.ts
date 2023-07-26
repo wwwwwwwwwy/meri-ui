@@ -11,6 +11,10 @@ export const tagProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
+	disabled: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 	isShowTip: {
 		type: Boolean as PropType<boolean>,
 		default: true
