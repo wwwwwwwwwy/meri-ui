@@ -307,6 +307,7 @@
   cursor: var(--cursor);
   background-color: var(--gray-200);
   border-color: var(--gray-400);
+  color: var(--gray-400);
 }
 .m-input-number-i:hover {
   border-color: var(--blue-500);
