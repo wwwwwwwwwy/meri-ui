@@ -1,448 +1,452 @@
 .m-input-number {
-	--text-align: left;
-	--cursor: inherit;
-	--width: 180px;
-	height: 32px;
-	width: var(--width);
-	color: var(--color);
-	font-size: 14px;
-	display: inline-flex;
-	align-items: center;
-	background-color: var(--gray-0);
-	box-sizing: border-box;
-	border-radius: 4px;
-	position: relative;
-	-webkit-appearance: none;
-	user-select: none;
+  --text-align: left;
+  --cursor: inherit;
+  --width: 180px;
+  height: 32px;
+  width: var(--width);
+  color: var(--color);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--gray-0);
+  box-sizing: border-box;
+  border-radius: 4px;
+  position: relative;
+  -webkit-appearance: none;
+  user-select: none;
 }
 .m-input-number.disabled {
-	--cursor: not-allowed;
-	cursor: var(--cursor);
-	background-color: var(--gray-200);
-	border-color: var(--gray-400);
-	color: var(--gray-400);
+  --cursor: not-allowed;
+  cursor: var(--cursor);
+  background-color: var(--gray-200);
+  border-color: var(--gray-400);
+  color: var(--gray-400);
 }
 .m-input-number.disabled .m-input-number-box {
-	border-color: var(--gray-400);
+  border-color: var(--gray-400);
 }
 .m-input-number.error {
-	border-color: var(--red-500);
+  border-color: var(--red-500);
 }
 .m-input-number.error .m-input-tips {
-	max-width: 100%;
-	font-size: 12px;
-	position: absolute;
-	left: 0;
-	bottom: -20px;
-	color: var(--red-500);
-	word-break: keep-all;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	margin-top: 4px;
+  max-width: 100%;
+  font-size: 12px;
+  position: absolute;
+  left: 0;
+  bottom: -20px;
+  color: var(--red-500);
+  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
 }
 .m-input-number-icon {
-	display: flex;
-	align-items: center;
-	height: 100%;
-	color: var(--info-color);
-	padding: 0 4px;
-	overflow: hidden;
-	--icon-cursor: pointer;
-	--icon-color: var(--blue-500);
-	--icon-hover-color: var(--blue-500);
-	--icon-border-color: var(--border-color);
-	--icon-active-color: #e0f2ff;
-	cursor: var(--icon-cursor);
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--info-color);
+  padding: 0 4px;
+  overflow: hidden;
+  --icon-cursor: pointer;
+  --icon-color: var(--blue-500);
+  --icon-hover-color: var(--blue-500);
+  --icon-border-color: var(--border-color);
+  --icon-active-color: #e0f2ff;
+  cursor: var(--icon-cursor);
 }
 .m-input-number-icon .m-icon {
-	font-size: 12px;
-	height: 100%;
+  font-size: 12px;
+  height: 100%;
 }
 .m-input-number-icon:hover {
-	--border-color: var(--icon-hover-color);
-	border-color: var(--icon-border-color);
-	color: var(--icon-color);
-	z-index: 6;
+  --border-color: var(--icon-hover-color);
+  border-color: var(--icon-border-color);
+  color: var(--icon-color);
+  z-index: 6;
 }
 .m-input-number-icon:active {
-	background-color: var(--icon-active-color);
+  background-color: var(--icon-active-color);
 }
 .m-input-number-icon.disabled {
-	--icon-cursor: not-allowed;
-	--icon-color: var(--info-color);
-	--icon-hover-color: var(--gray-200);
-	--icon-border-color: var(--gray-400);
-	--icon-active-color: var(--gray-200);
-	background-color: var(--gray-200);
-	border-color: var(--gray-400);
+  --icon-cursor: not-allowed;
+  --icon-color: var(--info-color);
+  --icon-hover-color: var(--gray-200);
+  --icon-border-color: var(--gray-400);
+  --icon-active-color: var(--gray-200);
+  background-color: var(--gray-200);
+  border-color: var(--gray-400);
 }
 .m-input-number-icon-left {
-	border: 1px solid var(--icon-border-color);
-	border-top-left-radius: 4px;
-	border-bottom-left-radius: 4px;
-	margin-right: -1px;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	width: 41px;
-	justify-content: center;
+  border: 1px solid var(--icon-border-color);
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  margin-right: -1px;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  width: 41px;
+  justify-content: center;
 }
 .arrow .m-input-number-icon-left {
-	position: absolute;
-	right: 0;
-	height: calc(51%);
-	bottom: 0;
-	border: 1px solid var(--icon-border-color);
-	border-right: none;
-	border-bottom: none;
-	border-radius: 0;
-	border-bottom-right-radius: 4px;
+  position: absolute;
+  right: 0;
+  height: calc(51%);
+  bottom: 0;
+  border: 1px solid var(--icon-border-color);
+  border-right: none;
+  border-bottom: none;
+  border-radius: 0;
+  border-bottom-right-radius: 4px;
 }
 .arrow .m-input-number-icon-left:hover {
-	z-index: 1;
+  z-index: 1;
 }
 .m-input-number-icon-right {
-	border: 1px solid var(--icon-border-color);
-	border-top-right-radius: 4px;
-	border-bottom-right-radius: 4px;
-	margin-left: -1px;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	width: 41px;
-	justify-content: center;
+  border: 1px solid var(--icon-border-color);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  margin-left: -1px;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  width: 41px;
+  justify-content: center;
 }
 .arrow .m-input-number-icon-right {
-	position: relative;
-	right: 0;
-	height: 50%;
-	top: -7px;
-	border: 1px solid var(--icon-border-color);
-	border-right: none;
-	border-top: none;
-	border-radius: 0;
-	border-top-right-radius: 4px;
+  position: relative;
+  right: 0;
+  height: 50%;
+  top: -7px;
+  border: 1px solid var(--icon-border-color);
+  border-right: none;
+  border-top: none;
+  border-radius: 0;
+  border-top-right-radius: 4px;
 }
 .arrow .m-input-number-icon-right:hover {
-	z-index: 1;
+  z-index: 1;
 }
 .m-input-number-icon svg {
-	cursor: var(--icon-cursor);
+  cursor: var(--icon-cursor);
 }
 .m-input-number-icon svg path {
-	fill: currentColor;
+  fill: currentColor;
 }
 .m-input-number-prefix {
-	margin: 0 0 0 12px;
+  margin: 0 0 0 12px;
 }
 .m-input-number-suffix {
-	margin: 0 12px 0 0;
+  margin: 0 12px 0 0;
 }
 .m-input-number-box {
-	flex: 1;
-	overflow: hidden;
-	padding: 0 12px;
-	height: 100%;
-	background-color: inherit;
-	text-align: var(--text-align);
-	font-size: 14px;
-	color: inherit;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	border: 1px solid var(--border-color);
-	cursor: var(--cursor);
+  flex: 1;
+  overflow: hidden;
+  padding: 0 12px;
+  height: 100%;
+  background-color: inherit;
+  text-align: var(--text-align);
+  font-size: 14px;
+  color: inherit;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  cursor: var(--cursor);
 }
 .m-input-number-box:hover {
-	border-color: var(--blue-500);
-	z-index: 6;
+  border-color: var(--blue-500);
+  z-index: 6;
 }
 .m-input-number-box.actived {
-	border-color: var(--blue-500);
+  border-color: var(--blue-500);
 }
 .m-input-number-box.error {
-	border-color: var(--red-500);
-	z-index: 9;
+  border-color: var(--red-500);
+  z-index: 9;
 }
 .m-input-number-box.error .m-input-tips {
-	max-width: 100%;
-	font-size: 12px;
-	position: absolute;
-	left: 0;
-	bottom: -20px;
-	color: var(--red-500);
-	word-break: keep-all;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	margin-top: 4px;
+  max-width: 100%;
+  font-size: 12px;
+  position: absolute;
+  left: 0;
+  bottom: -20px;
+  color: var(--red-500);
+  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
 }
 .m-input-number-box > input {
-	padding: 0;
-	height: 100%;
-	text-align: var(--text-align);
-	font-size: 14px;
-	color: inherit;
-	background: none;
-	border: 0;
-	margin: 0;
-	outline: none;
-	position: relative;
-	z-index: 2;
-	width: 100%;
-	caret-color: var(--blue-500);
-	cursor: var(--cursor);
+  padding: 0;
+  height: 100%;
+  text-align: var(--text-align);
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  outline: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  caret-color: var(--blue-500);
+  cursor: var(--cursor);
 }
 .m-input-number-box > input::-webkit-input-placeholder {
-	color: #c3c6cb;
+  color: #c3c6cb;
 }
 .m-input-number-box > input::-webkit-outer-spin-button,
 .m-input-number-box > input::-webkit-inner-spin-button {
-	-webkit-appearance: none;
+  -webkit-appearance: none;
 }
 .m-input-number-rightButton {
-	flex: 1;
-	overflow: hidden;
-	padding: 0 12px;
-	height: 100%;
-	background-color: inherit;
-	text-align: var(--text-align);
-	font-size: 14px;
-	color: inherit;
-	border: 1px solid var(--border-color);
-	transition: all 0.3s;
-	box-sizing: border-box;
-	cursor: var(--cursor);
-	border-radius: 4px 0 0 4px;
+  flex: 1;
+  overflow: hidden;
+  padding: 0 12px;
+  height: 100%;
+  background-color: inherit;
+  text-align: var(--text-align);
+  font-size: 14px;
+  color: inherit;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s;
+  box-sizing: border-box;
+  cursor: var(--cursor);
+  border-radius: 4px 0 0 4px;
 }
 .m-input-number-rightButton:hover {
-	border-color: var(--blue-500);
-	z-index: 6;
+  border-color: var(--blue-500);
+  z-index: 6;
 }
 .m-input-number-rightButton.actived {
-	border-color: var(--blue-500);
+  border-color: var(--blue-500);
 }
 .m-input-number-rightButton.error {
-	border-color: var(--red-500);
-	z-index: 6;
+  border-color: var(--red-500);
+  z-index: 6;
 }
 .m-input-number-rightButton.error .m-input-tips {
-	max-width: 100%;
-	font-size: 12px;
-	position: absolute;
-	left: 0;
-	bottom: -20px;
-	color: var(--red-500);
-	word-break: keep-all;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	margin-top: 4px;
+  max-width: 100%;
+  font-size: 12px;
+  position: absolute;
+  left: 0;
+  bottom: -20px;
+  color: var(--red-500);
+  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
 }
 .m-input-number-rightButton > input {
-	padding: 0;
-	height: 100%;
-	text-align: var(--text-align);
-	font-size: 14px;
-	color: inherit;
-	background: none;
-	border: 0;
-	margin: 0;
-	outline: none;
-	position: relative;
-	z-index: 2;
-	width: 100%;
-	caret-color: var(--blue-500);
-	cursor: var(--cursor);
+  padding: 0;
+  height: 100%;
+  text-align: var(--text-align);
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  outline: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  caret-color: var(--blue-500);
+  cursor: var(--cursor);
 }
 .arrow.m-input-number-rightButton > input,
 .operator.m-input-number-rightButton > input {
-	margin: 0 8px;
+  margin: 0 8px;
 }
 .m-input-number-rightButton > input::-webkit-input-placeholder {
-	color: #c3c6cb;
+  color: #c3c6cb;
 }
 .m-input-number-rightButton > input::-webkit-outer-spin-button,
 .m-input-number-rightButton > input::-webkit-inner-spin-button {
-	-webkit-appearance: none;
+  -webkit-appearance: none;
 }
 .m-input-number .suffix-text {
-	width: 46px;
-	height: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--info-color);
-	padding: 0 4px;
-	overflow: hidden;
-	border: 1px solid var(--border-color);
-	border-top-right-radius: 4px;
-	border-bottom-right-radius: 4px;
-	margin-left: -1px;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	background: #e8ecf0;
+  width: 46px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--info-color);
+  padding: 0 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-left: none;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  background: #e8ecf0;
 }
 .mediumHeight {
-	height: 32px;
+  height: 32px;
 }
 .m-input-number-i {
-	--text-align: left;
-	--cursor: inherit;
-	--width: 180px;
-	height: 32px;
-	width: var(--width);
-	color: var(--color);
-	font-size: 14px;
-	display: inline-flex;
-	align-items: center;
-	background-color: var(--gray-0);
-	border: 1px solid var(--border-color);
-	box-sizing: border-box;
-	border-radius: 4px;
-	position: relative;
-	-webkit-appearance: none;
-	user-select: none;
+  --text-align: left;
+  --cursor: inherit;
+  --width: 180px;
+  height: 32px;
+  width: var(--width);
+  color: var(--color);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--gray-0);
+  border: 1px solid var(--border-color);
+  box-sizing: border-box;
+  border-radius: 4px;
+  position: relative;
+  -webkit-appearance: none;
+  user-select: none;
 }
 .m-input-number-i.disabled {
-	--cursor: not-allowed;
-	cursor: var(--cursor);
-	background-color: var(--gray-200);
-	border-color: var(--gray-400);
+  --cursor: not-allowed;
+  cursor: var(--cursor);
+  background-color: var(--gray-200);
+  border-color: var(--gray-400);
 }
 .m-input-number-i:hover {
-	border-color: var(--blue-500);
+  border-color: var(--blue-500);
 }
 .m-input-number-i.actived {
-	border-color: var(--blue-500);
+  border-color: var(--blue-500);
+}
+.m-input-number-i.disabled,
+.m-input-number-i.actived {
+  border-color: var(--gray-400);
 }
 .m-input-number-i.error {
-	border-color: var(--red-500);
+  border-color: var(--red-500);
 }
 .m-input-number-i.error .m-input-tips {
-	max-width: 100%;
-	font-size: 12px;
-	position: absolute;
-	left: 0;
-	bottom: -21px;
-	color: var(--red-500);
-	word-break: keep-all;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	margin-top: 4px;
+  max-width: 100%;
+  font-size: 12px;
+  position: absolute;
+  left: 0;
+  bottom: -21px;
+  color: var(--red-500);
+  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
 }
 .m-input-number-i-icon {
-	display: flex;
-	align-items: center;
-	height: 100%;
-	color: var(--info-color);
-	overflow: hidden;
-	--icon-cursor: pointer;
-	--icon-color: var(--blue-500);
-	--icon-hover-color: var(--blue-500);
-	--icon-border-color: var(--border-color);
-	--icon-active-color: #e0f2ff;
-	width: 20px;
-	height: 20px;
-	cursor: var(--icon-cursor);
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--info-color);
+  overflow: hidden;
+  --icon-cursor: pointer;
+  --icon-color: var(--blue-500);
+  --icon-hover-color: var(--blue-500);
+  --icon-border-color: var(--border-color);
+  --icon-active-color: #e0f2ff;
+  width: 20px;
+  height: 20px;
+  cursor: var(--icon-cursor);
 }
 .m-input-number-i-icon .m-icon {
-	font-size: 12px;
-	height: 100%;
+  font-size: 12px;
+  height: 100%;
 }
 .m-input-number-i-icon:hover {
-	--border-color: var(--icon-hover-color);
-	border-color: var(--icon-border-color);
-	color: var(--icon-color);
-	z-index: 6;
+  --border-color: var(--icon-hover-color);
+  border-color: var(--icon-border-color);
+  color: var(--icon-color);
+  z-index: 6;
 }
 .m-input-number-i-icon:active {
-	background-color: var(--icon-active-color);
+  background-color: var(--icon-active-color);
 }
 .m-input-number-i-icon.disabled {
-	--icon-cursor: not-allowed;
-	--icon-color: var(--info-color);
-	--icon-hover-color: var(--gray-200);
-	--icon-border-color: var(--gray-400);
-	--icon-active-color: var(--gray-200);
-	background-color: var(--gray-200);
-	border-color: var(--gray-400);
+  --icon-cursor: not-allowed;
+  --icon-color: var(--info-color);
+  --icon-hover-color: var(--gray-200);
+  --icon-border-color: var(--gray-400);
+  --icon-active-color: var(--gray-200);
+  background-color: var(--gray-200);
+  border-color: var(--gray-400);
 }
 .m-input-number-i-icon-left {
-	border-radius: 4px;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	margin-left: 8px;
+  border-radius: 4px;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  margin-left: 8px;
 }
 .m-input-number-i-icon-left .m-button.text-icon-status {
-	padding: 7px 4px;
+  padding: 7px 4px;
 }
 .m-input-number-i-icon-right {
-	border-radius: 4px;
-	margin-left: -1px;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	margin-right: 8px;
-	margin-left: 2px;
+  border-radius: 4px;
+  margin-left: -1px;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  margin-right: 8px;
+  margin-left: 2px;
 }
 .m-input-number-i-icon-right .m-button.text-icon-status {
-	padding: 7px 4px;
+  padding: 7px 4px;
 }
 .m-input-number-i-icon svg {
-	cursor: var(--icon-cursor);
+  cursor: var(--icon-cursor);
 }
 .m-input-number-i-icon svg path {
-	fill: currentColor;
+  fill: currentColor;
 }
 .m-input-number-i-prefix {
-	margin: 0 0 0 12px;
+  margin: 0 0 0 12px;
 }
 .m-input-number-i-suffix {
-	margin: 0 12px 0 0;
+  margin: 0 12px 0 0;
 }
 .m-input-number-i-box {
-	flex: 1;
-	overflow: hidden;
-	padding: 0 12px;
-	height: 100%;
-	background-color: inherit;
-	text-align: var(--text-align);
-	font-size: 14px;
-	color: inherit;
-	transition: all 0.3s;
-	box-sizing: border-box;
-	caret-color: var(--blue-500);
-	cursor: var(--cursor);
+  flex: 1;
+  overflow: hidden;
+  padding: 0 12px;
+  height: 100%;
+  background-color: inherit;
+  text-align: var(--text-align);
+  font-size: 14px;
+  color: inherit;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  caret-color: var(--blue-500);
+  cursor: var(--cursor);
 }
 .m-input-number-i-box:hover {
-	border-color: var(--blue-500);
-	z-index: 6;
+  border-color: var(--blue-500);
+  z-index: 6;
 }
 .m-input-number-i-box.actived {
-	border-color: var(--blue-500);
+  border-color: var(--blue-500);
 }
 .m-input-number-i-box > input {
-	padding: 0;
-	height: 100%;
-	text-align: var(--text-align);
-	font-size: 14px;
-	color: inherit;
-	background: none;
-	border: 0;
-	margin: 0;
-	outline: none;
-	position: relative;
-	z-index: 2;
-	width: 100%;
-	cursor: var(--cursor);
+  padding: 0;
+  height: 100%;
+  text-align: var(--text-align);
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  outline: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  cursor: var(--cursor);
 }
 .arrow.m-input-number-i-box > input,
 .operator.m-input-number-i-box > input {
-	margin: 0 8px;
+  margin: 0 8px;
 }
 .m-input-number-i-box > input::-webkit-input-placeholder {
-	color: #c3c6cb;
+  color: #c3c6cb;
 }
 .m-input-number-i-box > input::-webkit-outer-spin-button,
 .m-input-number-i-box > input::-webkit-inner-spin-button {
-	-webkit-appearance: none;
+  -webkit-appearance: none;
 }

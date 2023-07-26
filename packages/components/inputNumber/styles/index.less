@@ -356,14 +356,17 @@
 
 	&:hover {
 		border-color: var(--blue-500);
+		// border-color: var(--gray-400);
 	}
 
 	&.actived {
 		border-color: var(--blue-500);
 	}
+	&.disabled,&.actived {
+		border-color: var(--gray-400);
+	}
 	&.error {
 		border-color: var(--red-500);
-
 		.m-input-tips {
 			max-width: 100%;
 			font-size: 12px;
