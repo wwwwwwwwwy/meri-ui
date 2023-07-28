@@ -35,11 +35,9 @@ export default defineComponent({
                 </defs>
             </svg>
             return (
-                <span style={{display:'inline-block'}}>
+                <div class='illustration-svg-box'>
                     {svgDom}
-                </span>
-                
-
+                </div>
             )
         }
     }
