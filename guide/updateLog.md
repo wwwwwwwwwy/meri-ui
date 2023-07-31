@@ -29,5 +29,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
   - UploadFile & UploadImage:
     - 修改在delete 回调函数参数中会将传入的自定义属性添加
     - 修改预览问题的层级，自动增长
-
-  -修改插画svg图底部边距错误问题
+    - 修改插画svg图底部边距错误问题
