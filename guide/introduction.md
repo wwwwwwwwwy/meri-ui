@@ -32,24 +32,14 @@ Meri Plus 是一个 Vue3 的组件库，提供开箱即用的高质量 Vue 组�
             </th>
             <th>
                 <img
-                    src="https://cdn.jsdelivr.net/npm/@browser-logos/firefox/firefox_32x32.png"/>
-            </th>
-            <th>
-                <img
                     src="https://cdn.jsdelivr.net/npm/@browser-logos/chrome/chrome_32x32.png"/>
-            </th>
-            <th>
-                <img
-                    src="https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_32x32.png"/>
             </th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td>Edge ≥ 79</td>
-            <td>Firefox ≥ 78 </td>
-            <td>Chrome ≥ 64 </td>
-            <td>Safari ≥ 12</td>
+            <td>Edge ≥ 91</td>
+            <td>Chrome ≥ 91 </td>
         </tr>
     </tbody>
 </table>
