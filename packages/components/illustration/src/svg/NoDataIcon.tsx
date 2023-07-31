@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2022-12-28 14:26:51
  * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-07-10 15:53:43
+ * @LastEditTime: 2023-07-28 18:16:29
  * @FilePath: \meri-ui\packages\components\illustration\src\svg\NoDataIcon.tsx
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -39,10 +39,9 @@ export default defineComponent({
                 </defs>
             </svg>
             return (
-                <span style={{display:'inline-block'}}>
+                <div class='illustration-svg-box'>
                     {svgDom}
-                </span>
-                
+                </div>
 
             )
         }
