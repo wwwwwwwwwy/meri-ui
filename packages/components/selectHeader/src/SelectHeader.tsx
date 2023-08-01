@@ -313,6 +313,7 @@ const SelectHeader = defineComponent({
 					mode={props.mode}
 					active={isActive.value}
 					noborder={props.noborder}
+					noborderHover={props.noborder && !props.disabled}
 				>
 					{slots.prefix || props.prefix ? (
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
