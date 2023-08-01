@@ -1,5 +1,5 @@
 .m-popover.d-popover__dropdown{
-  padding: 8px 0;
+  padding: 0;
   border-radius: 4px;
   min-width: 120px;
 }
@@ -91,6 +91,10 @@
 .m-dropdown-menu {
   min-width: 96px;
   max-width: 320px;
+  padding: 8px 0;
+  .m-scrollbar {
+    padding: 0 8px;
+  }
   .m-dropdown-menu_warp {
     max-height: 310px;
   }
@@ -102,11 +106,13 @@
 
     &:hover {
       background-color: var(--alpha-30);
+      border-radius: var(--big-radius);
     }
 
     &.is-active {
       color: var(--blue-500);
       background-color: rgba(0, 145, 255, 0.2);
+      border-radius: var(--big-radius);
     }
     &.m-dropdown-input{
       &:hover{
