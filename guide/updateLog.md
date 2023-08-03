@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-08-03 15:54:08
+ * @LastEditTime: 2023-08-03 15:57:03
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -38,8 +38,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 修改在delete 回调函数参数中会将传入的自定义属性添加
     - 修改预览问题的层级，自动增长
     - 修改插画svg图底部边距错误问题
-<<<<<<< HEAD
     - 修改按钮large、medium最小宽度为80px
-=======
     - 修改select组件的空状态显示问题
->>>>>>> 5c810f48d72e3e89f20b714539ff2d79b1c77771
