@@ -522,20 +522,14 @@ const Select = defineComponent({
 					{slots.panelHeader?.()}
 					{slots.default ? (
 						<Scrollbar
+							ref="content"
 							class="m-select-menu-content"
 							max-height={props.maxScrollHeight || 308}
-							ref="content"
+							isEmpty={getIsEmpty.value}
 						>
 							{slots.default?.()}
 						</Scrollbar>
 					) : (
-						// <section
-						// 	ref="content"
-						// 	class="m-select-menu-content"
-						// 	style={getScrollSizeProp.value}
-						// 	isEmpty={getIsEmpty.value}
-						// >
-						// </section>
 						option
 					)}
 					{getIsEmpty.value ? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div> : null}
