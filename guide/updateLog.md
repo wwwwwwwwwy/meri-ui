@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-08-03 15:57:03
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-08-04 11:26:47
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -33,10 +33,11 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 样式修改:修改报错文字的间距以及字体大小
 - 0.1.104:
   - 修复编译：import require$$0 from 'vue' 导致的问题
-- 0.1.105:
+- 0.1.137:
   - UploadFile & UploadImage:
     - 修改在delete 回调函数参数中会将传入的自定义属性添加
     - 修改预览问题的层级，自动增长
     - 修改插画svg图底部边距错误问题
     - 修改按钮large、medium最小宽度为80px
     - 修改select组件的空状态显示问题
+    - 解决使用inject注入FormItem时报的警告
