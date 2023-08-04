@@ -40,7 +40,7 @@ export default defineComponent({
 	props: formItemProps,
 	emits: ['validateHandle'],
 	setup(props, { slots, expose, emit }) {
-		const Form = inject(FormContextKey)
+		const Form = inject(FormContextKey, undefined)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
 		const labelWidth = ref<string>(props.labelWidth || Form?.labelWidth!) // Label的宽度 默认为form-item本身的props内的
