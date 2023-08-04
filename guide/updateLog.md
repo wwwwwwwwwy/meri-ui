@@ -40,4 +40,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 修改插画svg图底部边距错误问题
     - 修改按钮large、medium最小宽度为80px
     - 修改select组件的空状态显示问题
-    - 解决使用inject注入FormItem时报的警告
+    - 解决使用inject注入FormItem、Form时报的警告
