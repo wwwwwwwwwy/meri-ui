@@ -2,7 +2,7 @@
  * @Author: wangyongcun
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-06-05 14:36:04
+ * @LastEditTime: 2023-08-04 11:23:15
  * @Description: 头像组件
  */
 import { defineComponent, h, ref, PropType, StyleValue, inject, nextTick, computed, Ref } from 'vue';
@@ -35,13 +35,13 @@ const Checkbox = defineComponent({
     props: CheckboxProps,
     emits: ['click', "input", "change", 'update:modelValue'],
     setup(props, { slots, attrs, emit }) {
-        // const FormItemContext = inject(FormItemContextKey);
+        // const FormItemContext = inject(FormItemContextKey, undefined);
 
         // 获取父级的传递
         const parent = inject<{
             update: (val: string | number | boolean, state: State) => void;
             checked: (string | number | boolean)[];
-        }>("CheckboxGroupKey");
+        }>("CheckboxGroupKey", undefined);
 
         // 当前复选框的选中状态
         const checked = computed(() => {

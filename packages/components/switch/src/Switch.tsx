@@ -37,7 +37,7 @@ const Switch = defineComponent({
         MIcon,
     },
     setup(props, { slots, attrs, emit }) {
-        const FormItemContext = inject(FormItemContextKey)
+        const FormItemContext = inject(FormItemContextKey, undefined)
         return () => {
             const handleValueChange = (event: Event | null) => {
                 if (props.disabled) return;

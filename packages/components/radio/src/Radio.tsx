@@ -41,7 +41,7 @@ const Radio = defineComponent({
 	props: CheckboxProps,
 	emits: ['click', 'input', 'change', 'update:modelValue'],
 	setup(props, { slots, attrs, emit }) {
-		// const FormItemContext = inject(FormItemContextKey);
+		// const FormItemContext = inject(FormItemContextKey, undefined);
 		return () => {
 			const style: StyleValue & any = {
 				'--size': `${props.size}px`,

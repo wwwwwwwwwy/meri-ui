@@ -43,7 +43,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)

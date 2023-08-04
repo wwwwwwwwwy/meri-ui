@@ -17,7 +17,7 @@ const Tree = defineComponent({
         ellipsis: vEllipsis
     },
     setup(props, { slots, attrs, emit }) {
-        const FormItemContext = inject(FormItemContextKey)
+        const FormItemContext = inject(FormItemContextKey, undefined)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
@@ -36,7 +36,7 @@ const Tree = defineComponent({
         const currentNode:Ref<TreeNode|null> = ref(null)
 
         const selected:Ref<Set<TreeNode>> = ref(new Set())
-       
+
         //当前选中节点
         const currentSelectNode:Ref<TreeNode|null> = ref(null)
 
@@ -177,7 +177,7 @@ const Tree = defineComponent({
         changeSelectedNode()
         //处理data和选中项
         const computeStatus = (flag:Boolean=false)=>{
-            
+
         }
 
         //全部展开菜单
@@ -192,7 +192,7 @@ const Tree = defineComponent({
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
-            
+
             let oldSelected = Array.from(selected.value).map(i=>i[props.nodeKey])
             if(!isEqual(newVal,oldSelected)){
                 // treeChangeField(source.value,'checked','uncheck')
@@ -266,7 +266,7 @@ const Tree = defineComponent({
             })
         }
 
-        
+
 
         // 失去焦点事件
         useEventListener(mTree, 'blur', () => {

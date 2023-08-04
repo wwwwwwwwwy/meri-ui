@@ -32,7 +32,7 @@ const DatePicker = defineComponent({
 		MButton
 	},
 	setup(props, { slots, attrs, emit }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		let dateKey = ref(0)
 		// 输入框中的选中值
 		let inputValue = ref(props.modelValue)

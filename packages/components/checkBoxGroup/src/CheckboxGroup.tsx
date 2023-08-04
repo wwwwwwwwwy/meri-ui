@@ -15,7 +15,7 @@ export default defineComponent({
     emits: ['update:modelValue', 'change'],
     setup(props, { emit, slots }) {
 
-        const FormItemContext = inject(FormItemContextKey);
+        const FormItemContext = inject(FormItemContextKey, undefined);
         // 获取当前的值
         const { modelValue } = toRefs(props)
 

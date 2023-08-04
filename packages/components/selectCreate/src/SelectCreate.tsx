@@ -24,7 +24,7 @@ export default defineComponent({
 		'deleteSelect'
 	],
 	setup(props, { emit, slots, expose }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		const modelValue = computed({
 			get() {
 				if (props.multiple) {
@@ -43,7 +43,7 @@ export default defineComponent({
 		const options = computed({
 			get() {
 				if (props.optionTypeTab) {
-					console.log(searchValue.value);
+					console.log(searchValue.value)
 					return props.tabDataAndOptions?.find(item => item.id === tabActive.value)?.options || []
 				}
 				return props.options
@@ -143,7 +143,7 @@ export default defineComponent({
 				})
 			}
 			const option = [...optionsList.value, ...arrTab].find(item => item.id === modelValue.value)
-			return modelValue.value ? option ? [option] : [] : []
+			return modelValue.value ? (option ? [option] : []) : []
 		})
 		const disabledDraggable = computed(() => {
 			if (props.multiple) {
@@ -272,7 +272,7 @@ export default defineComponent({
 					const index = optionsList.value.findIndex(item => item.id === props.modelValue)
 					if (index >= 2) {
 						const scrollTop = (index - 2) * 40
-						console.log(scrollbarRef.value);
+						console.log(scrollbarRef.value)
 						scrollbarRef.value.setScrollTop(scrollTop)
 					}
 				})
@@ -447,7 +447,7 @@ export default defineComponent({
 		}
 		return () => (
 			<Popover
-				placement='bottom'
+				placement="bottom"
 				showArrow={false}
 				{...props.popoverAttrs}
 				transition="m-select-zoom"
