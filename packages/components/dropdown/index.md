@@ -60,17 +60,19 @@ sidebarDepth: 2
 
 ### Dropdown Props
 
-| 名称       | 类型   | 可选值            | 默认值  | 说明 | 必须 |
-| :--------- | :----- | :---------------- | :------ | :------------- | :------ |
-| options | Array | [] | [] | 数据列表 | No
-| text | String | any | - | 触发下拉菜单的文字内容 | No
-| type | String | text \| button | text | 触发下拉菜单的类型，默认text | No
-| trigger | String | hover \| click | hover | 触发的方式, 默认hover | No
-| showArrow | Boolean | true \| false | false | 下拉框是否显示箭头 | No
-| showSearch | Boolean | true \| false | false | 是否有可搜索下拉框 | No
-| search \| v-model:search | String \| Number | - | '' | 搜索框绑定的值 | No
-| modelValue \| v-model | Boolean | true \| false | false | 手动触发绑定的值 | No
-| open \| v-open | Boolean | true \| false | false | 手动控制显示隐藏时绑定的值 | No
+| 名称       | 类型   | 可选值            | 默认值  | 说明 |
+| :--------- | :----- | :---------------- | :------ | :------------- |
+| options | Array | [] | [] | 数据列表 |
+| text | String | any | - | 触发下拉菜单的文字内容 |
+| type | String | text \| button | text | 触发下拉菜单的类型，默认text |
+| trigger | String | hover \| click | hover | 触发的方式, 默认hover |
+| showArrow | Boolean | true \| false | false | 下拉框是否显示箭头 |
+| showSearch | Boolean | true \| false | false | 是否有可搜索下拉框 |
+| search \| v-model:search | String \| Number | - | '' | 搜索框绑定的值 |
+| modelValue \| v-model | Boolean | true \| false | false | 手动触发绑定的值 |
+| open \| v-open | Boolean | true \| false | false | 手动控制显示隐藏时绑定的值 |
+> 弹框采用Popover，可传入任意Popover的属性
+
 ### Options Attributes （options单个对象中的属性）
 
 | 参数       | 类型   | 说明 |

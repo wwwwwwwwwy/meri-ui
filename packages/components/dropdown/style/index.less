@@ -81,6 +81,7 @@
 
 .m-dropdown-input {
   margin-bottom: 4px;
+  margin-top: 8px;
   padding: 0 9px;
 }
 // .m-ellipsis {
@@ -125,7 +126,7 @@
   }
   .m-dropdown-item.disabled {
     cursor: not-allowed;
-    background-color: var(--disable-bg-color);
+    user-select: none;
     color: var(--disable-text-color);
   }
 
@@ -157,10 +158,10 @@
     }
   }
   .m-dropdown-empty {
-    height: 32px;
+    height: 80px;
     color: var(--describe-color);
     font-size: 14px;
     text-align: center;
-    line-height: 32px;
+    line-height: 80px;
   }
 }

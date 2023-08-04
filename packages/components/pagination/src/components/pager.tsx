@@ -29,8 +29,8 @@ export default defineComponent({
         }
         return;
       }
-      
-      
+
+
       /* 当总页数超过限定的最大页数时，需要单独处理分页显示逻辑 */
       /**
        * 指定触发折叠的数值，规则为最大页码数的一半+1，四舍五入取整数
@@ -108,7 +108,7 @@ export default defineComponent({
             onClick={() => this.onClick(item.index)}
           >
             {item.type === "number" ? (
-              <span class="page-text">{item.index}</span>
+              <div class="page-text">{item.index}</div>
             ) : (
               <More type={this.moreType(index)}></More>
             )}
