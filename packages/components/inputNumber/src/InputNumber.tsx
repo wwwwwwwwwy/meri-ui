@@ -13,7 +13,7 @@ const InputNumber = defineComponent({
 	props,
 	emits: ['change', 'blur', 'focus', 'update:modelValue'],
 	setup(props, { slots, attrs, emit }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		/**
 		 * 小数点后面保留第 n 位
 		 *

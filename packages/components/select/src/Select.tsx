@@ -43,7 +43,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	slots: selectSlots,
 	setup(props, { slots, attrs, emit }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
@@ -522,20 +522,14 @@ const Select = defineComponent({
 					{slots.panelHeader?.()}
 					{slots.default ? (
 						<Scrollbar
+							ref="content"
 							class="m-select-menu-content"
 							max-height={props.maxScrollHeight || 308}
-							ref="content"
+							isEmpty={getIsEmpty.value}
 						>
 							{slots.default?.()}
 						</Scrollbar>
 					) : (
-						// <section
-						// 	ref="content"
-						// 	class="m-select-menu-content"
-						// 	style={getScrollSizeProp.value}
-						// 	isEmpty={getIsEmpty.value}
-						// >
-						// </section>
 						option
 					)}
 					{getIsEmpty.value ? slots.empty?.() || <div class="m-select-menu-empty">暂无内容</div> : null}

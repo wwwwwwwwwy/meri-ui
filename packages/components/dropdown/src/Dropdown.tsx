@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-03-30 10:27:07
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-08-07 13:51:13
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue'
 import Popover from '../../popover'
@@ -17,6 +17,7 @@ export default defineComponent({
 	inheritAttrs: false,
 	emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'update:open', 'change'],
 	setup(props, { emit, slots }) {
+		const contentRef = ref<HTMLElement>()
 		// 下拉菜单的props
 		const menuProps: any = computed(() => {
 			return {
@@ -46,6 +47,7 @@ export default defineComponent({
 		// 显示弹框的返回方法
 		const show = () => {
 			showDropdown.value = true
+			console.log(contentRef.value?.clientWidth);
 			emit('show')
 			updateValue(true)
 		}
@@ -101,6 +103,7 @@ export default defineComponent({
 			btnClick,
 			iconAttrs,
 			isHover,
+			contentRef,
 			updateSearch
 		}
 	},
@@ -157,6 +160,7 @@ export default defineComponent({
 				onHide={this.hide}
 				transition="m-select-zoom"
 				display-directive="if"
+				width={this.contentRef?.clientWidth + 'px'}
 				{...this.$attrs}
 			>
 				{{
@@ -174,7 +178,7 @@ export default defineComponent({
 						</DropdownMenu>
 					),
 					default: () => (
-						<div {...tirggerAttrs}>
+						<div ref="contentRef" {...tirggerAttrs}>
 							{resolveWrappedSlot(this.$slots.default, children => children) || content}
 						</div>
 					)

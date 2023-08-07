@@ -17,7 +17,7 @@ const Tree = defineComponent({
         ellipsis: vEllipsis
     },
     setup(props, { slots, attrs, emit }) {
-        const FormItemContext = inject(FormItemContextKey)
+        const FormItemContext = inject(FormItemContextKey, undefined)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
@@ -36,7 +36,7 @@ const Tree = defineComponent({
         const currentNode:Ref<TreeNode|null> = ref(null)
 
         const selected:Ref<Set<TreeNode>> = ref(new Set())
-       
+
         //当前选中节点
         const currentSelectNode:Ref<TreeNode|null> = ref(null)
 
@@ -177,7 +177,7 @@ const Tree = defineComponent({
         changeSelectedNode()
         //处理data和选中项
         const computeStatus = (flag:Boolean=false)=>{
-            
+
         }
 
         //全部展开菜单
@@ -192,7 +192,7 @@ const Tree = defineComponent({
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
-            
+
             let oldSelected = Array.from(selected.value).map(i=>i[props.nodeKey])
             if(!isEqual(newVal,oldSelected)){
                 // treeChangeField(source.value,'checked','uncheck')
@@ -266,7 +266,7 @@ const Tree = defineComponent({
             })
         }
 
-        
+
 
         // 失去焦点事件
         useEventListener(mTree, 'blur', () => {
@@ -298,7 +298,7 @@ const Tree = defineComponent({
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
-            if(node.uncheckable && node[nodeChildren]?.length){
+            if((node.uncheckable && node[nodeChildren]?.length) || ((node.hideCheckbox && props.multiple))){
                 handleOpen(node)
                 return
             }
@@ -549,7 +549,7 @@ const Tree = defineComponent({
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点
-                !props.readonly && props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(node,e)}></Checkbox>:''
+                !node.hideCheckbox && !props.readonly && props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(node,e)}></Checkbox>:''
             )
 
             //节点样式处理
@@ -754,7 +754,7 @@ const Tree = defineComponent({
             //search列表
             const searchList = ():VNode =>{
                 return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}} class="search-list">
-                    <div class={Array.from(classNames.value)} {...searchWrapper.value}>
+                    <div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto'}}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node

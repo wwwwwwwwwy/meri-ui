@@ -25,7 +25,7 @@ const TreeSelect = defineComponent({
 	props: treeSelectProps,
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear'],
 	setup(props, { slots, attrs, emit, expose }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		const tree = ref<InstanceType<typeof Tree>>()
 		const select = ref<InstanceType<typeof Select>>()
 		const classNames = ref(new Set(['m-tree-select']))
@@ -149,7 +149,7 @@ const TreeSelect = defineComponent({
 					if(!isEqual(treeData.value, selectData.value)){
 						treeData.value = selectData.value
 					}
-					
+
 					if (!multiple) {
 						select.value?.blur()
 					}
@@ -205,6 +205,7 @@ const TreeSelect = defineComponent({
 			tree.value?.checkAll(status)
 		}
 		const renderFn = () => {
+			let loadingSlot = props.loading?{empty:()=><div class="m-treeselect-loading" v-loading={props.loading} element-loading-lottiename="circle" ></div>}:{}
 			return (
 				<div class={Array.from(classNames.value)}>
 					<Select
@@ -213,7 +214,7 @@ const TreeSelect = defineComponent({
 						v-model={selectData.value}
 						isTree
 						{...selectOptions}
-						v-slots={slots}
+						v-slots={{...slots,...loadingSlot}}
 					>
 						<Tree
 							ref="tree"

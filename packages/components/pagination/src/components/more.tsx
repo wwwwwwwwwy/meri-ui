@@ -31,11 +31,11 @@ export default defineComponent({
   },
   render() {
     return (
-      <i
+      <div
         onMouseenter={this.mouseenterHandler}
         onMouseleave={this.mouseleaveHandler}
         class={this.classes}
-      ></i>
+      ></div>
     );
   },
 });

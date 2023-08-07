@@ -10,6 +10,7 @@
       :data="data"
       ref="tree"
       readonly
+			lastStage
     >
 
     </m-tree>

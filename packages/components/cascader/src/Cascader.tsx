@@ -49,7 +49,7 @@ const Cascader: any = defineComponent({
 		ellipsis: vEllipsis
 	},
 	setup(props, { slots, attrs, emit }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		// 绑定数据的平铺结构
 		let optionFlatList: any = ref([])
 		// 帮助方法 - 处理数据

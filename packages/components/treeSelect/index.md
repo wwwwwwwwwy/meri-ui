@@ -121,6 +121,7 @@ sidebarDepth: 2
 | mode           | String  | tags/multiple | multiple | 选中后回显样式 multiple 为个数 tags 为标签 |
 | disabled       | Boolean | true/ false   | false    | 是否禁用                                   |
 | showParentName | Boolean | true/ false   | true     | 是否显示子父级路径                         |
+| loading        | Boolean | true/ false   | false    | tree为空时是否展示loading动画               |
 
 ### 事件
 

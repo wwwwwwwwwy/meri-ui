@@ -166,6 +166,11 @@ const treeSelectProps = {
     detachHoverAction:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    // 面板是否展示loading
+    loading:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 } as const;

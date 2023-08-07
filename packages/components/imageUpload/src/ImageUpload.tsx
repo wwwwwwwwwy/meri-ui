@@ -22,7 +22,7 @@ const ImageUpload = defineComponent({
 		Button
 	},
 	setup(props, { slots, emit, expose }) {
-		const FormItemContext = inject(FormItemContextKey)
+		const FormItemContext = inject(FormItemContextKey, undefined)
 		let {
 			limit,
 			multiple,

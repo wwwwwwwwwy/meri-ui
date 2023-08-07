@@ -1,7 +1,8 @@
 .m-popover.d-popover__dropdown{
-  padding: 8px 0;
+  padding: 0;
   border-radius: 4px;
   min-width: 120px;
+  max-width: 320px;
 }
 .m-dropdown {
   --svg-hover-color: var(--primary-color);
@@ -81,6 +82,7 @@
 
 .m-dropdown-input {
   margin-bottom: 4px;
+  margin-top: 8px;
   padding: 0 9px;
 }
 // .m-ellipsis {
@@ -89,8 +91,10 @@
 //   white-space: nowrap;
 // }
 .m-dropdown-menu {
-  min-width: 96px;
-  max-width: 320px;
+  padding: 8px 0;
+  .m-scrollbar {
+    padding: 0 8px;
+  }
   .m-dropdown-menu_warp {
     max-height: 310px;
   }
@@ -102,11 +106,13 @@
 
     &:hover {
       background-color: var(--alpha-30);
+      border-radius: var(--big-radius);
     }
 
     &.is-active {
       color: var(--blue-500);
       background-color: rgba(0, 145, 255, 0.2);
+      border-radius: var(--big-radius);
     }
     &.m-dropdown-input{
       &:hover{
@@ -119,7 +125,7 @@
   }
   .m-dropdown-item.disabled {
     cursor: not-allowed;
-    background-color: var(--disable-bg-color);
+    user-select: none;
     color: var(--disable-text-color);
   }
 
@@ -151,10 +157,10 @@
     }
   }
   .m-dropdown-empty {
-    height: 32px;
+    height: 80px;
     color: var(--describe-color);
     font-size: 14px;
     text-align: center;
-    line-height: 32px;
+    line-height: 80px;
   }
 }
