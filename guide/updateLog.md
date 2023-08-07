@@ -46,3 +46,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[侧边栏]修复距离左侧宽度计算
     -   组件[树]增加功能，tree节点数据hideCheckbox为true时隐藏节点的checkbox
     -   组件[树选择]添加loading属性，控制数据为空时是否展示loading动画
+- 待发版
+    - 组件[下拉菜单]修改最后一行没有下横线
