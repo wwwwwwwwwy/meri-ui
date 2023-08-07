@@ -298,7 +298,7 @@ const Tree = defineComponent({
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
             e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
-            if(node.uncheckable && node[nodeChildren]?.length){
+            if((node.uncheckable && node[nodeChildren]?.length) || ((node.hideCheckbox && props.multiple))){
                 handleOpen(node)
                 return
             }
@@ -549,7 +549,7 @@ const Tree = defineComponent({
             //复选框
             const checkbox = (node:TreeNode)=>(
                 //只有末级可选时过滤非末级节点
-                !props.readonly && props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(node,e)}></Checkbox>:''
+                !node.hideCheckbox && !props.readonly && props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(node,e)}></Checkbox>:''
             )
 
             //节点样式处理
@@ -754,7 +754,7 @@ const Tree = defineComponent({
             //search列表
             const searchList = ():VNode =>{
                 return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}} class="search-list">
-                    <div class={Array.from(classNames.value)} {...searchWrapper.value}>
+                    <div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto'}}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node

@@ -32,10 +32,14 @@ sidebarDepth: 2
 </figure>
 
 ### 多选树
-
+#### multiple 为 true 开启多选
 &emsp;
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-hideCheckbox.vue" langue="vue"  title="只有顶级可选" desc="节点属性hideCheckbox设置为true时，多选下的节点前checkbox不做展示">
+    </demo>
+</figure>
 
-#### multiple 为 true 开启多选，多选树有两种点击交互逻辑，可通过 detachCheckAction 字段来设置是否将 check 事件同文字点击事件分离出来，默认为 false 不分离
+#### 多选树有两种点击交互逻辑，可通过 detachCheckAction 字段来设置是否将 check 事件同文字点击事件分离出来，默认为 false 不分离
 
 &emsp;
 

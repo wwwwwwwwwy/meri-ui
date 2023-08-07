@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-08-04 11:26:47
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-08-07
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -44,3 +44,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   0.1.138:
     -   组件[下拉菜单]修复样式问题以及弹出框宽度设定
     -   组件[侧边栏]修复距离左侧宽度计算
+    -   组件[树]增加功能，tree节点数据hideCheckbox为true时隐藏节点的checkbox
+    -   组件[树选择]添加loading属性，控制数据为空时是否展示loading动画

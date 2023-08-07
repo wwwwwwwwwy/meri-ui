@@ -205,6 +205,7 @@ const TreeSelect = defineComponent({
 			tree.value?.checkAll(status)
 		}
 		const renderFn = () => {
+			let loadingSlot = props.loading?{empty:()=><div class="m-treeselect-loading" v-loading={props.loading} element-loading-lottiename="circle" ></div>}:{}
 			return (
 				<div class={Array.from(classNames.value)}>
 					<Select
@@ -213,7 +214,7 @@ const TreeSelect = defineComponent({
 						v-model={selectData.value}
 						isTree
 						{...selectOptions}
-						v-slots={slots}
+						v-slots={{...slots,...loadingSlot}}
 					>
 						<Tree
 							ref="tree"
