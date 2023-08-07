@@ -41,3 +41,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 修改按钮large、medium最小宽度为80px
     - 修改select组件的空状态显示问题
     - 解决使用inject注入FormItem、Form时报的警告
+- 0.1.138:
+  - UploadFile & UploadImage:
+    - 组件[下拉菜单]修复样式问题以及弹出框宽度设定
+    - 组件[侧边栏]修复距离左侧宽度计算
