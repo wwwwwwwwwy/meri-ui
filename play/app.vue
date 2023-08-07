@@ -8,11 +8,8 @@
 	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :columnLine="true" :checkbox="true"> </m-table>
 	</div>
-  <br>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data.slice(0,2)" :setting="true" :columnLine="true" :checkbox="true"> </m-table>
-	</div>
 </template>
+
 
 <script lang="ts">
 import { defineComponent, h, reactive, ref } from 'vue'
@@ -21,7 +18,7 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(30).map(index => {
+			_.range(20).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': index,
