@@ -54,7 +54,7 @@ export default defineComponent({
         // 计算item的属性
         const itemAttr = (item: any, index: number) => {
             const attr: any = {
-                class: ['m-tabs-item'],
+                class: ['m-tabs-item', item.class],
                 'data-index': index,
                 onClick: (e: any) => itemClick(item, e),
                 style: {
