@@ -277,11 +277,10 @@ const Modal = defineComponent({
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
-                        {/* style={{ height: props.height ? `${props.height}px` : void 0 }} */}
-                        <m-scrollbar max-height={props.height ? `${props.height}px` : void 0}>
+                        <m-scrollbar>
                             <div
                                 class={['m-modal-main-content', props.contentClassName]}
-
+                                style={{ height: props.height ? `${props.height}px` : void 0 }}
                                 ref={contentRef}
                             >
                                 {slots.content?.()}
