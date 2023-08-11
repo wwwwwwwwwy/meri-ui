@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-08-08
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-08-11 14:32:46
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -50,3 +50,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [树选择] 添加loading属性，控制数据为空时是否展示loading动画
 -   0.1.140
     -   样式 (表单) 新增表单的时间选择器、数组选择框检验错误的样式
+-   0.1.141
+    -   组件 [页签Tabs]  在data属性中新增自定义class属性
