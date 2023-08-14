@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-08-11 14:32:46
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-08-14
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -54,3 +54,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [页签Tabs]  在data属性中新增自定义class属性
 -   待发布
     -  组件 [对话框] 修改添加滚动条组件之后高度参数不生效问题
+    -  组件 [树选择] 同步select组件的noborder属性,支持无边框模式
