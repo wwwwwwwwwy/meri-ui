@@ -53,7 +53,8 @@ const TreeSelect = defineComponent({
 			autoClearSearch,
 			size,
 			maxTagTextLength,
-			prefix
+			prefix,
+			noborder
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
@@ -199,7 +200,8 @@ const TreeSelect = defineComponent({
 			autoClearSearch,
 			size,
 			maxTagTextLength,
-			prefix
+			prefix,
+			noborder
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
