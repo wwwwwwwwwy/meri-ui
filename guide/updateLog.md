@@ -52,7 +52,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   样式 (表单Form) 新增表单的时间选择器、数组选择框检验错误的样式
 -   0.1.141
     -   组件 [页签Tabs]  在data属性中新增自定义class属性
--   待发布
+-   0.1.142
     -  组件 [对话框Modal] 修改添加滚动条组件之后高度参数不生效问题
     -  组件 [树选择TreeSelect] 同步select组件的noborder属性,支持无边框模式
     -  组件 [级联选择器Cascader] 带默认选中问题修改
