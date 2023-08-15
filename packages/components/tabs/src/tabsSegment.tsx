@@ -51,9 +51,9 @@ export default defineComponent({
 		const setBarStyle = () => {
 			const active: HTMLElement = el.value.querySelector('.m-tabs-item--active') as HTMLElement
 
-			const index = Number(active.getAttribute('data-index'))
+			const index = Number(active?.getAttribute('data-index'))
 
-			const activeRect = active.getBoundingClientRect()
+			const activeRect = active?.getBoundingClientRect()
 
 			const listDom = el.value.querySelector('.m-tabs-list') as HTMLElement
 
