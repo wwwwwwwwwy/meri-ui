@@ -1,11 +1,11 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue';
-import props from './InputNumberProps';
-import { MIcon } from '../../icon';
+import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue'
+import props from './InputNumberProps'
+import { MIcon } from '../../icon'
 import { MButton } from '../../button'
-import * as components from "meri-icon";
-import "meri-icon/lib/style.css"
-import { FormItemContextKey } from '../../utils/injectionKey';
-import { toNumber } from 'lodash';
+import * as components from 'meri-icon'
+import 'meri-icon/lib/style.css'
+import { FormItemContextKey } from '../../utils/injectionKey'
+import { toNumber, toString } from 'lodash'
 import { ButtonType } from '../../button/src/ButtonProps'
 import { Size } from '../../utils/types'
 const InputNumber = defineComponent({
@@ -21,39 +21,40 @@ const InputNumber = defineComponent({
 		 * @param n 小数点后第 n 位
 		 * @returns 近似处理后的数
 		 */
-		const fomatFloat = function (value: any, n: number) {
+		const fomatFloat = function (value: any, digits: number) {
 			if (value === '' || value === null || typeof value === 'undefined') {
 				return value
 			}
-			var f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
-			var s = f.toString()
-			var rs = s.indexOf('.')
-			if (rs < 0 && n > 0) {
-				s += '.'
+
+			// 正则匹配小数科学记数法
+			if (/^(\d+(?:\.\d+)?)(e)([\-]?\d+)$/.test(value)) {
+				// 正则匹配小数点最末尾的0
+				var temp = /^(\d{1,}(?:,\d{3})*\.(?:0*[1-9]+)?)(0*)?$/.exec(value.toFixed(digits))
+				if (temp) {
+					return temp[1]
+				} else {
+					return value.toFixed(digits)
+				}
+			} else {
+				return '' + value
 			}
-			for (var i = s.length - s.indexOf('.'); i <= n; i++) {
-				s += '0'
-			}
-			return s
 		}
 		const inputRef = ref()
 		const actived = ref(props.autofocus)
 		const currentValue: any = ref(props.modelValue || props.defaultValue)
 		const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
 		if (!modelIsNull.value(props.modelValue)) {
-			// currentValue.value = props.modelValue + ''
-			currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
+			currentValue.value = fomatFloat(props.modelValue, props.precision || 0) + ''
 		} else if (!modelIsNull.value(props.defaultValue)) {
-			// currentValue.value = props.defaultValue + ''
-			currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
+			currentValue.value = fomatFloat(props.defaultValue, props.precision || 0) + ''
 		}
 		watch(
-			() => [props.modelValue, props.defaultValue,props.precision],
+			() => [props.modelValue, props.defaultValue, props.precision],
 			() => {
 				if (!modelIsNull.value(props.modelValue)) {
-					currentValue.value = props.modelValue + ''
+					currentValue.value = fomatFloat(props.modelValue, props.precision)
 				} else if (!modelIsNull.value(props.defaultValue)) {
-					currentValue.value = props.defaultValue + ''
+					currentValue.value = fomatFloat(props.modelValue, props.precision)
 				} else {
 					currentValue.value = ''
 				}
@@ -134,6 +135,7 @@ const InputNumber = defineComponent({
 		// }
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
+			debugger
 			let value: string | number = ''
 			if (isNull.value) {
 				value = currentValue.value
@@ -175,6 +177,7 @@ const InputNumber = defineComponent({
 		}
 		// 输入事件
 		const onInput = (event: Event) => {
+			debugger
 			const value = (event.target as HTMLInputElement)?.value
 			currentValue.value = value
 			handelValue(true, false)
@@ -254,10 +257,10 @@ const InputNumber = defineComponent({
 			currentValue.value > props.max ? (currentValue.value = props.max) : null
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
-				console.log('value1',currentValue.value,props.precision)
+				console.log('value1', currentValue.value, props.precision)
 				// value = Number(currentValue.value).toFixed(props.precision)
-				value = fomatFloat(Number(currentValue.value),props.precision||0)
-				console.log('value2',value)
+				value = fomatFloat(Number(currentValue.value), props.precision || 0)
+				console.log('value2', value)
 			} else {
 				value = Number(currentValue.value)
 			}
@@ -410,7 +413,6 @@ const InputNumber = defineComponent({
 						{prefix}
 						<div class={iconBoxClass.value as any}>
 							<input
-
 								ref={inputRef}
 								type="number"
 								min={props.min}
@@ -456,4 +458,4 @@ const InputNumber = defineComponent({
 	}
 })
 
-export default InputNumber;
+export default InputNumber
