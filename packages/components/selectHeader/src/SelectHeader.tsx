@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { defineComponent, h, ref, computed, inject } from 'vue'
+import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import { ItemType, selectKey } from '../../select/src/token'
@@ -33,7 +33,9 @@ const SelectHeader = defineComponent({
 
 		const focus = () => {
 			isActive.value = true
-			focused.value = true
+			nextTick(() => {
+				focused.value = true
+			})
 		}
 
 		const blur = () => {
@@ -53,6 +55,7 @@ const SelectHeader = defineComponent({
 		}
 
 		const getPlaceholder = computed(() => {
+			if (props.searchable && !props.multiple && getSelectNames.value) return getSelectNames.value
 			if (isShowValue.value) return ''
 			if (props.placeholder) return props.placeholder
 			return props.searchable ? '搜索或选择内容' : '请选择'
@@ -112,6 +115,9 @@ const SelectHeader = defineComponent({
 		// )
 
 		const isShowValue = computed(() => {
+			if (isActive.value && !props.multiple && props.searchable) {
+				return false
+			}
 			return getSelectItems.value && getSelectItems.value.length > 0
 		})
 
@@ -131,8 +137,7 @@ const SelectHeader = defineComponent({
 				emit('click', event)
 				return
 			}
-			isActive.value = true
-			focused.value = true
+			focus()
 			emit('click', event)
 		}
 

@@ -69,6 +69,7 @@
 		outline: none;
 		display: flex;
 		flex-wrap: wrap;
+		gap: 3px;
 		align-items: center;
 		overflow: hidden;
 		&-tags {
@@ -142,6 +143,7 @@
 			color: var(--gray-900);
 			caret-color: var(--primary-color);
 			background: inherit;
+			position: relative;
 			// vertical-align: -1px;
 			&:focus {
 				border: none;
@@ -150,7 +152,11 @@
 			&::placeholder {
 				font-size: var(--font-m);
 				color: var(--gray-400);
+				font-weight: 400;
 				line-height: 30px;
+				height: 30px;
+				position: relative;
+				top: 1px;
 			}
 		}
 

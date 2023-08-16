@@ -1,7 +1,7 @@
 <template>
 	<div class="select">
 		<section>
-			<div>无搜索</div>
+			<div>无搜索且修改滚动区域最大高度</div>
 			<m-select v-model="selectValue" :options="list" :maxScrollHeight="500"> </m-select>
 		</section>
 		<section>
