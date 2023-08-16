@@ -62,3 +62,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 -   待发布
     -  组件 [选择器Select] 修复单选搜索问题,padding优化,cancel事件抛出问题
+-   待发布
+    -  组件 [输入框Input] 新增鼠标hover显示tips需求
+    -  组件 [数字输入框InputNumber] 新增鼠标hover显示tips需求
