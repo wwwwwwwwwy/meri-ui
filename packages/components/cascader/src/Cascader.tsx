@@ -240,9 +240,9 @@ const Cascader: any = defineComponent({
 					if (!props.multiple) {
 						props.showAllLevels
 							? (inputValue.value = fullpath
-									.map((o: any) => o.name)
-									.reverse()
-									.join(props.rangeSeparator))
+								.map((o: any) => o.name)
+								.reverse()
+								.join(props.rangeSeparator))
 							: (inputValue.value = item.name)
 						// 关闭下拉框
 						selfOpen.value = false
@@ -250,7 +250,7 @@ const Cascader: any = defineComponent({
 						emit('update:modelValue', item.id)
 						emit('change', item, event)
 						nextTick(() => {
-							FormItemContext && FormItemContext?.validate('change').catch(() => {})
+							FormItemContext && FormItemContext?.validate('change').catch(() => { })
 						})
 					}
 					selectId.value = item.id
@@ -301,7 +301,7 @@ const Cascader: any = defineComponent({
 				// 触发多选选中事件
 				emit('change', multipleSelected, event)
 				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => {})
+					FormItemContext && FormItemContext?.validate('change').catch(() => { })
 				})
 			})
 		}
@@ -322,7 +322,7 @@ const Cascader: any = defineComponent({
 			// 触发tag删除事件
 			emit('removeTag', item, multipleSelected, event)
 			nextTick(() => {
-				FormItemContext && FormItemContext?.validate('change').catch(() => {})
+				FormItemContext && FormItemContext?.validate('change').catch(() => { })
 			})
 		}
 
@@ -345,7 +345,7 @@ const Cascader: any = defineComponent({
 			// 触发清空事件
 			emit('clear', event)
 			nextTick(() => {
-				FormItemContext && FormItemContext?.validate('change').catch(() => {})
+				FormItemContext && FormItemContext?.validate('change').catch(() => { })
 			})
 		}
 
@@ -397,15 +397,15 @@ const Cascader: any = defineComponent({
 		)
 
 		// 监听当前选中项变化
-		watch(
-			() => props.modelValue,
-			(newValue, oldValue) => {
-				if (selectId.value) return
-				// 初始化数据
-				itemList = reactive([props.options])
-				helpSetDefaultValue()
-			}
-		)
+		// watch(
+		// 	() => props.modelValue,
+		// 	(newValue, oldValue) => {
+		// 		if (selectId.value) return
+		// 		// 初始化数据
+		// 		itemList = reactive([props.options])
+		// 		helpSetDefaultValue()
+		// 	}
+		// )
 
 		// 事件 - 选择框获取焦点
 		const focus = () => {

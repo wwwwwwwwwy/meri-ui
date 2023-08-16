@@ -131,7 +131,7 @@ const Select = defineComponent({
 				return optionsArray.value
 			}
 			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-			const searchArr = optionsArray.value.filter(el => el.name.search(Reg) !== -1)
+			const searchArr = optionsArray.value.filter(el => el.name?.search(Reg) !== -1)
 			return searchArr.map(el => {
 				const newEl = { ...el, ...{ html: '' } }
 				newEl.html = el.name.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
@@ -349,7 +349,9 @@ const Select = defineComponent({
 		onClickOutside(
 			target,
 			event => {
-				handleCancel()
+				if (selfOpen.value) {
+					handleCancel()
+				}
 			},
 			{ ignore: [refPopup] }
 		)

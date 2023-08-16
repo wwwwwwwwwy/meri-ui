@@ -48,8 +48,10 @@ export default defineComponent({
 		// 设置 bar 样式
 		const setBarStyle = () => {
 			const active: HTMLElement = el.value.querySelector('.m-tabs-item--active') as HTMLElement
-
-			const activeRect = active.getBoundingClientRect()
+			if (!active) {
+				return
+			}
+			const activeRect = active?.getBoundingClientRect()
 
 			const listDom = el.value.querySelector('.m-tabs-list') as HTMLElement
 

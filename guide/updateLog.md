@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-08-14
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-08-16 17:15:37
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -42,16 +42,26 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   修改 select 组件的空状态显示问题
     -   解决使用 inject 注入 FormItem、Form 时报的警告
 -   0.1.138:
-    -   组件 [下拉菜单] 修复样式问题以及弹出框宽度设定
-    -   组件 [侧边栏] 修复距离左侧宽度计算
+    -   组件 [下拉菜单Dropdown] 修复样式问题以及弹出框宽度设定
+    -   组件 [侧边栏SidebarCustom] 修复距离左侧宽度计算
 -   0.1.139
-    -   组件 [表格] 修改最后一行没有下横线
-    -   组件 [树] 增加功能，tree节点数据hideCheckbox为true时隐藏节点的checkbox
-    -   组件 [树选择] 添加loading属性，控制数据为空时是否展示loading动画
+    -   组件 [表格Table] 修改最后一行没有下横线
+    -   组件 [树Tree] 增加功能，tree节点数据hideCheckbox为true时隐藏节点的checkbox
+    -   组件 [树选择TreeSelect] 添加loading属性，控制数据为空时是否展示loading动画
 -   0.1.140
-    -   样式 (表单) 新增表单的时间选择器、数组选择框检验错误的样式
+    -   样式 (表单Form) 新增表单的时间选择器、数组选择框检验错误的样式
 -   0.1.141
     -   组件 [页签Tabs]  在data属性中新增自定义class属性
+-   0.1.142
+    -  组件 [对话框Modal] 修改添加滚动条组件之后高度参数不生效问题
+    -  组件 [树选择TreeSelect] 同步select组件的noborder属性,支持无边框模式
+    -  组件 [级联选择器Cascader] 带默认选中问题修改
+    -  组件 [页签Tabs] 报错处理
 -   待发布
-    -  组件 [对话框] 修改添加滚动条组件之后高度参数不生效问题
-    -  组件 [树选择] 同步select组件的noborder属性,支持无边框模式
+    -  组件 [提示说明Tips] 修改darkTransparent主题下的三角错位
+
+-   待发布
+    -  组件 [选择器Select] 修复单选搜索问题,padding优化,cancel事件抛出问题
+-   待发布
+    -  组件 [输入框Input] 新增鼠标hover显示tips需求
+    -  组件 [数字输入框InputNumber] 新增鼠标hover显示tips需求
