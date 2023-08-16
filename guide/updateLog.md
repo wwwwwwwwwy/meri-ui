@@ -57,3 +57,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树选择TreeSelect] 同步select组件的noborder属性,支持无边框模式
     -  组件 [级联选择器Cascader] 带默认选中问题修改
     -  组件 [页签Tabs] 报错处理
+-   待发布
+    -  组件 [提示说明Tips] 修改darkTransparent主题下的三角错位
+
