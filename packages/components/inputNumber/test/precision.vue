@@ -1,5 +1,5 @@
 <template>
-  <m-input-number v-model="dataVal" placeholder="输入数字" :precision="1"></m-input-number>
+  <m-input-number v-model="dataVal" placeholder="输入数字" :precision="15"></m-input-number>
 </template>
 <script>
 export default {

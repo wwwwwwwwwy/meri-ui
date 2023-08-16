@@ -65,3 +65,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发布
     -  组件 [输入框Input] 新增鼠标hover显示tips需求
     -  组件 [数字输入框InputNumber] 新增鼠标hover显示tips需求
+    -  组件 [数字输入框InputNumber] 修改 precision 属性的类型为number 类型，修改科学计数法转换为string类型时的转换问题

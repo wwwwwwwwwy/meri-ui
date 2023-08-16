@@ -1,4 +1,4 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue'
+import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref } from 'vue'
 import props from './InputNumberProps'
 import { MIcon } from '../../icon'
 import { MButton } from '../../button'
@@ -170,7 +170,6 @@ const InputNumber = defineComponent({
 		}
 		// 输入事件
 		const onInput = (event: Event) => {
-			debugger
 			const value = (event.target as HTMLInputElement)?.value
 			currentValue.value = value
 			handelValue(true, false)
