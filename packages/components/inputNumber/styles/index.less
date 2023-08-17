@@ -15,7 +15,7 @@
 	position: relative;
 	-webkit-appearance: none;
 	user-select: none;
-	.m-input-number-box {
+	.m-input-number-box{
 		input{
 			white-space: nowrap;
 			overflow: hidden;
@@ -345,6 +345,13 @@
 	position: relative;
 	-webkit-appearance: none;
 	user-select: none;
+	.m-input-number-i-box {
+		input{
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
 	&.disabled {
 		--cursor: not-allowed;
 		cursor: var(--cursor);
@@ -523,4 +530,9 @@
 			}
 		}
 	}
+}
+.inputInner{
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }

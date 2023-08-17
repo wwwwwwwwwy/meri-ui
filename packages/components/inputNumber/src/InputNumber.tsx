@@ -1,15 +1,15 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref } from 'vue'
-import props from './InputNumberProps'
-import { MIcon } from '../../icon'
+import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref} from 'vue';
+import props from './InputNumberProps';
+import { MIcon } from '../../icon';
 import { MButton } from '../../button'
-import * as components from 'meri-icon'
-import 'meri-icon/lib/style.css'
-import { FormItemContextKey } from '../../utils/injectionKey'
-import { toNumber, toString } from 'lodash'
+import * as components from "meri-icon";
+import "meri-icon/lib/style.css"
+import { FormItemContextKey } from '../../utils/injectionKey';
+import { toNumber } from 'lodash';
 import { ButtonType } from '../../button/src/ButtonProps'
 import { Size } from '../../utils/types'
 import Tips from '../../popover/src/Popover'
-import { useEventListener, templateRef } from '@vueuse/core'
+import { useEventListener,templateRef } from '@vueuse/core'
 const InputNumber = defineComponent({
 	name: 'InputNumber',
 	props,
@@ -23,40 +23,39 @@ const InputNumber = defineComponent({
 		 * @param n 小数点后第 n 位
 		 * @returns 近似处理后的数
 		 */
-		const fomatFloat = function (value: any, digits: number) {
+		const fomatFloat = function (value: any, n: number) {
 			if (value === '' || value === null || typeof value === 'undefined') {
 				return value
 			}
-
-			// 正则匹配小数科学记数法
-			if (/^(\d+(?:\.\d+)?)(e)([\-]?\d+)$/.test(value)) {
-				// 正则匹配小数点最末尾的0
-				var temp = /^(\d{1,}(?:,\d{3})*\.(?:0*[1-9]+)?)(0*)?$/.exec(value.toFixed(digits))
-				if (temp) {
-					return temp[1]
-				} else {
-					return value.toFixed(digits)
-				}
-			} else {
-				return '' + value
+			var f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
+			var s = f.toString()
+			var rs = s.indexOf('.')
+			if (rs < 0 && n > 0) {
+				s += '.'
 			}
+			for (var i = s.length - s.indexOf('.'); i <= n; i++) {
+				s += '0'
+			}
+			return s
 		}
 		const inputRef = ref()
 		const actived = ref(props.autofocus)
 		const currentValue: any = ref(props.modelValue || props.defaultValue)
 		const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
 		if (!modelIsNull.value(props.modelValue)) {
-			currentValue.value = fomatFloat(props.modelValue, props.precision || 0) + ''
+			// currentValue.value = props.modelValue + ''
+			currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
 		} else if (!modelIsNull.value(props.defaultValue)) {
-			currentValue.value = fomatFloat(props.defaultValue, props.precision || 0) + ''
+			// currentValue.value = props.defaultValue + ''
+			currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
 		}
 		watch(
-			() => [props.modelValue, props.defaultValue, props.precision],
+			() => [props.modelValue, props.defaultValue,props.precision],
 			() => {
 				if (!modelIsNull.value(props.modelValue)) {
-					currentValue.value = fomatFloat(props.modelValue, props.precision)
+					currentValue.value = props.modelValue + ''
 				} else if (!modelIsNull.value(props.defaultValue)) {
-					currentValue.value = fomatFloat(props.modelValue, props.precision)
+					currentValue.value = props.defaultValue + ''
 				} else {
 					currentValue.value = ''
 				}
@@ -128,7 +127,6 @@ const InputNumber = defineComponent({
 		}
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
-			debugger
 			let value: string | number = ''
 			if (isNull.value) {
 				value = currentValue.value
@@ -154,7 +152,7 @@ const InputNumber = defineComponent({
 			// 如果输入的非数字（--,++等）
 			currentValue.value = currentValue.value || currentValue.value === 0 ? Number(currentValue.value) : null
 			if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
-				;(event.target as HTMLInputElement).value = ''
+				(event.target as HTMLInputElement).value = ''
 			}
 			//处理精度
 			// handelPrecision()
@@ -249,7 +247,8 @@ const InputNumber = defineComponent({
 			currentValue.value > props.max ? (currentValue.value = props.max) : null
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
-				value = fomatFloat(Number(currentValue.value), props.precision || 0)
+				// value = Number(currentValue.value).toFixed(props.precision)
+				value = fomatFloat(Number(currentValue.value),props.precision||0)
 			} else {
 				value = Number(currentValue.value)
 			}
@@ -291,8 +290,8 @@ const InputNumber = defineComponent({
 		const isSingleTips = useIsShowTips(single)
 		return () => {
 			// 带数字输入框的后插槽内容
-			let suffixText
-			let input = null
+			let suffixText;
+			let input = null;
 			if (slots.suffix) {
 				suffixText = <div class="suffix-text">{slots.suffix()}</div>
 			}
@@ -308,20 +307,19 @@ const InputNumber = defineComponent({
 			}
 
 			// tips提示
-			input = (
-				<Tips
+			input = <Tips
 					v-slots={{ content }}
 					trigger="manually"
 					style="padding:8px;"
 					isOpen={isSingleTips}
 					placement="top"
-					theme="light"
-					showArrow={true}
-				>
-					<input
+					theme="dark"
+					showArrow={false}> 
+						<input
 						// ref={inputRef}
 						ref="inputRef"
 						type="number"
+						class='inputInner'
 						min={props.min}
 						max={props.max}
 						value={currentValue.value}
@@ -334,9 +332,8 @@ const InputNumber = defineComponent({
 						onFocus={onFocus}
 						onInput={onInput}
 						onChange={onChange}
-					></input>
-				</Tips>
-			)
+						></input>
+					</Tips> 
 			//提示信息
 			const message = props.errorText.trim() !== '' ? <span class="m-input-tips">{props.errorText}</span> : ''
 			let last = null
@@ -363,7 +360,9 @@ const InputNumber = defineComponent({
 							</span>
 						}
 						{prefix}
-						<div class="m-input-number-i-box">{input}</div>
+						<div class="m-input-number-i-box">
+							{input}
+						</div>
 						{suffix}
 						{
 							<span
@@ -388,7 +387,9 @@ const InputNumber = defineComponent({
 			} else if (props.controls == 'rightButton') {
 				last = (
 					<div class={classVars.value as any} style={styleVars.value as any}>
-						<div class={rightButtonClass.value as any}>{input}</div>
+						<div class={rightButtonClass.value as any}>
+							{input}
+						</div>
 						{suffixText}
 						{message}
 					</div>
@@ -414,7 +415,9 @@ const InputNumber = defineComponent({
 							''
 						)}
 						{prefix}
-						<div class={iconBoxClass.value as any}>{input}</div>
+						<div class={iconBoxClass.value as any}>
+							{input}
+						</div>
 						{suffix}
 						{props.controls !== 'normal' ? (
 							<span
@@ -443,4 +446,4 @@ const InputNumber = defineComponent({
 	}
 })
 
-export default InputNumber
+export default InputNumber;
