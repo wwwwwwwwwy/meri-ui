@@ -15,6 +15,11 @@
   -webkit-appearance: none;
   user-select: none;
 }
+.m-input-number .m-input-number-box input {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .m-input-number.disabled {
   --cursor: not-allowed;
   cursor: var(--cursor);

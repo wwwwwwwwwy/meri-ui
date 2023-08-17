@@ -261,8 +261,8 @@ const Input = defineComponent({
                     style="padding:8px;"
                     isOpen={isShowTips}
                     placement="top"
-                    theme="light"
-                    showArrow={true}> 
+                    theme="dark"
+                    showArrow={false}> 
                         <input ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;       
                     </Tips>     
             }
