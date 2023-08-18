@@ -75,7 +75,9 @@ sidebarDepth: 2
 | type               | string              |year/month/date/datetime/yearrange/monthrange/daterange/datetimerange | date         | 日期类型                                                              |
 | placeholder        | string               | --                                                    |选择日期              | 提示文案                                                  |
 | scope              | string               | --                                                    |''                | 限定可选时间段                                                |
-| timePicker         | object               | '{format:"hms",stepH:1,stepM:15,stepS:15}'     |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                                                |
+| timePicker         | object               | '{format:"hms",stepH:1,stepM:15,stepS:15}'     |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，
+modelValue,scope依然由日期组件控制）                                                |
+| placement          | string               |  topLeft/topRight/bottomLeft/bottomRight        |--                              | 弹窗方向 
 
 ### Events
 
