@@ -62,6 +62,10 @@ const inputProps = {
     suffixIcon: {
         type: String as PropType<string>
     },
+    autofocus: {
+        type: Boolean as PropType<boolean>,
+        default:false
+    }
 } as const;
 
 
