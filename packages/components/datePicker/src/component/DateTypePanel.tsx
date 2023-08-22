@@ -3,11 +3,11 @@
  */
 import dayjs from 'dayjs';
 import _ from 'lodash';
-import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
-import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
+import { defineComponent, h, PropType, computed, ref, watch } from 'vue';
+import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from "meri-icon";
 import MSelect from "../../../select";
-import {helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue, helpGetTdCurrentClassName} from './dateTool';
-import {DaterangePanelProps} from './DaterangePanelProps'
+import { helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue, helpGetTdCurrentClassName } from './dateTool';
+import { DaterangePanelProps } from './DaterangePanelProps'
 
 const DateTypePanel = defineComponent({
     name: "DateTypePanel",
@@ -18,7 +18,7 @@ const DateTypePanel = defineComponent({
         IconMeriComponentArrowRight,
         MSelect
     },
-    setup: function (props, {slots, attrs, emit}) {
+    setup: function (props, { slots, attrs, emit }) {
         // 当前年
         const currentYear = new Date().getFullYear();
         // 当前月
@@ -79,13 +79,13 @@ const DateTypePanel = defineComponent({
         }
 
         // 帮助 - 是否是今天
-        const helpGetIsToday = ({value, actualMonth, actualYear}: DayItem) => {
+        const helpGetIsToday = ({ value, actualMonth, actualYear }: DayItem) => {
             const selectedDay = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             return dayjs().format('YYYY.MM.DD') === selectedDay;
         }
 
         // 帮助 - 是否是当前选中天
-        const helpGetIsCurrent = ({value, actualMonth, actualYear}: DayItem) => {
+        const helpGetIsCurrent = ({ value, actualMonth, actualYear }: DayItem) => {
             const currentDay = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
                 return selectedResult.value === currentDay;
@@ -98,7 +98,7 @@ const DateTypePanel = defineComponent({
         let years = computed(() => {
             let list = [];
             for (let i = 1900; i <= 2050; i++) {
-                list.push({id: i.toString(), name: `${i}年`});
+                list.push({ id: i.toString(), name: `${i}年` });
             }
             return list;
         })
@@ -106,7 +106,7 @@ const DateTypePanel = defineComponent({
         let months = computed(() => {
             let list = [];
             for (let i = 1; i <= 12; i++) {
-                list.push({id: i.toString(), name: `${i}月`});
+                list.push({ id: i.toString(), name: `${i}月` });
             }
             return list;
         })
@@ -126,7 +126,7 @@ const DateTypePanel = defineComponent({
             const firstDayWeek = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).day();
             let list: DayItem[] = [];
             for (let i = 0; i < 42; i++) {
-                let item: DayItem = {id: 0, value: ''}
+                let item: DayItem = { id: 0, value: '' }
                 // 1. 选择单独的某一天：前后补充临近月份的数据；2. 选择范围：前后补充空格
                 if (firstDayWeek > i) {
                     // if (!props.isRange) {
@@ -186,7 +186,7 @@ const DateTypePanel = defineComponent({
                 startTimeResult.value = newValue.startTime;
                 endTimeResult.value = newValue.endTime;
             }
-        }, {deep: true})
+        }, { deep: true })
 
         // 监听年份变更
         watch(() => selectedYear.value, (newValue: any) => {
@@ -194,8 +194,8 @@ const DateTypePanel = defineComponent({
             let startTime = dayjs(`${newValue}.${selectedMonth.value}.01`).format('YYYY.MM.DD');
             // 当前选中月的最后一天
             let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
-            emit('handlePanelShowChange', {startTime, endTime})
-        }, {immediate: true})
+            emit('handlePanelShowChange', { startTime, endTime })
+        }, { immediate: true })
 
         // 监听月份变更
         watch(() => selectedMonth.value, (newValue: any) => {
@@ -203,12 +203,12 @@ const DateTypePanel = defineComponent({
             let startTime = dayjs(`${selectedYear.value}.${newValue}.01`).format('YYYY.MM.DD');
             // 当前选中月的最后一天
             let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
-            emit('handlePanelShowChange', {startTime, endTime})
-        }, {immediate: true})
+            emit('handlePanelShowChange', { startTime, endTime })
+        }, { immediate: true })
 
         /*事件 - 开始*/
         // 事件 - 天选中事件
-        const handleDayClick = ({value, actualMonth, actualYear, disabled, type}: DayItem, event: Event) => {
+        const handleDayClick = ({ value, actualMonth, actualYear, disabled, type }: DayItem, event: Event) => {
             // 空白、禁用直接返回
             if (!value || disabled) return;
             selectedDate.value = value;
@@ -224,7 +224,7 @@ const DateTypePanel = defineComponent({
                     endTime
                 } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, selectValue);
 
-                emit('change', {startTime, endTime}, selectValue, type);
+                emit('change', { startTime, endTime }, selectValue, type);
             }
         }
         // 事件 - 年份切换
@@ -249,8 +249,8 @@ const DateTypePanel = defineComponent({
         }
 
         // 事件(区间) - 单元格鼠标移入事件
-        const handleDayMouseenter = ({value, actualMonth, actualYear, disabled}: DayItem) => {
-            const {startTime, endTime} = props.selectResult || {};
+        const handleDayMouseenter = ({ value, actualMonth, actualYear, disabled }: DayItem) => {
+            const { startTime, endTime } = props.selectResult || {};
             // 无需处理鼠标移入事件：1.日期单选；2.开始、结束时间都已选择；3.前后补充的非本月数据；4.禁用
             if ((startTime && endTime) || !value || disabled) return;
 
@@ -318,6 +318,7 @@ const DateTypePanel = defineComponent({
                                 v-slots={yearSelectSlot}
                                 v-model={selectedYear.value}
                                 options={years.value}
+                                virtual
                             />
                             <IconMeriComponentArrowRight
                                 color='#8B949E'
@@ -339,6 +340,7 @@ const DateTypePanel = defineComponent({
                             />
                             <MSelect
                                 menuSize="min"
+                                virtual
                                 v-slots={monthSelectSlot}
                                 v-model={selectedMonth.value}
                                 options={months.value}
@@ -372,11 +374,11 @@ const DateTypePanel = defineComponent({
                                                     'YYYY.MM.DD',
                                                     props.otherPanelShow
                                                 ) ? 'range' : '',
-                                                    helpGetTdCurrentClassName(
-                                                        props.isRange,
-                                                        props.selectResult,
-                                                        `${tdItem.actualYear}.${tdItem.actualMonth}.${tdItem.value}`
-                                                    )
+                                                helpGetTdCurrentClassName(
+                                                    props.isRange,
+                                                    props.selectResult,
+                                                    `${tdItem.actualYear}.${tdItem.actualMonth}.${tdItem.value}`
+                                                )
                                                 ]}
                                             >
                                                 <div
@@ -399,7 +401,7 @@ const DateTypePanel = defineComponent({
                                                         }}
                                                     >{tdItem.value}</span>
                                                     {helpGetIsToday(tdItem) &&
-                                                    <span class='date-node__dot'></span>}
+                                                        <span class='date-node__dot'></span>}
                                                 </div>
                                             </td>))}
                                         </tr>

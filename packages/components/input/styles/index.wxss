@@ -368,6 +368,7 @@ textarea::-ms-input-placeholder {
 .m-input .inner-input.focus,
 .m-input-textarea .inner-input.focus {
   border: 1px solid var(--blue-500);
+  caret-color: var(--blue-500);
 }
 .m-input .inner-input input,
 .m-input-textarea .inner-input input,
