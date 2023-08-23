@@ -68,3 +68,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [数字输入框InputNumber] 新增autofocus属性
     -  组件 [按钮Button] 新增link类型的蓝色loading态
     -  组件 [页码Pagination] 按钮不居中样式
+    -  组件 [页码loading] loadTextOptions 默认不展示加载中
