@@ -279,7 +279,7 @@ export default defineComponent({
                                             !props.progressBar && props?.loadTextOptions?.text ?
                                                 <div style={props.loadTextOptions.style}
                                                     class="m-loading-load-text">{props?.loadTextOptions?.text}</div> : <div style={props.loadTextOptions.style}
-                                                        class="m-loading-load-text">加载中</div>
+                                                        class="m-loading-load-text"></div>
                                         }
                                     </div>
 
