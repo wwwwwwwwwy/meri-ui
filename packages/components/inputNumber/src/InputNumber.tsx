@@ -1,4 +1,4 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick } from 'vue';
+import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref} from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
 import { MButton } from '../../button'
@@ -8,6 +8,8 @@ import { FormItemContextKey } from '../../utils/injectionKey';
 import { toNumber } from 'lodash';
 import { ButtonType } from '../../button/src/ButtonProps'
 import { Size } from '../../utils/types'
+import Tips from '../../popover/src/Popover'
+import { useEventListener,templateRef } from '@vueuse/core'
 const InputNumber = defineComponent({
 	name: 'InputNumber',
 	props,
@@ -123,15 +125,6 @@ const InputNumber = defineComponent({
 		const onFocuChange = () => {
 			actived.value = !actived.value
 		}
-		// function handelPrecision() {
-		// 	if (props.precision || props.precision === 0) {
-		// 		if (parseInt(currentValue.value, 10) === currentValue.value && currentValue.value !== 0) {
-		// 			currentValue.value = currentValue.value
-		// 		} else {
-		// 			currentValue.value = currentValue.value === 0 ? 0 : fomatFloat(currentValue.value, props.precision)
-		// 		}
-		// 	}
-		// }
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
 			let value: string | number = ''
@@ -159,7 +152,7 @@ const InputNumber = defineComponent({
 			// 如果输入的非数字（--,++等）
 			currentValue.value = currentValue.value || currentValue.value === 0 ? Number(currentValue.value) : null
 			if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
-				;(event.target as HTMLInputElement).value = ''
+				(event.target as HTMLInputElement).value = ''
 			}
 			//处理精度
 			// handelPrecision()
@@ -254,10 +247,8 @@ const InputNumber = defineComponent({
 			currentValue.value > props.max ? (currentValue.value = props.max) : null
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
-				console.log('value1',currentValue.value,props.precision)
 				// value = Number(currentValue.value).toFixed(props.precision)
 				value = fomatFloat(Number(currentValue.value),props.precision||0)
-				console.log('value2',value)
 			} else {
 				value = Number(currentValue.value)
 			}
@@ -279,9 +270,28 @@ const InputNumber = defineComponent({
 			}
 		}
 
+		// tips提示
+		const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
+			const isShowTips = ref(false)
+			useEventListener(target, 'mouseenter', evt => {
+				isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+			})
+			useEventListener(target, 'mouseleave', evt => {
+				isShowTips.value = false
+			})
+			return isShowTips
+		}
+
+		const content = () => {
+			return slots.default?.() || <span>{currentValue.value}</span>
+		}
+
+		const single = templateRef<HTMLElement>('inputRef', null)
+		const isSingleTips = useIsShowTips(single)
 		return () => {
 			// 带数字输入框的后插槽内容
-			let suffixText
+			let suffixText;
+			let input = null;
 			if (slots.suffix) {
 				suffixText = <div class="suffix-text">{slots.suffix()}</div>
 			}
@@ -295,6 +305,35 @@ const InputNumber = defineComponent({
 			if (props.suffix) {
 				suffix = <span class="m-input-number-suffix">{props.suffix}</span>
 			}
+
+			// tips提示
+			input = <Tips
+					v-slots={{ content }}
+					trigger="manually"
+					style="padding:8px;"
+					isOpen={isSingleTips}
+					placement="top"
+					theme="dark"
+					showArrow={false}> 
+						<input
+						// ref={inputRef}
+						ref="inputRef"
+						type="number"
+						class='inputInner'
+						min={props.min}
+						max={props.max}
+						value={currentValue.value}
+						autofocus={props.autofocus}
+						readonly={props.disabled}
+						placeholder={props.placeholder}
+						onFocusin={onFocuChange}
+						onFocusout={onFocuChange}
+						onBlur={onBlur}
+						onFocus={onFocus}
+						onInput={onInput}
+						onChange={onChange}
+						></input>
+					</Tips> 
 			//提示信息
 			const message = props.errorText.trim() !== '' ? <span class="m-input-tips">{props.errorText}</span> : ''
 			let last = null
@@ -304,7 +343,6 @@ const InputNumber = defineComponent({
 				last = (
 					<div class={classVars.value as any} style={styleVars.value as any}>
 						{
-							//<IconMeriActionAdd size={13} color={'#1B2129'} ></IconMeriActionAdd>
 							<span
 								class={leftControlsClass.value as any}
 								onMousedown={() => onMousedown('-')}
@@ -323,22 +361,7 @@ const InputNumber = defineComponent({
 						}
 						{prefix}
 						<div class="m-input-number-i-box">
-							<input
-								ref={inputRef}
-								type="number"
-								min={props.min}
-								max={props.max}
-								value={currentValue.value}
-								autofocus={props.autofocus}
-								readonly={props.disabled}
-								placeholder={props.placeholder}
-								onFocusin={onFocuChange}
-								onFocusout={onFocuChange}
-								onBlur={onBlur}
-								onFocus={onFocus}
-								onInput={onInput}
-								onChange={onChange}
-							></input>
+							{input}
 						</div>
 						{suffix}
 						{
@@ -365,23 +388,7 @@ const InputNumber = defineComponent({
 				last = (
 					<div class={classVars.value as any} style={styleVars.value as any}>
 						<div class={rightButtonClass.value as any}>
-							<input
-								title={attrs.title as any}
-								ref={inputRef}
-								type="number"
-								min={props.min}
-								max={props.max}
-								value={currentValue.value}
-								autofocus={props.autofocus}
-								readonly={props.disabled}
-								placeholder={props.placeholder}
-								onFocusin={onFocuChange}
-								onFocusout={onFocuChange}
-								onBlur={onBlur}
-								onFocus={onFocus}
-								onInput={onInput}
-								onChange={onChange}
-							></input>
+							{input}
 						</div>
 						{suffixText}
 						{message}
@@ -409,24 +416,7 @@ const InputNumber = defineComponent({
 						)}
 						{prefix}
 						<div class={iconBoxClass.value as any}>
-							<input
-
-								ref={inputRef}
-								type="number"
-								min={props.min}
-								max={props.max}
-								value={currentValue.value}
-								autofocus={props.autofocus}
-								readonly={props.disabled}
-								placeholder={props.placeholder}
-								title={attrs.title as any}
-								onFocusin={onFocuChange}
-								onFocusout={onFocuChange}
-								onBlur={onBlur}
-								onFocus={onFocus}
-								onInput={onInput}
-								onChange={onChange}
-							></input>
+							{input}
 						</div>
 						{suffix}
 						{props.controls !== 'normal' ? (

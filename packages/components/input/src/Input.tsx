@@ -4,6 +4,7 @@ import { defineComponent, h, inject, nextTick, ref } from 'vue';
 import inputProps from "./InputProps"
 import { IconMeriComponentCancel, IconMeriActionLock } from 'meri-icon'
 import * as components from "meri-icon";
+import Tips from '../../popover/src/Popover'
 
 import "meri-icon/lib/style.css"
 import { FormItemContextKey } from '../../utils/injectionKey';
@@ -19,8 +20,10 @@ const Input = defineComponent({
         const showPsd = templateRef<HTMLElement>('showPsd');
         const classNames = ref(new Set([]));
         const classNamesInner = ref(new Set([]));
+        const isShowTips = ref(true)
         let show = ref(props.showPassword);
-
+        // const autofocus = ref(props.autofocus)
+        // console.log('autofocus',autofocus.value)
         if (props.type != 'textarea') {
             classNames.value.add('m-input');
             classNames.value.delete('m-input-textarea');
@@ -32,7 +35,14 @@ const Input = defineComponent({
         if (props.disabled) classNames.value.add("disabled");
         // 有错误信息是添加错误信息
         if (props.errorText) classNamesInner.value.add("error");
-
+        
+        useEventListener(input, 'mouseenter', (e: Event) => {
+            isShowTips.value = (input.value.scrollWidth > input.value.clientWidth) ? true : false;
+        })
+    
+        useEventListener(input, 'mouseleave', (e: Event) => {
+            isShowTips.value = false
+        })
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
@@ -55,7 +65,7 @@ const Input = defineComponent({
             emit("blur", e)
             nextTick(()=>{
                 FormItemContext && FormItemContext?.validate('blur').catch(() => { })
-            })
+            })    
         })
         // keyup
         useEventListener(input || textarea, 'keyup', (e) => {
@@ -183,7 +193,6 @@ const Input = defineComponent({
                     showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.modelValue.length}/{props.maxlength}</div> : null;
                     if (props.modelValue.length / props.maxlength > 1) {
                         showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.maxlength}/{props.maxlength}</div> : null;
-
                     }
                     if (props.errorText) {
                         classNamesInner.value.add("error");
@@ -227,6 +236,9 @@ const Input = defineComponent({
                     return value + 'px';
                 }
             }
+            const content = () => {
+				return slots.default?.() || <span>{props.modelValue}</span>
+			}
 
             // 输入框
             let input = null;
@@ -236,27 +248,37 @@ const Input = defineComponent({
             const CurrenIcon = components[type];
             if (props.type === "password") {
                 showPsdIcon = props.modelValue?.length && props.showPassword ? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={16} hoverColor={`var(--blue-500)`}></CurrenIcon> </div> : null;
-                input = <input ref="input" style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
+                input = <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
             } else if (props.type === "vericode") {
-                input = <input ref="input" style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
+                input = <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
-                input = <textarea auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                input = <textarea autofocus={props.autofocus && !props.disabled} auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
-                input = <input ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                input =   
+                    <Tips
+                    v-slots={{ content }}
+                    trigger="manually"
+                    style="padding:8px;"
+                    isOpen={isShowTips}
+                    placement="top"
+                    theme="dark"
+                    showArrow={false}> 
+                        <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;       
+                    </Tips>     
             }
             return (
                 <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? isPercentage(props.width) : '' }} >
                     {prefixText}
-                    <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
-                        {prefixIcon}
-                        {input}
-                        {total}
-                        {suffixIcon}
-                        {showPsdIcon}
-                        {message}
-                        {vericodeText}
-                        {showWordLimit}
-                    </div>
+                        <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
+                            {prefixIcon}
+                            {input}
+                            {total}
+                            {suffixIcon}
+                            {showPsdIcon}
+                            {message}
+                            {vericodeText}
+                            {showWordLimit}
+                        </div>
                     {suffixText}
                 </div>
             )

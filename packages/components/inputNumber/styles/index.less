@@ -15,15 +15,13 @@
 	position: relative;
 	-webkit-appearance: none;
 	user-select: none;
-
-	// &:hover {
-	//     border-color: var(--blue-500);
-	// }
-
-	// &.actived {
-	//     border-color: var(--blue-500);
-	// }
-
+	.m-input-number-box{
+		input{
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
 	&.disabled {
 		--cursor: not-allowed;
 		cursor: var(--cursor);
@@ -347,6 +345,13 @@
 	position: relative;
 	-webkit-appearance: none;
 	user-select: none;
+	.m-input-number-i-box {
+		input{
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
 	&.disabled {
 		--cursor: not-allowed;
 		cursor: var(--cursor);
@@ -525,4 +530,9 @@
 			}
 		}
 	}
+}
+.inputInner{
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }

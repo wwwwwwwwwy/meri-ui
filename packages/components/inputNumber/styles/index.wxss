@@ -15,6 +15,11 @@
   -webkit-appearance: none;
   user-select: none;
 }
+.m-input-number .m-input-number-box input {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .m-input-number.disabled {
   --cursor: not-allowed;
   cursor: var(--cursor);
@@ -302,6 +307,11 @@
   -webkit-appearance: none;
   user-select: none;
 }
+.m-input-number-i .m-input-number-i-box input {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .m-input-number-i.disabled {
   --cursor: not-allowed;
   cursor: var(--cursor);
@@ -450,4 +460,9 @@
 .m-input-number-i-box > input::-webkit-outer-spin-button,
 .m-input-number-i-box > input::-webkit-inner-spin-button {
   -webkit-appearance: none;
+}
+.inputInner {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
