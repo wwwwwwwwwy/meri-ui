@@ -1,27 +1,41 @@
 <template>
-	<m-input-number v-model="dataVal" placeholder="输入数字" :precision="15"></m-input-number>
-	<br />
-	<span>{{ dataVal }}</span>
-	<br />
-	<span>{{ num }}</span>
+	<div class="file">
+		<div class="upload-style">
+			<m-image-upload
+				:limit="3"
+				:multiple="true"
+				@preview="preview"
+				action="https://gapmdev.persagy.com/api/upload/fms"
+			></m-image-upload>
+		</div>
+	</div>
 </template>
-<script>
-export default {
-	data() {
-		return {
-			dataVal: 0.000000013,
-			num: 0.0000000013
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+	setup() {
+		const preview = () => {
+			alert('preview')
 		}
-	},
-	methods: {
-		blur() {
-			console.log('blur')
-		}
-	},
-	watch: {
-		dataVal() {
-			console.log(this.dataVal)
+		return { preview }
+	}
+})
+</script>
+<style scoped lang="less">
+.file {
+	width: 100%;
+
+	.upload-style {
+		margin-top: 10px;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+
+		& > * {
+			margin: 0 20px;
 		}
 	}
 }
-</script>
+</style>

@@ -17,7 +17,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 const ImageUpload = defineComponent({
 	name: 'ImageUpload',
 	props: imageUploadProps,
-	emits: ['delete', 'upload', 'update:files'],
+	emits: ['delete', 'upload', 'update:files', 'preview'],
 	components: {
 		Button
 	},
@@ -319,6 +319,8 @@ const ImageUpload = defineComponent({
 
 		// 预览当前图片
 		const previewImage = (item: FileType) => {
+			// 提前出发预览的事件
+			emit('preview', item)
 			const index = files.indexOf(item)
 			showPreviewIndex.value = index
 			showPreview.value = true
