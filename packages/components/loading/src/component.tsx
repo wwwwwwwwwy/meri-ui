@@ -15,10 +15,10 @@ import {
     Transition,
     watch, CSSProperties,
 } from 'vue';
-import {useZIndex} from "../../utils/z-index";
+import { useZIndex } from "../../utils/z-index";
 import illustration from '../../illustration'
 import button from "../../button";
-import {isElement, random} from "lodash";
+import { isElement, random } from "lodash";
 import lottie from './lottie'
 // @ts-ignore
 import planeJson from "../../../static/json/plane.json"
@@ -79,7 +79,7 @@ const loadingProps = {
     },
     // 加载文案配置
     loadTextOptions: {
-        default: {text: "", style: {}}
+        default: { text: "", style: {} }
     },
     // 调用方式
     callMethod: {
@@ -92,7 +92,7 @@ const loadingProps = {
     },
     //加载图标样式
     loadIconStyle: {
-        default: {width: "220px", height: "220px"},
+        default: { width: "220px", height: "220px" },
         type: Object as PropType<CSSProperties>
     }
 };
@@ -263,7 +263,7 @@ export default defineComponent({
                                 class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null, props.customClass ? props.customClass : null]}
                                 style={
                                     {
-                                        ...style.value, ...{"--progress-bar": `${progress.value}%`},
+                                        ...style.value, ...{ "--progress-bar": `${progress.value}%` },
                                     }
                                 }
                             >
@@ -273,12 +273,13 @@ export default defineComponent({
                                     <div v-Show={state.value === 0} class="m-loading-load">
                                         <div
                                             class={['m-loading-animation', 'm-loading-lottieName-' + props.lottieName]}>
-                                            <lottie loadIconStyle={props.loadIconStyle} animationData={animationDataMap[props.lottieName]}/>
+                                            <lottie loadIconStyle={props.loadIconStyle} animationData={animationDataMap[props.lottieName]} />
                                         </div>
                                         {
                                             !props.progressBar && props?.loadTextOptions?.text ?
                                                 <div style={props.loadTextOptions.style}
-                                                     class="m-loading-load-text">加载中</div> : null
+                                                    class="m-loading-load-text">{props?.loadTextOptions?.text}</div> : <div style={props.loadTextOptions.style}
+                                                        class="m-loading-load-text"></div>
                                         }
                                     </div>
 
