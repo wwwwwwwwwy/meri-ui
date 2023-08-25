@@ -20,7 +20,7 @@ export type ThemeType = 'dark' | 'light' | 'darkTransparent'
 export type PopoverClass = string | Array<string> | Record<string, string>
 export const popoverProps = {
 	isOpen: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: false
 	},
 	position: {
@@ -36,7 +36,7 @@ export const popoverProps = {
 		default: 8
 	},
 	content: {
-		type: String,
+		type: String as PropType<string>,
 		default: ''
 	},
 	trigger: {
@@ -44,28 +44,34 @@ export const popoverProps = {
 		default: 'hover'
 	},
 	showAnimation: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: true
 	},
 	mouseEnterDelay: {
-		type: Number,
+		type: Number as PropType<number>,
 		default: 150
 	},
 	mouseLeaveDelay: {
-		type: Number,
+		type: Number as PropType<number>,
 		default: 100
 	},
 	disabled: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: false
 	},
 	showArrow: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: true
 	},
-	width: String,
-	height: String,
-	zIndex: Number,
+	width: {
+		type: String as PropType<string>,
+	},
+	height: {
+		type: String as PropType<string>,
+	},
+	zIndex: {
+		type: Number as PropType<number>,
+	},
 	popoverClass: {
 		type: [String, Array, Object] as PropType<PopoverClass>,
 		default: ''
@@ -79,17 +85,17 @@ export const popoverProps = {
 		default: ''
 	},
 	userCapture: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: true
 	},
 	virtualRef: Object as PropType<HTMLElement>,
 	virtualTriggering: Boolean as PropType<boolean>,
 	autoUpdatePosition: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: true
 	},
 	arrowOverflow: {
-		type: Boolean,
+		type: Boolean as PropType<boolean>,
 		default: true
 	},
 }

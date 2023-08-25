@@ -134,7 +134,7 @@ const Select = defineComponent({
 			const searchArr = optionsArray.value.filter(el => el.name?.search(Reg) !== -1)
 			return searchArr.map(el => {
 				const newEl = { ...el, ...{ html: '' } }
-				newEl.html = el.name.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+				newEl.html = el.name?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
 				return newEl
 			})
 		})

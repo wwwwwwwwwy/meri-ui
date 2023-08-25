@@ -35,11 +35,11 @@ const Input = defineComponent({
         if (props.disabled) classNames.value.add("disabled");
         // 有错误信息是添加错误信息
         if (props.errorText) classNamesInner.value.add("error");
-        
+
         useEventListener(input, 'mouseenter', (e: Event) => {
             isShowTips.value = (input.value.scrollWidth > input.value.clientWidth) ? true : false;
         })
-    
+
         useEventListener(input, 'mouseleave', (e: Event) => {
             isShowTips.value = false
         })
@@ -65,7 +65,7 @@ const Input = defineComponent({
             emit("blur", e)
             nextTick(()=>{
                 FormItemContext && FormItemContext?.validate('blur').catch(() => { })
-            })    
+            })
         })
         // keyup
         useEventListener(input || textarea, 'keyup', (e) => {
@@ -254,17 +254,17 @@ const Input = defineComponent({
             } else if (props.type === "textarea") {
                 input = <textarea autofocus={props.autofocus && !props.disabled} auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
-                input =   
+                input =
                     <Tips
                     v-slots={{ content }}
                     trigger="manually"
                     style="padding:8px;"
-                    isOpen={isShowTips}
+                    isOpen={isShowTips.value}
                     placement="top"
                     theme="dark"
-                    showArrow={false}> 
-                        <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;       
-                    </Tips>     
+                    showArrow={false}>
+                        <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                    </Tips>
             }
             return (
                 <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? isPercentage(props.width) : '' }} >
