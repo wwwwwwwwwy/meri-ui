@@ -311,7 +311,7 @@ const InputNumber = defineComponent({
 					v-slots={{ content }}
 					trigger="manually"
 					style="padding:8px;"
-					isOpen={isSingleTips}
+					isOpen={isSingleTips.value}
 					placement="top"
 					theme="dark"
 					showArrow={false}> 
@@ -333,7 +333,7 @@ const InputNumber = defineComponent({
 						onInput={onInput}
 						onChange={onChange}
 						></input>
-					</Tips> 
+					</Tips>
 			//提示信息
 			const message = props.errorText.trim() !== '' ? <span class="m-input-tips">{props.errorText}</span> : ''
 			let last = null
