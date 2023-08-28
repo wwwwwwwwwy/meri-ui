@@ -108,11 +108,10 @@
 }
 .message {
   position: absolute;
-  top: calc(104%);
+  top: calc(100%);
   left: 0;
   color: var(--red-500);
   font-size: 12px;
-  line-height: 18px;
 }
 input::-webkit-input-placeholder,
 textarea::-webkit-input-placeholder {
