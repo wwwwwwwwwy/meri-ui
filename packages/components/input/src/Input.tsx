@@ -129,8 +129,7 @@ const Input = defineComponent({
                 }
 
                 //清空图标 +  后图标
-                // const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
-                const hasClear = true
+                const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
                 if (props.suffixIcon || slots.suffix || hasClear) {
                     inputClassNames.push('input-inherit')
                     let type = props.suffixIcon;
