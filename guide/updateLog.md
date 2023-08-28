@@ -72,3 +72,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [加载loading] loadTextOptions 默认不展示加载中
 -   0.1.146
     -  组件 [上传图片imageUpload] 添加预览前的事件 预览图片事件preview
+-   待发布
+    -  组件 [输入框Input] 更新配置文档

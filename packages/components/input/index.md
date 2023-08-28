@@ -78,6 +78,7 @@ sidebarDepth: 2
 | maxlength              | number/object             |        |                |  最大字数：类型为number 超出后不能再输入；为object可以继续输入也可设置错误文案 例 maxlength="{length:10,errorText:'文字超出了'}"
 | 支持所有原生的Input属性 |                    | —              | -      | 原生的Input属性例如readonly |
 | autofocus | boolean   | — |  false  |是否自动获取焦点	|
+| disabled | boolean   |  —  |  false  |是否禁用输入框	|
 
 ### Slot
 | 名称                    | 说明                         |
