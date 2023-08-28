@@ -1,6 +1,6 @@
 ---
 index: 0
-text: 消息弹出框MessageBox（禁用）
+text: 消息弹出框MessageBox
 sidebarDepth: 2
 componentIndex: 2
 ---
@@ -25,17 +25,17 @@ componentIndex: 2
 
 ### 全局方法
 
-如果你完整引入了 Element，它会为 `app.config.globalProperties` 添加如下全局方法：`$msgbox`、 `$alert`、 `$confirm` 。 
+如果你完整引入了 Element，它会为 `app.config.globalProperties` 添加如下全局方法：`$msgbox`、 `$alert`、 `$confirm` 。
 
 因此在 Vue 实例中可以采用本页面中的方式来调用`MessageBox`。 参数如下：
 
 - `$msgbox(options)`
 - `$messageBox(options)`
-- `$alert(options)` 
-- `$confirm(options)` 
+- `$alert(options)`
+- `$confirm(options)`
 
 
-### MessageBox Options	
+### MessageBox Options
 
 | **名称**            | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
 | ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
@@ -46,7 +46,7 @@ componentIndex: 2
 | show-cancel-button | boolean | true \| false | true | 是否显示取消按钮 |
 | show-confirm-button | boolean | true \| false | true | 是否显示确定按钮 |
 | show-close | boolean | true \| false | true | 是否显示关闭按钮 |
-| zIndex  | number | -- | 0  | 自定义层级  
+| zIndex  | number | -- | 0  | 自定义层级
 | cancel-button-text | string | — | 取消 | 取消按钮的文本内容 |
 | confirm-button-text | string | — | 确认 | 确定按钮的文本内容 |
 | cancel-button-class | string | — | — | 取消按钮的自定义类名 |
