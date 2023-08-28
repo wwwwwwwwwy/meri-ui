@@ -129,7 +129,8 @@ const Input = defineComponent({
                 }
 
                 //清空图标 +  后图标
-                const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
+                // const hasClear = props.clearable && props.modelValue?.length && (classNamesInner.value.has('hover') || classNamesInner.value.has('focus'));
+                const hasClear = true
                 if (props.suffixIcon || slots.suffix || hasClear) {
                     inputClassNames.push('input-inherit')
                     let type = props.suffixIcon;
@@ -244,10 +245,10 @@ const Input = defineComponent({
             let input = null;
             let total = null;
             let showPsdIcon = null;
-            const type = show.value ? 'IconMeriActionHide' : 'IconMeriActionPreview';
+            const type = show.value ? 'IconMeriComponentHide' : 'IconMeriComponentShow';
             const CurrenIcon = components[type];
             if (props.type === "password") {
-                showPsdIcon = props.modelValue?.length && props.showPassword ? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={16} hoverColor={`var(--blue-500)`}></CurrenIcon> </div> : null;
+                showPsdIcon = props.modelValue?.length && props.showPassword ? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={18} hoverColor={`var(--blue-500)`}></CurrenIcon> </div> : null;
                 input = <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
             } else if (props.type === "vericode") {
                 input = <input ref="input" autofocus={props.autofocus && !props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
