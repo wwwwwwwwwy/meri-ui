@@ -1,4 +1,4 @@
-import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch, h } from 'vue'
+import { computed, defineComponent, isVNode, reactive, ref, Teleport, toRefs, watch, h, Transition } from 'vue'
 import { FixedOverlay } from '../../overlay'
 import { useZIndex } from '../../utils/z-index'
 import { Action, messageBoxProps } from './message-box-type'
@@ -136,7 +136,12 @@ export default defineComponent({
 		}
 		return () => (
 			<Teleport to="body">
-				<FixedOverlay v-model={visible.value} style={{ 'z-index': zIndex.value }} {...FixedOverlayProps}>
+				<FixedOverlay
+					v-model={visible.value}
+					style={{ 'z-index': zIndex.value }}
+					transitionName={props.transitionName}
+					{...FixedOverlayProps}
+				>
 					<div
 						onClick={onClick}
 						class={'m-messagebox ' + (props.customClass || '')}
@@ -148,7 +153,9 @@ export default defineComponent({
 							<div class="m-messagebox__main">
 								{props.title &&
 									(props.titleHidden ? (
-										<div class="m-messagebox__main-title m-ellipsis" v-ellipsis>{props.title}</div>
+										<div class="m-messagebox__main-title m-ellipsis" v-ellipsis>
+											{props.title}
+										</div>
 									) : (
 										<div class="m-messagebox__main-title">{props.title}</div>
 									))}

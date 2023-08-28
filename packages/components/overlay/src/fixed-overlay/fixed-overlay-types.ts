@@ -12,6 +12,10 @@ export const fixedOverlayProps = {
 	closeOnClickOverlay: {
 		type: Boolean as PropType<boolean>,
 		default: true
+	},
+	transitionName:{
+		type: String as PropType<string>,
+		default: 'm-fixed-overlay--fade'
 	}
 } as const
 

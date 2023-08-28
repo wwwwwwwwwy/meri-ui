@@ -46,7 +46,8 @@ export interface MessageBoxProps {
 
 	hasLoading?: boolean
 
-	zIndex?: number
+	zIndex?: number,
+	transitionName?: string
 }
 
 export type ElMessageBoxShortcutMethod = ((options?: MessageBoxProps) => Promise<Action>) &
@@ -105,6 +106,10 @@ export const messageBoxProps = {
 	type: {
 		type: String as PropType<MessageType>,
 		default: 'primary'
+	},
+	transitionName:{
+		type: String as PropType<MessageType>,
+		default: 'm-message-box--fade'
 	},
 	customClass: String,
 	customStyle: {

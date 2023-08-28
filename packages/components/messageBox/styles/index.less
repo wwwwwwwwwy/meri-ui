@@ -1,87 +1,116 @@
 .m-messagebox {
-  background-color: white;
-  position: absolute;
-  top: 120px;
-  left: 50%;
-  transform: translateX(-50%);
-  min-height: 154px;
-  width: 420px;
-  box-shadow: var(--shadow-4);
-  padding: 20px 32px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--big-radius);
+	background-color: white;
+	position: absolute;
+	top: 120px;
+	left: 50%;
+	transform: translateX(-50%);
+	min-height: 154px;
+	width: 420px;
+	box-shadow: var(--shadow-4);
+	padding: 20px 32px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--big-radius);
 
-  .m-messagebox__close {
-    position: absolute;
-    top: 32px;
-    right: 32px;
-    width: 18px;
-    height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: translateY(-50%);
-    cursor: pointer;
-  }
-
-  .m-messagebox__content {
-    margin-bottom: 24px;
-    flex: 1;
-    display: flex;
-
-    .m-messagebox__icon {
-      margin-right: 12px;
+	.m-messagebox__close {
+		position: absolute;
+		top: 32px;
+		right: 32px;
+		width: 18px;
+		height: 18px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transform: translateY(-50%);
+		cursor: pointer;
+    &:hover {
+      background-color: var(--alpha-30);
     }
+	}
 
-    .m-messagebox__main {
-      flex: 1;
-      overflow: hidden;
-      &-title {
-        margin-bottom: 8px;
-        font-size: var(--font-xl);
-        font-weight: 700;
-        line-height: 24px;
-        min-height: 24px;
-        color: #1F2329;
-        width: calc(100% - 20px);
-      }
+	.m-messagebox__content {
+		margin-bottom: 24px;
+		flex: 1;
+		display: flex;
 
-      &-text {
-        color: var(--notes-color);
-        font-size: var(--font-m);
-        line-height: 22px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-      }
-    }
-  }
+		.m-messagebox__icon {
+			margin-right: 12px;
+		}
 
-  .m-messagebox__footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    [class^=m-].loading.m-button.bg-blue {
-      pointer-events: all;
-    }
-    text-align: right;
-    .m-button.loading .loading-icon {
-      position: static;
-    }
-    .m-button .m-button-span {
-      opacity: 1;
-    }
-    .m-button {
-      width: 80px;
-      box-sizing: border-box;
+		.m-messagebox__main {
+			flex: 1;
+			overflow: hidden;
+			&-title {
+				margin-bottom: 8px;
+				font-size: var(--font-xl);
+				font-weight: 700;
+				line-height: 24px;
+				min-height: 24px;
+				color: #1f2329;
+				width: calc(100% - 20px);
+			}
 
-      &+.m-button {
-        margin-left: 12px;
-      }
-    }
-  }
+			&-text {
+				color: var(--notes-color);
+				font-size: var(--font-m);
+				line-height: 22px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+			}
+		}
+	}
+
+	.m-messagebox__footer {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		[class^='m-'].loading.m-button.bg-blue {
+			pointer-events: all;
+		}
+		text-align: right;
+		.m-button.loading .loading-icon {
+			position: static;
+		}
+		.m-button .m-button-span {
+			opacity: 1;
+		}
+		.m-button {
+			width: 80px;
+			box-sizing: border-box;
+
+			& + .m-button {
+				margin-left: 12px;
+			}
+		}
+	}
+}
+
+.m-message-box--fade-enter-active,
+.m-message-box--fade-leave-active {
+	transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
+}
+
+.m-message-box--fade-leave-active {
+	transition-delay: 0.25s;
+}
+
+.m-message-box--fade-enter-from,
+.m-message-box--fade-leave-to {
+	opacity: 0;
+}
+
+.m-message-box--fade-enter-active .m-messagebox,
+.m-message-box--fade-leave-active .m-messagebox {
+
+	transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
+}
+
+.m-message-box--fade-enter-from .m-messagebox,
+.m-message-box--fade-leave-to .m-messagebox {
+	transform: translate(-50%, 40px);
+	opacity: 0;
 }

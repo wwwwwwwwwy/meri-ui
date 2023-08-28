@@ -60,3 +60,4 @@ componentIndex: 2
 | before-close | `function(action, instance, done)，action 的值为'confirm', 'modal', 'cancel'或'close', instance 为 MessageBox 实例， 可以通过它访问实例上的属性和方法, done用于关闭 MessageBox 实例` | — | — | — |
 | has-loading | boolean | false | — | 使用before-close时是否需要再confirm按钮处增加loading，调用done关闭loading |
 | title-hidden | boolean | false | — | 设置title超出后自动换行还是隐藏 |
+| transition-name | string | — | 'm-message-box--fade' | 设置动画 |
