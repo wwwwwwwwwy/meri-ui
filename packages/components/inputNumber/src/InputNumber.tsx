@@ -38,17 +38,18 @@ const InputNumber = defineComponent({
 			}
 			return s
 		}
-		const inputRef = ref()
+		const inputRef = templateRef<HTMLElement>('inputRef')
 		const actived = ref(props.autofocus)
 		const currentValue: any = ref(props.modelValue || props.defaultValue)
 		const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
 		if (!modelIsNull.value(props.modelValue)) {
-			// currentValue.value = props.modelValue + ''
 			currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
 		} else if (!modelIsNull.value(props.defaultValue)) {
-			// currentValue.value = props.defaultValue + ''
 			currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
 		}
+		nextTick(()=>{
+            if(props.autofocus && !props.disabled) inputRef.value?.focus()
+        })
 		watch(
 			() => [props.modelValue, props.defaultValue,props.precision],
 			() => {
