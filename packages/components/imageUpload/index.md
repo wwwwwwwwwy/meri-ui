@@ -88,9 +88,9 @@ export type FileType = {
 
 ### Events
 
-| 名称    | 参数                                 | 说明                                                  |
-| :------ | :----------------------------------- | :---------------------------------------------------- |
+| 名称    | 参数                                 | 说明                                                            |
+| :------ | :----------------------------------- | :-------------------------------------------------------------- |
 |         |
-| delete  | (files:FileType[], item:FileType)    | 删除后的回调，files 删除后剩余文件，item:被删除的文件 |
-| upload  | (files:FileType[], items:FileType[]) | 上传后的回调，files 上传后所有文件，item:被上传的文件 |
-| preview | (item:FileType)                      | 触发预览之前的回调                                    |
+| delete  | (files:FileType[], item:FileType)    | 删除后的回调，files 删除后剩余文件，item:被删除的文件           |
+| upload  | (files:FileType[], items:FileType[]) | 上传后的回调，files 上传后所有文件，item:被上传的文件           |
+| preview | (item?:FileType)                     | 触发预览之前的回调,展示前返回当前文件对象，关闭时不返回任何参数 |

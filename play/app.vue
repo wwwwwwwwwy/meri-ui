@@ -15,9 +15,11 @@ import { defineComponent } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const preview = () => {
-			alert('preview')
+		const preview = (obj: any) => {
+			console.log(obj)
+			console.log(obj ? 'show' : 'close')
 		}
+
 		return { preview }
 	}
 })

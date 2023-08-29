@@ -74,3 +74,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [上传图片imageUpload] 添加预览前的事件 预览图片事件preview
 -   0.1.147
     -  组件 [输入框Input] 更新配置文档,新增需求提示样式修改,新增图标修改,优化自动获取焦点
+-   0.1.148
+    -  组件 [上传图片imageUpload] 添加预览的事件preview,展示前返回当前文件对象，关闭时不返回任何参数
