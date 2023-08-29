@@ -44,6 +44,12 @@ const ImageUpload = defineComponent({
 		let showPreview = ref(false)
 		let showPreviewIndex = ref(-1)
 
+		// 图片预览开关回调
+		const previewChange = (show: boolean) => {
+			emit('preview')
+			showPreview.value = show
+		}
+
 		// 同步外部参数中的文件列表
 		const synchronizationFiles = (propsFiles: FileType[]) => {
 			files = propsFiles.map(item => {
@@ -337,10 +343,6 @@ const ImageUpload = defineComponent({
 		})
 
 		return () => {
-			console.log(files)
-
-			console.log(preview.value)
-
 			return (
 				<div class="m-image-upload">
 					{/* 上传控件 */}
@@ -351,7 +353,7 @@ const ImageUpload = defineComponent({
 					{/* 展示图片 */}
 					{showPreview.value ? (
 						<Preview
-							{...{ 'onUpdate:modelValue': value => (showPreview.value = value) }}
+							{...{ 'onUpdate:modelValue': previewChange }}
 							files={files}
 							index={showPreviewIndex.value}
 							modelValue={showPreview.value}
