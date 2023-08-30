@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-08-21 17:27:58
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-08-30 16:32:12
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -80,3 +80,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [输入框Input] 优化input输入框autofocus属性
 -   0.1.150
     -  组件 [页签Tabs] 新增插槽
+    -  组件 [级联选择器Cascader] 级联选择器选中样式更改
