@@ -31,7 +31,6 @@ const Input = defineComponent({
             classNames.value.add('m-input-textarea')
         }
         nextTick(()=>{
-            console.log('nextTick',props.autofocus,props.disabled)
             if(props.autofocus && !props.disabled)input.value.focus()
         })
         if (props.disabled) classNames.value.add("disabled");
