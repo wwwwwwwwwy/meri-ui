@@ -50,6 +50,7 @@ export type Item = {
     name: string;
     class: string; // 单个的tab的class
     disabled: boolean; // 是否禁用
+    slotName: string; // 插槽渲染
     renderSlot?: {  // 渲染插槽
         component: h(MLogo, {count: 10}), // 组件   注意 component和html同时存在时，优先使用component
         html: `<div>(<span style="color: red">23</span>/100)</div>`, // html

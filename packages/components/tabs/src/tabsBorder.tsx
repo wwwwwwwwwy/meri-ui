@@ -16,7 +16,6 @@ export default defineComponent({
 
     setup(props, {slots, attrs, emit}) {
 
-
         // 当前组件
         const el = useCurrentElement();
 
@@ -156,11 +155,12 @@ export default defineComponent({
                                     props.data.map((item: any, index: number) => {
                                         return (
                                             <li {...itemAttr(item, index)}>
-                                                <span class="m-tabs-name">{item.name}</span>
+                                                {slots[item.slotName]?.() || <span class="m-tabs-name">{item.name}</span>}
                                                 {getRenderSlot(item)}
                                             </li>
                                         )
                                     })
+
                                 }
                             </ul>
                         </div>

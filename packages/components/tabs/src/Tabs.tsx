@@ -22,7 +22,6 @@ import lineCop from './tabsLine'
 import borderCop from './tabsBorder'
 import segmentCop from './tabsSegment'
 
-
 const Tabs = defineComponent({
 	name: 'Tabs',
 	props: tabsProps,
@@ -33,7 +32,7 @@ const Tabs = defineComponent({
 		borderCop
 	},
 	setup(props, { slots, attrs, emit }) {
-
+		console.log(slots)
 		// props
 		const ps = ref({
 			...props,
@@ -47,24 +46,27 @@ const Tabs = defineComponent({
 		const valueId = ref(props.modelValue)
 
 		// 监听
-		watch(() => props.modelValue, async (cb) => {
-			await nextTick()
-			valueId.value = cb
-		})
+		watch(
+			() => props.modelValue,
+			async cb => {
+				await nextTick()
+				valueId.value = cb
+			}
+		)
 
-
-		 watch(() => props.data, async (cb) => {
-			ps.value.data = cb
-		})
+		watch(
+			() => props.data,
+			async cb => {
+				ps.value.data = cb
+			}
+		)
 
 		provide('valueId', valueId)
 
 		return () => {
 			return (
 				// @ts-ignore
-				<>
-					{h(resolveComponent(props.type + 'Cop'), ps.value)}
-				</>
+				<>{h(resolveComponent(props.type + 'Cop'), ps.value, { ...slots })}</>
 			)
 		}
 	}
