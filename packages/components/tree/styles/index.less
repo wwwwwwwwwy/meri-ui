@@ -55,6 +55,20 @@
                 display: inline-flex;
                 align-items: center;
                 width:calc(100% - 28px);
+
+
+                // 测试样式
+                padding-right: 12px;
+
+                &-content{
+                    display: inline-flex;
+                    width: 0;
+                    flex: 1;
+                    align-items: center;
+                    &-search{
+                        width: 100%;
+                    }
+                }
             }
             &.default-content{
                 .hover({
@@ -71,8 +85,12 @@
                 }
             }
             .rowSuffix{
-                position: absolute;
-                right: 10px;
+
+                // 测试样式临时注释
+                // position: absolute;
+                // right: 10px;
+
+                margin-left: 8px;
             }
             .search{
                 &-keyword{
