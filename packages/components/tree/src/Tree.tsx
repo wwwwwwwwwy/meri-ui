@@ -691,10 +691,12 @@ const Tree = defineComponent({
                                 <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
                                     {icon(node)}
                                     <div class="container">
-                                        {checkbox(node)}
-                                        {prefixSlot(node)}
-                                        {slots.nodeSlot?nodeSlot(node):label(node[nodeLabel])}
-                                        {suffixSlot(node)}
+                                       <div class="container-content">
+                                            {checkbox(node)}
+                                            {prefixSlot(node)}
+                                            {slots.nodeSlot?nodeSlot(node):label(node[nodeLabel])}
+                                            {suffixSlot(node)}
+                                       </div>
                                         {rowSuffixSlot(node)}
                                     </div>
                                 </div>
@@ -733,10 +735,13 @@ const Tree = defineComponent({
                                         <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
                                             {icon(data)}
                                             <div class="container">
-                                                {checkbox(data)}
-                                                {prefixSlot(data)}
-                                                {slots.nodeSlot?nodeSlot(data):label(data[nodeLabel])}
-                                                {suffixSlot(data)}
+                                                <div class="container-content">
+                                                    {checkbox(data)}
+                                                    {prefixSlot(data)}
+                                                    {slots.nodeSlot?nodeSlot(data):label(data[nodeLabel])}
+                                                    {suffixSlot(data)}
+                                                    
+                                                </div>
                                                 {rowSuffixSlot(data)}
                                             </div>
                                         </div>
@@ -770,10 +775,12 @@ const Tree = defineComponent({
                                     null:
                                     <div class={nodeClass(data)} {...option}>
                                         <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
-                                            {checkbox(data)}
-                                            {prefixSlot(data)}
-                                            <span class="m-tree-node__label" v-html={searchLabel(data)}></span>
-                                            {suffixSlot(data)}
+                                            <div class="container-content container-content-search">
+                                                {checkbox(data)}
+                                                {prefixSlot(data)}
+                                                <span class="m-tree-node__label" v-html={searchLabel(data)}></span>
+                                                {suffixSlot(data)}
+                                            </div>
                                             {rowSuffixSlot(data)}
                                         </div>
                                     </div>
