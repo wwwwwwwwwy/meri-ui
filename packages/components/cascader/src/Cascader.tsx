@@ -664,7 +664,7 @@ const Cascader: any = defineComponent({
 														</span>
 														{/*有子集的显示右侧的展开箭头*/}
 														{Array.isArray(item.children) && item.children.length && (
-															<IconMeriComponentChevronRight color="#8B949E" />
+															<IconMeriComponentChevronRight color={selectParentIds.value.includes(item.id) ? '#246fe5' : '#8B949E'} />
 														)}
 													</span>
 												</span>
