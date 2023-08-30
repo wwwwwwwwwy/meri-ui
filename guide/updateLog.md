@@ -78,3 +78,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [上传图片imageUpload] 添加预览的事件preview,展示前返回当前文件对象，关闭时不返回任何参数
 -   0.1.149
     -  组件 [输入框Input] 优化input输入框autofocus属性
+-   0.1.150
+    -  组件 [页签Tabs] 新增插槽
