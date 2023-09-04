@@ -102,7 +102,8 @@ const InputNumber = defineComponent({
 		const rightButtonClass = computed(() => [
 			props.controls == 'rightButton' && 'm-input-number-rightButton',
 			props.controls,
-			props.errorText.trim() !== '' && 'error'
+			props.errorText.trim() !== '' && 'error',
+			(props.disabled || currentValue.value <= props.min) && 'disabled'
 		])
 		const iconBoxClass = computed(() => [
 			(props.controls == 'operator' || props.controls == 'normal') && 'm-input-number-box',
@@ -151,6 +152,7 @@ const InputNumber = defineComponent({
 		// 失焦
 		const onBlur = (event: Event) => {
 			// 如果输入的非数字（--,++等）
+			if(props.disabled) return
 			currentValue.value = currentValue.value || currentValue.value === 0 ? Number(currentValue.value) : null
 			if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
 				(event.target as HTMLInputElement).value = ''
@@ -312,7 +314,7 @@ const InputNumber = defineComponent({
 					v-slots={{ content }}
 					trigger="manually"
 					style="padding:8px;"
-					isOpen={isSingleTips.value}
+					isOpen={isSingleTips.value as Boolean}
 					placement="top"
 					theme="dark"
 					showArrow={false}> 
@@ -352,7 +354,7 @@ const InputNumber = defineComponent({
 							>
 								<MButton
 									type={ButtonType.icon}
-									icon-size="13"
+									icon-size={13}
 									icon="IconMeriActionMinus"
 									size={Size.small}
 									hoverColor="'#E8ECF0'"
@@ -374,7 +376,7 @@ const InputNumber = defineComponent({
 							>
 								<MButton
 									type={ButtonType.icon}
-									icon-size="13"
+									icon-size={13}
 									icon="IconMeriActionAdd"
 									size={Size.small}
 									hoverColor="'#E8ECF0'"

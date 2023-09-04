@@ -222,6 +222,9 @@
   border-color: var(--blue-500);
   z-index: 6;
 }
+.m-input-number-rightButton.disabled {
+  border-color: var(--gray-400);
+}
 .m-input-number-rightButton.actived {
   border-color: var(--blue-500);
 }

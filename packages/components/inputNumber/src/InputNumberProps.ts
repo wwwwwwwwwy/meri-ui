@@ -19,7 +19,7 @@ export default {
 	},
 	// 双向绑定值
 	modelValue: {
-		type: Number,
+		type: [Number, String],
 		default: null
 	},
 	// 自动获取焦点
