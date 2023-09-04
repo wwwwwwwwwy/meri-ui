@@ -103,7 +103,7 @@ const InputNumber = defineComponent({
 			props.controls == 'rightButton' && 'm-input-number-rightButton',
 			props.controls,
 			props.errorText.trim() !== '' && 'error',
-			(props.disabled || currentValue.value <= props.min) && 'disabled'
+			props.disabled && 'disabled'
 		])
 		const iconBoxClass = computed(() => [
 			(props.controls == 'operator' || props.controls == 'normal') && 'm-input-number-box',
