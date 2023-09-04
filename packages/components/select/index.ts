@@ -8,4 +8,4 @@ export const MSelect: SFCWithInstall<typeof Select> = withInstall(Select)
 
 export default MSelect
 
-export * from './src/token'
+export * from './src/Select'

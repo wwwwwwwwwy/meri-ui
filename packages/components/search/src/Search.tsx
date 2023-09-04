@@ -11,7 +11,7 @@ const Search = defineComponent({
 	props: searchProps,
 	emits: ['change', 'focus', 'blur', 'select'],
 	components: { IconMeriActionSearch, IconMeriComponentCancel },
-	setup(props, { slots, attrs, emit , expose}) {
+	setup(props, { slots, attrs, emit, expose }) {
 		// 计算文本长度用
 		let canvasEl = document.createElement('canvas')
 		let ctx = canvasEl.getContext('2d')
@@ -212,7 +212,7 @@ const Search = defineComponent({
 				emit('change', modelValue.value)
 			}
 		})
-		expose({inputRef})
+		expose({ inputRef, clearInp })
 		const render = () => {
 			const input = <input ref="input" type="text" value={modelValue.value} {...inputAttrs} />
 

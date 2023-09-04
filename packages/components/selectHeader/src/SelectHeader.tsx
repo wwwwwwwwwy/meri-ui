@@ -1,30 +1,31 @@
-// @ts-nocheck
+/*
+ * @Descripttion: select组件触发器
+ * @Author: yuanxiongfeng
+ * @Date: 2023-06-13 11:11:48
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-09-04 16:50:07
+ */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import { ItemType, selectKey } from '../../select/src/token'
-// @ts-ignore
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
-// import Tips from '../../popover/src/Popover'
-import Tips from '../../tips/src/Tips'
+import Tips from '../../popover/src/Popover'
 
 import { useIsShowTips } from '../../select/src/useIsShowTips'
-import { withEventModifiers } from '../../utils/withEventModifiers'
-import { cloneDeep } from 'lodash'
 
 const SelectHeader = defineComponent({
 	name: 'SelectHeader',
 	props: selectHeaderProps,
 	emits: selectHeaderEmits,
-	slots: selectHeaderSlots,
 	setup(props, { slots, attrs, emit, expose }) {
 		const select = inject(selectKey)
-		// 当前组件
+		/* 当前组件 */
 		const target = templateRef<HTMLElement>('target', null)
 
-		// 当前输入框
+		/* 当前输入框 */
 		const refInput = templateRef<HTMLElement | HTMLInputElement>('input', null)
 
 		const isActive = ref(false)
@@ -41,7 +42,7 @@ const SelectHeader = defineComponent({
 		const blur = () => {
 			isActive.value = false
 			focused.value = false
-			if (props.autoClearSearch) {
+			if (props.autoClearSearch && props.searchable) {
 				searchVal.value = ''
 				emit('search', searchVal.value)
 			}
@@ -49,13 +50,13 @@ const SelectHeader = defineComponent({
 
 		const searchVal = ref<string>('')
 
-		const onSearchChange = (event: InputEvent) => {
+		const onSearchChange = (event: Event) => {
 			searchVal.value = (event.target as HTMLInputElement).value
 			emit('search', searchVal.value)
 		}
 
 		const getPlaceholder = computed(() => {
-			if (props.searchable && !props.multiple && getSelectNames.value) return getSelectNames.value
+			if (props.searchable && !props.multiple && getSelectNames.value) return getSelectNames.value as string
 			if (isShowValue.value) return ''
 			if (props.placeholder) return props.placeholder
 			return props.searchable ? '搜索或选择内容' : '请选择'
@@ -106,13 +107,6 @@ const SelectHeader = defineComponent({
 
 		const single = templateRef<HTMLElement>('single', null)
 		const isSingleTips = useIsShowTips(single)
-		// watch(
-		// 	() => props.modelValue,
-		// 	newVal => {
-		// 		if (isEqual(newVal, selectItems.value)) return
-		// 		selectItems.value = newVal
-		// 	}
-		// )
 
 		const isShowValue = computed(() => {
 			if (isActive.value && !props.multiple && props.searchable) {
@@ -129,9 +123,8 @@ const SelectHeader = defineComponent({
 			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
 		})
 
+		/* 触发器点击事件 */
 		const handleClickTrigger = (event: Event) => {
-			//取消阻止事件与popover事件监听冲突
-			// event.stopPropagation()
 			if (props.disabled) {
 				event.preventDefault()
 				emit('click', event)
@@ -146,7 +139,7 @@ const SelectHeader = defineComponent({
 			if (props.disabled) {
 				return
 			}
-			if (searchVal.value) {
+			if (searchVal.value && props.searchable) {
 				searchVal.value = ''
 				emit('search', searchVal.value)
 				return
@@ -166,30 +159,20 @@ const SelectHeader = defineComponent({
 			emit('remove', item)
 		}
 
-		// onClickOutside(
-		// 	target,
-		// 	event => {
-		// 		blur()
-		// 		emit('clickOutSide')
-		// 	},
-		// 	{ ignore: [props.ignore] }
-		// )
+		expose({ blur, focus })
 
-		const selectRender = () => {
-			// 获取按钮是Icon 合适对应得Select
-			const classNames = ['m-select']
-			const disabled = props.disabled
-			if (disabled) classNames.push('disabled')
+		return () => {
+			const classNames = ['m-select', props.disabled && 'disabled']
 
 			const selectProps = {
 				...attrs,
-				disabled,
-				mode: props.mode,
+				'data-disabled': props.disabled,
+				'data-mode': props.mode,
 				onClick: handleClickTrigger,
 				class: classNames
 			}
 
-			// 当前显示选中的内容
+			/* 当前显示选中的内容 */
 			const valueRender = (mode: 'multiple' | 'tags' | 'default') => {
 				switch (mode) {
 					// tag形式展示多选值
@@ -203,10 +186,10 @@ const SelectHeader = defineComponent({
 										maxTagTextLength={props.maxTagTextLength}
 										disabled={props.disabled}
 										content={name}
-										onClose={e => {
+										onClose={(e: MouseEvent) => {
 											handleTagClose(e, index)
 										}}
-										onClick={e => {
+										onClick={(e: MouseEvent) => {
 											handleClickTrigger(e)
 										}}
 									></Tag>
@@ -235,7 +218,7 @@ const SelectHeader = defineComponent({
 											closable={false}
 											isShowTip={false}
 											disabled={props.disabled}
-											onClick={e => {
+											onClick={(e: MouseEvent) => {
 												handleClickTrigger(e)
 											}}
 										>
@@ -250,7 +233,7 @@ const SelectHeader = defineComponent({
 								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 							) : null
 						return (
-							<span searchable={props.searchable} class="m-select-inner-tags">
+							<span data-searchable={props.searchable} class="m-select-inner-tags">
 								{tags}
 								{endTag}
 							</span>
@@ -274,7 +257,7 @@ const SelectHeader = defineComponent({
 							},
 							default: () => {
 								return (
-									<span searchable={props.searchable} class="m-select-inner-multiple">
+									<span data-searchable={props.searchable} class="m-select-inner-multiple">
 										已选择
 										<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
 									</span>
@@ -288,7 +271,7 @@ const SelectHeader = defineComponent({
 					default:
 						return (
 							<Tips
-								content={getSelectNames.value}
+								content={getSelectNames.value as string}
 								trigger="manually"
 								isOpen={isSingleTips.value}
 								placement="top"
@@ -298,8 +281,8 @@ const SelectHeader = defineComponent({
 							>
 								<span
 									ref="single"
-									searchable={props.searchable}
-									size={props.size}
+									data-searchable={props.searchable}
+									data-size={props.size}
 									class="m-select-inner-value"
 								>
 									{getSelectNames.value}
@@ -308,17 +291,17 @@ const SelectHeader = defineComponent({
 						)
 				}
 			}
-			// 输入框
+			/*  输入框 */
 			const input = (
 				<div
 					class="m-select-inner"
-					disabled={props.disabled}
 					style={getTriggerSizeProp.value}
-					size={props.size}
-					mode={props.mode}
-					active={isActive.value}
-					noborder={props.noborder}
-					noborderHover={props.noborder && !props.disabled}
+					data-disabled={props.disabled}
+					data-size={props.size}
+					data-mode={props.mode}
+					data-active={isActive.value}
+					data-noborder={props.noborder}
+					data-noborderHover={props.noborder && !props.disabled}
 				>
 					{slots.prefix || props.prefix ? (
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
@@ -330,11 +313,11 @@ const SelectHeader = defineComponent({
 							v-show={!isShowValue.value || props.multiple}
 							value={searchVal.value || undefined}
 							class="m-select-inner-input"
-							active={isActive.value}
+							data-active={isActive.value}
 							placeholder={isShowValue.value ? '' : getPlaceholder.value}
 							type="text"
 							disabled={props.disabled}
-							oninput={onSearchChange}
+							onInput={onSearchChange}
 						/>
 					) : (
 						<span v-show={!isShowValue.value} class="m-select-placeholder">
@@ -354,7 +337,7 @@ const SelectHeader = defineComponent({
 			const clearIcon = slots.clearIcon?.() || (
 				<span
 					class="m-select-icon"
-					mode="clear"
+					data-mode="clear"
 					onClick={(e: MouseEvent) => {
 						handleClear(e)
 					}}
@@ -363,7 +346,7 @@ const SelectHeader = defineComponent({
 				</span>
 			)
 
-			// 弹窗的内容
+			/* 触发器的渲染 */
 			return (
 				<div ref="target" {...selectProps}>
 					{slots.trigger?.() || input}
@@ -371,10 +354,6 @@ const SelectHeader = defineComponent({
 				</div>
 			)
 		}
-		return { blur, focus, selectRender }
-	},
-	render() {
-		return this.selectRender()
 	}
 })
 export default SelectHeader

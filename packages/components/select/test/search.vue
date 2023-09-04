@@ -9,17 +9,8 @@
 			<m-select v-model="selectValue" :options="list" clearable searchable> </m-select>
 		</section>
 		<section>
-			<div>下拉列表自定义搜索</div>
-			<m-select ref="select" v-model="selectValue" clearable>
-				<template #panelHeader>
-					<div class="search">
-						<m-search @change="handleChange" width="216" immediate> </m-search>
-					</div>
-				</template>
-				<m-option v-for="item in searchList" :value="item.id" :label="item.name" :key="item.id">
-					<span v-html="item.name"></span>
-				</m-option>
-			</m-select>
+			<div>下拉列表带搜索框</div>
+			<m-select ref="select" v-model="selectValue" :options="list" panelSearchable clearable> </m-select>
 		</section>
 	</div>
 </template>
@@ -100,8 +91,5 @@ const list = ref(testList)
 			margin-bottom: 5px;
 		}
 	}
-}
-.search {
-	padding: 12px 12px 4px;
 }
 </style>

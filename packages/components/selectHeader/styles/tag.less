@@ -17,10 +17,10 @@
 	// min-width: 55px;
 	background-color: var(--gray-200);
 	border-radius: var(--small-radius);
-	&[closable='true'] {
+	&[data-closable='true'] {
 		padding: 2px 2px 2px 8px;
 	}
-	&[disabled='true'] {
+	&[data-disabled='true'] {
 		background-color: var(--alpha-30);
 	}
 	&-content {
@@ -29,7 +29,7 @@
 		word-break: break-all;
 		width: 100%;
 		// text-align: center;
-		&[is-set-width='true'] {
+		&[data-is-set-width='true'] {
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;

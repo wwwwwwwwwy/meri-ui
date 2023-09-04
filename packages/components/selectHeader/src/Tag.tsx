@@ -1,9 +1,14 @@
-// @ts-nocheck
+/*
+ * @Descripttion: select组件专用tag
+ * @Author: yuanxiongfeng
+ * @Date: 2023-02-17 17:21:12
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-09-04 16:01:23
+ */
 import { computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
 
 import { tagProps, tagEmits, tagSlots } from './TagProps'
-// @ts-ignore
 import { IconMeriComponentClose } from 'meri-icon'
 import { useIsShowTips } from '../../select/src/useIsShowTips'
 import 'meri-icon/lib/style.css'
@@ -14,7 +19,6 @@ const Tag = defineComponent({
 	name: 'Tag',
 	props: tagProps,
 	emits: tagEmits,
-	slots: tagSlots,
 	setup(props, { slots, attrs, emit }) {
 		// 当前组件
 		const content = templateRef<HTMLElement>('content', null)
@@ -75,17 +79,19 @@ const Tag = defineComponent({
 			}
 
 			const tag = (
-				<span class="m-select-tag" closable={props.closable} disabled={props.disabled} style={getTagProp.value} onClick={handleClick}>
-					<span ref="content" class="m-select-tag-content" is-set-width={getIsSetWidth.value}>
+				<span
+					class="m-select-tag"
+					data-closable={props.closable}
+					data-disabled={props.disabled}
+					style={getTagProp.value}
+					onClick={handleClick}
+				>
+					<span ref="content" class="m-select-tag-content" data-is-set-width={getIsSetWidth.value}>
 						{slots.default?.() || getTagText.value}
 					</span>
 					{props.closable ? clearIcon : null}
 				</span>
 			)
-
-			const renderTag = () => {
-				return tag
-			}
 
 			const tipsSlots = {
 				content

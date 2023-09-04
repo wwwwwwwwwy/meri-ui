@@ -85,3 +85,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树Tree] [树选择TreeSelect] 插槽占位修改
 -   待发布
     -  组件 [数字输入框InputNumber] disable状态优化
+    -  组件 [选择器 Select] 新增属性 panelSearchable 支持配置下拉面板里的搜索框

@@ -6,7 +6,7 @@ import type { ItemType } from './token'
 type DoneFn = (cancel?: boolean) => void
 export type BeforeClickItemFn = (el: ItemType, done: DoneFn) => void
 
-// 下拉框的属性
+/* 下拉框的属性 */
 export const selectProps = {
 	// 当前下拉框的值
 	modelValue: {
@@ -34,6 +34,11 @@ export const selectProps = {
 	},
 	// 可搜索
 	searchable: {
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	// 下拉框中添加搜索框, 此属性与searchable属性只能选一个, 如果两个都设为true, 则此选项生效
+	panelSearchable: {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
@@ -152,7 +157,7 @@ export const selectProps = {
 	}
 } as const
 
-// 下拉框的插槽
+/* 下拉框的插槽 */
 export const selectSlots = [
 	// 自定义前置标题
 	'prefix',
@@ -172,17 +177,25 @@ export const selectSlots = [
 	'default'
 ]
 
-// 下拉框触发的事件
+/* 下拉框触发的事件 */
 export const selectEmits = [
 	'update:modelValue',
-	'search', //	文本框值变化时回调	function (value: string)
-	'change', //	选中 option，或 input 的 value 变化（combobox 模式下）时，调用此函数	function (value, option: Option/ Array<Option>)
-	'remove', // 移除事件, 返回被移除的Item对象
-	'clear', // 清空事件
-	'blur', //	失去焦点的时回调
-	'focus', //	获得焦点时回调	function
-	'confirm', //	点击确定事件 function (value: string[])
-	'cancel' //	点击取消事件 function (value: string[])
+	// 文本框值变化时回调	function (value: string)
+	'search',
+	// 选中 option，或 input 的 value 变化（combobox 模式下）时，调用此函数	function (value, option: Option/ Array<Option>)
+	'change',
+	// tag移除事件, 返回被移除的Item对象
+	'remove',
+	// 清空事件
+	'clear',
+	// 失去焦点的时回调
+	'blur',
+	// 获得焦点时回调	function
+	'focus',
+	// 点击确定事件 function (value: string[])
+	'confirm',
+	// 点击取消事件 function (value: string[])
+	'cancel'
 ]
 
 export default selectProps

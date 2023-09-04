@@ -1,10 +1,9 @@
-// @ts-nocheck
 /*
  * @Descripttion: option组件
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-06-25 14:30:47
+ * @LastEditTime: 2023-09-04 16:03:24
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -12,7 +11,7 @@ import { selectKey } from './token'
 import type { SelectContext } from './token'
 import Checkbox from '../../checkbox/src/Checkbox'
 import { State } from '../../checkbox/src/CheckboxProps'
-import { optionProps, optionSlots, optionEmits } from './OptionProps'
+import { optionProps, optionEmits } from './OptionProps'
 import { templateRef } from '@vueuse/core'
 import Tips from '../../popover/src/Popover'
 import { useIsShowTips } from './useIsShowTips'
@@ -20,7 +19,6 @@ import { useIsShowTips } from './useIsShowTips'
 const Option = defineComponent({
 	name: 'Option',
 	props: optionProps,
-	slots: optionSlots,
 	emits: optionEmits,
 	setup(props, { slots }) {
 		const select = inject(selectKey) as SelectContext
@@ -133,9 +131,9 @@ const Option = defineComponent({
 				<span
 					v-show={getIsShow.value}
 					class="m-select-menu-item"
-					checked={getIsCheck.value}
-					selected={getIsSelect.value}
-					disabled={props.disabled || false}
+					data-checked={getIsCheck.value}
+					data-selected={getIsSelect.value}
+					data-disabled={props.disabled || false}
 					onClick={(event: MouseEvent) => {
 						handleClickOption(event)
 					}}

@@ -1,4 +1,10 @@
-// @ts-nocheck
+/*
+ * @Descripttion: select组件
+ * @Author: yuanxiongfeng
+ * @Date: 2023-08-16 11:13:37
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-09-04 18:10:54
+ */
 import {
 	defineComponent,
 	h,
@@ -9,7 +15,6 @@ import {
 	watch,
 	Transition,
 	nextTick,
-	withModifiers,
 	provide,
 	reactive,
 	inject
@@ -17,42 +22,43 @@ import {
 import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
 import { cloneDeep, escapeRegExp, isEqual, isNil } from 'lodash'
 
-import type { SelectContext, ItemType } from './token'
+import type { SelectContext, ItemType, SelectExpose, ScrollBarExpose, SearchExpose } from './token'
 import { Size } from '../../utils/types'
-import { selectProps, selectEmits, selectSlots } from './SelectProps'
+import { selectProps, selectEmits } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
 import { selectKey } from './token'
 import { ButtonType } from '../../button/src/ButtonProps'
+/* 组件 */
+import MOption from './Option'
+import MButton from '../../button/src/Button'
+import MScrollbar from '../../scrollbar'
+import MSearch from '../../search'
+import MSelectHeader from '../../selectHeader/src/SelectHeader'
 
-import Option from './Option'
-import Button from '../../button/src/Button'
-import Scrollbar from '../../scrollbar'
-import SelectHeader from '../../selectHeader/src/SelectHeader'
 import { FormItemContextKey } from '../../utils/injectionKey'
 import { useZIndex } from '../../utils/z-index'
+
 import 'meri-icon/lib/style.css'
 
 const Select = defineComponent({
-	components: {
-		Option,
-		Button,
-		SelectHeader
-	},
 	name: 'Select',
 	props: selectProps,
 	emits: selectEmits,
-	slots: selectSlots,
-	setup(props, { slots, attrs, emit }) {
+	/* setup */
+	setup(props, { slots, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
+
 		const target = templateRef<HTMLElement>('target', null)
 
 		const refTrigger = templateRef<HTMLElement>('trigger', null)
 
 		const refPopup = templateRef<HTMLElement>('popup', null)
 
-		const refPopupContent = templateRef<HTMLElement>('content', null)
+		const refPopupContent = templateRef<any>('refPopupContent', null)
 
-		// 私有的展开收起状态
+		const refSearch = templateRef<any>('refSearch', null)
+
+		/* 私有的展开收起状态 */
 		const selfOpen = ref(false)
 
 		watch(selfOpen, () => {
@@ -64,6 +70,9 @@ const Select = defineComponent({
 				}, 0)
 			} else {
 				refTrigger.value.blur()
+				if (props.autoClearSearch && props.panelSearchable) {
+					refSearch.value?.clearInp()
+				}
 				emit('blur')
 			}
 		})
@@ -76,7 +85,7 @@ const Select = defineComponent({
 			selfOpen.value = false
 		}
 
-		// 堆栈的选项列表
+		/* 堆栈的选项列表 */
 		const cachedOptions: Ref<ItemType[]> = ref([])
 
 		const setCacheOptions = (el: ItemType) => {
@@ -95,11 +104,11 @@ const Select = defineComponent({
 			}
 		}
 		const createOptions = () => {
-			const arr = []
+			const arr: any[] = []
 			try {
-				const optionsArray = props.options ? props.options : cachedOptions.value
-				const optionsId = optionsArray.map(item => item.id)
-				props.modelValue?.forEach(item => {
+				const optionArr = props.options ? props.options : cachedOptions.value
+				const optionsId = optionArr.map(item => item.id)
+				;(props.modelValue as string[])?.forEach((item: string) => {
 					if (!optionsId.includes(item)) {
 						arr.push({ id: item, name: item })
 					}
@@ -117,7 +126,7 @@ const Select = defineComponent({
 			}
 		})
 
-		// 搜索逻辑
+		/* 搜索逻辑 */
 		const searchVal = ref<string>('')
 
 		const onSearchChange = (val: string) => {
@@ -139,7 +148,7 @@ const Select = defineComponent({
 			})
 		})
 
-		// 展示空
+		/* 数据列表为空时展示空 */
 		const getIsEmpty = computed(() => {
 			return isNil(props.isShowEmpty) ? getSearchOptions.value.length === 0 : props.isShowEmpty
 		})
@@ -202,10 +211,6 @@ const Select = defineComponent({
 				: { width: `${getMenuSize.value}px` }
 		})
 
-		const getScrollSizeProp = computed(() => {
-			return props.maxScrollHeight ? { maxHeight: `${props.maxScrollHeight}px` } : {}
-		})
-
 		const getVirtualProp = computed(() => {
 			if (getIsEmpty.value) return { height: '0px' }
 			return { height: `${props.maxScrollHeight || 308}px`, padding: '6px' }
@@ -232,13 +237,11 @@ const Select = defineComponent({
 						}
 					})
 				})
-				// selectItems.value = optionsArray.value.filter(el => newIds.includes(el.id))
-				// console.log(selectItems.value);
 				cacheSelectItems.value = [...selectItems.value]
 			},
 			{ immediate: true, deep: true }
 		)
-
+		/* 监听选项变化 */
 		watch(
 			() => props.options,
 			newVal => {
@@ -279,16 +282,13 @@ const Select = defineComponent({
 				event.preventDefault()
 				return
 			}
-			// refTrigger.value.focus()
 			selfOpen.value = !selfOpen.value
 			if (!selfOpen.value && props.hasConfirm) {
 				emit('cancel', getSelectIds.value)
 			}
 		}
-
+		/* 点击选项 */
 		const handleClickItem = (event: MouseEvent, el: ItemType): void => {
-			// refTrigger.value.focus()
-			// debugger
 			const done = () => {
 				event.stopPropagation()
 				if (el.disabled) {
@@ -322,7 +322,7 @@ const Select = defineComponent({
 				done()
 			}
 		}
-
+		/* 清空已选项 */
 		const handleClear = (event: MouseEvent) => {
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
@@ -335,7 +335,7 @@ const Select = defineComponent({
 			emit('remove', item)
 		}
 
-		const handleCreate = item => {
+		const handleCreate = (item: ItemType) => {
 			selectItems.value = [...cacheSelectItems.value]
 			updateModelValue()
 			emit('create', item)
@@ -363,18 +363,15 @@ const Select = defineComponent({
 			isShow: selfOpen
 		})
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
-			// Keep `itemHeight` in sync with the item's row.
 			itemHeight: 40,
 			overscan: 10
 		})
-
-		// const refVirtual = templateRef<HTMLElement>(containerProps.ref.value, null)
 
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
 				if (typeof window == 'undefined') {
-					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
+					refPopupContent.value && refPopupContent.value.setScrollTop(0)
 					return
 				}
 				if (!refPopup.value) {
@@ -396,7 +393,7 @@ const Select = defineComponent({
 				refPopupContent.value.update()
 			}
 		}
-
+		expose({ selectItems, cacheSelectItems, selfOpen, optionsArray, blur, focus, scrollToPos })
 		// 依赖注入
 		provide(
 			selectKey,
@@ -415,13 +412,14 @@ const Select = defineComponent({
 			}) as unknown as SelectContext
 		)
 
-		const selectRender = () => {
-			// 获取按钮是Icon 合适对应得Select
+		/* 渲染函数 */
+		return () => {
+			/* 透传selectHeader属性*/
 			const selectHeaderProps = {
 				disabled: props.disabled,
 				prefix: props.prefix,
 				clearable: props.clearable,
-				searchable: props.searchable,
+				searchable: props.panelSearchable ? false : props.searchable,
 				autoClearSearch: props.autoClearSearch,
 				multiple: props.multiple,
 				multipleLimit: props.multipleLimit,
@@ -431,7 +429,6 @@ const Select = defineComponent({
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
 				maxTagWidth: props.maxTagWidth,
-				triggerTipsProps: props.triggerTipsProps,
 				allowCreate: props.allowCreate,
 				noborder: props.noborder,
 				onSearch: onSearchChange,
@@ -447,90 +444,90 @@ const Select = defineComponent({
 				suffixIcon: slots.suffixIcon
 			}
 
-			// 输入框
+			/* 触发器 */
 			const input = slots.trigger ? (
 				<section ref="trigger" onClick={handleClickTrigger}>
 					{slots.trigger?.({ list: cacheSelectItems.value })}
 				</section>
 			) : (
-				<SelectHeader
+				<MSelectHeader
 					ref="trigger"
 					v-model={cacheSelectItems.value}
 					v-slots={selectHeaderSlots}
 					{...selectHeaderProps}
-				></SelectHeader>
+				></MSelectHeader>
 			)
 
-			// 下拉弹窗
+			/* 下拉弹窗 */
 			const option = props.virtual ? (
 				<div {...containerProps} style={getVirtualProp.value}>
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
-								<Option
+								<MOption
 									notRequiredFilter
 									key={item.index}
 									value={item.data.id}
 									label={item.data.name}
 									html={item.data.html}
 									disabled={item.data.disabled || false}
-								></Option>
+								></MOption>
 							)
 						})}
 					</div>
 				</div>
 			) : (
-				<Scrollbar
-					ref="content"
+				<MScrollbar
+					ref="refPopupContent"
 					class="m-select-menu-content"
 					max-height={props.maxScrollHeight || 308}
-					isEmpty={getIsEmpty.value}
+					data-isEmpty={getIsEmpty.value}
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
-						<Option
+						<MOption
 							notRequiredFilter
 							value={el.id}
 							label={el.name}
 							html={el.html}
 							disabled={el.disabled || false}
-						></Option>
+						></MOption>
 					))}
-				</Scrollbar>
-				// <section
-				// 	ref="content"
-				// 	class="m-select-menu-content"
-				// 	style={getScrollSizeProp.value}
-				// 	isEmpty={getIsEmpty.value}
-				// >
-
-				// </section>
+				</MScrollbar>
 			)
 
-			// footer
+			/* footer */
 			const footer = props.hasConfirm ? (
 				<section v-show={!getIsEmpty.value} class="m-select-menu-footer">
-					<Button type={ButtonType.default} size={Size.small} onClick={handleCancel}>
+					<MButton type={ButtonType.default} size={Size.small} onClick={handleCancel}>
 						取消
-					</Button>
-					<Button type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
+					</MButton>
+					<MButton type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
 						确定
-					</Button>
+					</MButton>
 				</section>
 			) : null
 
-			// 滚动条区域
+			/* 下拉面板的搜索 */
+			const panelSearch = props.panelSearchable ? (
+				<div class="m-select-menu-search">
+					<MSearch ref="refSearch" onChange={onSearchChange} immediate></MSearch>
+				</div>
+			) : null
+
+			/* 滚动条区域 */
 			const popup = (
-				<div ref="popup" class="m-select-menu" size={props.size} virtual={props.virtual}>
+				<div ref="popup" class="m-select-menu">
 					{slots.panelHeader?.()}
+					{panelSearch}
 					{slots.default ? (
-						<Scrollbar
+						<MScrollbar
 							ref="content"
 							class="m-select-menu-content"
 							max-height={props.maxScrollHeight || 308}
-							isEmpty={getIsEmpty.value}
+							data-isEmpty={getIsEmpty.value}
 						>
 							{slots.default?.()}
-						</Scrollbar>
+						</MScrollbar>
 					) : (
 						option
 					)}
@@ -538,14 +535,14 @@ const Select = defineComponent({
 					{slots.panelFooter?.() || footer}
 				</div>
 			)
-			// window
+			/* window */
 			const window = (
 				<Teleport to={props.teleport || 'body'}>
 					<Transition name="m-select-zoom">
 						<div
 							v-show={selfOpen.value}
 							class={['m-select-window', props.popoverClass]}
-							placement={windowStyle.placement}
+							data-placement={windowStyle.placement}
 							style={{
 								...windowStyle,
 								...getMenuSizeProp.value,
@@ -558,7 +555,7 @@ const Select = defineComponent({
 				</Teleport>
 			)
 
-			// 弹窗的内容
+			/* 选择器的渲染内容 */
 			return (
 				<div ref="target" class="m-select-wrap">
 					{input}
@@ -566,10 +563,7 @@ const Select = defineComponent({
 				</div>
 			)
 		}
-		return { selectItems, cacheSelectItems, blur, focus, selectRender, selfOpen, optionsArray, scrollToPos }
-	},
-	render() {
-		return this.selectRender()
 	}
 })
+
 export default Select
