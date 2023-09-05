@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-04 18:10:54
+ * @LastEditTime: 2023-09-05 11:52:40
  */
 import {
 	defineComponent,
@@ -521,7 +521,7 @@ const Select = defineComponent({
 					{panelSearch}
 					{slots.default ? (
 						<MScrollbar
-							ref="content"
+							ref="refPopupContent"
 							class="m-select-menu-content"
 							max-height={props.maxScrollHeight || 308}
 							data-isEmpty={getIsEmpty.value}
