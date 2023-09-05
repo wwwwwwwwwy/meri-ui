@@ -485,7 +485,10 @@ const Tree = defineComponent({
         const scrollToSelected = (node?:TreeNode)=>{
             return new Promise((resolve,reject)=>{
                 currentNode.value = null
-                let firstNode = Array.from(selected.value).find(i=>!i[nodeChildren]?.length)
+                let firstNode = Array.from(selected.value).find(i=>{
+                    // 第一个有效选中项(非lastStage情况下第一个节点;其余情况第一个叶节点)
+                    return !props.lastStage || !i[nodeChildren]?.length
+                })
                 let current = node || firstNode
                 if(!current){
                     return
@@ -759,7 +762,7 @@ const Tree = defineComponent({
             //search列表
             const searchList = ():VNode =>{
                 return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}} class="search-list">
-                    <div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto'}}>
+                    <div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto',minWidth:'100%'}}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node

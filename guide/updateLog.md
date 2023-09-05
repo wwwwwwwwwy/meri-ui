@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-08-30
+ * @LastEditTime: 2023-09-05
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -85,4 +85,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树Tree] [树选择TreeSelect] 插槽占位修改
 -   待发布
     -  组件 [数字输入框InputNumber] disable状态优化
-    -  组件 [选择器 Select] 新增属性 panelSearchable 支持配置下拉面板里的搜索框
+    -  组件 [选择器Select] 新增属性 panelSearchable 支持配置下拉面板里的搜索
+    -  组件 [树选择TreeSelect] 1、展开定位处理;2、同步Select组件 panelSearchable 属性,支持配置面板内搜索

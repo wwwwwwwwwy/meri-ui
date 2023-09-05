@@ -60,6 +60,7 @@ sidebarDepth: 2
 <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-check.vue" langue="vue"  title="子父级联动" desc="即勾选子级，父级显示为半选状态"></demo>
     <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/base-search-check-checkStrictly.vue" langue="vue"  title="子父级不联动" desc="子父级都可选，且父级作为单独的一个选项，即勾选子级，父级没有半选状态"></demo>
+    <demo style="flex:1;flex-shrink:0;" src="./test/base-search-panelSearchable.vue" langue="vue"  title="面板内搜索" desc="属性panelSearchable为true时开启面板内搜索"></demo>
 </figure>
 
 ### 带确定按钮的下拉

@@ -54,7 +54,8 @@ const TreeSelect = defineComponent({
 			size,
 			maxTagTextLength,
 			prefix,
-			noborder
+			noborder,
+			panelSearchable
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
@@ -201,7 +202,8 @@ const TreeSelect = defineComponent({
 			size,
 			maxTagTextLength,
 			prefix,
-			noborder
+			noborder,
+			panelSearchable
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
@@ -217,6 +219,7 @@ const TreeSelect = defineComponent({
 						isTree
 						{...selectOptions}
 						v-slots={{...slots,...loadingSlot}}
+						{...attrs}
 					>
 						<Tree
 							ref="tree"

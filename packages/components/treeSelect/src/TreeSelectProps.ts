@@ -176,7 +176,12 @@ const treeSelectProps = {
 	noborder: {
 		type: Boolean as PropType<boolean>,
 		default: false
-	}
+	},
+    // 是否开启面板内搜索
+    panelSearchable:{
+        type: Boolean as PropType<boolean>,
+		default: false
+    }
 
 } as const;
 
