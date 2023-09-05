@@ -20,7 +20,6 @@ const Input = defineComponent({
         const showPsd = templateRef<HTMLElement>('showPsd');
         const classNames = ref(new Set([]));
         const classNamesInner = ref(new Set([]));
-        const isShowTips = ref(true)
         let show = ref(props.showPassword);
         const autofocus = ref(props.autofocus)
         if (props.type != 'textarea') {
@@ -36,13 +35,18 @@ const Input = defineComponent({
         if (props.disabled) classNames.value.add("disabled");
         // 有错误信息是添加错误信息
         if (props.errorText) classNamesInner.value.add("error");
-        useEventListener(input, 'mouseenter', (e: Event) => {
-            isShowTips.value = (input.value.scrollWidth > input.value.clientWidth) ? true : false;
-        })
 
-        useEventListener(input, 'mouseleave', (e: Event) => {
-            isShowTips.value = false
-        })
+        const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
+			const isShowTips = ref(false)
+			useEventListener(target, 'mouseenter', evt => {
+				isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+			})
+			useEventListener(target, 'mouseleave', evt => {
+				isShowTips.value = false
+			})
+			return isShowTips
+		}
+        
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
@@ -102,7 +106,8 @@ const Input = defineComponent({
         let mouseleve = () => {
             classNamesInner.value.delete('hover')
         }
- 
+        const single = templateRef<HTMLElement>('input', null)
+		const isSingleTips = useIsShowTips(single)
         return () => {
 
             // 前图标
@@ -260,7 +265,7 @@ const Input = defineComponent({
                     v-slots={{ content }}
                     trigger="manually"
                     style="padding:8px;"
-                    isOpen={isShowTips.value}
+                    isOpen={isSingleTips.value as Boolean}
                     placement="top"
                     theme="dark"
                     showArrow={false}>
