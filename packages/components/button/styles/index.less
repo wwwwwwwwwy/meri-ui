@@ -141,7 +141,7 @@
 	}
 
 	.opacity-0 {
-		opacity: 0;
+		display: none;
 	}
 
 	.display-none {
@@ -159,8 +159,10 @@
 			transform: translate(-50%);
 		}
 		.animation {
+			width: 100%;
 			display: inline-flex;
 			align-items: center;
+			justify-content: center;
 			.svg {
 				animation: rotate 0.7s infinite;
 			}
