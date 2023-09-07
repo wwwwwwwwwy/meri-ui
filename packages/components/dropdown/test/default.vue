@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<m-dropdown :options="options" text="Dropdown List"> </m-dropdown>
+		<m-dropdown :options="options" text="Dropdown List" @optionClick="optionClick"> </m-dropdown>
 	</div>
 	<div>
 		<m-dropdown
@@ -9,6 +9,7 @@
 			type="button"
 			trigger="click"
 			@change="change"
+			@optionClick="optionClick"
 			placement="bottom-end"
 			v-model="data"
 		>
@@ -93,7 +94,7 @@ export default defineComponent({
 			data: '2'
 		})
 		const arr = [1, 2, 3, 4, 5, 6, 7, 8]
-		
+
 		return {
 			...toRefs(state),
 			change(data: string, obj: OptionType) {
@@ -101,6 +102,9 @@ export default defineComponent({
 			},
 			changeData() {
 				state.data = '1'
+			},
+			optionClick() {
+				console.log(111111)
 			}
 		}
 	}

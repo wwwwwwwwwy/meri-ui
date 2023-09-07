@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-28 17:53:11
- * @LastEditors: chenpeng chenpeng1@persagy.com
- * @LastEditTime: 2023-06-25 23:25:16
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-09-07 14:20:20
  */
 import { computed, defineComponent, h, PropType, ref, watch, Fragment, onMounted, nextTick } from 'vue'
 import { resolveWrappedSlot } from '../../utils/resolve-slot'
@@ -29,7 +29,7 @@ export default defineComponent({
 			default: ''
 		}
 	},
-	emits: ['select', 'active', 'updateSearch'],
+	emits: ['select', 'active', 'updateSearch', 'optionClick'],
 	components: { MInput },
 	setup(props, { emit, slots }) {
 		const active: any = ref<string | undefined>(props.activeItem)
@@ -44,7 +44,6 @@ export default defineComponent({
 					return item.key === active.value
 				})
 			)
-
 		})
 		const searchFun = computed(() => {
 			return (label: string) => {
@@ -62,14 +61,12 @@ export default defineComponent({
 			return list
 		})
 		onMounted(() => {
-			scorllbarTo();
-
+			scorllbarTo()
 		})
 		const scorllbarTo = () => {
 			const maxIndex = props.options.length
 			if (maxIndex > 8) {
-
-				let activeIndex = 0;
+				let activeIndex = 0
 				props.options.forEach((item: OptionType, index: number) => {
 					if (item.key === active.value) {
 						activeIndex = index + 1
@@ -85,11 +82,19 @@ export default defineComponent({
 						ScorllbarRef.value?.setScrollTop('end')
 					})
 				}
-
-
 			}
 		}
-		return { active, search, searchFun, optionList, ScorllbarRef, DropdownMenuRef }
+		const select = (data: any) => {
+			active.value = data
+			emit(
+				'optionClick',
+				active.value,
+				props.options.find((item: OptionType) => {
+					return item.key === active.value
+				})
+			)
+		}
+		return { active, search, searchFun, optionList, ScorllbarRef, DropdownMenuRef, select }
 	},
 	render() {
 		return (
@@ -129,7 +134,7 @@ export default defineComponent({
 											{...dropdownitem}
 											value={dropdownitem.key}
 											class={classItem}
-											onSelect={active => (this.active = active)}
+											onSelect={this.select}
 											showDropdown={this.showDropdown}
 										>
 											{{

@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-08-07 13:51:13
+ * @LastEditTime: 2023-09-07 14:22:42
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue'
 import Popover from '../../popover'
@@ -15,7 +15,7 @@ export default defineComponent({
 	name: 'Dropdown',
 	props,
 	inheritAttrs: false,
-	emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'update:open', 'change'],
+	emits: ['show', 'close', 'btnClick', 'update:search', 'update:modelValue', 'update:open', 'change', 'optionClick'],
 	setup(props, { emit, slots }) {
 		const contentRef = ref<HTMLElement>()
 		// 下拉菜单的props
@@ -23,7 +23,7 @@ export default defineComponent({
 			return {
 				...props,
 				options: props.options,
-				onSelect: onSelect
+				onSelect: onSelect,
 			}
 		})
 		// 下拉菜单的显示隐藏状态
@@ -47,7 +47,6 @@ export default defineComponent({
 		// 显示弹框的返回方法
 		const show = () => {
 			showDropdown.value = true
-			console.log(contentRef.value?.clientWidth);
 			emit('show')
 			updateValue(true)
 		}
@@ -61,6 +60,9 @@ export default defineComponent({
 			if (props.trigger === 'manually') {
 				emit('update:open', data)
 			}
+		}
+		const onOptionClick = (data: string, option: OptionType) => {
+			emit('optionClick', data, option)
 		}
 		// 激活的事件
 		const onSelect = (data: string, option: OptionType) => {
@@ -95,6 +97,7 @@ export default defineComponent({
 
 		return {
 			menuProps,
+			onOptionClick,
 			showDropdown,
 			show,
 			hide,
@@ -170,6 +173,7 @@ export default defineComponent({
 							showDropdown={this.showDropdown}
 							activeItem={this.activeItem}
 							onUpdateSearch={this.updateSearch}
+							onOptionClick={this.onOptionClick}
 							search={this.search}
 						>
 							{{
