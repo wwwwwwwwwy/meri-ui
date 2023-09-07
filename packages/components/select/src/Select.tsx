@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-05 11:52:40
+ * @LastEditTime: 2023-09-07 14:50:59
  */
 import {
 	defineComponent,
@@ -17,14 +17,15 @@ import {
 	nextTick,
 	provide,
 	reactive,
-	inject
+	inject,
+	watchEffect
 } from 'vue'
-import { templateRef, onClickOutside, useVirtualList } from '@vueuse/core'
+import { templateRef, onClickOutside, useVirtualList, useDebounceFn } from '@vueuse/core'
 import { cloneDeep, escapeRegExp, isEqual, isNil } from 'lodash'
 
 import type { SelectContext, ItemType, SelectExpose, ScrollBarExpose, SearchExpose } from './token'
 import { Size } from '../../utils/types'
-import { selectProps, selectEmits } from './SelectProps'
+import { selectProps, selectEmits, SizeStrategy } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'
 import { selectKey } from './token'
 import { ButtonType } from '../../button/src/ButtonProps'
@@ -129,10 +130,10 @@ const Select = defineComponent({
 		/* 搜索逻辑 */
 		const searchVal = ref<string>('')
 
-		const onSearchChange = (val: string) => {
+		const onSearchChange = useDebounceFn((val: string) => {
 			searchVal.value = val
 			emit('search', searchVal.value)
-		}
+		}, 200)
 
 		const getSearchOptions = computed((): ItemType[] => {
 			const keyword = searchVal.value.trim()
@@ -140,12 +141,17 @@ const Select = defineComponent({
 				return optionsArray.value
 			}
 			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-			const searchArr = optionsArray.value.filter(el => el.name?.search(Reg) !== -1)
+			const searchArr = cloneDeep(optionsArray.value.filter(el => el.name?.search(Reg) !== -1))
 			return searchArr.map(el => {
-				const newEl = { ...el, ...{ html: '' } }
-				newEl.html = el.name?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
-				return newEl
+				el.html = el.name?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+				return el
 			})
+		})
+		/* 修复虚拟列表搜索时的定位问题 */
+		watch(getSearchOptions, () => {
+			if (props.virtual) {
+				scrollTo(0)
+			}
 		})
 
 		/* 数据列表为空时展示空 */
@@ -175,29 +181,9 @@ const Select = defineComponent({
 		})
 
 		const countSize = (size: string | number): number => {
-			let width = 240
-			switch (size) {
-				case 'min':
-					width = 96
-					break
-				case 'small':
-					width = 185
-					break
-				case 'medium':
-					width = 240
-					break
-				case 'large':
-					width = 408
-					break
-				case 'max':
-					width = 680
-					break
-				default:
-					width = typeof size === 'number' ? size : 240
-					if (width < 96) width = 96
-					if (width > 680) width = 680
-					break
-			}
+			let width = typeof size === 'number' ? size : SizeStrategy[size] || 240
+			if (width < 96) width = 96
+			if (width > 680) width = 680
 			return width
 		}
 
@@ -213,7 +199,9 @@ const Select = defineComponent({
 
 		const getVirtualProp = computed(() => {
 			if (getIsEmpty.value) return { height: '0px' }
-			return { height: `${props.maxScrollHeight || 308}px`, padding: '6px' }
+			const dynamicHeight = 40 * getSearchOptions.value.length + 16
+			const staticHeight = props.maxScrollHeight || 308
+			return { height: `${dynamicHeight > staticHeight ? staticHeight : dynamicHeight}px`, padding: '8px 4px' }
 		})
 
 		const updateModelValue = () => {
@@ -362,16 +350,18 @@ const Select = defineComponent({
 			level: props.level || 'Left',
 			isShow: selfOpen
 		})
+
+		/* 虚拟列表设置属性 */
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
 			itemHeight: 40,
-			overscan: 10
+			overscan: 20
 		})
 
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
 			nextTick(() => {
-				if (typeof window == 'undefined') {
-					refPopupContent.value && refPopupContent.value.setScrollTop(0)
+				if (typeof window === 'undefined') {
+					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
 					return
 				}
 				if (!refPopup.value) {

@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-09-05
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-09-07 14:56:20
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -90,3 +90,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树选择TreeSelect] 1、展开定位处理;2、同步Select组件 panelSearchable 属性,支持配置面板内搜索
 -   0.1.153
     -  组件 [下拉菜单Dropdown] 添加选项点击事件
+-   待发布
+    -  组件 [选择器Select] 虚拟列表性能优化, 修复虚拟列表搜索定位问题, 搜索性能问题,样式问题

@@ -197,5 +197,12 @@ export const selectEmits = [
 	// 点击取消事件 function (value: string[])
 	'cancel'
 ]
+export const SizeStrategy = {
+	min: 96,
+	small: 185,
+	medium: 240,
+	large: 408,
+	max: 680
+}
 
 export default selectProps
