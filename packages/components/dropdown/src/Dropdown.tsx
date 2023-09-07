@@ -42,7 +42,7 @@ export default defineComponent({
 		// 按钮点击事件
 		const btnClick = (event: MouseEvent) => {
 			event?.stopPropagation()
-			emit('btnClick')
+			emit('btnClick', event)
 		}
 		// 显示弹框的返回方法
 		const show = () => {

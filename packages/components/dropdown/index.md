@@ -81,17 +81,19 @@ sidebarDepth: 2
 | key | String | 下拉操作项唯一标识(必须) |
 | disabled | Boolean | 下拉操作项是否禁用 |
 | type | String | 分组下拉的类型（可选值divider） |
-| divider | Boolean | 是否展示分割线 | 
-| slotName | String | 每项插槽的名称 | 
+| divider | Boolean | 是否展示分割线 |
+| slotName | String | 每项插槽的名称 |
 ### Dropdown 插槽
 
 | 名称名  | 说明                        |
 | :------ | :-------------------------- |
 | empty | 空状态 |
-| slotName | 每项插槽的名称 | 
+| slotName | 每项插槽的名称 |
 ### Dropdown Methods
 | 名称     | 类型                 | 说明                   |
 | -------- | -------------------- | ---------------------- |
 | show | (status: boolean) => void | 下拉菜单展开的回调 |
 | close | (status: boolean) => void | 下拉菜单关闭的回调 |
 | change | (value: string, option: OptionType) => void | 选中值发生变化时触发 |
+| optionClick | (value: string, option: OptionType) => void | 选项点击时触发 |
+| btnClick | (e:MouseEvent) => void | 按钮类型按钮点击时触发 |
