@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-04 16:03:24
+ * @LastEditTime: 2023-09-08 16:48:03
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -15,6 +15,7 @@ import { optionProps, optionEmits } from './OptionProps'
 import { templateRef } from '@vueuse/core'
 import Tips from '../../popover/src/Popover'
 import { useIsShowTips } from './useIsShowTips'
+import MScrollbar from '../../scrollbar'
 
 const Option = defineComponent({
 	name: 'Option',
@@ -109,9 +110,15 @@ const Option = defineComponent({
 				</span>
 			)
 
-			const content = () => {
-				return slots.default?.() || <span>{itemData.value.name}</span>
-			}
+			const content = () => (
+				<div style="max-width: 420px; overflow: auto">
+					<MScrollbar maxHeight={480} style="padding-bottom:8px;">
+						<div style="width: 480px;word-wrap:break-word;">
+							{slots.default?.() || <span>{itemData.value.name}</span>}
+						</div>
+					</MScrollbar>
+				</div>
+			)
 
 			const tips = (
 				<Tips

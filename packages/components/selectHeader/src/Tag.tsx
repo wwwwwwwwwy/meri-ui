@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-02-17 17:21:12
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-04 16:01:23
+ * @LastEditTime: 2023-09-08 16:46:00
  */
 import { computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
@@ -13,6 +13,7 @@ import { IconMeriComponentClose } from 'meri-icon'
 import { useIsShowTips } from '../../select/src/useIsShowTips'
 import 'meri-icon/lib/style.css'
 import Tips from '../../popover/src/Popover'
+import MScrollbar from '../../scrollbar'
 
 const Tag = defineComponent({
 	components: {},
@@ -74,9 +75,15 @@ const Tag = defineComponent({
 				</span>
 			)
 
-			const content = () => {
-				return slots.default?.() || <span>{props.content}</span>
-			}
+			const content = () => (
+				<div style="max-width: 420px; overflow: auto">
+					<MScrollbar maxHeight={480} style="padding-bottom:8px;">
+						<div style="width: 480px;word-wrap:break-word;">
+							{slots.default?.() || <span>{props.content}</span>}
+						</div>
+					</MScrollbar>
+				</div>
+			)
 
 			const tag = (
 				<span
