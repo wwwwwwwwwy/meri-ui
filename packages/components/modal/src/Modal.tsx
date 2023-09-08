@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-07-26 16:06:20
+ * @LastEditTime: 2023-09-08 17:46:04
  * @Description: 横幅组件
  */
 import {
@@ -204,7 +204,7 @@ const Modal = defineComponent({
                 const style: CSSProperties = {
                     // 设置弹窗宽度
                     width: props.width ? `${props.width}px` : void 0,
-                    top: props.topY ? `${props.topY}px` : void 0
+                    top: props.topY ? `${(typeof props.topY === 'number' && String(props.topY) != 'NaN') ? props.topY + 'px' : props.topY}` : void 0
                 }
 
                 if (props.footer) {
