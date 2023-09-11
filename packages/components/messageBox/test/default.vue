@@ -19,9 +19,13 @@ export default defineComponent({
 					titleHidden: true,
 					message: `This is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)his is a message. 弹窗最小高度154px，最大高度198px (即3行文字，文案最多不超过3行)`,
 					beforeClose: (action: any, data, done: () => void) => {
-						setTimeout(() => {
+						if (action === 'confirm') {
+							setTimeout(() => {
+								done()
+							}, 3000)
+						} else {
 							done()
-						}, 3000)
+						}
 					}
 				})
 				.then(() => {
