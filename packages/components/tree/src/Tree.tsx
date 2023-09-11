@@ -426,13 +426,16 @@ const Tree = defineComponent({
             ref(filterItems),
             {
               itemHeight: props.itemHeight,
-              overscan: 10,
+              overscan: 30,
             },
         )
 
         //search列表数据处理
         const searchItems = computed(()=>nodeList.value.filter((i)=>{
             if(!i.disabled){
+                if(!props.filterValue && !props.filterNodeMethod){
+                    return true
+                }
                 if(typeof props.filterNodeMethod ==='function'){
                     return props.filterNodeMethod(i,nodeList.value,props.filterValue)
                 }else if(props.filterNodeMethod || props.filterValue){
@@ -503,10 +506,14 @@ const Tree = defineComponent({
                 if(props.virtual){
                     tempList.forEach((i)=>i.visible = true)
                     nextTick(()=>{
-                        let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
-                        if(index*props.itemHeight>maxHeight){
-                            scrollTo(index)
-                            resolve(index*props.itemHeight)
+                        try {
+                            let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
+                            if(index*props.itemHeight>maxHeight){
+                                scrollTo(index)
+                                resolve(index*props.itemHeight)
+                            }
+                        } catch (error) {
+                            // 默认虚拟树是展示最多40个节点，如果已选项在40个节点之外则查找不到，不做滚动处理
                         }
                     })
                 }else{
@@ -720,7 +727,12 @@ const Tree = defineComponent({
 
             //虚拟列表
             const virtualList = ():VNode =>{
-                return <div {...containerProps} class="virtual-list-container" style={treeHeight>0?{height:`${treeHeight}px`}:{}}>
+                let height = treeHeight
+                // 如果是树选择且树高度为0
+                if(props.isTreeSelect && !treeHeight){
+                    height = Math.min(308,list.value.length*(props.itemHeight || 40))
+                }
+                return <div {...containerProps} class="virtual-list-container" style={height>0?{height:`${height}px`}:{}}>
                     <div class={Array.from(classNames.value)} {...wrapperProps.value}>
                         {
                             list.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -761,7 +773,12 @@ const Tree = defineComponent({
 
             //search列表
             const searchList = ():VNode =>{
-                return <div {...searchContainer} style={treeHeight>0?{height:`${treeHeight}px`}:{}} class="search-list">
+                let height = treeHeight
+                // 如果是树选择且树高度为0
+                if(props.isTreeSelect && !treeHeight){
+                    height = Math.min(308,searchItems.value.length*(props.itemHeight || 40))
+                }
+                return <div {...searchContainer} style={height>0?{height:`${height}px`}:{}} class="search-list">
                     <div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto',minWidth:'100%'}}>
                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{

@@ -181,7 +181,11 @@ const treeSelectProps = {
     panelSearchable:{
         type: Boolean as PropType<boolean>,
 		default: false
-    }
+    },
+    widthAuto:{
+        type:Boolean as PropType<boolean>,
+        default:false
+    },
 
 } as const;
 

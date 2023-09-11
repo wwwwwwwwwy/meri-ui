@@ -23,6 +23,7 @@
     }
     &.isMenuSize{
         display: block !important;
+        width: auto;
         .m-tree-node{
             display: block !important;
             min-width: 100%;
@@ -30,6 +31,9 @@
             &__content{
                 .container{
                     flex: unset;
+                    &-content{
+                        width: auto;
+                    }
                 }
             }
         }
