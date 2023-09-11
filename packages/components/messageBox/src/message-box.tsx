@@ -147,7 +147,7 @@ export default defineComponent({
 						class={'m-messagebox ' + (props.customClass || '')}
 						style={props.customStyle}
 					>
-						{props.title && closeTsx()}
+						{closeTsx()}
 						<div class="m-messagebox__content">
 							{iconTsx()}
 							<div class="m-messagebox__main">

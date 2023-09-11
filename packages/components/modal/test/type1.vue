@@ -1,9 +1,9 @@
 <!--
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-04-19 18:56:08
- * @LastEditors: guoxiaohuan
- * @Description: 
+ * @LastEditTime: 2023-09-11 10:42:48
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @Description:
 -->
 
 <template>
@@ -13,7 +13,7 @@
 			:zIndex="3000"
 			v-model:visible="show"
 			:title="'我是一个小弹窗'"
-			:content="' This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)'"
+			:content="' This is a message. 弹窗最小高度144px，最大高度166px (该对话框仅用于删除)111111111111111111111111111111111111111111111111111111'"
 			@close="close"
 		>
 		</m-modal>

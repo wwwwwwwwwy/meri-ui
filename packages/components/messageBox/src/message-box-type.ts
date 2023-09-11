@@ -89,7 +89,7 @@ export const messageBoxProps = {
 	},
 	showClose: {
 		type: Boolean,
-		default: true
+		default: false
 	},
 	confirmButtonText: {
 		type: String,
