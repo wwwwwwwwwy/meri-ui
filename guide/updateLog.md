@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-09-08 17:44:13
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-09-11
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -95,3 +95,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [选择器Select] 组件中的所有Tips添加了最大宽度420px, 最大高度480px
     -  组件 [按钮Button] 按钮自定义宽度时，loading样式问题修复
     -  组件 [对话框Modal] 组件距离顶部的偏移量设置百分比不生效bug修复
+    -  组件 [树Tree]修复了widthAuto失效问题 
+    -  组件 [树选择TreeSelect]修复了虚拟树选择节点过多问题 
