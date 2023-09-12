@@ -97,5 +97,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [对话框Modal] 组件距离顶部的偏移量设置百分比不生效bug修复
     -  组件 [树Tree]修复了widthAuto失效问题
     -  组件 [树选择TreeSelect]修复了虚拟树选择节点过多问题
--   待发版
+-   0.1.155
     -  组件 [树Tree] [树选择TreeSelect] 向树的data改变而触发的change事件中传递已选中节点信息
+    -  组件 [表单Form] 当表单执行clearValidate阻止校验继续执行
