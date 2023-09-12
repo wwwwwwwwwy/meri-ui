@@ -90,10 +90,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树选择TreeSelect] 1、展开定位处理;2、同步Select组件 panelSearchable 属性,支持配置面板内搜索
 -   0.1.153
     -  组件 [下拉菜单Dropdown] 添加选项点击事件
--   待发布
+-   0.1.154
     -  组件 [选择器Select] 虚拟列表性能优化, 修复虚拟列表搜索定位问题, 搜索性能问题,样式问题
     -  组件 [选择器Select] 组件中的所有Tips添加了最大宽度420px, 最大高度480px
     -  组件 [按钮Button] 按钮自定义宽度时，loading样式问题修复
     -  组件 [对话框Modal] 组件距离顶部的偏移量设置百分比不生效bug修复
-    -  组件 [树Tree]修复了widthAuto失效问题 
-    -  组件 [树选择TreeSelect]修复了虚拟树选择节点过多问题 
+    -  组件 [树Tree]修复了widthAuto失效问题
+    -  组件 [树选择TreeSelect]修复了虚拟树选择节点过多问题
