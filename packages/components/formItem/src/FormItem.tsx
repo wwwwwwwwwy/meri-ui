@@ -41,6 +41,7 @@ export default defineComponent({
 	emits: ['validateHandle'],
 	setup(props, { slots, expose, emit }) {
 		const Form = inject(FormContextKey, undefined)
+		const setClearValidate = ref(false)
 		const validateState = ref<FormItemValidateState>('') // 检验状态
 		const validateMessage = ref<string>('')
 		const labelWidth = ref<string>(props.labelWidth || Form?.labelWidth!) // Label的宽度 默认为form-item本身的props内的
@@ -105,6 +106,7 @@ export default defineComponent({
 		}
 
 		const clearValidate: FormItemContext['clearValidate'] = () => {
+			setClearValidate.value = true
 			validateMessage.value = ''
 			setFormItemState('')
 		}
@@ -116,6 +118,10 @@ export default defineComponent({
 		 * @return {*}
 		 */
 		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
+			if (setClearValidate.value) {
+				setClearValidate.value = false
+				return
+			}
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
@@ -132,6 +138,7 @@ export default defineComponent({
 					.catch(error => {
 						const { errors } = error
 						const errorMsg = errors ? errors[0].message : ''
+						console.log(6666);
 						onValidationFailedHandle(errorMsg)
 						return Promise.reject(error)
 					})
