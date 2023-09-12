@@ -141,7 +141,18 @@ const Tree = defineComponent({
             // allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
             currentSelectNode.value = node || null
             let ids = allSelected.map((node)=>node[props.nodeKey])
-            emit("change", ids, node)
+            
+            let changeNode = node
+            if(!changeNode){
+                changeNode = []
+                selected.value.forEach((node)=>{
+                    (changeNode as TreeNode[]).push(node)
+                })
+                if(!props.multiple){
+                    changeNode = changeNode[0]
+                }
+            }
+            emit("change", ids, changeNode)
             emit("update:modelValue",ids)
             if(props.isTreeSelect && !node){
                 emit("comfirmInit")
