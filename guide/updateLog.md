@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-09-12
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-09-13 14:48:19
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -101,4 +101,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树Tree] [树选择TreeSelect] 向树的data改变而触发的change事件中传递已选中节点信息
     -  组件 [表单Form] 当表单执行clearValidate阻止校验继续执行
 -   待发布
+    -  组件 [选择器Select] 修复组件中的Tips文字溢出问题
     -  组件 [提示说明Tips] 新增mainAxis属性
