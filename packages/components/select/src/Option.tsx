@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-08 16:48:03
+ * @LastEditTime: 2023-09-13 14:32:32
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -113,7 +113,7 @@ const Option = defineComponent({
 			const content = () => (
 				<div style="max-width: 420px; overflow: auto">
 					<MScrollbar maxHeight={480} style="padding-bottom:8px;">
-						<div style="width: 480px;word-wrap:break-word;">
+						<div style="word-wrap:break-word;">
 							{slots.default?.() || <span>{itemData.value.name}</span>}
 						</div>
 					</MScrollbar>
