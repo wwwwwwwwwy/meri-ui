@@ -98,6 +98,14 @@ export const popoverProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
+	mainAxis: {
+		type: Boolean,
+		default: true
+	},
+	isArrowCenter: {
+		type: Boolean,
+		default: true
+	},
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>

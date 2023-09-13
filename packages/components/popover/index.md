@@ -103,6 +103,7 @@ sidebarDepth: 2
 | virtual-ref | HTMLElement \| templateRef | - | - | 标识虚拟触发时的触发元素 |
 | auto-update-position | boolean | - | true | 当触发元素或者popover弹框变化时是否需要自动更新popover位置 |
 | arrow-overflow| boolean | - | true | 是否允许内容超出屏幕 |
+| main-axis | boolean | - | true | 是否允许沿主轴方向移动 |
 
 ### Popover 插槽
 
