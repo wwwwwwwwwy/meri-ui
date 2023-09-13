@@ -100,3 +100,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   0.1.155
     -  组件 [树Tree] [树选择TreeSelect] 向树的data改变而触发的change事件中传递已选中节点信息
     -  组件 [表单Form] 当表单执行clearValidate阻止校验继续执行
+-   待发布
+    -  组件 [提示说明Tips] 新增mainAxis属性
