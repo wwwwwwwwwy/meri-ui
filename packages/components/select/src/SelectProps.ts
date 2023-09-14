@@ -77,6 +77,11 @@ export const selectProps = {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 'medium'
 	},
+	// 该属性需配合size='auto'属性使用
+	maxWidth: {
+		type: Number as PropType<number>,
+		default: 360
+	},
 	// 尺寸选择
 	menuSize: {
 		type: [String, Number] as PropType<number | 'min' | 'small' | 'medium' | 'large' | 'max' | 'auto'>,

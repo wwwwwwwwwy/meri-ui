@@ -66,6 +66,11 @@ export const selectHeaderProps = {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
 		default: 'medium'
 	},
+	// 该属性需配合size='auto'属性使用
+	maxWidth: {
+		type: Number as PropType<number>,
+		default: null
+	},
 
 	// 最多显示多少个 tag 剩余的显示+n
 	maxTagCount: {
@@ -80,7 +85,7 @@ export const selectHeaderProps = {
 	// 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
 	maxTagWidth: {
 		type: Number as PropType<number>,
-		default: 0
+		default: 360
 	},
 	// 创建新的选项
 	allowCreate: {
