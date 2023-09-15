@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-14 19:09:24
+ * @LastEditTime: 2023-09-15 10:50:47
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -118,6 +118,16 @@ const SelectHeader = defineComponent({
 
 		const getIsShowClear = computed(() => {
 			return (isShowValue.value && props.clearable && isHovered.value && !props.disabled) || searchVal.value
+				? true
+				: false
+		})
+
+		const getIsShowHover = computed(() => {
+			return isHovered.value && !props.disabled && !props.noborder ? true : false
+		})
+
+		const getIsShowNoBorderHover = computed(() => {
+			return isHovered.value && !props.disabled && props.noborder ? true : false
 		})
 
 		const getHideNum = computed(() => {
@@ -310,7 +320,8 @@ const SelectHeader = defineComponent({
 					data-mode={props.mode}
 					data-active={isActive.value}
 					data-noborder={props.noborder}
-					data-noborderHover={props.noborder && !props.disabled}
+					data-hover={getIsShowHover.value}
+					data-noborderHover={getIsShowNoBorderHover.value}
 				>
 					{slots.prefix || props.prefix ? (
 						<span class="m-select-inner-prefix">{slots.prefix?.() || props.prefix}</span>
