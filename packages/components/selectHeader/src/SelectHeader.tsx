@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-08 16:44:43
+ * @LastEditTime: 2023-09-14 19:09:24
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -273,7 +273,7 @@ const SelectHeader = defineComponent({
 						const singleContent = (
 							<div style="max-width: 420px; overflow: auto">
 								<MScrollbar maxHeight={480} style="padding-bottom:8px;">
-									<div style="width: 480px;word-wrap:break-word;">{getSelectNames.value}</div>
+									<div style="word-wrap:break-word;">{getSelectNames.value}</div>
 								</MScrollbar>
 							</div>
 						)
@@ -292,6 +292,7 @@ const SelectHeader = defineComponent({
 									data-searchable={props.searchable}
 									data-size={props.size}
 									class="m-select-inner-value"
+									style={props.size === 'auto' ? `max-width: ${props.maxWidth}px` : ''}
 								>
 									{getSelectNames.value}
 								</span>

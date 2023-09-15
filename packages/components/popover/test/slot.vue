@@ -1,7 +1,7 @@
 <template>
 	<div style="width: 100%" class="one">
 		<div style="width: 200%" class="two">
-			<m-popover :arrowOverflow="false" content="我是提示文字" trigger="click" width="1000px" :shiftOffset="2" placement="top">
+			<m-popover :arrowOverflow="false" content="我是提示文字" trigger="click" width="1000px" placement="top">
 				<template #content>
 					<m-tag color="#871951">我是提示文字</m-tag><br />
 					<m-tag color="#8719aa">我是提示文字</m-tag><br />
@@ -10,9 +10,31 @@
 					<m-tag color="#fffaaa">我是提示文字</m-tag><br />
 					<m-tag color="#ffaaaa">我是提示文字</m-tag>
 				</template>
-				<m-button>tags</m-button>
+				<m-button>不允许超出屏幕</m-button>
 			</m-popover>
-			<m-popover :arrowOverflow="false" content="我是提示文字" trigger="click" placement="bottom" :shiftOffset="2">
+			<m-popover :arrowOverflow="true" content="我是提示文字" trigger="click" width="1000px" placement="top">
+				<template #content>
+					<m-tag color="#871951">我是提示文字</m-tag><br />
+					<m-tag color="#8719aa">我是提示文字</m-tag><br />
+					<m-tag color="#6611aa">我是提示文字</m-tag><br />
+					<m-tag color="#cccccc">我是提示文字</m-tag><br />
+					<m-tag color="#fffaaa">我是提示文字</m-tag><br />
+					<m-tag color="#ffaaaa">我是提示文字</m-tag>
+				</template>
+				<m-button style="margin-left: 50px">允许超出屏幕</m-button>
+			</m-popover>
+			<m-popover :mainAxis="false" content="我是提示文字" trigger="click" width="1000px" placement="top">
+				<template #content>
+					<m-tag color="#871951">我是提示文字</m-tag><br />
+					<m-tag color="#8719aa">我是提示文字</m-tag><br />
+					<m-tag color="#6611aa">我是提示文字</m-tag><br />
+					<m-tag color="#cccccc">我是提示文字</m-tag><br />
+					<m-tag color="#fffaaa">我是提示文字</m-tag><br />
+					<m-tag color="#ffaaaa">我是提示文字</m-tag>
+				</template>
+				<m-button style="margin-left: 50px">箭头位置固定</m-button>
+			</m-popover>
+			<m-popover :arrowOverflow="false" content="我是提示文字" trigger="click" placement="bottom">
 				<template #content>
 					<table>
 						<tr>
@@ -123,7 +145,6 @@ export default defineComponent({
 	overflow-y: auto;
 	.two {
 		display: flex;
-		margin-left: 70%;
 	}
 }
 </style>

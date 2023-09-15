@@ -1,12 +1,13 @@
 <template>
 	<div class="select">
-		<section>
+		<section class="select-1">
 			<div>无边框模式</div>
 			<m-select
 				class="custom-select"
 				v-model="selectValue"
 				prefix="设备状态："
 				noborder
+				clearable
 				size="auto"
 				:options="list"
 			>

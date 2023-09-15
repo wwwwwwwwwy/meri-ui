@@ -83,6 +83,7 @@ sidebarDepth: 2
 | mode               | string               | 'multiple'&#124;'tags'                                                      | 'multiple'                  | 仅开启多选有效,显示模式为标签或者'已选择 XX                           |
 | placeholder        | string               | --                                                                          | '请选择'&#124; '搜索或选择' | <br />                                                                |
 | size               | number &#124; string | 'small' &#124; 'medium' &#124; 'large' &#124; 'auto'                        | "medium"                    | 设置触发器和下拉框的宽度                                              |
+| maxWidth               | number |  --     | 360          | 设置触发器中选中值部分的最大宽度, 此属性需配合size='auto'来使用                                            |
 | menuSize           | number &#124; string | 'min'&#124; 'small' &#124; 'medium' &#124; 'large' &#124;'max'&#124; 'auto' | "medium"                    | 单独设置下拉框的宽度                                                  |
 | maxScrollHeight    | number &#124;        | --                                                                          | --                          | 设置下拉菜单可滚动区域的最大高度                                      |
 | maxTagCount        | number               | --                                                                          | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |

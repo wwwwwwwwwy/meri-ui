@@ -63,6 +63,10 @@ export const flexibleOverlayProps = {
 		type: Boolean,
 		default: true
 	},
+	mainAxis: {
+		type: Boolean,
+		default: true
+	},
 	showArrow: {
 		type: Boolean,
 		default: false

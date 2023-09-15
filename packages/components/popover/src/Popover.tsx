@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2023-06-05 19:31:22
+ * @LastEditTime: 2023-09-13 14:14:35
  * @LastEditors: chenpeng chenpeng@persagy.com
  * @Reference:
  */
@@ -88,6 +88,8 @@ export default defineComponent({
 							showArrow={props.showArrow}
 							autoUpdatePosition={props.autoUpdatePosition}
 							arrowOverflow={props.arrowOverflow}
+							isArrowCenter={props.isArrowCenter}
+							mainAxis={props.mainAxis}
 							{...attrs}
 							{...flexFun}
 						>
