@@ -104,6 +104,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [选择器Select] 修复组件中的Tips文字溢出问题
     -  组件 [提示说明Tips] 新增mainAxis属性
     -  组件 [对话框Modal] 修复组件中二次确认弹框文字溢出问题
--   待发布
+-   0.1.157
     -  组件 [选择器Select] 新增maxWidth属性,完善hover样式问题,tips样式
     -  组件 [树选择TreeSelect] 新增searchShowParentName属性,配置搜索列表项是否回显完整路径
