@@ -486,7 +486,7 @@ const Tree = defineComponent({
                 keyword = props.filterNodeMethod || props.filterValue
             }
             let list = [node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`)]
-            if(!props.checkStrictly){
+            if(!props.checkStrictly || props.searchShowParentName){
                 while(current.parent){
                     list.unshift(current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`))
                     current = current.parent

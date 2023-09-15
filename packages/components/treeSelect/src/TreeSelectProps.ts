@@ -186,6 +186,10 @@ const treeSelectProps = {
         type:Boolean as PropType<boolean>,
         default:false
     },
+    searchShowParentName:{
+        type:Boolean as PropType<boolean>,
+        default:false
+    }
 
 } as const;
 

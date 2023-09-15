@@ -136,6 +136,10 @@ const treeProps = {
     maxScrollHeight:{
         type:Number as PropType<number>,
         default:308
+    },
+    searchShowParentName:{
+        type:Boolean as PropType<boolean>,
+        default:false
     }
 
 };

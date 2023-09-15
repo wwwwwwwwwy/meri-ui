@@ -121,7 +121,8 @@ sidebarDepth: 2
 | searchable     | Boolean | true/ false   | false    | 是否支持搜索功能                           |
 | mode           | String  | tags/multiple | multiple | 选中后回显样式 multiple 为个数 tags 为标签 |
 | disabled       | Boolean | true/ false   | false    | 是否禁用                                   |
-| showParentName | Boolean | true/ false   | true     | 是否显示子父级路径                         |
+| showParentName | Boolean | true/ false   | true     | 触发器是否显示子父级路径                         |
+| searchShowParentName | Boolean | true/ false   | false     | 搜索面板是否显示子父级路径,默认false时回显跟随checkStrictly设置                      |
 | loading        | Boolean | true/ false   | false    | tree为空时是否展示loading动画               |
 
 ### 事件
