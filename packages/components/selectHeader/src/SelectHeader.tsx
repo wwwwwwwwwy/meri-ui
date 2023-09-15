@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-15 10:50:47
+ * @LastEditTime: 2023-09-15 11:53:02
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -282,8 +282,8 @@ const SelectHeader = defineComponent({
 					default:
 						const singleContent = (
 							<div style="max-width: 420px; overflow: auto">
-								<MScrollbar maxHeight={480} style="padding-bottom:8px;">
-									<div style="word-wrap:break-word;">{getSelectNames.value}</div>
+								<MScrollbar maxHeight={480}>
+									<div style="word-break:break-all;">{getSelectNames.value}</div>
 								</MScrollbar>
 							</div>
 						)

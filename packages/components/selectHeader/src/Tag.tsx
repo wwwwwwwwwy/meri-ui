@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-02-17 17:21:12
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-13 14:43:17
+ * @LastEditTime: 2023-09-15 11:55:08
  */
 import { computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
@@ -77,8 +77,8 @@ const Tag = defineComponent({
 
 			const content = () => (
 				<div style="max-width: 420px; overflow: auto">
-					<MScrollbar maxHeight={480} style="padding-bottom:8px;">
-						<div style="word-wrap:break-word;">{slots.default?.() || <span>{props.content}</span>}</div>
+					<MScrollbar maxHeight={480}>
+						<div style="word-break:break-all;">{slots.default?.() || <span>{props.content}</span>}</div>
 					</MScrollbar>
 				</div>
 			)
