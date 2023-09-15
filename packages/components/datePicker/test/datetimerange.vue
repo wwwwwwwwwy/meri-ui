@@ -7,11 +7,8 @@
           timeFormat="hm"
           type="datetimerange"
           v-model="selectValue1"
+          scope="2023.09.12 00:00:00-2023.09.13 10:30:00"
           @change="handleChange"
-          :timePicker="{
-            stepM:15,
-            format:'hm'
-          }"
       ></m-date-picker>
     </section>
     <section>

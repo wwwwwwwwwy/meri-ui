@@ -43,7 +43,11 @@ const DaterangePanel = defineComponent({
         // 天 + 时间点 - 范围 - 是否显示选择时间
         let isShowTimePicker = ref(false);
         // 天 + 时间点 - 范围 - 绑定的时间
-        let timeValue = ref('');
+        // let timeValue = ref('');
+        // 天 + 时间点 - 范围 - 第一个看板绑定的时间
+        let firstTimeValue = ref('');
+        // 天 + 时间点 - 范围 - 第二个看板绑定的时间
+        let secondTimeValue = ref('');
 
         /*计算属性 - start*/
         // 最终的选中结果
@@ -110,7 +114,11 @@ const DaterangePanel = defineComponent({
             const startMonth = dayjs(sd).format('YYYY.MM');
             const endMonth = dayjs(ed).format('YYYY.MM');
 
-            st && et && (timeValue.value = `${st}-${et}`);
+            // st && et && (timeValue.value = `${st}-${et}`);
+            if (st && et) {
+                firstTimeValue.value = st;
+                secondTimeValue.value = et;
+            }
             if (startMonth === endMonth) {
                 firstPanel.value = {startTime: sd, endTime: ed}
             } else {
@@ -245,13 +253,20 @@ const DaterangePanel = defineComponent({
                     let end = endTime;
                     let {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
                     // 是否选择了时间点
-                    if (timeValue.value && timeValue.value.split('-').length > 1) {
-                        let st = timeValue.value.split('-')[0];
-                        let et = timeValue.value.split('-')[1];
+                    // if (timeValue.value && timeValue.value.split('-').length > 1) {
+                    //     let st = timeValue.value.split('-')[0];
+                    //     let et = timeValue.value.split('-')[1];
+                    //     // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
+                    //     start = `${startTime} ${st}${completion}`;
+                    //     end = `${endTime} ${et}${completion}`;
+                    // }
+
+                    if (firstTimeValue.value && secondTimeValue.value) {
                         // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
-                        start = `${startTime} ${st}${completion}`;
-                        end = `${endTime} ${et}${completion}`;
+                        start = `${startTime} ${firstTimeValue.value}${completion}`;
+                        end = `${endTime} ${secondTimeValue.value}${completion}`;
                     }
+
                     formatResult = `YYYY.MM.DD ${formatResult}`;
                     startResult = dayjs(start).format(formatResult);
                     endResult = dayjs(end).format(formatResult);
@@ -272,8 +287,46 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 选择时间
         const handleTimePickerSwitch = () => {
+            const {startTime, endTime} = selectResult.value;
+            if (!isShowTimePicker.value && !(startTime && endTime)) return
             isShowTimePicker.value = !isShowTimePicker.value;
         }
+
+        // timePicker组件scope
+        let scopeData = computed(() => {
+            let startArr = attrs.scopeStart.split(' ');
+            let endArr = attrs.scopeEnd.split(' ');
+            // 日期开始时间
+            let dateStart = startArr.length ? startArr[0] : '';
+            // 日期结束时间
+            let dateEnd = endArr.length ? endArr[0] : '';
+            // 时间点开始时间
+            let timeStart = startArr.length > 1 ? startArr[1] : '';
+            // 时间点结束时间
+            let timeEnd = endArr.length > 1 ? endArr[1] : '';
+            let firstScopeTime = '';
+            let secondScopeTime = '';
+            const {startTime, endTime} = selectResult.value;
+
+            // 日期看板已选择
+            if (startTime && endTime) {
+                // 1. 选中开始时间和scope开始时间相同
+                if (dateStart === startTime) {
+                    firstScopeTime = `${timeStart}-23:59:59`;
+                    secondScopeTime = ''
+                }
+                // 2. 选中的结束时间和scope结束时间相同
+                if (dateEnd === endTime) {
+                    firstScopeTime = '';
+                    secondScopeTime = `00:00:00-${timeEnd}`
+                }
+            }
+
+            return {
+                firstScopeTime,
+                secondScopeTime
+            }
+        })
 
         const renderUI = () => {
             return (
@@ -284,9 +337,14 @@ const DaterangePanel = defineComponent({
                 >
                     {isShowTimePicker.value ? (<div class='m-date-range-panel__content'>
                             <TimePickerPanel
-                                range
-                                v-model={timeValue.value}
+                                v-model={firstTimeValue.value}
                                 {...attrs.timePicker}
+                                scopeTime={scopeData.value.firstScopeTime}
+                            />
+                            <TimePickerPanel
+                                v-model={secondTimeValue.value}
+                                {...attrs.timePicker}
+                                scopeTime={scopeData.value.secondScopeTime}
                             />
                         </div>) :
                         (<div class='m-date-range-panel__content'>
@@ -327,7 +385,7 @@ const DaterangePanel = defineComponent({
                     <div class='m-date-range-panel__operate'>
                         {typeList.DATETIMERANGE === props.type &&
                         <span
-                            class='m-date-range-panel__operate_time'
+                            class={['m-date-range-panel__operate_time', !isShowTimePicker.value && !(selectResult.value.startTime && selectResult.value.endTime) ? 'disabled' : '']}
                             onClick={handleTimePickerSwitch}
                         >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
                         <div class='m-date-range-panel__operate_btn'>
