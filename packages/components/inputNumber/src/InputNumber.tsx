@@ -286,6 +286,9 @@ const InputNumber = defineComponent({
 		}
 
 		const content = () => {
+			if(isNull.value){
+				isSingleTips.value = false
+			}
 			return slots.default?.() || <span>{currentValue.value}</span>
 		}
 
