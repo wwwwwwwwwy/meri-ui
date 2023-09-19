@@ -23,7 +23,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
 		const tree = ref<InstanceType<typeof Tree>>()
@@ -88,19 +88,23 @@ const TreeSelect = defineComponent({
 		//下拉面板最大高度
 		const maxScrollHeight = 308
 		const search = ref('')
-		const selectOpen =  () => {
+		const selectOpen =  (type = true) => {
 			setTimeout(async() => {
 				let top = await tree.value!.scrollToSelected()
 				nextTick(() => {
 					select.value?.scrollToPos(top as number)
 				})
 			}, 100)
+			if (type) {
+				emit('open')
+			}
+
 		}
 		watch(
 			() => search.value,
 			(newVal, oldVal) => {
 				if (props.searchable && !isEqual(newVal, oldVal) && newVal === '') {
-					selectOpen()
+					selectOpen(false)
 				}
 			}
 		)
