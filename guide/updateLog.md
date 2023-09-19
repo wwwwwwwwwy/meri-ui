@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-09-15
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-09-19 17:53:57
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -108,3 +108,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [选择器Select] 新增maxWidth属性,完善hover样式问题,tips样式
 -   0.1.158
     -  组件 [树选择TreeSelect] 新增searchShowParentName属性,配置搜索列表项是否回显完整路径
+-   0.1.159
+    -  组件 [数字输入框InputNumber] 修复数字输入框异常数据tips显示空问题
+    -  组件 [树选择TreeSelect] 新增open方法
