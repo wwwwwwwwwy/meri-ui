@@ -8,6 +8,7 @@
           @change="handleChange"
           popoverClass="popoverClass"
           format="MM.DD"
+          range-separator=" 至 "
       ></m-date-picker>
     </section>
     <!--<section>-->
