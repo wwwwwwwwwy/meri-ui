@@ -277,7 +277,9 @@ const InputNumber = defineComponent({
 		const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
 			const isShowTips = ref(false)
 			useEventListener(target, 'mouseenter', evt => {
-				isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+				if (props.modelValue) {
+					isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+				}
 			})
 			useEventListener(target, 'mouseleave', evt => {
 				isShowTips.value = false
@@ -320,7 +322,7 @@ const InputNumber = defineComponent({
 					isOpen={isSingleTips.value as Boolean}
 					placement="top"
 					theme="dark"
-					showArrow={false}> 
+					showArrow={false}>
 						<input
 						// ref={inputRef}
 						ref="inputRef"
