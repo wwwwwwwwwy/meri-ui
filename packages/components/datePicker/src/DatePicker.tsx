@@ -186,7 +186,25 @@ const DatePicker = defineComponent({
 				scopeEnd: dayjs(end).isValid() ? dayjs(end).format(scopeFormat) : ''
 			}
 		}
+		const formatDate = computed(() => {
 
+			if (props.format) {
+				if (inputValue.value) {
+					let date = ''
+					if (props.type.includes('range')) {
+						const start = inputValue.value.split('-')[0]
+						const end = inputValue.value.split('-')[1]
+						date = `${dayjs(start).format(props.format)}${props.rangeSeparator}${dayjs(end).format(props.format)}`
+					} else {
+						date = dayjs(inputValue.value).format(props.format)
+					}
+					return date
+				}
+				return props.placeholder
+
+			}
+			return inputValue.value ? inputValue.value : props.placeholder
+		})
 		const renderUI = () => {
 			// UI - 选中结果
 			const resultUI = (
@@ -199,7 +217,7 @@ const DatePicker = defineComponent({
 					<IconMeriActionCalendar color="#1B2129" class="date-icon" />
 					{props.caption && <span>{props.caption}</span>}
 					<span class={['m-date-picker__result_text', inputValue.value ? '' : 'empty']}>
-						{inputValue.value ? inputValue.value : props.placeholder}
+						{formatDate.value}
 					</span>
 					{isShowClearIcon.value && (
 						<IconMeriComponentCancel

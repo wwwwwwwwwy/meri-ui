@@ -5,6 +5,7 @@
       <m-date-picker
           v-model="selectValue1"
           @change="handleChange"
+          format="YYYY-MM-DD"
       ></m-date-picker>
     </section>
     <section>

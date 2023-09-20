@@ -1,43 +1,12 @@
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload
-				:limit="3"
-				:multiple="true"
-				@preview="preview"
-				action="https://gapmdev.persagy.com/api/upload/fms"
-			></m-image-upload>
-		</div>
+	<div>
+		<MMonthDayPicker v-model="data" />
 	</div>
 </template>
-<script lang="ts">
-import { defineComponent } from 'vue'
 
-export default defineComponent({
-	setup() {
-		const preview = (obj: any) => {
-			console.log(obj)
-			console.log(obj ? 'show' : 'close')
-		}
+<script lang="ts" setup>
+import { ref } from 'vue'
 
-		return { preview }
-	}
-})
+const data = ref('')
 </script>
-<style scoped lang="less">
-.file {
-	width: 100%;
-
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-
-		& > * {
-			margin: 0 20px;
-		}
-	}
-}
-</style>
+<style lang="less" scoped></style>
