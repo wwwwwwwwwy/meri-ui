@@ -58,6 +58,7 @@ componentIndex: 2
 | v-model:visible  | Boolean | true/false                  | 默认关闭          | 弹窗的打开和开起                                         |
 | title            | String  | ''                          | 默认值为空        | 弹窗标题                                                 |
 | titleOverflow    | Boolean | true/false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
+| align-center     | Boolean | true/false                  | false             | 弹窗是否居中                             |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
 | content          | String  | ''                          | 默认值为空         | 二次弹窗内容                                             |
 | escable          | Boolean | true/false                  | true              | 是否支持按键 esc 关闭                                    |

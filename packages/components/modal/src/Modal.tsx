@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-09-08 17:46:04
+ * @LastEditTime: 2023-09-21 19:30:51
  * @Description: 横幅组件
  */
 import {
@@ -271,24 +271,19 @@ const Modal = defineComponent({
 
                     return null
                 }
-
                 return (
-                    <aside class="m-modal-main m-modal-window" style={style} ref="modal">
+                    <aside class={['m-modal-main', 'm-modal-window', props.alignCenter && 'm-modal-main-align-center']} style={style} ref="modal">
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
                         <m-scrollbar>
-                            <div
-                                class={['m-modal-main-content', props.contentClassName]}
-                                style={{ height: props.height ? `${props.height}px` : void 0 }}
-                                ref={contentRef}
-                            >
+                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${(typeof props.height === 'number' && String(props.height) != 'NaN') ? props.height + 'px' : props.height}` : void 0, maxHeight: !props.height ? '460px' : void 0 }}>
                                 {slots.content?.()}
                             </div>
                         </m-scrollbar>
                         {/* 渲染底部操作区域 */}
                         {genarate_footer()}
-                    </aside>
+                    </aside >
                 )
             }
 
