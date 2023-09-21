@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-09-20 19:15:41
+ * @LastEditTime: 2023-09-21 16:39:37
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -113,7 +113,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [树选择TreeSelect] 新增open方法
 -   0.1.160
     -  组件 [日期选择器DatePicker] 新增日期选择器可自定义显示类型
--   0.1.160
-    -  组件 [数字输入框InputNumber] 修复数字输入框异常数据tips显示空问题
 -   0.1.161
+    -  组件 [数字输入框InputNumber] 修复数字输入框异常数据tips显示空问题
+-   0.1.162
     -  组件 [数字输入框InputNumber] 修改数字输入框精度限制
