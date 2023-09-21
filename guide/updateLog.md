@@ -115,3 +115,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [日期选择器DatePicker] 新增日期选择器可自定义显示类型
 -   0.1.160
     -  组件 [数字输入框InputNumber] 修复数字输入框异常数据tips显示空问题
+-   0.1.161
+    -  组件 [数字输入框InputNumber] 修改数字输入框精度限制

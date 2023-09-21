@@ -27,25 +27,29 @@ const InputNumber = defineComponent({
 			if (value === '' || value === null || typeof value === 'undefined') {
 				return value
 			}
-			var f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
-			var s = f.toString()
-			var rs = s.indexOf('.')
-			if (rs < 0 && n > 0) {
-				s += '.'
+			console.log(n);
+			if (n + '') {
+				const f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
+				let s = f.toString()
+				const rs = s.indexOf('.')
+				if (rs < 0 && n > 0) {
+					s += '.'
+				}
+				for (var i = s.length - s.indexOf('.'); i <= n; i++) {
+					s += '0'
+				}
+				return s
 			}
-			for (var i = s.length - s.indexOf('.'); i <= n; i++) {
-				s += '0'
-			}
-			return s
+			return value
 		}
 		const inputRef = templateRef<HTMLElement>('inputRef')
 		const actived = ref(props.autofocus)
 		const currentValue: any = ref(props.modelValue || props.defaultValue)
 		const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
 		if (!modelIsNull.value(props.modelValue)) {
-			currentValue.value = fomatFloat(props.modelValue,props.precision || 0) + ''
+			currentValue.value = fomatFloat(props.modelValue,props.precision) + ''
 		} else if (!modelIsNull.value(props.defaultValue)) {
-			currentValue.value = fomatFloat(props.defaultValue,props.precision || 0) + ''
+			currentValue.value = fomatFloat(props.defaultValue,props.precision) + ''
 		}
 		nextTick(()=>{
             if(props.autofocus && !props.disabled) inputRef.value?.focus()
@@ -239,7 +243,7 @@ const InputNumber = defineComponent({
 			} else if (opreate === '-') {
 				currentValue.value = subtract(currentValue.value, props.step)
 			}
-			currentValue.value = fomatFloat(currentValue.value, props.precision || 0)
+			currentValue.value = fomatFloat(currentValue.value, props.precision)
 			// 解决计算精度问题
 			handelValue(true, true)
 		}
@@ -251,7 +255,7 @@ const InputNumber = defineComponent({
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
 				// value = Number(currentValue.value).toFixed(props.precision)
-				value = fomatFloat(Number(currentValue.value),props.precision||0)
+				value = fomatFloat(Number(currentValue.value),props.precision)
 			} else {
 				value = Number(currentValue.value)
 			}
