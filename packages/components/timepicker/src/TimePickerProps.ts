@@ -2,13 +2,14 @@
  * @FilePath: TimePickerProps.ts
  * @Author: zhangjiaqi
  * @Date: 2022-08-04 16:50:11
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2022-09-13 11:25:41
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-09-22 15:37:55
  * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion:
  */
 import { PropType } from 'vue'
 import { Disabled, Flow, TimeType } from '../../utils/types'
+import { PopoverProps } from '../../popover'
 
 // 下拉框的属性
 export const TimePickerTriggerProps = {
@@ -67,6 +68,10 @@ export const TimePickerTriggerProps = {
 	placement: {
 		type: String as PropType<Flow | undefined>,
 		default: undefined
+	},
+	popoverAttrs: {
+		type: Object as PropType<PopoverProps>,
+		default: () => ({})
 	},
 } as const
 
@@ -128,6 +133,10 @@ export const TimePickerProps = {
 		type: String as PropType<Flow | undefined>,
 		default: undefined
 	},
+	popoverAttrs: {
+		type: Object as PropType<PopoverProps>,
+		default: () => ({})
+	}
 } as const
 export const TimePickerPanelProps = {
 	time: {
@@ -174,5 +183,9 @@ export const TimePickerPanelProps = {
 		type: String as PropType<Flow | undefined>,
 		default: undefined
 	},
+	popoverAttrs: {
+		type: Object as PropType<PopoverProps>,
+		default: () => ({})
+	}
 } as const
 export default TimePickerProps

@@ -2,8 +2,8 @@
 /*
  * @Author: zhangjiaqi
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-07-13 11:22:54
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-09-22 15:32:59
  * @Description: 时间组件
  */
 import { defineComponent, h, PropType, StyleValue, ref, Teleport, Transition, watch, computed, onMounted } from 'vue'
@@ -17,6 +17,7 @@ import Button from '../../button/src/Button'
 import { Size } from '../../utils/types'
 import { ButtonType } from '../../button/src/ButtonProps'
 import { useZIndex } from '../../utils/z-index'
+import Popover from '../../popover/src/Popover'
 const TimePickerTrigger = defineComponent({
 	name: 'TimePickerTrigger',
 	props: TimePickerTriggerProps,
@@ -157,9 +158,13 @@ const TimePickerTrigger = defineComponent({
 			const hiddenClearIcon = () => {
 				clearStatus.value = false
 			}
-			const lefticon =(
+			const lefticon = (
 				<span class="m-time-picker-trigger-left">
-					 {props.disabled?<IconMeriActionTime color="var(--gray-400)"></IconMeriActionTime>:<IconMeriActionTime></IconMeriActionTime>}
+					{props.disabled ? (
+						<IconMeriActionTime color="var(--gray-400)"></IconMeriActionTime>
+					) : (
+						<IconMeriActionTime></IconMeriActionTime>
+					)}
 				</span>
 			)
 			const content = (
@@ -167,7 +172,13 @@ const TimePickerTrigger = defineComponent({
 					{props.modelValue || selfOpen.value ? (
 						<div
 							class="m-time-picker-trigger-center"
-							style={{ color: selfOpen.value ? `var(--gray-500)` : props.disabled?`var(--gray-400)`:`var(--gray-900)` }}
+							style={{
+								color: selfOpen.value
+									? `var(--gray-500)`
+									: props.disabled
+									? `var(--gray-400)`
+									: `var(--gray-900)`
+							}}
 						>
 							{initStartTime.value}
 							{props.range ? <span class="">-</span> : null}
@@ -203,55 +214,54 @@ const TimePickerTrigger = defineComponent({
 			// 报错信息
 			const message = props.errorText ? <span class="message">{props.errorText}</span> : null
 			// window
-			const window = (
-				<Teleport to="body">
-					<Transition name="m-timepicker-zoom">
-						{selfOpen.value ? (
-							<div
-								class="m-timepicker-window"
-								style={{ ...windowStyle, ...{ 'z-index': useZIndex().nextZIndex() } }}
-								placement={windowStyle.placement}
-							>
-								<div
-									ref="popup"
-									class="m-time-picker-main m-timepicker-menu"
-									style={{ ...dropWidth.value }}
-								>
-									<div class="m-time-picker-main-content">
-										<TimeSelect {...props} v-model={initStartTime.value}></TimeSelect>
-										{driver}
-										{props.range ? (
-											<TimeSelect {...props} v-model={initEndtTime.value}></TimeSelect>
-										) : null}
-									</div>
-									<div class="m-time-picker-main-button">
-										<Button type={ButtonType.default} size={Size.small} onClick={handleCancel}>
-											取消
-										</Button>
-										<Button type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
-											确定
-										</Button>
-									</div>
-								</div>
-							</div>
-						) : null}
-					</Transition>
-				</Teleport>
-			)
-			return (
-				<div
-					ref="target"
-					onClick={handleClickTrigger}
-					onMouseenter={showClearIcon}
-					onMouseleave={hiddenClearIcon}
-					class={Array.from(classNames.value)}
-				>
-					{lefticon}
-					{content}
-					{righticon}
-					{message}
-					{window}
+			const window = () => (
+				<div ref="popup" class="m-time-picker-main m-timepicker-menu" style={{ ...dropWidth.value }}>
+					<div class="m-time-picker-main-content">
+						<TimeSelect {...props} v-model={initStartTime.value}></TimeSelect>
+						{driver}
+						{props.range ? <TimeSelect {...props} v-model={initEndtTime.value}></TimeSelect> : null}
+					</div>
+					<div class="m-time-picker-main-button">
+						<Button type={ButtonType.default} size={Size.small} onClick={handleCancel}>
+							取消
+						</Button>
+						<Button type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
+							确定
+						</Button>
+					</div>
 				</div>
+			)
+			const defaultDom = () => {
+				return (
+					<div
+						ref="target"
+						onClick={handleClickTrigger}
+						onMouseenter={showClearIcon}
+						onMouseleave={hiddenClearIcon}
+						class={Array.from(classNames.value)}
+					>
+						{lefticon}
+						{content}
+						{righticon}
+						{message}
+					</div>
+				)
+			}
+			return (
+				<Popover
+					{...props.popoverAttrs}
+					transition="m-timepicker-zoom"
+					trigger="manually"
+					isOpen={selfOpen.value}
+					showArrow={false}
+					placement='bottom-start'
+					class="m-timepicker-window"
+				>
+					{{
+						default: () => defaultDom(),
+						content: () => window()
+					}}
+				</Popover>
 			)
 		}
 	}
