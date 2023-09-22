@@ -78,6 +78,7 @@ sidebarDepth: 2
 | timePicker         | object               | '{format:"hms",stepH:1,stepM:15,stepS:15}'     |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                                                |
 | format | string | -- |'' | 显示在输入框中的格式 |
 | range-separator | string | -- |- | 选择范围时的分隔符,配合format使用 |
+| popoverAttrs     | PopoverProps | {}      | --      | popover组件的属性 |
 
 ### Events
 

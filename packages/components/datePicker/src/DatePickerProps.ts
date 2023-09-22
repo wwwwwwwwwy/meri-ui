@@ -1,6 +1,7 @@
 // 日期类型
 import { PropType } from 'vue'
 import { Flow } from '../../utils/types'
+import { PopoverProps } from '../../popover'
 
 enum typeList {
 	YEAR = 'year', // 年
@@ -89,6 +90,10 @@ const DatePickerProps = {
 	rangeSeparator: {
 		type: String,
 		default: '-'
+	},
+	popoverAttrs:{
+		type: Object as PropType<PopoverProps>,
+		default: () => ({})
 	}
 }
 
