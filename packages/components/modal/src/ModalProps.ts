@@ -1,7 +1,7 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-09-21 18:38:18
+ * @LastEditTime: 2023-09-22 16:03:19
  * @LastEditors: guoxiaohuan
  * @Description:
  */
@@ -101,6 +101,11 @@ const ModalProps = {
 	alignCenter: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	// 传入的最大高度
+	maxHeight: {
+		type: Number as PropType<number>,
+		default: 0
 	}
 } as const
 

@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-09-21 19:30:51
+ * @LastEditTime: 2023-09-22 17:58:07
  * @Description: 横幅组件
  */
 import {
@@ -204,7 +204,7 @@ const Modal = defineComponent({
                 const style: CSSProperties = {
                     // 设置弹窗宽度
                     width: props.width ? `${props.width}px` : void 0,
-                    top: props.topY ? `${(typeof props.topY === 'number' && String(props.topY) != 'NaN') ? props.topY + 'px' : props.topY}` : void 0
+                    top: props.topY ? formateHeight(props.topY) : void 0
                 }
 
                 if (props.footer) {
@@ -272,12 +272,13 @@ const Modal = defineComponent({
                     return null
                 }
                 return (
-                    <aside class={['m-modal-main', 'm-modal-window', props.alignCenter && 'm-modal-main-align-center']} style={style} ref="modal">
+                    <aside class={['m-modal-main', 'm-modal-window', props.alignCenter == true && !props.topY && 'm-modal-main-align-center']} style={style} ref="modal">
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
+                        {/* '100%' - formateHeight(props.topY) */}
                         <m-scrollbar>
-                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${(typeof props.height === 'number' && String(props.height) != 'NaN') ? props.height + 'px' : props.height}` : void 0, maxHeight: !props.height ? '460px' : void 0 }}>
+                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? (props.height - 119) + 'px' : (props.alignCenter == true && props.topY ? (document.body.offsetHeight - props.topY * 2 - 119 + 'px') : void 0), maxHeight: !props.maxHeight ? (props.alignCenter == true && props.topY ? void 0 : '461px') : (props.maxHeight - 119) + 'px' }}>
                                 {slots.content?.()}
                             </div>
                         </m-scrollbar>
@@ -312,6 +313,15 @@ const Modal = defineComponent({
                 }
 
                 return ordinary()
+            }
+
+            const formateHeight = (data) => {
+                if (typeof data === 'number' && String(data) != 'NaN') {
+                    // 传入的是数字
+                    return `${data}px`
+                } else {
+                    return data
+                }
             }
 
             return (
