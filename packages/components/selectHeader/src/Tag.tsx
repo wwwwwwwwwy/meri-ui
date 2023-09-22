@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-02-17 17:21:12
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-15 11:55:08
+ * @LastEditTime: 2023-09-22 16:15:03
  */
 import { computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
@@ -75,7 +75,7 @@ const Tag = defineComponent({
 				</span>
 			)
 
-			const content = () => (
+			const contentSlots = () => (
 				<div style="max-width: 420px; overflow: auto">
 					<MScrollbar maxHeight={480}>
 						<div style="word-break:break-all;">{slots.default?.() || <span>{props.content}</span>}</div>
@@ -99,7 +99,7 @@ const Tag = defineComponent({
 			)
 
 			const tipsSlots = {
-				content
+				content: contentSlots
 			}
 			// 渲染内容
 			return (

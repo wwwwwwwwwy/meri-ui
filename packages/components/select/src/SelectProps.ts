@@ -42,6 +42,11 @@ export const selectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	// 下拉框中搜索框的placeholder属性, panelSearchable为true时才可设置此属性
+	panelSearchPlaceholder: {
+		type: String as PropType<string | undefined>,
+		default: undefined
+	},
 	// 确认后自动清除搜索结果
 	autoClearSearch: {
 		type: Boolean as PropType<boolean>,

@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-14 18:35:28
+ * @LastEditTime: 2023-09-22 16:05:48
  */
 import {
 	defineComponent,
@@ -501,7 +501,12 @@ const Select = defineComponent({
 			/* 下拉面板的搜索 */
 			const panelSearch = props.panelSearchable ? (
 				<div class="m-select-menu-search">
-					<MSearch ref="refSearch" onChange={onSearchChange} immediate></MSearch>
+					<MSearch
+						ref="refSearch"
+						placeholder={props.panelSearchPlaceholder}
+						onChange={onSearchChange}
+						immediate
+					></MSearch>
 				</div>
 			) : null
 
