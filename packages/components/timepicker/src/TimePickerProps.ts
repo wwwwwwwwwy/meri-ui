@@ -5,7 +5,7 @@
  * @LastEditors: Please set LastEditors
  * @LastEditTime: 2022-09-13 11:25:41
  * Copyright: 2022 xxxTech CO.,LTD. All Rights Reserved.
- * @Descripttion: 
+ * @Descripttion:
  */
 import { PropType } from 'vue'
 import { Disabled, Flow, TimeType } from '../../utils/types'
@@ -123,7 +123,11 @@ export const TimePickerProps = {
 	stepM:{
 		type: Number as PropType<number>,//是否隐藏删除icon
 		default: 1
-	}
+	},// 下拉框弹出方向
+	placement: {
+		type: String as PropType<Flow | undefined>,
+		default: undefined
+	},
 } as const
 export const TimePickerPanelProps = {
 	time: {
@@ -165,6 +169,10 @@ export const TimePickerPanelProps = {
 	stepM:{
 		type: Number as PropType<number>,//是否隐藏删除icon
 		default: 1
-	}
+	},// 下拉框弹出方向
+	placement: {
+		type: String as PropType<Flow | undefined>,
+		default: undefined
+	},
 } as const
 export default TimePickerProps
