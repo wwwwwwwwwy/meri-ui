@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-09-25
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-09-25 17:57:51
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -119,8 +119,9 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [数字输入框InputNumber] 修改数字输入框精度限制
 -   0.1.163
     -  组件 [对话框Modal] 新加align-center参数
-    -  组件 [时间选择器TimePicker] 下拉框改用Popover组件
 -   0.1.164
+    -  组件 [时间选择器TimePicker] 下拉框改用Popover组件
+-   0.1.165
     -  组件 [选择器Select] 新增panelSearchPlaceholder属性
     -  组件 [日期选择器DatePicker] 将下拉框改为Popover
     -  组件 [树Tree] [树选择TreeSelect] 新增selectedExpand属性,选中项默认展开
