@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-09-22 18:18:49
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-09-25
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -123,3 +123,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发布
     -  组件 [选择器Select] 新增panelSearchPlaceholder属性
     -  组件 [日期选择器DatePicker] 将下拉框改为Popover
+    -  组件 [树Tree] [树选择TreeSelect] 新增selectedExpand属性,选中项默认展开

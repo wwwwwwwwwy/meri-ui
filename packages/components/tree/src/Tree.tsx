@@ -174,6 +174,15 @@ const Tree = defineComponent({
                     }else{
                         target.checked = 'checked'
                     }
+                    // 当前选中节点展开，如果配置currentExpand为false或者为虚拟列表 则不展开选中项
+                    if(props.selectedExpand && !props.virtual){
+                        let parent = target.parent
+                        while(parent && !parent.open){
+                            parent.open = true
+                            parent.visible = true
+                            parent = parent.parent
+                        }
+                    }
                 }
             }
             if(!props.checkStrictly && props.multiple && !props.lastStage){
