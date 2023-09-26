@@ -7,6 +7,11 @@
           v-model="selectValue1"
           @change="handleChange"
           popoverClass="popoverClass"
+          format="MM.DD"
+          range-separator=" 至 "
+          :popoverAttrs="{
+            arrowOverflow: false
+          }"
       ></m-date-picker>
     </section>
     <!--<section>-->

@@ -21,9 +21,14 @@ componentIndex: 2
 <demo src="./test/type4.vue" langue="vue"  title="底部也是完全开放式的插槽" desc="底部内容自己插入">
 </demo>
 
+### 默认对话框 deafult
+
+<demo src="./test/type2.vue" langue="vue"  title="" desc="默认弹出对话框的一些设置">
+</demo>
+
 ### 居中对话框 deafult
 
-<demo src="./test/type2.vue" langue="vue"  title="第一个弹窗高度不固定,距离视图上下各60，第二个高度固定可设置距离顶部距离" desc="内容和底部都以插槽方式插入">
+<demo src="./test/type3.vue" langue="vue"  title="" desc="水平垂直居中弹出对话框的一些设置">
 </demo>
 
 ### 隐藏 footer 的情况 deafult
@@ -55,13 +60,16 @@ componentIndex: 2
 | type             | String  | info/error/deafult/full     | info              | 类型控制                                                 |
 | closeable        | Boolean | true/false                  | false             | 是否关闭按                                               |
 | autoClose        | Boolean | true/false                  | true              | 是否自动关闭弹窗               |
-| v-model:visible  | Boolean | true/false                  | 默认关闭          | 弹窗的打开和开起                                         |
-| title            | String  | ''                          | 默认值为空        | 弹窗标题                                                 |
+| v-model:visible  | Boolean | true/false                  | 默认关闭           | 弹窗的打开和开起                                         |
+| title            | String  | ''                          | 默认值为空          | 弹窗标题                                                 |
 | titleOverflow    | Boolean | true/false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
+| align-center     | Boolean | true/false                  | false             | 弹窗水平垂直对齐                             |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
-| content          | String  | ''                          | 默认值为空         | 二次弹窗内容                                             |
+| height           | Number  | number                      | 580               | deafult 类型弹窗的自定义高度                             |
+| maxHeight        | Number  | number                      | 0                 | deafult 类型弹窗最大高度设置                             |
+| content          | String  | ''                          | 默认值为空          | 二次弹窗内容                                             |
 | escable          | Boolean | true/false                  | true              | 是否支持按键 esc 关闭                                    |
-| topY             | Number  | 0                           | true              | 距离顶部距离                                             |
+| topY             | Number/Srring  | 0                    | true              | 距离顶部距离，设置弹框水平垂直时number格式生效                                             |
 | zIndex           | Number  | 大于 0                      | 组件计算的zIndex    | 层级                                                     |
 | footer           | Boolean | true/false                  | true              | type 类型为 deafult 时，需要隐藏 footer 部分的情况下使用 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |

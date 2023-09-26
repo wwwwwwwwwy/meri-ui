@@ -145,7 +145,7 @@
         border-radius: 8px;
         min-width: 420px;
         position: fixed;
-        top: 60px;
+        top: 120px;
         left: 50%;
         transform: translateX(-50%);
 
@@ -194,7 +194,7 @@
         .m-modal-main-content {
             padding: 20px 24px;
             // overflow: auto;
-            max-height: calc(100vh - 250px);
+            // max-height: calc(100vh - 250px);
         }
 
         .m-main-handle {
@@ -214,6 +214,11 @@
         .m-main-handle-line {
             border-top: 1px solid var(--gray-300);
         }
+    }
+
+    .m-modal-main-align-center {
+        top: 50%;
+        transform: translate(-50%, -50%);
     }
 
     // 内容头部信息

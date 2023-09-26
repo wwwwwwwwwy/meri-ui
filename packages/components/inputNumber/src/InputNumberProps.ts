@@ -1,8 +1,8 @@
 /*
  * @Author: yanyongkai
  * @Date: 2022-07-18 10:16:12
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-05-06 15:32:23
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-09-21 16:32:17
  * @Description: InputNumberProps
  */
 import { PropType } from 'vue'
@@ -45,7 +45,7 @@ export default {
 	// 数值精度
 	precision: {
 		type: Number,
-		default: 0
+		default: ''
 	},
 	// 是否禁用
 	disabled: {

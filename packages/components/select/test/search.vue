@@ -10,7 +10,7 @@
 		</section>
 		<section>
 			<div>下拉列表带搜索框</div>
-			<m-select ref="select" v-model="selectValue" :options="list" panelSearchable clearable> </m-select>
+			<m-select ref="select" v-model="selectValue" :options="list" panelSearchPlaceholder="请输入" panelSearchable clearable> </m-select>
 		</section>
 	</div>
 </template>

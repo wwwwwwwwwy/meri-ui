@@ -16,7 +16,7 @@ import MButton from '../../button'
 import { FormItemContextKey } from '../../utils/injectionKey'
 import { useZIndex } from '../../utils/z-index'
 import dayjs from 'dayjs'
-
+import Popover from '../../popover/src/Popover'
 const DatePicker = defineComponent({
 	name: 'DatePicker',
 	props: DatePickerProps,
@@ -186,7 +186,25 @@ const DatePicker = defineComponent({
 				scopeEnd: dayjs(end).isValid() ? dayjs(end).format(scopeFormat) : ''
 			}
 		}
-
+		const formatDate = computed(() => {
+			if (props.format) {
+				if (inputValue.value) {
+					let date = ''
+					if (props.type.includes('range')) {
+						const start = inputValue.value.split('-')[0]
+						const end = inputValue.value.split('-')[1]
+						date = `${dayjs(start).format(props.format)}${props.rangeSeparator}${dayjs(end).format(
+							props.format
+						)}`
+					} else {
+						date = dayjs(inputValue.value).format(props.format)
+					}
+					return date
+				}
+				return props.placeholder
+			}
+			return inputValue.value ? inputValue.value : props.placeholder
+		})
 		const renderUI = () => {
 			// UI - 选中结果
 			const resultUI = (
@@ -199,7 +217,7 @@ const DatePicker = defineComponent({
 					<IconMeriActionCalendar color="#1B2129" class="date-icon" />
 					{props.caption && <span>{props.caption}</span>}
 					<span class={['m-date-picker__result_text', inputValue.value ? '' : 'empty']}>
-						{inputValue.value ? inputValue.value : props.placeholder}
+						{formatDate.value}
 					</span>
 					{isShowClearIcon.value && (
 						<IconMeriComponentCancel
@@ -214,10 +232,10 @@ const DatePicker = defineComponent({
 
 			let { scopeStart = '', scopeEnd = '' } = helpGetScopeTime(props.scope)
 			// 滚动条区域
-			const popup = (
+			const popup = () => (
 				<div
 					ref="popup"
-					class="m-select-menu date-picker-popup"
+					class="date-picker-popup"
 					placement={windowStyle.placement}
 					key={`${props.type}_${dateKey.value}`}
 				>
@@ -240,29 +258,26 @@ const DatePicker = defineComponent({
 				</div>
 			)
 
-			// window
-			const window = (
-				<Teleport to="body">
-					<Transition name="m-select-zoom">
-						{selfOpen.value ? (
-							<div
-								class={["m-select-window", props.popoverClass]}
-								style={{ ...windowStyle, ...{ 'z-index': useZIndex().nextZIndex() } }}
-								v-show={selfOpen.value}
-								placement={windowStyle.placement}
-							>
-								{popup}
-							</div>
-						) : null}
-					</Transition>
-				</Teleport>
-			)
-
-			return (
+			const defaultDom = () => (
 				<div ref="target" class={['m-date-picker']}>
 					{resultUI}
-					{window}
 				</div>
+			)
+			return (
+				<Popover
+					{...props.popoverAttrs}
+					transition="m-select-zoom"
+					trigger="manually"
+					isOpen={selfOpen.value}
+					showArrow={false}
+					placement="bottom-start"
+					class="m-select-window"
+				>
+					{{
+						default: () => defaultDom(),
+						content: () => popup()
+					}}
+				</Popover>
 			)
 		}
 		return {

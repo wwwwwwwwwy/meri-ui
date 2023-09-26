@@ -189,6 +189,10 @@ const treeSelectProps = {
     searchShowParentName:{
         type:Boolean as PropType<boolean>,
         default:false
+    },
+    selectedExpand:{
+        type:Boolean as PropType<boolean>,
+        default:true
     }
 
 } as const;

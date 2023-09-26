@@ -1,88 +1,100 @@
 // 日期类型
-import {PropType} from "vue";
-import {Flow} from "../../utils/types";
+import { PropType } from 'vue'
+import { Flow } from '../../utils/types'
+import { PopoverProps } from '../../popover'
 
 enum typeList {
-    YEAR = 'year',// 年
-    MONTH = 'month',// 月
-    DATE = 'date',// 日
-    DATETIME = 'datetime',// 日 + 时间点
-    YEARRANGE = 'yearrange',// 年 + 区间
-    MONTHRANGE = 'monthrange',// 月 + 区间
-    DATERANGE = 'daterange',// 日 + 区间
-    DATETIMERANGE = 'datetimerange',// 时间点 + 区间
+	YEAR = 'year', // 年
+	MONTH = 'month', // 月
+	DATE = 'date', // 日
+	DATETIME = 'datetime', // 日 + 时间点
+	YEARRANGE = 'yearrange', // 年 + 区间
+	MONTHRANGE = 'monthrange', // 月 + 区间
+	DATERANGE = 'daterange', // 日 + 区间
+	DATETIMERANGE = 'datetimerange' // 时间点 + 区间
 }
 
 enum timeFormat {
-    h = 'HH',// 小时
-    hm = 'HH:mm',//小时 + 分钟
-    hms = 'HH:mm:ss' // 小时 + 分钟 + 秒
+	h = 'HH', // 小时
+	hm = 'HH:mm', //小时 + 分钟
+	hms = 'HH:mm:ss' // 小时 + 分钟 + 秒
 }
 
 export interface IRangeSelectTime {
-    startTime: string,
-    endTime: string,
-    type?: string
+	startTime: string
+	endTime: string
+	type?: string
 }
 
 const DatePickerProps = {
-    // 为空时的文案提示
-    placeholder: {
-        type: String,
-        default: '选择日期'
-    },
-    // 前面的标题
-    caption: {
-        type: String,
-        default: ''
-    },
-    // 选中项的绑定值
-    modelValue: {},
-    // 宽度，默认为240px
-    width: {
-        type: Number,
-        default: 240
-    },
-    // 日期类型 - 默认为"日"
-    type: {
-        type: String,
-        default: typeList.DATE,
-    },
-    // 禁用
-    disabled: {
-        type: Boolean,
-        default: false,
-    },
-    // 是否允许清空
-    clearable: {
-        type: Boolean,
-        default: true
-    },
-    // 时间组件
-    timePicker: {
-        type: Object,
-        default: () => ({format: 'hms'})
-    },
-    // 错误信息
-    errorInfo: {
-        type: String,
-        default: ''
-    },
-    // 下拉框弹出方向
-    placement: {
-        type: String as PropType<Flow | undefined>,
-        default: undefined
-    },
-    // 可选择的范围，以"-"分割（eg:2021.01.01-2024.01.01）
-    scope: {
-        type: String,
-        default: ''
-    },
-    popoverClass: {
-        type: String,
-        default: ''
-    }
+	// 为空时的文案提示
+	placeholder: {
+		type: String,
+		default: '选择日期'
+	},
+	// 前面的标题
+	caption: {
+		type: String,
+		default: ''
+	},
+	// 选中项的绑定值
+	modelValue: {},
+	// 宽度，默认为240px
+	width: {
+		type: Number,
+		default: 240
+	},
+	// 日期类型 - 默认为"日"
+	type: {
+		type: String,
+		default: typeList.DATE
+	},
+	// 禁用
+	disabled: {
+		type: Boolean,
+		default: false
+	},
+	// 是否允许清空
+	clearable: {
+		type: Boolean,
+		default: true
+	},
+	// 时间组件
+	timePicker: {
+		type: Object,
+		default: () => ({ format: 'hms' })
+	},
+	// 错误信息
+	errorInfo: {
+		type: String,
+		default: ''
+	},
+	// 下拉框弹出方向
+	placement: {
+		type: String as PropType<Flow | undefined>,
+		default: undefined
+	},
+	// 可选择的范围，以"-"分割（eg:2021.01.01-2024.01.01）
+	scope: {
+		type: String,
+		default: ''
+	},
+	popoverClass: {
+		type: String,
+		default: ''
+	},
+	format: {
+		type: String,
+		default: ''
+	},
+	rangeSeparator: {
+		type: String,
+		default: '-'
+	},
+	popoverAttrs:{
+		type: Object as PropType<PopoverProps>,
+		default: () => ({})
+	}
 }
 
-export {DatePickerProps, typeList, timeFormat};
-
+export { DatePickerProps, typeList, timeFormat }

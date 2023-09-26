@@ -71,11 +71,14 @@ sidebarDepth: 2
 | width              | number              | --                                                   | 240                         | 触发器宽度 |
 | disabled           | boolean              | --                                                   | false                       | 禁用整个组件                                                          |
 | caption             | string               | --                                                   | ''                          | 前置标签                                                              |
-| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          | 
+| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          |
 | type               | string              |year/month/date/datetime/yearrange/monthrange/daterange/datetimerange | date         | 日期类型                                                              |
 | placeholder        | string               | --                                                    |选择日期              | 提示文案                                                  |
 | scope              | string               | --                                                    |''                | 限定可选时间段                                                |
 | timePicker         | object               | '{format:"hms",stepH:1,stepM:15,stepS:15}'     |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                                                |
+| format | string | -- |'' | 显示在输入框中的格式 |
+| range-separator | string | -- |- | 选择范围时的分隔符,配合format使用 |
+| popoverAttrs     | PopoverProps | {}      | --      | popover组件的属性 |
 
 ### Events
 

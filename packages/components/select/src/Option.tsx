@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-15 11:55:28
+ * @LastEditTime: 2023-09-22 16:12:50
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -110,7 +110,7 @@ const Option = defineComponent({
 				</span>
 			)
 
-			const content = () => (
+			const contentSlots = () => (
 				<div style="max-width: 420px; overflow: auto">
 					<MScrollbar maxHeight={480}>
 						<div style="word-break:break-all;">
@@ -122,7 +122,7 @@ const Option = defineComponent({
 
 			const tips = (
 				<Tips
-					v-slots={{ content }}
+					v-slots={{ content: contentSlots }}
 					trigger="manually"
 					style="padding:8px;"
 					isOpen={isShowTip.value}

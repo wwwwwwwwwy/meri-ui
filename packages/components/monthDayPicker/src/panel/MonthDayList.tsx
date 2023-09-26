@@ -13,7 +13,11 @@ export default defineComponent({
 		const refMonth = ref()
 		const initData = () => {
 			if (MonthDay.modelValue) {
-				console.log(MonthDay.modelValue);
+				if (!MonthDay.isRange) {
+					const month = dayjs(MonthDay.modelValue as string).format('MM')
+					dayList.value = timeOptions.value.find(item => item.id * 1 === month * 1)?.children
+				}
+
 			} else {
 				dayList.value = timeOptions.value[0].children
 			}
