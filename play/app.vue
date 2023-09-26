@@ -1,43 +1,132 @@
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload
-				:limit="3"
-				:multiple="true"
-				@preview="preview"
-				action="https://gapmdev.persagy.com/api/upload/fms"
-			></m-image-upload>
-		</div>
-	</div>
+	<m-transfer :data="transferData.treeData" :widthAuto="true" @change="handleChange" :linkage="false"></m-transfer>
 </template>
+
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, reactive } from 'vue'
 
 export default defineComponent({
 	setup() {
-		const preview = (obj: any) => {
-			console.log(obj)
-			console.log(obj ? 'show' : 'close')
+		const transferData = reactive({
+			treeData: [
+				{
+					id: '0',
+					name: '顶级内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+					open: true,
+					checked: 'uncheck',
+					children: [
+						{
+							id: '1',
+							name: '一级1内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+							open: true,
+							checked: 'uncheck',
+							children: [
+								{
+									id: '12',
+									name: '一二级2一二级2一二级2一二级2一二级2一二级2一二级2一二级2一二级2',
+									checked: 'uncheck'
+								},
+								{
+									id: '121',
+									name: '一二级3内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								},
+								{
+									id: '122',
+									name: '一二级4内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								},
+								{
+									id: '1321',
+									name: '二级1内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									open: true,
+									checked: 'uncheck',
+									children: [
+										{
+											id: '13',
+											name: '二三级2内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+											checked: 'uncheck'
+										},
+										{
+											id: '131',
+											name: '二三级3内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+											checked: 'uncheck'
+										},
+										{
+											id: '132',
+											name: '二三级4内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+											checked: 'uncheck'
+										}
+									]
+								}
+							]
+						},
+						{
+							id: '2',
+							name: '一级2内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+							open: true,
+							checked: 'uncheck',
+							children: [
+								{
+									id: '222',
+									name: '二二级2内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck',
+									disabled: true
+								},
+								{
+									id: '2221',
+									name: '二二级1内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								},
+								{
+									id: '2222',
+									name: '二二级3内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								}
+							]
+						},
+						{
+							id: '3',
+							name: '一级3内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+							open: true,
+							checked: 'uncheck',
+							children: [
+								{
+									id: '3220',
+									name: '三二级0内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								},
+								{
+									id: '3221',
+									name: '三二级1内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								},
+								{
+									id: '322',
+									name: '三二级2内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+									checked: 'uncheck'
+								}
+							]
+						}
+					]
+				}
+			],
+			value: '',
+			selectedIds: [] as string[]
+		})
+
+		const handleChange = (row: any, selectNode: Array<any>) => {
+			console.log(row, selectNode)
 		}
 
-		return { preview }
+		return { transferData, handleChange }
 	}
 })
 </script>
-<style scoped lang="less">
-.file {
-	width: 100%;
 
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
 
-		& > * {
-			margin: 0 20px;
-		}
-	}
+<style>
+.m-transfer-left-input{
+	box-sizing: border-box;
 }
 </style>

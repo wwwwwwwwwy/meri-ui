@@ -14,11 +14,12 @@ const Transfer = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         const treeProps = reactive({
-            ...props,
-            multiple: true,
-            checkStrictly: !props.linkage,
-            data: _.cloneDeep(props.data)
-        })
+			...props,
+			...attrs,
+			multiple: true,
+			checkStrictly: !props.linkage,
+			data: _.cloneDeep(props.data)
+		})
         // 左侧树组件绑定的modelValue值
         let treeModelValue = [] as string[];
         let isNextTick = false;
