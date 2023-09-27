@@ -11,6 +11,7 @@
       ref="tree"
       readonly
 			lastStage
+			:setNodeClass="() => 'aaaa'"
     >
 
     </m-tree>
@@ -77,7 +78,7 @@ export default defineComponent({
 				name: '燃气专业',
 				children: []
 			},
-			
+
 			{
 				id: 'SP',
 				name: '安防专业',
@@ -227,7 +228,7 @@ export default defineComponent({
 								obj_code: 'XXUA',
 								name: '无人机'
 							},
-							
+
 						]
 					}
 				]

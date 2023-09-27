@@ -193,7 +193,10 @@ const treeSelectProps = {
     selectedExpand:{
         type:Boolean as PropType<boolean>,
         default:true
-    }
+    },
+    setNodeClass: {
+		type: Function as PropType<(node: TreeNode) => string>
+	}
 
 } as const;
 
