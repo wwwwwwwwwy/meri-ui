@@ -141,7 +141,7 @@ const Tree = defineComponent({
             // allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
             currentSelectNode.value = node || null
             let ids = allSelected.map((node)=>node[props.nodeKey])
-            
+
             let changeNode = node
             if(!changeNode){
                 changeNode = []
@@ -412,6 +412,7 @@ const Tree = defineComponent({
             node.disabled && iClassNames.add('is-disabled')
             node.uncheckable && iClassNames.add('is-uncheckable')
             !props.widthAuto && iClassNames.add('isBlock')
+            props.setNodeClass && iClassNames.add(props.setNodeClass(node))
             return Array.from(iClassNames)
         }
         // 勾选当前节点
@@ -775,7 +776,7 @@ const Tree = defineComponent({
                                                     {prefixSlot(data)}
                                                     {slots.nodeSlot?nodeSlot(data):label(data[nodeLabel])}
                                                     {suffixSlot(data)}
-                                                    
+
                                                 </div>
                                                 {rowSuffixSlot(data)}
                                             </div>
