@@ -1,4 +1,4 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref} from 'vue';
+import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref } from 'vue';
 import props from './InputNumberProps';
 import { MIcon } from '../../icon';
 import { MButton } from '../../button'
@@ -9,7 +9,7 @@ import { toNumber } from 'lodash';
 import { ButtonType } from '../../button/src/ButtonProps'
 import { Size } from '../../utils/types'
 import Tips from '../../popover/src/Popover'
-import { useEventListener,templateRef } from '@vueuse/core'
+import { useEventListener, templateRef } from '@vueuse/core'
 const InputNumber = defineComponent({
 	name: 'InputNumber',
 	props,
@@ -47,15 +47,15 @@ const InputNumber = defineComponent({
 		const currentValue: any = ref(props.modelValue || props.defaultValue)
 		const modelIsNull = computed(() => (data: any) => data === '' || data === null || typeof data === 'undefined')
 		if (!modelIsNull.value(props.modelValue)) {
-			currentValue.value = fomatFloat(props.modelValue,props.precision) + ''
+			currentValue.value = fomatFloat(props.modelValue, props.precision) + ''
 		} else if (!modelIsNull.value(props.defaultValue)) {
-			currentValue.value = fomatFloat(props.defaultValue,props.precision) + ''
+			currentValue.value = fomatFloat(props.defaultValue, props.precision) + ''
 		}
-		nextTick(()=>{
-            if(props.autofocus && !props.disabled) inputRef.value?.focus()
-        })
+		nextTick(() => {
+			if (props.autofocus && !props.disabled) inputRef.value?.focus()
+		})
 		watch(
-			() => [props.modelValue, props.defaultValue,props.precision],
+			() => [props.modelValue, props.defaultValue, props.precision],
 			() => {
 				if (!modelIsNull.value(props.modelValue)) {
 					currentValue.value = props.modelValue + ''
@@ -146,7 +146,7 @@ const InputNumber = defineComponent({
 			emit('update:modelValue', isNull.value ? value : toNumber(value))
 			if (isCheckedFormItemContext) {
 				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => {})
+					FormItemContext && FormItemContext?.validate('change').catch(() => { })
 				})
 			} else {
 				currentValue.value = value
@@ -156,7 +156,7 @@ const InputNumber = defineComponent({
 		// 失焦
 		const onBlur = (event: Event) => {
 			// 如果输入的非数字（--,++等）
-			if(props.disabled) return
+			if (props.disabled) return
 			currentValue.value = currentValue.value || currentValue.value === 0 ? Number(currentValue.value) : null
 			if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
 				(event.target as HTMLInputElement).value = ''
@@ -166,7 +166,7 @@ const InputNumber = defineComponent({
 			handelValue(false, true)
 			emit('blur', event)
 			nextTick(() => {
-				FormItemContext && FormItemContext?.validate('blur').catch(() => {})
+				FormItemContext && FormItemContext?.validate('blur').catch(() => { })
 			})
 		}
 		// 获取焦点
@@ -255,7 +255,7 @@ const InputNumber = defineComponent({
 			currentValue.value < props.min ? (currentValue.value = props.min) : null
 			if (typeof props.precision !== 'undefined') {
 				// value = Number(currentValue.value).toFixed(props.precision)
-				value = fomatFloat(Number(currentValue.value),props.precision)
+				value = fomatFloat(Number(currentValue.value), props.precision)
 			} else {
 				value = Number(currentValue.value)
 			}
@@ -292,7 +292,7 @@ const InputNumber = defineComponent({
 		}
 
 		const content = () => {
-			if(isNull.value){
+			if (isNull.value) {
 				isSingleTips.value = false
 			}
 			return slots.default?.() || <span>{currentValue.value}</span>
@@ -320,32 +320,33 @@ const InputNumber = defineComponent({
 
 			// tips提示
 			input = <Tips
-					v-slots={{ content }}
-					trigger="manually"
-					style="padding:8px;"
-					isOpen={isSingleTips.value as Boolean}
-					placement="top"
-					theme="dark"
-					showArrow={false}>
-						<input
-						// ref={inputRef}
-						ref="inputRef"
-						type="number"
-						class='inputInner'
-						min={props.min}
-						max={props.max}
-						value={currentValue.value}
-						autofocus={props.autofocus}
-						readonly={props.disabled}
-						placeholder={props.placeholder}
-						onFocusin={onFocuChange}
-						onFocusout={onFocuChange}
-						onBlur={onBlur}
-						onFocus={onFocus}
-						onInput={onInput}
-						onChange={onChange}
-						></input>
-					</Tips>
+				v-slots={{ content }}
+				trigger="manually"
+				style="padding:8px;"
+				isOpen={isSingleTips.value as Boolean}
+				placement="top"
+				theme="dark"
+				showArrow={false}>
+				<input
+					// ref={inputRef}
+					ref="inputRef"
+					type="number"
+					class='inputInner'
+					min={props.min}
+					max={props.max}
+					value={currentValue.value}
+					autofocus={props.autofocus}
+					readonly={props.disabled}
+					placeholder={props.placeholder}
+					onFocusin={onFocuChange}
+					onFocusout={onFocuChange}
+					onBlur={onBlur}
+					onFocus={onFocus}
+					onInput={onInput}
+					onChange={onChange}
+					onWheel={e => e.preventDefault()}
+				></input>
+			</Tips>
 			//提示信息
 			const message = props.errorText.trim() !== '' ? <span class="m-input-tips">{props.errorText}</span> : ''
 			let last = null
