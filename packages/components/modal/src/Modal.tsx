@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-09-22 17:58:07
+ * @LastEditTime: 2023-09-28 17:58:49
  * @Description: 横幅组件
  */
 import {
@@ -278,7 +278,7 @@ const Modal = defineComponent({
                         {/* 内容信息 */}
                         {/* '100%' - formateHeight(props.topY) */}
                         <m-scrollbar>
-                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? (props.height - 119) + 'px' : (props.alignCenter == true && props.topY ? (document.body.offsetHeight - props.topY * 2 - 119 + 'px') : void 0), maxHeight: !props.maxHeight ? (props.alignCenter == true && props.topY ? void 0 : '461px') : (props.maxHeight - 119) + 'px' }}>
+                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
                                 {slots.content?.()}
                             </div>
                         </m-scrollbar>
@@ -316,10 +316,15 @@ const Modal = defineComponent({
             }
 
             const formateHeight = (data) => {
+                console.log(data)
                 if (typeof data === 'number' && String(data) != 'NaN') {
                     // 传入的是数字
+                    console.log(data)
+
                     return `${data}px`
                 } else {
+                    console.log(data)
+
                     return data
                 }
             }

@@ -11,7 +11,7 @@
 				<m-button type="primary">primary</m-button>
 			</template>
 		</m-modal>
-		<m-modal type="default" v-model:visible="shows" :title="'我是一个小弹窗'" @close="close" height="200">
+		<m-modal type="default" v-model:visible="shows" :title="'我是一个小弹窗'" @close="close" height="500">
 			<template #content>
 				<div>
 					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜.
