@@ -15,7 +15,7 @@ const data = reactive([
     url: "/"
   },
   {
-    name: "变配电系统",
+    name: "变配电系统超长超长超长超长超长超长超长超长超长超长超长超长超长超长",
     url: "/"
   },
   {
@@ -29,3 +29,8 @@ const change = (item: object, i: number) => {
 }
 
 </script>
+<style lang="less" scoped>
+:deep(.m-breadcrumb-item__link) {
+  max-width: 100px;
+}
+</style>

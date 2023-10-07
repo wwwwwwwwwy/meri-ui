@@ -9,6 +9,7 @@ import {defineComponent, h, ref} from 'vue';
 import {onClickOutside} from "@vueuse/core";
 import * as components from "meri-icon";
 import "meri-icon/lib/style.css"
+import Popover from '../../popover/src/Popover'
 
 const breadcrumbProps = {
     separator: {
@@ -55,7 +56,7 @@ export default defineComponent({
 
             tsx = (<ul>
                 <li onClick={change.bind(this, before, 0)} class="m-breadcrumb-item m-breadcrumb-item__clickable">
-                    <span class="m-breadcrumb-item__link">{before[nameKey]}</span>
+                    <span class="m-breadcrumb-item__link" v-ellipsis={"{theme:'dark'}"}>{before[nameKey]}</span>
                     {scp}
                 </li>
 
@@ -75,7 +76,7 @@ export default defineComponent({
                 </li>
 
                 <li class="m-breadcrumb-item">
-                    <span class="m-breadcrumb-item__link">{after[nameKey]}</span>
+                    <span class="m-breadcrumb-item__link" v-ellipsis={"{theme:'dark'}"}>{after[nameKey]}</span>
                     {scp}
                 </li>
             </ul>)
@@ -87,7 +88,7 @@ export default defineComponent({
                             <li onClick={(index < data.length - 1) ? change.bind(this, item, index) : () => {
                             }}
                                 class={["m-breadcrumb-item", (index < data.length - 1) ? 'm-breadcrumb-item__clickable' : '']}>
-                                <span class="m-breadcrumb-item__link">{item[nameKey]}</span>
+                                <span class="m-breadcrumb-item__link" v-ellipsis={"{theme:'dark'}"}>{item[nameKey]}</span>
                                 {scp}
                             </li>
                         )
