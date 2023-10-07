@@ -128,10 +128,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   0.1.167
     -  组件 [对话框Modal] 修改弹框高度
     -  组件 [数字输入框InputNumber] InputNumber组件阻止mouse wheel事件
-<<<<<<< HEAD
--   待发布
-    -  组件 [面包屑 Breadcrumb] 溢出隐藏添加鼠标悬浮提示语
-=======
 -   0.1.168
     -  组件 [对话框Modal] 修复输入框异常数据tips显示空问题
->>>>>>> 787f752312d773b6f327b4005b6240e44b821c56
+-   待发布
+    -  组件 [面包屑 Breadcrumb] 溢出隐藏添加鼠标悬浮提示语
