@@ -39,14 +39,16 @@ const Input = defineComponent({
         const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
 			const isShowTips = ref(false)
 			useEventListener(target, 'mouseenter', evt => {
-				isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+				if (props.modelValue) {
+					isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+				}
 			})
 			useEventListener(target, 'mouseleave', evt => {
 				isShowTips.value = false
 			})
 			return isShowTips
 		}
-        
+
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
