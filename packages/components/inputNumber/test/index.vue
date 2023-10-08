@@ -15,7 +15,6 @@
         元
       </template>
   </m-input-number>
-  <input type="number" autocomplete="off" title="" />
 </template>
 
 <script>
