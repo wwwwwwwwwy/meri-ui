@@ -329,6 +329,7 @@ const InputNumber = defineComponent({
 				showArrow={false}>
 				<input
 					// ref={inputRef}
+					title=""
 					ref="inputRef"
 					type="number"
 					class='inputInner'
