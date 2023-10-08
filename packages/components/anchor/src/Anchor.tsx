@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
- * @LastEditors: Devin
- * @LastEditTime: 2023-03-10 14:30:31
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-08 15:07:06
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -62,7 +62,7 @@ export default defineComponent({
 				return
 			}
 			e.stopPropagation()
-			setFixe(props.offset && state.offsetTop <= (e.target.scrollTop || e.target.scrollingElement.scrollTop))
+			setFixe(props.offset && state.offsetTop <= (e.target?.scrollTop || e.target?.scrollingElement?.scrollTop))
 			let currentID = getCurrentID(e)
 			if (currentID) {
 				if (state.active !== currentID) {
@@ -118,19 +118,15 @@ export default defineComponent({
 						scrollTop > state.anchorIDs[i].offsetTop &&
 						scrollTop < state.anchorIDs[i + 1].offsetTop)
 				) {
-					
-					
 					currentID = state.anchorIDs[i].id
 					break
 				} else if (i === 0) {
-					
 					// 如果判断到一个节点，只要 scrollTop大于节点的offsetTop即可
 					if (scrollTop < state.anchorIDs[i].offsetTop) {
 						currentID = state.anchorIDs[i].id
 						break
 					}
 				} else if (i === length - 1) {
-					
 					// 如果判断到一个节点，只要 scrollTop大于节点的offsetTop即可
 					if (scrollTop > state.anchorIDs[i].offsetTop) {
 						currentID = state.anchorIDs[i].id
