@@ -282,7 +282,7 @@ const InputNumber = defineComponent({
 			const isShowTips = ref(false)
 			useEventListener(target, 'mouseenter', evt => {
 				if (props.modelValue) {
-					isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+					isShowTips.value = isAuto ? target.value?.scrollWidth - 2 > target.value?.clientWidth : true
 				}
 			})
 			useEventListener(target, 'mouseleave', evt => {
