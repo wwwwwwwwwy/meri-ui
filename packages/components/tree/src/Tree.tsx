@@ -152,7 +152,7 @@ const Tree = defineComponent({
                     changeNode = changeNode[0]
                 }
             }
-            emit("change", ids, changeNode)
+            emit("change", ids, changeNode,node)
             emit("update:modelValue",ids)
             if(props.isTreeSelect && !node){
                 emit("comfirmInit")
