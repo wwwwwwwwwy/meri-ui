@@ -130,7 +130,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [数字输入框InputNumber] InputNumber组件阻止mouse wheel事件
 -   0.1.168
     -  组件 [对话框Modal] 修复输入框异常数据tips显示空问题
--   待发布
+-   0.1.169
     -  组件 [面包屑 Breadcrumb] 溢出隐藏添加鼠标悬浮提示语
     -  组件 [数字输入框 InputNumber] 去掉原生title
     -  组件 [树Tree] change事件添加第三个参数为当前操作节点
