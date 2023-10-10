@@ -35,12 +35,17 @@ const Input = defineComponent({
         if (props.disabled) classNames.value.add("disabled");
         // 有错误信息是添加错误信息
         if (props.errorText) classNamesInner.value.add("error");
-
+        watch(
+			() => [props.disabled],
+			() => {
+                props.disabled?classNames.value.add("disabled"):classNames.value.delete("disabled");
+			}
+		)
         const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
 			const isShowTips = ref(false)
 			useEventListener(target, 'mouseenter', evt => {
 				if (props.modelValue) {
-					isShowTips.value = isAuto ? target.value?.scrollWidth > target.value?.clientWidth : true
+					isShowTips.value = isAuto ? target.value?.scrollWidth - 2 > target.value?.clientWidth : true
 				}
 			})
 			useEventListener(target, 'mouseleave', evt => {
