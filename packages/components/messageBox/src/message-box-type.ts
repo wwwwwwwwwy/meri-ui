@@ -46,7 +46,7 @@ export interface MessageBoxProps {
 
 	hasLoading?: boolean
 
-	zIndex?: number,
+	zIndex?: number
 	transitionName?: string
 }
 
@@ -107,7 +107,7 @@ export const messageBoxProps = {
 		type: String as PropType<MessageType>,
 		default: 'primary'
 	},
-	transitionName:{
+	transitionName: {
 		type: String as PropType<MessageType>,
 		default: 'm-message-box--fade'
 	},
@@ -124,5 +124,9 @@ export const messageBoxProps = {
 	lockScroll: Boolean,
 	beforeClose: Function,
 	hasLoading: Boolean,
-	zIndex: Number
+	zIndex: Number,
+	size: {
+		type: String,
+		default: 'medium'
+	}
 }
