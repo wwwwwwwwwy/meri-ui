@@ -78,7 +78,7 @@ export default defineComponent({
 				<div class="m-messagebox__footer">
 					{props.showCancelButton && props.field === 'confirm' ? (
 						<MButton
-							{...({ size: 'small', class: props.cancelButtonClass } as any)}
+							{...({ size: props.size, class: props.cancelButtonClass } as any)}
 							onClick={() => cancelButtonClick('cancel')}
 						>
 							{props.cancelButtonText}
@@ -87,7 +87,7 @@ export default defineComponent({
 					{props.showConfirmButton && (
 						<MButton
 							{...({
-								size: 'small',
+								size: props.size,
 								type: props.type,
 								class: props.confirmButtonClass,
 								disabled: loading.value,

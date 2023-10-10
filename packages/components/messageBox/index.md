@@ -63,3 +63,4 @@ componentIndex: 2
 | has-loading | boolean | false | — | 使用before-close时是否需要再confirm按钮处增加loading，调用done关闭loading |
 | title-hidden | boolean | false | — | 设置title超出后自动换行还是隐藏 |
 | transition-name | string | — | 'm-message-box--fade' | 设置动画 |
+| size | string | — | 'medium' | 按钮大小 |
