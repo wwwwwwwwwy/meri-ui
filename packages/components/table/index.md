@@ -97,6 +97,8 @@ sidebarDepth: 2
 <demo src="./test/RreeTable.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+### 普通树形表格复选不联动
+
 <demo src="./test/RreeTableUnTreeLinkage.vue" langue="vue"  title="树形选择不进行联动" desc="默认树形表格的复选进行联动，需要设置当前的属性false来取消联动">
 </demo>
 
