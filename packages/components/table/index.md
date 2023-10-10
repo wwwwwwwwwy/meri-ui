@@ -97,6 +97,9 @@ sidebarDepth: 2
 <demo src="./test/RreeTable.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+<demo src="./test/RreeTableUnTreeLinkage.vue" langue="vue"  title="树形选择不进行联动" desc="默认树形表格的复选进行联动，需要设置当前的属性false来取消联动">
+</demo>
+
 ### 自定义行树形表格
 
 <demo src="./test/TreeTableRowScope.vue" langue="vue"  title="自定义内容行" desc="通过属性控制当前行是否通过插槽显示">
@@ -147,6 +150,7 @@ sidebarDepth: 2
 | disableSelectAll | Boolean                                                                                             | true/ false                          | false     | 禁用全选 CheckBox                                        |
 | rowClassName     | `(row: Row, rowIndex: number) => string`                                                            |                                      | undefined | 自定义行样式                                             |
 | activeRows       | String[]                                                                                            | 例如：`["id-1"]`                     | undefined | 需要高亮显示的行                                         |
+| treeLinkage      | Boolean                                                                                             | true/ false                          | true      | 树形表格复选的时候是否联动（默认上下级联动）             |
 
 ### Column Attr
 
@@ -206,7 +210,7 @@ sidebarDepth: 2
 
 ### Exposes
 
-| 名称          | 说明                   | 类型                                                      |
-| :------------ | :--------------------- | :-------------------------------------------------------- |
-| resetScrollbar  | 恢复滚动条的位置           | `() => void`                                              |
-| refScrollbar  | 滚动条的 ref 对象           | `Ref<HTMLDivElement>`                                              |
+| 名称           | 说明              | 类型                  |
+| :------------- | :---------------- | :-------------------- |
+| resetScrollbar | 恢复滚动条的位置  | `() => void`          |
+| refScrollbar   | 滚动条的 ref 对象 | `Ref<HTMLDivElement>` |

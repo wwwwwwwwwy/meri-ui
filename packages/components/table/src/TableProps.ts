@@ -288,6 +288,11 @@ export const activeRows = {
 	type: Array as PropType<String[]>
 }
 
+export const treeLinkage = {
+	type: Boolean as PropType<boolean>,
+	default: true
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -302,5 +307,6 @@ export default {
 	columnLine,
 	resizable,
 	rowClassName,
-	activeRows
+	activeRows,
+	treeLinkage
 }

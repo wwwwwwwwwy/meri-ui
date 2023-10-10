@@ -38,7 +38,8 @@ import {
 	GetTreePaddingLeftStyle,
 	GetMergeAttrs,
 	setChecked,
-	GetShowOfColumn
+	GetShowOfColumn,
+	changeCheckState
 } from './utils'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { useElementBounding, useVirtualList } from '@vueuse/core'
@@ -262,12 +263,15 @@ const Table = defineComponent({
 
 		// 表格体复选框改变
 		const RowCheckChange = (row: Row) => {
-			// 上下级联动
-			const items = linkageChangeCheckState(row)
-			// 点击当前行
-			// changeCheckState(row);
-
-			emitCheckedChange(items as Row[])
+			if (props.treeLinkage) {
+				// 上下级联动
+				const items = linkageChangeCheckState(row)
+				emitCheckedChange(items as Row[])
+			} else {
+				// 点击当前行
+				changeCheckState(row)
+				emitCheckedChange([row])
+			}
 		}
 
 		// 表格的排序改变
@@ -504,7 +508,7 @@ const Table = defineComponent({
 		const renderHeader = () => {
 			return (
 				<div class="meri-table-header">
-					<div class="meri-table-header-scroll" ref={refHeader} onScroll={scroll}>
+					<div class="meri-table-header-scroll" ref={refHeader} onScroll={scroll as any}>
 						<table class="meri-table-element" cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
 							{colgroup()}
