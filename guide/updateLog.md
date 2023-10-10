@@ -139,3 +139,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [输入框 Input] 兼容页面缩放溢出隐藏提示信息展示异常的问题,修改 disabled 需求
     -   组件 [数字输入框 InputNumber] 兼容页面缩放溢出隐藏提示信息展示异常的问题
     -   组件 [表格 Table] 新增 treeLinkage 树形来控制表格联动状态
+-   0.1.172
+    -   组件 [表格 Table] 新增 cellClassNameFn cellStyleFn 回调函数来控制每个单元格的样式

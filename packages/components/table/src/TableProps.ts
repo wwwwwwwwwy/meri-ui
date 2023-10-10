@@ -1,4 +1,4 @@
-import { PropType, VNode } from 'vue'
+import { CSSProperties, PropType, VNode } from 'vue'
 import { Size } from '../../utils/types'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 
@@ -288,9 +288,20 @@ export const activeRows = {
 	type: Array as PropType<String[]>
 }
 
+// 树形菜单复选是否联动
 export const treeLinkage = {
 	type: Boolean as PropType<boolean>,
 	default: true
+}
+
+// 单个单元格渲染样式
+export const cellClassNameFn = {
+	type: Function as PropType<(row: Row, col: Column) => string[]>
+}
+
+// 单个单元格渲染内联样式
+export const cellStyleFn = {
+	type: Function as PropType<(row: Row, col: Column) => CSSProperties>
 }
 
 export default {
@@ -308,5 +319,7 @@ export default {
 	resizable,
 	rowClassName,
 	activeRows,
-	treeLinkage
+	treeLinkage,
+	cellClassNameFn,
+	cellStyleFn
 }

@@ -56,6 +56,7 @@ import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
+import { isFunction } from 'lodash'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -555,8 +556,6 @@ const Table = defineComponent({
 				}
 			}
 
-			row.disable
-
 			return props.checkbox ? (
 				<th rowspan={rowspan} style={style} class="meri-table-element-td meri-table-checkbox">
 					<CheckBox
@@ -580,8 +579,6 @@ const Table = defineComponent({
 
 			const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row)
 
-			const style = Object.assign(textStyle, paddingLeftStyle)
-
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 
 			let { rowspan, colspan } = merge
@@ -589,15 +586,24 @@ const Table = defineComponent({
 			if (!rowspan || !colspan) {
 				return null
 			}
+			// 当前表格的样式集合
+			let classList = GetScrollClass(col, ['meri-table-element-td'])
+			// 如果需要单独计算每个单元格的样式则添加对应单元格样式
+			if (isFunction(props.cellClassNameFn)) {
+				// 合并自定义的样式
+				const customClassList = props.cellClassNameFn(row, col)
 
+				if (Array.isArray(customClassList)) classList = classList.concat(customClassList)
+			}
+
+			// 当前表格的内联样式
+			let style = Object.assign(textStyle, paddingLeftStyle)
+			if (isFunction(props.cellStyleFn)) {
+				const customStyle = props.cellStyleFn(row, col)
+				style = Object.assign({}, style, customStyle)
+			}
 			return (
-				<td
-					rowspan={rowspan}
-					colspan={colspan}
-					class={GetScrollClass(col, ['meri-table-element-td'])}
-					style={GetPositionStyle(col)}
-					key={col.dataIndex}
-				>
+				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex}>
 					<div class="meri-table-body-cell" style={style}>
 						{/* 渲染对应的下拉 */}
 						{!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}

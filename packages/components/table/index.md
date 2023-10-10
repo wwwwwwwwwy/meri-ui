@@ -102,6 +102,11 @@ sidebarDepth: 2
 <demo src="./test/RreeTableUnTreeLinkage.vue" langue="vue"  title="树形选择不进行联动" desc="默认树形表格的复选进行联动，需要设置当前的属性false来取消联动">
 </demo>
 
+### 自定义单元格样式
+
+<demo src="./test/RreeTableCustomCellStyle.vue" langue="vue"  title="通过回调函数修改每个单元格的样式和样式类" desc="样式类更适合需要修改单元格内部内容的样式">
+</demo>
+
 ### 自定义行树形表格
 
 <demo src="./test/TreeTableRowScope.vue" langue="vue"  title="自定义内容行" desc="通过属性控制当前行是否通过插槽显示">
@@ -153,6 +158,8 @@ sidebarDepth: 2
 | rowClassName     | `(row: Row, rowIndex: number) => string`                                                            |                                      | undefined | 自定义行样式                                             |
 | activeRows       | String[]                                                                                            | 例如：`["id-1"]`                     | undefined | 需要高亮显示的行                                         |
 | treeLinkage      | Boolean                                                                                             | true/ false                          | true      | 树形表格复选的时候是否联动（默认上下级联动）             |
+| cellClassNameFn  | `(row: Row, col: Column) => string[]`                                                               |                                      | undefined | 单元格 Td 的样式类回调                                   |
+| cellStyleFn      | `(row: Row, col: Column) => object`                                                                 |                                      | undefined | 单元格 Td 的内联样式回调                                 |
 
 ### Column Attr
 
