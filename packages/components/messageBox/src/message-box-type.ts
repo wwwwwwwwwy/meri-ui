@@ -48,6 +48,7 @@ export interface MessageBoxProps {
 
 	zIndex?: number
 	transitionName?: string
+	size?: string
 }
 
 export type ElMessageBoxShortcutMethod = ((options?: MessageBoxProps) => Promise<Action>) &
