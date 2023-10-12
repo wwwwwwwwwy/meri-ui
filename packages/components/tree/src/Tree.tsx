@@ -340,6 +340,7 @@ const Tree = defineComponent({
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
+                            scrollToSelected(node)
                             emitChange(node)
                         }
                     }else{
@@ -382,6 +383,7 @@ const Tree = defineComponent({
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
+                            scrollToSelected(node)
                             emitChange(node)
                         }
                     }else{
