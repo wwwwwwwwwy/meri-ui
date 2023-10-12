@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-15 11:53:02
+ * @LastEditTime: 2023-10-12 16:15:12
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -180,7 +180,8 @@ const SelectHeader = defineComponent({
 				'data-disabled': props.disabled,
 				'data-mode': props.mode,
 				onClick: handleClickTrigger,
-				class: classNames
+				class: classNames,
+				style: { '--placeholder-color': props.placeholderColor }
 			}
 
 			/* 当前显示选中的内容 */
