@@ -77,6 +77,11 @@ export const selectProps = {
 		type: String as PropType<string>,
 		default: ''
 	},
+	// placeholder颜色
+	placeholderColor: {
+		type: String as PropType<string>,
+		default: 'var(--gray-400)'
+	},
 	// 尺寸选择
 	size: {
 		type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,

@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-22 16:05:48
+ * @LastEditTime: 2023-10-12 16:16:22
  */
 import {
 	defineComponent,
@@ -415,6 +415,7 @@ const Select = defineComponent({
 				multipleLimit: props.multipleLimit,
 				mode: props.mode,
 				placeholder: props.placeholder,
+				placeholderColor: props.placeholderColor,
 				size: props.size,
 				maxWidth: props.maxWidth,
 				maxTagCount: props.maxTagCount,

@@ -20,6 +20,10 @@
         .is-selected{
             font-weight: 500;
         }
+        .search-list{
+            width: fit-content;
+            min-width: 100%;
+        }
     }
     &.isMenuSize{
         display: block !important;
@@ -176,7 +180,7 @@
         }
         &.is-uncheckable{
             &>.m-tree-node__content{
-                color: var(--gray-500);
+                color: var(--gray-600);
                 background-color: transparent;
                 cursor:pointer;
                 &:hover{
@@ -187,8 +191,7 @@
 
     }
     .search-list{
-        width: fit-content;
-        min-width: 100%;
+       width: 100%;
     }
     .search-list .m-tree-node__content{	
         padding: 0 12px;
