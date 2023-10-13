@@ -149,3 +149,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [树选择 TreeSelect] 修改form表单在校验树选择时出现的异常
 -   待发布
     -   组件 [树 Tree] 不可选节点文字颜色改为600
+    -   组件 [表格 Table] 修改树形表格样式
