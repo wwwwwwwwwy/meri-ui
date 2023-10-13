@@ -174,16 +174,10 @@ const TreeSelect = defineComponent({
 			},
 			{ immediate: true }
 		)
-		const treeChange = (ids: selectIds[], node: TreeNode) => {
-			if (!props.multiple && node) {
-				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => {})
-				})
-			} else {
-				nextTick(()=>{
-					FormItemContext && FormItemContext?.validate('change').catch(() => { })
+		const treeChange = (ids: selectIds[], node: TreeNode, data: any) => {
+			nextTick(()=>{
+				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-			}
 			emit("change", ids, node)
 		}
 		const selectOptions = {

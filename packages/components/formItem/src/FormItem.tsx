@@ -106,7 +106,6 @@ export default defineComponent({
 		}
 
 		const clearValidate: FormItemContext['clearValidate'] = () => {
-			setClearValidate.value = true
 			validateMessage.value = ''
 			setFormItemState('')
 		}
@@ -118,10 +117,6 @@ export default defineComponent({
 		 * @return {*}
 		 */
 		const validate: FormItemContext['validate'] = async (trigger, callback?) => {
-			if (setClearValidate.value) {
-				setClearValidate.value = false
-				return
-			}
 			// 拿到触发的时机，校验是否调用callback或者调用promise.then方法
 			const rules = getRuleFiltered(trigger)
 			// 获取校验的属性
