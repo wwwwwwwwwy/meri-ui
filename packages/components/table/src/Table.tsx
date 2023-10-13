@@ -540,7 +540,12 @@ const Table = defineComponent({
 		// 渲染表格中的复选框
 		const renderBodyCheckBox = (row: Row, rowIndex: number) => {
 			// 判断是否需要定位
-			const style: CSSProperties = {}
+			const style: CSSProperties = {
+				position: 'absolute',
+				top: 0,
+				bottom: 0,
+				height: 'auto'
+			}
 			if (hasFixedLeft.value) {
 				style.left = 0
 			}
