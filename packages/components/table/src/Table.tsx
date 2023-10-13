@@ -685,7 +685,7 @@ const Table = defineComponent({
 			}
 
 			return (
-				<div class="meri-table-body-arrow" onClick={e => toggleOpen(e, row)}>
+				<div class="meri-table-body-arrow meri-table-body-arrow-hover" onClick={e => toggleOpen(e, row)}>
 					{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}
 				</div>
 			)

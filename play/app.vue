@@ -6,22 +6,18 @@
 -->
 <template>
 	<div class="container">
-		<m-table
-			:columns="list"
-			:dataSource="data"
-			:cellStyleFn="cellStyleFn"
-			:cellClassNameFn="cellClassNameFn"
-			:setting="true"
-		>
+		<m-table :columns="list" :dataSource="data" :setting="true">
 		</m-table>
 	</div>
 </template>
+
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import _ from 'lodash'
 export default defineComponent({
-	components: {},
+	components: {
+	},
 	setup() {
 		const data = ref(
 			_.range(8).map(index => {
@@ -60,7 +56,7 @@ export default defineComponent({
 							'6': `内容6-${index}-${i}-${ii}`,
 							'7': `内容7-${index}-${i}-${ii}`,
 							checkbox: true,
-							open: true
+							open: true,
 						}))
 					}))
 				}
@@ -70,7 +66,7 @@ export default defineComponent({
 		const list = ref(
 			_.range(5).map(index => ({
 				dataIndex: index.toString(),
-				fixed: !index ? 'left' : index === 4 ? 'right' : 'center',
+				fixed: !index ? "left" : index === 4 ? "right" : "center",
 				title: `标题-${index}`,
 				sorter: index === 3,
 				resizable: index === 2,
@@ -79,21 +75,7 @@ export default defineComponent({
 			}))
 		)
 
-		const cellClassNameFn = (row: any, col: any) => {
-			if (['id-0-0'].includes(row.id) && ['2', '4'].includes(col.dataIndex)) {
-				return ['green-bg']
-			}
-			return []
-		}
-
-		const cellStyleFn = (row: any, col: any) => {
-			if (['id-0', 'id-3', 'id-4'].includes(row.id) && ['2', '4', '6'].includes(col.dataIndex)) {
-				return { background: 'red' }
-			}
-			return {}
-		}
-
-		return { list, data, cellClassNameFn, cellStyleFn }
+		return { list, data }
 	}
 })
 </script>
@@ -101,13 +83,5 @@ export default defineComponent({
 .container {
 	width: 100%;
 	height: 450px;
-}
-
-.container .meri-table .green-bg {
-	background: green !important;
-}
-
-.container .meri-table .green-bg .meri-table-body-cell-title {
-	color: yellow;
 }
 </style>
