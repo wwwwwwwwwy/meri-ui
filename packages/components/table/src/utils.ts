@@ -46,11 +46,11 @@ export const GetTreePaddingLeftStyle = (row: Row) => {
     const style: CSSProperties = {};
     if (row.level) {
 
-        let width = (row.level || 0) * 4 + 16
+        let width = (row.level || 0) * 4 + 18
 
-        if (row.level && (!row.children || !row.children.length)) {
-            width += 16
-        }
+		if (row.level && (!row.children || !row.children.length)) {
+			width += 18
+		}
 
         style.paddingLeft = `${width}px`;
     }
