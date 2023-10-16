@@ -21,7 +21,7 @@
 				<!-- <m-input-number v-model="params.age" style="width: 200px"></m-input-number> -->
 			</m-form-item>
 			<m-form-item label="性别" prop="sex">
-				<m-select v-model="params.sex" :options="list" :size="200"> </m-select>
+				<m-select v-model="params.sex" :options="list" :size="200" @change="changeSex"> </m-select>
 			</m-form-item>
 			<m-form-item label="电话" prop="phone">
 				<m-input v-model="params.phone"></m-input>
@@ -147,7 +147,10 @@ export default defineComponent({
 			switch: { required: true, message: '请选择开关', trigger: 'change' },
 			treeSelect: { type: 'array', required: true, validator: validateEmail, trigger: 'change' }
 		})
-
+		const changeSex = () => {
+			params.value.treeSelect = []
+			Mform.value.clearValidate('treeSelect')
+		}
 		const Mform = ref<any>(null)
 		const item = ref<any>(null)
 		const listAddress = ref([
@@ -462,7 +465,8 @@ export default defineComponent({
 				console.log(params.value.treeSelect)
 			},
 			checkForm,
-			clearForm
+			clearForm,
+			changeSex
 		}
 	}
 })

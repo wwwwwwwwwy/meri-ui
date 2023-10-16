@@ -6,16 +6,10 @@
 -->
 <template>
 	<div class="container">
-		<m-table
-			:columns="list"
-			:dataSource="data"
-			:cellStyleFn="cellStyleFn"
-			:cellClassNameFn="cellClassNameFn"
-			:setting="true"
-		>
-		</m-table>
+		<m-table :columns="list" :dataSource="data" :setting="true" :columnLine="true" :resizable="true"> </m-table>
 	</div>
 </template>
+
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
@@ -73,27 +67,13 @@ export default defineComponent({
 				fixed: !index ? 'left' : index === 4 ? 'right' : 'center',
 				title: `标题-${index}`,
 				sorter: index === 3,
-				resizable: index === 2,
+				resizable: index !== 4,
 				ellipsis: true,
 				weight: 1
 			}))
 		)
 
-		const cellClassNameFn = (row: any, col: any) => {
-			if (['id-0-0'].includes(row.id) && ['2', '4'].includes(col.dataIndex)) {
-				return ['green-bg']
-			}
-			return []
-		}
-
-		const cellStyleFn = (row: any, col: any) => {
-			if (['id-0', 'id-3', 'id-4'].includes(row.id) && ['2', '4', '6'].includes(col.dataIndex)) {
-				return { background: 'red' }
-			}
-			return {}
-		}
-
-		return { list, data, cellClassNameFn, cellStyleFn }
+		return { list, data }
 	}
 })
 </script>
@@ -101,13 +81,5 @@ export default defineComponent({
 .container {
 	width: 100%;
 	height: 450px;
-}
-
-.container .meri-table .green-bg {
-	background: green !important;
-}
-
-.container .meri-table .green-bg .meri-table-body-cell-title {
-	color: yellow;
 }
 </style>
