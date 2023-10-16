@@ -4,7 +4,7 @@
  */
 import dayjs from "dayjs";
 import _ from "lodash";
-import {defineComponent, h, PropType, computed, ref} from 'vue';
+import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import MButton from '../../../button';
 import DateTypePanel from "./DateTypePanel";
 import MonthTypePanel from "./MonthTypePanel";
@@ -22,7 +22,7 @@ const DaterangePanel = defineComponent({
             default: 'date'
         },
     },
-    emits: ['change', 'cancle'],
+    emits: ['change', 'cancle', 'rangeSelected'],
     components: {
         MButton,
         DateTypePanel,
@@ -93,6 +93,43 @@ const DaterangePanel = defineComponent({
                 timepicker: TimePickerPanel,
             }
             return dateType[type];
+        })
+
+        // 点击确定后的结果
+        const confirmResult = computed(() => {
+            const {startTime, endTime} = selectResult.value;
+            let startResult = startTime;
+            let endResult = endTime;
+            if (startTime || endTime) {
+                // 时间点拼接
+                if (props.type === typeList.DATETIMERANGE) {
+                    let start = startTime;
+                    let end = endTime;
+                    let {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
+                    // 是否选择了时间点
+                    // if (timeValue.value && timeValue.value.split('-').length > 1) {
+                    //     let st = timeValue.value.split('-')[0];
+                    //     let et = timeValue.value.split('-')[1];
+                    //     // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
+                    //     start = `${startTime} ${st}${completion}`;
+                    //     end = `${endTime} ${et}${completion}`;
+                    // }
+
+                    if (firstTimeValue.value && secondTimeValue.value) {
+                        // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
+                        start = `${startTime} ${firstTimeValue.value}${completion}`;
+                        end = `${endTime} ${secondTimeValue.value}${completion}`;
+                    }
+
+                    formatResult = `YYYY.MM.DD ${formatResult}`;
+                    startResult = dayjs(start).format(formatResult);
+                    endResult = dayjs(end).format(formatResult);
+                }
+            }
+            return {
+                startTime: dayjs(startResult).isValid() ? startResult : '',
+                endTime: dayjs(endResult).isValid() ? endResult : ''
+            }
         })
         /*计算属性 - end*/
 
@@ -199,6 +236,8 @@ const DaterangePanel = defineComponent({
                     firstPanel.value = value as IRangeSelectTime;
                 }
             }
+            // 触发父组件看板日期选中
+            emit('rangeSelected', confirmResult.value)
         }
         // 事件 - 第二个面板选中
         const handleSecondPanelChange = (value: object, selectValue: string, type: string) => {
@@ -234,6 +273,8 @@ const DaterangePanel = defineComponent({
                     secondPanel.value = value as IRangeSelectTime;
                 }
             }
+            // 触发父组件看板日期选中
+            emit('rangeSelected', confirmResult.value)
         }
 
         // 事件 - 时间mouseenter
@@ -243,40 +284,12 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 确定
         const handleConfim = (event: Event) => {
-            const {startTime, endTime} = selectResult.value;
-            let startResult = startTime;
-            let endResult = endTime;
-            if (startTime && endTime) {
-                // 时间点拼接
-                if (props.type === typeList.DATETIMERANGE) {
-                    let start = startTime;
-                    let end = endTime;
-                    let {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
-                    // 是否选择了时间点
-                    // if (timeValue.value && timeValue.value.split('-').length > 1) {
-                    //     let st = timeValue.value.split('-')[0];
-                    //     let et = timeValue.value.split('-')[1];
-                    //     // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
-                    //     start = `${startTime} ${st}${completion}`;
-                    //     end = `${endTime} ${et}${completion}`;
-                    // }
-
-                    if (firstTimeValue.value && secondTimeValue.value) {
-                        // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
-                        start = `${startTime} ${firstTimeValue.value}${completion}`;
-                        end = `${endTime} ${secondTimeValue.value}${completion}`;
-                    }
-
-                    formatResult = `YYYY.MM.DD ${formatResult}`;
-                    startResult = dayjs(start).format(formatResult);
-                    endResult = dayjs(end).format(formatResult);
-                }
-                // 开始时间>结束时间，调换选中结果
-                if (startResult > endResult) {
-                    emit('change', `${endResult}-${startResult}`, event);
-                } else {
-                    emit('change', `${startResult}-${endResult}`, event);
-                }
+            const {startTime, endTime} = confirmResult.value
+            // 开始时间>结束时间，调换选中结果
+            if (startTime > endTime) {
+                emit('change', `${endTime}-${startTime}`, event);
+            } else {
+                emit('change', `${endTime}-${startTime}`, event);
             }
         }
 

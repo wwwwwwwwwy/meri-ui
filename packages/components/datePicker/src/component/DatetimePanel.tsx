@@ -11,7 +11,7 @@ import {helpGetTimeFormat} from './dateTool';
 
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
-    emits: ['change', 'cancle'],
+    emits: ['change', 'cancle','datetimeSelected'],
     components: {
         DateTypePanel,
         MButton,
@@ -54,6 +54,7 @@ const DatetimePanel = defineComponent({
         // 事件 - 时间点变更
         const handleTimeChange = (value: string) => {
             timeResult.value = value;
+            dateResult.value && emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
         }
 
         // 设置默认选中项
@@ -70,15 +71,18 @@ const DatetimePanel = defineComponent({
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
             dateResult.value = value;
-            if(scopeData.value.scopeDateStart===value){
-                scopeData.value.scopeTime = `${scopeData.value.timeStart}-23:59:59`
-            }else if(scopeData.value.scopeDateEnd===value){
-                scopeData.value.scopeTime = `00:00:00-${scopeData.value.timeEnd}`
-            }else{
-                scopeData.value.scopeTime = `00:00:00-23:59:59`
-            }
-            timePickerProps.scopeTime = scopeData.value.scopeTime
-            timeResult.value = scopeData.value.timeStart || '00:00:00'
+            emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
+
+            // 以下为临时解决方案，直接修改了计算属性中的值，后面需优化
+            // if(scopeData.value.scopeDateStart===value){
+            //     scopeData.value.scopeTime = `${scopeData.value.timeStart}-23:59:59`
+            // }else if(scopeData.value.scopeDateEnd===value){
+            //     scopeData.value.scopeTime = `00:00:00-${scopeData.value.timeEnd}`
+            // }else{
+            //     scopeData.value.scopeTime = `00:00:00-23:59:59`
+            // }
+            // timePickerProps.scopeTime = scopeData.value.scopeTime
+            // timeResult.value = scopeData.value.timeStart || '00:00:00'
         }
         // 事件 - 确定
         const handleConfim = (event: Event) => {
