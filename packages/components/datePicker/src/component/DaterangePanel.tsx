@@ -289,7 +289,7 @@ const DaterangePanel = defineComponent({
             if (startTime > endTime) {
                 emit('change', `${endTime}-${startTime}`, event);
             } else {
-                emit('change', `${endTime}-${startTime}`, event);
+                emit('change', `${startTime}-${endTime}`, event);
             }
         }
 
