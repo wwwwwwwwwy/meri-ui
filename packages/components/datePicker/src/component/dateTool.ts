@@ -13,7 +13,7 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
     const currentSelect = startTime || endTime;
     const otherStartTime = otherPanalShow.startTime;
     const otherEndTime = otherPanalShow.endTime;
-    const isBetween = !(dayjs(selectedValue).isAfter(otherEndTime) || dayjs(selectedValue).isBefore(otherStartTime));
+    let isBetween = formatType !== 'YYYY.MM' && !(otherEndTime && dayjs(selectedValue).isAfter(otherEndTime) || otherStartTime && dayjs(selectedValue).isBefore(otherStartTime));
 
     if (!currentSelect // 1. 开始、结束时间都未选中
         || (!hoverLastValue && startTime && !endTime)// 2. 只选中了开始时间，还未hover到任何节点

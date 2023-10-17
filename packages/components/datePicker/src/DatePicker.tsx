@@ -101,7 +101,7 @@ const DatePicker = defineComponent({
         onClickOutside(
             target,
             event => {
-                if (event.target.className.includes('m-select-menu-item')) return
+                if (event.target.className && event.target.className.includes('m-select-menu-item')) return
                 blur()
             },
             {ignore: [refPopup], capture: false}
