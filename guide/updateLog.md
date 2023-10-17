@@ -153,3 +153,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表格 Table] 修改表格内容太多，复选框不能展开的问题
 -   待更新
     -   修改树形子级缩进长度
+    -   组件 [输入框 Input] 修改输入框节点圆角样式
