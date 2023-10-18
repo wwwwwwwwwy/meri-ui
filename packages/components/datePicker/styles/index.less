@@ -91,7 +91,7 @@
 
         &__select {
 
-          >.select-item {
+          > .select-item {
             display: inline-block;
             width: 60px;
             height: 36px;
@@ -108,7 +108,7 @@
       }
 
       .month .month__select {
-        >.select-item {
+        > .select-item {
           width: 38px;
         }
       }
@@ -177,7 +177,7 @@
 
       &.disabled {
         cursor: not-allowed;
-        color:var(--gray-400);
+        color: var(--gray-400);
       }
     }
 
@@ -327,4 +327,26 @@
 
 .m-popover.m-flexible-overlay.m-select-window {
   padding: 0;
+}
+
+.m-datepicker-zoom-enter-active,
+.m-datepicker-zoom-leave-active {
+  transition: transform 0.2s, opacity 0.2s;
+  transform-origin: center top;
+
+  &[placement^='top'] {
+    transform-origin: center bottom;
+  }
+}
+
+.m-datepicker-zoom-enter-from,
+.m-datepicker-zoom-leave-to {
+  opacity: 0;
+  transform: scaleY(0);
+}
+
+.m-datepicker-zoom-enter-to,
+.m-datepicker-zoom-leave-from {
+  opacity: 1;
+  transform: scaleY(1);
 }

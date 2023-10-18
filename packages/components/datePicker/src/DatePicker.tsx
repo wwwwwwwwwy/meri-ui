@@ -331,7 +331,7 @@ const DatePicker = defineComponent({
             return (
                 <Popover
                     {...props.popoverAttrs}
-                    transition="m-select-zoom"
+                    transition="m-datepicker-zoom"
                     trigger="manually"
                     isOpen={selfOpen.value}
                     showArrow={false}
