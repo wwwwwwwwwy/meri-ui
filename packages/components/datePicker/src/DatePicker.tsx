@@ -148,9 +148,9 @@ const DatePicker = defineComponent({
                 props.format
             )}`
         })
-
+        // 最终的placeholder
         const placeholderResult = computed(() => {
-            let result = props.placeholder;
+            let result = inputValue.value ? (props.format ? dayjs(inputValue.value).format(props.format) : inputValue.value) : props.placeholder;
             switch (props.type) {
                 case typeList.DATERANGE:
                 case typeList.MONTHRANGE:
