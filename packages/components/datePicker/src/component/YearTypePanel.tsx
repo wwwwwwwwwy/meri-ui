@@ -23,8 +23,6 @@ const YearTypePanel = defineComponent({
         let lastNumber = parseInt([...(currentYear.toString())].pop() as string);
         // 顶部选中的年份 - 默认选中当前年
         let bannerSelectedYear = ref(currentYear);
-        // 看板选中年份 - 默认选中当前年
-        let selectedYear = ref(currentYear.toString());
         // 当前选中结果
         let selectedResult = ref();
         // 区间 - 开始时间选中结果
@@ -45,7 +43,6 @@ const YearTypePanel = defineComponent({
             end,
         } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY');
 
-        year && (selectedYear.value = year);
         if (props.isRange) {
             startTimeResult.value = start;
             endTimeResult.value = end;
@@ -193,12 +190,6 @@ const YearTypePanel = defineComponent({
                                     handleYearChange('minus')
                                 }}
                             />
-                            {/*<MSelect*/}
-                            {/*    menuSize="min"*/}
-                            {/*    v-slots={yearSelectSlot}*/}
-                            {/*    v-model={selectedYear.value}*/}
-                            {/*    options={years.value}*/}
-                            {/*/>*/}
                             <span>{bannerYearText.value.title}</span>
                             <IconMeriComponentArrowRight
                                 color='#8B949E'
@@ -273,7 +264,6 @@ const YearTypePanel = defineComponent({
         }
         return {
             renderUI,
-            selectedYear,
         }
     },
     render() {

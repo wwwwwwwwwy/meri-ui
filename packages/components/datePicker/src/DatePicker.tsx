@@ -58,7 +58,7 @@ const DatePicker = defineComponent({
                 refTrigger.value.focus()
                 //1. 看板打开，placeholder显示当前选中结果
                 placeholderRange.value = inputValue.value ? inputValueFormatRange.value : props.placeholder
-                placeholderDatetime.value = inputValue.value ? inputValue.value: props.placeholder
+                placeholderDatetime.value = inputValue.value ? inputValue.value : props.placeholder
                 emit('focus')
             } else {
                 refTrigger.value.blur()
@@ -101,7 +101,10 @@ const DatePicker = defineComponent({
         onClickOutside(
             target,
             event => {
-                if (event.target.className && event.target.className.includes('m-select-menu-item')) return
+                try {
+                    if (event.target.className && event.target.className.includes('m-select-menu-item')) return
+                } catch {
+                }
                 blur()
             },
             {ignore: [refPopup], capture: false}
@@ -146,7 +149,7 @@ const DatePicker = defineComponent({
             )}`
         })
 
-        const placeholderResult = computed(()=>{
+        const placeholderResult = computed(() => {
             let result = props.placeholder;
             switch (props.type) {
                 case typeList.DATERANGE:
@@ -311,7 +314,7 @@ const DatePicker = defineComponent({
                             onChange: handleChange,
                             onCancle: blur,
                             onRangeSelected: handleRangeSelected,
-                            onDatetimeSelected:handleDatetimeSelected
+                            onDatetimeSelected: handleDatetimeSelected
                         })
                     )}
                 </div>

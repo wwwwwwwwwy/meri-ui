@@ -111,18 +111,24 @@ export const helpGetDefaultValue = (modelValue: string, isRange: boolean, select
 
         //3. 开始、结束时间都未在当前面板上，但有选中项，默认选中第一个面板选中的下一个月
         if (!(startTime || endTime) && selectResultStartTime) {
-            if (formatType === 'YYYY') {
-                selectedYear = (_.floor(parseInt(selectResultStartTime), -1) + 10).toString();
-            } else {
-                selectedYear = dayjs(selectResultStartTime).year().toString();
-                formatType === 'YYYY.MM.DD' && (selectedMonth = (dayjs(selectResultStartTime).month() + 2).toString());
-                if (Number(selectedMonth) > 12) {
-                    selectedYear = (Number(selectedYear) + 1).toString()
-                    selectedMonth = '1'
-                } else {
-                    selectedYear = selectedYear.toString()
-                    selectedMonth = selectedMonth.toString()
-                }
+            switch(formatType){
+                case 'YYYY':
+                    selectedYear = (_.floor(parseInt(selectResultStartTime), -1) + 10).toString();
+                    break
+                case 'YYYY.MM':
+                    // 选中当前选中年份的第二年
+                    selectedYear = (dayjs(selectResultStartTime).year() + 1).toString();
+                    break
+                case 'YYYY.MM.DD':
+                    selectedYear = dayjs(selectResultStartTime).year().toString();
+                    // 选中当前选中月份的下一个月
+                    selectedMonth = (dayjs(selectResultStartTime).month() + 2).toString()
+                    // 当前为12月份，需要选中下年的一月份
+                    if(dayjs(selectResultStartTime).month() + 2 > 12){
+                        selectedYear = (dayjs(selectResultStartTime).year() + 1).toString()
+                        selectedMonth = '1'
+                    }
+                    break
             }
         }
     }
