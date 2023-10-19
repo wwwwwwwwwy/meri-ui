@@ -264,7 +264,12 @@ const DatePicker = defineComponent({
             const resultUI = (
                 <div
                     ref="trigger"
-                    class={['m-date-picker__result', props.disabled && 'disabled', props.errorInfo && 'error']}
+                    class={[
+                        'm-date-picker__result',
+                        props.disabled && 'disabled',
+                        props.errorInfo && 'error',
+                        props.simpleStyle && 'simple'
+                    ]}
                     style={{width: `${props.width}px`}}
                     onClick={handleClickTrigger}
                 >
@@ -273,7 +278,13 @@ const DatePicker = defineComponent({
                         class="date-icon"
                     />
                     {props.caption && <span>{props.caption}</span>}
-                    <span class={['m-date-picker__result_text', !inputValue.value.length || selfOpen.value ? 'empty' : '']}>
+                    <span
+                        class={[
+                            'm-date-picker__result_text',
+                            !inputValue.value.length || selfOpen.value ? 'empty' : ''
+                        ]}
+                        style={!inputValue.value.length ? props.placeholderStyle : {}}
+                    >
 						{formatDate.value}
 					</span>
                     {isShowClearIcon.value && (

@@ -36,6 +36,10 @@ sidebarDepth: 2
 <demo src="./test/caption.vue" langue="vue"  title="提示文案" desc="通过设置placeholder和caption属性，设置提示文案">
 </demo>
 
+### 开启简易样式
+<demo src="./test/simple.vue" langue="vue"  title="简易样式" desc="通过设置simpleStyle属性为true开启简易样式">
+</demo>
+
 ### 限定可选时间段
 <demo src="./test/scope.vue" langue="vue"  title="" desc="scope属性限定选择范围，中间以'-'分隔">
 </demo>
@@ -79,6 +83,8 @@ sidebarDepth: 2
 | format | string | -- |'' | 显示在输入框中的格式 |
 | range-separator | string | -- |- | 选择范围时的分隔符,配合format使用 |
 | popoverAttrs     | PopoverProps | {}      | --      | popover组件的属性 |
+| placeholderStyle     | object | {}      | --      | 自定义placeholder样式 | 
+| simpleStyle     | boolean | false      | --      | 是否开启简易样式 |
 
 ### Events
 

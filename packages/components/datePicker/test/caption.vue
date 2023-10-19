@@ -9,6 +9,19 @@
       ></m-date-picker>
     </section>
     <section>
+      <div>自定义提示语样式</div>
+      <m-date-picker
+          placeholder="选择日期"
+          :placeholderStyle="{
+            color:'#D069D2',
+            fontSize:'20px',
+            fontWeight:'bold'
+          }"
+          v-model="selectValue1"
+          @change="handleChange"
+      ></m-date-picker>
+    </section>
+    <section>
       <div>自定义前缀标题</div>
       <m-date-picker
           caption="筛选时间："
