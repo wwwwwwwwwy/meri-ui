@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-09-28 17:58:49
+ * @LastEditTime: 2023-10-19 12:47:31
  * @Description: 横幅组件
  */
 import {
@@ -125,9 +125,9 @@ const Modal = defineComponent({
                                         'm-modal-header-title',
                                         props.titleOverflow ? 'header-overflow-tooltip' : ''
                                     ]}
-                                    title={(props.titleOverflow ? props.title : '') as string}
                                 >
-                                    {props.title}
+                                    <m-tips v-if={props.titleOverflow} content={props.title} theme="darkTransparent">{props.title}</m-tips>
+                                    <span>{props.title}</span>
                                 </div>
                                 {/* 关闭图标 */}
                                 <div class="m-modal-header-close" onClick={close}>
@@ -232,11 +232,15 @@ const Modal = defineComponent({
                                     </div>
                                 ) : (
                                     <div
-                                        class={['m-modal-main-title', props.titleOverflow ? 'header-overflow-tooltip' : '']}
-                                        title={(props.titleOverflow ? props.title : '') as string}
+                                        class={[
+                                            'm-modal-main-title',
+                                            props.titleOverflow ? 'header-overflow-tooltip' : ''
+                                        ]}
                                     >
-                                        {props.title}
+                                        <m-tips v-if={props.titleOverflow} content={props.title} theme="darkTransparent">{props.title}</m-tips>
+                                        <span v-else>{props.title}</span>
                                     </div>
+
                                 )
                             }
 
