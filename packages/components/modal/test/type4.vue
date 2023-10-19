@@ -16,7 +16,7 @@
 		<m-modal
 			type="default"
 			v-model:visible="show1"
-			:titleOverflow="false"
+			titleOverflow
 			:title="'demo设置有esc按键关闭demo设置有esc按键关闭demo设置有esc按键关闭demo设置有esc按键关闭demo设置有esc按键关闭demo设置有esc按键关闭demo设置有esc按键关闭'"
 			@close="show1 = false"
 			:width="550"
