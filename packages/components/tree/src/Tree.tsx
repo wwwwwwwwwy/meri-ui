@@ -802,36 +802,42 @@ const Tree = defineComponent({
                     height = Math.min(308,searchItems.value.length*(props.itemHeight || 40))
                 }
                 return <div {...searchContainer} style={height>0?{height:`${height}px`}:{}} class="search-list">
-                    <div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto',minWidth:'100%'}}>
-                        {
+                    {
+                         searchListData.value.length>0?<div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto',minWidth:'100%'}}>
+                         {
                             searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
-                                let {data,index} = node
-                                const children = data[nodeChildren]
-                                const option = {
-                                    key:data.id,
-                                    style:{
-                                        height:`${props.itemHeight}px`
-                                    }
-                                }
-                                return (
-                                    props.lastStage && children?.length?
-                                    null:
-                                    <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
-                                            <div class="container-content container-content-search">
-                                                {checkbox(data)}
-                                                {prefixSlot(data)}
-                                                <span class="m-tree-node__label" v-html={searchLabel(data)}></span>
-                                                {suffixSlot(data)}
-                                            </div>
-                                            {rowSuffixSlot(data)}
-                                        </div>
-                                    </div>
-
-                                )
-                            })
-                        }
-                    </div>
+                                 let {data,index} = node
+                                 const children = data[nodeChildren]
+                                 const option = {
+                                     key:data.id,
+                                     style:{
+                                         height:`${props.itemHeight}px`
+                                     }
+                                 }
+                                 return (
+                                     props.lastStage && children?.length?
+                                     null:
+                                     <div class={nodeClass(data)} {...option}>
+                                         <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
+                                             <div class="container-content container-content-search">
+                                                 {checkbox(data)}
+                                                 {prefixSlot(data)}
+                                                 <span class="m-tree-node__label" v-html={searchLabel(data)}></span>
+                                                 {suffixSlot(data)}
+                                             </div>
+                                             {rowSuffixSlot(data)}
+                                         </div>
+                                     </div>
+ 
+                                 )
+                             })
+                         }
+                     </div>
+                     :
+                     <div class="search-list-empty">暂无内容</div>
+                    }
+                    
+                        
                 </div>
             }
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
@@ -839,7 +845,9 @@ const Tree = defineComponent({
             return (
                 <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'',props.readonly?'m-tree_readonly':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {
-                        showSearch?searchList():props.virtual?virtualList():deepDom(source.value,0)
+                        nodeList.value.length>0?showSearch?searchList():props.virtual?virtualList():deepDom(source.value,0)
+                        :
+                        <div class="m-tree-empty">暂无内容</div>
                     }
                 </div>
             )
