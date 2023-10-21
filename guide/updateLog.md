@@ -161,6 +161,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   0.1.178
     -   组件 [树 Tree] 添加树的空状态展示
     -   组件 [对话框 Modal] 添加标题超出hover时使用组件中的tips提示
--   待发布
+-   0.1.179 
     -   组件 [日期选择器 DatePicker]新增placeholderStyle属性自定义placeholder样式；新增simpleStyle属性开启简易样式
+    -   组件 [表格 Table] 修改固定列无法固定的情况
 
