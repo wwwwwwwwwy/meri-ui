@@ -8,12 +8,21 @@
   min-height: 30px;
   box-sizing: content-box;
   position: relative;
+  border-radius: 4px;
 }
 .m-input .inner-input.prefix-border {
   border-top-left-radius: 0px;
   border-bottom-left-radius: 0px;
 }
+.m-input .inner-input.prefix-border input {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
 .m-input .inner-input.suffix-border {
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+.m-input .inner-input.suffix-border input {
   border-top-right-radius: 0px;
   border-bottom-right-radius: 0px;
 }

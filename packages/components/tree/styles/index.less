@@ -192,6 +192,17 @@
     }
     .search-list{
        width: 100%;
+       &-empty{
+            position: absolute;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: var(--font-m);
+            font-weight: 400;
+            color: var(--describe-color);
+       }
     }
     .search-list .m-tree-node__content{	
         padding: 0 12px;
@@ -211,5 +222,17 @@
                 background-color: unset !important;
             }
         }
+    }
+    // 空状态
+    &-empty{
+        position: absolute;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        font-size: var(--font-m);
+        font-weight: 400;
+        color: var(--describe-color);
     }
 }

@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-10-13
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-19 14:54:19
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -151,5 +151,16 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [树 Tree] 不可选节点文字颜色改为600
     -   组件 [表格 Table] 修改树形表格样式
     -   组件 [表格 Table] 修改表格内容太多，复选框不能展开的问题
--   待更新
+-    0.1.176
     -   修改树形子级缩进长度
+    -   组件 [输入框 Input] 修改输入框节点圆角样式
+    -   组件 [输入框 InputNumber] 修改输入框tips触发规则
+-    0.1.177
+    -   组件 [表单 Form] 修改错误提示间隔
+    -   组件 [日期选择器 DatePicker] 新增placeholder实时显示选中结果，修复下拉框选择年份、月份，弹框异常关闭问题
+-   0.1.178
+    -   组件 [树 Tree] 添加树的空状态展示
+    -   组件 [对话框 Modal] 添加标题超出hover时使用组件中的tips提示
+-   待发布
+    -   组件 [日期选择器 DatePicker]新增placeholderStyle属性自定义placeholder样式；新增simpleStyle属性开启简易样式
+

@@ -25,8 +25,6 @@ const MonthTypePanel = defineComponent({
         const currentMonth = new Date().getMonth() + 1;
         // 看板选中年份 - 默认选中当前年
         let selectedYear = ref(currentYear.toString());
-        // 看板选中月份
-        let selectedMonth = ref();
         // 当前选中结果
         let selectedResult = ref();
         // 区间 - 开始时间选中结果
@@ -49,7 +47,6 @@ const MonthTypePanel = defineComponent({
         } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM');
 
         year && (selectedYear.value = year);
-        month && (selectedMonth.value = month);
         if (props.isRange) {
             startTimeResult.value = start;
             endTimeResult.value = end;
@@ -125,7 +122,6 @@ const MonthTypePanel = defineComponent({
             if (disabled) return;
             const result = dayjs(`${selectedYear.value}.${value}.01`).format('YYYY.MM');
             if (!props.isRange) {
-                selectedMonth.value = value;
                 selectedResult.value = result
                 emit('change', result);
             } else {
