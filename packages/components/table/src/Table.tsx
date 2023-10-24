@@ -548,6 +548,10 @@ const Table = defineComponent({
 			}
 			if (hasFixedLeft.value) {
 				style.left = 0
+				style.position = 'sticky'
+				delete style.top
+				delete style.bottom
+				delete style.height
 			}
 
 			let rowspan = 1
@@ -602,7 +606,7 @@ const Table = defineComponent({
 			}
 
 			// 当前表格的内联样式
-			let style = Object.assign(textStyle, paddingLeftStyle)
+			let style = Object.assign(textStyle, paddingLeftStyle, GetPositionStyle(col))
 			if (isFunction(props.cellStyleFn)) {
 				const customStyle = props.cellStyleFn(row, col)
 				style = Object.assign({}, style, customStyle)
