@@ -1,25 +1,11 @@
 <template>
   <div class="select">
     <section>
-      <div>单选且为hover触发</div>
-      <m-cascader
-          v-model="selectValue"
-          :options="list"
-          caption="标签"
-          trigger="hover"
-          :clearable="false"
-          :lastStage="false"
-      >
-      </m-cascader>
-    </section>
-    <section>
-      <div>多选</div>
       <m-cascader
           multiple
+          lastStage
           :showSelectCount="false"
           :options="list"
-          :lastStage="false"
-          :linkage="false"
       ></m-cascader>
     </section>
   </div>

@@ -51,8 +51,12 @@ sidebarDepth: 2
 <demo src="./test/placement.vue" langue="vue"  title="自定义弹出方向" desc="通过placement自定义下拉框弹出方向">
 </demo>
 
-## 是否仅末级可选
-<demo src="./test/lastStage.vue" langue="vue"  title="是否仅末级可选" desc="设置lastStage为false，所有节点均可选">
+## 子父级不联动
+<demo src="./test/checkStrictly.vue" langue="vue"  title="子父级不联动" desc="设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级">
+</demo>
+
+## 仅末级显示复选框（多选）
+<demo src="./test/lastStage.vue" langue="vue"  title="仅末级显示复选框" desc="设置lastStage属性为true，设置仅仅末级显示复选框">
 </demo>
 
 ## API
