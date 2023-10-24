@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-10-19 12:47:31
+ * @LastEditTime: 2023-10-24 14:43:50
  * @Description: 横幅组件
  */
 import {
@@ -121,13 +121,9 @@ const Modal = defineComponent({
                             <header class="m-modal-header">
                                 {/* 文字标题 */}
                                 <div
-                                    class={[
-                                        'm-modal-header-title',
-                                        props.titleOverflow ? 'header-overflow-tooltip' : ''
-                                    ]}
-                                >
-                                    <m-tips v-if={props.titleOverflow} content={props.title} theme="darkTransparent">{props.title}</m-tips>
-                                    <span>{props.title}</span>
+                                    class={{ 'm-modal-header-title': true, 'm-ellipsis': props.titleOverflow == true }}
+                                    v-ellipsis={{ disabled: !props.titleOverflow }}>
+                                    {props.title}
                                 </div>
                                 {/* 关闭图标 */}
                                 <div class="m-modal-header-close" onClick={close}>
@@ -146,7 +142,7 @@ const Modal = defineComponent({
                                 <footer class={['m-full-handle', 'm-full-handle-shadow']}>{slots.footer?.()}</footer>
                             ) : null}
                         </aside>
-                    </Transition>
+                    </Transition >
                 )
             }
 
@@ -232,13 +228,9 @@ const Modal = defineComponent({
                                     </div>
                                 ) : (
                                     <div
-                                        class={[
-                                            'm-modal-main-title',
-                                            props.titleOverflow ? 'header-overflow-tooltip' : ''
-                                        ]}
-                                    >
-                                        <m-tips v-if={props.titleOverflow} content={props.title} theme="darkTransparent">{props.title}</m-tips>
-                                        <span v-else>{props.title}</span>
+                                        class={{ 'm-modal-main-title': true, 'm-ellipsis': props.titleOverflow == true }}
+                                        v-ellipsis={{ disabled: !props.titleOverflow }}>
+                                        {props.title}
                                     </div>
 
                                 )
@@ -246,12 +238,14 @@ const Modal = defineComponent({
 
 
                             {/* 关闭按钮信息 */}
-                            {props.closeable ? (
-                                <div class="m-modal-main-svg" onClick={close}>
-                                    <IconMeriActionClose size={24} />
-                                </div>
-                            ) : null}
-                        </header>
+                            {
+                                props.closeable ? (
+                                    <div class="m-modal-main-svg" onClick={close}>
+                                        <IconMeriActionClose size={24} />
+                                    </div>
+                                ) : null
+                            }
+                        </header >
                     )
                 }
 

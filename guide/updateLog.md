@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-19 14:54:19
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-10-24 14:47:14
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -166,3 +166,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表格 Table] 修改固定列无法固定的情况
 -  待更新
     -  组件 [级联选择器 Cascader]新增checkStrictly属性取消子父级联动（从而可选任意一级）；修改lastStage属性，多选仅末级显示多选框
+    -  组件 [对话框 Modal] 修复弹框弹出报错问题
