@@ -164,4 +164,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   0.1.179 
     -   组件 [日期选择器 DatePicker]新增placeholderStyle属性自定义placeholder样式；新增simpleStyle属性开启简易样式
     -   组件 [表格 Table] 修改固定列无法固定的情况
-
+-  待更新
+    -  组件 [级联选择器 Cascader]新增checkStrictly属性取消子父级联动（从而可选任意一级）；修改lastStage属性，多选仅末级显示多选框
