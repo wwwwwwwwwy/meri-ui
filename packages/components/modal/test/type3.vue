@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2023-09-22 11:36:15
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-09-22 18:14:52
+ * @LastEditTime: 2023-10-24 19:52:15
  * @Description: 
 -->
 <template>
@@ -12,7 +12,7 @@
 			v-model:visible="shows"
 			:title="'我是一个小弹窗'"
 			@close="close"
-			:topY="50"
+			:topY="150"
 			align-center
 		>
 			<template #content>

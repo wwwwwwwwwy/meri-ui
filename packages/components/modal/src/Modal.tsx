@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-10-24 14:43:50
+ * @LastEditTime: 2023-10-24 20:03:58
  * @Description: 横幅组件
  */
 import {
@@ -274,9 +274,8 @@ const Modal = defineComponent({
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
-                        {/* '100%' - formateHeight(props.topY) */}
                         <m-scrollbar>
-                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                            <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
                                 {slots.content?.()}
                             </div>
                         </m-scrollbar>
