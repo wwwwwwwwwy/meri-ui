@@ -100,6 +100,7 @@ sidebarDepth: 2
 | noborder           | boolean              | --                                                                          | false                       | 设定无边框模式                                                                                               |
 | teleport           | string/Ref           | --                                                                          | body                        | 将下拉菜单渲染到指定元素, 传值同 teleport 元素的 to 属性                                                     |
 | beforeClickItem    | (Item,done)=>void    | --                                                                          | undefined                   | 选项点击的前置事件,可以阻拦点击事件                                                                          |
+| tipsTagHandleName | (name,index,items) => any | -- | undefined | 自定义select多选tips中的tag文案 |
 
 ### Events
 
