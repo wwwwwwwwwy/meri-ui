@@ -172,3 +172,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [选择器 Select] 修复圆角背景色问题
     -  组件 [输入框 Input] 新增disabled状态tips提示功能
     -  组件 [选择器 Select] 新增多选的tag自定义文案功能
+-   3.1.3
+    -  组件 [对话框 Modal] 新增是否使用组件滚动条

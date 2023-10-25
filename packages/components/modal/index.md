@@ -74,6 +74,7 @@ componentIndex: 2
 | footer           | Boolean | true/false                  | true              | type 类型为 deafult 时，需要隐藏 footer 部分的情况下使用 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
 | contentClassName | String  | ''                          | ''                | 内容区域自定义类名                                       |
+| needScrollbar | Boolean  | true/false                          | true                | 是否使用组件滚动条                                       |
 
 ### 事件
 
