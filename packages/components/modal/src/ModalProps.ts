@@ -106,6 +106,10 @@ const ModalProps = {
 	maxHeight: {
 		type: Number as PropType<number>,
 		default: 0
+	},
+	needScrollbar: {
+		type: Boolean as PropType<boolean>,
+		default: true
 	}
 } as const
 

@@ -274,11 +274,18 @@ const Modal = defineComponent({
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
-                        <m-scrollbar>
-                            <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
-                                {slots.content?.()}
-                            </div>
-                        </m-scrollbar>
+                        {
+                            props.needScrollbar ?
+                                <m-scrollbar>
+                                    <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                        {slots.content?.()}
+                                    </div>
+                                </m-scrollbar> :
+                                <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                    {slots.content?.()}
+                                </div>
+                        }
+
                         {/* 渲染底部操作区域 */}
                         {genarate_footer()}
                     </aside >
