@@ -32,7 +32,6 @@ const Tabs = defineComponent({
 		borderCop
 	},
 	setup(props, { slots, attrs, emit }) {
-		console.log(slots)
 		// props
 		const ps = ref({
 			...props,

@@ -15,7 +15,6 @@ export default defineComponent({
 	emits: ['change'],
 	setup(props, { slots, attrs, emit }) {
 
-        console.log(slots);
 				// 当前组件
 		const el = useCurrentElement()
 

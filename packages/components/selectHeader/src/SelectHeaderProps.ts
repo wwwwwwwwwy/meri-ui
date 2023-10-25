@@ -101,7 +101,8 @@ export const selectHeaderProps = {
 	noborder: {
 		type: Boolean as PropType<boolean>,
 		default: false
-	}
+	},
+	tipsTagHandleName: Function
 } as const
 
 // 下拉框的插槽
