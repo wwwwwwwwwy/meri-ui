@@ -169,3 +169,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [对话框 Modal] 修复弹框弹出报错问题
 -   待发布
     -  组件 [对话框 Modal] 修复topY&align-center参数同时存在未居中问题
+    -  组件 [输入框 Input] 新增disabled状态tips提示功能
