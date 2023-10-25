@@ -108,7 +108,11 @@ const Input = defineComponent({
             input.value.focus()
         }
         let mousemove = () => {
-            classNamesInner.value.add('hover')
+            if(props.disabled){
+                return
+            }else{ 
+                classNamesInner.value.add('hover')
+            }
         }
         let mouseleve = () => {
             classNamesInner.value.delete('hover')
@@ -178,7 +182,7 @@ const Input = defineComponent({
                     inputClassNames.push('input-inherit')
                     vericodeText = <div class='verification-code'>
                         <span>|</span>
-                        <div class='verification-text'>{slots.vericode()}</div>
+                        <div class='verification-text' disabled={props.disabled}>{slots.vericode()}</div>
                     </div>
                 }
             }
@@ -261,11 +265,11 @@ const Input = defineComponent({
             const CurrenIcon = components[type];
             if (props.type === "password") {
                 showPsdIcon = props.modelValue?.length && props.showPassword ? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={18} hoverColor={`var(--blue-500)`}></CurrenIcon> </div> : null;
-                input = <input ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
+                input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
             } else if (props.type === "vericode") {
-                input = <input ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
+                input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
-                input = <textarea  auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                input = <textarea disabled={props.disabled}  auto-height="true" style={{ minHeight: Number(props.height) - 2 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
             } else {
                 input =
                     <Tips
@@ -276,11 +280,11 @@ const Input = defineComponent({
                     placement="top"
                     theme="dark"
                     showArrow={false}>
-                        <input ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                        <input ref="input" disabled={props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
                     </Tips>
             }
             return (
-                <div class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? isPercentage(props.width) : '' }} >
+                <div disabled={props.disabled} class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? isPercentage(props.width) : '' }} >
                     {prefixText}
                         <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
                             {prefixIcon}
