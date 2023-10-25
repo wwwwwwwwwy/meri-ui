@@ -730,7 +730,7 @@ const Cascader: any = defineComponent({
             // window
             const window = (
                 <Teleport to="body">
-                    <Transition name="m-select-zoom">
+                    <Transition name="m-datepicker-zoom">
                         {selfOpen.value ? (
                             <div
                                 class={['m-select-window', props.popoverClass]}
