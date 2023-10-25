@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-10-24 20:03:58
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-25 16:49:08
  * @Description: 横幅组件
  */
 import {
@@ -131,12 +131,20 @@ const Modal = defineComponent({
                                 </div>
                             </header>
                             {/* 内容区域 */}
-                            <m-scrollbar >
+                            {
+                                props.needScrollbar ?
+                                <m-scrollbar >
+                                    <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
+                                        {slots.content?.()}
+                                        {slots.contentFooter?.()}
+                                    </div>
+                                </m-scrollbar> :
                                 <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
                                     {slots.content?.()}
                                     {slots.contentFooter?.()}
                                 </div>
-                            </m-scrollbar>
+                            }
+
                             {/* 底部操作区域 */}
                             {slots.footer ? (
                                 <footer class={['m-full-handle', 'm-full-handle-shadow']}>{slots.footer?.()}</footer>
