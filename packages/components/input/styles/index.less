@@ -63,7 +63,6 @@
         border-left: 0px solid var(--gray-400);
         border-top-right-radius: 4px;
         border-bottom-right-radius: 4px;
-        // background:   var(--alpha-30);
     }
     .m-dropdown.dropdown-text {
         &.open, &:hover {
@@ -82,6 +81,8 @@
         &>span{
             color: var(--gray-300);
         }
+        .g-disabled-text();
+        .g-disabled-bg();
         .verification-text {
             min-width: 84px;
             height: calc(100% - 10px);
@@ -90,6 +91,7 @@
             justify-content: center;
             margin: 0 5px;
             color: var(--blue-500);
+            .g-disabled-text();
         }
         .verification-text:hover{
             background: var(--gray-200);
@@ -212,9 +214,8 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
 
 .m-input,.m-input-textarea {
     width: 100%;
-    .g-disabled-bg();
-    .g-disabled-border();
-
+    // .g-disabled-bg();
+    // .g-disabled-border();
     .inner-input {
         flex: 1;
         position: relative;
@@ -225,9 +226,12 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         border-radius: 4px;
         border: 1px solid var(--gray-400);
         background: #fff;
-        &:hover,
         &.active,
         &.focus {
+            border: 1px solid var(--blue-500);
+            caret-color:var(--blue-500);
+        }
+        &.hover{
             border: 1px solid var(--blue-500);
             caret-color:var(--blue-500);
         }
@@ -281,6 +285,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
             height: 100%;
             min-width: 30px;
             min-height: 30px;
+            .g-disabled-bg();
             .icon{
                 text-align: center;
                 display: inline-flex;
@@ -299,10 +304,12 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         }
         .prefix-icon-right {
             margin-right: -8px;
+            .g-disabled-bg();
         }
 
         .suffix-icon-right {
             margin-left: -8px;
+            .g-disabled-bg();
         }
         
     }

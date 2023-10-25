@@ -91,6 +91,34 @@
 .m-input .verification-code > span {
   color: var(--gray-300);
 }
+[class^=m-].disabled.m-input .verification-code {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-input .verification-code * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .verification-code {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .verification-code * {
+  pointer-events: none;
+}
+[class^=m-].disabled.m-input .verification-code {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-input .verification-code * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .verification-code {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .verification-code * {
+  pointer-events: none;
+}
 .m-input .verification-code .verification-text {
   min-width: 84px;
   height: calc(90%);
@@ -99,6 +127,20 @@
   justify-content: center;
   margin: 0 5px;
   color: var(--blue-500);
+}
+[class^=m-].disabled.m-input .verification-code .verification-text {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-input .verification-code .verification-text * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .verification-code .verification-text {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .verification-code .verification-text * {
+  pointer-events: none;
 }
 .m-input .verification-code .verification-text:hover {
   background: var(--gray-200);
@@ -321,42 +363,6 @@ textarea::-ms-input-placeholder {
 .m-input-textarea {
   width: 100%;
 }
-[class^=m-].disabled.m-input,
-[class^=m-].disabled.m-input-textarea {
-  background: var(--gray-200);
-  cursor: not-allowed;
-}
-[class^=m-].disabled.m-input *,
-[class^=m-].disabled.m-input-textarea * {
-  pointer-events: none;
-}
-[class^=m-][disabled]:not([disabled=false]).m-input,
-[class^=m-][disabled]:not([disabled=false]).m-input-textarea {
-  background: var(--gray-200);
-  cursor: not-allowed;
-}
-[class^=m-][disabled]:not([disabled=false]).m-input *,
-[class^=m-][disabled]:not([disabled=false]).m-input-textarea * {
-  pointer-events: none;
-}
-[class^=m-].disabled.m-input,
-[class^=m-].disabled.m-input-textarea {
-  border-color: var(--gray-200);
-  cursor: not-allowed;
-}
-[class^=m-].disabled.m-input *,
-[class^=m-].disabled.m-input-textarea * {
-  pointer-events: none;
-}
-[class^=m-][disabled]:not([disabled=false]).m-input,
-[class^=m-][disabled]:not([disabled=false]).m-input-textarea {
-  border-color: var(--gray-200);
-  cursor: not-allowed;
-}
-[class^=m-][disabled]:not([disabled=false]).m-input *,
-[class^=m-][disabled]:not([disabled=false]).m-input-textarea * {
-  pointer-events: none;
-}
 .m-input .inner-input,
 .m-input-textarea .inner-input {
   flex: 1;
@@ -369,12 +375,15 @@ textarea::-ms-input-placeholder {
   border: 1px solid var(--gray-400);
   background: #fff;
 }
-.m-input .inner-input:hover,
-.m-input-textarea .inner-input:hover,
 .m-input .inner-input.active,
 .m-input-textarea .inner-input.active,
 .m-input .inner-input.focus,
 .m-input-textarea .inner-input.focus {
+  border: 1px solid var(--blue-500);
+  caret-color: var(--blue-500);
+}
+.m-input .inner-input.hover,
+.m-input-textarea .inner-input.hover {
   border: 1px solid var(--blue-500);
   caret-color: var(--blue-500);
 }
@@ -479,6 +488,32 @@ textarea::-ms-input-placeholder {
   min-width: 30px;
   min-height: 30px;
 }
+[class^=m-].disabled.m-input .inner-input .prefix-icon,
+[class^=m-].disabled.m-input-textarea .inner-input .prefix-icon,
+[class^=m-].disabled.m-input .inner-input .suffix-icon,
+[class^=m-].disabled.m-input-textarea .inner-input .suffix-icon {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-input .inner-input .prefix-icon *,
+[class^=m-].disabled.m-input-textarea .inner-input .prefix-icon *,
+[class^=m-].disabled.m-input .inner-input .suffix-icon *,
+[class^=m-].disabled.m-input-textarea .inner-input .suffix-icon * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .prefix-icon,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .prefix-icon,
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .suffix-icon,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .suffix-icon {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .prefix-icon *,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .prefix-icon *,
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .suffix-icon *,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .suffix-icon * {
+  pointer-events: none;
+}
 .m-input .inner-input .prefix-icon .icon,
 .m-input-textarea .inner-input .prefix-icon .icon,
 .m-input .inner-input .suffix-icon .icon,
@@ -506,7 +541,43 @@ textarea::-ms-input-placeholder {
 .m-input-textarea .inner-input .prefix-icon-right {
   margin-right: -8px;
 }
+[class^=m-].disabled.m-input .inner-input .prefix-icon-right,
+[class^=m-].disabled.m-input-textarea .inner-input .prefix-icon-right {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-input .inner-input .prefix-icon-right *,
+[class^=m-].disabled.m-input-textarea .inner-input .prefix-icon-right * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .prefix-icon-right,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .prefix-icon-right {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .prefix-icon-right *,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .prefix-icon-right * {
+  pointer-events: none;
+}
 .m-input .inner-input .suffix-icon-right,
 .m-input-textarea .inner-input .suffix-icon-right {
   margin-left: -8px;
+}
+[class^=m-].disabled.m-input .inner-input .suffix-icon-right,
+[class^=m-].disabled.m-input-textarea .inner-input .suffix-icon-right {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.m-input .inner-input .suffix-icon-right *,
+[class^=m-].disabled.m-input-textarea .inner-input .suffix-icon-right * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .suffix-icon-right,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .suffix-icon-right {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).m-input .inner-input .suffix-icon-right *,
+[class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .suffix-icon-right * {
+  pointer-events: none;
 }
