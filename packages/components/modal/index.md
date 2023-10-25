@@ -62,7 +62,7 @@ componentIndex: 2
 | autoClose        | Boolean | true/false                  | true              | 是否自动关闭弹窗               |
 | v-model:visible  | Boolean | true/false                  | 默认关闭           | 弹窗的打开和开起                                         |
 | title            | String  | ''                          | 默认值为空          | 弹窗标题                                                 |
-| titleOverflow    | Boolean | true/false                  | false              | 弹窗标题超过一行部分是否...展示 false 为换行             |
+| titleOverflow    | Boolean | true/false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
 | align-center     | Boolean | true/false                  | false             | 弹窗水平垂直对齐                             |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
 | height           | Number  | number                      | 580               | deafult 类型弹窗的自定义高度                             |
@@ -74,6 +74,7 @@ componentIndex: 2
 | footer           | Boolean | true/false                  | true              | type 类型为 deafult 时，需要隐藏 footer 部分的情况下使用 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
 | contentClassName | String  | ''                          | ''                | 内容区域自定义类名                                       |
+| needScrollbar | Boolean  | true/false                          | true                | 是否使用组件滚动条                                       |
 
 ### 事件
 

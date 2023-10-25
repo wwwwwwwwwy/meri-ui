@@ -35,6 +35,7 @@ const selectValue1 = ref()
 const selectValue2 = ref()
 const selectValue3 = ref()
 const list = ref(testList)
+
 </script>
 
 <style lang="less" scoped>

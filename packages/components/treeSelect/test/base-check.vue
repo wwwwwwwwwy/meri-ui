@@ -1,22 +1,16 @@
 <template>
-  <m-tree-select
-    :data="data"
-    v-model="selected"
-		multiple
-		ref="treeSelect"
-  >
-  </m-tree-select>
+	<m-tree-select :data="data" v-model="selected" multiple :tipsTagHandleName="tipsTagHandleName" ref="treeSelect">
+	</m-tree-select>
 </template>
 
-
 <script lang="ts">
-import { defineComponent, ref,watch,Ref } from "vue";
-import {TreeNode} from '../../tree/src/TreeProps'
+import { defineComponent, ref, watch, Ref } from 'vue'
+import { TreeNode } from '../../tree/src/TreeProps'
 import TreeSelect from '../src/TreeSelect'
 export default defineComponent({
-  setup() {
-    const data:Ref<TreeNode[]> = ref([])
-    data.value = [
+	setup() {
+		const data: Ref<TreeNode[]> = ref([])
+		data.value = [
 			{
 				id: 'SE',
 				name: '强电专业',
@@ -69,8 +63,8 @@ export default defineComponent({
 				id: 'FG',
 				name: '燃气专业',
 				children: []
-			},
-			
+			}
+
 			// {
 			// 	id: 'SP',
 			// 	name: '安防专业',
@@ -220,7 +214,7 @@ export default defineComponent({
 			// 					obj_code: 'XXUA',
 			// 					name: '无人机'
 			// 				},
-							
+
 			// 			]
 			// 		}
 			// 	]
@@ -231,16 +225,24 @@ export default defineComponent({
 			// 	children: []
 			// }
 		]
-    const selected = ref([])
-    watch(selected,()=>{
-      console.log(selected.value)
-    })
+		const selected = ref([])
+		watch(selected, () => {
+			console.log(selected.value)
+		})
 
 		const treeSelect = ref<InstanceType<typeof TreeSelect>>()
-		const checkAll = (status?:boolean) =>{
+		const checkAll = (status?: boolean) => {
 			treeSelect.value!.checkAll(status)
 		}
-    return { data,selected,checkAll,treeSelect };
-  },
-});
+		return {
+			data,
+			selected,
+			checkAll,
+			treeSelect,
+			tipsTagHandleName: (name: string) => {
+				return name + '测试'
+			}
+		}
+	}
+})
 </script>

@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-19 14:54:19
+ * @LastEditTime: 2023-10-25 14:39:18
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -161,8 +161,16 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   0.1.178
     -   组件 [树 Tree] 添加树的空状态展示
     -   组件 [对话框 Modal] 添加标题超出hover时使用组件中的tips提示
--   0.1.179 
+-   0.1.179
     -   组件 [日期选择器 DatePicker]新增placeholderStyle属性自定义placeholder样式；新增simpleStyle属性开启简易样式
     -   组件 [表格 Table] 修改固定列无法固定的情况
--  待更新
+-   3.1.1
     -  组件 [级联选择器 Cascader]新增checkStrictly属性取消子父级联动（从而可选任意一级）；修改lastStage属性，多选仅末级显示多选框
+    -  组件 [对话框 Modal] 修复弹框弹出报错问题
+-   3.1.2
+    -  组件 [对话框 Modal] 修复topY&align-center参数同时存在未居中问题
+    -  组件 [选择器 Select] 修复圆角背景色问题
+    -  组件 [输入框 Input] 新增disabled状态tips提示功能
+    -  组件 [选择器 Select] 新增多选的tag自定义文案功能
+-   3.1.3
+    -  组件 [对话框 Modal] 新增是否使用组件滚动条

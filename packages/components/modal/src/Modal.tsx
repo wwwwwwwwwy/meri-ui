@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-10-19 12:47:31
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-25 16:49:08
  * @Description: 横幅组件
  */
 import {
@@ -121,13 +121,9 @@ const Modal = defineComponent({
                             <header class="m-modal-header">
                                 {/* 文字标题 */}
                                 <div
-                                    class={[
-                                        'm-modal-header-title',
-                                        props.titleOverflow ? 'header-overflow-tooltip' : ''
-                                    ]}
-                                >
-                                    <m-tips v-if={props.titleOverflow} content={props.title} theme="darkTransparent">{props.title}</m-tips>
-                                    <span>{props.title}</span>
+                                    class={{ 'm-modal-header-title': true, 'm-ellipsis': props.titleOverflow == true }}
+                                    v-ellipsis={{ disabled: !props.titleOverflow }}>
+                                    {props.title}
                                 </div>
                                 {/* 关闭图标 */}
                                 <div class="m-modal-header-close" onClick={close}>
@@ -135,18 +131,26 @@ const Modal = defineComponent({
                                 </div>
                             </header>
                             {/* 内容区域 */}
-                            <m-scrollbar >
+                            {
+                                props.needScrollbar ?
+                                <m-scrollbar >
+                                    <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
+                                        {slots.content?.()}
+                                        {slots.contentFooter?.()}
+                                    </div>
+                                </m-scrollbar> :
                                 <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
                                     {slots.content?.()}
                                     {slots.contentFooter?.()}
                                 </div>
-                            </m-scrollbar>
+                            }
+
                             {/* 底部操作区域 */}
                             {slots.footer ? (
                                 <footer class={['m-full-handle', 'm-full-handle-shadow']}>{slots.footer?.()}</footer>
                             ) : null}
                         </aside>
-                    </Transition>
+                    </Transition >
                 )
             }
 
@@ -232,13 +236,9 @@ const Modal = defineComponent({
                                     </div>
                                 ) : (
                                     <div
-                                        class={[
-                                            'm-modal-main-title',
-                                            props.titleOverflow ? 'header-overflow-tooltip' : ''
-                                        ]}
-                                    >
-                                        <m-tips v-if={props.titleOverflow} content={props.title} theme="darkTransparent">{props.title}</m-tips>
-                                        <span v-else>{props.title}</span>
+                                        class={{ 'm-modal-main-title': true, 'm-ellipsis': props.titleOverflow == true }}
+                                        v-ellipsis={{ disabled: !props.titleOverflow }}>
+                                        {props.title}
                                     </div>
 
                                 )
@@ -246,12 +246,14 @@ const Modal = defineComponent({
 
 
                             {/* 关闭按钮信息 */}
-                            {props.closeable ? (
-                                <div class="m-modal-main-svg" onClick={close}>
-                                    <IconMeriActionClose size={24} />
-                                </div>
-                            ) : null}
-                        </header>
+                            {
+                                props.closeable ? (
+                                    <div class="m-modal-main-svg" onClick={close}>
+                                        <IconMeriActionClose size={24} />
+                                    </div>
+                                ) : null
+                            }
+                        </header >
                     )
                 }
 
@@ -280,12 +282,18 @@ const Modal = defineComponent({
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
-                        {/* '100%' - formateHeight(props.topY) */}
-                        <m-scrollbar>
-                            <div class={['m-modal-main-content', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
-                                {slots.content?.()}
-                            </div>
-                        </m-scrollbar>
+                        {
+                            props.needScrollbar ?
+                                <m-scrollbar>
+                                    <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                        {slots.content?.()}
+                                    </div>
+                                </m-scrollbar> :
+                                <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                    {slots.content?.()}
+                                </div>
+                        }
+
                         {/* 渲染底部操作区域 */}
                         {genarate_footer()}
                     </aside >

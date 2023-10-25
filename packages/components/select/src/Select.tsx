@@ -2,8 +2,8 @@
  * @Descripttion: select组件
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-10-12 16:16:22
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-25 14:20:12
  */
 import {
 	defineComponent,
@@ -47,6 +47,7 @@ const Select = defineComponent({
 	emits: selectEmits,
 	/* setup */
 	setup(props, { slots, emit, expose }) {
+
 		const FormItemContext = inject(FormItemContextKey, undefined)
 
 		const target = templateRef<HTMLElement>('target', null)
@@ -423,6 +424,7 @@ const Select = defineComponent({
 				maxTagWidth: props.maxTagWidth,
 				allowCreate: props.allowCreate,
 				noborder: props.noborder,
+				tipsTagHandleName: props.tipsTagHandleName,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,

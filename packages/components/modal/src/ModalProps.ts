@@ -1,7 +1,7 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-10-19 12:44:28
+ * @LastEditTime: 2023-10-24 14:36:00
  * @LastEditors: guoxiaohuan
  * @Description:
  */
@@ -41,7 +41,7 @@ const ModalProps = {
 	// 弹窗标题超出隐藏或者换行
 	titleOverflow: {
 		type: Boolean as PropType<boolean>,
-		default: false
+		default: true
 	},
 	// 弹窗宽度
 	width: {
@@ -106,6 +106,10 @@ const ModalProps = {
 	maxHeight: {
 		type: Number as PropType<number>,
 		default: 0
+	},
+	needScrollbar: {
+		type: Boolean as PropType<boolean>,
+		default: true
 	}
 } as const
 

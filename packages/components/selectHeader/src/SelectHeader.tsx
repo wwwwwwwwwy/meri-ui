@@ -2,8 +2,8 @@
  * @Descripttion: select组件触发器
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-10-12 16:15:12
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-25 14:29:11
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -22,6 +22,7 @@ const SelectHeader = defineComponent({
 	props: selectHeaderProps,
 	emits: selectHeaderEmits,
 	setup(props, { slots, attrs, emit, expose }) {
+
 		const select = inject(selectKey)
 		/* 当前组件 */
 		const target = templateRef<HTMLElement>('target', null)
@@ -213,10 +214,10 @@ const SelectHeader = defineComponent({
 									<div class="m-select-inner-multiple-tips">
 										{(getSelectNames.value as unknown as string[])
 											.slice(props.maxTagCount)
-											.map(name => {
+											.map((name, index) => {
 												return (
 													<Tag closable={false} isShowTip={false}>
-														{name}
+														{ props.tipsTagHandleName ? props.tipsTagHandleName?.(name, index, getSelectItems.value) : name}
 													</Tag>
 												)
 											})}
@@ -255,12 +256,13 @@ const SelectHeader = defineComponent({
 					case 'multiple': {
 						const tipsSlots = {
 							content: () => {
+								console.log(getSelectItems.value);
 								return (
 									<div class="m-select-inner-multiple-tips">
-										{(getSelectNames.value as unknown as string[]).map(name => {
+										{(getSelectNames.value as unknown as string[]).map((name, index) => {
 											return (
 												<Tag closable={false} isShowTip={false}>
-													{name}
+													{ props.tipsTagHandleName ? props.tipsTagHandleName?.(name, index, getSelectItems.value) : name}
 												</Tag>
 											)
 										})}

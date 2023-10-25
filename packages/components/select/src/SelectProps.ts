@@ -169,7 +169,8 @@ export const selectProps = {
 	// 点击选项触发事件,可以拦截点击事件
 	beforeClickItem: {
 		type: Function as PropType<BeforeClickItemFn>
-	}
+	},
+	tipsTagHandleName: Function
 } as const
 
 /* 下拉框的插槽 */
