@@ -12,7 +12,7 @@ import {vEllipsis} from '../../utils/ellipsis'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
-    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit"],
+    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit","nodeClick"],
     directives: {
         ellipsis: vEllipsis
     },
@@ -133,6 +133,10 @@ const Tree = defineComponent({
                 })
             }
             changeSelected(source.value)
+        }
+        // 节点点击事件
+        const emitNodeClick = (node:TreeNode)=>{
+            emit("nodeClick", node)
         }
         //触发change事件
         const emitChange = (node?:TreeNode)=>{
@@ -354,6 +358,7 @@ const Tree = defineComponent({
                             !node.disabled && !props.readonly && clickCheckbox(node,e)
                         }
                     }
+                    emitNodeClick(node)
                     break;
                 case 'icon':
                     handleOpen(node)
@@ -391,7 +396,9 @@ const Tree = defineComponent({
                             handleOpen(node)
                         }
                     }
+                    emitNodeClick(node)
                     break;
+                //选中箭头
                 case 'icon':
                     handleOpen(node)
                     break;
@@ -419,6 +426,7 @@ const Tree = defineComponent({
         }
         // 勾选当前节点
         const clickCheckbox = (node:TreeNode,e?:Event)=>{
+            updateCurrentNode(node)
             //判断是否需要关联父子状态
             if(!props.checkStrictly){
                 if(node.checked === 'checked') {
@@ -721,7 +729,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         return (
                             <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),node.checked==='checked'&&!props.multiple?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
+                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
                                     {icon(node)}
                                     <div class="container">
                                        <div class="container-content">
@@ -770,7 +778,7 @@ const Tree = defineComponent({
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
+                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
                                             {icon(data)}
                                             <div class="container">
                                                 <div class="container-content">
@@ -818,7 +826,7 @@ const Tree = defineComponent({
                                      props.lastStage && children?.length?
                                      null:
                                      <div class={nodeClass(data)} {...option}>
-                                         <div class={[pre('content'),data.checked==='checked'&&!props.multiple?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
+                                         <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
                                              <div class="container-content container-content-search">
                                                  {checkbox(data)}
                                                  {prefixSlot(data)}

@@ -177,3 +177,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 待更新
     - 组件 [级联选择器 Cascader] 修复弹出动画问题
     - 组件 [树选择 TreeSelect] 新增change事件的第三个参数
+    - 组件 [树 Tree][树选择 TreeSelect] 新增nodeClick事件获取当前交互节点;多选添加配置multipleHighlight控制当前操作节点是否高亮;

@@ -146,6 +146,10 @@ const treeProps = {
 	},
 	setNodeClass: {
 		type: Function as PropType<(node: TreeNode) => string>
+	},
+	multipleHighlight:{
+		type: Boolean as PropType<boolean>,
+		default: false
 	}
 }
 

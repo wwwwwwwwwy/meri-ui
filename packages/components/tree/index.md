@@ -114,11 +114,13 @@ sidebarDepth: 2
 | detachHoverAction | Boolean         | true/ false                                                | false  | 是否将hover动作分离                                                                                                    |
 | widthAuto         | Boolean         | true/ false                                                | false  | 树宽度是否自适应    
 | selectedExpand         | Boolean         | true/ false                                                | true  | 选中项是否展开，默认展开                                                                                                     |
+| multipleHighlight         | Boolean         | true/ false                                                | false  | 多选情况下行是否高亮                                                                                                     |
 ### 事件
 
 | 名称     | 参数                                 | 说明                                                                |
 | :------- | :----------------------------------- | :------------------------------------------------------------------ |
-| onChange | (ids:TreeNode[],selectNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息 |
+| onChange | (ids:TreeNode[],selectNode:TreeNode,currentNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息,currentNode 为当前操作的节点信息,如为空则该change事件非交互产生 |
+| onNodeClick | (currentNode:TreeNode) | 节点点击回调，currentNode 为当前操作的节点信息 |
 
 ### Slot
 
