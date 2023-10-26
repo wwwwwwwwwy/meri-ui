@@ -23,7 +23,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
 		const tree = ref<InstanceType<typeof Tree>>()
@@ -178,7 +178,7 @@ const TreeSelect = defineComponent({
 			nextTick(()=>{
 				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-			emit("change", ids, node)
+			emit("change", ids, node,data)
 		}
 		const selectOptions = {
 			disabled,
@@ -226,6 +226,7 @@ const TreeSelect = defineComponent({
 							v-model={treeData.value}
 							filterValue={search.value}
 							onChange={treeChange}
+							onNodeClick={(node)=>emit('nodeClick',node)}
 							onComfirmInit={updateData}
 							isTreeSelect
 							v-slots={slots}

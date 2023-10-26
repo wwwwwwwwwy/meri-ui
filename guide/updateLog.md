@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-25 14:39:18
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-10-26
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -174,3 +174,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [选择器 Select] 新增多选的tag自定义文案功能
 -   3.1.3
     -  组件 [对话框 Modal] 新增是否使用组件滚动条
+- 待更新
+    - 组件 [级联选择器 Cascader] 修复弹出动画问题
+    - 组件 [树选择 TreeSelect] 新增change事件的第三个参数
+    - 组件 [树 Tree][树选择 TreeSelect] 新增nodeClick事件获取当前交互节点;多选添加配置multipleHighlight控制当前操作节点是否高亮;
