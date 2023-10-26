@@ -178,7 +178,7 @@ const TreeSelect = defineComponent({
 			nextTick(()=>{
 				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-			emit("change", ids, node)
+			emit("change", ids, node,data)
 		}
 		const selectOptions = {
 			disabled,
