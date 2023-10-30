@@ -97,7 +97,7 @@ const loadingProps = {
     },
     // 挂载延迟时间
     setTimeoutOs: {
-        default: 500,
+        default: 0,
         type: Number
     }
 };
