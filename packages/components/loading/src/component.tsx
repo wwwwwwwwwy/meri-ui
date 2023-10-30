@@ -94,6 +94,11 @@ const loadingProps = {
     loadIconStyle: {
         default: { width: "220px", height: "220px" },
         type: Object as PropType<CSSProperties>
+    },
+    // 挂载延迟时间
+    setTimeoutOs: {
+        default: 500,
+        type: Number
     }
 };
 
@@ -194,7 +199,7 @@ export default defineComponent({
                     if (props.progressBar) useProgressBarTimer();
                 }
                 clearTimeout(removeTimer);
-            }, 500);
+            }, props.setTimeoutOs);
 
         }
 

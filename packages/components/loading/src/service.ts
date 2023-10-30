@@ -5,7 +5,7 @@
  * @fileName: 组件
  */
 
-import {App, createApp, CSSProperties} from "vue";
+import { App, createApp, CSSProperties } from "vue";
 import component from "./component";
 
 
@@ -17,6 +17,7 @@ export interface LoadingOptions {
     progressBar?: boolean;
     duration?: number;
     lock?: boolean;
+    setTimeoutOs?: Number;
     loadButton?: () => void;
     loadTextOptions?: { text: string, style: CSSProperties };
     lottieName?: "plane" | "ball" | "circle",
@@ -24,7 +25,7 @@ export interface LoadingOptions {
     loadIconStyle?: CSSProperties,
 }
 
-export  type LoadingReturn = {
+export type LoadingReturn = {
     destroy: () => void,
     reload: () => void,
     vm: App,

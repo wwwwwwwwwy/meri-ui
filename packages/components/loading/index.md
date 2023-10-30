@@ -64,3 +64,4 @@ setTimeout(() => {
 | customClass                           | string   | -                     | -                            | 自定义class                                               | 
 | reload                                | Function | -                     | -                            | 重新加载                                                   | 
 | loadIconStyle                         | Object   | -                     | `{width:220px;height:220px}` | 加载图样式                                                  | 
+| setTimeoutOs               | Number   | -    |       | 延迟加载loading效果
