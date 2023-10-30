@@ -1,18 +1,22 @@
 <!--
- * @Description: 
+ * @Description:
  * @Author: Devin
  * @Date: 2022-09-06 18:18:59
  * @LastEditTime: 2022-09-06 18:20:29
  * @LastEditors: Devin
- * @Reference: 
+ * @Reference:
 -->
 
 <template>
 	<m-button @click="disabled = !disabled">{{ !disabled ? '关闭' : '开启' }}</m-button>
-	<div style="width: 250px;line-height: normal;cursor: default;" class="m-ellipsis" v-ellipsis="{ disabled: disabled }">
+	<div
+		style="width: 250px; line-height: normal; cursor: default"
+		class="m-ellipsis"
+		v-ellipsis="{ disabled: disabled, class: ['123123','123123123'] }"
+	>
 		{{ text }}
 	</div>
-	<div style="width: 250px; height: 65px;line-height: normal;cursor: default;" class="m-ellipsis1" v-ellipsis>
+	<div style="width: 250px; height: 65px; line-height: normal; cursor: default" class="m-ellipsis1" v-ellipsis>
 		{{ text }}
 	</div>
 	<m-button @click="add">增加字数</m-button>

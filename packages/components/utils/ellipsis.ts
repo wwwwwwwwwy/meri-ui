@@ -1,12 +1,13 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
- * @LastEditors: Devin
- * @LastEditTime: 2022-09-05 20:05:17
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-10-30 10:29:08
  */
 import { Directive, ref } from 'vue'
 import { getScrollParent } from '../overlay/src/flexible-overlay/utils'
 import { useZIndex } from './z-index'
+import { isArray } from 'lodash'
 
 const EllipsisID = ref<string>('EllipsisID')
 const isRemoveElement = ref<boolean>(true)
@@ -40,22 +41,27 @@ const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, b
 		const Ellipsis: HTMLDivElement = document.createElement('div')
 
 		Ellipsis.classList.add('ellipsis-title')
+		if (binding.value?.class) {
+			if (isArray(binding.value?.class)) {
+				binding.value?.class.forEach((item: string) => {
+					Ellipsis.classList.add(item)
+				})
+			} else {
+				Ellipsis.classList.add(binding.value?.class)
+			}
+		}
 		if (binding.value?.theme) {
 			Ellipsis.classList.add(binding.value?.theme)
 		}
 		Ellipsis.id = EllipsisID.value
-		const maxWidth = 400
-		// const EllipsisWidth = el.scrollWidth > maxWidth ? maxWidth : el.scrollWidth
-		const EllipsisWidth = maxWidth;
 		// 暂时固定最大宽度420px(有提相关还原度需求)
 		if (el.scrollWidth === 0) {
 			return
 		}
-		Ellipsis.style['max-width'] = `${EllipsisWidth}px`
 
 		// 设置元素位置
 		// 根据鼠标移入位置判断浮层位于左侧还是右侧，避免遮挡
-		if (window.innerWidth - e.clientX < maxWidth) {
+		if (window.innerWidth - e.clientX < 400) {
 			Ellipsis.style.right = `${window.innerWidth - e.clientX}px`
 		} else {
 			Ellipsis.style.left = `${e.clientX + 20}px`
