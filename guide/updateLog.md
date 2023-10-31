@@ -181,5 +181,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.5
     -  组件 [级联选择器 tips] 文本溢出增加自定义class属性
     -  组件 [加载 loading] 增加延迟设置
--   待发版
+-   3.1.7
     -  组件 [树 Tree] 添加checkHighlight和highlightItem属性解决多选状态下高亮情况
