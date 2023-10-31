@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-10-26
+ * @LastEditTime: 2023-10-31
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -13,16 +13,19 @@
  * @LastEditTime: 2022-07-29 15:34:20
 -->
 <template>
+	<button @click="setHighlight">设置高亮节点</button>
 	<input v-model="filterValue">
   <m-tree
     :data="data"
 		:detach-check-action="true"
 		:filter-value="filterValue"
+		:highlightItem="highlightItem"
     ref="tree"
     multiple
 		@nodeClick="nodeClick"
     @change="treeChange"
 		multipleHighlight
+		:checkHighlight="false"
   >
 
   </m-tree>
@@ -33,6 +36,10 @@ import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
 import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
+		const highlightItem = ref('')
+		const setHighlight = ()=>{
+			highlightItem.value = 'LTCU'
+		}
 		const filterValue = ref('')
 		const data:Ref<TreeNode[]> = ref([])
 		data.value = [
@@ -267,7 +274,7 @@ export default defineComponent({
 		const nodeClick = (node:any)=>{
 			console.log(node)
 		}
-		return { data, treeChange,filterValue,nodeClick }
+		return { data, treeChange,filterValue,nodeClick,highlightItem,setHighlight }
 	}
 })
 </script>

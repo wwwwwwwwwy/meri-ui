@@ -275,7 +275,7 @@ const Tree = defineComponent({
                 changeSelectedNode()
             }
         },{immediate:false,deep:true})
-
+        
 
         //判断当前节点下可选项是否全部选中
         const allChecked = (node:TreeNode)=>{
@@ -303,9 +303,27 @@ const Tree = defineComponent({
         //节点点击事件
         //更新当前节点信息
         const updateCurrentNode = (node:TreeNode)=>{
+            // 当前高亮节点是否展开父节点 如果是则解开注释
+            let parent = node.parent
+            // 如果当前节点高亮是由数据触发 则展开所有父级
+            if(parent && !parent.open){
+                while (parent) {
+                    parent.open = true
+                    parent = parent.parent
+                }
+            }
             currentNode.value = node
             emit('currentChange',node)
         }
+        watch(()=>props.highlightItem,(newVal,oldSelected)=>{
+            let oldVal = currentNode.value?currentNode.value[props.nodeKey]:''
+            if(!isEqual(newVal,oldVal) && newVal && typeof newVal ==='string'){
+                let target =nodeList.value.find(node=>node[props.nodeKey]===newVal)
+                if(target){
+                    updateCurrentNode(target)
+                }
+            }
+        },{immediate:true,deep:true})
         //操作父级展开操作
         const handleOpen = (node:TreeNode)=>{
             if(node[nodeChildren]?.length){
@@ -426,7 +444,9 @@ const Tree = defineComponent({
         }
         // 勾选当前节点
         const clickCheckbox = (node:TreeNode,e?:Event)=>{
-            updateCurrentNode(node)
+            if(!(props.multiple && props.multipleHighlight && !props.checkHighlight)){
+                updateCurrentNode(node)
+            }
             //判断是否需要关联父子状态
             if(!props.checkStrictly){
                 if(node.checked === 'checked') {

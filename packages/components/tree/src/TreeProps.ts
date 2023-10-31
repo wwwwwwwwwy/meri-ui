@@ -147,10 +147,21 @@ const treeProps = {
 	setNodeClass: {
 		type: Function as PropType<(node: TreeNode) => string>
 	},
+	// 多选情况下是否开启行高亮
 	multipleHighlight:{
 		type: Boolean as PropType<boolean>,
 		default: false
-	}
+	},
+	// 手动指定高亮行id
+	highlightItem:{
+		type: String as PropType<string>,
+		default: ''
+	},
+	// 多选高亮情况下 勾选是否高亮当前行
+	checkHighlight:{
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
 }
 
 export default treeProps
