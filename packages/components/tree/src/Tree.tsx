@@ -201,9 +201,38 @@ const Tree = defineComponent({
         changeSelectedNode()
         //处理data和选中项
         const computeStatus = (flag:Boolean=false)=>{
-
+            
         }
-
+        
+        //节点点击事件
+        //更新当前节点信息
+        const updateCurrentNode = (node?:TreeNode | undefined)=>{
+            // 如果没有节点信息 查询高亮节点是否存在
+            if(!node){
+                if(props.highlightItem && typeof props.highlightItem ==='string'){
+                    node = nodeList.value.find(node=>node[props.nodeKey]===props.highlightItem)
+                    if(!node){
+                        return
+                    }
+                }else{
+                    return
+                }
+            }
+            if(currentNode.value === node){
+                return 
+            }
+            // 当前高亮节点是否展开父节点 如果是则解开注释
+            let parent = node.parent
+            // 如果当前节点高亮是由数据触发 则展开所有父级
+            if(parent && !parent.open){
+                while (parent) {
+                    parent.open = true
+                    parent = parent.parent
+                }
+            }
+            currentNode.value = node
+            emit('currentChange',node)
+        }
         //全部展开菜单
         watch(()=>props.data,(newVal,oldSelected)=>{
             if(!isEqual(newVal,oldSelected)){
@@ -211,6 +240,7 @@ const Tree = defineComponent({
                     treeChangeField(source.value,'open',true)
                 }
                 changeSelectedNode()
+                updateCurrentNode()
             }
         },{immediate:true,deep:true})
 
@@ -300,21 +330,6 @@ const Tree = defineComponent({
         })
 
 
-        //节点点击事件
-        //更新当前节点信息
-        const updateCurrentNode = (node:TreeNode)=>{
-            // 当前高亮节点是否展开父节点 如果是则解开注释
-            let parent = node.parent
-            // 如果当前节点高亮是由数据触发 则展开所有父级
-            if(parent && !parent.open){
-                while (parent) {
-                    parent.open = true
-                    parent = parent.parent
-                }
-            }
-            currentNode.value = node
-            emit('currentChange',node)
-        }
         watch(()=>props.highlightItem,(newVal,oldSelected)=>{
             let oldVal = currentNode.value?currentNode.value[props.nodeKey]:''
             if(!isEqual(newVal,oldVal) && newVal && typeof newVal ==='string'){
