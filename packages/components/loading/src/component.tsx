@@ -189,6 +189,17 @@ export default defineComponent({
 
         // 加载
         function load() {
+            if (props.setTimeoutOs == 0) {
+                getTarget();
+                addClass();
+                visible.value = true;
+
+                if (props.callMethod === "service") { //服务方式调用才需要超时
+                    useTimeoutTimer();
+                    if (props.progressBar) useProgressBarTimer();
+                }
+                return
+            }
             let removeTimer = setTimeout(() => {
                 getTarget();
                 addClass();
