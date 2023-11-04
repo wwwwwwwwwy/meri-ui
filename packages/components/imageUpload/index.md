@@ -31,6 +31,12 @@ sidebarDepth: 2
 <demo src="./test/preview.vue" langue="vue"  title="disabled禁用" desc="通过 preview 属性，对上传文件控件实现预览设置">
 </demo>
 
+### 加载失败默认图片
+
+<demo src="./test/loaderror.vue" langue="vue"  title="加载失败默认错误图片" desc="图片加载失败后默认显示失败的图片">
+</demo>
+
+
 ## API
 
 ### Attributes
