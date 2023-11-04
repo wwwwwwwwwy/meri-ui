@@ -33,6 +33,8 @@ export type FileType = {
 	message?: string
 	// 其他用户自定义属性
 	[key: string]: any
+	// 加载报错
+	error?: boolean
 }
 
 const imageUploadProps = {

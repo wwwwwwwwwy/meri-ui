@@ -14,6 +14,7 @@ import color from '../../utils/color'
 import { useDraggable } from '@vueuse/core'
 import Preview from './preview'
 import { FormItemContextKey } from '../../utils/injectionKey'
+import union from '../../../static/img/union.png'
 const ImageUpload = defineComponent({
 	name: 'ImageUpload',
 	props: imageUploadProps,
@@ -43,6 +44,8 @@ const ImageUpload = defineComponent({
 		// 是否展示预览框
 		let showPreview = ref(false)
 		let showPreviewIndex = ref(-1)
+		// 加载失败的图片链接
+		let errSrcList = ref<string[]>([])
 
 		// 图片预览开关回调
 		const previewChange = (show: boolean) => {
@@ -297,6 +300,14 @@ const ImageUpload = defineComponent({
 			}
 
 			const src = getSrc(item)
+			const isError = ref(false)
+
+			// 如果当前图片加载报错则替换为相对的错误图片
+			const onerror = (e: Event) => {
+				if (item.src) {
+					errSrcList.value.push(src as string)
+				}
+			}
 
 			return (
 				<div class={classList}>
@@ -316,8 +327,18 @@ const ImageUpload = defineComponent({
 							</div>
 						</>
 					) : null}
-					<div class="m-image-upload-item-image-img" onClick={() => previewImage(item)}>
-						<img src={src} />
+					<div
+						class="m-image-upload-item-image-img"
+						data-title={JSON.stringify(item)}
+						onClick={() => {
+							if (!errSrcList.value.includes(src as string)) previewImage(item)
+						}}
+					>
+						{errSrcList.value.includes(src as string) ? (
+							<img src={union} />
+						) : (
+							<img onError={onerror} src={src} />
+						)}
 					</div>
 				</div>
 			)
