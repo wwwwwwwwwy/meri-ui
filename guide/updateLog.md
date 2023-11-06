@@ -189,3 +189,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -  组件 [加载 loading] 增加延迟设置为0的时候同步执行
 -   3.1.10
     -  组件 [上传图片 imageUpload] 添加加载图片失败后默认的图片
+    -  组件 [侧弹窗 drawer] 更改阴影为--shadow-2
