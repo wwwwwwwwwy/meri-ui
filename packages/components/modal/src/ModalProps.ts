@@ -1,11 +1,12 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-10-24 14:36:00
- * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-11-07 11:10:39
+ * @LastEditors: chenpeng chenpeng@persagy.com
  * @Description:
  */
 import { PropType } from 'vue'
+import { ScrollbarProps } from '../../scrollbar'
 
 // 类型
 export enum ModalType {
@@ -110,6 +111,10 @@ const ModalProps = {
 	needScrollbar: {
 		type: Boolean as PropType<boolean>,
 		default: true
+	},
+	scrollbarAttrs: {
+		type: Object as PropType<ScrollbarProps>,
+		default: () => ({})
 	}
 } as const
 

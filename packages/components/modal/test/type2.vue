@@ -22,10 +22,23 @@
 				<m-button type="primary" @click.stop="closeModals">确定</m-button>
 			</template>
 		</m-modal>
-		<m-modal type="default" v-model:visible="shows1" :title="'我是一个小弹窗'" @close="close" :maxHeight="400">
+		<m-modal
+			type="default"
+			v-model:visible="shows1"
+			:title="'我是一个小弹窗'"
+			@close="close"
+			:maxHeight="400"
+			:scrollbarAttrs="{ onScroll: onScroll }"
+		>
 			<template #content>
 				<div>
-					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。
+					<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
+						<template #2="{ id }">
+							<m-popover content="我是提示文字" trigger="click">
+								<m-button type="primary" size="small">按钮{{ id }}</m-button>
+							</m-popover>
+						</template>
+					</m-table>
 				</div>
 			</template>
 			<template #footer>
@@ -50,6 +63,7 @@
 </template>
 
 <script lang="ts">
+import _ from 'lodash'
 import { defineComponent, ref } from 'vue'
 export default defineComponent({
 	setup() {
@@ -84,6 +98,33 @@ export default defineComponent({
 		const openModalScroll = () => {
 			showScroll.value = true
 		}
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+		const list = ref(
+			_.range(4).map(index => ({
+				dataIndex: index.toString(),
+				title: `占位文字-${index}`,
+				sorter: !index,
+				weight: 1
+			}))
+		)
+		const onScroll =() =>{
+			console.log(123);
+		}
 		return {
 			show,
 			shows,
@@ -97,7 +138,10 @@ export default defineComponent({
 			close,
 			openModal,
 			openModalScroll,
-			closeScroll
+			closeScroll,
+			onScroll,
+			data,
+			list
 		}
 	}
 })

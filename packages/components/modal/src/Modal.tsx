@@ -133,7 +133,7 @@ const Modal = defineComponent({
                             {/* 内容区域 */}
                             {
                                 props.needScrollbar ?
-                                <m-scrollbar >
+                                <m-scrollbar {...props.scrollbarAttrs}>
                                     <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
                                         {slots.content?.()}
                                         {slots.contentFooter?.()}
@@ -284,7 +284,7 @@ const Modal = defineComponent({
                         {/* 内容信息 */}
                         {
                             props.needScrollbar ?
-                                <m-scrollbar>
+                                <m-scrollbar {...props.scrollbarAttrs}>
                                     <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
                                         {slots.content?.()}
                                     </div>

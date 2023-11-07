@@ -75,6 +75,7 @@ componentIndex: 2
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
 | contentClassName | String  | ''                          | ''                | 内容区域自定义类名                                       |
 | needScrollbar | Boolean  | true/false                          | true                | 是否使用组件滚动条                                       |
+| scrollbarAttrs | ScrollbarProps  | ScrollbarProps                          | {}                | 滚动条属性和方法                                       |
 
 ### 事件
 
