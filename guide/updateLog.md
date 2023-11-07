@@ -192,3 +192,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发版
     -  组件 [消息通知 Notification] 阴影色值修改
     -  组件 [侧弹窗 drawer] 更改阴影为--shadow-2
+    -  组件 [穿梭框 Transfer] 传递Tree组件slots
+    -  组件 [日期选择器 DatePicker] 选择时间范围，仅选择一个日期时，禁用确定按钮

@@ -375,7 +375,9 @@ const Transfer = defineComponent({
                                 filterNodeMethod={data.searchValue}
                                 onChange={treeChange.bind(this)}
                                 v-model={treeModelValue}
-                            />
+                            >
+                                {{...slots}}
+                            </mTree>
                             : <div class="no-data">没有找到任何内容</div>}
                     </m-scrollbar>
                     {/* <m-illustration title="没有找到任何内容" type="noSearchResult" size="small"></m-illustration> */}
