@@ -409,6 +409,7 @@ const DaterangePanel = defineComponent({
                             <MButton
                                 type="primary"
                                 size="small"
+                                disabled={!(selectResult.value.startTime && selectResult.value.endTime)}
                                 onClick={(event: Event) => {
                                     handleConfim(event)
                                 }}

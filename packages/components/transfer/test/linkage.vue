@@ -8,7 +8,11 @@
           v-model="transferData.selectedIds"
           @change="handleChange"
           @clear="handleClear"
-      ></m-transfer>
+      >
+        <template v-slot:nodePrefix="node">
+          <span v-if="!node.children || node.children.length===0" style="display:inline-block;height: 6px;width: 6px;border-radius: 3px;margin-right: 8px;background-color: #FFB800;vertical-align: middle"></span>
+        </template>
+      </m-transfer>
     </section>
     <section>
       <div>设置默认选中项</div>
