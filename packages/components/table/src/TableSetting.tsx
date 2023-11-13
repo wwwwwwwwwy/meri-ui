@@ -7,6 +7,7 @@ import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
 import { round } from "lodash";
 import { arrMoveTo, linkageChangeCheckState } from './utils';
 import dots from "../../../static/img/dots.png"
+import { useZIndex } from '../../utils/z-index';
 
 
 const TableSetting = defineComponent({
@@ -63,7 +64,7 @@ const TableSetting = defineComponent({
             if (open.value) open.value = false
         })
 
-        // 
+        //
         const dragover = (e: any, item: Column) => {
 
             e.preventDefault();
@@ -86,7 +87,7 @@ const TableSetting = defineComponent({
          * 拖拽结束的事件
          * @param item 当前选中的对象
          * @param e 拖拽事件
-         * @returns 
+         * @returns
          */
         const dragend = (item: Column, e: any): void => {
 
@@ -127,6 +128,7 @@ const TableSetting = defineComponent({
             const o: CSSProperties = {
                 top: `${bottom.value}px`,
                 left: `${right.value}px`,
+                "z-index": useZIndex().nextZIndex()
             };
             // 设置弹窗的高度
             /**
