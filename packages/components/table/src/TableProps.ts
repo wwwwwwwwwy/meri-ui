@@ -56,6 +56,8 @@ export type Column = {
 	dataIndex: string
 	// 是否的进行排序
 	sorter?: boolean
+	// 表头插槽
+	headerSlot?: string
 	// 默认排序顺序
 	sortOrder?: SortOrder
 	// 列是否固定，可选 true(等效于 left) 'left' 'right'

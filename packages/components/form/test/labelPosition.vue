@@ -5,8 +5,8 @@
 		<br />
 		<br />
 		<m-form labelWidth="100px" :labelPosition="labelPosition">
-			<m-form-item label="用户名">
-				<m-input v-model="params.username"></m-input>
+			<m-form-item label="用户名qqqqqqqqqqqqqqq">
+				<m-input v-model="params.username" type="textarea"></m-input>
 			</m-form-item>
 			<m-form-item label="年龄">
 				<m-input-number v-model="params.age" style="width: 200px"></m-input-number>

@@ -459,17 +459,9 @@ const Table = defineComponent({
 			const bind = { theme: 'dark', 'mouse-leave-delay': 30000 }
 
 			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
-
-			return (
-				<th
-					class={thClassList}
-					style={GetPositionStyle(col)}
-					onClick={sort}
-					rowspan={col.rowspan}
-					colspan={col.colspan}
-					key={col.dataIndex}
-				>
-					<div class="meri-table-header-cell" style={GetTextStyle(col)}>
+			const headerFun = () => {
+				return (
+					<>
 						<span class={classList} v-ellipsis={bind}>
 							{col.title}
 						</span>
@@ -481,6 +473,20 @@ const Table = defineComponent({
 								</Popover>
 							</div>
 						) : null}
+					</>
+				)
+			}
+			return (
+				<th
+					class={thClassList}
+					style={GetPositionStyle(col)}
+					onClick={sort}
+					rowspan={col.rowspan}
+					colspan={col.colspan}
+					key={col.dataIndex}
+				>
+					<div class="meri-table-header-cell" style={GetTextStyle(col)}>
+						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.() : headerFun()}
 						{/* 排序 */}
 						{col.sorter ? (
 							<div class="meri-table-sort">

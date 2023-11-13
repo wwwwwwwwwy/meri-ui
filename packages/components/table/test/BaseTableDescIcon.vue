@@ -1,6 +1,8 @@
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"> </m-table>
+		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
+			<template #headerSlot>123</template>
+		</m-table>
 	</div>
 </template>
 
@@ -37,7 +39,8 @@ export default defineComponent({
 				dataIndex: '1',
 				title: `注释表头1`,
 				desc: '注释内容1',
-				width: 200
+				width: 200,
+				headerSlot: 'headerSlot'
 			},
 			{
 				dataIndex: '2',
