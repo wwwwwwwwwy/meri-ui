@@ -197,3 +197,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.12
     -  组件 [表格 Table] 增加表头插槽
     -  组件 [表单 Form] 修改label对齐样式
+-   3.1.13
+    -  组件 [表格 Table] 表头设置增加z-index
