@@ -13,6 +13,17 @@ export const selectProps = {
 		type: [String, Number, Array] as PropType<string | number | (string | number)[]>,
 		default: ''
 	},
+	// 下拉选项值key
+	valueKey: {
+		type: String as PropType<string>,
+		default: 'id'
+	},
+	// 下拉选项label key
+	labelKey: {
+		type: String as PropType<string>,
+		default: 'name'
+	},
+
 	// 下拉选项值
 	options: {
 		type: Array as PropType<ItemType[] | undefined>,
@@ -145,10 +156,6 @@ export const selectProps = {
 	},
 	// 树下拉选组件专用的一些特性
 	isTree: {
-		type: Boolean as PropType<boolean>,
-		default: false
-	},
-	allowCreate: {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},

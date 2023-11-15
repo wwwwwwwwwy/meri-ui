@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-09-22 16:12:50
+ * @LastEditTime: 2023-11-15 14:46:14
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -30,8 +30,8 @@ const Option = defineComponent({
 
 		const itemData = computed(() => {
 			return {
-				id: props.value,
-				name: props.label || props.value.toString(),
+				[select.props.valueKey]: props.value,
+				[select.props.labelKey]: props.label || props.value.toString(),
 				disabled: props.disabled,
 				html: props.html
 			}
@@ -51,13 +51,13 @@ const Option = defineComponent({
 
 		const getIsShow = computed((): boolean => {
 			if (props.notRequiredFilter) return true
-			const index = select.getSearchOptions.findIndex(el => el.id === props.value)
+			const index = select.getSearchOptions.findIndex(el => el[select.props.valueKey] === props.value)
 			return index !== -1
 		})
 
 		const getHtml = computed((): string => {
 			if (props.notRequiredFilter) return props.html || ''
-			const item = select.getSearchOptions.find(el => el.id === props.value)
+			const item = select.getSearchOptions.find(el => el[select.props.valueKey] === props.value)
 			return item?.html || ''
 		})
 
@@ -114,7 +114,7 @@ const Option = defineComponent({
 				<div style="max-width: 420px; overflow: auto">
 					<MScrollbar maxHeight={480}>
 						<div style="word-break:break-all;">
-							{slots.default?.() || <span>{itemData.value.name}</span>}
+							{slots.default?.() || <span>{itemData.value[select.props.labelKey]}</span>}
 						</div>
 					</MScrollbar>
 				</div>

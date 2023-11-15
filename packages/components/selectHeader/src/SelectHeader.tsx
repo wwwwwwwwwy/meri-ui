@@ -8,7 +8,7 @@
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
-import { ItemType, selectKey } from '../../select/src/token'
+import { ItemType, SelectContext, selectKey } from '../../select/src/token'
 import { IconMeriComponentCancel, IconMeriComponentArrowDown } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import Tag from './Tag'
@@ -22,8 +22,7 @@ const SelectHeader = defineComponent({
 	props: selectHeaderProps,
 	emits: selectHeaderEmits,
 	setup(props, { slots, attrs, emit, expose }) {
-
-		const select = inject(selectKey)
+		const select = inject(selectKey) as SelectContext
 		/* 当前组件 */
 		const target = templateRef<HTMLElement>('target', null)
 
@@ -69,7 +68,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getSelectNames = computed(() => {
-			const names = getSelectItems.value.map(el => el.showName || el.name)
+			const names = getSelectItems.value.map(el => el[select.props.labelKey])
 			return props.multiple ? names : names[0] || ''
 		})
 
@@ -217,7 +216,13 @@ const SelectHeader = defineComponent({
 											.map((name, index) => {
 												return (
 													<Tag closable={false} isShowTip={false}>
-														{ props.tipsTagHandleName ? props.tipsTagHandleName?.(name, index, getSelectItems.value) : name}
+														{props.tipsTagHandleName
+															? props.tipsTagHandleName?.(
+																	name,
+																	index,
+																	getSelectItems.value
+															  )
+															: name}
 													</Tag>
 												)
 											})}
@@ -256,13 +261,15 @@ const SelectHeader = defineComponent({
 					case 'multiple': {
 						const tipsSlots = {
 							content: () => {
-								console.log(getSelectItems.value);
+								console.log(getSelectItems.value)
 								return (
 									<div class="m-select-inner-multiple-tips">
 										{(getSelectNames.value as unknown as string[]).map((name, index) => {
 											return (
 												<Tag closable={false} isShowTip={false}>
-													{ props.tipsTagHandleName ? props.tipsTagHandleName?.(name, index, getSelectItems.value) : name}
+													{props.tipsTagHandleName
+														? props.tipsTagHandleName?.(name, index, getSelectItems.value)
+														: name}
 												</Tag>
 											)
 										})}
