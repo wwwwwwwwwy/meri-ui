@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-11-15 15:13:58
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-11-16 17:41:53
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -203,5 +203,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表格 Table] 表头设置增加 z-index
 -   3.1.14
     -   组件 [树 Tree][树选择 TreeSelect] 添加字段 searchAsTree，值为 true 时树形展示搜索结果
--   待发布
+-   3.1.15
     -   组件 [选择器 Select] 新增属性 valueKey,labelKey
+    -   组件 [单选框组 RadioGroup] 新增表单校验
