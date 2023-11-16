@@ -1,5 +1,6 @@
 <template>
   <m-button type="primary" @click="openDefaultMessage">普通信息提示</m-button>
+  <m-button type="primary" @click="closeAll">关闭所有</m-button>
   <m-button type="primary" @click="success">成功信息提示</m-button>
   <m-button type="default" @click="error">错误信息提示</m-button>
   <m-button type="default" @click="openInfoMessage">功能操作提示</m-button> 
@@ -15,6 +16,9 @@ import { $Message } from "../index";
 export default defineComponent({
   components: { },
   setup() {
+    const closeAll = () => {
+      $Message.closeAll()
+    }
     const openOneCustomIcon = () => {
       $Message.customIcon({
         title: '成功信息提示，',
@@ -114,7 +118,7 @@ export default defineComponent({
       });
     }
 
-    return { success, error, openDefaultMessage,  openInfoMessage, openAreaError, openAreaDefault, openCustomIcon, openOneCustomIcon};
+    return { success, error, openDefaultMessage,  openInfoMessage, openAreaError, openAreaDefault, openCustomIcon, openOneCustomIcon, closeAll};
   },
 });
 </script>

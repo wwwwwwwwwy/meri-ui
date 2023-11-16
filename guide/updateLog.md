@@ -206,3 +206,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.15
     -   组件 [选择器 Select] 新增属性 valueKey,labelKey
     -   组件 [单选框组 RadioGroup] 新增表单校验
+    -   组件 [消息提示 Message] 新增关闭所有类型
