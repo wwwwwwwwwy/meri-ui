@@ -8,9 +8,12 @@ import {
 	defineExpose,
 	getCurrentInstance,
 	provide,
-	reactive
+	reactive,
+	inject,
+	nextTick
 } from 'vue'
 import { State } from '../../checkbox/src/CheckboxProps'
+import { FormItemContextKey } from '../../components';
 
 const radioGroupProps = {
 	// 当前的值
@@ -30,11 +33,12 @@ const RadioGroup = defineComponent({
 	props: radioGroupProps,
 	emits: ['update:modelValue', 'change'],
 	setup(props, { emit, slots }) {
+		const FormItemContext = inject(FormItemContextKey, undefined);
 		// 获取当前的值
 		const { modelValue } = toRefs(props)
 
 		const update = (val: string, state: State) => {
-			debugger
+			console.log(123123);
 			// 如果单选框组允许取消选中
 			if (props.cancel) {
 				// 如果是选中则添加，取消则删除
@@ -48,6 +52,9 @@ const RadioGroup = defineComponent({
 					emit('update:modelValue', val)
 				}
 			}
+			nextTick(() => {
+				FormItemContext && FormItemContext?.validate('change').catch(() => { })
+		})
 		}
 
 		// 广播
