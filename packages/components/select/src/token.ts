@@ -1,14 +1,15 @@
+import { isString } from '@vue/shared'
 import type { InjectionKey, Ref } from 'vue'
 
 interface SelectGroupContext {
 	disabled: boolean
 }
 export type ItemType = {
-	id: string | number
-	name: string
+	id?: string | number
+	name?: string
 	disabled?: boolean
 	html?: string
-	showName?: string
+	[key: string]: any
 }
 
 export interface SelectContext {
@@ -16,6 +17,8 @@ export interface SelectContext {
 		multiple?: boolean
 		multipleLimit?: number
 		modelValue?: string | number | unknown | unknown[]
+		valueKey: string
+		labelKey: string
 	}
 	searchVal: string
 	getSelectIds: string | (string | number)[]

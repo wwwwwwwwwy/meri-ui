@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-11-14 14:01:16
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-11-15 15:13:58
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -140,64 +140,68 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [数字输入框 InputNumber] 兼容页面缩放溢出隐藏提示信息展示异常的问题
     -   组件 [表格 Table] 新增 treeLinkage 树形来控制表格联动状态
 -   0.1.171
-    -   组件 [消息弹出框 MessageBox ] 新增size属性
+    -   组件 [消息弹出框 MessageBox ] 新增 size 属性
 -   0.1.172
     -   组件 [表格 Table] 新增 cellClassNameFn cellStyleFn 回调函数来控制每个单元格的样式
 -   0.1.174
     -   组件 [树 Tree] 筛选面板选中后展开选中后节点；筛选面板宽度超长开启滚动
-    -   组件 [选择器 Select] 新增属性placeholderColor
-    -   组件 [树选择 TreeSelect] 修改form表单在校验树选择时出现的异常
+    -   组件 [选择器 Select] 新增属性 placeholderColor
+    -   组件 [树选择 TreeSelect] 修改 form 表单在校验树选择时出现的异常
 -   0.1.175
-    -   组件 [树 Tree] 不可选节点文字颜色改为600
+    -   组件 [树 Tree] 不可选节点文字颜色改为 600
     -   组件 [表格 Table] 修改树形表格样式
     -   组件 [表格 Table] 修改表格内容太多，复选框不能展开的问题
--    0.1.176
-    -   修改树形子级缩进长度
-    -   组件 [输入框 Input] 修改输入框节点圆角样式
-    -   组件 [输入框 InputNumber] 修改输入框tips触发规则
--    0.1.177
-    -   组件 [表单 Form] 修改错误提示间隔
-    -   组件 [日期选择器 DatePicker] 新增placeholder实时显示选中结果，修复下拉框选择年份、月份，弹框异常关闭问题
+-   0.1.176
+-   修改树形子级缩进长度
+-   组件 [输入框 Input] 修改输入框节点圆角样式
+-   组件 [输入框 InputNumber] 修改输入框 tips 触发规则
+-   0.1.177
+-   组件 [表单 Form] 修改错误提示间隔
+-   组件 [日期选择器 DatePicker] 新增 placeholder 实时显示选中结果，修复下拉框选择年份、月份，弹框异常关闭问题
 -   0.1.178
     -   组件 [树 Tree] 添加树的空状态展示
-    -   组件 [对话框 Modal] 添加标题超出hover时使用组件中的tips提示
+    -   组件 [对话框 Modal] 添加标题超出 hover 时使用组件中的 tips 提示
 -   0.1.179
-    -   组件 [日期选择器 DatePicker]新增placeholderStyle属性自定义placeholder样式；新增simpleStyle属性开启简易样式
+    -   组件 [日期选择器 DatePicker]新增 placeholderStyle 属性自定义 placeholder 样式；新增 simpleStyle 属性开启简易样式
     -   组件 [表格 Table] 修改固定列无法固定的情况
 -   3.1.1
-    -  组件 [级联选择器 Cascader]新增checkStrictly属性取消子父级联动（从而可选任意一级）；修改lastStage属性，多选仅末级显示多选框
-    -  组件 [对话框 Modal] 修复弹框弹出报错问题
+    -   组件 [级联选择器 Cascader]新增 checkStrictly 属性取消子父级联动（从而可选任意一级）；修改 lastStage 属性，多选仅
+        末级显示多选框
+    -   组件 [对话框 Modal] 修复弹框弹出报错问题
 -   3.1.2
-    -  组件 [对话框 Modal] 修复topY&align-center参数同时存在未居中问题
-    -  组件 [选择器 Select] 修复圆角背景色问题
-    -  组件 [输入框 Input] 新增disabled状态tips提示功能
-    -  组件 [选择器 Select] 新增多选的tag自定义文案功能
+    -   组件 [对话框 Modal] 修复 topY&align-center 参数同时存在未居中问题
+    -   组件 [选择器 Select] 修复圆角背景色问题
+    -   组件 [输入框 Input] 新增 disabled 状态 tips 提示功能
+    -   组件 [选择器 Select] 新增多选的 tag 自定义文案功能
 -   3.1.3
-    -  组件 [对话框 Modal] 新增是否使用组件滚动条
+    -   组件 [对话框 Modal] 新增是否使用组件滚动条
 -   3.1.4
-    - 组件 [级联选择器 Cascader] 修复弹出动画问题
-    - 组件 [树选择 TreeSelect] 新增change事件的第三个参数
-    - 组件 [树 Tree][树选择 TreeSelect] 新增nodeClick事件获取当前交互节点;多选添加配置multipleHighlight控制当前操作节点是否高亮;
+    -   组件 [级联选择器 Cascader] 修复弹出动画问题
+    -   组件 [树选择 TreeSelect] 新增 change 事件的第三个参数
+    -   组件 [树 Tree][树选择 TreeSelect] 新增 nodeClick 事件获取当前交互节点;多选添加配置 multipleHighlight 控制当前操
+        作节点是否高亮;
 -   3.1.5
-    -  组件 [级联选择器 tips] 文本溢出增加自定义class属性
-    -  组件 [加载 loading] 增加延迟设置
+    -   组件 [级联选择器 tips] 文本溢出增加自定义 class 属性
+    -   组件 [加载 loading] 增加延迟设置
 -   3.1.7
-    -  组件 [树 Tree] 添加checkHighlight和highlightItem属性解决多选状态下高亮情况
+    -   组件 [树 Tree] 添加 checkHighlight 和 highlightItem 属性解决多选状态下高亮情况
 -   3.1.8
-    -  组件 [树 Tree] 修复树的数据改变高亮元素没更新的问题
+    -   组件 [树 Tree] 修复树的数据改变高亮元素没更新的问题
 -   3.1.9
-    -  组件 [加载 loading] 增加延迟设置为0的时候同步执行
+    -   组件 [加载 loading] 增加延迟设置为 0 的时候同步执行
 -   3.1.10
-    -  组件 [上传图片 imageUpload] 添加加载图片失败后默认的图片
+    -   组件 [上传图片 imageUpload] 添加加载图片失败后默认的图片
 -   3.1.11
-    -  组件 [消息通知 Notification] 阴影色值修改
-    -  组件 [侧弹窗 drawer] 更改阴影为--shadow-2
-    -  组件 [穿梭框 Transfer] 传递Tree组件slots
-    -  组件 [日期选择器 DatePicker] 选择时间范围，仅选择一个日期时，禁用确定按钮；修改弹框box-shadow
+    -   组件 [消息通知 Notification] 阴影色值修改
+    -   组件 [侧弹窗 drawer] 更改阴影为--shadow-2
+    -   组件 [穿梭框 Transfer] 传递 Tree 组件 slots
+    -   组件 [日期选择器 DatePicker] 选择时间范围，仅选择一个日期时，禁用确定按钮；修改弹框 box-shadow
 -   3.1.12
-    -  组件 [表格 Table] 增加表头插槽
-    -  组件 [表单 Form] 修改label对齐样式
+    -   组件 [表格 Table] 增加表头插槽
+    -   组件 [表单 Form] 修改 label 对齐样式
 -   3.1.13
-    -  组件 [表格 Table] 表头设置增加z-index
+    -   组件 [表格 Table] 表头设置增加 z-index
 -   3.1.14
-    -  组件 [树 Tree][树选择 TreeSelect] 添加字段searchAsTree，值为true时树形展示搜索结果
+    -   组件 [树 Tree][树选择 TreeSelect] 添加字段 searchAsTree，值为 true 时树形展示搜索结果
+-   待发布
+    -   组件 [选择器 Select] 新增属性 valueKey,labelKey

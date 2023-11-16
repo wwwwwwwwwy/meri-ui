@@ -2,8 +2,8 @@
  * @Descripttion: select组件
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-25 14:20:12
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2023-11-15 14:44:38
  */
 import {
 	defineComponent,
@@ -47,7 +47,6 @@ const Select = defineComponent({
 	emits: selectEmits,
 	/* setup */
 	setup(props, { slots, emit, expose }) {
-
 		const FormItemContext = inject(FormItemContextKey, undefined)
 
 		const target = templateRef<HTMLElement>('target', null)
@@ -91,41 +90,23 @@ const Select = defineComponent({
 		const cachedOptions: Ref<ItemType[]> = ref([])
 
 		const setCacheOptions = (el: ItemType) => {
-			const { id, name } = el
-			const isHas = cachedOptions.value.map(e => e.id).includes(id)
+			const { [props.valueKey]: id } = el
+			const isHas = cachedOptions.value.map(c => c[props.valueKey]).includes(id)
 			if (!isHas) {
 				cachedOptions.value.push(el)
 			}
 		}
 
 		const removeCacheOptions = (el: ItemType) => {
-			const { id, name } = el
-			const index = cachedOptions.value.findIndex(el => el.id === id)
+			const { [props.valueKey]: id } = el
+			const index = cachedOptions.value.findIndex(c => c[props.valueKey] === id)
 			if (index !== -1) {
 				cachedOptions.value.splice(index, 1)
 			}
 		}
-		const createOptions = () => {
-			const arr: any[] = []
-			try {
-				const optionArr = props.options ? props.options : cachedOptions.value
-				const optionsId = optionArr.map(item => item.id)
-				;(props.modelValue as string[])?.forEach((item: string) => {
-					if (!optionsId.includes(item)) {
-						arr.push({ id: item, name: item })
-					}
-				})
-			} catch (error) {}
 
-			return arr
-		}
 		const optionsArray = computed(() => {
-			if (props.allowCreate) {
-				const options = props.options ? props.options : cachedOptions.value
-				return [...options, ...createOptions()]
-			} else {
-				return props.options ? props.options : cachedOptions.value
-			}
+			return props.options ? props.options : cachedOptions.value
 		})
 
 		/* 搜索逻辑 */
@@ -142,9 +123,9 @@ const Select = defineComponent({
 				return optionsArray.value
 			}
 			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-			const searchArr = cloneDeep(optionsArray.value.filter(el => el.name?.search(Reg) !== -1))
+			const searchArr = cloneDeep(optionsArray.value.filter(el => el[props.labelKey]?.search(Reg) !== -1))
 			return searchArr.map(el => {
-				el.html = el.name?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+				el.html = el[props.labelKey]?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
 				return el
 			})
 		})
@@ -169,12 +150,12 @@ const Select = defineComponent({
 		})
 
 		const getSelectNames = computed(() => {
-			const names = getSelectItems.value.map(el => el.showName || el.name)
+			const names = getSelectItems.value.map(el => el[props.labelKey])
 			return props.multiple ? names : names[0] || ''
 		})
 
 		const getSelectIdsArray = computed(() => {
-			return selectItems.value.map(el => el.id)
+			return selectItems.value.map(el => el[props.valueKey])
 		})
 
 		const getSelectIds = computed(() => {
@@ -221,7 +202,7 @@ const Select = defineComponent({
 				selectItems.value = []
 				newIds.forEach(item => {
 					optionsArray.value.forEach(val => {
-						if (val.id === item) {
+						if (val[props.valueKey] === item) {
 							selectItems.value.push(val)
 						}
 					})
@@ -240,7 +221,7 @@ const Select = defineComponent({
 				selectItems.value = []
 				newIds.forEach(item => {
 					optionsArray.value.forEach(val => {
-						if (val.id === item) {
+						if (val[props.valueKey] === item) {
 							selectItems.value.push(val)
 						}
 					})
@@ -292,11 +273,11 @@ const Select = defineComponent({
 					emit('change', getSelectIds.value, cacheSelectItems.value)
 					return
 				}
-				if (!getSelectIdsArray.value.includes(el.id)) {
+				if (!getSelectIdsArray.value.includes(el[props.valueKey])) {
 					if (props.multipleLimit && selectItems.value.length >= props.multipleLimit) return
 					selectItems.value.push(el)
 				} else {
-					const index = selectItems.value.findIndex(item => item.id === el.id)
+					const index = selectItems.value.findIndex(item => item[props.valueKey] === el[props.valueKey])
 					selectItems.value.splice(index, 1)
 				}
 				if (!props.hasConfirm) {
@@ -359,7 +340,7 @@ const Select = defineComponent({
 		})
 
 		const scrollToChecked = () => {
-			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item.id))
+			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item[props.valueKey]))
 			nextTick(() => {
 				if (typeof window === 'undefined') {
 					refPopupContent.value && (refPopupContent.value.scrollTop = 0)
@@ -422,7 +403,6 @@ const Select = defineComponent({
 				maxTagCount: props.maxTagCount,
 				maxTagTextLength: props.maxTagTextLength,
 				maxTagWidth: props.maxTagWidth,
-				allowCreate: props.allowCreate,
 				noborder: props.noborder,
 				tipsTagHandleName: props.tipsTagHandleName,
 				onSearch: onSearchChange,
@@ -461,8 +441,8 @@ const Select = defineComponent({
 								<MOption
 									notRequiredFilter
 									key={item.index}
-									value={item.data.id}
-									label={item.data.name}
+									value={item.data[props.valueKey]}
+									label={item.data[props.labelKey]}
 									html={item.data.html}
 									disabled={item.data.disabled || false}
 								></MOption>
@@ -480,8 +460,8 @@ const Select = defineComponent({
 					{getSearchOptions.value.map((el: ItemType) => (
 						<MOption
 							notRequiredFilter
-							value={el.id}
-							label={el.name}
+							value={el[props.valueKey]}
+							label={el[props.labelKey]}
 							html={el.html}
 							disabled={el.disabled || false}
 						></MOption>
