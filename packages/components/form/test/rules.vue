@@ -1,7 +1,7 @@
 <template>
 	<div class="form-box">
-		<m-form ref="Mform" labelWidth="100px" :rules="rules" :model="params">
-			<m-form-item label="用户名" prop="username">
+		<m-form ref="Mform" labelWidth="100px" :rules="rules" :model="params" require-asterisk-position="right">
+			<m-form-item label="用户名11111111111111111111111" prop="username">
 				<m-input v-model="params.username"></m-input>
 			</m-form-item>
 			<m-form-item label="年龄" prop="age">
