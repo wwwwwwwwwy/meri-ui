@@ -23,7 +23,7 @@ import axios from 'axios'
 import {
 	IconMeriActionAdd,
 	IconMeriActionMinus,
-	IconFrame48097332,
+	IconMeriActionProportion,
 	IconMeriActionClose,
 	IconMeriComponentChevronLeft,
 	IconMeriComponentChevronRight
@@ -226,7 +226,7 @@ const Preview = defineComponent({
 						{/* 放大缩小 */}
 						<div class="m-image-preview-control">
 							<div class="m-image-preview-control-item" onClick={scaleInit}>
-								<IconFrame48097332 color={color.gray[900]}></IconFrame48097332>
+								<IconMeriActionProportion color={color.gray[900]}></IconMeriActionProportion>
 							</div>
 							<div class="m-image-preview-control-line"></div>
 							<div class="m-image-preview-control-item" onClick={scaleAdd}>
