@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-11-16 17:41:53
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-11-20 11:34:32
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -207,3 +207,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [选择器 Select] 新增属性 valueKey,labelKey
     -   组件 [单选框组 RadioGroup] 新增表单校验
     -   组件 [消息提示 Message] 新增关闭所有类型
+-   - 待发布
+    - 组件 [对话框 Modal] 修复弹框去掉footer不居中的问题 
