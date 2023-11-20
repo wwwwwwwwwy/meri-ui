@@ -68,7 +68,7 @@ Form 组件提供了不同的error内容展示方式，你可以根据使用具�
 | label-position | String | left \| right \| top | right | 表单域标签的位置， 当设置为 `left` 或 `right` 时，则也需要设置 `label-width` 属性 |
 | label-width | String | - | - | 标签的长度，例如 `'50px'`。 作为 Form 直接子元素的 form-item 会继承该值。 可以使用 `auto` |
 | scroll-to-error | Boolean | true \| false | false | 当校验失败时，滚动到第一个错误表单项 |
-| require-asterisk-position | String | left \| right | left | 星号的位置 |
+| require-asterisk-position | String | left \| right | right | 星号的位置 |
 | show-message | Boolean | true \| false | true | 是否显示校验错误信息 |
 | error-use-popover | Boolean | true \| false | true | 是否使用popover展示错误信息 |
 | novalidate | Boolean | true \| false | true | 是否禁用浏览器原生校验 |
