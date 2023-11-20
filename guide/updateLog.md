@@ -207,5 +207,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [选择器 Select] 新增属性 valueKey,labelKey
     -   组件 [单选框组 RadioGroup] 新增表单校验
     -   组件 [消息提示 Message] 新增关闭所有类型
--   - 待发布
+-   3.1.16
     - 组件 [对话框 Modal] 修复弹框去掉footer不居中的问题 
+    - 组件 [上传图片 imageUpload] 修改引用meri-icon 的部分名称
