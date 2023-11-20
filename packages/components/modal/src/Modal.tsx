@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-25 16:49:08
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-11-20 11:31:00
  * @Description: 横幅组件
  */
 import {
@@ -133,16 +133,16 @@ const Modal = defineComponent({
                             {/* 内容区域 */}
                             {
                                 props.needScrollbar ?
-                                <m-scrollbar {...props.scrollbarAttrs}>
+                                    <m-scrollbar {...props.scrollbarAttrs}>
+                                        <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
+                                            {slots.content?.()}
+                                            {slots.contentFooter?.()}
+                                        </div>
+                                    </m-scrollbar> :
                                     <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
                                         {slots.content?.()}
                                         {slots.contentFooter?.()}
                                     </div>
-                                </m-scrollbar> :
-                                <div class={["m-modal-full-content", props.contentClassName]} ref="content" style={{ minHeight: 0 + 'px' }}>
-                                    {slots.content?.()}
-                                    {slots.contentFooter?.()}
-                                </div>
                             }
 
                             {/* 底部操作区域 */}
@@ -285,11 +285,11 @@ const Modal = defineComponent({
                         {
                             props.needScrollbar ?
                                 <m-scrollbar {...props.scrollbarAttrs}>
-                                    <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                    <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (props.footer ? `${document.body.offsetHeight - 120 - props.topY * 2}px` : `${document.body.offsetHeight - 57 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
                                         {slots.content?.()}
                                     </div>
                                 </m-scrollbar> :
-                                <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (`${document.body.offsetHeight - 120 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (props.footer ? `${document.body.offsetHeight - 120 - props.topY * 2}px` : `${document.body.offsetHeight - 57 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
                                     {slots.content?.()}
                                 </div>
                         }

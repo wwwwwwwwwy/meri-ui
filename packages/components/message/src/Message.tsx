@@ -14,7 +14,7 @@ import {
 	watch,
 	watchEffect
 } from 'vue'
-import {} from '../../utils/types'
+import { } from '../../utils/types'
 import { reactive, nextTick } from 'vue'
 import {
 	IconMeriComponentClose,
@@ -98,9 +98,8 @@ const Message = defineComponent({
 										lisRef.value[index] = el
 									}}
 									key={item.id}
-									class={`message-item message-item-${item.type} ${
-										item.className ? item.className : ''
-									} ${!item.button ? 'oneButton' : ''}`}
+									class={`message-item message-item-${item.type} ${item.className ? item.className : ''
+										} ${!item.button ? 'oneButton' : ''}`}
 								>
 									<span>
 										{
@@ -150,16 +149,14 @@ const Message = defineComponent({
 								//多行文本
 								<li
 									key={item.id}
-									class={`area-message-item message-item-${item.type} ${
-										item.className ? item.className : ''
-									} ${item.button ? 'buttonContainer' : ''}  `}
+									class={`area-message-item message-item-${item.type} ${item.className ? item.className : ''
+										} ${item.button ? 'buttonContainer' : ''}  `}
 								>
 									<div
-										class={`${
-											item.showClose
-												? 'area-message-item-cont seizeSseat'
-												: 'area-message-item-cont'
-										}`}
+										class={`${item.showClose
+											? 'area-message-item-cont seizeSseat'
+											: 'area-message-item-cont'
+											}`}
 									>
 										<span>
 											<span class="area-message-item-icon">
@@ -280,6 +277,12 @@ const instance = ref<VNode>()
 
 // 处理数据
 function handleData(type: string, obj: Object): void {
+	if (type == 'closeAll') {
+		for (let i = state.messageList.length; i >= 0; i--) {
+			closeMessage(i, state.messageList[i]?.id)
+		}
+		return;
+	}
 	let div
 	// 数据添加
 	if (state.messageList.length >= 5) {
@@ -323,6 +326,10 @@ interface MessageImplements {
 }
 
 class MessageClass implements MessageImplements {
+	//关闭所有
+	closeAll() {
+		handleData('closeAll')
+	}
 	// 普通提示
 	success(obj: object): void {
 		handleData('success', { ...obj })
