@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-13
+ * @LastEditTime: 2023-11-21
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -16,26 +16,37 @@
 	<button @click="setHighlight">设置高亮节点</button>
 	<button @click="switchData">切换数据源</button>
 	<input v-model="filterValue" />
-	<m-tree
-		:data="data"
-		:detach-check-action="true"
-		:filter-value="filterValue"
-		:highlightItem="highlightItem"
-		ref="tree"
-		multiple
-		@nodeClick="nodeClick"
-		@change="treeChange"
-		multipleHighlight
-		:checkHighlight="false"
-		:searchAsTree="true"
-	>
-	</m-tree>
+	<div class="container">
+		<Scrollbar>
+			<m-tree
+				style="position:unset"
+				:data="data"
+				:detach-check-action="true"
+				:filter-value="filterValue"
+				:highlightItem="highlightItem"
+				ref="tree"
+				multiple
+				@nodeClick="nodeClick"
+				@change="treeChange"
+				multipleHighlight
+				:checkHighlight="false"
+				:searchAsTree="true"
+				:maxScrollHeight="240"
+			>
+			</m-tree>
+		</Scrollbar>
+	</div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
 import { TreeNode } from '../src/TreeProps'
+import Scrollbar from '../../scrollbar'
+import position from '../../utils/position'
 export default defineComponent({
+	components:{
+		Scrollbar
+	},
 	setup() {
 		const highlightItem = ref('')
 		const setHighlight = () => {
@@ -454,9 +465,17 @@ export default defineComponent({
 				}
 			]
 		}
+		// data.value = []
 		return { data, treeChange, filterValue, nodeClick, highlightItem, setHighlight, switchData }
 	}
 })
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+
+.container{
+	width: 300px;
+	height: 240px;
+	overflow: auto;
+}
+</style>

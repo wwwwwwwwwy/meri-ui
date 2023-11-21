@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-14
+ * @LastEditTime: 2023-11-21
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -355,9 +355,19 @@ const Tree = defineComponent({
                 searchSelected.value.clear()
             }
         },{deep:true})
+        watch(()=>props.filterNodeMethod,(newVal,oldVal)=>{
+            if(!isEqual(newVal,oldVal) && !newVal){
+                Array.from(searchSelected.value).forEach(node=>{
+                    if(node.checked==='checked'){
+                        openNode(node)
+                    }
+                })
+                searchSelected.value.clear()
+            }
+        },{deep:true})
         //操作父级展开操作
         const handleOpen = (node:TreeNode)=>{
-            let field = props.searchAsTree && props.filterValue?'_tree_search_isOpen':'open'
+            let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
             if(node[nodeChildren]?.length){
                 node[field] = !node[field]
                 if(node[field]){
@@ -501,7 +511,7 @@ const Tree = defineComponent({
             updateSelected()
             emitChange(node)
             // 树型搜索情况下 节点追加到集合中 方便回显
-            if(props.searchAsTree && props.filterValue){
+            if(props.searchAsTree && (props.filterValue || props.filterNodeMethod)){
                 searchSelected.value.add(node)
             }
         }
@@ -676,7 +686,9 @@ const Tree = defineComponent({
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
                 // let hasChildren = props.searchAsTree && props.filterValue? parentIsTarget?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length:node[nodeChildren]?.length
-                let hasChildren = props.searchAsTree && props.filterValue? ((parentIsTarget || !node.parent)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length):node[nodeChildren]?.length
+                let hasChildren = props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
+                ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
+                :node[nodeChildren]?.length
                 return hasChildren?
                 <span class={['icon icon-arrow',node[field]?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
                     <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
