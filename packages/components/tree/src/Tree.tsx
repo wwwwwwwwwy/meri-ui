@@ -569,7 +569,7 @@ const Tree = defineComponent({
                     return
                 }
                 i._tree_search_istarget = false
-                if(!i.disabled){
+                // if(!i.disabled){
                     if(!props.filterValue && !props.filterNodeMethod){
                         return
                     }
@@ -590,7 +590,7 @@ const Tree = defineComponent({
                             parent = parent.parent
                         }
                     }
-                }
+                // }
             })
             // 只保留root节点即可
             return list.filter(k=>(k._tree_search_istarget || k._tree_search_istargetParent) && k.lv===0)
