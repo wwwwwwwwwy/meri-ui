@@ -215,3 +215,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表单 Form] 修改必填星号的位置
 -   3.1.18
     -   组件 [树 Tree] 树形搜索时不过滤不可选节点和禁用节点
+-   3.1.19
+    -   组件 [表格 Table] 表格列插槽中新增返回index 属性，为当前行的索引
+  

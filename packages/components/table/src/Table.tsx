@@ -449,7 +449,7 @@ const Table = defineComponent({
 				tableSortChange(col, sortOrderState)
 			}
 
-			const classList = []
+			const classList: string[] = []
 
 			if (col.ellipsis) classList.push('text-overflow')
 

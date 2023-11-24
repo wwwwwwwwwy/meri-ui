@@ -7,8 +7,8 @@
 <template>
 	<div class="container">
 		<m-table :columns="list" :checkbox="true" :dataSource="data" :setting="true">
-			<template #1="{ id }">
-				<span style="color: red">{{ id }}</span>
+			<template #1="{ id, index }">
+				<span style="color: red">第{{ index }}行{{ id }}</span>
 			</template>
 			<template #2="{ id }">
 				<m-button type="primary" size="small">按钮{{ id }}</m-button>
@@ -22,7 +22,6 @@
 		</m-table>
 	</div>
 </template>
-
 
 <script lang="ts">
 import { defineComponent, h, reactive, ref } from 'vue'
