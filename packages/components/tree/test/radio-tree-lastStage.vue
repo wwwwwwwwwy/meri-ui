@@ -1,14 +1,15 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: gaoming
- * @LastEditTime: 2022-09-05 16:41:50
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-11-24 16:35:12
 -->
 <template>
     <m-tree
       :data="data"
       ref="tree"
 			lastStage
+			searchable
     >
 
     </m-tree>
@@ -74,7 +75,7 @@ export default defineComponent({
 				name: '燃气专业',
 				children: []
 			},
-			
+
 			{
 				id: 'SP',
 				name: '安防专业',
@@ -224,7 +225,7 @@ export default defineComponent({
 								obj_code: 'XXUA',
 								name: '无人机'
 							},
-							
+
 						]
 					}
 				]

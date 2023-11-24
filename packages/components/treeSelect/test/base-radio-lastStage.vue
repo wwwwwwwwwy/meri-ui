@@ -3,6 +3,7 @@
     :data="data"
     v-model="selected"
 		lastStage
+		searchable
   >
 
   </m-tree-select>
@@ -69,7 +70,7 @@ export default defineComponent({
 				name: '燃气专业',
 				children: []
 			},
-			
+
 			{
 				id: 'SP',
 				name: '安防专业',
@@ -219,7 +220,7 @@ export default defineComponent({
 								obj_code: 'XXUA',
 								name: '无人机'
 							},
-							
+
 						]
 					}
 				]
