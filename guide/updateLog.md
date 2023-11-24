@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-11-20 11:34:32
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-11-24 17:08:45
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -208,5 +208,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [单选框组 RadioGroup] 新增表单校验
     -   组件 [消息提示 Message] 新增关闭所有类型
 -   3.1.16
-    - 组件 [对话框 Modal] 修复弹框去掉footer不居中的问题 
-    - 组件 [上传图片 imageUpload] 修改引用meri-icon 的部分名称
+    -   组件 [对话框 Modal] 修复弹框去掉footer不居中的问题
+    -   组件 [上传图片 imageUpload] 修改引用meri-icon 的部分名称
+-   3.1.17
+    -   组件 [树 Tree] 修复组件暂无内容时文本定位;修复树形搜索时展示结果以及穿梭框嵌套问题
+    -   组件 [表单 Form] 修改必填星号的位置
+-   3.1.18
+    -   组件 [树 Tree] 树形搜索时不过滤不可选节点和禁用节点

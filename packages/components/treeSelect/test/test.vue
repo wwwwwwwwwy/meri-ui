@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-14
+ * @LastEditTime: 2023-11-20
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\treeSelect\test\test.vue
@@ -11,7 +11,7 @@
     :data="data"
     v-model="selected"
 		searchable
-		:searchAsTree="false"
+		:searchAsTree="true"
 		:checkHighlight="false"
   >
 
@@ -113,12 +113,12 @@ export default defineComponent({
 										children: [
 											{
 												id: 'asdf',
-												name: '测试',
+												name: '12312',
 												obj_code: 'asdf',
 												children: [
 													{
 														id: 'adfadf',
-														name: '照',
+														name: '1231爱的色放',
 														obj_code: 'adfadf'
 													}
 												]

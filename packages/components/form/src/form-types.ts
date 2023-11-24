@@ -22,7 +22,7 @@ export const formProps = {
 	scrollToError: Boolean,
 	requireAsteriskPosition: {
 		type: String,
-		default: 'left'
+		default: 'right'
 	},
 	inline: Boolean,
 	errorUsePopover: Boolean,
