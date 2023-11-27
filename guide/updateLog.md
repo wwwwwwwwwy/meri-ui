@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-11-27 10:45:10
+ * @LastEditTime: 2023-11-27 19:06:01
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -219,5 +219,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表格 Table] 表格列插槽中新增返回index 属性，为当前行的索引
 -   3.1.20
     -   组件 [树 Tree] 仅末级可选树组件搜索结果不过滤非末级节点
--   待发版
+-   3.1.21
     -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
+    -   组件 [提示说明 Tips] 新增mouseEnter事件、mouseLeave事件

@@ -17,7 +17,7 @@ export function usePopover(
 	placement: Ref<string>,
 	origin: Ref<HTMLElement | undefined>,
 	popoverRef: Ref,
-	emit: (event: "show" | "hide" | "clickEvent", ...args: any[]) => void
+	emit: (event: 'show' | 'hide' | 'clickEvent', ...args: any[]) => void
 ): { overlayStyles: ComputedRef; popoverClass: PopoverClass[] } {
 	const { trigger, isOpen, zIndex, width } = toRefs(props)
 	const overlayStyles = computed(() => ({
@@ -55,7 +55,12 @@ export function usePopover(
 	return { overlayStyles, popoverClass }
 }
 
-export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, origin: Ref): UsePopoverEvent {
+export function usePopoverEvent(
+	props: PopoverProps,
+	visible: Ref<boolean>,
+	origin: Ref,
+	emit: (event: 'mouseEnter' | 'mouseLeave', ...args: any[]) => void
+): UsePopoverEvent {
 	const { trigger, mouseEnterDelay, mouseLeaveDelay, disabled } = toRefs(props)
 	const placementDefault = ref<Placement>(props.placement)
 	const isClick: ComputedRef<boolean> = computed(() => trigger.value === 'click')
@@ -74,6 +79,7 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
 		!isEnter.value && (visible.value = false)
 	}, mouseLeaveDelay.value)
 	const onMouseenter = () => {
+		emit('mouseEnter')
 		if (disabled.value) {
 			return
 		}
@@ -83,6 +89,7 @@ export function usePopoverEvent(props: PopoverProps, visible: Ref<boolean>, orig
 		}
 	}
 	const onMouseleave = () => {
+		emit('mouseLeave')
 		if (!isClick.value) {
 			isEnter.value = false
 			leave()
