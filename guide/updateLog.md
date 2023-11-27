@@ -219,3 +219,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表格 Table] 表格列插槽中新增返回index 属性，为当前行的索引
 -   3.1.20
     -   组件 [树 Tree] 仅末级可选树组件搜索结果不过滤非末级节点
+-   待发版
+    -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
