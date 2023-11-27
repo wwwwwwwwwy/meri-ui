@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-20
+ * @LastEditTime: 2023-11-24
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\treeSelect\test\test.vue
@@ -11,8 +11,7 @@
     :data="data"
     v-model="selected"
 		searchable
-		:searchAsTree="true"
-		:checkHighlight="false"
+		lastStage
   >
 
   </m-tree-select>
@@ -303,7 +302,6 @@ export default defineComponent({
 		]
     const selected = ref([])
     watch(selected,()=>{
-      console.log(selected.value)
     })
     return { data,selected };
   },
