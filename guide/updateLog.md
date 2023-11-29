@@ -222,5 +222,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.21
     -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
     -   组件 [提示说明 Tips] 新增mouseEnter事件、mouseLeave事件
--   待发布
+-   3.1.22
     -   组件 [选择器 Select] 默认搜索时大小写敏感
+    -   组件 [选择器 SelectCreate] 动画效果修改
