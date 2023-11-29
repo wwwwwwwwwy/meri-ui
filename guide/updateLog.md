@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-11-27 19:06:01
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-11-29
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -222,3 +222,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.21
     -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
     -   组件 [提示说明 Tips] 新增mouseEnter事件、mouseLeave事件
+-   待发布
+    -   组件 [选择器 Select] 默认搜索时大小写敏感

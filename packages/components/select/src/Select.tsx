@@ -2,8 +2,8 @@
  * @Descripttion: select组件
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-11-15 14:44:38
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-11-29
  */
 import {
 	defineComponent,
@@ -122,7 +122,7 @@ const Select = defineComponent({
 			if (keyword === '') {
 				return optionsArray.value
 			}
-			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
+			const Reg = new RegExp(escapeRegExp(keyword), 'g')
 			const searchArr = cloneDeep(optionsArray.value.filter(el => el[props.labelKey]?.search(Reg) !== -1))
 			return searchArr.map(el => {
 				el.html = el[props.labelKey]?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
