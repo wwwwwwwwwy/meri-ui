@@ -110,7 +110,12 @@ const DatePickerProps = {
     simpleStyle: {
         type: Boolean,
         default: false
-    }
+    },
+    // 天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用
+    maxAllowedDays: {
+        type: Number,
+        default: 0
+    },
 }
 
 export {DatePickerProps, typeList, timeFormat}
