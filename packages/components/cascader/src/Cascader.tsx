@@ -70,6 +70,7 @@ const Cascader: any = defineComponent({
                 // 处理自定义key
                 item.id = props.valueKey ? item[props.valueKey] : item.id
                 item.name = props.labelKey ? item[props.labelKey] : item.name
+                item.children = props.childrenKey ? item[props.childrenKey] : item.children
             })
         }
 

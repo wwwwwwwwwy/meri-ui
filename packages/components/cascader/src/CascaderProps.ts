@@ -134,7 +134,11 @@ const CascaderProps = {
         type: String,
         default: 'name'
     },
-
+    // 子集节点key，默认为children
+    childrenKey: {
+        type: String,
+        default: 'children'
+    },
 }
 
 export {CascaderProps, Trigger};
