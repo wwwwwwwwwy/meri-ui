@@ -229,3 +229,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [日期选择 DatePicker] 新增maxAllowedDays属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用）
     -   组件 [级联选择器 Cascader] 新增valueKey、labelKey、childrenKey属性自定义数据字段；多选级联change事件返回选中节点的完整数据；修改暂无数据样式；修改看板border-radius
     -   组件 [上传图片 imageUpload] 修改上传中的文字和进度条的层级
+-   待发版
+    -   组件 [级联选择器 Cascader] 新增multipleTagsMaxHeight属性控制多选标签最大高度；修改搜索交互；修改maxTagCount为0时交互；新增自定义label及样式；新增节点disabled状态
