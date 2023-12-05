@@ -21,7 +21,7 @@
 export default {
   data() {
     return {
-      dataVal: '',
+      dataVal: 24,
     };
   },
   methods:{
