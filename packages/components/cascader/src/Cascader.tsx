@@ -67,6 +67,10 @@ const Cascader: any = defineComponent({
                     item.isLeaf = false
                     helpGetTreeData(item.children, item)
                 }
+                // 处理自定义key
+                item.id = props.valueKey ? item[props.valueKey] : item.id
+                item.name = props.labelKey ? item[props.labelKey] : item.name
+                item.children = props.childrenKey ? item[props.childrenKey] : item.children
             })
         }
 
@@ -133,10 +137,9 @@ const Cascader: any = defineComponent({
                     .reverse()
                     .join(props.rangeSeparator)
                 index < 0 &&
-                multipleSelected.value.push({
-                    id: item.id,
+                multipleSelected.value.push(Object.assign(item, {
                     name: props.showAllLevels ? fullPathText : item.name
-                })
+                }))
             } else {
                 multipleSelected.value.splice(index, 1)
             }
@@ -184,10 +187,9 @@ const Cascader: any = defineComponent({
                                 .map((o: any) => o.name)
                                 .reverse()
                                 .join(props.rangeSeparator)
-                            multipleSelected.value.push({
-                                id: o.id,
+                            multipleSelected.value.push(Object.assign(o,{
                                 name: props.showAllLevels ? fullPathText : o.name
-                            })
+                            }) )
                             o.parent && helpSetParentChecked(o.parent.children, o.parent)
                         }
                     })
@@ -529,11 +531,11 @@ const Cascader: any = defineComponent({
                         onMouseleave={handleInputMouseleave}
                     >
                         {!multipleSelected.value.length &&
-                        (slots.caption?.() || (
-                            <span class="m-cascader__result_caption">
+                            (slots.caption?.() || (
+                                <span class="m-cascader__result_caption">
 									{props.caption ? `${props.caption}：` : ''}
 								</span>
-                        ))}
+                            ))}
                         <input
                             ref="trigger"
                             type="text"
@@ -698,7 +700,6 @@ const Cascader: any = defineComponent({
                                     </div>
                                 )
                             })}
-
                             {/*{(props.multiple && <div><MButton>取消</MButton><MButton type='primary'>确定</MButton></div>)}*/}
                         </div>
                     )}
