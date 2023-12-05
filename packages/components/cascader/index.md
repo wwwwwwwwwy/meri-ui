@@ -59,27 +59,35 @@ sidebarDepth: 2
 <demo src="./test/lastStage.vue" langue="vue"  title="仅末级显示复选框" desc="设置lastStage属性为true，设置仅仅末级显示复选框">
 </demo>
 
+## 自定义节点右侧标签
+<demo src="./test/label.vue" langue="vue"  title="自定义右侧显示内容" desc="设置数据项label对象来设置右侧显示内容，label.style自定义样式">
+</demo>
+
 ## API
 
 ### Attributes
 
-| 名称               | 类型                 | 可选值                                               | 默认值                      | 说明                                                                  |
-| ------------------ | -------------------- | ---------------------------------------------------- | --------------------------- | --------------------------------------------------------------------- |
-| modelValue/v-model | string/string[]      | --                                                   | ''/[]                       | 绑定值, 单选是字符串, 多选是字符串数组                                |
-| options            | Item[]               | --                                                   | []                          | 下拉列表选项数组, item 类型`{id:string,name:string}` |
-| disabled           | boolean              | --                                                   | false                       | 禁用整个组件                                                          |
-| caption             | string               | --                                                   | ''                          | 前置标签                                                              |
-| clearable          | boolean              | --                                                   | true                       | 是否可以清空                                                          |
-| multiple           | boolean              | --                                                   | false                       | 是否多选                                                              |
-| showSelectCount    | boolean               |true/false                                            | true                     | 仅开启多选有效,是否仅仅显示选中数量                           |
-| placeholder        | string               | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                                                 |
-| maxTagCount        | number               | --                                                   | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                        |
-| trigger            | string               | click/hover                                        | click                       | 触发方式 |
-| popoverClass       | string               | --                                        | ''                       | 设置下拉框的class |
-| rangeSeparator     | string               | --                                        | ' / '                     | 选中结果连接符 |
-| width              | number               | --                                        | 300                       | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px) |
-| lastStage          | boolean              | --                                        | true                       | 仅末级可选，若配置为false,单选仅trigger===hover生效 |
-| linkage           | boolean              | --                                        | true                       | 是否联动，仅多选且lastStage为false时生效 |
+| 名称               | 类型              | 可选值                                               | 默认值                 | 说明                                       |
+| ------------------ |-----------------| ---------------------------------------------------- |---------------------|------------------------------------------|
+| modelValue/v-model | string/string[] | --                                                   | ''/[]               | 绑定值, 单选是字符串, 多选是字符串数组                    |
+| options            | Item[]          | --                                                   | []                  | 下拉列表选项数组, item 类型`{id:string,name:string}` |
+| disabled           | boolean         | --                                                   | false               | 禁用整个组件                                   |
+| caption             | string          | --                                                   | ''                  | 前置标签                                     |
+| clearable          | boolean         | --                                                   | true                | 是否可以清空                                   |
+| multiple           | boolean         | --                                                   | false               | 是否多选                                     |
+| showSelectCount    | boolean         |true/false                                            | true                | 仅开启多选有效,是否仅仅显示选中数量                       |
+| placeholder        | string          | --                                                   | '请选择'&#124; '搜索或选择' | <br />                                   |
+| maxTagCount        | number          | --                                                   | 1                   | 最多显示多少个，默认显示一个, tag 剩余的显示+n ，0 表示全部展开    |
+| trigger            | string          | click/hover                                        | click               | 触发方式                                     |
+| popoverClass       | string          | --                                        | ''                  | 设置下拉框的class                              |
+| rangeSeparator     | string          | --                                        | ' / '               | 选中结果连接符                                  |
+| width              | number          | --                                        | 300                 | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px)  |
+| lastStage          | boolean         | --                                        | false               | 设置lastStage属性为true，设置仅仅末级显示复选框           |
+| checkStrictly       | boolean         | --                                        | false               | 设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级 |
+| valueKey       | string          | --                                        | id                  | 属性自定义数据字段                                |
+| labelKey       | string          | --                                        | name                | 属性自定义数据字段                                |
+| childrenKey       | string          | --                                        | children            | 属性自定义数据字段                                |
+| multipleTagsMaxHeight   | number          | --                                        | 0                   | 多选tags最大高度，超出出现滚动条，默认高度自动撑开              |
 
 ### Events
 

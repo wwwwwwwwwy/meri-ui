@@ -10,7 +10,7 @@
     <section>
       <div>宽度设置为240</div>
       <m-cascader
-          :width="240"
+          :width="200"
           :options="list"
       ></m-cascader>
     </section>

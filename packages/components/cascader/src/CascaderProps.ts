@@ -139,6 +139,11 @@ const CascaderProps = {
         type: String,
         default: 'children'
     },
+    // 多选tags最大高度
+    multipleTagsMaxHeight: {
+        type: Number,
+        default: 0
+    }
 }
 
 export {CascaderProps, Trigger};

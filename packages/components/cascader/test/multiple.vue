@@ -6,6 +6,7 @@
           multiple
           :showSelectCount="false"
           :options="list"
+          caption="标签标签"
       ></m-cascader>
     </section>
     <section>
@@ -15,7 +16,9 @@
           multiple
           clearable
           :showSelectCount="false"
-          :maxTagWidth="90"
+          caption="标签标签"
+          :maxTagCount="0"
+          :multipleTagsMaxHeight="100"
       >
       </m-cascader>
     </section>
@@ -26,6 +29,7 @@
           :options="list2"
           multiple
           clearable
+          caption="标签标签"
       >
       </m-cascader>
     </section>
@@ -52,13 +56,14 @@ const list = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1'
+            name: '选项1-1-1',
+            disabled: true
           }
         ]
       },
       {
         id: '1-2',
-        name: '选项1-2'
+        name: '选项1-2选项1-2选项1-2选项1-2选项1-2选项1-2选项1-2选项1-2选项1-2'
       },
       {
         id: '1-3',

@@ -1,7 +1,7 @@
 <template>
   <div class="select">
     <section>
-      <div>单选</div>
+      <div>单选11</div>
       <m-cascader
           :options="list"
           filterable
@@ -15,6 +15,7 @@
           clearable
           multiple
           filterable
+          :showSelectCount="false"
       >
       </m-cascader>
     </section>
@@ -40,7 +41,8 @@ const list = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1'
+            name: '选项1-1-1',
+            disabled:true
           }
         ]
       },

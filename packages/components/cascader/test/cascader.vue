@@ -27,7 +27,6 @@
     </section>
   </div>
 </template>
-
 <script
     setup
     lang="ts"
@@ -47,7 +46,8 @@ const list = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1'
+            name: '选项1-1-1',
+            disabled: true,
           }
         ]
       },
@@ -166,10 +166,7 @@ setTimeout(() => {
   ]
   // selectValue.value = '1-1-1'
 }, 1000)
-
-
 </script>
-
 <style
     lang="less"
     scoped
