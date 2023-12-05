@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-21
+ * @LastEditTime: 2023-11-27
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -969,8 +969,8 @@ const Tree = defineComponent({
                                             }
                                         }
                                         return (
-                                            props.lastStage && children?.length?
-                                            null:
+                                            // props.lastStage && children?.length?
+                                            // null:
                                             <div class={nodeClass(data)} {...option}>
                                                 <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
                                                     <div class="container-content container-content-search">

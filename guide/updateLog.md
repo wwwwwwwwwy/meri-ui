@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-11-24 17:08:45
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-11-29
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -217,4 +217,14 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [树 Tree] 树形搜索时不过滤不可选节点和禁用节点
 -   3.1.19
     -   组件 [表格 Table] 表格列插槽中新增返回index 属性，为当前行的索引
-  
+-   3.1.20
+    -   组件 [树 Tree] 仅末级可选树组件搜索结果不过滤非末级节点
+-   3.1.21
+    -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
+    -   组件 [提示说明 Tips] 新增mouseEnter事件、mouseLeave事件
+-   3.1.22
+    -   组件 [选择器 Select] 默认搜索时大小写敏感
+    -   组件 [选择器 SelectCreate] 动画效果修改
+-   待发版
+    -   组件 [日期选择 DatePicker] 新增maxAllowedDays属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用）
+    -   组件 [级联选择器 Cascader] 新增valueKey、labelKey、childrenKey属性自定义数据字段；多选级联change事件返回选中节点的完整数据；修改暂无数据样式；修改看板border-radius

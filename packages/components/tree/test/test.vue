@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-21
+ * @LastEditTime: 2023-11-24
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -25,11 +25,9 @@
 				:filter-value="filterValue"
 				:highlightItem="highlightItem"
 				ref="tree"
-				multiple
+				lastStage
 				@nodeClick="nodeClick"
 				@change="treeChange"
-				multipleHighlight
-				:checkHighlight="false"
 				:searchAsTree="true"
 				:maxScrollHeight="240"
 			>

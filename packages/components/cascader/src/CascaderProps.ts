@@ -124,6 +124,21 @@ const CascaderProps = {
         type: Boolean,
         default: false
     },
+    // 选项唯一标识key，默认为id
+    valueKey: {
+        type: String,
+        default: 'id'
+    },
+    // 选项显示文本key，默认为name
+    labelKey: {
+        type: String,
+        default: 'name'
+    },
+    // 子集节点key，默认为children
+    childrenKey: {
+        type: String,
+        default: 'children'
+    },
 }
 
 export {CascaderProps, Trigger};

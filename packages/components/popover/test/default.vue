@@ -1,5 +1,5 @@
 <template>
-	<m-popover content="我是提示文字" @clickEvent="clickEvent">
+	<m-popover content="我是提示文字" @clickEvent="clickEvent" @mouseEnter="mouseEnter">
 		<m-button>hover</m-button>
 	</m-popover>
 	<m-popover content="我是提示文字" trigger="click" @clickEvent="clickEvent">
@@ -13,7 +13,10 @@
 <script lang="ts" setup>
 import { defineComponent, ref } from 'vue'
 const isOpen = ref<boolean>(false)
-const clickEvent = (e:Event, type: boolean) => {
+const mouseEnter = () => {
+	console.log(123)
+}
+const clickEvent = (e: Event, type: boolean) => {
 	console.log(e)
 	console.log(type)
 }

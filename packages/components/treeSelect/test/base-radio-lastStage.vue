@@ -2,6 +2,7 @@
   <m-tree-select
     :data="data"
     v-model="selected"
+		multiple
 		lastStage
 		searchable
   >
@@ -19,16 +20,16 @@ export default defineComponent({
     data.value = [
 			{
 				id: 'SE',
-				name: '强电专业',
+				name: '北京国际金融中心-A座1',
 				children: [
 					{
 						id: 'SESD',
-						name: '强电人防系统',
+						name: 'F32',
 						children: [
 							{
 								id: 'SDCU',
 								obj_code: 'SDCU',
-								name: '强电人防控制模块'
+								name: '强电管井'
 							}
 						]
 					},
