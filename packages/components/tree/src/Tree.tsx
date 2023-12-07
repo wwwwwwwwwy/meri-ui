@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-27
+ * @LastEditTime: 2023-12-07
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -71,6 +71,13 @@ const Tree = defineComponent({
                 parent.visible = true
                 parent = parent.parent
             }
+        }
+        // 全部节点展开或收起
+        const changeExpand = (openStatus:boolean=true)=>{
+            nodeList.value.forEach(node=>{
+                node.open = !!openStatus
+                node.visible = !!openStatus
+            })
         }
         // 改变节点下子级数据
         const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,once:boolean=false) =>{
@@ -1008,7 +1015,8 @@ const Tree = defineComponent({
         return {
             renderFn,
             scrollToSelected,
-            checkAll
+            checkAll,
+            changeExpand
         }
     },
     render(){

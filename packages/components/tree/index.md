@@ -124,6 +124,12 @@ sidebarDepth: 2
 | :------- | :----------------------------------- | :------------------------------------------------------------------ |
 | change | (ids:TreeNode[],selectNode:TreeNode,currentNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息,currentNode 为当前操作的节点信息,如为空则该change事件非交互产生 |
 | nodeClick | (currentNode:TreeNode) | 节点点击回调，currentNode 为当前操作的节点信息 |
+### 方法
+
+| 名称     | 参数                                 | 说明                                                                |
+| :------- | :----------------------------------- | :------------------------------------------------------------------ |
+| checkAll | (status:Boolean) | 多选情况下的可选节点的全选/全不选 |
+| changeExpand | (status:Boolean) | 展开/收起 整颗树 |
 
 ### Slot
 

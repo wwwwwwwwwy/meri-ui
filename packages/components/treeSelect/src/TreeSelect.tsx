@@ -206,6 +206,9 @@ const TreeSelect = defineComponent({
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
 		}
+		const changeExpand = (status?: boolean) => {
+			tree.value?.changeExpand(status)
+		}
 		const renderFn = () => {
 			let loadingSlot = props.loading?{empty:()=><div class="m-treeselect-loading" v-loading={props.loading} element-loading-lottiename="circle" ></div>}:{}
 			return (
@@ -242,7 +245,8 @@ const TreeSelect = defineComponent({
 			renderFn,
 			tree,
 			select,
-			checkAll
+			checkAll,
+			changeExpand
 		}
 	},
 	render() {
