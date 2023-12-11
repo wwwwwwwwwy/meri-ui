@@ -3,7 +3,7 @@
  * @Author: guoxiaohuan
  * @Date: 2022-06-24 10:42:07
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-06-30 11:06:30
+ * @LastEditTime: 2023-12-11 20:10:26
  * @Description:
  */
 import { defineComponent, h, computed, onMounted, inject } from 'vue'
@@ -18,7 +18,6 @@ const Step = defineComponent({
     setup(props, { slots }) {
         const parentProps = inject('parentProps')
         const active = inject('activeStep')
-        let titleSize: number
         let CurrenIcon: any
         onMounted(() => {
             let parentList = document.getElementsByClassName('m-steps')
@@ -47,7 +46,7 @@ const Step = defineComponent({
             }
         })
         const renderTitle = () => {
-            return <div class="m-step-title">{slots.title ? slots.title?.() : props.title}</div>
+            return <div v-ellipsis class="m-step-title">{slots.title ? slots.title?.() : props.title}</div>
         }
         return () => {
             const { category, layout, size, lineType, defaultColor, readonly } = parentProps
@@ -67,7 +66,6 @@ const Step = defineComponent({
             if (category === 'icon') {
                 CurrenIcon = components[icon]
             }
-            titleSize = slots.title ? new Blob([slots.title?.()[0].children]).size : new Blob([title]).size
 
             return (
                 <div
@@ -148,13 +146,7 @@ const Step = defineComponent({
                                     : 0
                         }}
                     >
-                        {titleSize >= 30 ? (
-                            <m-tips content={slots.title ? slots.title?.()[0].children : title} showArrow={false} placement={'top-start'} theme="darkTransparent">
-                                {renderTitle()}
-                            </m-tips>
-                        ) :
-                            renderTitle()
-                        }
+                        {renderTitle()}
                         <div class="m-step-description">{slots.description ? slots.description?.() : description}</div>
                     </div>
                 </div>

@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-12-07
+ * @LastEditors: guoxiaohuan
+ * @LastEditTime: 2023-12-11 20:15:30
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -233,3 +233,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [级联选择器 Cascader] 新增multipleTagsMaxHeight属性控制多选标签最大高度；修改搜索交互；修改maxTagCount为0时交互；新增自定义label及样式；新增节点disabled状态
     -   组件 [输入框 Input] 优化input框textarea类型高度问题
     -   组件 [树 Tree] 暴露出changeExpand和checkAll组件方法用于树的展开收起和多选情况下的全选/全不选
+    -   组件 [步骤条 Steps] 修改title不超出宽度不展示tips
