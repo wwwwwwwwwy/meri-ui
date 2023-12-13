@@ -73,18 +73,18 @@ const Cascader: any = defineComponent({
                 item.parent = parent
                 // 多选是否选中
                 props.multiple && (item.checked = 'uncheck')
-                // 获取平铺结构数据
-                optionFlatList.value.push(item)
+                // 处理自定义key
+                item.id = props.valueKey ? item[props.valueKey] : item.id
+                item.name = props.labelKey ? item[props.labelKey] : item.name
+                item.children = props.childrenKey ? item[props.childrenKey] : item.children
                 // 是否是叶子节点
                 item.isLeaf = true
                 if (Array.isArray(item.children) && !!item.children.length) {
                     item.isLeaf = false
                     helpGetTreeData(item.children, item, level + 1)
                 }
-                // 处理自定义key
-                item.id = props.valueKey ? item[props.valueKey] : item.id
-                item.name = props.labelKey ? item[props.labelKey] : item.name
-                item.children = props.childrenKey ? item[props.childrenKey] : item.children
+                // 获取平铺结构数据
+                optionFlatList.value.push(item)
             })
         }
 

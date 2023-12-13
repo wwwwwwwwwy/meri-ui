@@ -6,6 +6,7 @@
           lastStage
           :showSelectCount="false"
           :options="list"
+          childrenKey="content"
       ></m-cascader>
     </section>
   </div>
@@ -23,11 +24,11 @@ const list = ref([
   {
     id: '1',
     name: '选项1',
-    children: [
+    content: [
       {
         id: '1-1',
         name: '选项1-1',
-        children: [
+        content: [
           {
             id: '1-1-1',
             name: '选项1-1-1'
@@ -47,7 +48,7 @@ const list = ref([
   {
     id: '2',
     name: '选项2',
-    children: [
+    content: [
       {
         id: '2-1',
         name: '选项2-1'
@@ -65,7 +66,7 @@ const list = ref([
   {
     id: '3',
     name: '选项3',
-    children: [
+    content: [
       {
         id: '3-1',
         name: '选项3-1',
