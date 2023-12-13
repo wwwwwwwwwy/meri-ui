@@ -270,7 +270,7 @@ const Cascader: any = defineComponent({
 
         // 事件 - 点击显示子级
         const handleClick = (item: any, level: number, event: Event) => {
-            if (item.disabled) return
+            // if (item.disabled) return
             if (Array.isArray(itemList)) {
                 // 获取完整路径
                 let fullpath: any = []
@@ -282,6 +282,7 @@ const Cascader: any = defineComponent({
                     Array.isArray(item.children) &&
                     item.children.length &&
                     ((!props.checkStrictly && props.trigger === Trigger.CLICK) || props.multiple)
+                    || item.disabled
                 ) {
                     // 2.1 从右往左;2.2 从左往右
                     isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children)

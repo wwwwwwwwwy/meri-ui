@@ -19,6 +19,7 @@
           caption="标签标签"
           :maxTagCount="0"
           :multipleTagsMaxHeight="100"
+          @change="change"
       >
       </m-cascader>
     </section>
@@ -235,6 +236,10 @@ setTimeout(() => {
     },
   ]
 }, 1000)
+
+const change = (data) => {
+  console.log("多选选中：",data)
+}
 </script>
 
 <style
