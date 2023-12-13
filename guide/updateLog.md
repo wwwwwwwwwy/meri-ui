@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-12-11 20:15:30
+ * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2023-12-12 10:50:18
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -229,7 +229,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [日期选择 DatePicker] 新增maxAllowedDays属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用）
     -   组件 [级联选择器 Cascader] 新增valueKey、labelKey、childrenKey属性自定义数据字段；多选级联change事件返回选中节点的完整数据；修改暂无数据样式；修改看板border-radius
     -   组件 [上传图片 imageUpload] 修改上传中的文字和进度条的层级
--   待发版
+-   3.1.24
     -   组件 [级联选择器 Cascader] 新增multipleTagsMaxHeight属性控制多选标签最大高度；修改搜索交互；修改maxTagCount为0时交互；新增自定义label及样式；新增节点disabled状态
     -   组件 [输入框 Input] 优化input框textarea类型高度问题
     -   组件 [树 Tree] 暴露出changeExpand和checkAll组件方法用于树的展开收起和多选情况下的全选/全不选
