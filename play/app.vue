@@ -1,37 +1,70 @@
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload
-				:limit="3"
-				:multiple="true"
-				action="https://gapmdev.persagy.com/api/upload/fms"
-			></m-image-upload>
-		</div>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
+			<template #headerSlot="col"> <span v-text="col.title"></span>123 </template>
+		</m-table>
 	</div>
 </template>
-<script lang="ts">
-import { defineComponent } from 'vue'
 
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
+	components: {},
 	setup() {
-		return {}
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': index,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
+				weight: 1
+			},
+			{
+				dataIndex: '1',
+				title: `注释表头1`,
+				desc: '注释内容1',
+				width: 200,
+				headerSlot: 'headerSlot'
+			},
+			{
+				dataIndex: '2',
+				title: `注释表头2`,
+				desc: '注释内容2',
+				width: 200,
+				descIcon: 'IconMeriActionPublish'
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头3`,
+				desc: '注释内容3',
+				weight: 1,
+				descIcon: 'IconMeriActionSetting'
+			}
+		])
+
+		return { list, data }
 	}
 })
 </script>
-<style scoped lang="less">
-.file {
+<style>
+.container {
 	width: 100%;
-
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-
-		& > * {
-			margin: 0 20px;
-		}
-	}
+	height: 450px;
 }
 </style>

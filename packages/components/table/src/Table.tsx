@@ -486,7 +486,7 @@ const Table = defineComponent({
 					key={col.dataIndex}
 				>
 					<div class="meri-table-header-cell" style={GetTextStyle(col)}>
-						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.() : headerFun()}
+						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.(col) : headerFun()}
 						{/* 排序 */}
 						{col.sorter ? (
 							<div class="meri-table-sort">
