@@ -208,31 +208,35 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [单选框组 RadioGroup] 新增表单校验
     -   组件 [消息提示 Message] 新增关闭所有类型
 -   3.1.16
-    -   组件 [对话框 Modal] 修复弹框去掉footer不居中的问题
-    -   组件 [上传图片 imageUpload] 修改引用meri-icon 的部分名称
+    -   组件 [对话框 Modal] 修复弹框去掉 footer 不居中的问题
+    -   组件 [上传图片 imageUpload] 修改引用 meri-icon 的部分名称
 -   3.1.17
     -   组件 [树 Tree] 修复组件暂无内容时文本定位;修复树形搜索时展示结果以及穿梭框嵌套问题
     -   组件 [表单 Form] 修改必填星号的位置
 -   3.1.18
     -   组件 [树 Tree] 树形搜索时不过滤不可选节点和禁用节点
 -   3.1.19
-    -   组件 [表格 Table] 表格列插槽中新增返回index 属性，为当前行的索引
+    -   组件 [表格 Table] 表格列插槽中新增返回 index 属性，为当前行的索引
 -   3.1.20
     -   组件 [树 Tree] 仅末级可选树组件搜索结果不过滤非末级节点
 -   3.1.21
-    -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
-    -   组件 [提示说明 Tips] 新增mouseEnter事件、mouseLeave事件
+    -   组件 [页签 Tabs] 修复 type="border" 使用插槽报错
+    -   组件 [提示说明 Tips] 新增 mouseEnter 事件、mouseLeave 事件
 -   3.1.22
     -   组件 [选择器 Select] 默认搜索时大小写敏感
     -   组件 [选择器 SelectCreate] 动画效果修改
 -   3.1.23
-    -   组件 [日期选择 DatePicker] 新增maxAllowedDays属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用）
-    -   组件 [级联选择器 Cascader] 新增valueKey、labelKey、childrenKey属性自定义数据字段；多选级联change事件返回选中节点的完整数据；修改暂无数据样式；修改看板border-radius
+    -   组件 [日期选择 DatePicker] 新增 maxAllowedDays 属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择
+        后，超出最大天数的日期将被禁用）
+    -   组件 [级联选择器 Cascader] 新增 valueKey、labelKey、childrenKey 属性自定义数据字段；多选级联 change 事件返回选中
+        节点的完整数据；修改暂无数据样式；修改看板 border-radius
     -   组件 [上传图片 imageUpload] 修改上传中的文字和进度条的层级
 -   3.1.24
-    -   组件 [级联选择器 Cascader] 新增multipleTagsMaxHeight属性控制多选标签最大高度；修改搜索交互；修改maxTagCount为0时交互；新增自定义label及样式；新增节点disabled状态
-    -   组件 [输入框 Input] 优化input框textarea类型高度问题
-    -   组件 [树 Tree] 暴露出changeExpand和checkAll组件方法用于树的展开收起和多选情况下的全选/全不选
-    -   组件 [步骤条 Steps] 修改title不超出宽度不展示tips
--   待发布
-    -   组件 [级联选择器 Cascader] 修复禁用项无法展开问题、修复lastStage下，childrenKey无效问题
+    -   组件 [级联选择器 Cascader] 新增 multipleTagsMaxHeight 属性控制多选标签最大高度；修改搜索交互；修改 maxTagCount
+        为 0 时交互；新增自定义 label 及样式；新增节点 disabled 状态
+    -   组件 [输入框 Input] 优化 input 框 textarea 类型高度问题
+    -   组件 [树 Tree] 暴露出 changeExpand 和 checkAll 组件方法用于树的展开收起和多选情况下的全选/全不选
+    -   组件 [步骤条 Steps] 修改 title 不超出宽度不展示 tips
+-   3.1.25
+    -   组件 [级联选择器 Cascader] 修复禁用项无法展开问题、修复 lastStage 下，childrenKey 无效问题
+    -   组件 [表格 Table] 添加对表头的插槽的列信息回调
