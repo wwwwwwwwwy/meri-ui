@@ -234,3 +234,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [输入框 Input] 优化input框textarea类型高度问题
     -   组件 [树 Tree] 暴露出changeExpand和checkAll组件方法用于树的展开收起和多选情况下的全选/全不选
     -   组件 [步骤条 Steps] 修改title不超出宽度不展示tips
+-   待发布
+    -   组件 [级联选择器 Cascader] 修复禁用项无法展开问题
