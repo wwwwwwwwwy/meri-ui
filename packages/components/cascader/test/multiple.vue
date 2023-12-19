@@ -37,7 +37,6 @@
     </section>
   </div>
 </template>
-
 <script
     setup
     lang="ts"
@@ -47,6 +46,9 @@ import {ref} from 'vue'
 const selectValue = ref([])
 const selectValue1 = ref([])
 const selectValue2 = ref(['1-1-1', '1-3'])
+setTimeout(() => {
+  selectValue2.value.push('1-2')
+}, 3000)
 const list = ref([
   {
     id: '1',
@@ -239,10 +241,9 @@ setTimeout(() => {
 }, 1000)
 
 const change = (data) => {
-  console.log("多选选中：",data)
+  console.log("多选选中：", data)
 }
 </script>
-
 <style
     lang="less"
     scoped

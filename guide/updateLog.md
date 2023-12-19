@@ -241,4 +241,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [级联选择器 Cascader] 修复禁用项无法展开问题、修复 lastStage 下，childrenKey 无效问题
     -   组件 [表格 Table] 添加对表头的插槽的列信息回调
 -   待发版
-    -   组件 [级联选择器 Cascader] 修复hover触发方式，仅末级可选不生效；修复hover触发方式，hover无子集的节点，上一个节点的子集无法收起；禁用时隐藏clear图标；修复多选有默认选中项时错位；修复节点过长时，搜索错位；
+    -   组件 [级联选择器 Cascader] 修复hover触发方式，仅末级可选不生效；修复hover触发方式，hover无子集的节点，上一个节点的子集无法收起；禁用时隐藏clear图标；修复多选有默认选中项时错位；修复节点过长时，搜索错位；新增自定义节点功能；修复异步更新modelValue值不生效
+    -   组件 [穿梭框 Transfer] 修改清空操作保留左侧禁用选中效果；
