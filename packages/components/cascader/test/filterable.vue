@@ -41,8 +41,7 @@ const list = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1',
-            disabled:true
+            name: '选项1-1-1选项1-1-1选项1-1-1选项1-1-1选项1-1-1选项1-1-1',
           }
         ]
       },

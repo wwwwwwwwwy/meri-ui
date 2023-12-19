@@ -12,6 +12,7 @@
     <section>
       <div>回显tag模式(可自定义标签宽度)</div>
       <m-cascader
+          v-model="selectValue2"
           :options="list1"
           multiple
           clearable

@@ -116,7 +116,7 @@ const Cascader: any = defineComponent({
         let isShowClearIcon = computed(() => {
             // 有选中、hover选中框
             const isHasSelect = props.multiple ? !!multipleSelected.value.length : !!inputValue.value.length
-            return isHasSelect && isHoverInput.value && props.clearable
+            return isHasSelect && isHoverInput.value && props.clearable && !props.disabled
         })
         // 是否是从右向左显示
         let isFromRight = computed(() => {
@@ -221,6 +221,9 @@ const Cascader: any = defineComponent({
                             o.parent && helpSetParentChecked(o.parent.children, o.parent)
                         }
                     })
+                    nextTick(() => {
+                        helpSetRefTriggerHeight()
+                    })
                 } else {
                     // 单选
                     const selectItem = optionFlatList.value.find((o: any) => o.id === props.modelValue)
@@ -272,24 +275,32 @@ const Cascader: any = defineComponent({
         const handleClick = (item: any, level: number, event: Event) => {
             // if (item.disabled) return
             if (Array.isArray(itemList)) {
+                // 是否有子集
+                const isHasChildren = Array.isArray(item.children) && item.children.length
+
+                //0.有子集、hover方式触发、仅末级可选点击事件失效
+                if (isHasChildren && props.trigger === Trigger.HOVER && !props.checkStrictly) return
+
                 // 获取完整路径
                 let fullpath: any = []
                 helpGetFullPath(item, fullpath)
                 // 1. 删除已有的展开项
                 isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
-                // 2. 展开子节点
+
+                // 2. 展开子节点:(1)有子节点；&& (2)仅末级可选；&& (3)点击触发展开； || (4)禁用
                 if (
-                    Array.isArray(item.children) &&
-                    item.children.length &&
-                    ((!props.checkStrictly && props.trigger === Trigger.CLICK) || props.multiple)
-                    || item.disabled
+                    isHasChildren &&
+                    !props.checkStrictly &&
+                    props.trigger === Trigger.CLICK ||
+                    props.multiple ||
+                    item.disabled
                 ) {
                     // 2.1 从右往左;2.2 从左往右
                     isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children)
                     // 事件 - 展开子节点
                     emit('expandChange', item, event)
                 } else {
-                    //3. 叶子节点，带着父级路径回显到input框中
+                    //3. 叶子节点/可选中的非叶子节点，带着父级路径回显到input框中
                     if (!props.multiple) {
                         props.showAllLevels
                             ? (inputValue.value = fullpath
@@ -321,9 +332,10 @@ const Cascader: any = defineComponent({
                 // 判断是否已在选中列表中
                 const index = selectParentIds.value.findIndex((o: any) => o.id === item.id)
                 if (index < 0 || !selectParentIds.value.length) {
+                    // 删除已有展开项
+                    isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
                     // 1. 展开子节点
                     if (Array.isArray(item.children) && item.children.length) {
-                        isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
                         isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children)
                         // 事件 - 展开子节点
                         emit('expandChange', item, event)
@@ -721,7 +733,7 @@ const Cascader: any = defineComponent({
                                     {searchResult.value.map(o => (
                                         <div
                                             class={["search-item", o.disabled ? 'disabled' : '']}
-                                            onclick={(event: Event) => {
+                                            onClick={(event: Event) => {
                                                 handleSearchClick(o, event)
                                             }}
                                         >
@@ -733,7 +745,10 @@ const Cascader: any = defineComponent({
                                                     }}
                                                 />
                                             )}
-                                            <span v-html={o.fullPath}></span>
+                                            <span
+                                                class="search-item__name"
+                                                v-ellipsis
+                                                v-html={o.fullPath}></span>
                                         </div>
                                     ))}
                                 </div>

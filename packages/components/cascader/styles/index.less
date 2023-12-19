@@ -102,6 +102,7 @@
             width: 16px;
             height: 16px;
             margin-left: 5px;
+            cursor: pointer;
           }
         }
 
@@ -126,6 +127,12 @@
       &:hover {
         border-color: var(--gray-400);
       }
+
+      .m-cascader__result_multiple .tags .tags__search {
+
+        background: var(--gray-200);
+      }
+
     }
 
     &.readonly {
@@ -244,6 +251,13 @@
       cursor: pointer;
       display: flex;
       align-items: center;
+
+      &__name {
+        flex: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
 
       .active {
         color: var(--blue-500);
