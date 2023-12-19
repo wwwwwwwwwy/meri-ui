@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-12-12 10:50:18
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-12-19
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -242,3 +242,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [表格 Table] 添加对表头的插槽的列信息回调
 -   待发版
     -   组件 [级联选择器 Cascader] 修复hover触发方式，仅末级可选不生效；修复hover触发方式，hover无子集的节点，上一个节点的子集无法收起；禁用时隐藏clear图标；修复多选有默认选中项时错位；修复节点过长时，搜索错位；
+    -   组件 [树 Tree] [树 TreeSelect] 添加节点的鼠标移入移出事件
