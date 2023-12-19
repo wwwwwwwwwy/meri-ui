@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-12-07
+ * @LastEditTime: 2023-12-19
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -25,12 +25,16 @@
 				:filter-value="filterValue"
 				:highlightItem="highlightItem"
 				ref="tree"
-				multiple
 				@nodeClick="nodeClick"
 				@change="treeChange"
 				:searchAsTree="true"
 				:maxScrollHeight="240"
+				@nodeEnter="nodeenter"
+				@nodeLeave="nodeleave"
 			>
+			<template v-slot:nodeSlot="node">
+				{{ node.name }}
+			</template>
 			</m-tree>
 		<!-- </Scrollbar> -->
 	</div>
@@ -470,7 +474,13 @@ export default defineComponent({
 			status.value =!status.value;
 			tree.value.checkAll(status.value)
 		}
-		return { data, treeChange, filterValue, nodeClick, highlightItem, setHighlight, switchData,switchOpen,tree }
+		const nodeleave = (e,node) => {
+			console.log('nodeleave==>',e,node)
+		}
+		const nodeenter = (e,node) => {
+			console.log('nodeenter==>',e,node)
+		}
+		return { data, treeChange, filterValue, nodeClick, highlightItem, setHighlight, switchData,switchOpen,tree,nodeleave,nodeenter }
 	}
 })
 </script>
@@ -481,5 +491,10 @@ export default defineComponent({
 	width: 300px;
 	height: 240px;
 	overflow: auto;
+}
+:deep(.nodeSlot){
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 </style>
