@@ -293,6 +293,7 @@ const Cascader: any = defineComponent({
 
                 //0.有子集、hover方式触发、仅末级可选点击事件失效
                 if (isHasChildren && props.trigger === Trigger.HOVER && !props.checkStrictly) return
+                if(!isHasChildren && item.disabled) return
 
                 // 获取完整路径
                 let fullpath: any = []
