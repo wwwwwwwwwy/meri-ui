@@ -3,8 +3,11 @@
     <section>
       <div>单选11</div>
       <m-cascader
+          v-model="selectValue"
           :options="list"
           filterable
+          @clear="handleClear"
+          @change="handleChange"
       ></m-cascader>
     </section>
     <section>
@@ -21,7 +24,6 @@
     </section>
   </div>
 </template>
-
 <script
     setup
     lang="ts"
@@ -92,8 +94,16 @@ const list = ref([
     ]
   },
 ])
-</script>
 
+// 清空事件
+const handleClear = () => {
+  console.log("清空：", selectValue.value)
+}
+// change事件
+const handleChange = () => {
+  console.log("变更")
+}
+</script>
 <style
     lang="less"
     scoped

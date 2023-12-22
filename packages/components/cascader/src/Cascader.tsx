@@ -293,7 +293,7 @@ const Cascader: any = defineComponent({
 
                 //0.有子集、hover方式触发、仅末级可选点击事件失效
                 if (isHasChildren && props.trigger === Trigger.HOVER && !props.checkStrictly) return
-                if(!isHasChildren && item.disabled) return
+                if (!isHasChildren && item.disabled) return
 
                 // 获取完整路径
                 let fullpath: any = []
@@ -451,6 +451,8 @@ const Cascader: any = defineComponent({
 
             helpSetSearchPlaceholder()
             isNeedRefreshMultiple.value = false
+            // 清空v-model绑定值
+            emit('update:modelValue', props.multiple ? [] : '')
             // 触发清空事件
             emit('clear', event)
             nextTick(() => {
@@ -507,10 +509,10 @@ const Cascader: any = defineComponent({
         watch(
             () => props.modelValue,
             (newValue, oldValue) => {
-                console.log("执行监听：", multipleSelected.value)
 
                 // 主动操作点击事件不执行更新
                 if (props.multiple ? !isNeedRefreshMultiple.value : selectId.value) return
+                // console.log("执行监听：", multipleSelected.value,selectId.value)
 
                 // // 初始化数据
                 helpSetDataInit(props.options)

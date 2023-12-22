@@ -246,3 +246,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.27
     -   组件[级联选择器 Cascader]新增自定义节点功能；修复异步更新modelValue值不生效
     -   组件[穿梭框 Transfer]点击清空按钮，保留左侧禁用选中效果
+-   待发布
+    -   组件[级联选择器 Cascader]clear事件未清空v-model绑定值
