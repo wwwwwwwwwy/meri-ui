@@ -18,7 +18,7 @@
           clearable
           :showSelectCount="false"
           caption="标签标签"
-          :maxTagCount="0"
+          :maxTagCount="1"
           :multipleTagsMaxHeight="100"
           @change="change"
       >
@@ -123,7 +123,7 @@ const list1 = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1'
+            name: '选项1选项1选项1选项1选项1选项1选项1选项1选项1选项1选项1-1-1'
           }
         ]
       },
