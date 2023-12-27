@@ -49,6 +49,10 @@ const DrawerProps = {
 	},
 	zIndex: {
 		type: Number as PropType<number>
+	},
+	customCloseClassName: {
+		type: String as PropType<string>,
+		default: ''
 	}
 } as const;
 
@@ -68,13 +72,46 @@ const Drawer = defineComponent({
 			emit('update:modelValue', false)
 			emit('close', event)
 		}
+		// 获取event.path
+		const helpEventPath = evt => {
+			const path = (evt.composedPath && evt.composedPath()) || evt.path
+			const { target } = evt
 
+			if (path != null && path.length) {
+				return path.indexOf(window) < 0 ? path.concat(window) : path
+			}
+
+			if (target === window) {
+				return [window]
+			}
+
+			function getParents(node, memo) {
+				memo = memo || []
+				const { parentNode } = node
+
+				if (!parentNode) {
+					return memo
+				}
+				return getParents(parentNode, memo.concat(parentNode))
+			}
+
+			return [target].concat(getParents(target), window)
+		}
 		// 整个弹窗的组件
 		const drawerRef = ref()
 
 
-		onClickOutside(drawerRef, () => {
+		onClickOutside(drawerRef, (el) => {
 			if (!props.shadow && props.shadowClick) {
+				if (props.customCloseClassName) {
+					let pathArr = el.path || el.composedPath()
+					if (!pathArr.length) {
+						pathArr = helpEventPath(el)
+					}
+					if (pathArr.findIndex(item => item.className?.includes(props.customCloseClassName)) >= 0) {
+						return;
+					}
+				}
 				onCloseDrawer()
 			}
 		})
