@@ -249,4 +249,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.28
     -   组件[级联选择器 Cascader]clear事件未清空v-model绑定值、修复多选选中项超长时，数据显示错位级popver的padding修改、修复多选无子集时，点击报错
     -   组件[侧弹窗 drawer] 点击外部元素关闭增加可设置忽略的类名，设置后点击当前类名下的元素不进行关闭弹窗
+-   3.1.29
     -   样式 (提示说明 Tips) 修改指令tips字体大小，增加黑色透明tips边框颜色
