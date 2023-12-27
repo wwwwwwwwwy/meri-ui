@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-12-26 10:32:00
+ * @LastEditTime: 2023-12-27 20:50:34
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -246,6 +246,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.27
     -   组件[级联选择器 Cascader]新增自定义节点功能；修复异步更新modelValue值不生效
     -   组件[穿梭框 Transfer]点击清空按钮，保留左侧禁用选中效果
--   待发布3.1.28
+-   3.1.28
     -   组件[级联选择器 Cascader]clear事件未清空v-model绑定值、修复多选选中项超长时，数据显示错位级popver的padding修改、修复多选无子集时，点击报错
     -   组件[侧弹窗 drawer] 点击外部元素关闭增加可设置忽略的类名，设置后点击当前类名下的元素不进行关闭弹窗
+    -   样式 (提示说明 Tips) 修改指令tips字体大小，增加黑色透明tips边框颜色
