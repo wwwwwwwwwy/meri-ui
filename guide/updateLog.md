@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-12-27 20:50:34
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2023-12-28 14:50:07
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -251,3 +251,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[侧弹窗 drawer] 点击外部元素关闭增加可设置忽略的类名，设置后点击当前类名下的元素不进行关闭弹窗
 -   3.1.29
     -   样式 (提示说明 Tips) 修改指令tips字体大小，增加黑色透明tips边框颜色
+-   -   待发版
+    -   组件[页签 Tabs]增加前置插槽的功能

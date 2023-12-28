@@ -7,6 +7,7 @@
 import {defineComponent, h, nextTick, computed, ref, watch, inject} from 'vue';
 import {useCurrentElement, useResizeObserver} from "@vueuse/core";
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from 'meri-icon';
+import * as components from "meri-icon";
 import {tabsProps} from "./tabsProps";
 
 export default defineComponent({
@@ -145,6 +146,35 @@ export default defineComponent({
                 return null;
             }
 
+            // 获取前置插槽
+			const getRenderPreSlot = (item: any) => {
+				if (item?.renderPreSlot?.iconName) {
+					
+					const CurrenIcon = components[item?.renderPreSlot?.iconName];
+					let iconColor = item?.renderPreSlot.iconColor || ''
+					return (
+						<CurrenIcon 
+							style={item?.renderPreSlot?.style} 
+							class='m-tabs-pre-slot'
+							size={item?.renderPreSlot.iconSize || 16}
+							color={valueId.value === item?.id ? `var(--blue-500)` : iconColor}></CurrenIcon>
+					)
+				}
+
+				if (item?.renderPreSlot?.html) {
+					return (<div class='m-tabs-pre-slot' style={item?.renderPreSlot?.style}
+								 innerHTML={item?.renderPreSlot?.html}></div>)
+				}
+
+				if (item?.renderPreSlot?.component) {
+					return (
+						<div class='m-tabs-pre-slot' style={item?.renderPreSlot?.style}>
+							{item?.renderPreSlot?.component}
+						</div>)
+				}
+				return null
+			}
+
             return (
                 <div {...tabsAttr.value}>
                     <div class="m-tabs-body">
@@ -155,6 +185,7 @@ export default defineComponent({
                                     props.data.map((item: any, index: number) => {
                                         return (
                                             <li {...itemAttr(item, index)}>
+                                                {getRenderPreSlot(item)}
                                                 {slots[item.slotName]?.({item, index}) || <span class="m-tabs-name">{item.name}</span>}
 												{getRenderSlot(item)}
                                             </li>
