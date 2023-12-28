@@ -1,7 +1,13 @@
 <template>
 	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
-			<template #headerSlot="col"> <span v-text="col.title"></span>123 </template>
+			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例呜呜呜</span></template>
+
+			<template #1="item">
+				<m-input v-model="item[0]"></m-input>
+				{{JSON.stringify(item)}}
+				<!-- <m-button type="primary" size="small">按钮{{ JSON.stringify(item) }}</m-button> -->
+			</template>
 		</m-table>
 	</div>
 </template>
@@ -39,7 +45,7 @@ export default defineComponent({
 				dataIndex: '1',
 				title: `注释表头1`,
 				desc: '注释内容1',
-				width: 200,
+				width: 600,
 				headerSlot: 'headerSlot'
 			},
 			{

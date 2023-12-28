@@ -187,6 +187,8 @@ export const cell = {
 export type Row = {
 	// 当前行Id
 	id: string
+	// 当前行的行号
+	index: number
 	// 当前行的单元行集合
 	// cells: Cell[],
 	// 子行
