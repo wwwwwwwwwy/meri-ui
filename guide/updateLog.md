@@ -2,7 +2,7 @@
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
  * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-12-28 14:50:07
+ * @LastEditTime: 2023-12-28 17:58:41
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -256,3 +256,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.30
     -   组件[页签 Tabs]增加前置插槽的功能
     -   组件[表格 Table] 表格列插槽中新增返回 index 属性，删除解构相关的操作
+  -   待发版
+    -   组件[页签 Tabs]修改选中态的文字样式

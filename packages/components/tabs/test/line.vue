@@ -84,7 +84,7 @@ const items2 = ref<any[]>([
 		renderSlot: {
 			component: h(MBadge, { count: 10, show: true }),
 			style: {
-				margin: '-4px 0px 4px 16px'
+				margin: '-7px 0px 4px 16px'
 			}
 		}
 	},
