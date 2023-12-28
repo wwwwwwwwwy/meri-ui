@@ -68,8 +68,8 @@ export default defineComponent({
 				x = Math.ceil(activeRect.left - listRect.left + ((wh - 40) / 2))
 
 			} else {
-				barStyle.value['--bar-width'] = `${active.clientWidth - 8}px`
-				x = Math.ceil(activeRect.left - listRect.left + 4)
+				barStyle.value['--bar-width'] = `${active.clientWidth - 26}px`
+				x = Math.ceil(activeRect.left - listRect.left + 12)
 			}
 
 			barStyle.value['--bar-transform'] = `translateX(${x}px)`
