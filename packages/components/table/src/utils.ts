@@ -1,60 +1,63 @@
-import { CSSProperties } from "vue";
-import { get, isArray, isNumber, isUndefined } from "lodash"
-import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from "./TableProps";
-import { Size } from '../../utils/types';
-import { State as CheckboxState } from "../../checkbox/src/CheckboxProps";
+import { CSSProperties } from 'vue'
+import { get, isArray, isNumber, isUndefined } from 'lodash'
+import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from './TableProps'
+import { Size } from '../../utils/types'
+import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 
 // 默认文字朝向
-export const DefaultAlign = "left";
+export const DefaultAlign = 'left'
 
 // 根据当前列的选中状态判断其是否已经显示
 export const GetShowOfColumn = (col: Column) => {
-    if (col.onlyShow) return true;
+	if (col.onlyShow) return true
 
-    if (col.checked === CheckboxState.checked) return true;
+	if (col.checked === CheckboxState.checked) return true
 
-    if (col.checked === CheckboxState.notNull) return true;
+	if (col.checked === CheckboxState.notNull) return true
 
-    if (col.checked === CheckboxState.uncheck) return false;
+	if (col.checked === CheckboxState.uncheck) return false
 }
 
 // 计算单元格合并
-export const GetMergeAttrs = (row: Row, col: Column, rowIndex: number, colIndex: number, callback?: (row: Row, col: Column, rowIndex: number, colIndex: number) => TypeAttrs) => {
+export const GetMergeAttrs = (
+	row: Row,
+	col: Column,
+	rowIndex: number,
+	colIndex: number,
+	callback?: (row: Row, col: Column, rowIndex: number, colIndex: number) => TypeAttrs
+) => {
+	let merge = {
+		rowspan: 1,
+		colspan: 1
+	}
 
-    let merge = {
-        rowspan: 1,
-        colspan: 1
-    }
+	if (callback) {
+		const result = callback(row, col, rowIndex, colIndex)
 
-    if (callback) {
+		merge.rowspan = isUndefined(result.rowspan) ? 1 : result.rowspan
+		merge.colspan = isUndefined(result.colspan) ? 1 : result.colspan
+	}
 
-        const result = callback(row, col, rowIndex, colIndex);
-
-        merge.rowspan = isUndefined(result.rowspan) ? 1 : result.rowspan;
-        merge.colspan = isUndefined(result.colspan) ? 1 : result.colspan;
-    }
-
-    return merge;
+	return merge
 }
 
 /**
  * 获取树形表格的下拉之后的偏移量
  * @param row 当前行
- * @returns 
+ * @returns
  */
 export const GetTreePaddingLeftStyle = (row: Row) => {
-    const style: CSSProperties = {};
-    if (row.level) {
-
-        let width = (row.level || 0) * 4 + 18
+	const style: CSSProperties = {}
+	if (row.level) {
+		let width = (row.level || 0) * 4 + 18
 
 		if (row.level && (!row.children || !row.children.length)) {
 			width += 18
 		}
 
-        style.paddingLeft = `${width}px`;
-    }
-    return style;
+		style.paddingLeft = `${width}px`
+	}
+	return style
 }
 
 /**
@@ -62,19 +65,19 @@ export const GetTreePaddingLeftStyle = (row: Row) => {
  * @param col 列信息
  */
 export const GetScrollClass = (col: Column, classList: string[]) => {
-    const arr = classList || [];
+	const arr = classList || []
 
-    if (col.scrollLeft) {
-        arr.push("scroll-left");
-    }
-    if (col.scrollRight) {
-        arr.push("scroll-right");
-    }
-    if (col.onReSize) {
-        arr.push("resize");
-    }
+	if (col.scrollLeft) {
+		arr.push('scroll-left')
+	}
+	if (col.scrollRight) {
+		arr.push('scroll-right')
+	}
+	if (col.onReSize) {
+		arr.push('resize')
+	}
 
-    return arr;
+	return arr
 }
 
 /**
@@ -82,18 +85,18 @@ export const GetScrollClass = (col: Column, classList: string[]) => {
  * @param col 列信息
  */
 export const GetPositionStyle = (col: Column) => {
-    // 获取每行的定位属性
-    const style: CSSProperties = {};
-    if (col.fixed === "left") {
-        style.left = `${col.left}px`;
-        style.zIndex = 1;
-    }
-    if (col.fixed === "right") {
-        style.right = `${col.right}px`;
-        style.zIndex = 1;
-    }
+	// 获取每行的定位属性
+	const style: CSSProperties = {}
+	if (col.fixed === 'left') {
+		style.left = `${col.left}px`
+		style.zIndex = 1
+	}
+	if (col.fixed === 'right') {
+		style.right = `${col.right}px`
+		style.zIndex = 1
+	}
 
-    return style;
+	return style
 }
 
 /**
@@ -101,23 +104,23 @@ export const GetPositionStyle = (col: Column) => {
  * @param col 列信息
  */
 export const GetTextStyle = (col: Column) => {
-    const style: CSSProperties = {};
+	const style: CSSProperties = {}
 
-    if (col.align) {
-        switch (col.align) {
-            case "right":
-                style["justify-content"] = "flex-end";
-                break;
-            case "center":
-                style["justify-content"] = "center";
-                break;
-            default:
-                style["justify-content"] = "flex-start";
-                break;
-        }
-    }
+	if (col.align) {
+		switch (col.align) {
+			case 'right':
+				style['justify-content'] = 'flex-end'
+				break
+			case 'center':
+				style['justify-content'] = 'center'
+				break
+			default:
+				style['justify-content'] = 'flex-start'
+				break
+		}
+	}
 
-    return style;
+	return style
 }
 
 /**
@@ -125,35 +128,34 @@ export const GetTextStyle = (col: Column) => {
  * @param rect 矩形配置信息
  */
 export const GetStyleOfColWidth = (width = 48, minWidth?: number, maxWidth?: number) => {
-    const style: CSSProperties = {
-        width: `${width}px`,
-        minWidth: `${minWidth || width}px`,
-        maxWidth: `${maxWidth || width}px`,
-    };
+	const style: CSSProperties = {
+		width: `${width}px`,
+		minWidth: `${minWidth || width}px`,
+		maxWidth: `${maxWidth || width}px`
+	}
 
-    return style;
+	return style
 }
 
 /**
  * 根据传入的配置返回文字的样式
  * @param rect 矩形配置信息
  */
-export const GetStyleOfCol = (rect: Column,last=false) => {
+export const GetStyleOfCol = (rect: Column, last = false) => {
+	// 获取矩形配置
+	const { colWidth, minWidth, maxWidth } = rect
 
-    // 获取矩形配置
-    const { colWidth, minWidth, maxWidth } = rect;
+	const style: CSSProperties = {
+		width: colWidth ? `${colWidth}px` : void 0,
+		minWidth: minWidth ? `${minWidth}px` : void 0,
+		maxWidth: maxWidth ? `${maxWidth}px` : void 0
+	}
 
-    const style: CSSProperties = {
-        width: colWidth ? `${colWidth}px` : void 0,
-        minWidth: minWidth ? `${minWidth}px` : void 0,
-        maxWidth: maxWidth ? `${maxWidth}px` : void 0,
-    };
+	if (last) {
+		style.width = 'auto'
+	}
 
-    if(last){
-        style.width = "auto";
-    }
-
-    return style;
+	return style
 }
 
 /**
@@ -161,55 +163,54 @@ export const GetStyleOfCol = (rect: Column,last=false) => {
  * @param rect 矩形配置信息
  */
 export const GetStyleOfRect = (rect: Column) => {
+	// 获取矩形配置
+	const { colWidth, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect
 
-    // 获取矩形配置
-    const { colWidth, minWidth, maxWidth, align, ellipsis, fixed, left, right } = rect;
+	const style: CSSProperties = {
+		width: colWidth ? `${colWidth}px` : void 0,
+		minWidth: minWidth ? `${minWidth}px` : void 0,
+		maxWidth: maxWidth ? `${maxWidth}px` : void 0
+	}
 
-    const style: CSSProperties = {
-        width: colWidth ? `${colWidth}px` : void 0,
-        minWidth: minWidth ? `${minWidth}px` : void 0,
-        maxWidth: maxWidth ? `${maxWidth}px` : void 0,
-    };
+	if (align) {
+		switch (align) {
+			case 'right':
+				style['justify-content'] = 'flex-end'
+				break
+			case 'center':
+				style['justify-content'] = 'center'
+				break
+			default:
+				style['justify-content'] = 'flex-start'
+				break
+		}
+	}
 
-    if (align) {
-        switch (align) {
-            case "right":
-                style["justify-content"] = "flex-end";
-                break;
-            case "center":
-                style["justify-content"] = "center";
-                break;
-            default:
-                style["justify-content"] = "flex-start";
-                break;
-        }
-    }
+	if (fixed) {
+		if (isNumber(left)) {
+			style.position = 'sticky'
+			style.left = `${left}px`
+		}
 
-    if (fixed) {
-        if (isNumber(left)) {
-            style.position = "sticky";
-            style.left = `${left}px`
-        }
+		if (isNumber(right)) {
+			style.position = 'sticky'
+			style.right = `${right}px`
+		}
+	}
 
-        if (isNumber(right)) {
-            style.position = "sticky";
-            style.right = `${right}px`
-        }
-    }
+	// 如果文字需要超出...
+	if (ellipsis) {
+		style.whiteSpace = 'nowrap'
+		style.overflow = 'hidden'
+		style.textOverflow = 'ellipsis'
+	}
 
-    // 如果文字需要超出...
-    if (ellipsis) {
-        style.whiteSpace = "nowrap";
-        style.overflow = "hidden";
-        style.textOverflow = "ellipsis";
-    }
-
-    return style;
+	return style
 }
 
 /**
  * 通过Size 获取vars 变量
- * @param size 
+ * @param size
  */
 export const GetStyleVarsBySize = ({
 	size = Size.medium,
@@ -554,6 +555,8 @@ export const getGroupRows = (
 
 		for (const item of rows) {
 			const row = { ...item }
+			// 添加对应得行号
+			row.index = rows.indexOf(item)
 			// 给当前行附加对应得行
 			row.level = level
 			// 给当前行附加对应得父级
@@ -591,19 +594,18 @@ export const getGroupRows = (
  * @param state 当前的排序状态
  */
 export const getSortState = (state: SortOrder = SortOrder.default) => {
-
-    // 无序是需要改变为升序
-    switch (state) {
-        // 升序默认修改为降序
-        case SortOrder.ascend:
-            return SortOrder.descend
-        // 降序修改为无序
-        case SortOrder.descend:
-            return SortOrder.default;
-        // 无序修改为升序
-        default:
-            return SortOrder.ascend
-    }
+	// 无序是需要改变为升序
+	switch (state) {
+		// 升序默认修改为降序
+		case SortOrder.ascend:
+			return SortOrder.descend
+		// 降序修改为无序
+		case SortOrder.descend:
+			return SortOrder.default
+		// 无序修改为升序
+		default:
+			return SortOrder.ascend
+	}
 }
 
 /**
@@ -612,13 +614,12 @@ export const getSortState = (state: SortOrder = SortOrder.default) => {
  * @returns 最新的状态值
  */
 export const getChangeCheckState = (state?: CheckboxState) => {
+	// 修改当前的行选中状态
+	if (state === CheckboxState.checked) {
+		return CheckboxState.uncheck
+	}
 
-    // 修改当前的行选中状态
-    if (state === CheckboxState.checked) {
-        return CheckboxState.uncheck;
-    }
-
-    return CheckboxState.checked;
+	return CheckboxState.checked
 }
 
 /**
@@ -628,20 +629,19 @@ export const getChangeCheckState = (state?: CheckboxState) => {
  * @returns 计算出的状态
  */
 export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.uncheck) => {
+	// 获取自己所有的状态
+	const combine = new Set(rows.filter(row => !row.disable).map(row => row.checked || CheckboxState.uncheck))
 
-    // 获取自己所有的状态
-    const combine = new Set(rows.filter(row=>!row.disable).map(row => row.checked || CheckboxState.uncheck));
-
-    if (combine.size === 0) {
-        // 自动为空的时候返回不选中
-        return State;
-    } else if (combine.size === 1) {
-        // 全部选中或者全部未选中直接返回相同对象
-        return Array.from(combine)[0];
-    } else {
-        // 子集的状态不统一返回不为空
-        return CheckboxState.notNull;
-    }
+	if (combine.size === 0) {
+		// 自动为空的时候返回不选中
+		return State
+	} else if (combine.size === 1) {
+		// 全部选中或者全部未选中直接返回相同对象
+		return Array.from(combine)[0]
+	} else {
+		// 子集的状态不统一返回不为空
+		return CheckboxState.notNull
+	}
 }
 
 /**
@@ -650,25 +650,27 @@ export const computedCheckStateByRows = (rows: Row[], State = CheckboxState.unch
  * @param cb 对应得递归函数
  * @param isBefore 在递归前执行
  */
-export const DeepChildren = <T extends Children<T>>(cb: (item: T, parent?: T, index?: number) => void, children?: T[], parent?: T, isBefore = true) => {
+export const DeepChildren = <T extends Children<T>>(
+	cb: (item: T, parent?: T, index?: number) => void,
+	children?: T[],
+	parent?: T,
+	isBefore = true
+) => {
+	if (children && children.length) {
+		for (const item of children) {
+			if (isBefore) {
+				cb(item, parent, children.indexOf(item))
+			}
 
-    if (children && children.length) {
+			if (item.children && item.children.length) {
+				DeepChildren(cb, item.children, item, isBefore)
+			}
 
-        for (const item of children) {
-
-            if (isBefore) {
-                cb(item, parent, children.indexOf(item))
-            }
-
-            if (item.children && item.children.length) {
-                DeepChildren(cb, item.children, item, isBefore);
-            }
-
-            if (!isBefore) {
-                cb(item, parent, children.indexOf(item))
-            }
-        }
-    }
+			if (!isBefore) {
+				cb(item, parent, children.indexOf(item))
+			}
+		}
+	}
 }
 
 /**
@@ -678,21 +680,19 @@ export const DeepChildren = <T extends Children<T>>(cb: (item: T, parent?: T, in
  * @param isBefore 在递归前执行
  */
 export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T) => void, isBefore = true) => {
+	if (item.parent) {
+		if (isBefore) {
+			cb(item.parent, item)
+		}
 
-    if (item.parent) {
+		if (item.parent.parent) {
+			DeepParent(item.parent, cb)
+		}
 
-        if (isBefore) {
-            cb(item.parent, item)
-        }
-
-        if (item.parent.parent) {
-            DeepParent(item.parent, cb);
-        }
-
-        if (!isBefore) {
-            cb(item.parent, item)
-        }
-    }
+		if (!isBefore) {
+			cb(item.parent, item)
+		}
+	}
 }
 
 /**
@@ -700,32 +700,35 @@ export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T
  * @param row 当前行
  */
 export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState) => {
+	const changes: (Row | Column)[] = []
 
-    const changes: (Row | Column)[] = []
+	changes.push(row)
 
-    changes.push(row)
+	// 获取当前的选中状态
+	const newCheckState = state || getChangeCheckState(row.checked)
+	// 修改当前行的状态
+	row.checked = newCheckState
+	// 修改子集的状态
+	if (row.children && row.children.length) {
+		DeepChildren(
+			(item, parent) => {
+				changes.push(item)
+				if (parent) {
+					item.checked = parent.checked
+				}
+			},
+			row.children,
+			row
+		)
+	}
 
-    // 获取当前的选中状态
-    const newCheckState = state || getChangeCheckState(row.checked);
-    // 修改当前行的状态
-    row.checked = newCheckState;
-    // 修改子集的状态
-    if (row.children && row.children.length) {
-        DeepChildren((item, parent) => {
-            changes.push(item)
-            if (parent) {
-                item.checked = parent.checked;
-            }
-        }, row.children, row)
-    }
+	// 重新计算所有父级得状态
+	DeepParent(row, (parent, item) => {
+		changes.push(parent)
+		parent.checked = getCheckStateFromChildren(parent, CheckboxState.checked)
+	})
 
-    // 重新计算所有父级得状态
-    DeepParent(row, (parent, item) => {
-        changes.push(parent)
-        parent.checked = getCheckStateFromChildren(parent, CheckboxState.checked);
-    })
-
-    return changes;
+	return changes
 }
 
 /**
@@ -734,39 +737,39 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
  * @param state 默认的状态
  */
 export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxState.checked) => {
-    // 已经选中的数量
-    let checked = 0;
-    // 未被选中的数据
-    let unCheck = 0;
-    // 部分被选中的状态
-    let notNull = 0;
+	// 已经选中的数量
+	let checked = 0
+	// 未被选中的数据
+	let unCheck = 0
+	// 部分被选中的状态
+	let notNull = 0
 
-    if (Array.isArray(col.children)) {
-        // 统计所有的状态
-        for (const item of col.children) {
-            switch (item.checked) {
-                case CheckboxState.checked:
-                    checked++;
-                    break;
-                case CheckboxState.notNull:
-                    notNull++;
-                    break;
-                default:
-                    unCheck++;
-                    break;
-            }
-        }
+	if (Array.isArray(col.children)) {
+		// 统计所有的状态
+		for (const item of col.children) {
+			switch (item.checked) {
+				case CheckboxState.checked:
+					checked++
+					break
+				case CheckboxState.notNull:
+					notNull++
+					break
+				default:
+					unCheck++
+					break
+			}
+		}
 
-        if (checked === col.children.length) {
-            return CheckboxState.checked;
-        } else if (unCheck === col.children.length) {
-            return CheckboxState.uncheck;
-        } else {
-            return CheckboxState.notNull;
-        }
-    }
+		if (checked === col.children.length) {
+			return CheckboxState.checked
+		} else if (unCheck === col.children.length) {
+			return CheckboxState.uncheck
+		} else {
+			return CheckboxState.notNull
+		}
+	}
 
-    return state;
+	return state
 }
 
 /**
@@ -775,10 +778,10 @@ export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxSta
  * @param state 需要修改的状态
  */
 export const changeCheckState = (row: Row, state?: CheckboxState) => {
-    // 获取当前的选中状态
-    const newCheckState = state || getChangeCheckState(row.checked);
-    // 修改当前行的状态
-    row.checked = newCheckState;
+	// 获取当前的选中状态
+	const newCheckState = state || getChangeCheckState(row.checked)
+	// 修改当前行的状态
+	row.checked = newCheckState
 }
 
 /**
@@ -789,18 +792,16 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
  * @returns 需要被操作的数组
  */
 export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
+	// 获取原有的位置
+	const oldIndex = arr.indexOf(item)
 
-    // 获取原有的位置
-    const oldIndex = arr.indexOf(item);
+	if (oldIndex === index) return arr
 
-    if (oldIndex === index) return arr;
+	index = oldIndex > index ? index : index - 1
+	// 删除原有的对象
+	arr.splice(oldIndex, 1)
+	// 将对象插入到新的文字
+	arr.splice(index, 0, item)
 
-    index = oldIndex > index ? index : index - 1;
-    // 删除原有的对象
-    arr.splice(oldIndex, 1);
-    // 将对象插入到新的文字
-    arr.splice(index, 0, item);
-
-
-    return arr;
+	return arr
 }

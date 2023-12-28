@@ -631,7 +631,7 @@ const Table = defineComponent({
 						{
 							// 每个列信息的渲染
 							slots[col.dataIndex] ? (
-								slots[col.dataIndex]!({ index: rowIndex, ...row })
+								slots[col.dataIndex]!(row)
 							) : (
 								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
 									{row[col.dataIndex]}

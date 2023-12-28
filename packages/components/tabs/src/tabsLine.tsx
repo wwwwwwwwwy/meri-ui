@@ -8,6 +8,7 @@ import { defineComponent, h, nextTick, computed, ref, watch, provide, inject } f
 import { useCurrentElement, useResizeObserver } from '@vueuse/core'
 import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from 'meri-icon'
 import { tabsProps } from './tabsProps'
+import * as components from "meri-icon";
 
 export default defineComponent({
 	name: 'tabsLine',
@@ -67,8 +68,8 @@ export default defineComponent({
 				x = Math.ceil(activeRect.left - listRect.left + ((wh - 40) / 2))
 
 			} else {
-				barStyle.value['--bar-width'] = `${active.clientWidth - 8}px`
-				x = Math.ceil(activeRect.left - listRect.left + 4)
+				barStyle.value['--bar-width'] = `${active.clientWidth - 26}px`
+				x = Math.ceil(activeRect.left - listRect.left + 12)
 			}
 
 			barStyle.value['--bar-transform'] = `translateX(${x}px)`
@@ -154,7 +155,7 @@ export default defineComponent({
 
 		return () => {
 
-			// 获取插槽
+			// 获取后置插槽
 			const getRenderSlot = (item: any) => {
 				if (item?.renderSlot?.component) {
 					return (
@@ -170,7 +171,34 @@ export default defineComponent({
 
 				return null
 			}
+			// 获取前置插槽
+			const getRenderPreSlot = (item: any) => {
+				if (item?.renderPreSlot?.iconName) {
+					
+					const CurrenIcon = components[item?.renderPreSlot?.iconName];
+					let iconColor = item?.renderPreSlot.iconColor || ''
+					return (
+						<CurrenIcon 
+							style={item?.renderPreSlot?.style} 
+							class='m-tabs-pre-slot'
+							size={item?.renderPreSlot.iconSize || 16}
+							color={valueId.value === item?.id ? `var(--blue-500)` : iconColor}></CurrenIcon>
+					)
+				}
 
+				if (item?.renderPreSlot?.html) {
+					return (<div class='m-tabs-pre-slot' style={item?.renderPreSlot?.style}
+								 innerHTML={item?.renderPreSlot?.html}></div>)
+				}
+
+				if (item?.renderPreSlot?.component) {
+					return (
+						<div class='m-tabs-pre-slot' style={item?.renderPreSlot?.style}>
+							{item?.renderPreSlot?.component}
+						</div>)
+				}
+				return null
+			}
 			return (
 				<div {...tabsAttr.value}>
 					<div class='m-tabs-body'>
@@ -181,6 +209,7 @@ export default defineComponent({
 									props.data.map((item: any, index: number) => {
 										return (
 											<li {...itemAttr(item, index)}>
+												{getRenderPreSlot(item)}
 												{slots[item.slotName]?.({item, index}) || <span class="m-tabs-name">{item.name}</span>}
 												{getRenderSlot(item)}
 											</li>

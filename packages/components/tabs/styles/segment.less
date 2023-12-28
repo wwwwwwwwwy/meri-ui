@@ -17,8 +17,18 @@
 
     &-slot {
       display: inline-flex;
-      padding: 0 4px;
+      padding: 0 8px;
       position: relative;
+    }
+
+    &-pre-slot {
+      margin-right: 4px;
+      display: flex;
+      align-items: center
+    }
+
+    &-pre-slot-active {
+      color: var(--blue-500);
     }
 
     &-list {
@@ -75,7 +85,7 @@
       &--active {
         color: var(--blue-500);
 
-        .m-tabs-name {
+        .m-tabs-name, .m-tabs-slot, .m-tabs-pre-slot {
           font-weight: 700;
         }
       }
