@@ -1,8 +1,8 @@
 <!--
  * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
  * @Date: 2023-08-03 14:42:34
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-12-12 10:50:18
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2023-12-28 14:50:07
  * @FilePath: \meri-ui\guide\updateLog.md
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -240,3 +240,16 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.25
     -   组件 [级联选择器 Cascader] 修复禁用项无法展开问题、修复 lastStage 下，childrenKey 无效问题
     -   组件 [表格 Table] 添加对表头的插槽的列信息回调
+-   3.1.26
+    -   组件 [级联选择器 Cascader] 修复hover触发方式，仅末级可选不生效；修复hover触发方式，hover无子集的节点，上一个节点的子集无法收起；禁用时隐藏clear图标；修复多选有默认选中项时错位；修复节点过长时，搜索错位；
+    -   组件 [树 Tree] [树 TreeSelect] 添加节点的鼠标移入移出事件
+-   3.1.27
+    -   组件[级联选择器 Cascader]新增自定义节点功能；修复异步更新modelValue值不生效
+    -   组件[穿梭框 Transfer]点击清空按钮，保留左侧禁用选中效果
+-   3.1.28
+    -   组件[级联选择器 Cascader]clear事件未清空v-model绑定值、修复多选选中项超长时，数据显示错位级popver的padding修改、修复多选无子集时，点击报错
+    -   组件[侧弹窗 drawer] 点击外部元素关闭增加可设置忽略的类名，设置后点击当前类名下的元素不进行关闭弹窗
+-   3.1.29
+    -   样式 (提示说明 Tips) 修改指令tips字体大小，增加黑色透明tips边框颜色
+-   -   待发版
+    -   组件[页签 Tabs]增加前置插槽的功能

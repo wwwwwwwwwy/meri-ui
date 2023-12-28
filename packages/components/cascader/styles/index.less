@@ -9,7 +9,7 @@
     box-sizing: border-box;
     //height: 32px;
     line-height: 32px;
-    padding: 0 12px;
+    padding: 0 8px 0 12px;
     border: 1px solid var(--gray-400);
     border-radius: 4px;
     display: flex;
@@ -36,6 +36,7 @@
         height: 30px;
         line-height: 30px;
         font-size: 14px;
+        width: 100%;
 
         &:focus-visible {
           outline: none;
@@ -102,6 +103,7 @@
             width: 16px;
             height: 16px;
             margin-left: 5px;
+            cursor: pointer;
           }
         }
 
@@ -126,6 +128,12 @@
       &:hover {
         border-color: var(--gray-400);
       }
+
+      .m-cascader__result_multiple .tags .tags__search {
+
+        background: var(--gray-200);
+      }
+
     }
 
     &.readonly {
@@ -245,6 +253,13 @@
       display: flex;
       align-items: center;
 
+      &__name {
+        flex: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
       .active {
         color: var(--blue-500);
       }
@@ -273,6 +288,7 @@
 
 .cascader-popver {
   max-width: 420px;
+  padding: 8px 4px 4px 8px !important;
 
   .select-count {
     display: flex;
@@ -282,10 +298,10 @@
       background: var(--gray-200);
       border-radius: 2px;
       padding: 0 8px;
-      height: 24px;
       line-height: 24px;
       margin-bottom: 4px;
       margin-right: 4px;
+
     }
   }
 }

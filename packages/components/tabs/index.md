@@ -24,6 +24,12 @@ sidebarDepth: 2
 
 </demo>
 
+### 前置标签
+
+<demo src="./test/preIcon.vue" langue="vue"  title="Demo演示" desc="自定义前置标签">
+
+</demo>
+
 ## API
 
 ### Attributes
@@ -36,7 +42,7 @@ sidebarDepth: 2
 | size                  | string | `large` - `medium` - `small`                      | medium | tabs大小，line模式下只有`large` - `medium`可选 |
 | item-width            | string | -                                                 | -      | 每一个tabs-item的width设置                 |
 | renderSlot            | object | ` {component:component,html:string,style:object}` | -      | item中的插槽渲染                           |
-
+| renderPreSlot            | object | ` {component:component,html:string,style:object,iconName: string,iconSize: number,iconColor: string}` | -      | item中的前置插槽渲染 
 ### Events
 
 | 名称     | 类型                                   | 可选值 | 默认值 | 说明     |

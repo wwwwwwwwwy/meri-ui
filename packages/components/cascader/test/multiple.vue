@@ -12,12 +12,13 @@
     <section>
       <div>回显tag模式(可自定义标签宽度)</div>
       <m-cascader
+          v-model="selectValue2"
           :options="list1"
           multiple
           clearable
           :showSelectCount="false"
           caption="标签标签"
-          :maxTagCount="0"
+          :maxTagCount="1"
           :multipleTagsMaxHeight="100"
           @change="change"
       >
@@ -36,7 +37,6 @@
     </section>
   </div>
 </template>
-
 <script
     setup
     lang="ts"
@@ -46,6 +46,9 @@ import {ref} from 'vue'
 const selectValue = ref([])
 const selectValue1 = ref([])
 const selectValue2 = ref(['1-1-1', '1-3'])
+setTimeout(() => {
+  selectValue2.value.push('1-2')
+}, 3000)
 const list = ref([
   {
     id: '1',
@@ -120,7 +123,7 @@ const list1 = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1'
+            name: '选项1选项1选项1选项1选项1选项1选项1选项1选项1选项1选项1-1-1'
           }
         ]
       },
@@ -238,10 +241,9 @@ setTimeout(() => {
 }, 1000)
 
 const change = (data) => {
-  console.log("多选选中：",data)
+  console.log("多选选中：", data)
 }
 </script>
-
 <style
     lang="less"
     scoped

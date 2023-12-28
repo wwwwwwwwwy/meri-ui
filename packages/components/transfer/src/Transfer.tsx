@@ -14,12 +14,12 @@ const Transfer = defineComponent({
     },
     setup(props, {slots, attrs, emit}) {
         const treeProps = reactive({
-			...props,
-			...attrs,
-			multiple: true,
-			checkStrictly: !props.linkage,
-			data: _.cloneDeep(props.data)
-		})
+            ...props,
+            ...attrs,
+            multiple: true,
+            checkStrictly: !props.linkage,
+            data: _.cloneDeep(props.data)
+        })
         // 左侧树组件绑定的modelValue值
         let treeModelValue = [] as string[];
         let isNextTick = false;
@@ -177,10 +177,13 @@ const Transfer = defineComponent({
         // 设置树形结构全部取消选中
         const setMulDataUncheck = (data: Array<TreeNode>) => {
             data.forEach(d => {
-                d.checked = 'uncheck';
-                if (d.children && d.children.length) {
-                    setMulDataUncheck(d.children);
+                if (!d.disabled) {
+                    d.checked = 'uncheck';
+                    if (d.children && d.children.length) {
+                        setMulDataUncheck(d.children);
+                    }
                 }
+
                 return d;
             });
         }
@@ -188,7 +191,7 @@ const Transfer = defineComponent({
         // 设置一维结构全部取消选中
         const setMulDataUnSelected = (data: Array<TreeNode>) => {
             data.forEach(d => {
-                d.checked = 'uncheck';
+                !d.disabled && (d.checked = 'uncheck');
                 return d;
             });
         }
@@ -337,7 +340,7 @@ const Transfer = defineComponent({
                 const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
                     <span
-                        class='m-transfer-selected-item__text'
+                        class="m-transfer-selected-item__text"
                         v-ellipsis
                     >{name}</span>
                     <IconMeriComponentCancel
@@ -394,7 +397,6 @@ const Transfer = defineComponent({
                         </article>
                     }
                 </div>
-
                 <m-button
                     type="link"
                     size="medium"
@@ -402,7 +404,6 @@ const Transfer = defineComponent({
                     onClick={handleEmpty}
                 >清空
                 </m-button>
-
             </section>
 
             // 右侧选中内容
