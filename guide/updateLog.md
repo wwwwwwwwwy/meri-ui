@@ -249,4 +249,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 表格列插槽中新增返回 index 属性，删除解构相关的操作
 -   3.1.31 `2023-12-29 16:13:08`
     -   组件[页签 Tabs]修改选中态的文字样式
+-   待发版
+    -   组件[树 Tree] 只有一级节点时删除展开节点的icon占位
+    -   组件[级联选择器 Cascader]新增dropPanelSingleWidth属性，自定义下拉看板每一层级的宽度;
 

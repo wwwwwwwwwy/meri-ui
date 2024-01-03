@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-12-19
+ * @LastEditTime: 2024-01-03
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -47,11 +47,12 @@ const Tree = defineComponent({
         const searchSelected:Ref<Set<TreeNode>> = ref(new Set())
         //当前选中节点
         const currentSelectNode:Ref<TreeNode|null> = ref(null)
-
+        const maxLv = ref(0)
         //将树扁平化转为一维数组，解决虚拟列表问题
         const flatten = (list:Array<TreeNode>,lv:number,parent:TreeNode|null)=>{
             let arr:Array<TreeNode> = []
             list.forEach((node)=>{
+                maxLv.value = Math.max(maxLv.value,lv)
                 node.lv = lv
                 node.visible = props.defaultExpandAll || lv===0
                 node.parent = parent
@@ -98,6 +99,7 @@ const Tree = defineComponent({
             return ids
         }
         const nodeList = computed(() => {
+            maxLv.value = 0
 			return flatten(source.value,0,null)
 		})
         props.modelValue.forEach(item=>{
@@ -692,7 +694,9 @@ const Tree = defineComponent({
         const renderFn = () => {
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
-                // let hasChildren = props.searchAsTree && props.filterValue? parentIsTarget?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length:node[nodeChildren]?.length
+                if(maxLv.value===0){
+                    return null   
+                }
                 let hasChildren = props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
                 ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
                 :node[nodeChildren]?.length
