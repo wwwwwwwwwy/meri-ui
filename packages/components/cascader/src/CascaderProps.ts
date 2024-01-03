@@ -143,7 +143,12 @@ const CascaderProps = {
     multipleTagsMaxHeight: {
         type: Number,
         default: 0
-    }
+    },
+    // 下拉看板每一层级的宽度，若不设置，默认为触发器width的一半
+    dropPanelSingleWidth: {
+        type: Number,
+        default: 0
+    },
 }
 
 export {CascaderProps, Trigger};
