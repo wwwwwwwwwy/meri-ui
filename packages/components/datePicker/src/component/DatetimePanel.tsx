@@ -54,6 +54,7 @@ const DatetimePanel = defineComponent({
         // 事件 - 时间点变更
         const handleTimeChange = (value: string) => {
             timeResult.value = value;
+
             dateResult.value && emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
         }
 
@@ -70,6 +71,11 @@ const DatetimePanel = defineComponent({
 
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
+            if (value) {
+                if (scopeData.value.scopeDateStart === value && scopeData.value.timeStart) {
+                    timeResult.value = scopeData.value.timeStart
+                }
+            }
             dateResult.value = value;
             emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
 
