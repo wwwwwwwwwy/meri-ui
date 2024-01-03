@@ -94,10 +94,10 @@ const DatetimePanel = defineComponent({
             emit('cancle');
         }
         // timePicker组件属性
-        let timePickerProps = Object.assign(attrs.timePicker, {
+        let timePickerProps = computed(() => Object.assign(attrs.timePicker, {
             modelValue: timeResult.value,
             scopeTime: scopeData.value.scopeTime,
-        })
+        }))
         const renderUI = () => {
             return (
                 <div
@@ -115,7 +115,7 @@ const DatetimePanel = defineComponent({
                         <div class='time-picker'>
                             <div class='time-picker__banner'>选择时间</div>
                             <TimePickerPanel
-                                {...timePickerProps}
+                                {...timePickerProps.value}
                                 onChange={handleTimeChange}
                             />
                         </div>
