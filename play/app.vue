@@ -26,7 +26,7 @@ export default defineComponent({
 					'0': index,
 					'1': 100 - index,
 					'2': index,
-					'3': `占位文字-${index}`,
+					'3': `asdfasdfasdfasfasdfasdfasdfasdfasdfazsdfadfghsdfgqdsfgasdfgsdfg`,
 					'4': `占位文字-${index}`,
 					'5': `占位文字`,
 					'6': `占位文字-${index}`,
@@ -55,25 +55,18 @@ export default defineComponent({
 				desc: '注释内容2',
 				width: 200,
 				descIcon: 'IconMeriActionPublish'
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头3`,
-				desc: '注释内容3',
-				weight: 1,
-				descIcon: 'IconMeriActionSetting'
 			}
 		])
 
 		const mergeMethod = (row: any, col: any, rowIndex: number, colIndex: number) => {
 			if (rowIndex == 0 && (colIndex == 0 || colIndex == 2)) {
 				return {
-					rowspan: 3,
+					rowspan: 2,
 					colspan: 1
 				}
 			}
 
-			if ((rowIndex == 1 || rowIndex == 2) && (colIndex == 0 || colIndex == 2)) {
+			if ((rowIndex == 1) && (colIndex == 0 || colIndex == 2)) {
 				return {
 					rowspan: 0
 				}
