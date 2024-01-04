@@ -252,5 +252,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.32 `2024-01-03 21:02:17`
     -   组件[树 Tree] 只有一级节点时删除展开节点的icon占位
     -   组件[级联选择器 Cascader]新增dropPanelSingleWidth属性，自定义下拉看板每一层级的宽度;
-
+-   待发版
+    -   组件[级联选择器 Cascader]修复多选宽度小时，选择框变形
 
