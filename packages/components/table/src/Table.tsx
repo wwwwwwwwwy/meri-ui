@@ -565,8 +565,8 @@ const Table = defineComponent({
 			// 判断是否需要定位
 			const style: CSSProperties = {
 				// position: 'absolute',
-				top: 0,
-				bottom: 0,
+				// top: 0,
+				// bottom: 0,
 				height: 'auto'
 			}
 			if (hasFixedLeft.value) {

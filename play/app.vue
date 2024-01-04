@@ -20,7 +20,7 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(4).map(index => {
+			_.range(50).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': index,
