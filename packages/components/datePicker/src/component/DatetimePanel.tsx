@@ -54,6 +54,7 @@ const DatetimePanel = defineComponent({
         // 事件 - 时间点变更
         const handleTimeChange = (value: string) => {
             timeResult.value = value;
+
             dateResult.value && emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
         }
 
@@ -70,6 +71,11 @@ const DatetimePanel = defineComponent({
 
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
+            if (value) {
+                if (scopeData.value.scopeDateStart === value && scopeData.value.timeStart) {
+                    timeResult.value = scopeData.value.timeStart
+                }
+            }
             dateResult.value = value;
             emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
 
@@ -94,10 +100,10 @@ const DatetimePanel = defineComponent({
             emit('cancle');
         }
         // timePicker组件属性
-        let timePickerProps = Object.assign(attrs.timePicker, {
+        let timePickerProps = computed(() => Object.assign(attrs.timePicker, {
             modelValue: timeResult.value,
             scopeTime: scopeData.value.scopeTime,
-        })
+        }))
         const renderUI = () => {
             return (
                 <div
@@ -115,7 +121,7 @@ const DatetimePanel = defineComponent({
                         <div class='time-picker'>
                             <div class='time-picker__banner'>选择时间</div>
                             <TimePickerPanel
-                                {...timePickerProps}
+                                {...timePickerProps.value}
                                 onChange={handleTimeChange}
                             />
                         </div>
