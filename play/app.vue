@@ -1,31 +1,32 @@
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
-			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例呜呜呜</span></template>
-
-			<template #1="item">
-				<m-input v-model="item[0]"></m-input>
-				{{JSON.stringify(item)}}
-				<!-- <m-button type="primary" size="small">按钮{{ JSON.stringify(item) }}</m-button> -->
-			</template>
+		<m-table
+			:columns="list"
+			:dataSource="data"
+			:setting="true"
+			@checkedChange="console.log"
+			:mergeMethod="mergeMethod"
+			:checkbox="true"
+			:columnLine="true"
+		>
 		</m-table>
 	</div>
 </template>
 
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
+import { defineComponent, ref } from 'vue'
 import _ from 'lodash'
 export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(20).map(index => {
+			_.range(50).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': index,
 					'1': 100 - index,
 					'2': index,
-					'3': `占位文字-${index}`,
+					'3': `asdfasdfasdfasfasdfasdfasdfasdfasdfazsdfadfghsdfgqdsfgasdfgsdfg`,
 					'4': `占位文字-${index}`,
 					'5': `占位文字`,
 					'6': `占位文字-${index}`,
@@ -54,17 +55,30 @@ export default defineComponent({
 				desc: '注释内容2',
 				width: 200,
 				descIcon: 'IconMeriActionPublish'
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头3`,
-				desc: '注释内容3',
-				weight: 1,
-				descIcon: 'IconMeriActionSetting'
 			}
 		])
 
-		return { list, data }
+		const mergeMethod = (row: any, col: any, rowIndex: number, colIndex: number) => {
+			if (rowIndex == 0 && (colIndex == 0 || colIndex == 2)) {
+				return {
+					rowspan: 2,
+					colspan: 1
+				}
+			}
+
+			if ((rowIndex == 1) && (colIndex == 0 || colIndex == 2)) {
+				return {
+					rowspan: 0
+				}
+			}
+
+			return {
+				rowspan: 1,
+				colspan: 1
+			}
+		}
+
+		return { list, data, mergeMethod }
 	}
 })
 </script>

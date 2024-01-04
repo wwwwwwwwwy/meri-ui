@@ -2,7 +2,7 @@
  * @Author: guoxiaohuan
  * @Date: 2023-03-27 20:52:16
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-04-03 10:57:12
+ * @LastEditTime: 2023-12-29 20:00:49
  * @Description: 
  */
 // @ts-nocheck
@@ -42,22 +42,26 @@ const Badge = defineComponent({
             // 小圆的半径
             const r = badgeWidth.value / 2;
 
-            const stlyeVars = (props.count&&props.type != "dot")? {
+            const stlyeVars = (props.count && props.type != "dot") ? {
                 top: `-6px`,
                 right: `-${r - 1}px`,
             } : {
-                    top: `-1px`,
-                    right: `-1px`,
-                }
+                top: `-1px`,
+                right: `-1px`,
+            }
 
-            const countStr = (props.count&&props.type != "dot" ) ? (props.count > 99 ? "99+" : props.count) : "";
+            const countStr = (props.count && props.type != "dot") ? (props.count > 99 ? "99+" : props.count) : "";
 
             const classList = ["badge"];
             if (props.count && props.type != "dot") {
-                classList.push("has");
+                if (props.count > 99) {
+                    classList.push("has-99");
+                } else {
+                    classList.push("has");
+                }
             }
 
-            const badge = ( props.show) ? <div ref="badge" style={stlyeVars} class={classList} type={props.type}>{countStr}</div> : null;
+            const badge = (props.show) ? <div ref="badge" style={stlyeVars} class={classList} type={props.type}>{countStr}</div> : null;
 
             return (
                 <div class="m-badge" ref="el" >

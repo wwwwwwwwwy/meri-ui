@@ -794,7 +794,7 @@ const Cascader: any = defineComponent({
                                 return (
                                     <div
                                         class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
-                                        style={{width: `${props.width / 2}px`}}
+                                        style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px`:`${props.width / 2}px`}}
                                     >
                                         {o.map((item: any) => {
                                             return (
