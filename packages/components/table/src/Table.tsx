@@ -289,7 +289,7 @@ const Table = defineComponent({
 				}
 			}
 			// 触发所有的返回回调
-			emitCheckedChange(rows)
+			emitCheckedChange(result)
 		}
 
 		// 表格的排序改变
@@ -585,10 +585,8 @@ const Table = defineComponent({
 				// 如果要合并复现框则创建合并的关系用于勾选的时候选中所有的对象
 				if (rowspan > 1) {
 					const index = tableDataSource.value.indexOf(row)
-					mergeRelation.set(row, tableDataSource.value.slice(index, rowspan))
+					mergeRelation.set(row, tableDataSource.value.slice(index, index + rowspan))
 				}
-
-				console.log(mergeRelation)
 
 				if (!rowspan) {
 					return null
