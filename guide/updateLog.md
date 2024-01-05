@@ -261,5 +261,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[级联选择器 Cascader]修复多选宽度小时，选择框变形
 -   3.1.36
     -   组件[页签 Tabs]修复页签滚动逻辑
--   待发版
+-   3.1.37
     -   组件[页签 Tabs]修复页签在滚动状态时文字过长展示异常的问题
+-   3.1.38
+    -   组件[表格 Table] 新增单元格方法cellIdFn
