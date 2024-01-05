@@ -625,6 +625,7 @@ const Table = defineComponent({
 			}
 			// 当前表格的样式集合
 			let classList = GetScrollClass(col, ['meri-table-element-td'])
+			let id = undefined
 			// 如果需要单独计算每个单元格的样式则添加对应单元格样式
 			if (isFunction(props.cellClassNameFn)) {
 				// 合并自定义的样式
@@ -632,7 +633,9 @@ const Table = defineComponent({
 
 				if (Array.isArray(customClassList)) classList = classList.concat(customClassList)
 			}
-
+			if (isFunction(props.cellIdFn)) {
+				id = props.cellIdFn(row, col)
+			}
 			// 当前表格的内联样式
 			let style = Object.assign(textStyle, paddingLeftStyle, GetPositionStyle(col))
 			if (isFunction(props.cellStyleFn)) {
@@ -640,7 +643,7 @@ const Table = defineComponent({
 				style = Object.assign({}, style, customStyle)
 			}
 			return (
-				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex}>
+				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex} id={id}>
 					<div class="meri-table-body-cell" style={style}>
 						{/* 渲染对应的下拉 */}
 						{!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}

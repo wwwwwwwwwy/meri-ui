@@ -302,6 +302,10 @@ export const treeLinkage = {
 export const cellClassNameFn = {
 	type: Function as PropType<(row: Row, col: Column) => string[]>
 }
+// 单个单元格id
+export const cellIdFn = {
+	type: Function as PropType<(row: Row, col: Column) => string>
+}
 
 // 单个单元格渲染内联样式
 export const cellStyleFn = {
@@ -325,5 +329,6 @@ export default {
 	activeRows,
 	treeLinkage,
 	cellClassNameFn,
+	cellIdFn,
 	cellStyleFn
 }
