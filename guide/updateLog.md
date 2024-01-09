@@ -266,4 +266,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.38
     -   组件[表格 Table] 新增单元格方法cellIdFn
 -   待发版
-    -   组件[日期选择器DatePicker] 修复type="datetimerange"，timePicker为‘H’时，回显错误问题
+    -   组件[日期选择器DatePicker] 修复type="datetimerange"，timePicker为‘H’时，回显错误问题；日选择面板，小于10的天数，去掉前面拼接的0
