@@ -289,7 +289,7 @@ const Table = defineComponent({
 				}
 			}
 			// 触发所有的返回回调
-			emitCheckedChange(result)
+			emitCheckedChange(result as any)
 		}
 
 		// 表格的排序改变
