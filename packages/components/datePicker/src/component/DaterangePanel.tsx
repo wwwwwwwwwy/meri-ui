@@ -127,8 +127,8 @@ const DaterangePanel = defineComponent({
                 }
             }
             return {
-                startTime: dayjs(startResult).isValid() ? startResult : '',
-                endTime: dayjs(endResult).isValid() ? endResult : ''
+                startTime: startResult,
+                endTime: endResult
             }
         })
         /*计算属性 - end*/

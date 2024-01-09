@@ -134,7 +134,8 @@ const DateTypePanel = defineComponent({
                     let preventDayItem = preventMonthEndDay - (firstDayWeek - i) + 1;
                     item = {
                         id: preventDayItem,
-                        value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
+                        // value: preventDayItem < 10 ? `0${preventDayItem}` : (preventDayItem).toString(),
+                        value: (preventDayItem).toString(),
                         type: 'prevent',
                         actualMonth: preventMonth,
                         actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value),
@@ -146,7 +147,8 @@ const DateTypePanel = defineComponent({
                     let nextDayItem = i - (currentMonthEndDay + firstDayWeek) + 1;
                     item = {
                         id: nextDayItem,
-                        value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
+                        // value: nextDayItem < 10 ? `0${nextDayItem}` : (nextDayItem).toString(),
+                        value: (nextDayItem).toString(),
                         type: 'next',
                         actualMonth: nextMonth,// 当前节点真实的月份，用于区分看板选中月
                         actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
@@ -156,7 +158,8 @@ const DateTypePanel = defineComponent({
                     const dayItem = i + 1 - firstDayWeek;
                     item = {
                         id: dayItem,
-                        value: dayItem < 10 ? `0${dayItem}` : (dayItem).toString(),
+                        // value: dayItem < 10 ? `0${dayItem}` : (dayItem).toString(),
+                        value: (dayItem).toString(),
                         type: '',
                         actualMonth: parseInt(selectedMonth.value),
                         actualYear: parseInt(selectedYear.value)
