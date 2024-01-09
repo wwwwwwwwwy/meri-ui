@@ -773,10 +773,16 @@ const Table = defineComponent({
 
 		// 渲染表格体
 		const renderBody = () => {
+			const classList = ['meri-table-element']
+
+			if (props.evenColor) {
+				classList.push('table-even')
+			}
+
 			return (
 				<div class="meri-table-body" ref={refBody}>
 					<Scrollbar onScroll={scroll} ref={refScrollbar}>
-						<table class="meri-table-element" cellpadding="0" cellspacing="0">
+						<table class={classList} cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
 							{colgroup()}
 							<tbody key={tbodyKey.value}>

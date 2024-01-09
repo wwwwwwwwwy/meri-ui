@@ -480,6 +480,26 @@
 		}
 	}
 
+	&.table-even{
+		.meri-table-body-tr{
+
+			&:hover{
+				&:nth-child(even){
+					.meri-table-element-td{
+						background: rgb(236,239,240);
+					}
+				}
+			}
+
+			&:nth-child(even){
+				.meri-table-element-td{
+					background: var(--gray-50);
+				}
+			}
+
+		}
+	}
+
 	// 表格行
 	&-tr {
 		position: relative;

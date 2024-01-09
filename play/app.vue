@@ -1,79 +1,71 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<div class="file">
-		<div class="upload-style">
-			<m-image-upload
-				:preview="false"
-				:limit="3"
-				:multiple="true"
-				:files="files"
-				action="https://gapmdev.persagy.com/api/upload/fms"
-			></m-image-upload>
-		</div>
+	<div class="container">
+		<m-table :columns="list" :evenColor="true" :dataSource="data" :setting="true" :checkbox="true"> </m-table>
 	</div>
 </template>
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
 
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
+	components: {},
 	setup() {
-		const files = ref([
-			// {
-			// 	src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
-			// 	name: '日志',
-			// 	size: 93586,
-			// 	type: 'imgage',
-			// 	suffix: 'png',
-			// 	state: 'resolve'
-			// },
-			// {
-			// 	src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
-			// 	name: '日志2',
-			// 	size: 93586,
-			// 	type: 'imgage',
-			// 	suffix: 'png',
-			// 	state: 'resolve'
-			// }
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': index,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
+				weight: 1
+			},
+			{
+				dataIndex: '1',
+				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
+				ellipsis: true,
+				width: 200
+			},
+			{
+				dataIndex: '2',
+				title: `排序表头`,
+				sorter: true,
+				weight: 1
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头`,
+				desc: '注释内容注释内容注释内容注释内容',
+				weight: 1
+			}
 		])
 
-		const fn = () => {
-			return [
-				{
-					src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
-					name: '日志',
-					size: 93586,
-					type: 'imgage',
-					suffix: 'png',
-					state: 'resolve'
-				},
-				{
-					src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
-					name: '日志2',
-					size: 93586,
-					type: 'imgage',
-					suffix: 'png',
-					state: 'resolve'
-				}
-			]
-		}
-
-		return { files, fn }
+		return { list, data }
 	}
 })
 </script>
-<style scoped lang="less">
-.file {
+<style>
+.container {
 	width: 100%;
-
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-
-		& > * {
-			margin: 0 20px;
-		}
-	}
+	height: 450px;
 }
 </style>
