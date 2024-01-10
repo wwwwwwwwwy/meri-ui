@@ -187,6 +187,8 @@ export const cell = {
 export type Row = {
 	// 当前行Id
 	id: string
+	// 当前行的行号
+	index: number
 	// 当前行的单元行集合
 	// cells: Cell[],
 	// 子行
@@ -300,10 +302,20 @@ export const treeLinkage = {
 export const cellClassNameFn = {
 	type: Function as PropType<(row: Row, col: Column) => string[]>
 }
+// 单个单元格id
+export const cellIdFn = {
+	type: Function as PropType<(row: Row, col: Column) => string>
+}
 
 // 单个单元格渲染内联样式
 export const cellStyleFn = {
 	type: Function as PropType<(row: Row, col: Column) => CSSProperties>
+}
+
+// 奇偶行背景色改变
+export const evenColor = {
+	type: Boolean as PropType<boolean>,
+	default: false
 }
 
 export default {
@@ -323,5 +335,7 @@ export default {
 	activeRows,
 	treeLinkage,
 	cellClassNameFn,
-	cellStyleFn
+	cellIdFn,
+	cellStyleFn,
+	evenColor
 }

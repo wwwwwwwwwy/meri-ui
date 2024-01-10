@@ -5,7 +5,7 @@
 	<p>普通文本框高度可通过height设置高度：</p>
 	<m-input v-model="value" :height="40"> </m-input>
 	<br />
-	<p>密码输（验证码）入框默认高度为40：</p>
+	<p>密码输（验证码）入框默认高度为32：</p>
 	<m-input type="password" show-password :prefix-icon="'IconMeriActionLock'" v-model="value"> </m-input>
 	<br />
 	<p>密码输（验证码）入框通过height设置高度：</p>

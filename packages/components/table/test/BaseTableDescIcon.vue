@@ -1,7 +1,7 @@
 <template>
 	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
-			<template #headerSlot>123</template>
+			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例</span></template>
 		</m-table>
 	</div>
 </template>

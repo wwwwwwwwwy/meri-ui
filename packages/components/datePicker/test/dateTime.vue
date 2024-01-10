@@ -21,6 +21,7 @@
       <m-date-picker
           type="datetime"
           v-model="selectValue3"
+          scope="2024.01.03 16:44:30-2024.01.05 00:00:00"
           :timePicker="{
             stepM:15,
             format:'hm'

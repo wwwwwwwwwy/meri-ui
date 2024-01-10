@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-24
+ * @LastEditTime: 2023-12-19
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -15,24 +15,28 @@
 <template>
 	<button @click="setHighlight">设置高亮节点</button>
 	<button @click="switchData">切换数据源</button>
+	<button @click="switchOpen">全选</button>
 	<input v-model="filterValue" />
 	<div class="container">
-		<Scrollbar>
+		<!-- <Scrollbar> -->
 			<m-tree
-				style="position:unset"
 				:data="data"
 				:detach-check-action="true"
 				:filter-value="filterValue"
 				:highlightItem="highlightItem"
 				ref="tree"
-				lastStage
 				@nodeClick="nodeClick"
 				@change="treeChange"
 				:searchAsTree="true"
 				:maxScrollHeight="240"
+				@nodeEnter="nodeenter"
+				@nodeLeave="nodeleave"
 			>
+			<template v-slot:nodeSlot="node">
+				{{ node.name }}
+			</template>
 			</m-tree>
-		</Scrollbar>
+		<!-- </Scrollbar> -->
 	</div>
 </template>
 
@@ -65,7 +69,7 @@ export default defineComponent({
 							{
 								id: 'SDCU',
 								obj_code: 'SDCU',
-								name: '强电人防控制模块'
+								name: '强电人防控制模块强电人防控制模块强电人防控制模块强电人防控制模块强电人防控制模块'
 							},
 							{
 								id: 'SDCU',
@@ -463,8 +467,20 @@ export default defineComponent({
 				}
 			]
 		}
+		const tree = ref(null)
 		// data.value = []
-		return { data, treeChange, filterValue, nodeClick, highlightItem, setHighlight, switchData }
+		const status = ref(false)
+		const switchOpen = ()=>{
+			status.value =!status.value;
+			tree.value.checkAll(status.value)
+		}
+		const nodeleave = (e,node) => {
+			console.log('nodeleave==>',e,node)
+		}
+		const nodeenter = (e,node) => {
+			console.log('nodeenter==>',e,node)
+		}
+		return { data, treeChange, filterValue, nodeClick, highlightItem, setHighlight, switchData,switchOpen,tree,nodeleave,nodeenter }
 	}
 })
 </script>
@@ -475,5 +491,10 @@ export default defineComponent({
 	width: 300px;
 	height: 240px;
 	overflow: auto;
+}
+:deep(.nodeSlot){
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 </style>

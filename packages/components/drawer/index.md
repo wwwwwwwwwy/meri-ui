@@ -64,6 +64,7 @@ componentIndex: 2
 | footFixed   | boolean | --         | true   | 底部是否固定（与#handle冲突）                                                          |
 | height  | string  | --         | 100%   | 弹窗高度（是否需要留出顶部栏）         |
 | drawerClass  | string  | --         | ""   | 侧弹窗的class         |
+| customCloseClassName  | string | -- | '' |  点击外部关闭某个元素不关闭时使用，点击带当前类名元素不进行关闭侧弹窗
 
 ### Events
 

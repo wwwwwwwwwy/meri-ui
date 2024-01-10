@@ -1,12 +1,3 @@
-<!--
- * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
- * @Date: 2023-08-03 14:42:34
- * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-29
- * @FilePath: \meri-ui\guide\updateLog.md
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
--->
-
 ### 更新指南
 
 Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范。
@@ -208,24 +199,74 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [单选框组 RadioGroup] 新增表单校验
     -   组件 [消息提示 Message] 新增关闭所有类型
 -   3.1.16
-    -   组件 [对话框 Modal] 修复弹框去掉footer不居中的问题
-    -   组件 [上传图片 imageUpload] 修改引用meri-icon 的部分名称
+    -   组件 [对话框 Modal] 修复弹框去掉 footer 不居中的问题
+    -   组件 [上传图片 imageUpload] 修改引用 meri-icon 的部分名称
 -   3.1.17
     -   组件 [树 Tree] 修复组件暂无内容时文本定位;修复树形搜索时展示结果以及穿梭框嵌套问题
     -   组件 [表单 Form] 修改必填星号的位置
 -   3.1.18
     -   组件 [树 Tree] 树形搜索时不过滤不可选节点和禁用节点
 -   3.1.19
-    -   组件 [表格 Table] 表格列插槽中新增返回index 属性，为当前行的索引
+    -   组件 [表格 Table] 表格列插槽中新增返回 index 属性，为当前行的索引
 -   3.1.20
     -   组件 [树 Tree] 仅末级可选树组件搜索结果不过滤非末级节点
 -   3.1.21
-    -   组件 [页签 Tabs] 修复type="border" 使用插槽报错
-    -   组件 [提示说明 Tips] 新增mouseEnter事件、mouseLeave事件
+    -   组件 [页签 Tabs] 修复 type="border" 使用插槽报错
+    -   组件 [提示说明 Tips] 新增 mouseEnter 事件、mouseLeave 事件
 -   3.1.22
     -   组件 [选择器 Select] 默认搜索时大小写敏感
     -   组件 [选择器 SelectCreate] 动画效果修改
 -   3.1.23
-    -   组件 [日期选择 DatePicker] 新增maxAllowedDays属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用）
-    -   组件 [级联选择器 Cascader] 新增valueKey、labelKey、childrenKey属性自定义数据字段；多选级联change事件返回选中节点的完整数据；修改暂无数据样式；修改看板border-radius
+    -   组件 [日期选择 DatePicker] 新增 maxAllowedDays 属性，控制最大可选天数（天范围选择时，最大可选天数：开始日期选择
+        后，超出最大天数的日期将被禁用）
+    -   组件 [级联选择器 Cascader] 新增 valueKey、labelKey、childrenKey 属性自定义数据字段；多选级联 change 事件返回选中
+        节点的完整数据；修改暂无数据样式；修改看板 border-radius
     -   组件 [上传图片 imageUpload] 修改上传中的文字和进度条的层级
+-   3.1.24
+    -   组件 [级联选择器 Cascader] 新增 multipleTagsMaxHeight 属性控制多选标签最大高度；修改搜索交互；修改 maxTagCount
+        为 0 时交互；新增自定义 label 及样式；新增节点 disabled 状态
+    -   组件 [输入框 Input] 优化 input 框 textarea 类型高度问题
+    -   组件 [树 Tree] 暴露出 changeExpand 和 checkAll 组件方法用于树的展开收起和多选情况下的全选/全不选
+    -   组件 [步骤条 Steps] 修改 title 不超出宽度不展示 tips
+-   3.1.25
+    -   组件 [级联选择器 Cascader] 修复禁用项无法展开问题、修复 lastStage 下，childrenKey 无效问题
+    -   组件 [表格 Table] 添加对表头的插槽的列信息回调
+-   3.1.26
+    -   组件 [级联选择器 Cascader] 修复 hover 触发方式，仅末级可选不生效；修复 hover 触发方式，hover 无子集的节点，上一
+        个节点的子集无法收起；禁用时隐藏 clear 图标；修复多选有默认选中项时错位；修复节点过长时，搜索错位；
+    -   组件 [树 Tree] [树 TreeSelect] 添加节点的鼠标移入移出事件
+-   3.1.27
+    -   组件[级联选择器 Cascader]新增自定义节点功能；修复异步更新 modelValue 值不生效
+    -   组件[穿梭框 Transfer]点击清空按钮，保留左侧禁用选中效果
+-   3.1.28
+    -   组件[级联选择器 Cascader]clear 事件未清空 v-model 绑定值、修复多选选中项超长时，数据显示错位级 popver 的 padding
+        修改、修复多选无子集时，点击报错
+    -   组件[侧弹窗 drawer] 点击外部元素关闭增加可设置忽略的类名，设置后点击当前类名下的元素不进行关闭弹窗
+-   3.1.29
+    -   样式 (提示说明 Tips) 修改指令 tips 字体大小，增加黑色透明 tips 边框颜色
+-   3.1.30
+    -   组件[页签 Tabs]增加前置插槽的功能
+    -   组件[表格 Table] 表格列插槽中新增返回 index 属性，删除解构相关的操作
+-   3.1.31 `2023-12-29 16:13:08`
+    -   组件[页签 Tabs]修改选中态的文字样式
+-   3.1.32 `2024-01-03 21:02:17`
+    -   组件[树 Tree] 只有一级节点时删除展开节点的 icon 占位
+    -   组件[级联选择器 Cascader]新增 dropPanelSingleWidth 属性，自定义下拉看板每一层级的宽度;
+-   3.1.33
+    -   组件[表格 Table] 拓展合并第一列的时候，复现框勾选的逻辑，如果第一列合并，复选框也会自动合并，同时勾选后返回第一
+        列所有合并的 ID 值
+-   3.1.34
+    -   组件[表格 Table] 修改从最后一列合并后，倒数的列不会有右边线的问题
+-   3.1.35
+    -   组件[级联选择器 Cascader]修复多选宽度小时，选择框变形
+-   3.1.36
+    -   组件[页签 Tabs]修复页签滚动逻辑
+-   3.1.37
+    -   组件[页签 Tabs]修复页签在滚动状态时文字过长展示异常的问题
+-   3.1.38
+    -   组件[表格 Table] 新增单元格方法 cellIdFn
+-   3.1.39
+    -   组件[日期选择器 DatePicker] 修复 type="datetimerange"，timePicker 为‘H’时，回显错误问题；日选择面板，小于 10 的
+        天数，去掉前面拼接的 0
+    -   组件 [上传图片 imageUpload] 修改图片缩放得规则
+    -   组件[表格 Table] 添加表格奇偶行变色

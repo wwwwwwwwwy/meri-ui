@@ -85,14 +85,14 @@ export default defineComponent({
     setTimeout(() => {
       transferData1.treeData = [
         {
-          id: '0', name: '顶级', open: true, checked: 'uncheck',
+          id: '0', name: '顶级', open: true, checked: 'checked',
           children: [
             {
               id: '1', name: '一级1', open: true, checked: 'uncheck',
               children: [
                 {id: '12', name: '一二级2', checked: 'uncheck'},
                 {id: '121', name: '一二级3', checked: 'uncheck'},
-                {id: '122', name: '一二级4', checked: 'uncheck'},
+                {id: '122', name: '一二级4', checked: 'uncheck',disabled: true},
                 {
                   id: '1321', name: '二级1', open: true, checked: 'uncheck',
                   children: [

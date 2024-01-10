@@ -1,10 +1,13 @@
 <template>
   <div class="select">
     <section>
-      <div>单选</div>
+      <div>单选11</div>
       <m-cascader
+          v-model="selectValue"
           :options="list"
           filterable
+          @clear="handleClear"
+          @change="handleChange"
       ></m-cascader>
     </section>
     <section>
@@ -15,12 +18,12 @@
           clearable
           multiple
           filterable
+          :showSelectCount="false"
       >
       </m-cascader>
     </section>
   </div>
 </template>
-
 <script
     setup
     lang="ts"
@@ -40,7 +43,7 @@ const list = ref([
         children: [
           {
             id: '1-1-1',
-            name: '选项1-1-1'
+            name: '选项1-1-1选项1-1-1选项1-1-1选项1-1-1选项1-1-1选项1-1-1',
           }
         ]
       },
@@ -91,8 +94,16 @@ const list = ref([
     ]
   },
 ])
-</script>
 
+// 清空事件
+const handleClear = () => {
+  console.log("清空：", selectValue.value)
+}
+// change事件
+const handleChange = () => {
+  console.log("变更")
+}
+</script>
 <style
     lang="less"
     scoped

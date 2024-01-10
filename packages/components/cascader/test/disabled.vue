@@ -8,6 +8,7 @@
           caption="标签"
           clearable
           disabled
+          multiple
       >
       </m-cascader>
     </section>
@@ -20,7 +21,7 @@
 >
 import {ref} from 'vue'
 
-const selectValue = ref()
+const selectValue = ref([])
 
 const list = ref([
   {

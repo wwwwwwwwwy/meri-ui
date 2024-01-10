@@ -23,7 +23,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick','nodeEnter','nodeLeave'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
 		const tree = ref<InstanceType<typeof Tree>>()
@@ -206,6 +206,18 @@ const TreeSelect = defineComponent({
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
 		}
+		const changeExpand = (status?: boolean) => {
+			tree.value?.changeExpand(status)
+		}
+		const treeEventList = {
+			onNodeClick:(node:TreeNode)=>emit('nodeClick',node),
+			onNodeEnter(){
+				emit('nodeEnter',...arguments)
+			},
+			onNodeLeave(){
+				emit('nodeLeave',...arguments)
+			}
+		}
 		const renderFn = () => {
 			let loadingSlot = props.loading?{empty:()=><div class="m-treeselect-loading" v-loading={props.loading} element-loading-lottiename="circle" ></div>}:{}
 			return (
@@ -226,7 +238,8 @@ const TreeSelect = defineComponent({
 							v-model={treeData.value}
 							filterValue={search.value}
 							onChange={treeChange}
-							onNodeClick={(node)=>emit('nodeClick',node)}
+							// onNodeClick={(node)=>emit('nodeClick',node)}
+							{...treeEventList}
 							onComfirmInit={updateData}
 							isTreeSelect
 							v-slots={slots}
@@ -242,7 +255,8 @@ const TreeSelect = defineComponent({
 			renderFn,
 			tree,
 			select,
-			checkAll
+			checkAll,
+			changeExpand
 		}
 	},
 	render() {

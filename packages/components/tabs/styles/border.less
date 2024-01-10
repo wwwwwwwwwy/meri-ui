@@ -16,8 +16,18 @@
 
     &-slot {
       display: inline-flex;
-      padding: 0 4px;
+      padding: 0 8px;
       position: relative;
+    }
+
+    &-pre-slot {
+      margin-right: 4px;
+      display: flex;
+      align-items: center
+    }
+
+    &-pre-slot-active {
+      color: var(--blue-500);
     }
 
     &-list {
@@ -89,7 +99,7 @@
         border-color: var(--blue-500);
         background-color: var(--blue-100);
 
-        .m-tabs-name {
+        .m-tabs-name, .m-tabs-slot, .m-tabs-pre-slot {
           font-weight: 700;
         }
 
@@ -162,9 +172,11 @@
   &--small {
     .m-tabs-item {
       font-size: 14px;
-      min-width: 72px;
       height: 28px;
       line-height: 28px;
+    }
+    .m-tabs-name {
+      min-width: 39px;
     }
   }
 
@@ -172,9 +184,11 @@
   &--medium {
     .m-tabs-item {
       font-size: 14px;
-      min-width: 76px;
       height: 32px;
       line-height: 32px;
+    }
+    .m-tabs-name {
+      min-width: 43px;
     }
   }
 
@@ -182,9 +196,12 @@
   &--large {
     .m-tabs-item {
       font-size: 16px;
-      min-width: 102px;
+      // min-width: 102px;
       height: 40px;
       line-height: 40px;
+    }
+    .m-tabs-name {
+      min-width: 69px;
     }
   }
 

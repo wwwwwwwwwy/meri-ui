@@ -14,6 +14,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTable.vue" langue="vue"  title="展示表格" desc="基础表格数据展示">
 </demo>
 
+### 奇偶行变色
+
+<demo src="./test/BaseTableEvenColor.vue" langue="vue"  title="通过evenColor控制开启奇偶行变色" desc="默认不开启">
+</demo>
+
 ### 表头说明
 
 <demo src="./test/BaseTableDesc.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
@@ -146,6 +151,7 @@ sidebarDepth: 2
 | 名称             | 类型                                                                                                | 可选值/示例                          | 默认值    | 说明                                                     |
 | :--------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------- | :-------- | :------------------------------------------------------- |
 | checkbox         | Boolean                                                                                             |                                      | false     | 表格允许复选                                             |
+| evenColor        | Boolean                                                                                             |                                      | false     | 是否开启奇偶行变色                                       |
 | setting          | Boolean                                                                                             |                                      | false     | 设置对应的列展示                                         |
 | columns          | Column[]                                                                                            | 例如：`{dataIndex:"1",title:"标题"}` | {}        | 列信息                                                   |
 | dataSource       | Row                                                                                                 | 例如：`{id:"1"}`                     | {}        | 节点唯一标识                                             |
@@ -159,6 +165,7 @@ sidebarDepth: 2
 | activeRows       | String[]                                                                                            | 例如：`["id-1"]`                     | undefined | 需要高亮显示的行                                         |
 | treeLinkage      | Boolean                                                                                             | true/ false                          | true      | 树形表格复选的时候是否联动（默认上下级联动）             |
 | cellClassNameFn  | `(row: Row, col: Column) => string[]`                                                               |                                      | undefined | 单元格 Td 的样式类回调                                   |
+| cellIdFn         | `(row: Row, col: Column) => string`                                                                 |                                      | undefined | 单元格 Td 的 Id 回调                                     |
 | cellStyleFn      | `(row: Row, col: Column) => object`                                                                 |                                      | undefined | 单元格 Td 的内联样式回调                                 |
 
 ### Column Attr

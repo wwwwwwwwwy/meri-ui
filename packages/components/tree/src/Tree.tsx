@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-27
+ * @LastEditTime: 2024-01-03
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -20,7 +20,7 @@ import {vEllipsis} from '../../utils/ellipsis'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
-    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit","nodeClick"],
+    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit","nodeClick","nodeEnter","nodeLeave"],
     directives: {
         ellipsis: vEllipsis
     },
@@ -47,11 +47,12 @@ const Tree = defineComponent({
         const searchSelected:Ref<Set<TreeNode>> = ref(new Set())
         //当前选中节点
         const currentSelectNode:Ref<TreeNode|null> = ref(null)
-
+        const maxLv = ref(0)
         //将树扁平化转为一维数组，解决虚拟列表问题
         const flatten = (list:Array<TreeNode>,lv:number,parent:TreeNode|null)=>{
             let arr:Array<TreeNode> = []
             list.forEach((node)=>{
+                maxLv.value = Math.max(maxLv.value,lv)
                 node.lv = lv
                 node.visible = props.defaultExpandAll || lv===0
                 node.parent = parent
@@ -72,6 +73,13 @@ const Tree = defineComponent({
                 parent = parent.parent
             }
         }
+        // 全部节点展开或收起
+        const changeExpand = (openStatus:boolean=true)=>{
+            nodeList.value.forEach(node=>{
+                node.open = !!openStatus
+                node.visible = !!openStatus
+            })
+        }
         // 改变节点下子级数据
         const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,once:boolean=false) =>{
             let ids:selectIds[] = []
@@ -91,6 +99,7 @@ const Tree = defineComponent({
             return ids
         }
         const nodeList = computed(() => {
+            maxLv.value = 0
 			return flatten(source.value,0,null)
 		})
         props.modelValue.forEach(item=>{
@@ -685,7 +694,9 @@ const Tree = defineComponent({
         const renderFn = () => {
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
-                // let hasChildren = props.searchAsTree && props.filterValue? parentIsTarget?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length:node[nodeChildren]?.length
+                if(maxLv.value===0){
+                    return null   
+                }
                 let hasChildren = props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
                 ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
                 :node[nodeChildren]?.length
@@ -827,8 +838,17 @@ const Tree = defineComponent({
                         el.style.paddingBottom = el.dataset.oldPaddingBottom as string
                     }
                 },
-              }
-
+            }
+            const nodeOn =(node:TreeNode)=> {
+                return {
+                    onMouseenter(e:MouseEvent){
+                        emit('nodeEnter',e,node)
+                    },
+                    onMouseleave(e:MouseEvent){
+                        emit('nodeLeave',e,node)
+                    },
+                }
+            }
 
             //tree节点渲染
 
@@ -840,7 +860,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         return (
                             <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
+                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
                                     {icon(node)}
                                     <div class="container">
                                        <div class="container-content">
@@ -873,7 +893,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         return (node._tree_search_istarget || node._tree_search_istargetParent || parentIsTarget)?(
                             <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)}>
+                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
                                     {icon(node,'_tree_search_isOpen',parentIsTarget)}
                                     <div class="container">
                                        <div class="container-content">
@@ -921,7 +941,7 @@ const Tree = defineComponent({
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)}>
+                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(node)}>
                                             {icon(data)}
                                             <div class="container">
                                                 <div class="container-content">
@@ -972,7 +992,7 @@ const Tree = defineComponent({
                                             // props.lastStage && children?.length?
                                             // null:
                                             <div class={nodeClass(data)} {...option}>
-                                                <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')}>
+                                                <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(node)}>
                                                     <div class="container-content container-content-search">
                                                         {checkbox(data)}
                                                         {prefixSlot(data)}
@@ -1008,7 +1028,8 @@ const Tree = defineComponent({
         return {
             renderFn,
             scrollToSelected,
-            checkAll
+            checkAll,
+            changeExpand
         }
     },
     render(){

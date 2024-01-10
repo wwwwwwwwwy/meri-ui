@@ -83,6 +83,8 @@ const Table = defineComponent({
 		const cssVars = GetStyleVarsBySize(props)
 		// 表格的样式类
 		const tableClassList = ['meri-table']
+		// 记录合并复选框的关系
+		const mergeRelation = new Map<Row, Row[]>()
 
 		tableClassList.push(`meri-table-${props.size}`)
 		//
@@ -246,7 +248,6 @@ const Table = defineComponent({
 
 		// 表头复选框改变
 		const headerCheckChange = (checkState?: CheckboxState) => {
-			console.log('组件内部的值', disableSelectAll.value)
 			// 禁用复选的时候不做处理
 			if (disableSelectAll.value) return
 			// 计算新的状态
@@ -264,15 +265,31 @@ const Table = defineComponent({
 
 		// 表格体复选框改变
 		const RowCheckChange = (row: Row) => {
-			if (props.treeLinkage) {
-				// 上下级联动
-				const items = linkageChangeCheckState(row)
-				emitCheckedChange(items as Row[])
+			let rows = []
+			// 如果当前勾选的内容是多个合并则的对所有合并的行进行处理
+			const merge = mergeRelation.get(row)
+			// 如果是多个合并的则返回所有的内容
+			if (merge && Array.isArray(merge) && merge.length) {
+				rows = merge
 			} else {
-				// 点击当前行
-				changeCheckState(row)
-				emitCheckedChange([row])
+				rows.push(row)
 			}
+
+			const result = []
+
+			for (const row of rows) {
+				if (props.treeLinkage) {
+					// 上下级联动取出所有的子级
+					const items = linkageChangeCheckState(row)
+					result.push(...items)
+				} else {
+					// 点击当前行
+					changeCheckState(row)
+					result.push(row)
+				}
+			}
+			// 触发所有的返回回调
+			emitCheckedChange(result as any)
 		}
 
 		// 表格的排序改变
@@ -486,7 +503,7 @@ const Table = defineComponent({
 					key={col.dataIndex}
 				>
 					<div class="meri-table-header-cell" style={GetTextStyle(col)}>
-						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.() : headerFun()}
+						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.(col) : headerFun()}
 						{/* 排序 */}
 						{col.sorter ? (
 							<div class="meri-table-sort">
@@ -547,14 +564,14 @@ const Table = defineComponent({
 		const renderBodyCheckBox = (row: Row, rowIndex: number) => {
 			// 判断是否需要定位
 			const style: CSSProperties = {
-				position: 'absolute',
-				top: 0,
-				bottom: 0,
+				// position: 'absolute',
+				// top: 0,
+				// bottom: 0,
 				height: 'auto'
 			}
 			if (hasFixedLeft.value) {
+				// style.position = 'sticky'
 				style.left = 0
-				style.position = 'sticky'
 				delete style.top
 				delete style.bottom
 				delete style.height
@@ -565,6 +582,11 @@ const Table = defineComponent({
 				const merge = GetMergeAttrs(row, lastLevelColumns.value[0], rowIndex, 0, props.mergeMethod)
 
 				rowspan = merge.rowspan
+				// 如果要合并复现框则创建合并的关系用于勾选的时候选中所有的对象
+				if (rowspan > 1) {
+					const index = tableDataSource.value.indexOf(row)
+					mergeRelation.set(row, tableDataSource.value.slice(index, index + rowspan))
+				}
 
 				if (!rowspan) {
 					return null
@@ -572,13 +594,13 @@ const Table = defineComponent({
 			}
 
 			return props.checkbox ? (
-				<th rowspan={rowspan} style={style} class="meri-table-element-td meri-table-checkbox">
+				<td rowspan={rowspan} colspan={1} style={style} class="meri-table-element-td meri-table-checkbox">
 					<CheckBox
 						disabled={row.disable}
 						onChange={() => RowCheckChange(row)}
 						modelValue={row.checked}
 					></CheckBox>
-				</th>
+				</td>
 			) : null
 		}
 
@@ -603,6 +625,7 @@ const Table = defineComponent({
 			}
 			// 当前表格的样式集合
 			let classList = GetScrollClass(col, ['meri-table-element-td'])
+			let id = undefined
 			// 如果需要单独计算每个单元格的样式则添加对应单元格样式
 			if (isFunction(props.cellClassNameFn)) {
 				// 合并自定义的样式
@@ -610,7 +633,9 @@ const Table = defineComponent({
 
 				if (Array.isArray(customClassList)) classList = classList.concat(customClassList)
 			}
-
+			if (isFunction(props.cellIdFn)) {
+				id = props.cellIdFn(row, col)
+			}
 			// 当前表格的内联样式
 			let style = Object.assign(textStyle, paddingLeftStyle, GetPositionStyle(col))
 			if (isFunction(props.cellStyleFn)) {
@@ -618,7 +643,7 @@ const Table = defineComponent({
 				style = Object.assign({}, style, customStyle)
 			}
 			return (
-				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex}>
+				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex} id={id}>
 					<div class="meri-table-body-cell" style={style}>
 						{/* 渲染对应的下拉 */}
 						{!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}
@@ -631,7 +656,7 @@ const Table = defineComponent({
 						{
 							// 每个列信息的渲染
 							slots[col.dataIndex] ? (
-								slots[col.dataIndex]!({ index: rowIndex, ...row })
+								slots[col.dataIndex]!(row)
 							) : (
 								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
 									{row[col.dataIndex]}
@@ -748,10 +773,16 @@ const Table = defineComponent({
 
 		// 渲染表格体
 		const renderBody = () => {
+			const classList = ['meri-table-element']
+
+			if (props.evenColor) {
+				classList.push('table-even')
+			}
+
 			return (
 				<div class="meri-table-body" ref={refBody}>
 					<Scrollbar onScroll={scroll} ref={refScrollbar}>
-						<table class="meri-table-element" cellpadding="0" cellspacing="0">
+						<table class={classList} cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
 							{colgroup()}
 							<tbody key={tbodyKey.value}>
