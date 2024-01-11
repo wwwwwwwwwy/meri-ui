@@ -101,6 +101,8 @@ const Cascader: any = defineComponent({
         let multipleSelected: any = ref([])
         // watch中，是否需要更新多选选中值
         let isNeedRefreshMultiple: any = ref(true)
+        // watch中，是否需要更新选中值
+        let isNeedRefreshWatch: any = ref(true)
         // 是否Hover选中的input框
         let isHoverInput = ref(false)
         // 搜索结果列表
@@ -253,6 +255,8 @@ const Cascader: any = defineComponent({
                         }
                     }
                 }
+            } else {
+                handleClear()
             }
         }
 
@@ -334,6 +338,7 @@ const Cascader: any = defineComponent({
                         })
                     }
                     selectId.value = item.id
+                    isNeedRefreshWatch.value = false
                 }
                 // 获取当前选中项所有父级id列表
                 selectParentIds.value = fullpath.map((o: any) => o.id)
@@ -389,7 +394,7 @@ const Cascader: any = defineComponent({
                     'update:modelValue',
                     multipleSelected.value.map(val => val.id)
                 )
-                isNeedRefreshMultiple.value = false
+                isNeedRefreshWatch.value = false
                 // 触发多选选中事件
                 emit('change', multipleSelected, event)
                 nextTick(() => {
@@ -415,7 +420,7 @@ const Cascader: any = defineComponent({
                 // 2. 更新所有父级的选中状态
                 option.parent && helpSetParentChecked(option.parent.children, option.parent)
             }
-            isNeedRefreshMultiple.value = false
+            isNeedRefreshWatch.value = false
             // 触发tag删除事件
             emit('removeTag', item, multipleSelected, event)
             nextTick(() => {
@@ -428,7 +433,7 @@ const Cascader: any = defineComponent({
         // 事件 - 清空选中项
         const handleClear = (event: Event) => {
             // 阻止冒泡
-            event.stopPropagation()
+            event?.stopPropagation()
             if (props.filterable && searchInputValue.value.length) {
                 searchInputValue.value = ''
                 searchResult.value = []
@@ -451,7 +456,7 @@ const Cascader: any = defineComponent({
             })
 
             helpSetSearchPlaceholder()
-            isNeedRefreshMultiple.value = false
+            isNeedRefreshWatch.value = false
             // 清空v-model绑定值
             emit('update:modelValue', props.multiple ? [] : '')
             // 触发清空事件
@@ -512,7 +517,10 @@ const Cascader: any = defineComponent({
             (newValue, oldValue) => {
 
                 // 主动操作点击事件不执行更新
-                if (props.multiple ? !isNeedRefreshMultiple.value : selectId.value) return
+                if (!isNeedRefreshWatch.value) {
+                    isNeedRefreshWatch.value = true
+                    return
+                }
                 // console.log("执行监听：", multipleSelected.value,selectId.value)
 
                 // // 初始化数据
@@ -794,7 +802,7 @@ const Cascader: any = defineComponent({
                                 return (
                                     <div
                                         class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
-                                        style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px`:`${props.width / 2}px`}}
+                                        style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px` : `${props.width / 2}px`}}
                                     >
                                         {o.map((item: any) => {
                                             return (

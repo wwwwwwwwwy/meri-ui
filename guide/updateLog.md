@@ -271,4 +271,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [上传图片 imageUpload] 修改图片缩放得规则
     -   组件[表格 Table] 添加表格奇偶行变色
 -   3.1.40
-    -   组件[选择器 Select] 修复 showName字段不显示的问题 
+    -   组件[选择器 Select] 修复 showName字段不显示的问题
+-   待发版
+    -   组件[级联选择器 Cascader]修复v-model初始值为空时，手动更改绑定值不生效问题
