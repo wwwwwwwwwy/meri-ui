@@ -719,7 +719,7 @@ const Cascader: any = defineComponent({
                                                         maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'
                                                     }}
                                                 >
-													<span class="label__text">{o.name}</span>
+													<span class="label__text" v-ellipsis>{o.name}</span>
 													<span class="label__icon">
 														<IconMeriComponentClose
                                                             width={16}
