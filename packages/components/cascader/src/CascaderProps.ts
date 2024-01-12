@@ -156,6 +156,16 @@ const CascaderProps = {
             color: 'var(--gray-400)'
         })
     },
+    // 下拉看板渲染到指定元素
+    teleportTo: {
+        type: [String, Object],
+        default: 'body'
+    },
+    // 是否启用简易风格
+    simpleStyle: {
+        type: Boolean,
+        default: false
+    },
 }
 
 export {CascaderProps, Trigger};

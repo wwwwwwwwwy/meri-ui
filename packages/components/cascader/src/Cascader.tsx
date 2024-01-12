@@ -651,7 +651,8 @@ const Cascader: any = defineComponent({
                     class={[
                         'm-cascader__result',
                         props.disabled && 'disabled',
-                        !props.filterable && 'readonly'
+                        !props.filterable && 'readonly',
+                        props.simpleStyle && 'simple'
                     ]}
                     style={{width: `${props.width}px`}}
                     onClick={handleClickTrigger}
@@ -887,7 +888,7 @@ const Cascader: any = defineComponent({
 
             // window
             const window = (
-                <Teleport to="body">
+                <Teleport to={props.teleportTo}>
                     <Transition name="m-datepicker-zoom">
                         {selfOpen.value ? (
                             <div
