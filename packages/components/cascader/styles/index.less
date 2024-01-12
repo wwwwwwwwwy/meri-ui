@@ -25,18 +25,24 @@
       color: var(--gray-600);
     }
 
+    &_placeholder {
+      color: var(--gray-400);
+    }
+
     &_input {
       display: flex;
       align-items: center;
       flex: 1;
+      font-size: 14px;
+      width: 100%;
 
       > input {
         flex: 1;
         border: none;
         height: 30px;
         line-height: 30px;
-        font-size: 14px;
         width: 100%;
+        font-family: var(--font-family-base);
 
         &:focus-visible {
           outline: none;
@@ -46,6 +52,15 @@
           font-size: 14px;
           color: var(--gray-400);
         }
+      }
+
+      &-single {
+        flex: 1;
+        height: 30px;
+        line-height: 30px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
 

@@ -103,7 +103,7 @@ const DatePickerProps = {
     placeholderStyle: {
         type: Object,
         default: () => ({
-            color: 'var(--gray-500)'
+            color: 'var(--gray-400)'
         })
     },
     // 是否启用简易风格

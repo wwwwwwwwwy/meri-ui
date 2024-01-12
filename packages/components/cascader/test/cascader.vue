@@ -4,6 +4,7 @@
       <div>基础用法</div>
       <m-cascader
           :options="list"
+          :placeholderStyle="{color:'red'}"
       ></m-cascader>
     </section>
     <section>

@@ -149,6 +149,13 @@ const CascaderProps = {
         type: Number,
         default: 0
     },
+    // 自定义placeholder显示样式
+    placeholderStyle: {
+        type: Object,
+        default: () => ({
+            color: 'var(--gray-400)'
+        })
+    },
 }
 
 export {CascaderProps, Trigger};

@@ -89,6 +89,7 @@ sidebarDepth: 2
 | childrenKey       | string          | --                                        | children            | 属性自定义数据字段                                  |
 | multipleTagsMaxHeight   | number          | --                                        | 0                   | 多选tags最大高度，超出出现滚动条，默认高度自动撑开                |
 | dropPanelSingleWidth   | number          | --                                        | 0                   | 下拉看板每一层级的宽度，默认为width的一半                    |
+| placeholderStyle   | object          | --                                        | "{color: 'var(--gray-400)'}"             | 自定义placeholder样式                           |
 
 ### Events
 
