@@ -85,8 +85,10 @@ sidebarDepth: 2
 
 ### virtual 为 true 启用虚拟 tree
 
-<demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
-</demo>
+<figure>
+    <demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
+    </demo>
+</figure>
 
 ## API
 
