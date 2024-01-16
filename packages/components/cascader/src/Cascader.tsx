@@ -54,6 +54,7 @@ const Cascader: any = defineComponent({
         // 当前组件
         const target = templateRef<HTMLElement>('target', null)
         const refTrigger = templateRef<HTMLElement>('trigger', null)
+        const refTriggerInput = templateRef<HTMLElement>('triggerInput', null)
         // 当前显示的弹窗
         const refPopup = templateRef<HTMLElement>('popup', null)
 
@@ -140,6 +141,10 @@ const Cascader: any = defineComponent({
         let isShowTargetInput = computed(() => {
             // 1. 多选 2. 单选可清空、下拉看板显示
             return props.multiple || (selfOpen.value && props.filterable)
+        })
+        // 是否显示placeholder
+        let isShowPlaceholder = computed(() => {
+            return !isShowTargetInput.value && !(!selfOpen.value && inputValue.value.length)
         })
         /*计算属性 - end*/
 
@@ -491,8 +496,11 @@ const Cascader: any = defineComponent({
                 }
 
                 refTrigger.value.focus()
+                nextTick(() => {
+                    refTriggerInput?.value.focus()
+                    multipleSearchInput?.value?.focus()
+                })
 
-                multipleSearchInput?.value?.focus()
 
                 emit('focus')
             } else {
@@ -669,12 +677,13 @@ const Cascader: any = defineComponent({
 									{props.caption ? `${props.caption}：` : ''}
 								</span>
                             )) : ''}
-                        {!props.multiple && <span
+                        {!props.multiple && isShowPlaceholder.value && <span
                             class="m-cascader__result_placeholder"
                             style={props.placeholderStyle}>{placeholderText.value}</span>}
                         {isShowTargetInput.value ? (<input
+                            ref="triggerInput"
                             type="text"
-                            // placeholder={!props.multiple ? placeholderText.value : ''}
+                            placeholder={!props.multiple ? placeholderText.value : ''}
                             value={inputModelValue.value}
                             disabled={props.disabled}
                             readonly={!props.filterable || props.multiple}
@@ -704,9 +713,9 @@ const Cascader: any = defineComponent({
                         <div class="m-cascader__result_multiple">
                             {props.caption ?
                                 <span class="caption">{props.caption ? `${props.caption}：` : ''}</span> : ''}
-                            <span
+                            {!multipleSelected.value.length && !selfOpen.value && <span
                                 class="m-cascader__result_placeholder"
-                                style={props.placeholderStyle}>{placeholderText.value}</span>
+                                style={props.placeholderStyle}>{placeholderText.value}</span>}
                             {props.showSelectCount && multipleSelected.value.length ? (
                                 <div class="count">
                                     已选择
@@ -770,7 +779,7 @@ const Cascader: any = defineComponent({
                                             inputModelValue.value
                                         }
                                         readonly={!props.filterable}
-                                        // placeholder={!multipleSelected.value.length ? props.placeholder : ''}
+                                        placeholder={!multipleSelected.value.length && selfOpen.value ? props.placeholder : ''}
                                         onInput={handleSearchInput}
                                     />}
                                 </div>

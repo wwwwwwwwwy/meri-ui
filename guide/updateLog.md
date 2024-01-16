@@ -275,3 +275,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.41
     -   组件[级联选择器 Cascader]修复v-model初始值为空时，手动更改绑定值不生效问题；修改多选tags样式；新增placeholderStyle属性，可自定义placeholder样式；新增单选结果超出省略效果；新增simpleStyle开启简易风格；新增teleportTo自定义下拉面板渲染的父元素
     -   组件[穿梭框 Transfer] 修复搜索无数据样式
+-   待发版
+   - 组件[级联选择器 Cascader]修复带搜索功能时，placholder显示错误问题
