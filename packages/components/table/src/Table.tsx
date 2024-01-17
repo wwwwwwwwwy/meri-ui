@@ -11,8 +11,7 @@ import {
 	Fragment,
 	CSSProperties,
 	withModifiers,
-	nextTick,
-	defineExpose
+	nextTick
 } from 'vue'
 import tableProps, { Column, index, Row, SortOrder } from './TableProps'
 import {
@@ -437,6 +436,15 @@ const Table = defineComponent({
 				alignItems: 'center'
 			}
 
+			// 全部是是否可选(默认取外部传入)
+			let disabled = disableSelectAll.value
+			// 再通过计算当前表格内容是否包含能选择的行
+			const canSelectRows = tableDataSource.value.filter(row => !row.disable)
+			// 如果没有能选择的项则强制表头不能选中
+			if (!canSelectRows.length) {
+				disabled = true
+			}
+
 			return props.checkbox ? (
 				<th
 					onClick={() => headerCheckChange()}
@@ -446,7 +454,7 @@ const Table = defineComponent({
 				>
 					<div style={CheckBoxStlye}>
 						<CheckBox
-							disabled={disableSelectAll.value}
+							disabled={disabled}
 							onClick={() => headerCheckChange()}
 							modelValue={headerCheckState.value}
 						></CheckBox>

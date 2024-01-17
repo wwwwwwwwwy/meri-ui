@@ -278,3 +278,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.42
    - 组件[级联选择器 Cascader]修复带搜索功能时，placholder显示错误问题
    - 组件[树 Tree] [树选择 TreeSelect] 添加节点展开和收起事件
+-   3.1.43
+   -   组件[表格 Table] 拖拽时避免触发排序事件
+   -   组件[表格 Table] 所有行数据为disable 状态时，表头默认disable 不可选中
