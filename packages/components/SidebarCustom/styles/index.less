@@ -3,7 +3,12 @@
 .p-SidebarCustomProps-box {
     height: 100vh;
     position: relative;
-
+    .myfirstshowfz{
+        animation: myfirstshow 0.5s;
+    }
+    .leftHideShow{
+        animation: leftHide 0.5s;
+    }
     .p-dragAnddrop,.p-dragAnddropHide{
         position: absolute;
         left: 0px;
@@ -58,8 +63,7 @@
         background: var(--gray-100);
         margin: 0 13px;
         position: relative;
-        animation: myfirstshow 0.5s;
-
+        // animation: myfirstshow 0.5s;
         .p-content {
             overflow: hidden;
             height: 100%;
@@ -126,7 +130,6 @@
         z-index: 1000;
         cursor: pointer;
         top: 0px;
-        animation: leftHide 0.5s;
         opacity: 0;
         &:hover,&.showIcon{
             opacity: 1;
