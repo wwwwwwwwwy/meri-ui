@@ -277,3 +277,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[穿梭框 Transfer] 修复搜索无数据样式
 -   待发版
    - 组件[级联选择器 Cascader]修复带搜索功能时，placholder显示错误问题
+   - 组件[树 Tree] [树选择 TreeSelect] 添加节点展开和收起事件

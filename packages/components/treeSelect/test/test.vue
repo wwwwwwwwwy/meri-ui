@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-12-19
+ * @LastEditTime: 2024-01-17
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\treeSelect\test\test.vue
@@ -12,9 +12,8 @@
     v-model="selected"
 		searchable
 		lastStage
-		@nodeClick="nodeClick"
-		@nodeEnter="nodeEnter"
-		@nodeLeave="nodeLeave"
+		@nodeCollapse="nodeCollapse"
+		@nodeExpand="nodeExpand"
   >
 
   </m-tree-select>
@@ -315,10 +314,16 @@ export default defineComponent({
 		const nodeLeave = (e,node) => {
 			console.log('节点离开=====》',arguments)
 		}
+		const nodeExpand = (node)=>{
+			console.log(node)
+		}
+		const nodeCollapse = (node)=>{
+			console.log(node)
+		}
     return { data,selected,
 			nodeClick,
 nodeEnter,
-nodeLeave, };
+nodeLeave,nodeCollapse,nodeExpand };
   },
 });
 </script>

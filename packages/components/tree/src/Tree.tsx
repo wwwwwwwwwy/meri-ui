@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-01-03
+ * @LastEditTime: 2024-01-17
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -20,7 +20,7 @@ import {vEllipsis} from '../../utils/ellipsis'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
-    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit","nodeClick","nodeEnter","nodeLeave"],
+    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit","nodeClick","nodeEnter","nodeLeave","nodeCollapse","nodeExpand"],
     directives: {
         ellipsis: vEllipsis
     },
@@ -378,6 +378,7 @@ const Tree = defineComponent({
         const handleOpen = (node:TreeNode)=>{
             let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
             if(node[nodeChildren]?.length){
+                emit(node[field]?'nodeCollapse':'nodeExpand',node)
                 node[field] = !node[field]
                 if(node[field]){
                     treeChangeField(node[nodeChildren],'visible',true,true)

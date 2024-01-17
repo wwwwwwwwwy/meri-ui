@@ -128,6 +128,8 @@ sidebarDepth: 2
 | nodeClick | (currentNode:TreeNode) | 节点点击回调，currentNode 为当前操作的节点信息 |
 | nodeEnter | (e:Event,currentNode:TreeNode) | 节点鼠标移入回调，currentNode 为当前的节点信息 |
 | nodeLeave | (e:Event,currentNode:TreeNode) | 节点鼠标移出回调，currentNode 为当前的节点信息 |
+| nodeExpand | (currentNode:TreeNode) | 节点展开事件，currentNode 为当前的节点信息 |
+| nodeCollapse | (currentNode:TreeNode) | 节点收起事件，currentNode 为当前的节点信息 |
 
 ### 方法
 

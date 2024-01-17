@@ -23,7 +23,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick','nodeEnter','nodeLeave'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick','nodeEnter','nodeLeave','nodeCollapse','nodeExpand'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
 		const tree = ref<InstanceType<typeof Tree>>()
@@ -211,6 +211,8 @@ const TreeSelect = defineComponent({
 		}
 		const treeEventList = {
 			onNodeClick:(node:TreeNode)=>emit('nodeClick',node),
+			onNodeCollapse:(node:TreeNode)=>emit('nodeCollapse',node),
+			onNodeExpand:(node:TreeNode)=>emit('nodeExpand',node),
 			onNodeEnter(){
 				emit('nodeEnter',...arguments)
 			},
