@@ -104,6 +104,7 @@ sidebarDepth: 2
 | defaultExpandAll  | Boolean         | true / false                                               | false  | 是否默认全部展开                                                                                                       |
 | notNull           | Boolean         | true/ false                                                | true   | 是否返回半选状态的数据                                                                                                 |
 | checkStrictly     | Boolean         | true/ false                                                | false  | 在多选的情况下是否严格的遵循父子不互相关联的做法                                                                       |
+| returnParentNode  | Boolean         | true/ false                                                | false  | 在多选的情况下change事件中是否返回父节点已勾选数据，与checkStrictly冲突                                                                      |
 | lastStage         | Boolean         | true/ false                                                | false  | 是否仅末级可选                                                                                                         |
 | virtual           | Boolean         | true/ false                                                | false  | 是否启用虚拟列表                                                                                                       |
 | filterNodeMethod  | String/Function |                                                            |        | 树筛选关键字或过滤函数                                                                                                 |

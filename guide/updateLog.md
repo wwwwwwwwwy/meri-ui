@@ -276,8 +276,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[级联选择器 Cascader]修复v-model初始值为空时，手动更改绑定值不生效问题；修改多选tags样式；新增placeholderStyle属性，可自定义placeholder样式；新增单选结果超出省略效果；新增simpleStyle开启简易风格；新增teleportTo自定义下拉面板渲染的父元素
     -   组件[穿梭框 Transfer] 修复搜索无数据样式
 -   3.1.42
-   - 组件[级联选择器 Cascader]修复带搜索功能时，placholder显示错误问题
-   - 组件[树 Tree] [树选择 TreeSelect] 添加节点展开和收起事件
+    - 组件[级联选择器 Cascader]修复带搜索功能时，placholder显示错误问题
+    - 组件[树 Tree] [树选择 TreeSelect] 添加节点展开和收起事件
 -   3.1.43
-   -   组件[表格 Table] 拖拽时避免触发排序事件
-   -   组件[表格 Table] 所有行数据为disable 状态时，表头默认disable 不可选中
+    -   组件[表格 Table] 拖拽时避免触发排序事件
+    -   组件[表格 Table] 所有行数据为disable 状态时，表头默认disable 不可选中
+-   待发布
+    -   组件[树 Tree] [树选择 TreeSelect] 添加returnParentNode配置多选情况下是否返回父节点已勾选数据；修复树形搜索交互问题

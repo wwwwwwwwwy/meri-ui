@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-01-17
+ * @LastEditTime: 2024-01-19
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -171,7 +171,20 @@ const Tree = defineComponent({
             // allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
             currentSelectNode.value = node || null
             let ids = allSelected.map((node)=>node[props.nodeKey])
-
+            let changeIds = cloneDeep(ids)
+            if(!props.checkStrictly && props.returnParentNode){
+                let list:Array<{lv:number,v:string}> = []
+                allSelected.forEach(item => {
+                    list.push({lv:item.lv,v:item[props.nodeKey]})
+                    let parent = item.parent
+                    while(parent && parent.checked==='checked'){
+                        // if(parent.checked==='checked' || (parent.checked==='notNull' && props.notNull)){
+                        list.push({lv:parent.lv,v:parent[props.nodeKey]})
+                        parent = parent.parent
+                    }
+                });
+                changeIds = [...new Set(list.sort((a,b)=>a.lv-b.lv).map(i=>i.v))]
+            }
             let changeNode = node
             if(!changeNode){
                 changeNode = []
@@ -182,7 +195,7 @@ const Tree = defineComponent({
                     changeNode = changeNode[0]
                 }
             }
-            emit("change", ids, changeNode,node)
+            emit("change", changeIds, changeNode,node)
             emit("update:modelValue",ids)
             if(props.isTreeSelect && !node){
                 emit("comfirmInit")
@@ -376,7 +389,9 @@ const Tree = defineComponent({
         },{deep:true})
         //操作父级展开操作
         const handleOpen = (node:TreeNode)=>{
-            let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
+            // let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
+            const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+            let field = showSearch && props.searchAsTree && searchTreeData.value.length>0?'_tree_search_isOpen':'open'
             if(node[nodeChildren]?.length){
                 emit(node[field]?'nodeCollapse':'nodeExpand',node)
                 node[field] = !node[field]
@@ -698,7 +713,8 @@ const Tree = defineComponent({
                 if(maxLv.value===0){
                     return null   
                 }
-                let hasChildren = props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
+                const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+                let hasChildren = showSearch && props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
                 ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
                 :node[nodeChildren]?.length
                 return hasChildren?
