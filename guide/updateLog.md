@@ -281,5 +281,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.43
     -   组件[表格 Table] 拖拽时避免触发排序事件
     -   组件[表格 Table] 所有行数据为disable 状态时，表头默认disable 不可选中
--   待发布
+-   3.1.44
     -   组件[树 Tree] [树选择 TreeSelect] 添加returnParentNode配置多选情况下是否返回父节点已勾选数据；修复树形搜索交互问题
