@@ -8,7 +8,6 @@
  */
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList,useIntersectionObserver,useElementVisibility } from '@vueuse/core';
 import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect, inject } from 'vue';
-import { MIcon } from "../../components";
 import treeProps, {selectIds, TreeNode} from "./TreeProps"
 // import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
