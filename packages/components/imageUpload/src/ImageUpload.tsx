@@ -18,7 +18,7 @@ import union from '../../../static/img/union.png'
 const ImageUpload = defineComponent({
 	name: 'ImageUpload',
 	props: imageUploadProps,
-	emits: ['delete', 'upload', 'update:files', 'preview'],
+	emits: ['delete', 'upload', 'update:files', 'preview', 'overcount'],
 	components: {
 		Button
 	},
@@ -174,7 +174,8 @@ const ImageUpload = defineComponent({
 					const residue = limit.value - files.length
 					// 上传的数量超过剩余的数量则不可以进行上传
 					if (fileList.length > residue) {
-						return
+						// 超过能上传文件的数量
+						return emit('overcount')
 					}
 				}
 
@@ -201,9 +202,12 @@ const ImageUpload = defineComponent({
 				refFile.value.value = ''
 				// 返回当前的文件集合
 				for (const file of fileList) {
-					files.push(file)
-					const upload_method = props.upload || upload
-					await upload_method(file)
+					// 如果当前的文件没有校验通过则不进行上传
+					if (!file.message) {
+						files.push(file)
+						const upload_method = props.upload || upload
+						await upload_method(file)
+					}
 				}
 
 				emit('upload', files, fileList)
