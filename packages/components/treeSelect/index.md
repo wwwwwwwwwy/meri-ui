@@ -129,7 +129,8 @@ sidebarDepth: 2
 
 | 名称     | 参数                                 | 说明                                                                |
 | :------- | :----------------------------------- | :------------------------------------------------------------------ |
-| onChange | (ids:TreeNode[],selectNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息 |
+| change | (ids:TreeNode[],selectNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息 |
+| blur | -- | 失焦事件 |
 
 ### 方法
 
