@@ -288,3 +288,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发布
     -   组件[树选择 TreeSelect] 添加blur失焦事件
     -   组件[日期选择器 DatePicker] 修复datetimerange只选择开始时间时，input框中的结束时间错误；datetimerange结束时间点默认选中23:59:59；date类型月份左右切换时，自动跳转到上一年/下一年
+    -   组件[级联选择器 Cascader] 修改多选tags为组件库tag

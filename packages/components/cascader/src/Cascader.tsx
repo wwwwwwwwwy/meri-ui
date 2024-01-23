@@ -32,6 +32,7 @@ import _ from 'lodash'
 import {FormItemContextKey} from '../../utils/injectionKey'
 import {vEllipsis} from '../../utils/ellipsis'
 import {useZIndex} from '../../utils/z-index'
+import Tag from "../../selectHeader/src/Tag";
 
 const Cascader: any = defineComponent({
     name: 'Cascader',
@@ -739,24 +740,33 @@ const Cascader: any = defineComponent({
                                     {multipleSelected.value.map((o: any, index: number) => {
                                         return (
                                             (index < props.maxTagCount || props.maxTagCount === 0) && (
-                                                <span
-                                                    class="label"
-                                                    style={{
-                                                        maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'
-                                                    }}
-                                                >
-													<span
-                                                        class="label__text"
-                                                        v-ellipsis>{o.name}</span>
-													<span class="label__icon">
-														<IconMeriComponentClose
-                                                            width={16}
-                                                            onclick={(event: Event) => {
-                                                                handleCheckClose(o, event)
-                                                            }}
-                                                        />
-													</span>
-												</span>
+                                                // <span
+                                                //     class="label"
+                                                //     style={{
+                                                //         maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'
+                                                //     }}
+                                                // >
+												// 	<span
+                                                //         class="label__text"
+                                                //         v-ellipsis>{o.name}</span>
+												// 	<span class="label__icon">
+												// 		<IconMeriComponentClose
+                                                //             width={16}
+                                                //             onclick={(event: Event) => {
+                                                //                 handleCheckClose(o, event)
+                                                //             }}
+                                                //         />
+												// 	</span>
+												// </span>
+
+                                        <Tag
+                                            maxTagWidth={props.maxTagWidth}
+                                            content={o.name}
+                                            onClose={(event: Event) => {
+                                                handleCheckClose(o, event)
+                                            }}
+                                        ></Tag>
+
                                             )
                                         )
                                     })}
