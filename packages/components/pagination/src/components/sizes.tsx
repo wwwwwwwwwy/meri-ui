@@ -15,7 +15,12 @@ export default defineComponent({
 
 		const sizeValue = ref(props.currentPageSize)
 		const sizeList = ref<any>([])
-
+		watch(
+			() => [props.currentPageSize],
+			() => {
+				sizeValue.value = props.currentPageSize
+			}
+		)
 		watch(
 			() => sizeValue.value,
 			val => emit('change', val)

@@ -19,6 +19,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableEvenColor.vue" langue="vue"  title="通过evenColor控制开启奇偶行变色" desc="默认不开启">
 </demo>
 
+### 显示值格式化 Formatter
+
+<demo src="./test/BaseTableFormatter.vue" langue="vue"  title="通过formatter回调进行相关的返回值控制" desc="默认不开启">
+</demo>
+
 ### 表头说明
 
 <demo src="./test/BaseTableDesc.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
@@ -170,26 +175,27 @@ sidebarDepth: 2
 
 ### Column Attr
 
-| 名称         | 类型                                                  | 可选值/示例                          | 默认值  | 说明                                                                                                            |
-| :----------- | :---------------------------------------------------- | :----------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------- |
-| title        | string                                                |                                      |         | （必填）列头显示文字                                                                                            |
-| dataIndex    | string                                                |                                      |         | （必填）列数据在数据项中对应的 Key                                                                              |
-| sorter       | boolean                                               |                                      | false   | 是否的进行排序                                                                                                  |
-| sortOrder    | string                                                | ascend\|descend\|default             | default | 默认排序顺序                                                                                                    |
-| fixed        | string\|boolean                                       | left \ center \ right \ true \ false | false   | 列是否固定,可选 true(等效于 left) 'left' 'right'                                                                |
-| resizable    | boolean                                               | false                                | false   | 是否可拖动调整宽度，此时                                                                                        |
-| children     | Column[]                                              | []                                   | []      | 子列，合并表头时进行使用                                                                                        |
-| desc         | string                                                |                                      | false   | 描述信息                                                                                                        |
-| descIcon     | string                                                |                                      | false   | 描述信息的图标                                                                                                  |
-| onlyShow     | boolean                                               | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                              |
-| checked      | string                                                | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                        |
-| align        | string                                                | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                    |
-| ellipsis     | boolean                                               | true/ false                          | false   | 超过宽度将自动省略。                                                                                            |
-| width        | number                                                |                                      | 0       | 列宽度                                                                                                          |
-| minWidth     | number                                                |                                      | 89      | 拖动列最小宽度，会受到表格自动调整分配宽度影响                                                                  |
-| maxWidth     | number                                                |                                      |         | 拖动列最大宽度                                                                                                  |
-| weight       | number                                                |                                      | 1       | 按照权重进行列宽度进行划分(相对于其他列的宽度进行比较，weight 和 width 同时设置时，weight 优先级更高，默认为 1) |
-| sortCallBack | (col: Column, state: SortOrder, rows: Row[]) => Row[] |                                      |         | 当前列的排序方法（只需要排序相同级，树形菜单会进行递归调用）                                                    |
+| 名称         | 类型                                                                  | 可选值/示例                          | 默认值  | 说明                                                                                                            |
+| :----------- | :-------------------------------------------------------------------- | :----------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------- |
+| title        | string                                                                |                                      |         | （必填）列头显示文字                                                                                            |
+| dataIndex    | string                                                                |                                      |         | （必填）列数据在数据项中对应的 Key                                                                              |
+| sorter       | boolean                                                               |                                      | false   | 是否的进行排序                                                                                                  |
+| sortOrder    | string                                                                | ascend\|descend\|default             | default | 默认排序顺序                                                                                                    |
+| fixed        | string\|boolean                                                       | left \ center \ right \ true \ false | false   | 列是否固定,可选 true(等效于 left) 'left' 'right'                                                                |
+| resizable    | boolean                                                               | false                                | false   | 是否可拖动调整宽度，此时                                                                                        |
+| children     | Column[]                                                              | []                                   | []      | 子列，合并表头时进行使用                                                                                        |
+| desc         | string                                                                |                                      | false   | 描述信息                                                                                                        |
+| descIcon     | string                                                                |                                      | false   | 描述信息的图标                                                                                                  |
+| onlyShow     | boolean                                                               | true/ false                          | false   | 强制显示，不可通过设置弹窗取消选中                                                                              |
+| checked      | string                                                                | `checked`/ `uncheck` / `notNull`     | uncheck | 当前列是否显示，可以通过设置弹窗进行修改                                                                        |
+| align        | string                                                                | 'left' / 'right' / 'center'          | left    | 文字对其方式                                                                                                    |
+| ellipsis     | boolean                                                               | true/ false                          | false   | 超过宽度将自动省略。                                                                                            |
+| width        | number                                                                |                                      | 0       | 列宽度                                                                                                          |
+| minWidth     | number                                                                |                                      | 89      | 拖动列最小宽度，会受到表格自动调整分配宽度影响                                                                  |
+| maxWidth     | number                                                                |                                      |         | 拖动列最大宽度                                                                                                  |
+| weight       | number                                                                |                                      | 1       | 按照权重进行列宽度进行划分(相对于其他列的宽度进行比较，weight 和 width 同时设置时，weight 优先级更高，默认为 1) |
+| sortCallBack | (col: Column, state: SortOrder, rows: Row[]) => Row[]                 |                                      |         | 当前列的排序方法（只需要排序相同级，树形菜单会进行递归调用）                                                    |
+| formatter    | (row: Row, col: Column, rowIndex: number, colIndex: number) => string |                                      |         | 表格体中每个单元格中显示的文本获取回调函数,入参包括行信息，列信息，返回值必须为字符串。并将文本渲染到单元格中   |
 
 ### Row Attr
 

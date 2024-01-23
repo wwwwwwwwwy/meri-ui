@@ -111,6 +111,12 @@ export const usePagination = (props: PaginationType, emit: any) => {
 		}
 	}
 	watch(
+		() => [props.pageSize],
+		() => {
+			currentPageSize.value = Number(props.pageSize)
+		}
+	)
+	watch(
 		() => [props.total, currentPageSize.value],
 		() => {
 			changeTotalOrSize()

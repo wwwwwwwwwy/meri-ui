@@ -271,21 +271,30 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [上传图片 imageUpload] 修改图片缩放得规则
     -   组件[表格 Table] 添加表格奇偶行变色
 -   3.1.40
-    -   组件[选择器 Select] 修复 showName字段不显示的问题
+    -   组件[选择器 Select] 修复 showName 字段不显示的问题
 -   3.1.41
-    -   组件[级联选择器 Cascader]修复v-model初始值为空时，手动更改绑定值不生效问题；修改多选tags样式；新增placeholderStyle属性，可自定义placeholder样式；新增单选结果超出省略效果；新增simpleStyle开启简易风格；新增teleportTo自定义下拉面板渲染的父元素
+    -   组件[级联选择器 Cascader]修复 v-model 初始值为空时，手动更改绑定值不生效问题；修改多选 tags 样式；新增
+        placeholderStyle 属性，可自定义 placeholder 样式；新增单选结果超出省略效果；新增 simpleStyle 开启简易风格；新增
+        teleportTo 自定义下拉面板渲染的父元素
     -   组件[穿梭框 Transfer] 修复搜索无数据样式
 -   3.1.42
-    - 组件[级联选择器 Cascader]修复带搜索功能时，placholder显示错误问题
-    - 组件[树 Tree] [树选择 TreeSelect] 添加节点展开和收起事件
+    -   组件[级联选择器 Cascader]修复带搜索功能时，placholder 显示错误问题
+    -   组件[树 Tree] [树选择 TreeSelect] 添加节点展开和收起事件
 -   3.1.43
     -   组件[表格 Table] 拖拽时避免触发排序事件
-    -   组件[表格 Table] 所有行数据为disable 状态时，表头默认disable 不可选中
+    -   组件[表格 Table] 所有行数据为 disable 状态时，表头默认 disable 不可选中
 -   3.1.44
-    -   组件[树 Tree] [树选择 TreeSelect] 添加returnParentNode配置多选情况下是否返回父节点已勾选数据；修复树形搜索交互问题
+    -   组件[树 Tree] [树选择 TreeSelect] 添加 returnParentNode 配置多选情况下是否返回父节点已勾选数据；修复树形搜索交互
+        问题
 -   3.1.45
     -   组件 [上传图片 imageUpload] 修改上传文件超出可选数量的回调函数，同时自定义验证方法的验证失败后的图片不进行展示
+-   3.1.46
+    -   组件[树选择 TreeSelect] 添加 blur 失焦事件
+    -   组件[表格 Table] 新增 formatter 回调函数， 用于批量修改表格显示值的问题
+    -   组件[日期选择器 DatePicker] 修复 datetimerange 只选择开始时间时，input 框中的结束时间错误；datetimerange 结束时
+        间点默认选中 23:59:59；date 类型月份左右切换时，自动跳转到上一年/下一年
+-   3.1.47
+    -   组件[页码 Pagination] 添加页码变化得监听事件
 -   待发布
-    -   组件[树选择 TreeSelect] 添加blur失焦事件
-    -   组件[日期选择器 DatePicker] 修复datetimerange只选择开始时间时，input框中的结束时间错误；datetimerange结束时间点默认选中23:59:59；date类型月份左右切换时，自动跳转到上一年/下一年
+    -   组件[树选择 TreeSelect] 添加手动blur方法
     -   组件[级联选择器 Cascader] 修改多选tags为组件库tag
