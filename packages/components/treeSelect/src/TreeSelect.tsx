@@ -191,6 +191,7 @@ const TreeSelect = defineComponent({
 			onCancel: cancel,
 			onFocus: selectOpen,
 			onClear:clear,
+			onBlur:()=>emit("blur"),
 			onSearch: (word: string) => (search.value = word),
 			menuSize,
 			maxScrollHeight,
