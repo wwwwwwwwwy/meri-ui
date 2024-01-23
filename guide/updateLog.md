@@ -285,3 +285,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[树 Tree] [树选择 TreeSelect] 添加returnParentNode配置多选情况下是否返回父节点已勾选数据；修复树形搜索交互问题
 -   3.1.45
     -   组件 [上传图片 imageUpload] 修改上传文件超出可选数量的回调函数，同时自定义验证方法的验证失败后的图片不进行展示
+-   待发版
+    -   组件[日期选择器 DatePicker] 修复datetimerange只选择开始时间时，input框中的结束时间错误；datetimerange结束时间点默认选中23:59:59；date类型月份左右切换时，自动跳转到上一年/下一年
