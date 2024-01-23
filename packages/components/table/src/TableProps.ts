@@ -318,6 +318,11 @@ export const evenColor = {
 	default: false
 }
 
+// 格式化输出值
+export const formatter = {
+	type: Function as PropType<(row: Row, col: Column, rowIndex: number, colIndex: number) => string>
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -337,5 +342,6 @@ export default {
 	cellClassNameFn,
 	cellIdFn,
 	cellStyleFn,
-	evenColor
+	evenColor,
+	formatter
 }

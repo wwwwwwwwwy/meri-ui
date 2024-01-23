@@ -287,3 +287,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [上传图片 imageUpload] 修改上传文件超出可选数量的回调函数，同时自定义验证方法的验证失败后的图片不进行展示
 -   待发布
     -   组件[树选择 TreeSelect] 添加blur失焦事件
+    -   组件[表格 Table] 新增formatter 回调函数， 用于批量修改表格显示值的问题

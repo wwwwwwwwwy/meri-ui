@@ -650,6 +650,10 @@ const Table = defineComponent({
 				const customStyle = props.cellStyleFn(row, col)
 				style = Object.assign({}, style, customStyle)
 			}
+
+			// 最后展示的值
+			const value = props.formatter ? props.formatter(row, col, rowIndex, colIndex) : row[col.dataIndex]
+
 			return (
 				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex} id={id}>
 					<div class="meri-table-body-cell" style={style}>
@@ -667,7 +671,7 @@ const Table = defineComponent({
 								slots[col.dataIndex]!(row)
 							) : (
 								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
-									{row[col.dataIndex]}
+									{value}
 								</div>
 							)
 						}

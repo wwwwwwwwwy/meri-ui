@@ -19,6 +19,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableEvenColor.vue" langue="vue"  title="通过evenColor控制开启奇偶行变色" desc="默认不开启">
 </demo>
 
+### 显示值格式化 Formatter
+
+<demo src="./test/BaseTableFormatter.vue" langue="vue"  title="通过formatter回调进行相关的返回值控制" desc="默认不开启">
+</demo>
+
 ### 表头说明
 
 <demo src="./test/BaseTableDesc.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
