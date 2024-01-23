@@ -288,7 +288,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
         问题
 -   3.1.45
     -   组件 [上传图片 imageUpload] 修改上传文件超出可选数量的回调函数，同时自定义验证方法的验证失败后的图片不进行展示
--   待发布
+-   3.1.46
     -   组件[树选择 TreeSelect] 添加 blur 失焦事件
     -   组件[表格 Table] 新增 formatter 回调函数， 用于批量修改表格显示值的问题
     -   组件[日期选择器 DatePicker] 修复 datetimerange 只选择开始时间时，input 框中的结束时间错误；datetimerange 结束时
