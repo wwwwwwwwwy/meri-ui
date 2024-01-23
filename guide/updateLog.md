@@ -295,3 +295,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
         间点默认选中 23:59:59；date 类型月份左右切换时，自动跳转到上一年/下一年
 -   3.1.47
     -   组件[页码 Pagination] 添加页码变化得监听事件
+-   待发布
+    -   组件[树选择 TreeSelect] 添加手动blur方法

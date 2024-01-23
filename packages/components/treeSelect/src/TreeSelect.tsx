@@ -180,6 +180,9 @@ const TreeSelect = defineComponent({
 			})
 			emit("change", ids, node,data)
 		}
+		const blur = ()=>{
+			select.value?.blur()
+		}
 		const selectOptions = {
 			disabled,
 			multiple,
@@ -259,7 +262,8 @@ const TreeSelect = defineComponent({
 			tree,
 			select,
 			checkAll,
-			changeExpand
+			changeExpand,
+			blur
 		}
 	},
 	render() {
