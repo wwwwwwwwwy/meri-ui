@@ -97,6 +97,7 @@ const DaterangePanel = defineComponent({
 
         // 点击确定后的结果
         const confirmResult = computed(() => {
+            debugger
             const {startTime, endTime} = selectResult.value;
             let startResult = startTime;
             let endResult = endTime;
@@ -119,11 +120,15 @@ const DaterangePanel = defineComponent({
                         // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
                         start = `${startTime} ${firstTimeValue.value}${completion}`;
                         end = `${endTime} ${secondTimeValue.value}${completion}`;
+                    } else {
+                        // 开始时间默认选中00:00:00;结束时间默认选中23:59:59
+                        startTime && (start = `${startTime} 00:00:00`);
+                        endTime && (end = `${endTime} 23:59:59`);
                     }
 
                     formatResult = `YYYY.MM.DD ${formatResult}`;
-                    startResult = dayjs(start).format(formatResult);
-                    endResult = dayjs(end).format(formatResult);
+                    startResult = start ? dayjs(start).format(formatResult) : ''
+                    endResult = end ? dayjs(end).format(formatResult) : ''
                 }
             }
             return {
@@ -348,7 +353,7 @@ const DaterangePanel = defineComponent({
                         'm-date-range-panel',
                     ]}
                 >
-                    {isShowTimePicker.value ? (<div class='m-date-range-panel__content'>
+                    {isShowTimePicker.value ? (<div class="m-date-range-panel__content">
                             <TimePickerPanel
                                 v-model={firstTimeValue.value}
                                 {...attrs.timePicker}
@@ -360,7 +365,7 @@ const DaterangePanel = defineComponent({
                                 scopeTime={scopeData.value.secondScopeTime}
                             />
                         </div>) :
-                        (<div class='m-date-range-panel__content'>
+                        (<div class="m-date-range-panel__content">
                             {
                                 h(dateType.value, {
                                     key: '1',
@@ -397,13 +402,13 @@ const DaterangePanel = defineComponent({
                             }
                         </div>)
                     }
-                    <div class='m-date-range-panel__operate'>
+                    <div class="m-date-range-panel__operate">
                         {typeList.DATETIMERANGE === props.type &&
-                        <span
-                            class={['m-date-range-panel__operate_time', !isShowTimePicker.value && !(selectResult.value.startTime && selectResult.value.endTime) ? 'disabled' : '']}
-                            onClick={handleTimePickerSwitch}
-                        >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
-                        <div class='m-date-range-panel__operate_btn'>
+                            <span
+                                class={['m-date-range-panel__operate_time', !isShowTimePicker.value && !(selectResult.value.startTime && selectResult.value.endTime) ? 'disabled' : '']}
+                                onClick={handleTimePickerSwitch}
+                            >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
+                        <div class="m-date-range-panel__operate_btn">
                             <MButton
                                 onClick={handleCancle}
                                 size="small"

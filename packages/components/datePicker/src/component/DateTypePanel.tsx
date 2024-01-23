@@ -249,11 +249,25 @@ const DateTypePanel = defineComponent({
         // 事件 - 月份切换
         const handleMonthChange = (type: string) => {
             const month = parseInt(selectedMonth.value);
-            if (type === 'minus' && month > 1) {
-                selectedMonth.value = (month - 1).toString();
+            if (type === 'minus') {
+                if (month > 1) {
+                    // 1.1 当前大于1月，直接减1
+                    selectedMonth.value = (month - 1).toString();
+                } else {
+                    // 1.2 当前为1月，再减切换到上一年12月
+                    selectedYear.value = (parseInt(selectedYear.value) - 1).toString();
+                    selectedMonth.value = '12'
+                }
             }
-            if (type === 'add' && month < 12) {
-                selectedMonth.value = (month + 1).toString();
+            if (type === 'add') {
+                // 2.1 当前小于12月，直接加1
+                if (month < 12) {
+                    selectedMonth.value = (month + 1).toString();
+                } else {
+                    // 2.2 当前为12月，再加切换到下一年1月
+                    selectedYear.value = (parseInt(selectedYear.value) + 1).toString();
+                    selectedMonth.value = '1'
+                }
             }
         }
 
