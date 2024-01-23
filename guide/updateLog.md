@@ -293,3 +293,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 新增 formatter 回调函数， 用于批量修改表格显示值的问题
     -   组件[日期选择器 DatePicker] 修复 datetimerange 只选择开始时间时，input 框中的结束时间错误；datetimerange 结束时
         间点默认选中 23:59:59；date 类型月份左右切换时，自动跳转到上一年/下一年
+-   3.1.47
+    -   组件[页码 Pagination] 添加页码变化得监听事件
