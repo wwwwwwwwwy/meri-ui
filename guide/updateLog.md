@@ -297,5 +297,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[页码 Pagination] 添加页码变化得监听事件
 -   待发布
     -   组件[树选择 TreeSelect] 添加手动blur方法
-    -   组件[级联选择器 Cascader] 修改多选tags为组件库tag
-    -   组件[日期选择器 DatePicker] 修复 datetimerange 有默认值时，只选择开始时间时，input 框中的结束时间错误；
+    -   组件[级联选择器 Cascader] 修改多选tags为组件库tag；修改简易样式
+    -   组件[日期选择器 DatePicker] 修复 datetimerange 有默认值时，只选择开始时间时，input 框中的结束时间错误；修改简易样式
