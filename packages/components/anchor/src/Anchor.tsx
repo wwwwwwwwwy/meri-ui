@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: chenpeng chenpeng1@persagy.com
- * @LastEditTime: 2024-01-24 11:15:27
+ * @LastEditTime: 2024-01-24 11:43:11
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -17,6 +17,7 @@ export default defineComponent({
 			anchorID: lodash.uniqueId('anchor_'),
 			scrollDom: null,
 			anchorIDs: [],
+			anchorIDoffsetTop: [],
 			markerShow: false,
 			fixeStyle: {},
 			offsetTop: 0,
@@ -122,8 +123,8 @@ export default defineComponent({
 			let currentID
 			// 滚动距离只要大于或等于当前节点位置加上自身高度及显示下一个
 			for (let i = 0; i < length; i++) {
-				const nowOffsetTop = getElementTop(e.target, state.anchorIDs[i])
-				const nextOffsetTop = getElementTop(e.target, state.anchorIDs[i + 1])
+				const nowOffsetTop = state.anchorIDoffsetTop[i]
+				const nextOffsetTop = state.anchorIDoffsetTop[i + 1]
 				if (
 					scrollTop === state.anchorIDs[i].c ||
 					(i < length - 1 && scrollTop > nowOffsetTop && scrollTop < nextOffsetTop)
@@ -169,11 +170,17 @@ export default defineComponent({
 			state.scrollDom = props.target ? document.querySelector(props.target) : document
 			props.sections.forEach((item: any) => {
 				const dom = state.scrollDom.querySelector('#' + (item.id || item.label))
-				if (dom) state.anchorIDs.push(dom)
+				if (dom) {
+					state.anchorIDs.push(dom)
+					state.anchorIDoffsetTop.push(getElementTop(state.scrollDom, dom))
+				}
 				if (item.children && item.children.length > 0) {
 					item.children.forEach((val: { id: any; label: any }) => {
 						const domC = state.scrollDom.querySelector('#' + (val.id || val.label))
-						if (domC) state.anchorIDs.push(domC)
+						if (domC){
+							state.anchorIDs.push(domC)
+							state.anchorIDoffsetTop.push(getElementTop(state.scrollDom, domC))
+						}
 					})
 				}
 			})
