@@ -298,3 +298,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发布
     -   组件[树选择 TreeSelect] 添加手动blur方法
     -   组件[级联选择器 Cascader] 修改多选tags为组件库tag
+    -   组件[日期选择器 DatePicker] 修复 datetimerange 有默认值时，只选择开始时间时，input 框中的结束时间错误；
