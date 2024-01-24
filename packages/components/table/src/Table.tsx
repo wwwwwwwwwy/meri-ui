@@ -11,8 +11,7 @@ import {
 	Fragment,
 	CSSProperties,
 	withModifiers,
-	nextTick,
-	defineExpose
+	nextTick
 } from 'vue'
 import tableProps, { Column, index, Row, SortOrder } from './TableProps'
 import {
@@ -289,7 +288,7 @@ const Table = defineComponent({
 				}
 			}
 			// 触发所有的返回回调
-			emitCheckedChange(result)
+			emitCheckedChange(result as any)
 		}
 
 		// 表格的排序改变
@@ -437,6 +436,15 @@ const Table = defineComponent({
 				alignItems: 'center'
 			}
 
+			// 全部是是否可选(默认取外部传入)
+			let disabled = disableSelectAll.value
+			// 再通过计算当前表格内容是否包含能选择的行
+			const canSelectRows = tableDataSource.value.filter(row => !row.disable)
+			// 如果没有能选择的项则强制表头不能选中
+			if (!canSelectRows.length) {
+				disabled = true
+			}
+
 			return props.checkbox ? (
 				<th
 					onClick={() => headerCheckChange()}
@@ -446,7 +454,7 @@ const Table = defineComponent({
 				>
 					<div style={CheckBoxStlye}>
 						<CheckBox
-							disabled={disableSelectAll.value}
+							disabled={disabled}
 							onClick={() => headerCheckChange()}
 							modelValue={headerCheckState.value}
 						></CheckBox>
@@ -642,6 +650,10 @@ const Table = defineComponent({
 				const customStyle = props.cellStyleFn(row, col)
 				style = Object.assign({}, style, customStyle)
 			}
+
+			// 最后展示的值
+			const value = props.formatter ? props.formatter(row, col, rowIndex, colIndex) : row[col.dataIndex]
+
 			return (
 				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex} id={id}>
 					<div class="meri-table-body-cell" style={style}>
@@ -659,7 +671,7 @@ const Table = defineComponent({
 								slots[col.dataIndex]!(row)
 							) : (
 								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
-									{row[col.dataIndex]}
+									{value}
 								</div>
 							)
 						}
@@ -773,10 +785,16 @@ const Table = defineComponent({
 
 		// 渲染表格体
 		const renderBody = () => {
+			const classList = ['meri-table-element']
+
+			if (props.evenColor) {
+				classList.push('table-even')
+			}
+
 			return (
 				<div class="meri-table-body" ref={refBody}>
 					<Scrollbar onScroll={scroll} ref={refScrollbar}>
-						<table class="meri-table-element" cellpadding="0" cellspacing="0">
+						<table class={classList} cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
 							{colgroup()}
 							<tbody key={tbodyKey.value}>

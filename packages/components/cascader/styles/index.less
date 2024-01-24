@@ -25,18 +25,24 @@
       color: var(--gray-600);
     }
 
+    &_placeholder {
+      color: var(--gray-400);
+    }
+
     &_input {
       display: flex;
       align-items: center;
       flex: 1;
+      font-size: 14px;
+      width: 100%;
 
       > input {
         flex: 1;
         border: none;
         height: 30px;
         line-height: 30px;
-        font-size: 14px;
         width: 100%;
+        font-family: var(--font-family-base);
 
         &:focus-visible {
           outline: none;
@@ -46,6 +52,15 @@
           font-size: 14px;
           color: var(--gray-400);
         }
+      }
+
+      &-single {
+        flex: 1;
+        height: 30px;
+        line-height: 30px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
 
@@ -81,13 +96,12 @@
 
         .label {
           display: flex;
-          height: 24px;
+          height: 22px;
           align-items: center;
           border-radius: 2px;
           background: var(--gray-200);
           padding: 0 8px;
-          cursor: pointer;
-          margin:2px;
+          margin: 2px;
           max-width: calc(100% - 4px);
           overflow: hidden;
 
@@ -95,15 +109,17 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            height: 24px;
-            line-height: 24px;
+            height: 22px;
+            line-height: 22px;
+            cursor: auto;
+            color: var(--gray-900);
           }
 
           &__icon {
             display: flex;
             width: 16px;
             height: 16px;
-            margin-left: 5px;
+            margin-left: 4px;
             cursor: pointer;
           }
         }
@@ -152,6 +168,26 @@
 
     .arrow-icon-up {
       transform: rotate(180deg);
+    }
+
+    &.simple {
+      border: none;
+
+      .m-cascader__result_input {
+
+        > input {
+          background: none;
+          width: 100%;
+        }
+      }
+
+      .m-cascader__result_multiple .tags__search {
+        background: none;
+      }
+
+      &:hover {
+        background-color: var(--alpha-30)
+      }
     }
   }
 
@@ -300,7 +336,7 @@
       background: var(--gray-200);
       border-radius: 2px;
       padding: 0 8px;
-      line-height: 24px;
+      line-height: 22px;
       margin-bottom: 4px;
       margin-right: 4px;
 

@@ -312,6 +312,17 @@ export const cellStyleFn = {
 	type: Function as PropType<(row: Row, col: Column) => CSSProperties>
 }
 
+// 奇偶行背景色改变
+export const evenColor = {
+	type: Boolean as PropType<boolean>,
+	default: false
+}
+
+// 格式化输出值
+export const formatter = {
+	type: Function as PropType<(row: Row, col: Column, rowIndex: number, colIndex: number) => string>
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -330,5 +341,7 @@ export default {
 	treeLinkage,
 	cellClassNameFn,
 	cellIdFn,
-	cellStyleFn
+	cellStyleFn,
+	evenColor,
+	formatter
 }

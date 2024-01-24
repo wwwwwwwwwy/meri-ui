@@ -32,6 +32,7 @@ import _ from 'lodash'
 import {FormItemContextKey} from '../../utils/injectionKey'
 import {vEllipsis} from '../../utils/ellipsis'
 import {useZIndex} from '../../utils/z-index'
+import Tag from "../../selectHeader/src/Tag";
 
 const Cascader: any = defineComponent({
     name: 'Cascader',
@@ -54,6 +55,7 @@ const Cascader: any = defineComponent({
         // 当前组件
         const target = templateRef<HTMLElement>('target', null)
         const refTrigger = templateRef<HTMLElement>('trigger', null)
+        const refTriggerInput = templateRef<HTMLElement>('triggerInput', null)
         // 当前显示的弹窗
         const refPopup = templateRef<HTMLElement>('popup', null)
 
@@ -101,6 +103,8 @@ const Cascader: any = defineComponent({
         let multipleSelected: any = ref([])
         // watch中，是否需要更新多选选中值
         let isNeedRefreshMultiple: any = ref(true)
+        // watch中，是否需要更新选中值
+        let isNeedRefreshWatch: any = ref(true)
         // 是否Hover选中的input框
         let isHoverInput = ref(false)
         // 搜索结果列表
@@ -133,6 +137,15 @@ const Cascader: any = defineComponent({
             return props.filterable && searchInputValue.value.length
                 ? searchInputValue.value
                 : inputValue.value
+        })
+        // target是否显示input
+        let isShowTargetInput = computed(() => {
+            // 1. 多选 2. 单选可清空、下拉看板显示
+            return props.multiple || (selfOpen.value && props.filterable)
+        })
+        // 是否显示placeholder
+        let isShowPlaceholder = computed(() => {
+            return !isShowTargetInput.value && !(!selfOpen.value && inputValue.value.length)
         })
         /*计算属性 - end*/
 
@@ -253,6 +266,8 @@ const Cascader: any = defineComponent({
                         }
                     }
                 }
+            } else {
+                handleClear()
             }
         }
 
@@ -271,7 +286,7 @@ const Cascader: any = defineComponent({
 
         // 帮助方法 - 设置触发器高度
         const helpSetRefTriggerHeight = () => {
-            refTrigger.value.style.height = refMultipleTags?.value?.clientHeight > 32 ? `${refMultipleTags?.value?.clientHeight + 10}px` : '32px'
+            refTrigger.value.style.height = refMultipleTags?.value?.clientHeight > 32 ? `${refMultipleTags?.value?.clientHeight + 10}px` : '30px'
         }
 
         // 帮助方法 - 初始化数据
@@ -334,6 +349,7 @@ const Cascader: any = defineComponent({
                         })
                     }
                     selectId.value = item.id
+                    isNeedRefreshWatch.value = false
                 }
                 // 获取当前选中项所有父级id列表
                 selectParentIds.value = fullpath.map((o: any) => o.id)
@@ -389,7 +405,7 @@ const Cascader: any = defineComponent({
                     'update:modelValue',
                     multipleSelected.value.map(val => val.id)
                 )
-                isNeedRefreshMultiple.value = false
+                isNeedRefreshWatch.value = false
                 // 触发多选选中事件
                 emit('change', multipleSelected, event)
                 nextTick(() => {
@@ -415,7 +431,7 @@ const Cascader: any = defineComponent({
                 // 2. 更新所有父级的选中状态
                 option.parent && helpSetParentChecked(option.parent.children, option.parent)
             }
-            isNeedRefreshMultiple.value = false
+            isNeedRefreshWatch.value = false
             // 触发tag删除事件
             emit('removeTag', item, multipleSelected, event)
             nextTick(() => {
@@ -428,7 +444,7 @@ const Cascader: any = defineComponent({
         // 事件 - 清空选中项
         const handleClear = (event: Event) => {
             // 阻止冒泡
-            event.stopPropagation()
+            event?.stopPropagation()
             if (props.filterable && searchInputValue.value.length) {
                 searchInputValue.value = ''
                 searchResult.value = []
@@ -451,7 +467,7 @@ const Cascader: any = defineComponent({
             })
 
             helpSetSearchPlaceholder()
-            isNeedRefreshMultiple.value = false
+            isNeedRefreshWatch.value = false
             // 清空v-model绑定值
             emit('update:modelValue', props.multiple ? [] : '')
             // 触发清空事件
@@ -481,8 +497,11 @@ const Cascader: any = defineComponent({
                 }
 
                 refTrigger.value.focus()
+                nextTick(() => {
+                    refTriggerInput?.value?.focus()
+                    multipleSearchInput?.value?.focus()
+                })
 
-                multipleSearchInput?.value?.focus()
 
                 emit('focus')
             } else {
@@ -512,7 +531,10 @@ const Cascader: any = defineComponent({
             (newValue, oldValue) => {
 
                 // 主动操作点击事件不执行更新
-                if (props.multiple ? !isNeedRefreshMultiple.value : selectId.value) return
+                if (!isNeedRefreshWatch.value) {
+                    isNeedRefreshWatch.value = true
+                    return
+                }
                 // console.log("执行监听：", multipleSelected.value,selectId.value)
 
                 // // 初始化数据
@@ -538,10 +560,13 @@ const Cascader: any = defineComponent({
                 event.preventDefault()
                 return
             }
-            refTrigger.value.focus()
+
             selfOpen.value = !selfOpen.value
             // 触发下拉框出现/隐藏事件
             emit('visibleChange', selfOpen.value, event)
+            nextTick(() => {
+                refTrigger.value.focus()
+            })
         }
 
         // 事件 - 搜索框的输入事件
@@ -635,12 +660,14 @@ const Cascader: any = defineComponent({
                     class={[
                         'm-cascader__result',
                         props.disabled && 'disabled',
-                        !props.filterable && 'readonly'
+                        !props.filterable && 'readonly',
+                        props.simpleStyle && 'simple'
                     ]}
-                    style={{width: `${props.width}px`}}
+                    style={{width: !props.simpleStyle ? `${props.width}px` : 'auto'}}
                     onClick={handleClickTrigger}
                 >
                     <div
+                        ref="trigger"
                         class="m-cascader__result_input"
                         onMouseenter={handleInputMuouseenter}
                         onMouseleave={handleInputMouseleave}
@@ -651,17 +678,25 @@ const Cascader: any = defineComponent({
 									{props.caption ? `${props.caption}：` : ''}
 								</span>
                             )) : ''}
-                        <input
-                            ref="trigger"
+                        {!props.multiple && isShowPlaceholder.value && <span
+                            class="m-cascader__result_placeholder"
+                            style={props.placeholderStyle}>{placeholderText.value}</span>}
+                        {isShowTargetInput.value ? (<input
+                            ref="triggerInput"
                             type="text"
                             placeholder={!props.multiple ? placeholderText.value : ''}
-                            value={
-                                inputModelValue.value
-                            }
+                            value={inputModelValue.value}
                             disabled={props.disabled}
                             readonly={!props.filterable || props.multiple}
                             onInput={handleSearchInput}
-                        />
+                        />) : (
+                            // 仅仅为了兼容单选-选中项超出显示省略号
+                            <span
+                                v-ellipsis
+                                class="m-cascader__result_input-single"
+                                style={{maxWidth: props.simpleStyle ? `${props.maxWidth}px` : 'auto'}}
+                            >{inputModelValue.value}</span>
+                        )}
                         {isShowClearIcon.value ? (
                             <IconMeriComponentCancel
                                 hoverColor={`var(--blue-500)`}
@@ -677,12 +712,13 @@ const Cascader: any = defineComponent({
                     </div>
                     {/*多选选中的tags*/}
                     {(props.multiple &&
-                        <div
-                            class="m-cascader__result_multiple"
-                        >
+                        <div class="m-cascader__result_multiple">
                             {props.caption ?
                                 <span class="caption">{props.caption ? `${props.caption}：` : ''}</span> : ''}
-                            {props.showSelectCount && multipleSelected.value.length ? (
+                            {!multipleSelected.value.length && !selfOpen.value && <span
+                                class="m-cascader__result_placeholder"
+                                style={props.placeholderStyle}>{placeholderText.value}</span>}
+                            {(props.showSelectCount || props.simpleStyle) && multipleSelected.value.length ? (
                                 <div class="count">
                                     已选择
                                     <span class="count__number">
@@ -705,22 +741,33 @@ const Cascader: any = defineComponent({
                                     {multipleSelected.value.map((o: any, index: number) => {
                                         return (
                                             (index < props.maxTagCount || props.maxTagCount === 0) && (
-                                                <span
-                                                    class="label"
-                                                    style={{
-                                                        maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'
+                                                // <span
+                                                //     class="label"
+                                                //     style={{
+                                                //         maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'
+                                                //     }}
+                                                // >
+                                                // 	<span
+                                                //         class="label__text"
+                                                //         v-ellipsis>{o.name}</span>
+                                                // 	<span class="label__icon">
+                                                // 		<IconMeriComponentClose
+                                                //             width={16}
+                                                //             onclick={(event: Event) => {
+                                                //                 handleCheckClose(o, event)
+                                                //             }}
+                                                //         />
+                                                // 	</span>
+                                                // </span>
+
+                                                <Tag
+                                                    maxTagWidth={props.maxTagWidth}
+                                                    content={o.name}
+                                                    onClose={(event: Event) => {
+                                                        handleCheckClose(o, event)
                                                     }}
-                                                >
-													<span class="label__text">{o.name}</span>
-													<span class="label__icon">
-														<IconMeriComponentClose
-                                                            width={16}
-                                                            onclick={(event: Event) => {
-                                                                handleCheckClose(o, event)
-                                                            }}
-                                                        />
-													</span>
-												</span>
+                                                ></Tag>
+
                                             )
                                         )
                                     })}
@@ -743,7 +790,7 @@ const Cascader: any = defineComponent({
                                             inputModelValue.value
                                         }
                                         readonly={!props.filterable}
-                                        placeholder={!multipleSelected.value.length ? props.placeholder : ''}
+                                        placeholder={!multipleSelected.value.length && selfOpen.value ? props.placeholder : ''}
                                         onInput={handleSearchInput}
                                     />}
                                 </div>
@@ -794,7 +841,7 @@ const Cascader: any = defineComponent({
                                 return (
                                     <div
                                         class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
-                                        style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px`:`${props.width / 2}px`}}
+                                        style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px` : `${props.width / 2}px`}}
                                     >
                                         {o.map((item: any) => {
                                             return (
@@ -861,7 +908,7 @@ const Cascader: any = defineComponent({
 
             // window
             const window = (
-                <Teleport to="body">
+                <Teleport to={props.teleportTo}>
                     <Transition name="m-datepicker-zoom">
                         {selfOpen.value ? (
                             <div
@@ -894,7 +941,6 @@ const Cascader: any = defineComponent({
             multipleSelected,
             selfOpen,
             focus,
-            placeholderText,
             isHoverInput,
             optionFlatList
         }

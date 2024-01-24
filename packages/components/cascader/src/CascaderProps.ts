@@ -149,6 +149,28 @@ const CascaderProps = {
         type: Number,
         default: 0
     },
+    // 自定义placeholder显示样式
+    placeholderStyle: {
+        type: Object,
+        default: () => ({
+            color: 'var(--gray-400)'
+        })
+    },
+    // 下拉看板渲染到指定元素
+    teleportTo: {
+        type: [String, Object],
+        default: 'body'
+    },
+    // 是否启用简易风格
+    simpleStyle: {
+        type: Boolean,
+        default: false
+    },
+    // 内容最大宽度，仅simpleStyle=true时生效
+    maxWidth: {
+        type: Number,
+        default: 360
+    }
 }
 
 export {CascaderProps, Trigger};

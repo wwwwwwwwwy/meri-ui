@@ -6,7 +6,7 @@
  * @Description: 侧边栏
  */
 
-import { defineComponent, h, ref, reactive, PropType, StyleValue, computed, onMounted, watch } from 'vue';
+import { defineComponent, h, ref, reactive, PropType, StyleValue, computed, onMounted, watch, nextTick } from 'vue';
 import { SidebarCustomProps } from './SidebarCustomProps'
 import Lefta from "./icon/lefta"
 import Righta from "./icon/righta"
@@ -73,6 +73,15 @@ const SidebarCustom = defineComponent({
         })
         const onClickHideRight = () => { // 点击切换是否展示 侧边框
             ifButtonShow.value = !ifButtonShow.value
+            console.log(ifButtonShow.value)
+            if(ifButtonShow.value){
+                nextTick(()=>{
+                    const SidebarCustomPropsRef: any = document.getElementById('SidebarCustomPropsRef')
+                    SidebarCustomPropsRef.classList.add('myfirstshowfz')
+                    const iconImgLeft:any = document.getElementById('iconImgLeft')
+                    iconImgLeft.classList.add('leftHideShow')
+                })
+            }
             if (ifButtonShow.value) {
                 ifShowDivs.value = true
                 num.value = 1
@@ -128,7 +137,7 @@ const SidebarCustom = defineComponent({
                     </span>
                 </div>
             ) : <div class={'p-SidebarCustomProps-icon'} key="left">
-                <span class={['icon-img-left', { showIcon: isHovered.value }]} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 25) + 'px'} >
+                <span id="iconImgLeft" class={['icon-img-left', { showIcon: isHovered.value }]} onClick={(onClickHideRight)} style={'left:' + (Number(widthO.value) - 25) + 'px'} >
                     <Lefta />
                 </span>
             </div>

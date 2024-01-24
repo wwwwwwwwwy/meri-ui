@@ -24,10 +24,13 @@
       height: calc(100% - 60px);
 
       .no-data {
-        padding-top: 80px;
         color: var(--notes-color);
         text-align: center;
         font-size: 14px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
     }
 
@@ -53,7 +56,8 @@
           color: var(--border-color);
           font-size: var(--line-m);
         }
-        .m-scrollbar__content{
+
+        .m-scrollbar__content {
           height: 100%;
         }
       }

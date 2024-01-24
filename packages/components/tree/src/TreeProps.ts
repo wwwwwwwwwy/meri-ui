@@ -68,10 +68,10 @@ const treeProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
-	// 多选情况下是否返回父级节点信息
+	// 多选情况下是否返回父级已勾选节点信息
 	returnParentNode: {
 		type: Boolean as PropType<boolean>,
-		default: true
+		default: false
 	},
 	// 节点高度，节点较多虚拟滚动时使用
 	itemHeight: {

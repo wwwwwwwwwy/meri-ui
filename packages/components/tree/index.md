@@ -85,8 +85,10 @@ sidebarDepth: 2
 
 ### virtual 为 true 启用虚拟 tree
 
-<demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
-</demo>
+<figure>
+    <demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
+    </demo>
+</figure>
 
 ## API
 
@@ -102,6 +104,7 @@ sidebarDepth: 2
 | defaultExpandAll  | Boolean         | true / false                                               | false  | 是否默认全部展开                                                                                                       |
 | notNull           | Boolean         | true/ false                                                | true   | 是否返回半选状态的数据                                                                                                 |
 | checkStrictly     | Boolean         | true/ false                                                | false  | 在多选的情况下是否严格的遵循父子不互相关联的做法                                                                       |
+| returnParentNode  | Boolean         | true/ false                                                | false  | 在多选的情况下change事件中是否返回父节点已勾选数据，与checkStrictly冲突                                                                      |
 | lastStage         | Boolean         | true/ false                                                | false  | 是否仅末级可选                                                                                                         |
 | virtual           | Boolean         | true/ false                                                | false  | 是否启用虚拟列表                                                                                                       |
 | filterNodeMethod  | String/Function |                                                            |        | 树筛选关键字或过滤函数                                                                                                 |
@@ -126,6 +129,8 @@ sidebarDepth: 2
 | nodeClick | (currentNode:TreeNode) | 节点点击回调，currentNode 为当前操作的节点信息 |
 | nodeEnter | (e:Event,currentNode:TreeNode) | 节点鼠标移入回调，currentNode 为当前的节点信息 |
 | nodeLeave | (e:Event,currentNode:TreeNode) | 节点鼠标移出回调，currentNode 为当前的节点信息 |
+| nodeExpand | (currentNode:TreeNode) | 节点展开事件，currentNode 为当前的节点信息 |
+| nodeCollapse | (currentNode:TreeNode) | 节点收起事件，currentNode 为当前的节点信息 |
 
 ### 方法
 

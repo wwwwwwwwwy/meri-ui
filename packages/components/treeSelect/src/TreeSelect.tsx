@@ -23,7 +23,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
 	props: treeSelectProps,
-	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick','nodeEnter','nodeLeave'],
+	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick','nodeEnter','nodeLeave','nodeCollapse','nodeExpand'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
 		const tree = ref<InstanceType<typeof Tree>>()
@@ -180,6 +180,9 @@ const TreeSelect = defineComponent({
 			})
 			emit("change", ids, node,data)
 		}
+		const blur = ()=>{
+			select.value?.blur()
+		}
 		const selectOptions = {
 			disabled,
 			multiple,
@@ -191,6 +194,7 @@ const TreeSelect = defineComponent({
 			onCancel: cancel,
 			onFocus: selectOpen,
 			onClear:clear,
+			onBlur:()=>emit("blur"),
 			onSearch: (word: string) => (search.value = word),
 			menuSize,
 			maxScrollHeight,
@@ -211,6 +215,8 @@ const TreeSelect = defineComponent({
 		}
 		const treeEventList = {
 			onNodeClick:(node:TreeNode)=>emit('nodeClick',node),
+			onNodeCollapse:(node:TreeNode)=>emit('nodeCollapse',node),
+			onNodeExpand:(node:TreeNode)=>emit('nodeExpand',node),
 			onNodeEnter(){
 				emit('nodeEnter',...arguments)
 			},
@@ -256,7 +262,8 @@ const TreeSelect = defineComponent({
 			tree,
 			select,
 			checkAll,
-			changeExpand
+			changeExpand,
+			blur
 		}
 	},
 	render() {

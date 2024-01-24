@@ -268,9 +268,10 @@ const DatePicker = defineComponent({
                         'm-date-picker__result',
                         props.disabled && 'disabled',
                         props.errorInfo && 'error',
-                        props.simpleStyle && 'simple'
+                        props.simpleStyle && 'simple',
+                        props.clearable && 'clear'
                     ]}
-                    style={{width: `${props.width}px`}}
+                    style={{width: !props.simpleStyle ? `${props.width}px` : 'auto'}}
                     onClick={handleClickTrigger}
                 >
                     <IconMeriActionCalendar
