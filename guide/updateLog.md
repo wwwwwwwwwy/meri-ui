@@ -295,7 +295,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
         间点默认选中 23:59:59；date 类型月份左右切换时，自动跳转到上一年/下一年
 -   3.1.47
     -   组件[页码 Pagination] 添加页码变化得监听事件
--   待发布
+-   3.1.48
     -   组件[树选择 TreeSelect] 添加手动blur方法
     -   组件[级联选择器 Cascader] 修改多选tags为组件库tag；修改简易样式
     -   组件[日期选择器 DatePicker] 修复 datetimerange 有默认值时，只选择开始时间时，input 框中的结束时间错误；修改简易样式
+    -   组件[锚点 Anchor] 更新锚点滚动获取offsetTop规则
