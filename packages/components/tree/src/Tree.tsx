@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-01-19
+ * @LastEditTime: 2024-01-25
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -387,10 +387,19 @@ const Tree = defineComponent({
             }
         },{deep:true})
         //操作父级展开操作
-        const handleOpen = (node:TreeNode)=>{
+        const handleOpen =async (node:TreeNode)=>{
             // let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
             const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             let field = showSearch && props.searchAsTree && searchTreeData.value.length>0?'_tree_search_isOpen':'open'
+
+            // // 此处添加逻辑判断lazy情况下调用load方法
+            // if(props.lazy && !node._tree_lazy_isLoaded){
+            //     emit(node[field]?'nodeCollapse':'nodeExpand',node)
+            //     if(props.load){
+            //         await props.load(node)
+            //         node._tree_lazy_isLoaded = true
+            //     }
+            // }  
             if(node[nodeChildren]?.length){
                 emit(node[field]?'nodeCollapse':'nodeExpand',node)
                 node[field] = !node[field]
@@ -713,6 +722,20 @@ const Tree = defineComponent({
                     return null   
                 }
                 const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+                // 懒加载相关代码
+                // let hasChildren;
+                // if(props.lazy){
+                //     if(!node._tree_lazy_isLoaded){
+                //         hasChildren = true
+                //     }else{
+                //         hasChildren = node[nodeChildren]?.length
+                //     }
+                // }else{
+                //     hasChildren = showSearch && props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
+                //     ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
+                //     :node[nodeChildren]?.length
+                // }
+
                 let hasChildren = showSearch && props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
                 ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
                 :node[nodeChildren]?.length

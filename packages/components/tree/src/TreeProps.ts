@@ -167,6 +167,15 @@ const treeProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+	// 是否懒加载节点
+	lazy:{
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
+	// lazy时load函数
+	load:{
+		type: Function as PropType<(node: TreeNode) => void>
+	},
 }
 
 export default treeProps
