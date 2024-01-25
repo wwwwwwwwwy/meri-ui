@@ -236,11 +236,12 @@ const Search = defineComponent({
 
 			const suggestion = (item: any) => {
 				return slots.default ? (
-					<li class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>
+					<li v-ellipsis={{ time: 500 }} class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>
 						{slots.default({ ...item, [props.label]: normalizeListItem(item) })}
 					</li>
 				) : (
 					<li
+					v-ellipsis={{ time: 500 }}
 						class={'m-search-suggestion-item'}
 						onClick={() => onClickSuggest(item)}
 						innerHTML={normalizeListItem(item)}

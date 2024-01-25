@@ -302,3 +302,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[锚点 Anchor] 更新锚点滚动获取offsetTop规则
 -   3.1.49
     -   组件[锚点 Anchor] 更新锚点滚动获取offsetTop规则
+-   3.1.50
+    -   组件[搜索 Search] 更新文字超长显示tip提示
