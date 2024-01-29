@@ -5,6 +5,7 @@ import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
 import { debounce, escapeRegExp, isArray } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
+import MScrollbar from '../../scrollbar'
 
 const Search = defineComponent({
 	name: 'Search',
@@ -279,7 +280,11 @@ const Search = defineComponent({
 							{openPopup.value ? (
 								<div ref="popup" class="m-search-suggestion">
 									<ul class="m-search-suggestion-wrap" data-empty={!suggestions.value.length}>
-										{...suggestions.value.map(suggestion)}
+										<MScrollbar maxHeight={308}>
+											<div class="m-search-suggestion-content">
+												{...suggestions.value.map(suggestion)}
+											</div>
+										</MScrollbar>
 									</ul>
 								</div>
 							) : null}
