@@ -11,7 +11,7 @@ import {helpGetTimeFormat} from './dateTool';
 
 const DatetimePanel = defineComponent({
     name: "DatetimePanel",
-    emits: ['change', 'cancle','datetimeSelected'],
+    emits: ['change', 'cancle', 'datetimeSelected'],
     components: {
         DateTypePanel,
         MButton,
@@ -45,8 +45,8 @@ const DatetimePanel = defineComponent({
             return {
                 scopeDateStart: dateStart,
                 scopeDateEnd: dateEnd,
-                timeStart:timeStart,
-                timeEnd:timeEnd,
+                timeStart: timeStart,
+                timeEnd: timeEnd,
                 scopeTime
             }
         })
@@ -55,7 +55,7 @@ const DatetimePanel = defineComponent({
         const handleTimeChange = (value: string) => {
             timeResult.value = value;
 
-            dateResult.value && emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
+            dateResult.value && emit('datetimeSelected', `${dateResult.value} ${timeResult.value}`)
         }
 
         // 设置默认选中项
@@ -71,13 +71,18 @@ const DatetimePanel = defineComponent({
 
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
+            const {completion} = helpGetTimeFormat(attrs.timePicker.format);
+
             if (value) {
                 if (scopeData.value.scopeDateStart === value && scopeData.value.timeStart) {
                     timeResult.value = scopeData.value.timeStart
+                } else {
+                    timeResult.value = `00${completion}`
                 }
             }
+            // console.log(timePickerProps, `00${completion}`)
             dateResult.value = value;
-            emit('datetimeSelected',`${dateResult.value} ${timeResult.value}`)
+            emit('datetimeSelected', `${dateResult.value} ${timeResult.value}`)
 
             // 以下为临时解决方案，直接修改了计算属性中的值，后面需优化
             // if(scopeData.value.scopeDateStart===value){
@@ -111,25 +116,27 @@ const DatetimePanel = defineComponent({
                         'm-date-time-panel',
                     ]}
                 >
-                    <div class='m-date-time-panel__content'>
+                    <div class="m-date-time-panel__content">
                         <DateTypePanel
                             scopeStart={scopeData.value.scopeDateStart}
                             scopeEnd={scopeData.value.scopeDateEnd}
                             v-model={dateResult.value}
                             onChange={handleDateChange}
                         />
-                        <div class='time-picker'>
-                            <div class='time-picker__banner'>选择时间</div>
+                        <div class="time-picker">
+                            <div class="time-picker__banner">选择时间</div>
                             <TimePickerPanel
                                 {...timePickerProps.value}
+                                modelValue={timeResult.value}
+                                scopeTime={scopeData.value.scopeTime}
                                 onChange={handleTimeChange}
                             />
                         </div>
                     </div>
-                    <div class='m-date-time-panel__btn'>
+                    <div class="m-date-time-panel__btn">
                         <MButton
                             size="small"
-                            class='m-date-time-panel__btn_cancel'
+                            class="m-date-time-panel__btn_cancel"
                             onClick={handleCancle}
                         >取消</MButton>
                         <MButton
