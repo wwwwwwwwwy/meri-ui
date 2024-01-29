@@ -3,6 +3,7 @@
     <m-search
       @change="handleChange"
       immediate
+      type="enter"
       default-value="MeriDesign"
     > </m-search>
     <m-search

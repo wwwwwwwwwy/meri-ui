@@ -1,6 +1,6 @@
 import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition, onMounted, nextTick, Ref } from 'vue'
 import { templateRef, onClickOutside, useMouseInElement, useElementSize } from '@vueuse/core'
-import { IconMeriActionSearch, IconMeriComponentCancel } from 'meri-icon'
+import { IconMeriActionSearch, IconMeriComponentCancel,IconMeriSearchEnter } from 'meri-icon'
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
 import { debounce, escapeRegExp, isArray } from 'lodash'
@@ -10,7 +10,7 @@ const Search = defineComponent({
 	name: 'Search',
 	props: searchProps,
 	emits: ['change', 'focus', 'blur', 'select'],
-	components: { IconMeriActionSearch, IconMeriComponentCancel },
+	components: { IconMeriActionSearch, IconMeriComponentCancel,IconMeriSearchEnter },
 	setup(props, { slots, attrs, emit, expose }) {
 		// 计算文本长度用
 		let canvasEl = document.createElement('canvas')
@@ -42,6 +42,13 @@ const Search = defineComponent({
 		// 显示清空icon
 		const hasClear = computed(() => {
 			const hasValue = !!modelValue.value?.length && props.clearable
+			const hasFocus = containerClassNames.value.has('focus')
+			return hasValue && (hasFocus || !isOutside.value)
+		})
+
+		// 显示回车icon
+		const showEnterClear = computed(() => {
+			const hasValue = !!modelValue.value?.length && props.type == 'enter'
 			const hasFocus = containerClassNames.value.has('focus')
 			return hasValue && (hasFocus || !isOutside.value)
 		})
@@ -185,6 +192,10 @@ const Search = defineComponent({
 				emit('change', modelValue.value)
 			}
 		}
+		//回车
+		const enterConfirm = () => {
+			emit('change', modelValue.value)
+		}
 		// 点击建议项
 		const onClickSuggest = (item: any) => {
 			modelValue.value = item[props.label]
@@ -221,6 +232,12 @@ const Search = defineComponent({
 					<IconMeriActionSearch size={16} />
 				</span>
 			)
+			
+			const enterIcon = showEnterClear.value? (
+				<span class={'m-search-icon clear enter'} onClick={enterConfirm}>
+					<IconMeriSearchEnter size={22} />
+				</span>
+			):null
 
 			const ellipsis = showEllipsis.value ? (
 				<span class={'m-search-ellipsis'} style={ellipsisStyles}>
@@ -275,6 +292,7 @@ const Search = defineComponent({
 				<div ref="container" class={Array.from(containerClassNames.value)} style={containerStyles}>
 					{searchIcon}
 					{input}
+					{enterIcon}
 					{clearIcon}
 					{popup}
 				</div>
