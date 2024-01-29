@@ -304,3 +304,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[锚点 Anchor] 更新锚点滚动获取offsetTop规则
 -   3.1.50
     -   组件[搜索 Search] 更新文字超长显示tip提示
+-   3.1.51
+    -   组件[搜索 Search] 增加回车Icon，修改下拉选项字体大小，hover样式，
+    -   组件[搜索 listSkeleton]骨架屏修改背景色
