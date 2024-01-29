@@ -3,6 +3,8 @@
     <section>
       <m-cascader
           simpleStyle
+          :clearable="false"
+          caption="标签"
           :options="list"
       ></m-cascader>
     </section>
@@ -24,12 +26,10 @@ const list = ref([
       {
         id: '1-1',
         name: '选项1-1',
-        disabled: true,
         children: [
           {
             id: '1-1-1',
             name: '选项1-1-1',
-            disabled: true,
           }
         ]
       },
@@ -80,8 +80,6 @@ const list = ref([
     ]
   },
 ])
-
-
 </script>
 <style
     lang="less"

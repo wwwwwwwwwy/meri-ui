@@ -44,3 +44,8 @@ sidebarDepth: 2
 | focus | (ev: Event) | 获取焦点回调 |
 | input | (ev: Event) | 失去焦点回调 |
 | select | (obj: sugggestion) | 选择下拉回调 |
+
+## expose
+| 名称    | 参数       | 说明         |
+| :------ | :--------- | :----------- |
+| clearInp| --         | 手动清空搜索值方法 |

@@ -118,8 +118,8 @@ const DaterangePanel = defineComponent({
 
                     if (firstTimeValue.value && secondTimeValue.value) {
                         // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
-                        start = `${startTime} ${firstTimeValue.value}${completion}`;
-                        end = `${endTime} ${secondTimeValue.value}${completion}`;
+                        endTime && (start = `${startTime} ${firstTimeValue.value}${completion}`);
+                        endTime && (end = `${endTime} ${secondTimeValue.value}${completion}`);
                     } else {
                         // 开始时间默认选中00:00:00;结束时间默认选中23:59:59
                         startTime && (start = `${startTime} 00:00:00`);

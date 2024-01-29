@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-08 15:07:06
+ * @LastEditors: chenpeng chenpeng1@persagy.com
+ * @LastEditTime: 2024-01-24 11:43:11
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -17,6 +17,7 @@ export default defineComponent({
 			anchorID: lodash.uniqueId('anchor_'),
 			scrollDom: null,
 			anchorIDs: [],
+			anchorIDoffsetTop: [],
 			markerShow: false,
 			fixeStyle: {},
 			offsetTop: 0,
@@ -100,6 +101,16 @@ export default defineComponent({
 				marker.style.top = activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 			}
 		}
+		function getElementTop(parent: Element, sub: Element) {
+			let parentClientTop = 0
+			let subClientTop = 0
+			if (parent.getBoundingClientRect) {
+				parentClientTop = parent.getBoundingClientRect().top
+			}
+			subClientTop = sub?.getBoundingClientRect().top
+			return subClientTop - parentClientTop
+		}
+
 		const getCurrentID = (e: any) => {
 			// 当前表单的的scrollTop
 			let scrollTop
@@ -112,23 +123,23 @@ export default defineComponent({
 			let currentID
 			// 滚动距离只要大于或等于当前节点位置加上自身高度及显示下一个
 			for (let i = 0; i < length; i++) {
+				const nowOffsetTop = state.anchorIDoffsetTop[i]
+				const nextOffsetTop = state.anchorIDoffsetTop[i + 1]
 				if (
-					scrollTop === state.anchorIDs[i].offsetTop ||
-					(i < length - 1 &&
-						scrollTop > state.anchorIDs[i].offsetTop &&
-						scrollTop < state.anchorIDs[i + 1].offsetTop)
+					scrollTop === state.anchorIDs[i].c ||
+					(i < length - 1 && scrollTop > nowOffsetTop && scrollTop < nextOffsetTop)
 				) {
 					currentID = state.anchorIDs[i].id
 					break
 				} else if (i === 0) {
 					// 如果判断到一个节点，只要 scrollTop大于节点的offsetTop即可
-					if (scrollTop < state.anchorIDs[i].offsetTop) {
+					if (scrollTop < nowOffsetTop) {
 						currentID = state.anchorIDs[i].id
 						break
 					}
 				} else if (i === length - 1) {
 					// 如果判断到一个节点，只要 scrollTop大于节点的offsetTop即可
-					if (scrollTop > state.anchorIDs[i].offsetTop) {
+					if (scrollTop > nowOffsetTop) {
 						currentID = state.anchorIDs[i].id
 						break
 					}
@@ -159,11 +170,17 @@ export default defineComponent({
 			state.scrollDom = props.target ? document.querySelector(props.target) : document
 			props.sections.forEach((item: any) => {
 				const dom = state.scrollDom.querySelector('#' + (item.id || item.label))
-				if (dom) state.anchorIDs.push(dom)
+				if (dom) {
+					state.anchorIDs.push(dom)
+					state.anchorIDoffsetTop.push(getElementTop(state.scrollDom, dom))
+				}
 				if (item.children && item.children.length > 0) {
 					item.children.forEach((val: { id: any; label: any }) => {
 						const domC = state.scrollDom.querySelector('#' + (val.id || val.label))
-						if (domC) state.anchorIDs.push(domC)
+						if (domC){
+							state.anchorIDs.push(domC)
+							state.anchorIDoffsetTop.push(getElementTop(state.scrollDom, domC))
+						}
 					})
 				}
 			})

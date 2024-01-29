@@ -7,6 +7,7 @@
           :showSelectCount="false"
           :options="list"
           caption="标签标签"
+          :maxTagWidth="78"
       ></m-cascader>
     </section>
     <section>
@@ -20,6 +21,7 @@
           caption="标签标签"
           :maxTagCount="1"
           :multipleTagsMaxHeight="100"
+          :maxTagWidth="78"
           @change="change"
       >
       </m-cascader>
