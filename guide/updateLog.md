@@ -308,3 +308,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[搜索 Search] 增加回车Icon，修改下拉选项字体大小，hover样式，
     -   组件[搜索 listSkeleton]骨架屏修改背景色
     -   组件[日期选择器 DatePicker] 日期组件包可选择时间点，切换日期时会默认日期的00:00, 但是如果是当前天时不会切换到00:00
+-   待发布
+    -   组件[树选择 TreeSelect] 修复自定义nodeKey时触发器回显问题
