@@ -1,3 +1,12 @@
+<!--
+ * @FilePath: search.vue
+ * @Author: zhangjiaqi
+ * @Date: 2023-10-24 09:55:00
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2024-01-31 09:24:06
+ * Copyright: 2024 xxxTech CO.,LTD. All Rights Reserved.
+ * @Descripttion: 
+-->
 <template>
 	<div class="select">
 		<section>
@@ -21,7 +30,7 @@ import { escapeRegExp } from 'lodash'
 const testList = [
 	{
 		id: '111',
-		name: '选项1'
+		name: '选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423选项1333fafasfas32423423423423423'
 	},
 	{
 		id: '222',
