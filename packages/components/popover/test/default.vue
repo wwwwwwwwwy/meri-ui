@@ -1,5 +1,5 @@
 <template>
-	<m-popover content="我是提示文字" @clickEvent="clickEvent" @mouseEnter="mouseEnter">
+	<m-popover content="我是提示文字" @clickEvent="clickEvent" @mouseEnter="mouseEnter" :enterable="true">
 		<m-button>hover</m-button>
 	</m-popover>
 	<m-popover content="我是提示文字" trigger="click" @clickEvent="clickEvent">

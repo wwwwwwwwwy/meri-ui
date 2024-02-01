@@ -106,6 +106,10 @@ export const popoverProps = {
 		type: Boolean,
 		default: true
 	},
+	enterable:{
+		type: Boolean,
+		default: true
+	}
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
