@@ -27,6 +27,8 @@
 
     &_placeholder {
       color: var(--gray-400);
+      height: 30px;
+      line-height: 30px;
     }
 
     &_input {
@@ -43,6 +45,7 @@
         line-height: 30px;
         width: 100%;
         font-family: var(--font-family-base);
+        padding: 0;
 
         &:focus-visible {
           outline: none;
@@ -128,6 +131,13 @@
           height: 30px;
           border: none;
           width: 100%;
+          padding: 0;
+          font-size:14px;
+
+          &::-webkit-input-placeholder { /* Chrome、Safari、Opera */
+            font-family: var(--font-family-base);
+            font-size: 14px;
+          }
         }
       }
 
