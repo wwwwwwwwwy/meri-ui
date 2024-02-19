@@ -19,6 +19,7 @@ export function usePopover(
 	popoverRef: Ref,
 	emit: (event: 'show' | 'hide' | 'clickEvent', ...args: any[]) => void
 ): { overlayStyles: ComputedRef; popoverClass: PopoverClass[] } {
+	console.log(popoverRef.value);
 	const { trigger, isOpen, zIndex, width } = toRefs(props)
 	const overlayStyles = computed(() => ({
 		zIndex: zIndex || useZIndex().nextZIndex(),
@@ -78,9 +79,14 @@ export function usePopoverEvent(
 	const leave = debounce(() => {
 		!isEnter.value && (visible.value = false)
 	}, mouseLeaveDelay.value)
-	const onMouseenter = () => {
+	const onMouseenter = (e: { target: any }) => {
+		console.log(e.target === origin.value);
+
 		emit('mouseEnter')
-		if (disabled.value) {
+		if (disabled.value ) {
+			return
+		}
+		if (e.target !== origin.value && !props.enterable) {
 			return
 		}
 		if (!isClick.value) {

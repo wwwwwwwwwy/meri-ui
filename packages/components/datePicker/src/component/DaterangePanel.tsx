@@ -122,8 +122,15 @@ const DaterangePanel = defineComponent({
                         endTime && (end = `${endTime} ${secondTimeValue.value}${completion}`);
                     } else {
                         // 开始时间默认选中00:00:00;结束时间默认选中23:59:59
+                        const {stepH, stepM, stepS} = attrs.timePicker
+                        let endTimeH = stepH ? (Math.floor(24 / stepH) - 1) * stepH : 23
+                        let endTimeM = stepM ? (Math.floor(60 / stepM) - 1) * stepM : 59
+                        let endTimeS = stepS ? (Math.floor(60 / stepS) - 1) * stepS : 59
+                        // endTimeH = endTimeH <10 ? `0${endTimeH}` : endTimeH
+
+
                         startTime && (start = `${startTime} 00:00:00`);
-                        endTime && (end = `${endTime} 23:59:59`);
+                        endTime && (end = `${endTime} ${endTimeH}:${endTimeM}:${endTimeS}`);
                     }
 
                     formatResult = `YYYY.MM.DD ${formatResult}`;

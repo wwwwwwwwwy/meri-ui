@@ -1,23 +1,21 @@
 import { defineComponent, h, ref, computed, watch, reactive, Teleport, Transition, onMounted, nextTick, Ref } from 'vue'
-import { templateRef, onClickOutside, useMouseInElement, useElementSize } from '@vueuse/core'
-import { IconMeriActionSearch, IconMeriComponentCancel,IconMeriSearchEnter } from 'meri-icon'
+import { templateRef, onClickOutside, useMouseInElement, useElementSize, useEventListener } from '@vueuse/core'
+import { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter } from 'meri-icon'
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
 import { debounce, escapeRegExp, isArray } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import MScrollbar from '../../scrollbar'
-
+import Tips from '../../popover/src/Popover'
 const Search = defineComponent({
 	name: 'Search',
 	props: searchProps,
 	emits: ['change', 'focus', 'blur', 'select'],
-	components: { IconMeriActionSearch, IconMeriComponentCancel,IconMeriSearchEnter },
+	components: { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter },
 	setup(props, { slots, attrs, emit, expose }) {
 		// 计算文本长度用
 		let canvasEl = document.createElement('canvas')
 		let ctx = canvasEl.getContext('2d')
-
-		const inputRef = templateRef<HTMLElement>('input', null)
 		const containerRef = templateRef<HTMLElement>('container', null)
 		const popupRef = templateRef<HTMLElement>('popup', null)
 
@@ -46,7 +44,18 @@ const Search = defineComponent({
 			const hasFocus = containerClassNames.value.has('focus')
 			return hasValue && (hasFocus || !isOutside.value)
 		})
-
+		const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
+			const isShowTips = ref(false)
+			useEventListener(target, 'mouseenter', evt => {
+				if (modelValue.value) {
+					isShowTips.value = isAuto ? target.value?.scrollWidth - 2 >= target.value?.clientWidth : true
+				}
+			})
+			useEventListener(target, 'mouseleave', evt => {
+				isShowTips.value = false
+			})
+			return isShowTips
+		}
 		// 显示回车icon
 		const showEnterClear = computed(() => {
 			const hasValue = !!modelValue.value?.length && props.type == 'enter'
@@ -138,7 +147,7 @@ const Search = defineComponent({
 				return item[props.label]
 			}
 			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
-			return item[props.label].replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
+			return item[props.label].replace(Reg, `<span class="active">$&</span>`)
 		}
 
 		watch(modelValue, () => {
@@ -224,27 +233,41 @@ const Search = defineComponent({
 				emit('change', modelValue.value)
 			}
 		})
+		const inputRef = templateRef<HTMLElement>('input', null)
+		const isSingleTips = useIsShowTips(inputRef)
+		const content = () => {
+			return <span>{modelValue.value}</span>
+		}
 		expose({ inputRef, clearInp })
 		const render = () => {
-			const input = <input ref="input" type="text" value={modelValue.value} {...inputAttrs} />
-
+			const input =
+				<Tips
+					v-slots={{ content }}
+					trigger="manually"
+					style="padding:8px;"
+					isOpen={isSingleTips.value as any}
+					placement="top"
+					theme="dark"
+					showArrow={false}>
+					<input ref="input" type="text" value={modelValue.value} {...inputAttrs} />
+				</Tips>
 			const searchIcon = (
 				<span class={'m-search-icon search'}>
 					<IconMeriActionSearch size={16} />
 				</span>
 			)
-			
-			const enterIcon = showEnterClear.value? (
+
+			const enterIcon = showEnterClear.value ? (
 				<span class={'m-search-icon clear enter'} onClick={enterConfirm}>
 					<IconMeriSearchEnter size={22} />
 				</span>
-			):null
-
-			const ellipsis = showEllipsis.value ? (
-				<span class={'m-search-ellipsis'} style={ellipsisStyles}>
-					...
-				</span>
 			) : null
+
+			// const ellipsis = showEllipsis.value ? (
+			// 	<span class={'m-search-ellipsis'} style={ellipsisStyles}>
+			// 		...
+			// 	</span>
+			// ) : null
 
 			const clearIcon = hasClear.value ? (
 				<span class={'m-search-icon clear'} onClick={clearInp}>
@@ -254,16 +277,16 @@ const Search = defineComponent({
 
 			const suggestion = (item: any) => {
 				return slots.default ? (
-					<li v-ellipsis={{ time: 500 }} class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>
+					<li v-ellipsis class={'m-search-suggestion-item'} onClick={() => onClickSuggest(item)}>
 						{slots.default({ ...item, [props.label]: normalizeListItem(item) })}
 					</li>
 				) : (
 					<li
-					v-ellipsis={{ time: 500 }}
+						v-ellipsis
 						class={'m-search-suggestion-item'}
 						onClick={() => onClickSuggest(item)}
-						innerHTML={normalizeListItem(item)}
-					/>
+						v-html={normalizeListItem(item)}
+					></li>
 				)
 			}
 

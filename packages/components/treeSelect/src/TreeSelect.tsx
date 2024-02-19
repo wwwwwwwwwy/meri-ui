@@ -55,7 +55,8 @@ const TreeSelect = defineComponent({
 			maxTagTextLength,
 			prefix,
 			noborder,
-			panelSearchable
+			panelSearchable,
+			nodeKey,
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
@@ -205,7 +206,9 @@ const TreeSelect = defineComponent({
 			maxTagTextLength,
 			prefix,
 			noborder,
-			panelSearchable
+			panelSearchable,
+			valueKey:nodeKey,
+			labelKey:nodeLabel
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)

@@ -72,12 +72,12 @@ const DatetimePanel = defineComponent({
         // 事件 - 日期变更
         const handleDateChange = (value: string) => {
             const {completion} = helpGetTimeFormat(attrs.timePicker.format);
-
-            if (value) {
-                if (scopeData.value.scopeDateStart === value && scopeData.value.timeStart) {
+            const {scopeDateStart, timeStart} = scopeData.value
+            if (value && scopeDateStart) {
+                if (scopeDateStart === value && timeStart) {
                     timeResult.value = scopeData.value.timeStart
                 } else {
-                    timeResult.value = `00${completion}`
+                    // timeResult.value = completion ? `00${completion}` : '00:00:00'
                 }
             }
             // console.log(timePickerProps, `00${completion}`)

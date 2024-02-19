@@ -1,3 +1,12 @@
+<!--
+ * @FilePath: search4.vue
+ * @Author: zhangjiaqi
+ * @Date: 2022-07-21 10:32:43
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2024-01-31 10:46:50
+ * Copyright: 2024 xxxTech CO.,LTD. All Rights Reserved.
+ * @Descripttion: 
+-->
 <template>
   <div style="display: flex;width: 100%;justify-content: space-around;">
     <m-search
@@ -24,8 +33,8 @@ const handleChange = val => {
 	console.log(val)
 }
 const suggestions = [
-	{ value: '三全鲜食（北新泾店）', address: '长宁区新渔路144号' },
-	{ value: 'Hot honey 首尔炸鸡（仙霞路）', address: '上海市长宁区淞虹路661号' },
+	{ value: '三全鲜三全鲜食*..*全鲜食三全121', address: '长宁区新渔路144号' },
+	{ value: 'Hot honey 首尔炸鸡（仙霞路）Hot honey 首尔炸鸡（仙霞路）', address: '上海市长宁区淞虹路661号' },
 	{ value: '新旺角茶餐厅', address: '上海市普陀区真北路988号创邑金沙谷6号楼113' },
 	{ value: '泷千家(天山西路店)', address: '天山西路438号' },
 	{ value: '胖仙女纸杯蛋糕（上海凌空店）', address: '上海市长宁区金钟路968号1幢18号楼一层商铺18-101' },
