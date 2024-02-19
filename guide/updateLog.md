@@ -312,3 +312,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[树选择 TreeSelect] 修复自定义nodeKey时触发器回显问题
     -   组件[日期选择器 DatePicker]dateTimeRange类型，根据步长设置默认选中的结束时间点；修复dateTime类型，无scope属性时回显错误问题
     -   组件[级联选择器 Cascader]修复多选时提示信息闪动问题
+-   待发版
+    -   组件[数字输入框 InputNumber] 新增InputNumber input事件文档
