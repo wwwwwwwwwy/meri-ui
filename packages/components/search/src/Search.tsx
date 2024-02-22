@@ -3,7 +3,7 @@ import { templateRef, onClickOutside, useMouseInElement, useElementSize, useEven
 import { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter } from 'meri-icon'
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
-import { debounce, escapeRegExp, isArray } from 'lodash'
+import { debounce, divide, escapeRegExp, isArray } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import MScrollbar from '../../scrollbar'
 import Tips from '../../popover/src/Popover'
@@ -302,12 +302,13 @@ const Search = defineComponent({
 						<Transition name="zoom-in-top">
 							{openPopup.value ? (
 								<div ref="popup" class="m-search-suggestion">
-									<ul class="m-search-suggestion-wrap" data-empty={!suggestions.value.length}>
-										<MScrollbar maxHeight={308}>
+									<ul class="m-search-suggestion-wrap">
+										{suggestions.value.length?(<MScrollbar maxHeight={308}>
 											<div class="m-search-suggestion-content">
 												{...suggestions.value.map(suggestion)}
 											</div>
-										</MScrollbar>
+										</MScrollbar>):<div class="m-search-suggestion-wrap-nodata">暂无内容</div>}
+										
 									</ul>
 								</div>
 							) : null}
