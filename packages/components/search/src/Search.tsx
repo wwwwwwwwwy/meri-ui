@@ -307,7 +307,7 @@ const Search = defineComponent({
 											<div class="m-search-suggestion-content">
 												{...suggestions.value.map(suggestion)}
 											</div>
-										</MScrollbar>):<div class="m-search-suggestion-wrap-nodata">暂无内容</div>}
+										</MScrollbar>): slots.empty?.() || <div class="m-search-suggestion-wrap-nodata">暂无内容</div>}
 										
 									</ul>
 								</div>

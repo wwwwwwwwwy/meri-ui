@@ -1,3 +1,12 @@
+<!--
+ * @FilePath: index.md
+ * @Author: zhangjiaqi
+ * @Date: 2024-01-25 14:34:53
+ * @LastEditors: 
+ * @LastEditTime: 2024-02-22 18:27:16
+ * Copyright: 2024 xxxTech CO.,LTD. All Rights Reserved.
+ * @Descripttion: 
+-->
 ---
 index: 0
 text: 搜索 Search
@@ -49,3 +58,8 @@ sidebarDepth: 2
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |
 | clearInp| --         | 手动清空搜索值方法 |
+
+## slot
+| 名称     | 说明         |
+| :------ |:----------- |
+| empty  |  空状态自定义 |
