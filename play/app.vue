@@ -1,78 +1,60 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2024-02-21 09:48:31
--->
 <template>
-	<m-modal type="default" v-model:visible="drawerStatus" :title="'我是一个小弹窗'">
-		<template #content>
-			<div class="container">
-				<div class="left">
-					<m-anchor
-						:sections="sections"
-						:width="dataVal + 'px'"
-						style="margin-right: 50px; margin-top: 20px"
-						target=".right"
-					>
-					</m-anchor>
-				</div>
-				<div class="right">
-					<div id="aa">基础用法测试超出隐藏tip显示</div>
-					<div id="bb">固定位置</div>
-					<div id="cc">大小层级设置</div>
-					<div id="dd">悬浮主题设置</div>
-					<div id="ee">显示背景</div>
-					<div id="ff">取消侧面的轨道</div>
-					<div id="gg">滚动到</div>
-				</div>
-			</div>
-		</template>
-		<template #handle>
-			<m-button type="primary" size="medium">自定义按钮</m-button>
-			<m-button type="default" size="medium">自定义按钮</m-button>
-		</template>
-	</m-modal>
-	<m-button @click="drawerStatus = true">打开</m-button>
+	<div class="file">
+		<div class="upload-style">
+			<m-image-upload
+				ref="getTestComRef"
+				:preview="true"
+				:limit="3"
+				:multiple="true"
+				:files="files"
+				action="https://gapmdev.persagy.com/api/upload/fms"
+			></m-image-upload>
+		</div>
+	</div>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-const sections = ref([
-	{
-		label: '基础用法测试超出隐藏tip显示',
-		id: 'aa'
-	},
-	{ label: '固定位置', id: 'bb' },
+<script lang="ts" setup>
+import { onMounted, ref } from 'vue'
 
-	{ label: '大小层级设置', id: 'cc' },
-	{ label: '悬浮主题设置', id: 'dd' },
-	{ label: '显示背景', id: 'ee' },
-	{ label: '取消侧面的轨道', id: 'ff' },
-	{ label: '滚动到', id: 'gg' }
-])
-const drawerStatus = ref(false)
-setTimeout(() => {
-	const dom = document.querySelector('#aa')
-	console.log(dom);
-	dom.style.height = '500px'
-}, 5000)
-</script>
-<style lang="less">
-.container {
-	width: 100%;
-	height: 450px;
-	margin: 0 auto;
-	display: flex;
-	.left {
-		background-color: antiquewhite;
-		width: 20%;
+const getTestComRef = ref()
+
+const files = ref([
+	{
+		src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
+		name: '日志',
+		size: 93586,
+		type: 'imgage',
+		suffix: 'png',
+		state: 'resolve'
+	},
+	{
+		src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
+		name: '日志2',
+		size: 93586,
+		type: 'imgage',
+		suffix: 'png',
+		state: 'resolve'
 	}
-	.right {
-		width: 80%;
-		overflow-y: auto;
-		div {
-			height: 200px;
+])
+
+onMounted(() => {
+	getTestComRef.value.previewImage(getTestComRef.value.files[0])
+})
+</script>
+
+<style scoped lang="less">
+.file {
+	width: 100%;
+
+	.upload-style {
+		margin-top: 10px;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+
+		& > * {
+			margin: 0 20px;
 		}
 	}
 }

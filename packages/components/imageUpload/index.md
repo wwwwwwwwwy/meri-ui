@@ -41,6 +41,11 @@ sidebarDepth: 2
 <demo src="./test/loaderror.vue" langue="vue"  title="加载失败默认错误图片" desc="图片加载失败后默认显示失败的图片">
 </demo>
 
+### 手动调用预览
+
+<demo src="./test/autoPreview.vue" langue="vue"  title="手动调用预览" desc="通过加载完成后，手动选择预览相关的图片">
+</demo>
+
 ## API
 
 ### Attributes
@@ -91,11 +96,12 @@ export type FileType = {
 
 ### expose
 
-| 名称  | 类型       | 说明                     |
-| :---- | :--------- | :----------------------- |
-|       |
-| files | FileType[] | 当前组件中的的所有文件   |
-| input | input:file | 组件中的 input:file 对象 |
+| 名称         | 类型       | 说明                     |
+| :----------- | :--------- | :----------------------- |
+|              |
+| files        | FileType[] | 当前组件中的的所有文件   |
+| input        | input:file | 组件中的 input:file 对象 |
+| previewImage | input:file | 手动调用组件相关的预览   |
 
 ### Events
 

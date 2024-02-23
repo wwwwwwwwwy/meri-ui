@@ -358,6 +358,7 @@ const ImageUpload = defineComponent({
 		}
 
 		expose({
+			previewImage,
 			files,
 			input: refFile
 		})
