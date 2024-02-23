@@ -3,7 +3,7 @@
  * @Author: zhangjiaqi
  * @Date: 2022-07-21 10:32:43
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2024-02-22 18:22:26
+ * @LastEditTime: 2024-02-23 11:18:38
  * Copyright: 2024 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion: 
 -->
@@ -11,7 +11,7 @@
 	<div style="display: flex;width: 100%;justify-content: space-around;">
 		<m-search @select="handleSelect" @change="handleChange" :fetch-suggestions="querySuggest" label="value">
 			<template v-slot:empty>
-				<div>如2日32</div>
+				<div>自定义空状态</div>
 			</template>
 		</m-search>
 		<m-search :border="false" @select="handleSelect" @change="handleChange" :fetch-suggestions="querySuggest2"

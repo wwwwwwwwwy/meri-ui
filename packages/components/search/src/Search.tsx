@@ -156,6 +156,9 @@ const Search = defineComponent({
 			// TODO:什么时候显示建议
 			// openPopup.value = !!suggestions.value.length && !!modelValue.value?.length && !props.triggerOnFocus
 		})
+		watch(() => props.disabled, () => {
+			containerClassNames.value.add('disabled')
+		})
 		// input 事件监听
 		const onInput = debounce((ev: Event) => {
 			const val = (ev.target as any).value
@@ -249,16 +252,22 @@ const Search = defineComponent({
 					placement="top"
 					theme="dark"
 					showArrow={false}>
-					<input ref="input" type="text" value={modelValue.value} {...inputAttrs} />
+					<input ref="input" type="text"  class={[props.disabled && 'disabled']}  value={modelValue.value} {...inputAttrs} />
 				</Tips>
 			const searchIcon = (
-				<span class={'m-search-icon search'}>
+				<span class={[
+					'm-search-icon search',
+					props.disabled && 'disabled',
+				]}>
 					<IconMeriActionSearch size={16} />
 				</span>
 			)
 
-			const enterIcon = showEnterClear.value ? (
-				<span class={'m-search-icon clear enter'} onClick={enterConfirm}>
+			const enterIcon = showEnterClear.value && !props.disabled ? (
+				<span class={[
+					'm-search-icon clear enter',
+					props.disabled && 'disabled',
+				]}  onClick={enterConfirm}>
 					<IconMeriSearchEnter size={22} />
 				</span>
 			) : null
@@ -269,8 +278,11 @@ const Search = defineComponent({
 			// 	</span>
 			// ) : null
 
-			const clearIcon = hasClear.value ? (
-				<span class={'m-search-icon clear'} onClick={clearInp}>
+			const clearIcon = hasClear.value && !props.disabled ? (
+				<span class={[
+					'm-search-icon clear enter',
+					props.disabled && 'disabled',
+				]} onClick={clearInp}>
 					<IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} />
 				</span>
 			) : null

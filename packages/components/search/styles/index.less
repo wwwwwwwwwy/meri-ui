@@ -85,6 +85,7 @@
     text-overflow:ellipsis;
     caret-color: var(--blue-500);
     .g-disabled-bg();
+    .g-disabled-text();
   }
 
   &-icon {
@@ -99,21 +100,23 @@
       justify-content: flex-end;
       border-radius: var(--big-radius) 0 0  var(--big-radius);
     }
-
+    &.disabled{
+      background-color: var(--gray-200);
+    }
     &.clear {
       cursor: pointer;
       width: 26px;
       padding: 0 var(--padding-2) 0 0;
       justify-content: flex-end;
       border-radius: 0 var(--big-radius)var(--big-radius)  0  ;
-      &:hover {
+      &:hover:not(.disabled) {
         color: var(--blue-500);
       }
     }
     &.enter{
       padding:0 8px 0 0;
       width: 30px;
-      svg:hover{
+      svg:hover:not(.disabled){
         background:var(--alpha-30);
         border-radius: 4px;
       }
@@ -161,30 +164,6 @@
   }
 }
 
-input::-webkit-input-placeholder {
-  /* WebKit, Blink, Edge */
-  color: #C3C7CB;
-}
-
-input:-moz-placeholder {
-  /* Mozilla Firefox 4 to 18 */
-  color: #C3C7CB;
-}
-
-input::-moz-placeholder {
-  /* Mozilla Firefox 19+ */
-  color: #C3C7CB;
-}
-
-input:-ms-input-placeholder {
-  /* Internet Explorer 10-11 */
-  color: #C3C7CB;
-}
-
-input::-ms-input-placeholder {
-  /* Microsoft Edge */
-  color: #C3C7CB;
-}
 
 .zoom-in-top-enter-active,
 .zoom-in-top-leave-active {
