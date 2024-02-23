@@ -315,4 +315,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.53
     -   组件[数字输入框 InputNumber] 新增InputNumber input事件文档
     -   组件[锚点 Anchor] 优化锚点滚动区域变化时监听问题
+-   3.1.54
 
