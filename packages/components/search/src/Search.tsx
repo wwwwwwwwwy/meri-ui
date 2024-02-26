@@ -131,7 +131,7 @@ const Search = defineComponent({
 				if (isArray(data)) {
 					suggestions.value = data
 					nextTick().then(() => {
-						openPopup.value = true
+						openPopup.value =data.length || modelValue.value? true:false
 					})
 				} else {
 					console.error('search suggestions must be an object array')
