@@ -92,7 +92,7 @@ const Transfer = defineComponent({
                             });
                         }
                     } else {
-                        if (!d.children) {
+                        if (!(Array.isArray(d.children) && d.children.length)) {
                             if (d.checked === 'checked') {
                                 data.push({
                                     id: d.id,
