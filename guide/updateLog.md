@@ -319,6 +319,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[搜索 Search] 增加默认空状态，自定义空状态插槽，修复动态disabled，修改面板shadow样式
 -   3.1.56
     -   组件[搜索 Search] 修改有搜索建议状态下，无搜索值不显示面板
--   待发版
+-   3.1.57
     -   组件[选择器 Select] 触发器回显已选项数字字重改为700
+    -   王雷缺一个更新
+-   待发版
     -   组件[穿梭框 Transfer] 修复有children为空数组的节点时，选中事件无效问题
