@@ -10,7 +10,7 @@
 		<template #title>
 			标题111
 			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
-			<!-- <m-input v-model="inputValue"> </m-input> -->
+			<m-input v-model="inputValue"> </m-input>
 		</template>
 		<template #content>
 			<div style="font-size: 20px; width: 500px; margin: 16px 0">标题11122</div>
