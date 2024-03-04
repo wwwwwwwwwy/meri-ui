@@ -5,7 +5,7 @@ import { IconMeriActionClose } from 'meri-icon'
 import color from "../../utils/color";
 import { onClickOutside, useMutationObserver } from '@vueuse/core'
 import { useZIndex } from '../../utils/z-index'
-
+import { watch } from 'vue'
 const DrawerProps = {
 	//组件是否显示
 	show: {
@@ -62,10 +62,21 @@ const Drawer = defineComponent({
 	props: DrawerProps,
 	emits: ['close', 'update:modelValue'],
 	setup(props, { slots, attrs, emit }) {
+		let zIndex = props.zIndex || useZIndex().nextZIndex()
+		watch(
+			() => props.show,
+			value => {
+				if (value === true) {
+					console.log(props.show, value, '----')
+					zIndex = props.zIndex || useZIndex().nextZIndex()
+				}
+			},
+		)
 		const onCloseDrawer: any = (event: Event) => {
 			emit('update:modelValue', false)
 			emit('close', event)
 		}
+
 		const clickShadow: any = (event: Event) => {
 			if (!props.shadowClick) return
 
@@ -168,7 +179,7 @@ const Drawer = defineComponent({
 						{props.show || props.modelValue ? (
 							<div
 								class={['m-drawer', props.drawerClass]}
-								style={[{ 'z-index': props.zIndex || useZIndex().nextZIndex() }]}
+								style={[{ 'z-index': zIndex }]}
 							>
 								{/* 遮罩层 */}
 								{props.shadow ? (
