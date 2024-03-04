@@ -10,6 +10,7 @@
 		<template #title>
 			标题111
 			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
+			<!-- <m-input v-model="inputValue"> </m-input> -->
 		</template>
 		<template #content>
 			<div style="font-size: 20px; width: 500px; margin: 16px 0">标题11122</div>
@@ -75,6 +76,7 @@ import Drawer from '../index'
 export default defineComponent({
 	components: { Drawer },
 	setup() {
+		const inputValue = ref<string>('')
 		const drawerStatus = ref<boolean>(false)
 		const drawerStatus2 = ref<boolean>(false)
 		const drawerStatus3 = ref<boolean>(false)
@@ -106,6 +108,7 @@ export default defineComponent({
 			drawerStatus3.value = false
 		}
 		return {
+			inputValue,
 			openDrawer,
 			drawerStatus,
 			closeDrawer,

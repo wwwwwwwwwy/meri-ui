@@ -66,6 +66,7 @@ const Drawer = defineComponent({
 			emit('update:modelValue', false)
 			emit('close', event)
 		}
+		const zIndex = props.zIndex || useZIndex().nextZIndex()
 		const clickShadow: any = (event: Event) => {
 			if (!props.shadowClick) return
 
@@ -168,7 +169,7 @@ const Drawer = defineComponent({
 						{props.show || props.modelValue ? (
 							<div
 								class={['m-drawer', props.drawerClass]}
-								style={[{ 'z-index': props.zIndex || useZIndex().nextZIndex() }]}
+								style={[{ 'z-index': zIndex }]}
 							>
 								{/* 遮罩层 */}
 								{props.shadow ? (
