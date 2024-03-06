@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-03-06 17:15:43
+ * @LastEditTime: 2024-03-06 18:04:41
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -27,6 +27,7 @@ export default defineComponent({
 			noScrollActive: false
 		})
 		const resizeObserver = ref()
+		const mutationObserver = ref()
 		const MAnchor = ref()
 
 		function init() {
@@ -96,7 +97,6 @@ export default defineComponent({
 			const activeDomBox: HTMLElement = MAnchor.value.querySelector(activeDomBoxClass)
 			if (props.showRail) {
 				const marker: HTMLElement = MAnchor.value.querySelector(`#${state.markerID}.m-anchor-marker`)
-				console.log(marker.offsetHeight)
 				marker.style.height = activeDomBox.offsetHeight + 'px'
 				marker.style.top = activeDom.offsetTop + activeDom.offsetHeight / 2 - marker.offsetHeight / 2 + 'px'
 			}
@@ -155,7 +155,7 @@ export default defineComponent({
 		const setFixe = (type: any = false) => {
 			if (type) {
 				state.fixeStyle = { ...state.fixeStyle, ...props.position }
-				;(state.fixeStyle as any).position = 'fixed'
+					; (state.fixeStyle as any).position = 'fixed'
 				state.fixeStyle['z-index'] = props.zIndex
 				state.isOffset = true
 			} else {
@@ -168,6 +168,9 @@ export default defineComponent({
 		onMounted(() => {
 			state.offsetTop = MAnchor.value.offsetTop
 			state.scrollDom = props.target ? document.querySelector(props.target) : document
+			if (!state.scrollDom) {
+				return
+			}
 			setDomConfig()
 			state.scrollDom?.addEventListener('scroll', debouncedPageScrollHandler)
 			init()
@@ -177,9 +180,22 @@ export default defineComponent({
 			resizeObserver.value = new ResizeObserver(() => {
 				setDomConfig()
 			})
+			if (state.anchorIDs.length > 0) {
+				observerDom()
+			} else {
+				mutationObserver.value = new MutationObserver(() => {
+					setDomConfig()
+					observerDom()
+					console.log(state.scrollDom.childNodes);
+				})
+				mutationObserver.value?.observe(state.scrollDom, { childList: true })
+			}
+
+		}
+		const observerDom = () => {
 			props.sections.forEach(item => {
-				const el:any = document.querySelector('#' + (item.id || item.label))
-				if(el) {
+				const el: any = document.querySelector('#' + (item.id || item.label))
+				if (el) {
 					resizeObserver.value.observe(el)
 				}
 			})
@@ -207,11 +223,12 @@ export default defineComponent({
 		onBeforeUnmount(() => {
 			state.scrollDom?.removeEventListener('scroll', debouncedPageScrollHandler)
 			props.sections.forEach(item => {
-				const el:any = document.querySelector('#' + (item.id || item.label))
-				if(el) {
+				const el: any = document.querySelector('#' + (item.id || item.label))
+				if (el) {
 					resizeObserver.value.unobserve(el)
 				}
 			})
+			mutationObserver.value?.disconnect()
 		})
 		const linkHref = computed(() => {
 			return (node: { id: any; label: string }) => {
@@ -289,8 +306,8 @@ export default defineComponent({
 					</a>
 					{node.children
 						? node.children.map((item: any) => {
-								return createNode(item, index + 1)
-						  })
+							return createNode(item, index + 1)
+						})
 						: null}
 				</div>
 			)
