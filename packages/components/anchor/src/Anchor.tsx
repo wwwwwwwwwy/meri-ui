@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2024-02-21 09:58:33
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2024-03-06 17:15:43
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -169,7 +169,7 @@ export default defineComponent({
 			state.offsetTop = MAnchor.value.offsetTop
 			state.scrollDom = props.target ? document.querySelector(props.target) : document
 			setDomConfig()
-			state.scrollDom.addEventListener('scroll', debouncedPageScrollHandler)
+			state.scrollDom?.addEventListener('scroll', debouncedPageScrollHandler)
 			init()
 			observer()
 		})
@@ -178,21 +178,24 @@ export default defineComponent({
 				setDomConfig()
 			})
 			props.sections.forEach(item => {
-				resizeObserver.value.observe(document.querySelector('#' + (item.id || item.label)) as any)
+				const el:any = document.querySelector('#' + (item.id || item.label))
+				if(el) {
+					resizeObserver.value.observe(el)
+				}
 			})
 		}
 		const setDomConfig = () => {
 			state.anchorIDoffsetTop = []
 			state.anchorIDs = []
 			props.sections.forEach((item: any, i) => {
-				const dom = state.scrollDom.querySelector('#' + (item.id || item.label))
+				const dom = state.scrollDom?.querySelector('#' + (item.id || item.label))
 				if (dom) {
 					state.anchorIDs.push(dom)
 					state.anchorIDoffsetTop.push(getElementTop(state.scrollDom, dom))
 				}
 				if (item.children && item.children.length > 0) {
 					item.children.forEach((val: { id: any; label: any }) => {
-						const domC = state.scrollDom.querySelector('#' + (val.id || val.label))
+						const domC = state.scrollDom?.querySelector('#' + (val.id || val.label))
 						if (domC) {
 							state.anchorIDs.push(domC)
 							state.anchorIDoffsetTop.push(getElementTop(state.scrollDom, domC))
@@ -202,9 +205,12 @@ export default defineComponent({
 			})
 		}
 		onBeforeUnmount(() => {
-			state.scrollDom.removeEventListener('scroll', debouncedPageScrollHandler)
+			state.scrollDom?.removeEventListener('scroll', debouncedPageScrollHandler)
 			props.sections.forEach(item => {
-				resizeObserver.value.unobserve(document.querySelector('#' + (item.id || item.label)) as any)
+				const el:any = document.querySelector('#' + (item.id || item.label))
+				if(el) {
+					resizeObserver.value.unobserve(el)
+				}
 			})
 		})
 		const linkHref = computed(() => {
