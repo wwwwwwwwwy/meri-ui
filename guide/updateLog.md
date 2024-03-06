@@ -324,3 +324,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   王雷缺一个更新
 -   3.1.58
     -   组件[穿梭框 Transfer] 修复有children为空数组的节点时，选中事件无效问题
+-   3.1.59
+    -   组件[穿梭框 Anchor] 修复监听元素没加载报错
