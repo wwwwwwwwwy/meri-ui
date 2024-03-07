@@ -1,4 +1,4 @@
-import type {PropType} from 'vue'
+import type {PropType,Ref} from 'vue'
 import {Flow} from "../../utils/types";
 
 type CascaderNodeValue = string | number;
@@ -158,7 +158,7 @@ const CascaderProps = {
     },
     // 下拉看板渲染到指定元素
     teleportTo: {
-        type: [String, Object],
+        type: [String, Object] as PropType<string | Ref<HTMLElement>>,
         default: 'body'
     },
     // 是否启用简易风格

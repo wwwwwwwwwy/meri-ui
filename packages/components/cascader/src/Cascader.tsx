@@ -908,7 +908,7 @@ const Cascader: any = defineComponent({
 
             // window
             const window = (
-                <Teleport to={props.teleportTo}>
+                <Teleport to={props.teleportTo || 'body'}>
                     <Transition name="m-datepicker-zoom">
                         {selfOpen.value ? (
                             <div

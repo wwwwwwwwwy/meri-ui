@@ -1,8 +1,9 @@
 <template>
-  <div class="select">
+  <div ref="cascaderRef" class="select">
     <section>
       <div>基础用法</div>
       <m-cascader
+          :teleportTo="cascaderRef"
           :options="list"
           :placeholderStyle="{color:'red'}"
       ></m-cascader>
@@ -33,6 +34,8 @@
     lang="ts"
 >
 import {ref} from 'vue'
+
+let cascaderRef = ref(null)
 
 let selectValue = ref('1-2');
 
