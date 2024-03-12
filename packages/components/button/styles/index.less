@@ -1,3 +1,11 @@
+/*
+ * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @Date: 2023-09-07 16:56:30
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2024-03-12 10:34:02
+ * @FilePath: \meri-ui\packages\components\button\styles\index.less
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 @import '../../../theme/tools.less';
 
 // 素有按钮的标签
@@ -86,15 +94,22 @@
 	// 字体颜色
 	&.font-white {
 		color: var(--gray-0);
-
+		svg .fill_color {
+			fill: var(--gray-0);
+		}
 		.g-disabled-text();
 	}
 
 	&.font-gray {
 		color: var(--gray-900);
-
+		svg .fill_color {
+			fill: var(--gray-900);
+		}
 		.g-hover({
             color: var(--blue-500);
+						svg .fill_color {
+							fill: var(--blue-500);
+						}
         }
         );
 
@@ -107,7 +122,9 @@
 
 	&.font-blue {
 		color: var(--blue-500);
-
+		svg .fill_color {
+			fill: var(--blue-500);
+		}
 		.g-hover({
             color: var(--blue-500);
         }
@@ -190,6 +207,9 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		&-text {
+			margin-right: 4px;
+		}
 	}
 
 	// 尺寸
