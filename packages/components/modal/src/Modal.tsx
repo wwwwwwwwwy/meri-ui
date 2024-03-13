@@ -2,7 +2,7 @@
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
  * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-11-20 11:31:00
+ * @LastEditTime: 2024-03-13 17:25:03
  * @Description: 横幅组件
  */
 import {
@@ -120,11 +120,18 @@ const Modal = defineComponent({
                         <aside class="m-modal-full">
                             <header class="m-modal-header">
                                 {/* 文字标题 */}
-                                <div
-                                    class={{ 'm-modal-header-title': true, 'm-ellipsis': props.titleOverflow == true }}
-                                    v-ellipsis={{ disabled: !props.titleOverflow }}>
-                                    {props.title}
-                                </div>
+                                {
+                                    slots.header ? (
+                                        <div class='m-modal-header-title'>
+                                            {slots.header()}
+                                        </div>
+                                    ) : (
+                                        <div
+                                            class={{ 'm-modal-header-title': true, 'm-ellipsis': props.titleOverflow == true }}
+                                            v-ellipsis={{ disabled: !props.titleOverflow }}>
+                                            {props.title}
+                                        </div>)
+                                }
                                 {/* 关闭图标 */}
                                 <div class="m-modal-header-close" onClick={close}>
                                     <IconMeriActionClose size={24} />
