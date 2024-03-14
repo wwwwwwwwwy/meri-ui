@@ -687,6 +687,7 @@ const Cascader: any = defineComponent({
                             placeholder={!props.multiple ? placeholderText.value : ''}
                             value={inputModelValue.value}
                             disabled={props.disabled}
+                            style={{fontSize: props.multiple && selfOpen.value && props.clearable ? `0px` : 'auto'}}
                             readonly={!props.filterable || props.multiple}
                             onInput={handleSearchInput}
                         />) : (
