@@ -263,14 +263,14 @@ const Search = defineComponent({
 				</span>
 			)
 
-			const enterIcon = showEnterClear.value && !props.disabled ? (
+			const enterIcon =  (
 				<span class={[
-					'm-search-icon clear enter',
+					'm-search-icon enter',
 					props.disabled && 'disabled',
 				]}  onClick={enterConfirm}>
 					<IconMeriSearchEnter size={22} />
 				</span>
-			) : null
+			) 
 
 			// const ellipsis = showEllipsis.value ? (
 			// 	<span class={'m-search-ellipsis'} style={ellipsisStyles}>
@@ -278,14 +278,14 @@ const Search = defineComponent({
 			// 	</span>
 			// ) : null
 
-			const clearIcon = hasClear.value && !props.disabled ? (
+			const clearIcon =  (
 				<span class={[
-					'm-search-icon clear enter',
+					'm-search-icon clear',
 					props.disabled && 'disabled',
 				]} onClick={clearInp}>
 					<IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} />
 				</span>
-			) : null
+			) 
 
 			const suggestion = (item: any) => {
 				return slots.default ? (

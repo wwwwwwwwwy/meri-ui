@@ -102,26 +102,26 @@
     }
     &.disabled{
       background-color: var(--gray-200);
+      path{
+        background-color: var(--gray-200);
+      }
     }
     &.clear {
       cursor: pointer;
-      width: 26px;
       padding: 0 var(--padding-2) 0 0;
       justify-content: flex-end;
-      border-radius: 0 var(--big-radius)var(--big-radius)  0  ;
-      &:hover:not(.disabled) {
-        color: var(--blue-500);
-      }
+      border-radius: 0 var(--big-radius)var(--big-radius)  0;
     }
     &.enter{
-      padding:0 8px 0 0;
+      cursor: pointer;
+      padding: 0 var(--padding-2) 0 0;
       width: 30px;
-      svg:hover:not(.disabled){
-        background:var(--alpha-30);
-        border-radius: 4px;
-      }
-     
     }
+    // &.enter.disabled{
+    //   path{
+    //     fill: var(--gray-400);
+    //   }
+    // }
   }
 
   &-ellipsis {
@@ -142,20 +142,19 @@
       background: var(--alpha-30);
     }
 
-    &:hover,
+    &:hover:not(.disabled),
     &.active,
     &.focus {
       border-color: var(--alpha-30);
       background: var(--alpha-30);
 
       >input {
-        background: var(--alpha-30);
+        background: var(--alpha-30) !important;
       }
-
       .m-search-ellipsis {
         background: var(--alpha-30) !important;
       }
-      .search,.clear {
+      .search,.clear,.enter {
         background-color: var(--alpha-30);
       }
     }
