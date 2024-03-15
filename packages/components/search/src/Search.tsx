@@ -10,7 +10,7 @@ import Tips from '../../popover/src/Popover'
 const Search = defineComponent({
 	name: 'Search',
 	props: searchProps,
-	emits: ['change', 'focus', 'blur', 'select'],
+	emits: ['change', 'focus', 'blur', 'select','clear','update:modelValue'],
 	components: { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter },
 	setup(props, { slots, attrs, emit, expose }) {
 		// 计算文本长度用
@@ -195,7 +195,7 @@ const Search = defineComponent({
 			onBlur
 		}
 		// 清空
-		const clearInp = () => {
+		const clearInp = (event: Event) => {
 			modelValue.value = ''
 			if (openPopup.value) {
 				getSuggestions()
@@ -204,6 +204,8 @@ const Search = defineComponent({
 			if (props.type === SearchType.REAL) {
 				emit('change', modelValue.value)
 			}
+			emit("update:modelValue", "");
+			emit('clear', '');
 		}
 		//回车
 		const enterConfirm = () => {

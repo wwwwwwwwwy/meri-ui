@@ -3,7 +3,7 @@
  * @Author: zhangjiaqi
  * @Date: 2024-01-29 10:18:29
  * @LastEditors: Please set LastEditors
- * @LastEditTime: 2024-03-15 11:55:11
+ * @LastEditTime: 2024-03-15 15:53:03
  * Copyright: 2024 xxxTech CO.,LTD. All Rights Reserved.
  * @Descripttion: 
 -->
@@ -13,7 +13,6 @@
       @change="handleChange"
       immediate
       type="enter"
-      default-value="MeriDesign"
     > </m-search>
     <m-search
       @change="handleChange"
@@ -29,5 +28,4 @@
 const handleChange = val => {
 	console.log(val)
 }
-
 </script>
