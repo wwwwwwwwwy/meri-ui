@@ -48,7 +48,7 @@ export default defineComponent({
       },
       {
         id: "3",
-        name: `选项三`,
+        name: `选项三XXX`,
         disabled: false,
       },
       {

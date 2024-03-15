@@ -114,7 +114,20 @@ export default defineComponent({
 
 			return attr
 		}
+		// 计算文本是否要溢出隐藏
+		const textAttr = (item: any) => {
+			const attr: any = {
+					style: {}
+			}
+			// 是否自定义宽度
+			if (props.itemWidth !== 'auto') {
+					attr.style.overflow = 'hidden';
+					attr.style.textOverflow = 'ellipsis';
+					attr.style.whiteSpace = 'nowrap';
+			}
 
+			return attr;
+		}
 		// nav一些信息
 		const navScrollConfig = ref<any>({
 			width: 0,
@@ -238,15 +251,19 @@ export default defineComponent({
 										return (
 											<li {...itemAttr(item, index)}>
 												{getRenderPreSlot(item)}
-												{slots[item.slotName]?.({item, index}) || <span class="m-tabs-name">{item.name}</span>}
+												{slots[item.slotName]?.({item, index}) ||
+													<span {...textAttr(item)}
+														class="m-tabs-name">
+														{item.name}
+													</span>}
 												{getRenderSlot(item)}
 											</li>
 										)
 									})
 								}
-								<div class='m-tabs-bar'></div>
 							</ul>
 						</div>
+						<div class='m-tabs-bar'></div>
 						{
 							visibleTrigger.value ? <div class='m-tabs-trigger'>
                                 <span
