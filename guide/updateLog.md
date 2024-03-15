@@ -326,9 +326,11 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[穿梭框 Transfer] 修复有children为空数组的节点时，选中事件无效问题
 -   3.1.59
     -   组件[穿梭框 Anchor] 修复监听元素没加载报错
--   待发版
+-   3.1.60
     -   组件[级联选择器 Cascader] 修复teleportTo报错问题
     -   组件[按钮 Button] 实现不通type类型下带图标，图标颜色与按钮文字颜色一致
     -   组件[对话框 Modal] 填加全屏弹框Header插槽
     -   组件[级联选择器 Cascader] 修复多选可搜索时，搜索文案重复问题
+    -   组件[搜索 Search] 修复回车iconhover样式，暴露clear事件
+-   待发版
     -   组件[页签 Tabs] 修复segment状态页签长度不一时左右切换箭头显现的问题；自定义宽度添加溢出隐藏

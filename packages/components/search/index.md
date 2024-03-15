@@ -43,6 +43,7 @@ sidebarDepth: 2
 | change | (value: string) | 输入框输入回调 |
 | focus | (ev: Event) | 获取焦点回调 |
 | input | (ev: Event) | 失去焦点回调 |
+| clear |             | 清空按钮回调 |
 | select | (obj: sugggestion) | 选择下拉回调 |
 
 ## expose
