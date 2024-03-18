@@ -3,14 +3,14 @@ import { templateRef, onClickOutside, useMouseInElement, useElementSize, useEven
 import { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter } from 'meri-icon'
 import searchProps, { SearchType } from './searchProps'
 import { usePopupStyle } from '../../select/src/usePopupStyle'
-import { debounce, divide, escapeRegExp, isArray } from 'lodash'
+import { debounce, escapeRegExp, isArray } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import MScrollbar from '../../scrollbar'
 import Tips from '../../popover/src/Popover'
 const Search = defineComponent({
 	name: 'Search',
 	props: searchProps,
-	emits: ['change', 'focus', 'blur', 'select','clear','update:modelValue'],
+	emits: ['change', 'focus', 'blur', 'select','clear','update:modelValue','enter'],
 	components: { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter },
 	setup(props, { slots, attrs, emit, expose }) {
 		// 计算文本长度用
@@ -40,8 +40,8 @@ const Search = defineComponent({
 
 		// 显示清空icon
 		const hasClear = computed(() => {
-			const hasValue = !!modelValue.value?.length && props.clearable
-			const hasFocus = containerClassNames.value.has('focus')
+			const hasValue = !!modelValue.value?.length;
+			const hasFocus = containerClassNames.value.has('focus');
 			return hasValue && (hasFocus || !isOutside.value)
 		})
 		const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
@@ -256,7 +256,7 @@ const Search = defineComponent({
 					showArrow={false}>
 					<input ref="input" type="text"  class={[props.disabled && 'disabled']}  value={modelValue.value} {...inputAttrs} />
 				</Tips>
-			const searchIcon = (
+			const searchIcon =  (
 				<span class={[
 					'm-search-icon search',
 					props.disabled && 'disabled',
@@ -265,29 +265,23 @@ const Search = defineComponent({
 				</span>
 			)
 
-			const enterIcon =  (
+			const enterIcon = showEnterClear.value ? (
 				<span class={[
 					'm-search-icon enter',
 					props.disabled && 'disabled',
 				]}  onClick={enterConfirm}>
 					<IconMeriSearchEnter size={22} />
 				</span>
-			) 
+			) :''
 
-			// const ellipsis = showEllipsis.value ? (
-			// 	<span class={'m-search-ellipsis'} style={ellipsisStyles}>
-			// 		...
-			// 	</span>
-			// ) : null
-
-			const clearIcon =  (
+			const clearIcon = hasClear.value ?  (
 				<span class={[
 					'm-search-icon clear',
 					props.disabled && 'disabled',
 				]} onClick={clearInp}>
 					<IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} />
 				</span>
-			) 
+			) :''
 
 			const suggestion = (item: any) => {
 				return slots.default ? (
