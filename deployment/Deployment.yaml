@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meri-plus
+  namespace: persagy-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meri-plus
+  template:
+    metadata:
+      labels:
+        app: meri-plus
+        app_kind: web
+    spec:
+      imagePullSecrets:
+        - name: persagy
+        - name: txycoding
+      containers:
+        - name: meri-plus
+          image: persagy2021-docker.pkg.coding.net/zig-web/persagy/meri-plus:master-6ec5c445-202403201036
+          ports:
+            - containerPort: 80
+              name: server-port
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              memory: 64Mi
+          env:
+            - name: TZ
+              value: Asia/Shanghai
+          volumeMounts:
+            - mountPath: /etc/nginx/nginx.conf
+              name: public-config
+              subPath: nginx.conf
+      volumes:
+        - configMap:
+            defaultMode: 511
+            items:
+              - key: nginx.conf
+                path: nginx.conf
+            name: public-config
+          name: public-config

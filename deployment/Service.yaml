@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata: 
+  name: meri-plus
+  namespace: persagy-dev
+  labels: 
+    app: meri-plus
+    serviceBase: service
+spec: 
+  selector: 
+    app: meri-plus
+  ports: 
+  - name: server-port
+    port: 80
+    targetPort: 80

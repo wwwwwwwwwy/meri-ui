@@ -1,0 +1,131 @@
+apiVersion: v1
+data:
+  login.env.js: |
+    var systemConfig = [
+      {
+        url: 'https://dev-b.yushu.cloud/login',
+        systemTitle: '平台超级管理系统',
+        redirectUrl: 'https://dev-b.yushu.cloud/mid-frame-web/', //重定向url
+        code: 1,
+        httpUrl: 'https://dev.yushu.cloud/',
+        swiperConfig: [
+          {
+            title1: '平台超级管理系统',
+            title2: '',
+            title3: '基于建筑数字孪生平台底座，进行建筑的数字孪生构建、运维以及资产风险管理服务。',
+            imgUrl: '/login/bcImgs/bg4.png'
+          }
+        ]
+      },
+      // 超级平台根据域名展示
+      {
+        //登录名称
+        url: 'https://dev.yushu.cloud/login', //域名地址配置
+        code: 0, //是否是超级管理系统
+        redirectUrl: 'https://dev.yushu.cloud/mid-frame-web/', //重定向url
+        httpUrl: 'https://dev.yushu.cloud/', //接口请求url
+        systemTitle: '建筑数字孪生智能管理平台', //右侧登录标题
+        swiperConfig: [
+          //轮播图信息
+          {
+            title1: '全面数字孪生',
+            title2: '十倍信息检索效率',
+            title3:
+              '通过数字化方式，将建筑空间及设施设备资产进行对象化、结构化、标准化描述，为管理者提供所需建筑空间及设备设施对象的各类信息。',
+            imgUrl: '/login/bcImgs/bg1.png'
+          },
+          {
+            title1: '全面风险控制',
+            title2: '守住资产效用底线',
+            title3:
+              '面向设备设施常见风险隐患提供风险整治与风险防控综合解决方案。包括定期风险检查服务、预防性策略优化服务、AI指导故障诊断排查等。',
+            imgUrl: '/login/bcImgs/bg2.png'
+          },
+          {
+            title1: '不倒翁不倒翁',
+            title2: '不倒翁不倒翁倒翁',
+            title3:
+              '面向冷热源、空调末端、通风、照明、储能、充电桩等重点系统的全面自主控制解决方案，包含需求管理、AI智能需求转译算法、人工干预控制调节、异常报警监测与处理等内容。',
+            imgUrl: '/login/bcImgs/bg3.png'
+          }
+        ]
+      }
+    ]
+
+    // 获取对应得变量
+    var WebEnv = systemConfig.find(item => window.location.href.includes(item.url))
+
+    window.WebEnv = WebEnv
+  microservice.env.js: |
+    window.MICRO_ENV = {
+      // 外部账号登录1
+      SAAS_LOGIN_HOST: "https://dev.yushu.cloud",
+      //inner 内部账号登录地址
+      INNER_LOFIN_HOST: "https://dev-b.yushu.cloud",
+      //意衡Frame接口
+      API_BASE_URL: "https://dev-paasgw.yushu.cloud",
+      //接口前缀
+      API_PREFIX: "/boss-auth", // 接口前缀
+      HOST_MAP: {
+        "https://dev.yushu.cloud/mid-frame-web": {
+          WEBSITE_ID: "1113", // 网站id
+          WEBSITE_CODE: "MICROSERVICE",
+          MESSAGE_CENTER: "https://dev-saas.yushu.center/out/message/", // 消息中心应用地址
+          MESSAGE_ORIGIN: "apm", // 消息中心的 origin
+          PROJECT_CHANGE: true, // 是否有项目切换的权限
+          APC_BTN_URL:
+            "https://dev.yushu.cloud/microservice/conference-management/apc/work-space",
+          BOSS_MALL:
+            "https://dev-saas.yushu.center/microservice/child-enterprise/account/enterpriseManage",
+          WEBFUNNY_BURIED_POINT:
+            "https://persagy2021-generic.pkg.coding.net/apm-aim/static/rdm-buried-sdk.js?version=latest", // 埋点数据
+          INNER_LOGIN: false, // 是否是内部账号登录
+          HTML_TITLE: "意衡智慧协管平台",
+          WEBSITE_LOGO_PATH: "/microservice",
+          HELP_CENTER: {
+            // 帮助中心
+            SHOW: true, // 是否显示帮助中心
+            HELP_DOCUMENT: "http://boss-helper.yushu.center/archives", // 帮助文档
+            ONLINE_SERVICE: {
+              SRC: "https://yushuservice.s4.udesk.cn/im_client/js/udeskApi.js", // 用于创建即时通讯script的src
+              CODE: "1d1ab3fa",
+              LINK: "https://yushuservice.s4.udesk.cn/im_client/?web_plugin_id=34004",
+            }, // 帮助中心
+            FEEDBACK_COMPLAINT:
+              "https://1868321.s4.udesk.cn/im_client/feedback_tab/new.html", // udesk反馈标签的链接，意见反馈/投诉
+          },
+          PLATFORM: "apm", //
+          // 0 意衡风格  1 资管风格
+          UI_TYPE: 0,
+        },
+        "https://dev-b.yushu.cloud/mid-frame-web": {
+          WEBSITE_ID: "1113", // 网站id
+          WEBSITE_CODE: "MICROSERVICE",
+          MESSAGE_CENTER: "", // 消息中心应用地址
+          MESSAGE_ORIGIN: "apm", // 消息中心的 origin
+          PROJECT_CHANGE: false, // 是否有项目切换的权限
+          APC_BTN_URL:
+            "https://dev.yushu.cloud/microservice/conference-management/apc/work-space",
+          BOSS_MALL:
+            "https://dev-saas.yushu.center/microservice/child-enterprise/account/enterpriseManage",
+          WEBFUNNY_BURIED_POINT:
+            "https://persagy2021-generic.pkg.coding.net/apm-aim/static/rdm-buried-sdk.js?version=latest", // 埋点数据
+          INNER_LOGIN: true, // 是否是内部账号登录
+          HTML_TITLE: "意衡智慧协管平台",
+          WEBSITE_LOGO_PATH: "/mid-frame-web",
+          HELP_CENTER: "",
+          PLATFORM: "apm", //
+          // 0 意衡风格  1 资管风格
+          UI_TYPE: 0,
+        },
+      },
+    };
+
+    window.env = "dev";
+kind: ConfigMap
+metadata:
+  annotations:
+  labels:
+    name: mid-frame-web
+  name: mid-frame-web
+  namespace: persagy-dev
