@@ -176,8 +176,9 @@ const Cascader: any = defineComponent({
                 let fullPathText = fullPath
                     .map((o: any) => o.name)
                     .reverse()
-                    .join(props.rangeSeparator)
-                index < 0 &&
+                    .join(props.rangeSeparator);
+
+                    (props.checkStrictly || !(Array.isArray(item.children) && item.children.length)) && index < 0 &&
                 multipleSelected.value.push(Object.assign(_.cloneDeep(item), {
                     name: props.showAllLevels ? fullPathText : item.name
                 }))
@@ -231,9 +232,11 @@ const Cascader: any = defineComponent({
                                 .map((o: any) => o.name)
                                 .reverse()
                                 .join(props.rangeSeparator)
-                            multipleSelected.value.push(Object.assign(_.cloneDeep(o), {
-                                name: props.showAllLevels ? fullPathText : o.name
-                            }))
+                            if(!multipleSelected.value.find(item=>item.id === o.id)) {
+                                multipleSelected.value.push(Object.assign(_.cloneDeep(o), {
+                                    name: props.showAllLevels ? fullPathText : o.name
+                                }))
+                            }
                             o.parent && helpSetParentChecked(o.parent.children, o.parent)
                         }
                     })
@@ -541,6 +544,8 @@ const Cascader: any = defineComponent({
                 helpSetDataInit(props.options)
                 // 设置默认选中项
                 helpSetDefaultValue()
+                // 设置placeholder
+                helpSetSearchPlaceholder()
             }, {
                 deep: true
             }
@@ -645,11 +650,13 @@ const Cascader: any = defineComponent({
         const popverSlot = {
             content: () => {
                 return (
-                    <div class="select-count">
-                        {multipleSelected.value.map((o: any) => (
-                            <span>{o.name}</span>
-                        ))}
-                    </div>
+                    <m-scrollbar max-height={props.multiplePopverMaxHeight}>
+                        <div class="select-count">
+                            {multipleSelected.value.map((o: any) => (
+                                <span>{o.name}</span>
+                            ))}
+                        </div>
+                    </m-scrollbar>
                 )
             }
         }

@@ -1,4 +1,4 @@
-import type {PropType,Ref} from 'vue'
+import type {PropType, Ref} from 'vue'
 import {Flow} from "../../utils/types";
 
 type CascaderNodeValue = string | number;
@@ -168,6 +168,11 @@ const CascaderProps = {
     },
     // 内容最大宽度，仅simpleStyle=true时生效
     maxWidth: {
+        type: Number,
+        default: 360
+    },
+    // 多选，hover选中数量，popver最大高度，超出显示滚动条
+    multiplePopverMaxHeight: {
         type: Number,
         default: 360
     }
