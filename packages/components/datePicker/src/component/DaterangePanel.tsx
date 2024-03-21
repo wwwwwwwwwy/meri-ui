@@ -385,6 +385,7 @@ const DaterangePanel = defineComponent({
                                     scopeEnd: attrs.scopeEnd,
                                     otherPanelShow: secondPanelShow.value,
                                     maxAllowedDays: attrs.maxAllowedDays,
+                                    yearSelectHide:attrs.yearSelectHide,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange
@@ -402,6 +403,7 @@ const DaterangePanel = defineComponent({
                                     scopeEnd: attrs.scopeEnd,
                                     otherPanelShow: firstPanelShow.value,
                                     maxAllowedDays: attrs.maxAllowedDays,
+                                    yearSelectHide:attrs.yearSelectHide,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleSecondPanelShowChange

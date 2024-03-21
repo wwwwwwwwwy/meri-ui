@@ -326,16 +326,17 @@ const DateTypePanel = defineComponent({
             // UI - 下版内容
             const contentUI = (
                 <div class="m-date-panel__content">
-                    <div class={['m-date-panel__content_header date']}>
+                    <div class={['m-date-panel__content_header',attrs.yearSelectHide ? '':'date']}>
                         {/*切换年*/}
-                        <div class="year">
-                            <IconMeriComponentArrowLeft
-                                color="#8B949E"
-                                hoverColor="#246FE5"
-                                onClick={() => {
-                                    handleYearChange('minus')
-                                }}
-                            />
+                        {!attrs.yearSelectHide && (<div class="year">
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowLeft
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleYearChange('minus')
+                                    }}
+                                />
+                            </div>
                             <MSelect
                                 menuSize="min"
                                 v-slots={yearSelectSlot}
@@ -343,23 +344,25 @@ const DateTypePanel = defineComponent({
                                 options={years.value}
                                 virtual
                             />
-                            <IconMeriComponentArrowRight
-                                color="#8B949E"
-                                hoverColor="#246FE5"
-                                onClick={() => {
-                                    handleYearChange('add')
-                                }}
-                            />
-                        </div>
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowRight
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleYearChange('add')
+                                    }}
+                                />
+                            </div>
+                        </div>)}
                         {/*切换月*/}
                         <div class="month">
-                            <IconMeriComponentArrowLeft
-                                color="#8B949E"
-                                hoverColor="#246FE5"
-                                onClick={() => {
-                                    handleMonthChange('minus')
-                                }}
-                            />
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowLeft
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleMonthChange('minus')
+                                    }}
+                                />
+                            </div>
                             <MSelect
                                 menuSize="min"
                                 virtual
@@ -367,13 +370,14 @@ const DateTypePanel = defineComponent({
                                 v-model={selectedMonth.value}
                                 options={months.value}
                             />
-                            <IconMeriComponentArrowRight
-                                color="#8B949E"
-                                hoverColor="#246FE5"
-                                onClick={() => {
-                                    handleMonthChange('add')
-                                }}
-                            />
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowRight
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleMonthChange('add')
+                                    }}
+                                />
+                            </div>
                         </div>
                     </div>
                     <div class="m-date-panel__content_body">

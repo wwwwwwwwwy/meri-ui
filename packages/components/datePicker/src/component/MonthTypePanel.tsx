@@ -3,11 +3,11 @@
  */
 import _ from 'lodash';
 import dayjs from "dayjs";
-import { defineComponent, h, PropType, computed, ref, watch } from 'vue';
-import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from "meri-icon";
+import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
+import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
-import { helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult, helpGetTdCurrentClassName } from './dateTool';
-import { DaterangePanelProps } from './DaterangePanelProps'
+import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult, helpGetTdCurrentClassName} from './dateTool';
+import {DaterangePanelProps} from './DaterangePanelProps'
 
 const MonthTypePanel = defineComponent({
     name: "MonthTypePanel",
@@ -18,7 +18,7 @@ const MonthTypePanel = defineComponent({
         IconMeriComponentArrowRight,
         MSelect
     },
-    setup(props, { slots, attrs, emit }) {
+    setup(props, {slots, attrs, emit}) {
         // 当前年
         const currentYear = new Date().getFullYear();
         // 当前月
@@ -74,7 +74,7 @@ const MonthTypePanel = defineComponent({
         let years = computed(() => {
             let list = [];
             for (let i = 1900; i <= 2050; i++) {
-                list.push({ id: i.toString(), name: `${i}年` });
+                list.push({id: i.toString(), name: `${i}年`});
             }
             return list;
         })
@@ -105,7 +105,7 @@ const MonthTypePanel = defineComponent({
                 startTimeResult.value = newValue.startTime;
                 endTimeResult.value = newValue.endTime;
             }
-        }, { deep: true })
+        }, {deep: true})
 
         /*事件 - 开始*/
         // 事件 - 年份切换
@@ -130,13 +130,13 @@ const MonthTypePanel = defineComponent({
                     startTime,
                     endTime
                 } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, result);
-                emit('change', { startTime, endTime }, result);
+                emit('change', {startTime, endTime}, result);
             }
         }
 
         // 事件 - 单元格鼠标移入事件
         const handleNodeMouseenter = (value: string, disabled: boolean) => {
-            const { startTime, endTime } = props.selectResult || {};
+            const {startTime, endTime} = props.selectResult || {};
             if (!props.isRange || (startTime && endTime) || disabled) return;
 
             if (value) {
@@ -152,7 +152,7 @@ const MonthTypePanel = defineComponent({
             const yearSelectSlot = {
                 trigger: (scope: any) => {
                     return (
-                        <div class='year__select'>
+                        <div class="year__select">
                             {scope.list.map((o: any) => {
                                 return (<span
                                     key={o.id}
@@ -166,17 +166,18 @@ const MonthTypePanel = defineComponent({
 
             // UI - 下版内容
             const contentUI = (
-                <div class='m-date-panel__content'>
+                <div class="m-date-panel__content">
                     <div class={['m-date-panel__content_header']}>
                         {/*切换年*/}
-                        <div class='year'>
-                            <IconMeriComponentArrowLeft
-                                color='#8B949E'
-                                hoverColor='#246FE5'
-                                onClick={() => {
-                                    handleYearChange('minus')
-                                }}
-                            />
+                        <div class="year">
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowLeft
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleYearChange('minus')
+                                    }}
+                                />
+                            </div>
                             <MSelect
                                 menuSize="min"
                                 v-slots={yearSelectSlot}
@@ -184,16 +185,17 @@ const MonthTypePanel = defineComponent({
                                 options={years.value}
                                 virtual
                             />
-                            <IconMeriComponentArrowRight
-                                color='#8B949E'
-                                hoverColor='#246FE5'
-                                onClick={() => {
-                                    handleYearChange('add')
-                                }}
-                            />
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowRight
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleYearChange('add')
+                                    }}
+                                />
+                            </div>
                         </div>
                     </div>
-                    <div class='m-date-panel__content_body'>
+                    <div class="m-date-panel__content_body">
                         <table>
                             {
                                 rows.value.map(o => {
@@ -207,11 +209,11 @@ const MonthTypePanel = defineComponent({
                                                         props.hoverLastValue,
                                                         props.rangeType,
                                                         'YYYY.MM') ? 'range' : '',
-                                                    helpGetTdCurrentClassName(
-                                                        props.isRange,
-                                                        props.selectResult,
-                                                        `${selectedYear.value}.${tdItem.id}`
-                                                    )
+                                                        helpGetTdCurrentClassName(
+                                                            props.isRange,
+                                                            props.selectResult,
+                                                            `${selectedYear.value}.${tdItem.id}`
+                                                        )
                                                     ]}
                                                 >
                                                     <div class={['year-node']}>
@@ -229,7 +231,7 @@ const MonthTypePanel = defineComponent({
                                                             }}
                                                         >{tdItem.name}</span>
                                                         {helpIsCurrentMonth(tdItem.id) &&
-                                                            <span class='year-node__dot'></span>}
+                                                            <span class="year-node__dot"></span>}
                                                     </div>
                                                 </td>))}
                                         </tr>
@@ -238,7 +240,7 @@ const MonthTypePanel = defineComponent({
                             }
                         </table>
                     </div>
-                    <div class='m-date-picker__content_footer'></div>
+                    <div class="m-date-picker__content_footer"></div>
                 </div>
             )
             return (

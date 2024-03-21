@@ -165,7 +165,7 @@ const YearTypePanel = defineComponent({
             const yearSelectSlot = {
                 trigger: (scope: any) => {
                     return (
-                        <div class='year__select'>
+                        <div class="year__select">
                             {scope.list.map((o: any) => {
                                 return (<span
                                     key={o.id}
@@ -179,28 +179,30 @@ const YearTypePanel = defineComponent({
 
             // UI - 下版内容
             const contentUI = (
-                <div class='m-date-panel__content'>
+                <div class="m-date-panel__content">
                     <div class={['m-date-panel__content_header']}>
                         {/*切换年*/}
-                        <div class='year'>
-                            <IconMeriComponentArrowLeft
-                                color='#8B949E'
-                                hoverColor='#246FE5'
-                                onClick={() => {
-                                    handleYearChange('minus')
-                                }}
-                            />
-                            <span>{bannerYearText.value.title}</span>
-                            <IconMeriComponentArrowRight
-                                color='#8B949E'
-                                hoverColor='#246FE5'
-                                onClick={() => {
-                                    handleYearChange('add')
-                                }}
-                            />
+                        <div class="year">
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowLeft
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleYearChange('minus')
+                                    }}
+                                />
+                            </div>
+                            <span style="padding:0 4px;">{bannerYearText.value.title}</span>
+                            <div class="arrow-icon-box">
+                                <IconMeriComponentArrowRight
+                                    color="#8B949E"
+                                    onClick={() => {
+                                        handleYearChange('add')
+                                    }}
+                                />
+                            </div>
                         </div>
                     </div>
-                    <div class='m-date-panel__content_body'>
+                    <div class="m-date-panel__content_body">
                         <table>
                             {
                                 rows.value.map(o => {
@@ -240,7 +242,7 @@ const YearTypePanel = defineComponent({
                                                             }}
                                                         >{tdItem.name}</span>
                                                         {tdItem && tdItem.id === currentYear.toString() &&
-                                                        <span class='year-node__dot'></span>}
+                                                            <span class="year-node__dot"></span>}
                                                     </div>
                                                 </td>))}
                                         </tr>
@@ -249,7 +251,7 @@ const YearTypePanel = defineComponent({
                             }
                         </table>
                     </div>
-                    <div class='m-date-picker__content_footer'></div>
+                    <div class="m-date-picker__content_footer"></div>
                 </div>
             )
             return (

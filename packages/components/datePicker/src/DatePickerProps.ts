@@ -116,6 +116,11 @@ const DatePickerProps = {
         type: Number,
         default: 0
     },
+    // 隐藏年份选择器
+    yearSelectHide: {
+        type: Boolean,
+        default: false
+    }
 }
 
 export {DatePickerProps, typeList, timeFormat}

@@ -324,6 +324,7 @@ const DatePicker = defineComponent({
                             scopeStart,
                             scopeEnd,
                             maxAllowedDays: props.maxAllowedDays,
+                            yearSelectHide:props.yearSelectHide,
                             onChange: handleChange,
                             onCancle: blur,
                             onRangeSelected: handleRangeSelected,
