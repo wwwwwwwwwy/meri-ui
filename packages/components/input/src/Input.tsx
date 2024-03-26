@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { templateRef, useEventListener } from '@vueuse/core';
-import { defineComponent, h, inject, nextTick, ref ,watch,onMounted} from 'vue';
+import { defineComponent, h, inject, nextTick, ref ,watch,onMounted,computed} from 'vue';
 import inputProps from "./InputProps"
 import { IconMeriComponentCancel, IconMeriActionLock } from 'meri-icon'
 import * as components from "meri-icon";
@@ -41,6 +41,7 @@ const Input = defineComponent({
                 props.disabled?classNames.value.add("disabled"):classNames.value.delete("disabled");
 			}
 		)
+
         const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
 			const isShowTips = ref(false)
 			useEventListener(target, 'mouseenter', evt => {
@@ -53,15 +54,23 @@ const Input = defineComponent({
 			})
 			return isShowTips
 		}
-
+        
         // 绑定对应得事件回调
         useEventListener(input || textarea, 'input', (e: Event) => {
             if (e.target) emit("update:modelValue", (e.target as unknown as any).value);
+            if(props.autosize){
+                adjustTextareaHeight()
+            }
             emit("input", (e.target as unknown as any).value)
             nextTick(()=>{
                 FormItemContext && FormItemContext?.validate('change').catch(() => { })
             })
         })
+        const adjustTextareaHeight = () =>{
+            // console.log('input.value.scrollHeight',input.value.style.height,input.value.scrollHeight);
+            input.value.style.height = 'auto';
+            input.value.style.height = input.value.scrollHeight? input.value.scrollHeight - 32 + 'px':'32px';
+        }
         // 获取焦点事件
         useEventListener(input || textarea, 'focus', (e) => {
             classNamesInner.value.add("focus");
@@ -256,7 +265,13 @@ const Input = defineComponent({
             const content = () => {
 				return slots.default?.() || <span>{props.modelValue}</span>
 			}
-
+            // 计算
+            const computedMinHeight = computed(() => {
+                return props.autosize.minRows ? `${props.autosize.minRows * 32}px` : 'auto';
+            })
+            const computedMaxHeight = computed(() => {
+                return props.autosize.maxRows ? `${props.autosize.maxRows * 32}px` : 'none';
+            })
             // 输入框
             let input = null;
             let total = null;
@@ -269,7 +284,18 @@ const Input = defineComponent({
             } else if (props.type === "vericode") {
                 input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
-                input = <textarea disabled={props.disabled}  auto-height="true" style={{ minHeight: Number(props.height) - 34 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                if(props.autosize){
+                    // console.log('autosize',props.autosize,props.rows);
+                    input = <textarea disabled={props.disabled}
+                    style={{ minHeight: computedMinHeight.value , maxHeight: computedMaxHeight.value , minWidth:`calc(${isPercentage(props.width)} - 26px)`}} 
+                    value={props.modelValue} 
+                    placeholder={props.placeholder}  
+                    {...inputAttrs} 
+                    ref="input" 
+                    maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                }else{
+                    input = <textarea disabled={props.disabled}  auto-height="true" style={{ minHeight: Number(props.height) - 34 + 'px', minWidth:`calc(${isPercentage(props.width)} - 26px)`}} value={props.modelValue} placeholder={props.placeholder} rows={props.rows} {...inputAttrs} ref="input" maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                }
             } else {
                 input =
                     <Tips

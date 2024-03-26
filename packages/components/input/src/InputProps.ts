@@ -65,6 +65,10 @@ const inputProps = {
     autofocus: {
         type: Boolean as PropType<boolean>,
         default:false
+    },
+    autosize:{ 
+        type: [Boolean, Object] as PropType<boolean | Object>,
+        default: false
     }
 } as const;
 

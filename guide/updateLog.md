@@ -340,3 +340,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[级联选择器 Cascader]修复多选数量统计错误问题
 -   待发版
     -   组件[日期选择器 DatePicker]优化左右切换hover样式；date类型新增yearSelectHide属性，用于年选择控件显示隐藏
+    -   组件 [输入框 Input] 新增autosize属性，修改相关样式
