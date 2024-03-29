@@ -118,7 +118,7 @@ const Button = defineComponent({
             }
             const textClass = props.loading ? ["opacity-0"] : [];
             return (
-                <button   {...buttonProps} style={{width:props.width +'px'}}>
+                <button   {...buttonProps} style={{width:props.width +'px'}} type="button">
                     {loading?loading:icon} <div class={[textClass,iconClass,'m-button-span']}>
                     {slots.icon?.()}
                   <span class="m-button-span-text">{slots.default?.()}</span>
