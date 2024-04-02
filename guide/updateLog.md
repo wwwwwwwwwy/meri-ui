@@ -342,5 +342,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[日期选择器 DatePicker]优化左右切换hover样式；date类型新增yearSelectHide属性，用于年选择控件显示隐藏
     -   组件 [输入框 Input] 新增autosize属性，修改相关样式
     -   组件 [输入框 Message] [复选框 radio] 修改样式
--   待发版
+-   3.1.67
     -   组件[按钮 Button] 解决原生form表单内回车事件会自动调取原生button点击事件的问题
+-   待发版
+    -   组件[树 Tree] 解决searchAsTree时 节点展开问题
