@@ -344,5 +344,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件 [输入框 Message] [复选框 radio] 修改样式
 -   3.1.67
     -   组件[按钮 Button] 解决原生form表单内回车事件会自动调取原生button点击事件的问题
--   待发版
+-   3.1.68
     -   组件[树 Tree] 解决searchAsTree时 节点展开问题
