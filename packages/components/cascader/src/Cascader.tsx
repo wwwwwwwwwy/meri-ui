@@ -289,7 +289,7 @@ const Cascader: any = defineComponent({
 
         // 帮助方法 - 设置触发器高度
         const helpSetRefTriggerHeight = () => {
-            refTrigger.value.style.height = refMultipleTags?.value?.clientHeight > 32 ? `${refMultipleTags?.value?.clientHeight + 10}px` : '30px'
+            refTrigger.value.style.height = refMultipleTags?.value?.clientHeight > 32 ? `${refMultipleTags?.value?.clientHeight + 4}px` : '30px'
         }
 
         // 帮助方法 - 初始化数据
