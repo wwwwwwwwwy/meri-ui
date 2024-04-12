@@ -347,4 +347,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.68
     -   组件[树 Tree] 解决searchAsTree时 节点展开问题
 -   待发版
-    -   组件[级联选择器 Cascader] 解决多选结果tags无间隔问题
+    -   组件[级联选择器 Cascader] 解决多选结果tags无间隔问题；解决form表单验证初始化触发验证问题

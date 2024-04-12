@@ -270,7 +270,7 @@ const Cascader: any = defineComponent({
                     }
                 }
             } else {
-                handleClear()
+                handleClear(null,false)
             }
         }
 
@@ -445,7 +445,7 @@ const Cascader: any = defineComponent({
         }
 
         // 事件 - 清空选中项
-        const handleClear = (event: Event) => {
+        const handleClear = (event: Event,isNeedValidate:Boolean) => {
             // 阻止冒泡
             event?.stopPropagation()
             if (props.filterable && searchInputValue.value.length) {
@@ -475,10 +475,10 @@ const Cascader: any = defineComponent({
             emit('update:modelValue', props.multiple ? [] : '')
             // 触发清空事件
             emit('clear', event)
-            nextTick(() => {
+            isNeedValidate && (nextTick(() => {
                 FormItemContext && FormItemContext?.validate('change').catch(() => {
                 })
-            })
+            }))
         }
 
         // 事件 - input框鼠标移入事件
@@ -709,7 +709,7 @@ const Cascader: any = defineComponent({
                             <IconMeriComponentCancel
                                 hoverColor={`var(--blue-500)`}
                                 class="cancel-icon"
-                                onclick={handleClear}
+                                onclick={(e:Event)=>handleClear(e,true)}
                             />
                         ) : (
                             <IconMeriComponentArrowDown
