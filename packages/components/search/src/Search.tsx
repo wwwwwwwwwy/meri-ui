@@ -7,10 +7,11 @@ import { debounce, escapeRegExp, isArray } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import MScrollbar from '../../scrollbar'
 import Tips from '../../popover/src/Popover'
+import { withEventModifiers } from '../../utils/withEventModifiers'
 const Search = defineComponent({
 	name: 'Search',
 	props: searchProps,
-	emits: ['change', 'focus', 'blur', 'select','clear','update:modelValue','enter'],
+	emits: ['change', 'focus', 'blur', 'select', 'clear', 'update:modelValue', 'enter'],
 	components: { IconMeriActionSearch, IconMeriComponentCancel, IconMeriSearchEnter },
 	setup(props, { slots, attrs, emit, expose }) {
 		// 计算文本长度用
@@ -131,7 +132,7 @@ const Search = defineComponent({
 				if (isArray(data)) {
 					suggestions.value = data
 					nextTick().then(() => {
-						openPopup.value =data.length || modelValue.value? true:false
+						openPopup.value = data.length || modelValue.value ? true : false
 					})
 				} else {
 					console.error('search suggestions must be an object array')
@@ -254,9 +255,9 @@ const Search = defineComponent({
 					placement="top"
 					theme="dark"
 					showArrow={false}>
-					<input ref="input" type="text"  class={[props.disabled && 'disabled']}  value={modelValue.value} {...inputAttrs} />
+					<input ref="input" type="text" class={[props.disabled && 'disabled']} value={modelValue.value} {...inputAttrs} />
 				</Tips>
-			const searchIcon =  (
+			const searchIcon = (
 				<span class={[
 					'm-search-icon search',
 					props.disabled && 'disabled',
@@ -269,19 +270,24 @@ const Search = defineComponent({
 				<span class={[
 					'm-search-icon enter',
 					props.disabled && 'disabled',
-				]}  onClick={enterConfirm}>
+				]} onClick={enterConfirm} {...withEventModifiers(
+					{
+						onKeydown: enterConfirm
+					},
+					['enter']
+				)}>
 					<IconMeriSearchEnter size={22} />
 				</span>
-			) :''
+			) : ''
 
-			const clearIcon = hasClear.value ?  (
+			const clearIcon = hasClear.value ? (
 				<span class={[
 					'm-search-icon clear',
 					props.disabled && 'disabled',
 				]} onClick={clearInp}>
 					<IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} />
 				</span>
-			) :''
+			) : ''
 
 			const suggestion = (item: any) => {
 				return slots.default ? (
@@ -311,12 +317,12 @@ const Search = defineComponent({
 							{openPopup.value ? (
 								<div ref="popup" class="m-search-suggestion">
 									<ul class="m-search-suggestion-wrap">
-										{suggestions.value.length?(<MScrollbar maxHeight={308}>
+										{suggestions.value.length ? (<MScrollbar maxHeight={308}>
 											<div class="m-search-suggestion-content">
 												{...suggestions.value.map(suggestion)}
 											</div>
-										</MScrollbar>): slots.empty?.() || <div class="m-search-suggestion-wrap-nodata">暂无内容</div>}
-										
+										</MScrollbar>) : slots.empty?.() || <div class="m-search-suggestion-wrap-nodata">暂无内容</div>}
+
 									</ul>
 								</div>
 							) : null}
