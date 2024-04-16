@@ -67,6 +67,16 @@ const SelectHeader = defineComponent({
 			return props.modelValue
 		})
 
+		const SelectItems = computed(() => {
+			return props.modelValue.map(el => {
+				console.log(`el:${JSON.stringify(el)}`)
+				return {
+					...el,
+					textName: el.showName || el[select.props.labelKey]
+				}
+			})
+		})
+
 		const getSelectNames = computed(() => {
 			const names = getSelectItems.value.map(el => el.showName || el[select.props.labelKey])
 			return props.multiple ? names : names[0] || ''
@@ -189,15 +199,16 @@ const SelectHeader = defineComponent({
 				switch (mode) {
 					// tag形式展示多选值
 					case 'tags': {
-						const tags = (getSelectNames.value as unknown as string[])
+						const tags = (SelectItems.value)
 							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
-							.map((name, index) => {
+							.map((item, index) => {
 								return (
 									<Tag
 										maxTagWidth={props.maxTagWidth}
 										maxTagTextLength={props.maxTagTextLength}
-										disabled={props.disabled}
-										content={name}
+										closable={true}
+										disabled={props.disabled || item.disabled}
+										content={item.textName}
 										onClose={(e: MouseEvent) => {
 											handleTagClose(e, index)
 										}}
@@ -211,18 +222,18 @@ const SelectHeader = defineComponent({
 							content: () => {
 								return (
 									<div class="m-select-inner-multiple-tips">
-										{(getSelectNames.value as unknown as string[])
+										{(SelectItems.value)
 											.slice(props.maxTagCount)
-											.map((name, index) => {
+											.map((item, index) => {
 												return (
 													<Tag closable={false} isShowTip={false}>
 														{props.tipsTagHandleName
 															? props.tipsTagHandleName?.(
-																	name,
-																	index,
-																	getSelectItems.value
-															  )
-															: name}
+																item.textName,
+																index,
+																getSelectItems.value
+															)
+															: item.textName}
 													</Tag>
 												)
 											})}

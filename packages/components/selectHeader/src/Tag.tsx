@@ -5,7 +5,7 @@
  * @LastEditors: yuanxiongfeng
  * @LastEditTime: 2023-09-22 16:15:03
  */
-import { computed, defineComponent, h, onMounted, ref } from 'vue'
+import { CSSProperties, computed, defineComponent, h, onMounted, ref } from 'vue'
 import { templateRef } from '@vueuse/core'
 
 import { tagProps, tagEmits, tagSlots } from './TagProps'
@@ -30,7 +30,10 @@ const Tag = defineComponent({
 		}
 		const handleClose = (event: MouseEvent): void => {
 			event.stopPropagation()
-			emit('close', event)
+
+			if (!props.disabled) {
+				emit('close', event)
+			}
 		}
 
 		const getIsSetWidth = computed(() => {
@@ -69,9 +72,22 @@ const Tag = defineComponent({
 		})
 
 		return () => {
+
+			let color: string = "";
+
+			if (props.disabled) {
+				color = "var(--gray-400)";
+			}
+
+			const classList = ["m-select-tag-icon"];
+
+			if (props.disabled) {
+				classList.push("disabled")
+			}
+
 			const clearIcon = (
-				<span class="m-select-tag-icon" onClick={handleClose}>
-					<IconMeriComponentClose size={14}></IconMeriComponentClose>
+				<span class={classList} onClick={handleClose}>
+					<IconMeriComponentClose color={color} size={14}></IconMeriComponentClose>
 				</span>
 			)
 

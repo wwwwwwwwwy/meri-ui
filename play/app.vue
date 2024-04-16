@@ -1,52 +1,102 @@
 <template>
-	<div class="file">
-		<div class="left">
-			<m-anchor :sections="state.sections" target=".right"> </m-anchor>
-		</div>
-		<div class="right">
-			<template v-if="show">
-				<div id="aaaa" style="height: 500px"><div>asdasdasd</div></div>
-				<div id="bbbb" style="height: 1600px"><div>asdasd</div></div>
-			</template>
-
-		</div>
+	<div class="select">
+		<section>
+			<div>带Tab下拉</div>
+			<m-select
+				v-model="selectValue1"
+				clearable
+				searchable
+				mode="tags"
+				:maxTagCount="2"
+				:maxTagWidth="78"
+				multiple
+				:options="[...list1, ...list2]"
+			>
+				<div class="tab">
+					<m-tabs :data="items" v-model="tabActive"></m-tabs>
+				</div>
+				<section v-show="tabActive === '1'">
+					<m-option v-for="item in list1" :key="item.id" :disabled="item.disabled" :value="item.id" :label="item.name"> </m-option>
+				</section>
+				<section v-show="tabActive === '2'">
+					<m-option v-for="item in list2" :key="item.id" :value="item.id" :label="item.name"> </m-option>
+				</section>
+			</m-select>
+		</section>
 	</div>
 </template>
 
-<script lang="ts" setup>
-import { onMounted, ref } from 'vue'
-const show = ref(false)
-const state = ref({
-	sections: [
-		{
-			label: '基础用法测试超出隐藏tip显示',
-			id: 'aaaa'
-		},
-		{ label: '固定位置', id: 'bbbb' },
+<script setup lang="ts">
+import { ref } from 'vue'
+const selectValue = ref('123123')
+const selectValue1 = ref(['111', '222'])
 
-	],
-})
-setTimeout(() => {
-	show.value = true;
-}, 2000)
+const tabActive = ref('1')
+
+const items = ref<any[]>([
+	{
+		id: '1',
+		name: `专用信息`,
+		disabled: false
+	},
+	{
+		id: '2',
+		name: `通用信息`,
+		disabled: false
+	}
+])
+
+const list1 = ref([
+	{
+		id: '111',
+		name: '专用选项1',
+		disabled: true
+	},
+	{
+		id: '222',
+		name: '专用选项2',
+		disabled: false
+	},
+	{
+		id: '333',
+		name: '专用选项3',
+		disabled: false
+	}
+])
+
+const list2 = ref([
+	{
+		id: '444',
+		name: '通用选项1'
+	},
+	{
+		id: '555',
+		name: '通用选项2'
+	},
+	{
+		id: '666',
+		name: '通用选项3'
+	}
+])
 </script>
 
-<style scoped lang="less">
-.file {
-	width: 100%;
-	height: 800px;
+<style lang="less" scoped>
+.select {
 	display: flex;
-
-	.left {
-		width: 20%;
-		height: 100%;
-
+	justify-content: space-between;
+	font-size: var(--font-m);
+	& > section {
+		margin-right: 20px;
+		> div {
+			margin-bottom: 5px;
+		}
 	}
-
-	.right {
-		height: 100%;
-		width: 80%;
-		overflow-y: auto;
-	}
+}
+.tab {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-bottom: 1px solid var(--gray-200);
+	margin-bottom: 8px;
 }
 </style>
