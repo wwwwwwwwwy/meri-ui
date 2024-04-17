@@ -1,83 +1,79 @@
 <template>
-	<div class="select">
+	<div ref="modal" class="select">
+		<!-- <div v-if="isShow" style="width: 100px; height: 300px"></div> -->
 		<section>
-			<div>带Tab下拉</div>
-			<m-select
-				v-model="selectValue1"
-				clearable
-				searchable
-				mode="tags"
-				:maxTagCount="2"
-				:maxTagWidth="78"
-				multiple
-				:options="[...list1, ...list2]"
-			>
-				<div class="tab">
-					<m-tabs :data="items" v-model="tabActive"></m-tabs>
-				</div>
-				<section v-show="tabActive === '1'">
-					<m-option v-for="item in list1" :key="item.id" :disabled="item.disabled" :value="item.id" :label="item.name"> </m-option>
-				</section>
-				<section v-show="tabActive === '2'">
-					<m-option v-for="item in list2" :key="item.id" :value="item.id" :label="item.name"> </m-option>
-				</section>
+			<div>单选选择器</div>
+			<m-select v-model="selectValue" :teleport="modal" :beforeClickItem="beforeClick" :options="list">
 			</m-select>
+		</section>
+		<section>
+			<div>可清空</div>
+			<m-select v-model="selectValue" :options="list" clearable> </m-select>
+		</section>
+		<section>
+			<div>前置标签</div>
+			<m-select ref="select" v-model="selectValue" :options="list" prefix="设备状态："> </m-select>
 		</section>
 	</div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-const selectValue = ref('123123')
-const selectValue1 = ref(['111', '222'])
-
-const tabActive = ref('1')
-
-const items = ref<any[]>([
-	{
-		id: '1',
-		name: `专用信息`,
-		disabled: false
-	},
-	{
-		id: '2',
-		name: `通用信息`,
-		disabled: false
-	}
-])
-
-const list1 = ref([
+import { onMounted, ref } from 'vue'
+const testList = [
 	{
 		id: '111',
-		name: '专用选项1',
-		disabled: true
+		name: '基础选项1111111111111111111111111111111111111111111111111111111111111111'
 	},
 	{
 		id: '222',
-		name: '专用选项2',
-		disabled: false
+		name: '选项2',
+		disabled: true
 	},
 	{
 		id: '333',
-		name: '专用选项3',
-		disabled: false
-	}
-])
-
-const list2 = ref([
+		name: '选项3'
+	},
 	{
 		id: '444',
-		name: '通用选项1'
+		name: '选项4'
 	},
 	{
 		id: '555',
-		name: '通用选项2'
+		name: '选项5'
 	},
 	{
 		id: '666',
-		name: '通用选项3'
+		name: '选项6'
+	},
+	{
+		id: '777',
+		name: '选项7'
+	},
+	{
+		id: '888',
+		name: '选项8'
+	},
+	{
+		id: '999',
+		name: '选项9'
 	}
-])
+]
+const selectValue = ref('999')
+const list = ref(testList)
+const isShow = ref(false)
+
+const modal = ref(null)
+
+const beforeClick = (el: any, done: () => void) => {
+	console.log('el', el)
+	done()
+}
+
+onMounted(() => {
+	setTimeout(() => {
+		isShow.value = true
+	}, 3000)
+})
 </script>
 
 <style lang="less" scoped>
@@ -91,12 +87,5 @@ const list2 = ref([
 			margin-bottom: 5px;
 		}
 	}
-}
-.tab {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-bottom: 1px solid var(--gray-200);
-	margin-bottom: 8px;
 }
 </style>
