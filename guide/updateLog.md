@@ -348,3 +348,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[树 Tree] 解决searchAsTree时 节点展开问题
 -   3.1.69
     -   组件[级联选择器 Cascader] 解决多选结果tags无间隔问题；解决form表单验证初始化触发验证问题
+-   3.1.70
+    -   组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置

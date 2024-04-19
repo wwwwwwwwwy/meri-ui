@@ -61,7 +61,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	let originParent: any = null
 	const originObserver = ref()
 	const overlayObserver = ref()
-
+	const observerDom = ref()
 	// 更新小箭头的位置
 	const updateArrowPosition = (arrowEl: HTMLElement, placement: Placement, point: Point, overlayEl: HTMLElement) => {
 		let { x, y } = adjustArrowPosition(props.isArrowCenter, point, placement, overlayEl.getBoundingClientRect())
@@ -180,6 +180,10 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 						} catch (error) {}
 					})
 				}
+				if (props.observerDom) {
+					observerDom.value = new ResizeObserver(watchChange)
+					observerDom.value.observe(props.observerDom)
+				}
 			} catch (error) {}
 
 			watchChange()
@@ -195,6 +199,12 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 			originObserver.value = null
 			overlayObserver.value?.disconnect()
 			overlayObserver.value = null
+			observerDom.value?.disconnect()
+			observerDom.value = null
+		}
+		if (props.observerDom) {
+			observerDom.value?.disconnect()
+			observerDom.value = null
 		}
 	})
 

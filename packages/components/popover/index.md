@@ -101,6 +101,7 @@ sidebarDepth: 2
 | width | string  | -                                                            |      -     | 自定义宽度                                 |
 | virtual-triggering | boolean | true \|false | false | 用来标识虚拟触发是否被启用 |
 | virtual-ref | HTMLElement \| templateRef | - | - | 标识虚拟触发时的触发元素 |
+| observer-dom | HTMLElement \| templateRef | - | - | 需要额外监听的元素 |
 | auto-update-position | boolean | - | true | 当触发元素或者popover弹框变化时是否需要自动更新popover位置 |
 | arrow-overflow| boolean | - | true | 是否允许内容超出屏幕 |
 | main-axis | boolean | - | true | 是否允许沿主轴方向移动 |

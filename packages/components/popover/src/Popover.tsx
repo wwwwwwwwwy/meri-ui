@@ -90,6 +90,7 @@ export default defineComponent({
 							arrowOverflow={props.arrowOverflow}
 							isArrowCenter={props.isArrowCenter}
 							mainAxis={props.mainAxis}
+							observerDom={props.observerDom}
 							{...attrs}
 							{...flexFun}
 						>

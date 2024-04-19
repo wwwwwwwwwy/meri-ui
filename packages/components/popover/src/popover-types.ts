@@ -109,7 +109,8 @@ export const popoverProps = {
 	enterable:{
 		type: Boolean,
 		default: true
-	}
+	},
+	observerDom: Object as PropType<HTMLElement>
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
