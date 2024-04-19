@@ -744,7 +744,7 @@ export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxSta
 	// 部分被选中的状态
 	let notNull = 0
 
-	if (Array.isArray(col.children)) {
+	if (Array.isArray(col.children) && col.children.length) {
 		// 统计所有的状态
 		for (const item of col.children) {
 			switch (item.checked) {
@@ -769,7 +769,7 @@ export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxSta
 		}
 	}
 
-	return state
+	return col.checked || state
 }
 
 /**
