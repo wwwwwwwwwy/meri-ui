@@ -83,7 +83,8 @@ export const flexibleOverlayProps = {
 	autoUpdatePosition: {
 		type: Boolean,
 		default: true
-	}
+	},
+	observerDom: Object as PropType<HTMLElement>
 }
 
 export type FlexibleOverlayProps = ExtractPropTypes<typeof flexibleOverlayProps>

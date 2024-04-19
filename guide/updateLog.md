@@ -296,57 +296,63 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.1.47
     -   组件[页码 Pagination] 添加页码变化得监听事件
 -   3.1.48
-    -   组件[树选择 TreeSelect] 添加手动blur方法
-    -   组件[级联选择器 Cascader] 修改多选tags为组件库tag；修改简易样式
-    -   组件[日期选择器 DatePicker] 修复 datetimerange 有默认值时，只选择开始时间时，input 框中的结束时间错误；修改简易样式
-    -   组件[锚点 Anchor] 更新锚点滚动获取offsetTop规则
+    -   组件[树选择 TreeSelect] 添加手动 blur 方法
+    -   组件[级联选择器 Cascader] 修改多选 tags 为组件库 tag；修改简易样式
+    -   组件[日期选择器 DatePicker] 修复 datetimerange 有默认值时，只选择开始时间时，input 框中的结束时间错误；修改简易
+        样式
+    -   组件[锚点 Anchor] 更新锚点滚动获取 offsetTop 规则
 -   3.1.49
-    -   组件[锚点 Anchor] 更新锚点滚动获取offsetTop规则
+    -   组件[锚点 Anchor] 更新锚点滚动获取 offsetTop 规则
 -   3.1.50
-    -   组件[搜索 Search] 更新文字超长显示tip提示
+    -   组件[搜索 Search] 更新文字超长显示 tip 提示
 -   3.1.51
-    -   组件[搜索 Search] 增加回车Icon，修改下拉选项字体大小，hover样式，
+    -   组件[搜索 Search] 增加回车 Icon，修改下拉选项字体大小，hover 样式，
     -   组件[搜索 listSkeleton]骨架屏修改背景色
-    -   组件[日期选择器 DatePicker] 日期组件包可选择时间点，切换日期时会默认日期的00:00, 但是如果是当前天时不会切换到00:00
+    -   组件[日期选择器 DatePicker] 日期组件包可选择时间点，切换日期时会默认日期的 00:00, 但是如果是当前天时不会切换到
+        00:00
 -   3.1.52
-    -   组件[树选择 TreeSelect] 修复自定义nodeKey时触发器回显问题
-    -   组件[日期选择器 DatePicker]dateTimeRange类型，根据步长设置默认选中的结束时间点；修复dateTime类型，无scope属性时回显错误问题
+    -   组件[树选择 TreeSelect] 修复自定义 nodeKey 时触发器回显问题
+    -   组件[日期选择器 DatePicker]dateTimeRange 类型，根据步长设置默认选中的结束时间点；修复 dateTime 类型，无 scope 属
+        性时回显错误问题
     -   组件[级联选择器 Cascader]修复多选时提示信息闪动问题
 -   3.1.53
-    -   组件[数字输入框 InputNumber] 新增InputNumber input事件文档
+    -   组件[数字输入框 InputNumber] 新增 InputNumber input 事件文档
     -   组件[锚点 Anchor] 优化锚点滚动区域变化时监听问题
 -   3.1.54
-    -   组件[搜索 Search] 增加默认空状态，自定义空状态插槽，修复动态disabled，修改面板shadow样式
+    -   组件[搜索 Search] 增加默认空状态，自定义空状态插槽，修复动态 disabled，修改面板 shadow 样式
 -   3.1.56
     -   组件[搜索 Search] 修改有搜索建议状态下，无搜索值不显示面板
 -   3.1.57
-    -   组件[选择器 Select] 触发器回显已选项数字字重改为700
+    -   组件[选择器 Select] 触发器回显已选项数字字重改为 700
     -   王雷缺一个更新
 -   3.1.58
-    -   组件[穿梭框 Transfer] 修复有children为空数组的节点时，选中事件无效问题
+    -   组件[穿梭框 Transfer] 修复有 children 为空数组的节点时，选中事件无效问题
 -   3.1.59
     -   组件[穿梭框 Anchor] 修复监听元素没加载报错
 -   3.1.63
-    -   组件[级联选择器 Cascader] 修复teleportTo报错问题
-    -   组件[按钮 Button] 实现不通type类型下带图标，图标颜色与按钮文字颜色一致
-    -   组件[对话框 Modal] 填加全屏弹框Header插槽
+    -   组件[级联选择器 Cascader] 修复 teleportTo 报错问题
+    -   组件[按钮 Button] 实现不通 type 类型下带图标，图标颜色与按钮文字颜色一致
+    -   组件[对话框 Modal] 填加全屏弹框 Header 插槽
     -   组件[级联选择器 Cascader] 修复多选可搜索时，搜索文案重复问题
-    -   组件[搜索 Search] 修复回车iconhover样式，暴露clear事件
+    -   组件[搜索 Search] 修复回车 iconhover 样式，暴露 clear 事件
 -   3.1.64
-    -   组件[页签 Tabs] 修复segment状态页签长度不一时左右切换箭头显现的问题；自定义宽度添加溢出隐藏
-    -   组件[搜索 Search] 修改回车Icon和清空Icon显示规则
-    -   组件[级联选择器 Cascader] 修复多选过多时，popver显示不下问题（新增multiplePopverMaxHeight属性）;修复多选数量统计错误问题
+    -   组件[页签 Tabs] 修复 segment 状态页签长度不一时左右切换箭头显现的问题；自定义宽度添加溢出隐藏
+    -   组件[搜索 Search] 修改回车 Icon 和清空 Icon 显示规则
+    -   组件[级联选择器 Cascader] 修复多选过多时，popver 显示不下问题（新增 multiplePopverMaxHeight 属性）;修复多选数量
+        统计错误问题
 -   3.1.65
     -   组件[级联选择器 Cascader]修复多选数量统计错误问题
 -   3.1.66
-    -   组件[日期选择器 DatePicker]优化左右切换hover样式；date类型新增yearSelectHide属性，用于年选择控件显示隐藏
-    -   组件 [输入框 Input] 新增autosize属性，修改相关样式
+    -   组件[日期选择器 DatePicker]优化左右切换 hover 样式；date 类型新增 yearSelectHide 属性，用于年选择控件显示隐藏
+    -   组件 [输入框 Input] 新增 autosize 属性，修改相关样式
     -   组件 [输入框 Message] [复选框 radio] 修改样式
 -   3.1.67
-    -   组件[按钮 Button] 解决原生form表单内回车事件会自动调取原生button点击事件的问题
+    -   组件[按钮 Button] 解决原生 form 表单内回车事件会自动调取原生 button 点击事件的问题
 -   3.1.68
-    -   组件[树 Tree] 解决searchAsTree时 节点展开问题
+    -   组件[树 Tree] 解决 searchAsTree 时 节点展开问题
 -   3.1.69
-    -   组件[级联选择器 Cascader] 解决多选结果tags无间隔问题；解决form表单验证初始化触发验证问题
+    -   组件[级联选择器 Cascader] 解决多选结果 tags 无间隔问题；解决 form 表单验证初始化触发验证问题
+-   3.1.70
+    -   组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置
 -   3.2.1
     -   组件[表格 Table] 解决默认不显示某列的问题
