@@ -16,7 +16,7 @@
 	>
 		{{ text }}
 	</div>
-	<div style="width: 250px; height: 65px; line-height: normal; cursor: default" class="m-ellipsis1" v-ellipsis>
+	<div style="width: 250px; height: 65px; line-height: normal; cursor: default" class="m-ellipsis1" v-ellipsis="{y: true}">
 		{{ text }}
 	</div>
 	<m-button @click="add">增加字数</m-button>

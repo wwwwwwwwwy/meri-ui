@@ -117,13 +117,22 @@ function bindScrollEvent(e: HTMLElement) {
 export const vEllipsis: Directive = {
 	mounted(el, binding) {
 		if (binding.value?.disabled) return
+
 		el.addEventListener('mouseover', (e: MouseEvent) => {
-			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+			let isExceed = el.scrollWidth > el.offsetWidth
+			if (binding.value?.y) {
+				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
+			}
+			if (isExceed) {
 				EllipsisOverFun(e, el, binding)
 			}
 		})
 		el.addEventListener('mouseout', (e: MouseEvent) => {
-			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+			let isExceed = el.scrollWidth > el.offsetWidth
+			if (binding.value?.y) {
+				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
+			}
+			if (isExceed) {
 				EllipsisOutFun(e, binding)
 			}
 		})
@@ -131,7 +140,11 @@ export const vEllipsis: Directive = {
 	updated(el, binding) {
 		clearEllipsis()
 		el.addEventListener('mouseover', (e: MouseEvent) => {
-			if (el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight) {
+			let isExceed = el.scrollWidth > el.offsetWidth
+			if (binding.value?.y) {
+				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
+			}
+			if (isExceed) {
 				EllipsisOverFun(e, el, binding, binding.value?.disabled)
 			}
 		})
