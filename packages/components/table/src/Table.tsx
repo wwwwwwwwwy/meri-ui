@@ -38,7 +38,8 @@ import {
 	GetMergeAttrs,
 	setChecked,
 	GetShowOfColumn,
-	changeCheckState
+	changeCheckState,
+	isNotEmpty
 } from './utils'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { useElementBounding, useVirtualList } from '@vueuse/core'
@@ -55,7 +56,7 @@ import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
-import { isFunction } from 'lodash'
+import { isFunction,isNil } from 'lodash'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -671,7 +672,7 @@ const Table = defineComponent({
 								slots[col.dataIndex]!(row)
 							) : (
 								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
-									{value}
+									{ props.empty || isNotEmpty(value) ? value : '--'}
 								</div>
 							)
 						}

@@ -1,5 +1,5 @@
 import { CSSProperties } from 'vue'
-import { get, isArray, isNumber, isUndefined } from 'lodash'
+import { get, isArray, isNumber, isUndefined, isNil} from 'lodash'
 import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from './TableProps'
 import { Size } from '../../utils/types'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
@@ -804,4 +804,22 @@ export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
 	arr.splice(index, 0, item)
 
 	return arr
+}
+
+/**
+ * 判断是否为空
+ * @param value 值
+ */
+export const isNotEmpty = (value: any) => {
+ // 如果值为 null 或 undefined，则返回 false  
+ if (isNil(value)) {  
+    return false;  
+  }  
+ // 如果值为空字符串，则返回 false  
+  if (value ==='') {  
+    return false;  
+  }  
+  
+  // 对于其他情况，返回 true（即使值为 0）  
+  return true; 
 }

@@ -323,6 +323,13 @@ export const formatter = {
 	type: Function as PropType<(row: Row, col: Column, rowIndex: number, colIndex: number) => string>
 }
 
+/**
+ * 列展示为空时是否处理成--
+ */
+export const empty = {
+	type: Boolean as PropType<boolean>,
+	default: true
+}
 export default {
 	checkbox,
 	disableSelectAll,
@@ -343,5 +350,6 @@ export default {
 	cellIdFn,
 	cellStyleFn,
 	evenColor,
-	formatter
+	formatter,
+	empty
 }
