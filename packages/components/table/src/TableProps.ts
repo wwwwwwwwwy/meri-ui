@@ -326,9 +326,9 @@ export const formatter = {
 /**
  * 列展示为空时是否处理成--
  */
-export const empty = {
-	type: Boolean as PropType<boolean>,
-	default: true
+export const emptyText = {
+	type: String as PropType<string>,
+	default: ''
 }
 export default {
 	checkbox,
@@ -351,5 +351,5 @@ export default {
 	cellStyleFn,
 	evenColor,
 	formatter,
-	empty
+	emptyText
 }

@@ -56,7 +56,7 @@ import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
-import { isFunction,isNil } from 'lodash'
+import { isFunction } from 'lodash'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -672,7 +672,7 @@ const Table = defineComponent({
 								slots[col.dataIndex]!(row)
 							) : (
 								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
-									{ props.empty || isNotEmpty(value) ? value : '--'}
+									{isNotEmpty(value) ? value : props.emptyText}
 								</div>
 							)
 						}
