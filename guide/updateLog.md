@@ -359,3 +359,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.2
     -   组件[表格 Table] 解决默认不显示某列的问题
     -   组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置
+-   3.2.3
+    -   组件[表格 Table] 新增emptyText 参数，解决默认显示 -- 的问题
