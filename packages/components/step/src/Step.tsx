@@ -147,7 +147,7 @@ const Step = defineComponent({
                         }}
                     >
                         {renderTitle()}
-                        <div class="m-step-description" v-ellipsis>{slots.description ? slots.description?.() : description}dfdfdfdfdfddfdfdfdfdfddfdfdfdfdfddfdfdfdfdfddfdfdfdfdfddfdfdfdfdfddfdfdfdfdfddfdfdfdfdfd</div>
+                        <div class="m-step-description" v-ellipsis>{slots.description ? slots.description?.() : description}</div>
                     </div>
                 </div>
             )
