@@ -49,6 +49,11 @@ export const stepsProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
+    // 默认设置开启
+	defaultSet: {
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
 	change: {
 		type: Function as PropType<(current: any, context?: { e?: MouseEvent }) => void>
 	}

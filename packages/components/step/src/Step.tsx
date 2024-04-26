@@ -31,6 +31,7 @@ const Step = defineComponent({
         })
         // item点击事件
         function itemChange(item: number, event: any) {
+            if (!parentProps.defaultSet) return
             if (parentProps.category === 'default' || parentProps.readonly == 'true') return
             // 将当前index赋值
             parentProps.changeModel(item, event)
@@ -49,7 +50,7 @@ const Step = defineComponent({
             return <div v-ellipsis class="m-step-title">{slots.title ? slots.title?.() : props.title}</div>
         }
         return () => {
-            const { category, layout, size, lineType, defaultColor, readonly } = parentProps
+            const { category, layout, size, lineType, defaultColor, readonly , defaultSet } = parentProps
             const { title, description, color, status, icon, index } = props
             const lineClass = [`m-step-line-${category}-${size}`, 'm-step-line', `line-${lineType}`]
             const markClass = [
@@ -80,13 +81,13 @@ const Step = defineComponent({
                 >
                     <div class={lineClass}></div>
                     <div class={markClass}>
-                        {category === 'icon' ? (
+                 {category === 'icon' ? (defaultSet ? (
                             slots.defaultImg || slots.activeImg ? <span class={[size === 'small' ? 'item-img16' : 'item-img20']}>{active.value >= index ? slots.defaultImg?.() : slots.activeImg?.()}</span> : (<CurrenIcon
                                 size={size === 'small' ? 16 : 20}
                                 color={active.value >= index ? '#246FE5' : ''}
                             ></CurrenIcon>)
 
-                        ) : defaultColor == 'false' && category === 'default' && color ? (
+                        ) :  <span class={[size === 'small' ? 'item-img16' : 'item-img20']}>{slots.defaultImg?.()}</span> ) : defaultColor == 'false' && category === 'default' && color ? (
                             <div
                                 class={markContentClass}
                                 style={{ backgroundColor: category === 'default' && !status ? color : '' }}
