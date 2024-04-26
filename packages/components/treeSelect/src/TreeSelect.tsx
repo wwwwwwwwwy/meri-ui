@@ -128,10 +128,10 @@ const TreeSelect = defineComponent({
 		}
 		const clear = () => {
 			treeData.value = selectData.value
-			if(props.hasConfirm){
-				emit('clear')
-			}
-
+			emit('clear')
+			// if(!props.hasConfirm){
+			// 	emit('clear')
+			// }
 		}
 		const cancel = () => {
 			treeData.value = selectData.value
