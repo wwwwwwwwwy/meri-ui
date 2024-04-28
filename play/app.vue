@@ -1,75 +1,32 @@
 <!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
+ * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @Date: 2023-09-07 16:56:43
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2023-10-08 16:27:47
+ * @FilePath: \meri-ui\packages\components\inputNumber\test\index.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :emptyText="'--'"> </m-table>
-	</div>
+<!-- /operator 是两侧有button的按钮 operatorIcon两侧只有图标的类型  rightButton 是右侧带单位输入框 -->
+  <p>
+	<m-input-number v-model="dataVal" placeholder="输入数字" controls="operator" :step="2" :autofocus="false"></m-input-number>
+  </p>
+  <p v-text="dataVal">
+
+  </p>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-	components: {},
-	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': '',
-					'2': index,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
-
-		const list = ref([
-			{
-				dataIndex: '0',
-				title: `纯文字表头`,
-				weight: 1
-			},
-			{
-				dataIndex: '1',
-				title: `文字为空默认--`,
-				ellipsis: true,
-				width: 200
-			},
-			{
-				dataIndex: '2',
-				title: `排序表头`,
-				sorter: true,
-				weight: 1
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头`,
-				desc: '注释内容注释内容注释内容注释内容',
-				weight: 1
-			}
-		])
-
-		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
-			return row[col.dataIndex] || '--'
-		}
-
-		return { list, data, formatter }
-	}
-})
-</script>
-<style>
-.container {
-	width: 100%;
-	height: 450px;
+<script>
+export default {
+  data() {
+    return {
+      dataVal: 24,
+    };
+  },
+  methods:{
+    blur(){
+      console.log('211')
+    }
+  }
 }
-</style>
+</script>

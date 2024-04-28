@@ -133,6 +133,7 @@ const InputNumber = defineComponent({
 		}
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
+			console.log(currentValue.value)
 			let value: string | number = ''
 			if (isNull.value) {
 				value = currentValue.value
@@ -143,10 +144,12 @@ const InputNumber = defineComponent({
 					value = currentValue.value
 				}
 			}
-			emit('update:modelValue', isNull.value ? value : toNumber(value))
+			// 输入过程中不进行数字相关的计算避免将过程中的文字进行转换
+			// emit('update:modelValue', isNull.value ? value : toNumber(value))
+			emit('update:modelValue', isNull.value ? value : value)
 			if (isCheckedFormItemContext) {
 				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => { })
+					FormItemContext && FormItemContext?.validate('change').catch(() => {})
 				})
 			} else {
 				currentValue.value = value
