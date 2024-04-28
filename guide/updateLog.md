@@ -363,3 +363,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 新增emptyText 参数，解决默认显示 -- 的问题
 -   3.2.5
     -   组件[表格 TreeSelect] 解决clear事件不触发的问题
+    -   组件[消息提示 Message] 解决右侧按钮与标题重叠问题
