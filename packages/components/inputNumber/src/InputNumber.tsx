@@ -1,11 +1,11 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref } from 'vue';
-import props from './InputNumberProps';
-import { MIcon } from '../../icon';
+import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref } from 'vue'
+import props from './InputNumberProps'
+import { MIcon } from '../../icon'
 import { MButton } from '../../button'
-import * as components from "meri-icon";
-import "meri-icon/lib/style.css"
-import { FormItemContextKey } from '../../utils/injectionKey';
-import { toNumber } from 'lodash';
+import * as components from 'meri-icon'
+import 'meri-icon/lib/style.css'
+import { FormItemContextKey } from '../../utils/injectionKey'
+import { toNumber } from 'lodash'
 import { ButtonType } from '../../button/src/ButtonProps'
 import { Size } from '../../utils/types'
 import Tips from '../../popover/src/Popover'
@@ -27,7 +27,7 @@ const InputNumber = defineComponent({
 			if (value === '' || value === null || typeof value === 'undefined') {
 				return value
 			}
-			console.log(n);
+			console.log(n)
 			if (n + '') {
 				const f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
 				let s = f.toString()
@@ -146,7 +146,17 @@ const InputNumber = defineComponent({
 			}
 			// 输入过程中不进行数字相关的计算避免将过程中的文字进行转换
 			// emit('update:modelValue', isNull.value ? value : toNumber(value))
-			emit('update:modelValue', isNull.value ? value : value)
+			// 计算后真实的数字值
+			if (isNull.value) {
+				emit('update:modelValue', value)
+			} else {
+				const numberOfValue = toNumber(value)
+				if (numberOfValue.toString() == value) {
+					// 转换后的数字和输入的匹配后进行回调
+					emit('update:modelValue', numberOfValue)
+				}
+			}
+
 			if (isCheckedFormItemContext) {
 				nextTick(() => {
 					FormItemContext && FormItemContext?.validate('change').catch(() => {})
@@ -162,14 +172,14 @@ const InputNumber = defineComponent({
 			if (props.disabled) return
 			currentValue.value = currentValue.value || currentValue.value === 0 ? Number(currentValue.value) : null
 			if (typeof currentValue.value !== 'number' && Number(currentValue.value) === 0) {
-				(event.target as HTMLInputElement).value = ''
+				;(event.target as HTMLInputElement).value = ''
 			}
 			//处理精度
 			// handelPrecision()
 			handelValue(false, true)
 			emit('blur', event)
 			nextTick(() => {
-				FormItemContext && FormItemContext?.validate('blur').catch(() => { })
+				FormItemContext && FormItemContext?.validate('blur').catch(() => {})
 			})
 		}
 		// 获取焦点
@@ -305,8 +315,8 @@ const InputNumber = defineComponent({
 		const isSingleTips = useIsShowTips(single)
 		return () => {
 			// 带数字输入框的后插槽内容
-			let suffixText;
-			let input = null;
+			let suffixText
+			let input = null
 			if (slots.suffix) {
 				suffixText = <div class="suffix-text">{slots.suffix()}</div>
 			}
@@ -322,35 +332,38 @@ const InputNumber = defineComponent({
 			}
 
 			// tips提示
-			input = <Tips
-				v-slots={{ content }}
-				trigger="manually"
-				style="padding:8px;"
-				isOpen={isSingleTips.value as Boolean}
-				placement="top"
-				theme="dark"
-				showArrow={false}>
-				<input
-					// ref={inputRef}
-					title=""
-					ref="inputRef"
-					type="number"
-					class='inputInner'
-					min={props.min}
-					max={props.max}
-					value={currentValue.value}
-					autofocus={props.autofocus}
-					readonly={props.disabled}
-					placeholder={props.placeholder}
-					onFocusin={onFocuChange}
-					onFocusout={onFocuChange}
-					onBlur={onBlur}
-					onFocus={onFocus}
-					onInput={onInput}
-					onChange={onChange}
-					onWheel={e => e.preventDefault()}
-				></input>
-			</Tips>
+			input = (
+				<Tips
+					v-slots={{ content }}
+					trigger="manually"
+					style="padding:8px;"
+					isOpen={isSingleTips.value as Boolean}
+					placement="top"
+					theme="dark"
+					showArrow={false}
+				>
+					<input
+						// ref={inputRef}
+						title=""
+						ref="inputRef"
+						type="number"
+						class="inputInner"
+						min={props.min}
+						max={props.max}
+						value={currentValue.value}
+						autofocus={props.autofocus}
+						readonly={props.disabled}
+						placeholder={props.placeholder}
+						onFocusin={onFocuChange}
+						onFocusout={onFocuChange}
+						onBlur={onBlur}
+						onFocus={onFocus}
+						onInput={onInput}
+						onChange={onChange}
+						onWheel={e => e.preventDefault()}
+					></input>
+				</Tips>
+			)
 			//提示信息
 			const message = props.errorText.trim() !== '' ? <span class="m-input-tips">{props.errorText}</span> : ''
 			let last = null
@@ -377,9 +390,7 @@ const InputNumber = defineComponent({
 							</span>
 						}
 						{prefix}
-						<div class="m-input-number-i-box">
-							{input}
-						</div>
+						<div class="m-input-number-i-box">{input}</div>
 						{suffix}
 						{
 							<span
@@ -404,9 +415,7 @@ const InputNumber = defineComponent({
 			} else if (props.controls == 'rightButton') {
 				last = (
 					<div class={classVars.value as any} style={styleVars.value as any}>
-						<div class={rightButtonClass.value as any}>
-							{input}
-						</div>
+						<div class={rightButtonClass.value as any}>{input}</div>
 						{suffixText}
 						{message}
 					</div>
@@ -432,9 +441,7 @@ const InputNumber = defineComponent({
 							''
 						)}
 						{prefix}
-						<div class={iconBoxClass.value as any}>
-							{input}
-						</div>
+						<div class={iconBoxClass.value as any}>{input}</div>
 						{suffix}
 						{props.controls !== 'normal' ? (
 							<span
@@ -463,4 +470,4 @@ const InputNumber = defineComponent({
 	}
 })
 
-export default InputNumber;
+export default InputNumber
