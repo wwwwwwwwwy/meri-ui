@@ -145,17 +145,17 @@ const InputNumber = defineComponent({
 				}
 			}
 			// 输入过程中不进行数字相关的计算避免将过程中的文字进行转换
-			// emit('update:modelValue', isNull.value ? value : toNumber(value))
+			emit('update:modelValue', isNull.value ? value : toNumber(value))
 			// 计算后真实的数字值
-			if (isNull.value) {
-				emit('update:modelValue', value)
-			} else {
-				const numberOfValue = toNumber(value)
-				if (numberOfValue.toString() == value) {
-					// 转换后的数字和输入的匹配后进行回调
-					emit('update:modelValue', numberOfValue)
-				}
-			}
+			// if (isNull.value) {
+			// 	emit('update:modelValue', value)
+			// } else {
+			// 	const numberOfValue = toNumber(value)
+			// 	if (numberOfValue.toString() == value) {
+			// 		// 转换后的数字和输入的匹配后进行回调
+			// 		emit('update:modelValue', numberOfValue)
+			// 	}
+			// }
 
 			if (isCheckedFormItemContext) {
 				nextTick(() => {
