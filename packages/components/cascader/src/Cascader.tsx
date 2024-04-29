@@ -250,11 +250,12 @@ const Cascader: any = defineComponent({
                         // 1.input框数据回显
                         let fullpath: any = []
                         helpGetFullPath(selectItem, fullpath)
-
-                        inputValue.value = fullpath
+                        let fullPathText = fullpath
                             .map((o: any) => o.name)
                             .reverse()
                             .join(props.rangeSeparator)
+
+                        inputValue.value = props.showAllLevels ? fullPathText : selectItem.name
 
                         // 2. 设置选中状态
                         selectParentIds.value = fullpath.map((o: any) => o.id)
@@ -749,25 +750,6 @@ const Cascader: any = defineComponent({
                                     {multipleSelected.value.map((o: any, index: number) => {
                                         return (
                                             (index < props.maxTagCount || props.maxTagCount === 0) && (
-                                                // <span
-                                                //     class="label"
-                                                //     style={{
-                                                //         maxWidth: props.maxTagWidth ? `${props.maxTagWidth}px` : 'auto'
-                                                //     }}
-                                                // >
-                                                // 	<span
-                                                //         class="label__text"
-                                                //         v-ellipsis>{o.name}</span>
-                                                // 	<span class="label__icon">
-                                                // 		<IconMeriComponentClose
-                                                //             width={16}
-                                                //             onclick={(event: Event) => {
-                                                //                 handleCheckClose(o, event)
-                                                //             }}
-                                                //         />
-                                                // 	</span>
-                                                // </span>
-
                                                 <Tag
                                                     maxTagWidth={props.maxTagWidth}
                                                     content={o.name}

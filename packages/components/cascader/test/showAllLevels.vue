@@ -32,7 +32,7 @@
 >
 import {ref} from 'vue'
 
-const selectValue = ref()
+const selectValue = ref('1-1-1')
 
 const list = ref([
   {
