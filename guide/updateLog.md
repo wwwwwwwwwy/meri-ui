@@ -368,3 +368,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[输入框 Input] 解决输入过程中，将字符串进行计算后更新数值，导致输入不成功  -0. => 0 的情况
 -   待发版
     -   组件[级联选择器 Cascader] 解决showAllLevels为false时，默认选中项带出全路径
+    -   组件[侧弹窗 drawer] 解决关闭按钮背景色大小、圆角改变
