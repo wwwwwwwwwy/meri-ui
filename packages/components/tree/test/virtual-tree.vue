@@ -21,9 +21,9 @@ import {TreeNode} from '../src/TreeProps'
 export default defineComponent({
 	setup() {
 		const data:Ref<TreeNode[]> = ref([])
-		function dig(path = '0', level = 3) {
+		function dig(path = '0', level = 2) {
 			const list: TreeNode[] = [];
-			for (let i = 0; i < 10; i += 1) {
+			for (let i = 0; i < 5; i += 1) {
 				const key = `${path}-${i}`;
 				const treeNode: TreeNode[][number] = {
 					name: key,

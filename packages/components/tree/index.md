@@ -9,6 +9,86 @@ sidebarDepth: 2
 
 ## 展示树
 
+<demo src="./test/base-tree.vue" langue="vue"  title="展示树" desc="基础树形数据展示">
+</demo>
+
+## 可选树
+
+### 单选树
+
+#### 子父级单独作为选项都可选择
+
+<demo src="./test/radio-tree.vue" langue="vue"  title="子父级单独作为选项都可选择" desc="若每级节点都可点击，则点击整行即为选中内容，点击「箭头」则为展开和收起树结构"></demo>
+
+#### 仅末级可选
+
+<demo src="./test/radio-tree-lastStage.vue" langue="vue"  title="仅末级可选" desc="默认每一级都可选中,lastStage为true可以设置仅末级可选，若仅末级节点可点击，则点击父级整行为展开收起，点击整行末级为选中内容"></demo>
+
+#### 在树结构中有多个插槽，插入状态和操作
+
+<figure style="display:flex">
+    <demo src="./test/radio-tree-slot.vue" style="flex:1;flex-shrink:0;margin-right:20px;" langue="vue"  title="节点前后插槽" desc="在节点前后，以及节点行末尾留有插槽可供使用，作用域内可以获取到当前节点信息并自定义渲染"></demo>
+    <demo src="./test/radio-tree-nodeSlot.vue" style="flex:1;flex-shrink:0;" langue="vue"  title="节点自定义渲染" desc="通过插槽方式对当前节点进行自定义渲染"></demo>
+</figure>
+
+### 多选树
+#### multiple 为 true 开启多选
+&emsp;
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-hideCheckbox.vue" langue="vue"  title="只有顶级可选" desc="节点属性hideCheckbox设置为true时，多选下的节点前checkbox不做展示">
+    </demo>
+</figure>
+
+#### 多选树有两种点击交互逻辑，可通过 detachCheckAction 字段来设置是否将 check 事件同文字点击事件分离出来，默认为 false 不分离
+
+&emsp;
+
+#### 若子父级都单独作为一个选项存在
+
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/check-tree.vue" langue="vue"  title="分离前" desc="点击箭头（即为展开和收起树级）、点击Checkbox和点击文字内容（即为选中内容）为两个事件">
+</demo>
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-detachCheckAction.vue" langue="vue"  title="分离后" desc="点击箭头（即为展开和收起树级）、点击Checkbox（勾选该内容）、点击文字内容（选中该字段并响应其详情内容）为三个事件">
+</demo>
+</figure>
+&emsp;
+
+#### 若仅末级节点可选中，父级本身不承载内容仅作为分类存在
+
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/check-tree-lastStage.vue" langue="vue"  title="分离前" desc="点击父级整行为展开和收起操作;点击Checkbox和点击文字内容（即为选中内容）为一个事件">
+</demo>
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-lastStage-detachCheckAction.vue" langue="vue"  title="分离后" desc="点击父级整行为展开和收起操作;点击Checkbox（勾选该内容）、点击文字内容（选中该字段并响应其详情内容）为两个事件">
+</demo>
+</figure>
+&emsp;
+
+#### 若子父级联动，即勾选子级父级为半选状态
+
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/check-tree-notCheckStrictly.vue" langue="vue"  title="分离前" desc="点击父级，点击箭头（即为展开和收起树级）、点击Checkbox和点击文字内容（即为选中内容）为两个事件；点击子级，点击Checkbox和点击文字内容（即为选中内容）为一个事件。">
+</demo>
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-notCheckStrictly-detachCheckAction.vue" langue="vue"  title="分离后" desc="点击父级，点击箭头（即为展开和收起树级）、点击Checkbox（勾选该内容）、点击文字内容（选中该字段并响应其详情内容）为三个事件；点击子级，点击Checkbox（勾选该内容）、点击文字内容（选中该字段并响应其详情内容）为两个事件">
+</demo>
+</figure>
+
+### 分段hover样式
+
+<figure style="display:flex">
+    <demo style="flex:1;flex-shrink:0;margin-right:20px;" src="./test/radio-tree-detachHoverAction.vue" langue="vue"  title="单选" desc="节点hover样式和选择器分离">
+</demo>
+    <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-checkStrictly-detachHoverAction.vue" langue="vue"  title="多选" desc="节点hover样式和选择器分离">
+</demo>
+</figure>
+
+## 虚拟树
+
+### virtual 为 true 启用虚拟 tree
+
+<figure>
+    <demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
+    </demo>
+</figure>
 
 ## API
 
