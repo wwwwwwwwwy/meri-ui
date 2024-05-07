@@ -5,7 +5,7 @@ text: 树 Tree
 sidebarDepth: 2
 ---
 
-# 树树 Tree
+# 树1 Tree
 
 ## 展示树
 
@@ -83,7 +83,12 @@ sidebarDepth: 2
 
 ## 虚拟树
 
+### virtual 为 true 启用虚拟 tree
 
+<figure>
+    <demo src="./test/virtual-tree.vue" langue="vue"  title="虚拟树" desc="解决多节点情况下元素过多造成的浏览器卡顿和崩溃情况">
+    </demo>
+</figure>
 
 ## API
 
