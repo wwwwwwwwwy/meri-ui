@@ -5,7 +5,7 @@ text: 树 Tree
 sidebarDepth: 2
 ---
 
-# 树 Tree
+# 树树 Tree
 
 ## 展示树
 
