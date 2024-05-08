@@ -3,13 +3,14 @@
  * @Date: 2023-03-27 20:52:16
  * @LastEditors: guoxiaohuan
  * @LastEditTime: 2024-03-13 17:25:18
- * @Description: 
+ * @Description:
 -->
 <template>
 	<div>
 		<m-modal
 			type="full"
 			v-model:visible="show"
+			appendTo="#app"
 			:autoClose="false"
 			:title="'我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗我是一个小弹窗'"
 			@close="show = false"
