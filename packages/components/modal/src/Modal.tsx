@@ -350,7 +350,7 @@ const Modal = defineComponent({
 
             return (
                 <div class="m-modal">
-                    <Teleport to="body">
+                    <Teleport to={props.appendTo}>
                         <Transition name="m-model-bg-show">
                             {visible.value ? bg(() => create_modal()) : null}
                         </Transition>

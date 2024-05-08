@@ -1,8 +1,8 @@
 /*
  * @Author: qiaoyingchun
  * @Date: 2022-12-28 14:26:51
- * @LastEditTime: 2023-11-07 11:10:39
- * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2024-05-08 10:24:06
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Description:
  */
 import { PropType } from 'vue'
@@ -115,6 +115,10 @@ const ModalProps = {
 	scrollbarAttrs: {
 		type: Object as PropType<ScrollbarProps>,
 		default: () => ({})
+	},
+	appendTo: {
+		type: String as PropType<string>,
+		default: 'body'
 	}
 } as const
 
