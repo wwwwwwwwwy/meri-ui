@@ -178,7 +178,7 @@ const Cascader: any = defineComponent({
                     .reverse()
                     .join(props.rangeSeparator);
 
-                    (props.checkStrictly || !(Array.isArray(item.children) && item.children.length)) && index < 0 &&
+                (props.checkStrictly || !(Array.isArray(item.children) && item.children.length)) && index < 0 &&
                 multipleSelected.value.push(Object.assign(_.cloneDeep(item), {
                     name: props.showAllLevels ? fullPathText : item.name
                 }))
@@ -232,7 +232,7 @@ const Cascader: any = defineComponent({
                                 .map((o: any) => o.name)
                                 .reverse()
                                 .join(props.rangeSeparator)
-                            if(!multipleSelected.value.find(item=>item.id === o.id)) {
+                            if (!multipleSelected.value.find(item => item.id === o.id)) {
                                 multipleSelected.value.push(Object.assign(_.cloneDeep(o), {
                                     name: props.showAllLevels ? fullPathText : o.name
                                 }))
@@ -271,7 +271,7 @@ const Cascader: any = defineComponent({
                     }
                 }
             } else {
-                handleClear(null,false)
+                handleClear(null, false)
             }
         }
 
@@ -378,6 +378,12 @@ const Cascader: any = defineComponent({
                         helpGetFullPath(item, fullpath)
                         // 获取当前选中项所有父级id列表
                         selectParentIds.value = fullpath.map((o: any) => o.id)
+                    } else if (!selectParentIds.value.includes(item?.parent?.id)) {
+                        if (selectId.value) {
+                            selectParentIds.value = [selectId.value]
+                        } else if (props.modelValue) {
+                            selectParentIds.value = [props.modelValue]
+                        }
                     }
 
                     // 单选、有选中项、默认选中
@@ -446,7 +452,7 @@ const Cascader: any = defineComponent({
         }
 
         // 事件 - 清空选中项
-        const handleClear = (event: Event,isNeedValidate:Boolean) => {
+        const handleClear = (event: Event, isNeedValidate: Boolean) => {
             // 阻止冒泡
             event?.stopPropagation()
             if (props.filterable && searchInputValue.value.length) {
@@ -710,7 +716,7 @@ const Cascader: any = defineComponent({
                             <IconMeriComponentCancel
                                 hoverColor={`var(--blue-500)`}
                                 class="cancel-icon"
-                                onclick={(e:Event)=>handleClear(e,true)}
+                                onclick={(e: Event) => handleClear(e, true)}
                             />
                         ) : (
                             <IconMeriComponentArrowDown
@@ -859,7 +865,7 @@ const Cascader: any = defineComponent({
 
                                                         <span
                                                             class="m-cascader__list_item-text"
-                                                            v-ellipsis
+                                                            v-ellipsis={{enterable: false}}
                                                         >
 															{slots?.default ? slots?.default?.(item) : item.name}
 														</span>
