@@ -369,7 +369,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.13
     -   组件[级联选择器 Cascader] 解决showAllLevels为false时，默认选中项带出全路径
     -   组件[侧弹窗 drawer] 解决关闭按钮背景色大小、圆角改变
-- 待发版
+-   3.2.15
     - 组件[级联选择器 Cascader]修复hover类型，回显选中样式错误
     - 组件[输入框 input]优化修改输入框字体大小
     - 组件[选择器 Select]修复id为number类型的0时数据更新问题
+    - 组件[表格 Table]修改树形表格，点击展开收起，还能触发行点击事件，修改表格的padding为 16px 12px 
