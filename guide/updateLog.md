@@ -372,3 +372,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 待发版
     - 组件[级联选择器 Cascader]修复hover类型，回显选中样式错误
     - 组件[输入框 input]优化修改输入框字体大小
+    - 组件[选择器 Select]修复id为number类型的0时数据更新问题
