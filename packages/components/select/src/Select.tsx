@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-11-29
+ * @LastEditTime: 2024-05-15
  */
 import {
 	defineComponent,
@@ -159,7 +159,7 @@ const Select = defineComponent({
 		})
 
 		const getSelectIds = computed(() => {
-			return props.multiple || props.isTree ? getSelectIdsArray.value : getSelectIdsArray.value.at(0) || ''
+			return props.multiple || props.isTree ? getSelectIdsArray.value : getSelectIdsArray.value.at(0)===undefined ? '' : getSelectIdsArray.value.at(0)
 		})
 
 		const countSize = (size: string | number): number => {
