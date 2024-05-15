@@ -691,6 +691,8 @@ const Table = defineComponent({
 
 		// 展开收起事件
 		const toggleOpen = (e: Event, row: Row) => {
+			// 阻止冒泡
+			e.stopPropagation()
 			arrowChange(row)
 			// 展开收起的回调
 			emit('expandChange', e, row.open, row)
