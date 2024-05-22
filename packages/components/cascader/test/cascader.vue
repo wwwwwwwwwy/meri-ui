@@ -47,12 +47,16 @@ const list = ref([
       {
         id: '1-1',
         name: '选项1-1',
-        disabled: true,
         children: [
           {
             id: '1-1-1',
             name: '选项1-1-1',
-            disabled: true,
+            children: [
+              {
+                id: '1-1-1-1',
+                name: '选项1-1-1-1',
+              }
+            ]
           }
         ]
       },
@@ -101,6 +105,18 @@ const list = ref([
         name: '选项3-3',
       }
     ]
+  },
+  {
+    id: '4',
+    name: '选项1选项1选项1选项1选项1选项1选项1',
+  },
+  {
+    id: '5',
+    name: '选项2',
+  },
+  {
+    id: '6',
+    name: '选项3',
   },
 ])
 
