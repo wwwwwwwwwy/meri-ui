@@ -477,6 +477,7 @@ const Cascader: any = defineComponent({
                 } else {
                     // 1. 单选
                     inputValue.value = ''
+                    selectId.value = ''
                 }
                 // 清空当前选中样式
                 selectParentIds.value = []
