@@ -824,6 +824,38 @@ const Table = defineComponent({
 			)
 		}
 
+		/**
+		 * 将表格内容滚动到对应的行，支持树形表格
+		 * @param id 对象ID
+		 */
+		const scrollToById = (id: string) => {
+			let finded = false
+			// 获取每行高度
+			let line_height = lineHeight.value
+			let TopHeight = 0
+			const deep = (list: Row[]) => {
+				// 没有找到之前才进行递归
+				for (const item of list) {
+					if (!finded) {
+						if (item.id != id) {
+							if (item.children && item.children.length) {
+								deep(item.children)
+							}
+							TopHeight += line_height
+						} else {
+							// 找到之后停止递归
+							finded = true
+						}
+					}
+				}
+			}
+			// 在列表中进行查找
+			deep(tableDataSource.value)
+			if (refScrollbar.value) {
+				refScrollbar.value.setScrollTop(TopHeight)
+			}
+		}
+
 		// 对外暴露的对象
 		expose({
 			lastLevelColumns,
@@ -839,7 +871,8 @@ const Table = defineComponent({
 			tableSortChange,
 			arrowChange,
 			resetScrollbar,
-			refScrollbar
+			refScrollbar,
+			scrollToById
 		})
 
 		return () => {
