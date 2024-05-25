@@ -112,6 +112,11 @@ sidebarDepth: 2
 <demo src="./test/RreeTable.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+### 普通树形表格滚动至对应行
+
+<demo src="./test/RreeTableScroll.vue" langue="vue"  title="滚动至对应行" desc="调用表格暴露的scrollToById方法将表格体内容滚动至对应行">
+</demo>
+
 ### 普通树形表格复选不联动
 
 <demo src="./test/RreeTableUnTreeLinkage.vue" langue="vue"  title="树形选择不进行联动" desc="默认树形表格的复选进行联动，需要设置当前的属性false来取消联动">
@@ -238,7 +243,8 @@ sidebarDepth: 2
 
 ### Exposes
 
-| 名称           | 说明              | 类型                  |
-| :------------- | :---------------- | :-------------------- |
-| resetScrollbar | 恢复滚动条的位置  | `() => void`          |
-| refScrollbar   | 滚动条的 ref 对象 | `Ref<HTMLDivElement>` |
+| 名称           | 说明                   | 类型                  |
+| :------------- | :--------------------- | :-------------------- |
+| resetScrollbar | 恢复滚动条的位置       | `() => void`          |
+| refScrollbar   | 滚动条的 ref 对象      | `Ref<HTMLDivElement>` |
+| scrollToById   | 将表格内容滚动至对应行 | `(id:string)=>void`   |
