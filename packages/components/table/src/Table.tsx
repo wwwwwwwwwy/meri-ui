@@ -57,6 +57,7 @@ import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 import { isFunction } from 'lodash'
+import { useZIndex } from '../../utils/z-index'
 
 const Table = defineComponent({
 	name: 'Table',
@@ -388,9 +389,18 @@ const Table = defineComponent({
 			const click = () => {
 				headerCheckChange(CheckboxState.uncheck)
 			}
+			// 弹窗对应的变量
+			const tooltipStyle: CSSProperties = {
+				position: 'fixed',
+				top: `${tableSize.top.value}px`,
+				left: `${tableSize.left.value}px`,
+				width: `${tableSize.width.value}px`,
+				right: `${tableSize.right.value}px`,
+				zIndex: useZIndex().nextZIndex()
+			}
 
 			return (
-				<div key={checkeds.value.length} class="meri-table-tooltips">
+				<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
 					<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
 					<span class="meri-table-tooltips—cancel" onClick={click}>
 						取消选择
