@@ -28,6 +28,7 @@ import 'meri-icon/lib/style.css'
 import MCheckbox from '../../checkbox'
 import MPopover from '../../popover'
 import MButton from '../../button'
+import MScrollbar from "../../scrollbar"
 import _ from 'lodash'
 import {FormItemContextKey} from '../../utils/injectionKey'
 import {vEllipsis} from '../../utils/ellipsis'
@@ -97,6 +98,8 @@ const Cascader: any = defineComponent({
         let selectId = ref('')
         // 获取当前选中节点的所有父节点id：用于显示选中态
         let selectParentIds: any = ref([])
+        // 获取当前选中节点的所有父节点id：用于显示选中态 - clone - 用于关闭时重新赋值
+        let selectParentIdsClone: any = ref([])
         // 初始化数据
         let itemList: any = reactive([_.cloneDeep(props.options)])
         // 多选选中项
@@ -219,12 +222,12 @@ const Cascader: any = defineComponent({
         }
 
         // 帮助方法 - 设置默认选中项
-        const helpSetDefaultValue = () => {
-            if (props.modelValue) {
+        const helpSetDefaultValue = (selectValue = props.modelValue) => {
+            if (selectValue) {
                 if (props.multiple) {
                     // 多选
                     optionFlatList.value.forEach((o: any) => {
-                        if (Array.isArray(props.modelValue) && props.modelValue.includes(o.id)) {
+                        if (Array.isArray(selectValue) && selectValue.includes(o.id)) {
                             o.checked = 'checked'
                             let fullPath: [] = []
                             helpGetFullPath(o, fullPath)
@@ -245,7 +248,7 @@ const Cascader: any = defineComponent({
                     })
                 } else {
                     // 单选
-                    const selectItem = optionFlatList.value.find((o: any) => o.id === props.modelValue)
+                    const selectItem = optionFlatList.value.find((o: any) => o.id === selectValue)
                     if (selectItem) {
                         // 1.input框数据回显
                         let fullpath: any = []
@@ -259,6 +262,7 @@ const Cascader: any = defineComponent({
 
                         // 2. 设置选中状态
                         selectParentIds.value = fullpath.map((o: any) => o.id)
+                        selectParentIdsClone.value = _.cloneDeep(selectParentIds.value)
                         // 3. 展开到选中项
                         let resultList = []
                         helpGetChildrenNodes(selectItem, resultList)
@@ -268,6 +272,8 @@ const Cascader: any = defineComponent({
                                 ? (itemList = resultList.concat(itemList))
                                 : (itemList = itemList.concat(resultList))
                         }
+
+                        itemList = reactive(itemList)
                     }
                 }
             } else {
@@ -294,10 +300,10 @@ const Cascader: any = defineComponent({
         }
 
         // 帮助方法 - 初始化数据
-        const helpSetDataInit = (newData: Array<any>) => {
+        const helpSetDataInit = (newData: Array<any>, isRetainSelectId: boolean) => {
             optionFlatList.value = []
             multipleSelected.value = []
-            selectId.value = ''
+            !isRetainSelectId && (selectId.value = '')
             let newDataList = _.cloneDeep(newData)
             helpGetTreeData(newDataList, null, 0)
             itemList = reactive([newDataList])
@@ -342,8 +348,7 @@ const Cascader: any = defineComponent({
                                 .reverse()
                                 .join(props.rangeSeparator))
                             : (inputValue.value = item.name)
-                        // 关闭下拉框
-                        selfOpen.value = false
+
                         // 单选 - 触发选中事件
                         emit('update:modelValue', item.id)
                         emit('change', item, event)
@@ -351,6 +356,10 @@ const Cascader: any = defineComponent({
                             FormItemContext && FormItemContext?.validate('change').catch(() => {
                             })
                         })
+                        // 获取当前选中项所有父级id列表
+                        selectParentIdsClone.value = fullpath.map((o: any) => o.id)
+                        // 关闭下拉框
+                        selfOpen.value = false
                     }
                     selectId.value = item.id
                     isNeedRefreshWatch.value = false
@@ -468,9 +477,12 @@ const Cascader: any = defineComponent({
                 } else {
                     // 1. 单选
                     inputValue.value = ''
+                    selectId.value = ''
                 }
                 // 清空当前选中样式
                 selectParentIds.value = []
+                // 清空当前选中样式
+                selectParentIdsClone.value = []
             }
             nextTick(() => {
                 helpSetRefTriggerHeight()
@@ -516,10 +528,18 @@ const Cascader: any = defineComponent({
                 emit('focus')
             } else {
                 refTrigger.value.blur()
-                // 清空搜索
+                //1. 清空搜索
                 searchInputValue.value = ''
                 searchResult.value = []
+                //2. 重置placeholder
                 helpSetSearchPlaceholder()
+                //3.单选 - 重置选中样式
+                if (!_.isEqual(selectParentIds.value, selectParentIdsClone.value) && !props.multiple) {
+                    selectParentIds.value = _.cloneDeep(selectParentIdsClone.value)
+                    const singleSelectId = selectId.value;
+                    helpSetDataInit(itemList[0], true)
+                    helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue)
+                }
                 emit('blur')
             }
         })
@@ -835,25 +855,29 @@ const Cascader: any = defineComponent({
                         <div class="m-cascader__list-box">
                             {itemList.map((o: any, level: number) => {
                                 return (
-                                    <div
-                                        class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
-                                        style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px` : `${props.width / 2}px`}}
-                                    >
-                                        {o.map((item: any) => {
-                                            return (
-                                                <span
-                                                    class={[
-                                                        'm-cascader__list_item',
-                                                        selectParentIds.value.includes(item.id) ? 'active' : '',
-                                                        item.disabled ? 'disabled' : ''
-                                                    ]}
-                                                    onClick={event => {
-                                                        handleClick(item, level, event)
-                                                    }}
-                                                    onMouseenter={(event: Event) => {
-                                                        handleRowMuouseenter(item, level, event)
-                                                    }}
-                                                >
+                                    <MScrollbar
+                                        maxHeight={216}
+                                        class="m-cascader__list-box-scrollbar">
+                                        <div
+                                            class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
+                                            style={{width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px` : `${props.width / 2}px`}}
+                                        >
+                                            {o.map((item: any) => {
+                                                return (
+
+                                                    <span
+                                                        class={[
+                                                            'm-cascader__list_item',
+                                                            selectParentIds.value.includes(item.id) ? 'active' : '',
+                                                            item.disabled ? 'disabled' : ''
+                                                        ]}
+                                                        onClick={event => {
+                                                            handleClick(item, level, event)
+                                                        }}
+                                                        onMouseenter={(event: Event) => {
+                                                            handleRowMuouseenter(item, level, event)
+                                                        }}
+                                                    >
 													{(props.lastStage ? props.multiple && item.isLeaf : props.multiple) && (
                                                         <MCheckbox
                                                             v-model={item.checked}
@@ -861,7 +885,7 @@ const Cascader: any = defineComponent({
                                                             onClick={(event: Event) => handleCheckChange(item, event)}
                                                         />
                                                     )}
-                                                    <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
+                                                        <span style={props.multiple && {width: 'calc(100% - 20px)'}}>
 
                                                         <span
                                                             class="m-cascader__list_item-text"
@@ -872,15 +896,17 @@ const Cascader: any = defineComponent({
                                                         <span
                                                             class="m-cascader__list_item-label"
                                                             style={item.label?.style}>{item.label?.text}</span>
-                                                        {/*有子集的显示右侧的展开箭头*/}
-                                                        {Array.isArray(item.children) && !!item.children.length && (
-                                                            <IconMeriComponentChevronRight color={selectParentIds.value.includes(item.id) ? '#246fe5' : '#8B949E'}/>
-                                                        )}
+                                                            {/*有子集的显示右侧的展开箭头*/}
+                                                            {Array.isArray(item.children) && !!item.children.length && (
+                                                                <IconMeriComponentChevronRight color={selectParentIds.value.includes(item.id) ? '#246fe5' : '#8B949E'}/>
+                                                            )}
 													</span>
 												</span>
-                                            )
-                                        })}
-                                    </div>
+
+                                                )
+                                            })}
+                                        </div>
+                                    </MScrollbar>
                                 )
                             })}
                             {/*{(props.multiple && <div><MButton>取消</MButton><MButton type='primary'>确定</MButton></div>)}*/}
