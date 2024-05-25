@@ -374,5 +374,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[输入框 input]优化修改输入框字体大小
     - 组件[选择器 Select]修复id为number类型的0时数据更新问题
     - 组件[表格 Table]修改树形表格，点击展开收起，还能触发行点击事件，修改表格的padding为 16px 12px 
-- 待发版
+-   3.2.16
     - 组件[级联选择器 Cascader]修复单选看板再次打开时，选中状态错误；还原度bug修复
+    - 组件[表格 Table] 
+        - 修改复选的 tooltip 为基于屏幕定位，避免父级overflow 导致提示框无法正常显示的问题
+        - 表格扩展scrollToById 方法，负责制定表格滚到到固定的行
