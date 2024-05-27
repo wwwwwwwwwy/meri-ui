@@ -213,6 +213,8 @@ export type Row = {
 	level?: number
 	// 当前行disable
 	disable?: false
+	// 复选框的disable 之后的文本提示
+	checkDisableTip?: string
 	// 其他业务数据的值
 	[propName: string]: any
 }
@@ -330,6 +332,7 @@ export const emptyText = {
 	type: String as PropType<string>,
 	default: ''
 }
+
 export default {
 	checkbox,
 	disableSelectAll,

@@ -612,13 +612,25 @@ const Table = defineComponent({
 				}
 			}
 
+			console.log(row)
+
 			return props.checkbox ? (
 				<td rowspan={rowspan} colspan={1} style={style} class="meri-table-element-td meri-table-checkbox">
-					<CheckBox
-						disabled={row.disable}
-						onChange={() => RowCheckChange(row)}
-						modelValue={row.checked}
-					></CheckBox>
+					{row.disable && row.checkDisableTip ? (
+						<Popover content={row.checkDisableTip} theme="dark">
+							<CheckBox
+								disabled={row.disable}
+								onChange={() => RowCheckChange(row)}
+								modelValue={row.checked}
+							></CheckBox>
+						</Popover>
+					) : (
+						<CheckBox
+							disabled={row.disable}
+							onChange={() => RowCheckChange(row)}
+							modelValue={row.checked}
+						></CheckBox>
+					)}
 				</td>
 			) : null
 		}

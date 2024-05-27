@@ -378,4 +378,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[级联选择器 Cascader]修复单选看板再次打开时，选中状态错误；还原度bug修复
     - 组件[表格 Table] 
         - 修改复选的 tooltip 为基于屏幕定位，避免父级overflow 导致提示框无法正常显示的问题
-        - 表格扩展scrollToById 方法，负责制定表格滚到到固定的行
+        - 表格扩展scrollToById 方法，负责制定表格滚到到固定的行  
+-   3.2.17
+    - 组件[表格 Table] Row 对象新增 checkDisableTip 字段，用于复选框上disable 后的文本提示
