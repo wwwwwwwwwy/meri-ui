@@ -11,7 +11,8 @@ import {
 	Fragment,
 	CSSProperties,
 	withModifiers,
-	nextTick
+	nextTick,
+	Teleport
 } from 'vue'
 import tableProps, { Column, index, Row, SortOrder } from './TableProps'
 import {
@@ -395,17 +396,18 @@ const Table = defineComponent({
 				top: `${tableSize.top.value}px`,
 				left: `${tableSize.left.value}px`,
 				width: `${tableSize.width.value}px`,
-				right: `${tableSize.right.value}px`,
 				zIndex: useZIndex().nextZIndex()
 			}
 
 			return (
-				<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
-					<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
-					<span class="meri-table-tooltips—cancel" onClick={click}>
-						取消选择
-					</span>
-				</div>
+				<Teleport to="body">
+					<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
+						<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
+						<span class="meri-table-tooltips—cancel" onClick={click}>
+							取消选择
+						</span>
+					</div>
+				</Teleport>
 			)
 		}
 
