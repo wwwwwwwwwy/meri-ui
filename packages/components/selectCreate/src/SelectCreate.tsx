@@ -224,7 +224,8 @@ export default defineComponent({
 			emit('input', e)
 		}
 		const deleteOneFun = (index: number) => {
-			;(modelValue.value as ListItem[])?.splice(index, 1)
+			// ;(modelValue.value as ListItem[])?.splice(index, 1)
+			emit('deleteSelect', (modelValue.value as ListItem[])?.splice(index, 1)?.[0])
 			updateModelValue()
 			changeModelValue()
 		}
