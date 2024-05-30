@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
- * @LastEditors: chenpeng 1983029606@qq.com
- * @LastEditTime: 2023-05-05 10:14:40
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2024-05-29 16:37:56
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps, TagHeight } from './props'
@@ -19,45 +19,44 @@ export default defineComponent({
 	name: 'Tag',
 	props: tagProps,
 	setup(props) {
-		const { type, size, icon, dot } = props
-		let padding = ref(
-			type
+		let padding = computed(() =>
+			props.type
 				? '0 var(--padding-3)'
-				: size === 'large'
-				? '0 var(--padding-3)'
-				: size === 'medium'
-				? '0 var(--padding-2)'
-				: '0 var(--padding-1)'
+				: props.size === 'large'
+					? '0 var(--padding-3)'
+					: props.size === 'medium'
+						? '0 var(--padding-2)'
+						: '0 var(--padding-1)'
 		)
 		const { color, bgColor } = toRefs(props)
-		let textColor = ref(color.value || typeColor[type])
+		let textColor = ref(color.value || typeColor[props.type])
 
 		watch(color, color => {
-			textColor.value = color || typeColor[type]
+			textColor.value = color || typeColor[props.type]
 		})
 		// 计算css变量
 		const cssVarsRef = computed(() => {
 			return {
-				'--m-tag-padding': dot ? '0' : padding.value,
-				'--m-tag-color': dot ? '#2B2F36' : textColor.value,
-				'--m-tag-bg-color': dot
+				'--m-tag-padding': props.dot ? '0' : padding.value,
+				'--m-tag-color': props.dot ? '#2B2F36' : textColor.value,
+				'--m-tag-bg-color': props.dot
 					? 'initial'
-					: bgColor.value || (type ? typebBgColor[type] : getbgColorVar(textColor.value).color), // 自动计算背景色
-				'--m-tag-border-radius': type ? '12px' : size === 'small' ? 'var(--small-radius)' : 'var(--big-radius)',
-				'--m-tag-height': TagHeight[size]
+					: bgColor.value || (props.type ? typebBgColor[props.type] : getbgColorVar(textColor.value).color), // 自动计算背景色
+				'--m-tag-border-radius': props.type ? '12px' : props.size === 'small' ? 'var(--small-radius)' : 'var(--big-radius)',
+				'--m-tag-height': TagHeight[props.size]
 			}
 		})
 		// 状态标签对应的tag样式
-		const typeStyle = ref({
-			icon: icon || typeIcon[type],
-			class: [`m-tag-type`, `m-tag-type-${type}`, `m-tag-${size}`]
-		})
+		const typeStyle = computed(() => ({
+			icon: props.icon || typeIcon[props.type],
+			class: [`m-tag-type`, `m-tag-type-${props.type}`, `m-tag-${props.size}`]
+		}))
 		const TypeStyleIcon = components[typeStyle.value.icon]
 
 		// 当存在状态标签时，size为large
-		const sizeClass = type ? typeStyle.value.class : [`m-tag-${size}`]
+		const sizeClass = computed(() => props.type ? typeStyle.value.class : [`m-tag-${props.size}`])
 		// tag组件的class
-		const Classes = ref<string[]>(['m-tag', ...sizeClass, dot ? 'm-tag-dot' : ''])
+		const Classes = computed(() => ['m-tag', ...sizeClass.value, props.dot ? 'm-tag-dot' : ''])
 		return { cssVars: cssVarsRef, Classes, typeStyle, textColor, TypeStyleIcon }
 	},
 	render() {

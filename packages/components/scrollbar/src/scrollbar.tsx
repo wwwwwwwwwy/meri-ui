@@ -106,7 +106,7 @@ export default defineComponent({
 					stopResizeObserver?.()
 					stopResizeListener?.()
 				} else {
-					;({ stop: stopResizeObserver } = useResizeObserver(resizeRef, update))
+					; ({ stop: stopResizeObserver } = useResizeObserver(resizeRef, update))
 					stopResizeListener = useEventListener('resize', update)
 				}
 			},
@@ -134,9 +134,10 @@ export default defineComponent({
 		watch(
 			() => scrollLeft.value,
 			() => {
+				const width = boxRef.value?.scrollWidth! - boxRef.value?.clientWidth!
 				if (scrollLeft.value === 0) {
 					emit('scrollToBoundary', 'left')
-				} else if (scrollLeft.value === boxRef.value?.scrollWidth! - boxRef.value?.clientWidth!) {
+				} else if (Math.abs(width - scrollLeft.value) < 1) {
 					emit('scrollToBoundary', 'right')
 				}
 			}
@@ -144,9 +145,10 @@ export default defineComponent({
 		watch(
 			() => scrollTop.value,
 			() => {
+				const height = boxRef.value?.scrollHeight! - boxRef.value?.clientHeight!
 				if (scrollTop.value === 0) {
 					emit('scrollToBoundary', 'top')
-				} else if (scrollTop.value === boxRef.value?.scrollHeight! - boxRef.value?.clientHeight!) {
+				} else if (Math.abs(height - scrollTop.value) < 1) {
 					emit('scrollToBoundary', 'bottom')
 				}
 			}
