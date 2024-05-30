@@ -1,8 +1,8 @@
 /*
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
- * @LastEditors: chenpeng chenpeng@persagy.com
- * @LastEditTime: 2023-10-30 10:29:08
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2024-05-30 18:38:04
  */
 import { Directive, ref } from 'vue'
 import { getScrollParent } from '../overlay/src/flexible-overlay/utils'
@@ -120,7 +120,7 @@ export const vEllipsis: Directive = {
 
 		el.addEventListener('mouseover', (e: MouseEvent) => {
 			let isExceed = el.scrollWidth > el.offsetWidth
-			if (binding.value?.y) {
+			if (!binding.value?.y) {
 				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
 			}
 			if (isExceed) {
@@ -129,7 +129,7 @@ export const vEllipsis: Directive = {
 		})
 		el.addEventListener('mouseout', (e: MouseEvent) => {
 			let isExceed = el.scrollWidth > el.offsetWidth
-			if (binding.value?.y) {
+			if (!binding.value?.y) {
 				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
 			}
 			if (isExceed) {
@@ -141,7 +141,7 @@ export const vEllipsis: Directive = {
 		clearEllipsis()
 		el.addEventListener('mouseover', (e: MouseEvent) => {
 			let isExceed = el.scrollWidth > el.offsetWidth
-			if (binding.value?.y) {
+			if (!binding.value?.y) {
 				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
 			}
 			if (isExceed) {
