@@ -829,21 +829,6 @@ const Table = defineComponent({
 								{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
 							</tbody>
 						</table>
-
-						{/* 暂无数据的显示 */}
-						{tableDataSource.value.length === 0 ? (
-							<div class="meri-table-body-nodata">
-								{slots.nodata ? (
-									slots.nodata()
-								) : (
-									<m-illustration
-										title="暂无数据"
-										class="meri-table-nodata-icon"
-										type="noContent"
-									></m-illustration>
-								)}
-							</div>
-						) : null}
 					</Scrollbar>
 				</div>
 			)
@@ -912,7 +897,21 @@ const Table = defineComponent({
 					{/* 渲染表头 */}
 					{renderHeader()}
 					{/* 表格体 */}
-					{renderBody()}
+					{tableDataSource.value.length === 0 ? (
+						<div class="meri-table-body-nodata">
+							{slots.nodata ? (
+								slots.nodata()
+							) : (
+								<m-illustration
+									title="暂无数据"
+									class="meri-table-nodata-icon"
+									type="noContent"
+								></m-illustration>
+							)}
+						</div>
+					) : (
+						renderBody()
+					)}
 				</div>
 			)
 		}
