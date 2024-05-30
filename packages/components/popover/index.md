@@ -142,3 +142,4 @@ sidebarDepth: 2
 | enterable | boolean | - | true | 鼠标是否可移入tips |
 | time | munber | - | 300 | 延迟的时间 |
 | class | string \| string[] | - | '' | 自定义class |
+| y | boolean | - | false | 是否判断y轴溢出 |
