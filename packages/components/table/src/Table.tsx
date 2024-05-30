@@ -396,18 +396,19 @@ const Table = defineComponent({
 				top: `${tableSize.top.value}px`,
 				left: `${tableSize.left.value}px`,
 				width: `${tableSize.width.value}px`,
+				transform: 'translateY(calc(-100% - 8px))',
 				zIndex: useZIndex().nextZIndex()
 			}
 
+			const stlye = props.tooltipPosition == 'fixed' ? tooltipStyle : {}
+
 			return (
-				<Teleport to="body">
-					<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
-						<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
-						<span class="meri-table-tooltips—cancel" onClick={click}>
-							取消选择
-						</span>
-					</div>
-				</Teleport>
+				<div key={checkeds.value.length} style={stlye} class="meri-table-tooltips">
+					<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
+					<span class="meri-table-tooltips—cancel" onClick={click}>
+						取消选择
+					</span>
+				</div>
 			)
 		}
 
