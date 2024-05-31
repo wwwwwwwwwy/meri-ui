@@ -29,9 +29,7 @@ const Tree = defineComponent({
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
         const classNames = ref(new Set(['m-tree']));
-        const source = computed(()=>{
-            return props.data
-        })
+        const source:Ref<TreeNode[]> = ref([])
         //节点props字段处理
         const nodeLabel = props.props.label || 'name'
         const nodeChildren = props.props.children || 'children'
@@ -97,10 +95,12 @@ const Tree = defineComponent({
             })
             return ids
         }
-        const nodeList = computed(() => {
-            maxLv.value = 0
-			return flatten(source.value,0,null)
-		})
+        const nodeList:Ref<TreeNode[]> = ref([])
+
+        const updateSource = ()=>{
+            source.value = props.data
+            nodeList.value = flatten(source.value,0,null)
+        }
         props.modelValue.forEach(item=>{
             let target = nodeList.value.find(i=>{
                 return i[props.nodeKey]===item
@@ -232,10 +232,6 @@ const Tree = defineComponent({
             }
         }
         changeSelectedNode()
-        //处理data和选中项
-        const computeStatus = (flag:Boolean=false)=>{
-            
-        }
         
         //节点点击事件
         //更新当前节点信息
@@ -260,8 +256,11 @@ const Tree = defineComponent({
             emit('currentChange',node)
         }
         //全部展开菜单
-        watch(()=>props.data,(newVal,oldSelected)=>{
-            if(!isEqual(newVal,oldSelected)){
+        watch(()=>props.data,(newVal,oldVal)=>{
+            if(!isEqual(newVal,oldVal)){
+                // 更新数据源
+                updateSource()
+                // 若配置全部展开 则修改节点展开状态
                 if(props.defaultExpandAll){
                     treeChangeField(source.value,'open',true)
                 }
