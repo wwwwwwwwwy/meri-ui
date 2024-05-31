@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-06 18:18:59
- * @LastEditTime: 2022-09-06 18:20:29
- * @LastEditors: Devin
+ * @LastEditTime: 2024-05-30 18:40:03
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
 -->
 
@@ -16,7 +16,7 @@
 	>
 		{{ text }}
 	</div>
-	<div style="width: 250px; height: 65px; line-height: normal; cursor: default" class="m-ellipsis1" v-ellipsis="{y: true}">
+	<div style="width: 250px; height: 65px; line-height: normal; cursor: default" class="m-ellipsis1" v-ellipsis>
 		{{ text }}
 	</div>
 	<m-button @click="add">增加字数</m-button>

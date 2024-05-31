@@ -381,6 +381,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
         - 表格扩展scrollToById 方法，负责制定表格滚到到固定的行  
 -   3.2.17
     - 组件[表格 Table] Row 对象新增 checkDisableTip 字段，用于复选框上disable 后的文本提示
--   待发版
+-   3.2.23
     - 组件[选择器 SelectCreate] 修复已选标签删除的deleteSelect事件
+    - 组件[表格 Table] 修改表格数据为空时，底框的线还进行渲染
+-   待发版
     - 组件[树 Tree] 添加节点点击前回调函数配置，处理点击拦截

@@ -333,6 +333,11 @@ export const emptyText = {
 	default: ''
 }
 
+const tooltipPosition = {
+	type: String as PropType<'fixed' | 'absolute'>,
+	default: 'absolute'
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -354,5 +359,6 @@ export default {
 	cellStyleFn,
 	evenColor,
 	formatter,
-	emptyText
+	emptyText,
+	tooltipPosition
 }

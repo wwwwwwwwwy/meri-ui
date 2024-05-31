@@ -6,17 +6,9 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
-			<template #tooltip="{ checkeds }">
-				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
-				<m-button>下载</m-button>
-				<m-button>删除</m-button>
-				(这块内容是插槽自己填写)
-			</template>
-		</m-table>
+		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter" :checkbox="true"> </m-table>
 	</div>
 </template>
-
 
 <script lang="ts">
 import { defineComponent, h, reactive, ref } from 'vue'
@@ -25,32 +17,40 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
+			[]
 		)
 
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				sorter: !index,
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
 				weight: 1
-			}))
-		)
+			},
+			{
+				dataIndex: '1',
+				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
+				ellipsis: true,
+				width: 200
+			},
+			{
+				dataIndex: '2',
+				title: `排序表头`,
+				sorter: true,
+				weight: 1
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头`,
+				desc: '注释内容注释内容注释内容注释内容',
+				weight: 1
+			}
+		])
 
-		return { list, data }
+		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
+			return row[col.dataIndex] || '--'
+		}
+
+		return { list, data, formatter }
 	}
 })
 </script>
@@ -58,6 +58,5 @@ export default defineComponent({
 .container {
 	width: 100%;
 	height: 450px;
-	margin-top: 220px;
 }
 </style>
