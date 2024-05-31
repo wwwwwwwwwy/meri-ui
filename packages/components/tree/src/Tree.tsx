@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-04-02
+ * @LastEditTime: 2024-05-31
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -438,7 +438,9 @@ const Tree = defineComponent({
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
-                            scrollToSelected(node)
+                            if(props.isTreeSelect){
+                                scrollToSelected(node)
+                            }
                             emitChange(node)
                         }
                     }else{
@@ -483,7 +485,9 @@ const Tree = defineComponent({
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
-                            scrollToSelected(node)
+                            if(props.isTreeSelect){
+                                scrollToSelected(node)
+                            }
                             emitChange(node)
                         }
                     }else{
@@ -501,7 +505,20 @@ const Tree = defineComponent({
                     break;
             }
         }
-        const handleClickItem = props.detachCheckAction?clickTypeTwo:clickTypeOne
+        const clickItem=(e:Event,node:TreeNode,type:string)=>{
+            props.detachCheckAction?clickTypeTwo(e,node,type):clickTypeOne(e,node,type)
+        }
+        const handleClickItem = (e:Event,node:TreeNode,type:string)=>{
+            // 节点点击前钩子函数
+            if(props.beforeClick && typeof props.beforeClick ==='function'){
+                props.beforeClick(node,currentNode.value,()=>{
+                    clickItem(e,node,type)
+                })
+            }else{
+                clickItem(e,node,type)
+            }
+        }
+        
 
         //pre处理
         const pre = (str:string)=>{

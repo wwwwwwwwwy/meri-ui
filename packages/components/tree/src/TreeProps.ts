@@ -176,6 +176,9 @@ const treeProps = {
 	load:{
 		type: Function as PropType<(node: TreeNode) => void>
 	},
+	beforeClick:{
+		type: Function as PropType<(curNode: TreeNode,prevNode: TreeNode|null,fn:Function) => void>
+	}
 }
 
 export default treeProps
