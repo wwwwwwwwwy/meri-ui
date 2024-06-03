@@ -384,3 +384,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.23
     - 组件[选择器 SelectCreate] 修复已选标签删除的deleteSelect事件
     - 组件[表格 Table] 修改表格数据为空时，底框的线还进行渲染
+-   待发版
+    - 组件[树 Tree] 添加节点点击前回调函数配置，处理点击拦截;解决vue@3.3.9以上版本控制台报最大递归数问题

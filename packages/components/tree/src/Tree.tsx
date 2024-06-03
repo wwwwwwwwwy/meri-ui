@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-04-02
+ * @LastEditTime: 2024-05-31
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -29,9 +29,7 @@ const Tree = defineComponent({
         const mTree = templateRef<HTMLElement>('mTree', null)
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
         const classNames = ref(new Set(['m-tree']));
-        const source = computed(()=>{
-            return props.data
-        })
+        const source:Ref<TreeNode[]> = ref([])
         //节点props字段处理
         const nodeLabel = props.props.label || 'name'
         const nodeChildren = props.props.children || 'children'
@@ -97,10 +95,12 @@ const Tree = defineComponent({
             })
             return ids
         }
-        const nodeList = computed(() => {
-            maxLv.value = 0
-			return flatten(source.value,0,null)
-		})
+        const nodeList:Ref<TreeNode[]> = ref([])
+
+        const updateSource = ()=>{
+            source.value = props.data
+            nodeList.value = flatten(source.value,0,null)
+        }
         props.modelValue.forEach(item=>{
             let target = nodeList.value.find(i=>{
                 return i[props.nodeKey]===item
@@ -232,10 +232,6 @@ const Tree = defineComponent({
             }
         }
         changeSelectedNode()
-        //处理data和选中项
-        const computeStatus = (flag:Boolean=false)=>{
-            
-        }
         
         //节点点击事件
         //更新当前节点信息
@@ -260,8 +256,11 @@ const Tree = defineComponent({
             emit('currentChange',node)
         }
         //全部展开菜单
-        watch(()=>props.data,(newVal,oldSelected)=>{
-            if(!isEqual(newVal,oldSelected)){
+        watch(()=>props.data,(newVal,oldVal)=>{
+            if(!isEqual(newVal,oldVal)){
+                // 更新数据源
+                updateSource()
+                // 若配置全部展开 则修改节点展开状态
                 if(props.defaultExpandAll){
                     treeChangeField(source.value,'open',true)
                 }
@@ -438,7 +437,9 @@ const Tree = defineComponent({
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
-                            scrollToSelected(node)
+                            if(props.isTreeSelect){
+                                scrollToSelected(node)
+                            }
                             emitChange(node)
                         }
                     }else{
@@ -483,7 +484,9 @@ const Tree = defineComponent({
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
-                            scrollToSelected(node)
+                            if(props.isTreeSelect){
+                                scrollToSelected(node)
+                            }
                             emitChange(node)
                         }
                     }else{
@@ -501,7 +504,20 @@ const Tree = defineComponent({
                     break;
             }
         }
-        const handleClickItem = props.detachCheckAction?clickTypeTwo:clickTypeOne
+        const clickItem=(e:Event,node:TreeNode,type:string)=>{
+            props.detachCheckAction?clickTypeTwo(e,node,type):clickTypeOne(e,node,type)
+        }
+        const handleClickItem = (e:Event,node:TreeNode,type:string)=>{
+            // 节点点击前钩子函数
+            if(props.beforeClick && typeof props.beforeClick ==='function'){
+                props.beforeClick(node,currentNode.value,()=>{
+                    clickItem(e,node,type)
+                })
+            }else{
+                clickItem(e,node,type)
+            }
+        }
+        
 
         //pre处理
         const pre = (str:string)=>{
