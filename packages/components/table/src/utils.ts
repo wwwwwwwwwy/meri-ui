@@ -52,7 +52,7 @@ export const GetTreePaddingLeftStyle = (row: Row) => {
 		let width = (row.level || 0) * 4 + 18
 
 		if (row.level && (!row.children || !row.children.length)) {
-			width += 18
+			width += 14
 		}
 
 		style.paddingLeft = `${width}px`
