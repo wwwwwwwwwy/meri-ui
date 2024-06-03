@@ -2,7 +2,7 @@
   <div class="file">
     <div class="upload-style">
       <m-button @click="click">点我触发上传事件</m-button>
-      <m-image-upload ref="input" action='https://gapmdev.persagy.com/api/upload/fms'></m-image-upload>
+      <m-image-upload ref="input" action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-image-upload>
     </div>
   </div>
 </template>

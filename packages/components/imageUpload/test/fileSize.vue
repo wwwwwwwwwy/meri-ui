@@ -2,7 +2,7 @@
   <div class="file">
     当前限制的文件的大小为 40 * 1024 B = 40KB,只有体积为40KB以下的组件才能进行上传
     <div class="upload-style">
-      <m-fileUpload :fileSize="40960" :limit="3" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
+      <m-fileUpload :fileSize="40960" :limit="3" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
     </div>
   </div>
 </template>

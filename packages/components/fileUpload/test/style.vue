@@ -2,7 +2,7 @@
   <div class="file">
     <div class="upload-style">
       <m-fileUpload ref="input" :multiple="true" :limit="9" :fileListStyle="fileListStyle"
-        :fileItemStyle="fileItemStyle" action='https://gapmdev.persagy.com/api/upload/fms'></m-fileUpload>
+        :fileItemStyle="fileItemStyle" action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
     </div>
   </div>
 </template>

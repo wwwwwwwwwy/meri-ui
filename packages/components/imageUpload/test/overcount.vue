@@ -4,7 +4,7 @@
 			<m-image-upload
 				:limit="3"
 				:multiple="true"
-				action="https://gapmdev.persagy.com/api/upload/fms"
+				action="https://dev.yushu.cloud/mid-frame-server/upload/fms"
 				:valite = "(item:any)=> {
 					console.log(item);
 					return item.size === 4754?'当前文件大小不对':''

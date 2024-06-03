@@ -8,7 +8,7 @@
 				@delete="upload"
 				@upload="upload"
 				:files="files"
-				action="https://gapmdev.persagy.com/api/upload/fms"
+				action="https://dev.yushu.cloud/mid-frame-server/upload/fms"
 			></m-file-upload>
 		</div>
 	</div>

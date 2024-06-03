@@ -1,7 +1,7 @@
 <template>
   <div class="file">
     <div class="upload-style">
-      <m-image-upload :limit="3" :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms'></m-image-upload>
+      <m-image-upload :limit="3" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-image-upload>
     </div>
   </div>
 </template>

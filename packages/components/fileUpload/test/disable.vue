@@ -1,8 +1,8 @@
 <template>
 	<div class="file">
 	  <div class="upload-style">
-		<m-fileUpload action='https://gapmdev.persagy.com/api/upload/fms' ></m-fileUpload>
-		<m-fileUpload action='https://gapmdev.persagy.com/api/upload/fms' :disabled="true"></m-fileUpload>
+		<m-fileUpload action='https://dev.yushu.cloud/mid-frame-server/upload/fms' ></m-fileUpload>
+		<m-fileUpload action='https://dev.yushu.cloud/mid-frame-server/upload/fms' :disabled="true"></m-fileUpload>
 	  </div>
 	</div>
   </template>

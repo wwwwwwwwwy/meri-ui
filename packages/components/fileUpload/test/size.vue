@@ -1,9 +1,9 @@
 <template>
   <div class="file">
     <div class="upload-style">
-      <m-fileUpload :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms' size='small'></m-fileUpload>
-      <m-fileUpload :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms' size='medium'></m-fileUpload>
-      <m-fileUpload :multiple='true' action='https://gapmdev.persagy.com/api/upload/fms' size='large'></m-fileUpload>
+      <m-fileUpload :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms' size='small'></m-fileUpload>
+      <m-fileUpload :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms' size='medium'></m-fileUpload>
+      <m-fileUpload :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms' size='large'></m-fileUpload>
     </div>
   </div>
 </template>
