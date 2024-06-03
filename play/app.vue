@@ -1,62 +1,31 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter" :checkbox="true"> </m-table>
+	<div class="file">
+		第一个只支持图片，第二个支持图片和PDF，第三个只支持.xls,.xlsx。
+		<div class="upload-style">
+			<m-fileUpload :upload="upload"></m-fileUpload>
+		</div>
 	</div>
 </template>
+<script setup lang="ts">
+const upload = (item:FielType) => { 
 
-<script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-	components: {},
-	setup() {
-		const data = ref(
-			[]
-		)
-
-		const list = ref([
-			{
-				dataIndex: '0',
-				title: `纯文字表头`,
-				weight: 1
-			},
-			{
-				dataIndex: '1',
-				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
-				ellipsis: true,
-				width: 200
-			},
-			{
-				dataIndex: '2',
-				title: `排序表头`,
-				sorter: true,
-				weight: 1
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头`,
-				desc: '注释内容注释内容注释内容注释内容',
-				weight: 1
-			}
-		])
-
-		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
-			return row[col.dataIndex] || '--'
-		}
-
-		return { list, data, formatter }
-	}
-})
+	item.state = "resolve"
+}
 </script>
-<style>
-.container {
+<style scoped lang="less">
+.file {
 	width: 100%;
-	height: 450px;
+
+	.upload-style {
+		margin-top: 10px;
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+
+		& > * {
+			margin: 0 20px;
+		}
+	}
 }
 </style>

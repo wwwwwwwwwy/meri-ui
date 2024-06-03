@@ -26,6 +26,11 @@ sidebarDepth: 2
 <demo src="./test/fileSize.vue" langue="vue"  title="尺寸" desc="点击按钮上传时，可按住shift多选文件，选择的文件体积大于限制体积是，文件在文件列表中展示，但是不会进行上传，列表中的状态为长传失败">
 </demo>
 
+### 自定义长传
+
+<demo src="./test/custom.vue" langue="vue"  title="自定义上传方法" desc="调用upload参数进行上传，上传成功后改变文件的状态">
+</demo>
+
 ### 自定义触发上传事件
 
 <demo src="./test/dispatch.vue" langue="vue"  title="自定义触发上传事件" desc="上传文件的触发器支持自定义
