@@ -353,19 +353,22 @@ const Table = defineComponent({
 
 		// 计算两边是否显示阴影
 		const computedSrollArrived = () => {
-			const el = refScrollbar.value.boxRef
-			if (el) {
-				// 滚动至右边
-				const arriveRight = (el.scrollWidth - el.scrollLeft - el.clientWidth) >>> 0
 
-				const lastLeft = showlastLevelColumns.value.filter(col => col.fixed === 'left').at(-1)
-				const firstRight = showlastLevelColumns.value.filter(col => col.fixed === 'right').at(0)
-				if (lastLeft) {
-					lastLeft.scrollLeft = el.scrollLeft > 0
-				}
+			if (refScrollbar.value) {
+				const el = refScrollbar.value.boxRef
+				if (el) {
+					// 滚动至右边
+					const arriveRight = (el.scrollWidth - el.scrollLeft - el.clientWidth) >>> 0
 
-				if (firstRight) {
-					firstRight.scrollRight = arriveRight > 0
+					const lastLeft = showlastLevelColumns.value.filter(col => col.fixed === 'left').at(-1)
+					const firstRight = showlastLevelColumns.value.filter(col => col.fixed === 'right').at(0)
+					if (lastLeft) {
+						lastLeft.scrollLeft = el.scrollLeft > 0
+					}
+
+					if (firstRight) {
+						firstRight.scrollRight = arriveRight > 0
+					}
 				}
 			}
 		}
