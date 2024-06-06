@@ -74,7 +74,7 @@ export default defineComponent({
 		return () => (
 			<>
 				{defaultVNode()}
-				<Teleport to="body">
+				<Teleport to={props.appendTo}>
 					<Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}>
 						<FlexibleOverlay
 							v-model={visible.value}

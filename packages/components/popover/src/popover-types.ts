@@ -110,7 +110,11 @@ export const popoverProps = {
 		type: Boolean,
 		default: true
 	},
-	observerDom: Object as PropType<HTMLElement>
+	observerDom: Object as PropType<HTMLElement>,
+	appendTo: {
+		type: String as PropType<string>,
+		default: 'body'
+	}
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
