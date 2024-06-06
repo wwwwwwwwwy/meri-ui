@@ -390,5 +390,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] 修改树形表格的缩进
 -   3.2.27
     - 组件[页签 Tabs] 解决segment状态左右切换时选择态白色背景错乱
--   待发版
+-   3.2.28
     - 组件[页签 Tabs] border状态默认背景由无色改为白色
+    - 组件[提示说明 Popover] popover添加append-to属性
