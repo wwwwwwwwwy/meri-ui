@@ -1,101 +1,65 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-    <div class="container">
-        <m-table :columns="list" :dataSource="data" :treeLinkage="false" :setting="true"> </m-table>
-    </div>
+	<m-button @click="bar(true)">有进度条</m-button>
+	<m-button @click="fail()">加载失败</m-button>
+
+	<div style="width: 100%">效果预览</div>
+	<div class="test">
+		<div class="t1"></div>
+	</div>
 </template>
 
+
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
-import _ from 'lodash';
+import { defineComponent, onMounted } from 'vue'
+import {MLoading} from "../packages/components/components"
+
 export default defineComponent({
-    components: {},
-    setup() {
-        const data = ref(
-            _.range(8).map(index => {
-                return {
-                    id: `id-${index}`,
-                    '0': `内容0-${index}`,
-                    '1': `内容1-${index}`,
-                    '2': `内容2-${index}`,
-                    '3': index,
-                    '4': 1000 - index,
-                    '5': `内容5-${index}`,
-                    '6': `内容6-${index}`,
-                    '7': `内容7-${index}`,
-                    open: true,
-                    checkbox: false,
-                    children: _.range(3).map(i => {
-                        if (i >= 2) {
-                            return {
-                                id: `id-${index}-${i}`,
-                                '0': `内容0-${index}-${i}`,
-                                '1': `内容1-${index}-${i}`,
-                                '2': `内容2-${index}-${i}`,
-                                '3': index + i,
-                                '4': 1000 - index - i,
-                                '5': `内容5-${index}-${i}`,
-                                '6': `内容6-${index}-${i}`,
-                                '7': `内容7-${index}-${i}`,
-                                checkbox: false,
-                                open: true
-                            };
-                        }
-                        return {
-                            id: `id-${index}-${i}`,
-                            '0': `内容0-${index}-${i}`,
-                            '1': `内容1-${index}-${i}`,
-                            '2': `内容2-${index}-${i}`,
-                            '3': index + i,
-                            '4': 1000 - index - i,
-                            '5': `内容5-${index}-${i}`,
-                            '6': `内容6-${index}-${i}`,
-                            '7': `内容7-${index}-${i}`,
-                            checkbox: false,
-                            open: true,
-                            children: _.range(2).map(ii => ({
-                                id: `id-${index}-${i}-${ii}`,
-                                '0': `内容0-${index}-${i}-${ii}`,
-                                '1': `内容1-${index}-${i}-${ii}`,
-                                '2': `内容2-${index}-${i}-${ii}`,
-                                '3': index + i + ii,
-                                '4': 1000 - index - i - ii,
-                                '5': `内容5-${index}-${i}-${ii}`,
-                                '6': `内容6-${index}-${i}-${ii}`,
-                                '7': `内容7-${index}-${i}-${ii}`,
-                                checkbox: false,
-                                open: true
-                            }))
-                        };
-                    })
-                };
-            })
-        );
+	setup() {
+		MLoading.service({
+			target: '.t1',
+			fullscreen: false,
+			progressBar: true,
+			duration: 300
+        })
 
-        const list = ref(
-            _.range(5).map(index => ({
-                dataIndex: index.toString(),
-                fixed: !index ? 'left' : index === 4 ? 'right' : 'center',
-                title: `标题-${index}`,
-                sorter: index === 3,
-                resizable: index === 2,
-                ellipsis: true,
-                weight: 1
-            }))
-        );
 
-        return { list, data };
-    }
-});
+        const lo
+
+
+		function fail() {
+			const l = MLoading.service({
+				background: 'rgba(255, 255, 255, 0.8)',
+				duration: 1,
+				loadButton: () => {
+					// l.reload();
+
+					l.destroy()
+				}
+			})
+		}
+
+		return {
+			bar,
+			fail
+		}
+	}
+})
 </script>
-<style>
-.container {
-    width: 100%;
-    height: 450px;
+
+<style lang="less" scoped>
+.test {
+	display: flex;
+	width: 100%;
+	flex-wrap: wrap;
+	justify-content: space-between;
+
+	div {
+		width: 48%;
+		height: 300px;
+		border: 1px solid var(--gray-300);
+		overflow: hidden;
+		margin: 10px;
+		border-radius: 5px;
+	}
 }
 </style>
