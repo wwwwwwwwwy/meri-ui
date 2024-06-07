@@ -699,7 +699,13 @@ const Table = defineComponent({
 							slots[col.dataIndex] ? (
 								slots[col.dataIndex]!(row)
 							) : (
-								<div class="meri-table-body-cell-title" v-ellipsis={"{theme:'dark'}"}>
+								<div
+									class="meri-table-body-cell-title"
+									v-ellipsis={{
+										theme: 'dark',
+										class: 'meri-table-body-cell-title-tips-back'
+									}}
+								>
 									{isNotEmpty(value) ? value : props.emptyText}
 								</div>
 							)
