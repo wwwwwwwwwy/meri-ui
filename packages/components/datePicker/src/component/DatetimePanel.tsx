@@ -139,13 +139,25 @@ const DatetimePanel = defineComponent({
                             class="m-date-time-panel__btn_cancel"
                             onClick={handleCancle}
                         >取消</MButton>
-                        <MButton
-                            type="primary"
-                            size="small"
-                            onClick={(event: Event) => {
-                                handleConfim(event)
-                            }}
-                        >确定</MButton>
+                        {
+                            !dateResult.value.length ? <m-tips
+                                content={attrs.disabledTips}
+                                theme="darkTransparent"
+                                placement="top-center"
+                            >
+                                <MButton
+                                    disabled
+                                    type="primary"
+                                    size="small"
+                                >确定</MButton>
+                            </m-tips> : <MButton
+                                type="primary"
+                                size="small"
+                                onClick={(event: Event) => {
+                                    handleConfim(event)
+                                }}
+                            >确定</MButton>
+                        }
                     </div>
                 </div>
             )

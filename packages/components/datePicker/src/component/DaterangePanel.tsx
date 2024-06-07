@@ -385,7 +385,7 @@ const DaterangePanel = defineComponent({
                                     scopeEnd: attrs.scopeEnd,
                                     otherPanelShow: secondPanelShow.value,
                                     maxAllowedDays: attrs.maxAllowedDays,
-                                    yearSelectHide:attrs.yearSelectHide,
+                                    yearSelectHide: attrs.yearSelectHide,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange
@@ -403,7 +403,7 @@ const DaterangePanel = defineComponent({
                                     scopeEnd: attrs.scopeEnd,
                                     otherPanelShow: firstPanelShow.value,
                                     maxAllowedDays: attrs.maxAllowedDays,
-                                    yearSelectHide:attrs.yearSelectHide,
+                                    yearSelectHide: attrs.yearSelectHide,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleSecondPanelShowChange
@@ -422,14 +422,26 @@ const DaterangePanel = defineComponent({
                                 onClick={handleCancle}
                                 size="small"
                             >取消</MButton>
-                            <MButton
-                                type="primary"
-                                size="small"
-                                disabled={!(selectResult.value.startTime && selectResult.value.endTime)}
-                                onClick={(event: Event) => {
-                                    handleConfim(event)
-                                }}
-                            >确定</MButton>
+                            {!(selectResult.value.startTime && selectResult.value.endTime) ?
+                                <m-tips
+                                    content={attrs.disabledTips}
+                                    theme="darkTransparent"
+                                    placement="top-center"
+                                >
+                                    <MButton
+                                        type="primary"
+                                        size="small"
+                                        disabled
+                                    >确定</MButton>
+                                </m-tips> :
+                                <MButton
+                                    type="primary"
+                                    size="small"
+                                    onClick={(event: Event) => {
+                                        handleConfim(event)
+                                    }}
+                                >确定</MButton>
+                            }
                         </div>
                     </div>
                 </div>
