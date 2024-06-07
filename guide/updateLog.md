@@ -395,3 +395,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[提示说明 Popover] popover添加append-to属性
 -  待发版
     - 组件[日期 DatePicker]新增属性disabledTips：按钮禁用时的tips提示文案
+    - 组件[表格 Table] 修改表格是复选框对齐+tooltips 的z-index 层级
