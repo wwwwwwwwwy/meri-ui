@@ -1,7 +1,7 @@
 <template>
 	<m-tips trigger="click">
 		<template #content>
-			<m-scrollbar content-max-height="420px" style="padding-right:8px;">
+			<m-scrollbar max-height="420px" style="padding-right:8px;">
 				<m-tag color="#666532">嘻嘻嘻嘻</m-tag><br />
 				<m-tag color="#666532">嘻嘻嘻嘻</m-tag><br />
 				<m-tag color="#666532">嘻嘻嘻嘻</m-tag><br />
