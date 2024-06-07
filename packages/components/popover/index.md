@@ -106,7 +106,7 @@ sidebarDepth: 2
 | arrow-overflow| boolean | - | true | 是否允许内容超出屏幕 |
 | main-axis | boolean | - | true | 是否允许沿主轴方向移动 |
 | enterable | boolean | - | true | 鼠标是否可移入popover |
-| append-to | string | - | body | 鼠标是否可移入popover |
+| append-to | string | - | body | Popover 挂载到哪个 DOM 元素 |
 
 ### Popover 插槽
 
