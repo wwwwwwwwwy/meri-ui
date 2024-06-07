@@ -120,6 +120,11 @@ const DatePickerProps = {
     yearSelectHide: {
         type: Boolean,
         default: false
+    },
+    // 确定按钮禁用时的tips提示
+    disabledTips: {
+        type: String,
+        default: '请选择日期'
     }
 }
 
