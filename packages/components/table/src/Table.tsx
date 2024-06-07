@@ -395,7 +395,7 @@ const Table = defineComponent({
 			}
 			// 弹窗对应的变量
 			const tooltipStyle: CSSProperties = {
-				position: 'fixed',
+				position: 'absolute',
 				top: `${tableSize.top.value}px`,
 				left: `${tableSize.left.value}px`,
 				width: `${tableSize.width.value}px`,
@@ -403,15 +403,15 @@ const Table = defineComponent({
 				zIndex: useZIndex().nextZIndex()
 			}
 
-			const stlye = props.tooltipPosition == 'fixed' ? tooltipStyle : {}
-
 			return (
-				<div key={checkeds.value.length} style={stlye} class="meri-table-tooltips">
-					<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
-					<span class="meri-table-tooltips—cancel" onClick={click}>
-						取消选择
-					</span>
-				</div>
+				<Teleport to={'body'}>
+					<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
+						<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
+						<span class="meri-table-tooltips—cancel" onClick={click}>
+							取消选择
+						</span>
+					</div>
+				</Teleport>
 			)
 		}
 
@@ -447,7 +447,7 @@ const Table = defineComponent({
 
 			// 为了跟下面列中的复选框对其
 			const CheckBoxStlye = {
-				paddingLeft: '8px',
+				paddingLeft: '11px',
 				display: 'flex',
 				justifyContent: 'center',
 				alignItems: 'center'

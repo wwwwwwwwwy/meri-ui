@@ -279,6 +279,9 @@
 	}
 
 	.meri-table-checkbox {
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		& > div {
 			position: absolute;
 			top: 0;
@@ -309,6 +312,15 @@
 	background: var(--gray-0);
 
 	overflow-y: overlay;
+
+	.meri-table-checkbox {
+		.m-checkbox{
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%,-50%);
+		}
+	}
 
 	.meri-table-element{
 		border-bottom: 1px solid var(--gray-300);

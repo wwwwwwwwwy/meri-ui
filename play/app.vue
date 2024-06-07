@@ -1,63 +1,63 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<m-button @click="bar(true)">有进度条</m-button>
-	<m-button @click="fail()">加载失败</m-button>
-
-	<div style="width: 100%">效果预览</div>
-	<div class="test">
-		<div class="t1"></div>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
+			<template #tooltip="{ checkeds }">
+				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
+				<m-button>下载</m-button>
+				<m-button>删除</m-button>
+				(这块内容是插槽自己填写)
+			</template>
+		</m-table>
 	</div>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, onMounted } from 'vue'
-import {MLoading} from "../packages/components/components"
-
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
+	components: {},
 	setup() {
-		MLoading.service({
-			target: '.t1',
-			fullscreen: false,
-			progressBar: true,
-			duration: 300
-        })
-
-
-
-		function fail() {
-			const l = MLoading.service({
-				background: 'rgba(255, 255, 255, 0.8)',
-				duration: 1,
-				loadButton: () => {
-					// l.reload();
-
-					l.destroy()
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
 				}
 			})
-		}
+		)
 
-		return {
-			bar,
-			fail
-		}
+		const list = ref(
+			_.range(4).map(index => ({
+				dataIndex: index.toString(),
+				title: `占位文字-${index}`,
+				sorter: !index,
+				weight: 1
+			}))
+		)
+
+		return { list, data }
 	}
 })
 </script>
-
-<style lang="less" scoped>
-.test {
-	display: flex;
+<style>
+.container {
 	width: 100%;
-	flex-wrap: wrap;
-	justify-content: space-between;
-
-	div {
-		width: 48%;
-		height: 300px;
-		border: 1px solid var(--gray-300);
-		overflow: hidden;
-		margin: 10px;
-		border-radius: 5px;
-	}
+	height: 450px;
+	margin-top: 300px;
 }
 </style>
