@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-05-31
+ * @LastEditTime: 2024-06-11
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -202,7 +202,10 @@ const Tree = defineComponent({
         }
         //处理已选中节点状态
         const changeSelectedNode = () =>{
-            treeChangeField(source.value,'checked','uncheck')
+            // 非 父子不联动且多选的情况
+            if(!(props.checkStrictly && props.multiple)){
+                treeChangeField(source.value,'checked','uncheck')
+            }
             for(let i = 0;i<props.modelValue.length;i++){
                 let id = props.modelValue[i]
                 let target = nodeList.value.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
@@ -214,7 +217,7 @@ const Tree = defineComponent({
                             target.checked = 'checked'
                         }
                     }else{
-                        target.checked = 'checked'
+                        target.checked = target.checked || 'checked'
                     }
                     // 当前选中节点展开，如果配置currentExpand为false或者为虚拟列表 则不展开选中项
                     if(props.selectedExpand && !props.virtual){
