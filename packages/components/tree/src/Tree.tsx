@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-06-11
+ * @LastEditTime: 2024-06-12
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -736,6 +736,14 @@ const Tree = defineComponent({
             updateSelected()
             emitChange()
         }
+        const allowHighlight = (node:TreeNode)=>{
+            if(props.highlightDisabled){
+                return true
+            }else if(node.disabled){
+                return false
+            }
+            return true
+        }
         const renderFn = () => {
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
@@ -920,7 +928,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         return (
                             <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
+                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(node) && currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
                                     {icon(node)}
                                     <div class="container">
                                        <div class="container-content">
@@ -953,7 +961,7 @@ const Tree = defineComponent({
                         const open = children?.length
                         return (node._tree_search_istarget || node._tree_search_istargetParent || parentIsTarget)?(
                             <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
+                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(node) &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
                                     {icon(node,'_tree_search_isOpen',parentIsTarget)}
                                     <div class="container">
                                        <div class="container-content">
@@ -1001,7 +1009,7 @@ const Tree = defineComponent({
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(node)}>
+                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(node)}>
                                             {icon(data)}
                                             <div class="container">
                                                 <div class="container-content">
@@ -1052,7 +1060,7 @@ const Tree = defineComponent({
                                             // props.lastStage && children?.length?
                                             // null:
                                             <div class={nodeClass(data)} {...option}>
-                                                <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(node)}>
+                                                <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(node)}>
                                                     <div class="container-content container-content-search">
                                                         {checkbox(data)}
                                                         {prefixSlot(data)}

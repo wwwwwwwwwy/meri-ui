@@ -162,6 +162,11 @@ const treeProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
+	// 禁用节点是否显示高亮
+	highlightDisabled:{
+		type: Boolean as PropType<boolean>,
+		default: true
+	},
 	// 搜索结果是否以tree结构展示，跟命中节点无关系的节点过滤不作展示
 	searchAsTree:{
 		type: Boolean as PropType<boolean>,

@@ -124,6 +124,7 @@ sidebarDepth: 2
 | widthAuto         | Boolean         | true/ false                                                | false  | 树宽度是否自适应    
 | selectedExpand         | Boolean         | true/ false                                                | true  | 选中项是否展开，默认展开                                   |
 | multipleHighlight         | Boolean         | true/ false                                                | false  | 多选情况下行是否高亮        |
+| highlightDisabled         | Boolean         | true/ false                                                | true  | 多选情况下禁用节点是否可以高亮        |
 | highlightItem         | String         |                                                 | ''  | 手动定义当前高亮元素的id或者自定义nodeKey 默认是空串       |
 | checkHighlight         | Boolean         | true/ false                                                | true  | 多选情况下勾选节点是否高亮当前行        |
 | searchAsTree         | Boolean         | true/ false                                                | false  | 搜索面板是否以树型展示结果        |
