@@ -43,13 +43,14 @@ export default defineComponent({
 							confirmButtonText: props.confirmButtonText
 						}) || (
 							<>
-								<m-button size="small" onClick={cancel}>
+								<m-button size="small" onClick={cancel} id={props.cancelButtonId} class={props.cancelButtonClass}>
 									{props.cancelButtonText}
 								</m-button>
 								<m-button
 									size="small"
 									type={status.value == 'danger' ? 'danger' : 'primary'}
 									onClick={confirm}
+									id={props.confirmButtonId} class={props.confirmButtonClass}
 								>
 									{props.confirmButtonText}
 								</m-button>

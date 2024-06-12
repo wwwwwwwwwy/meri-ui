@@ -9,6 +9,10 @@ export const popConfirmProps = {
 	},
 	confirmButtonText: { tyep: String, default: '确定' },
 	cancelButtonText: { tyep: String, default: '取消' },
+	confirmButtonId: String,
+	cancelButtonId: String,
+	confirmButtonClass: String,
+	cancelButtonClass: String,
 	beforeCancel: Function,
 	beforeConfirm: Function,
 	triggter: {

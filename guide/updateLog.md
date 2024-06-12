@@ -396,7 +396,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.30
     - 组件[日期 DatePicker]新增属性disabledTips：按钮禁用时的tips提示文案
     - 组件[表格 Table] 修改表格是复选框对齐+tooltips 的z-index 层级
--   3.2.31 
+-   3.2.31
     - 组件[树 Tree]对子父级不联动且多选的树,不重置勾选状态,由节点自身checked状态控制
--   待发版 
+-   待发版
     - 组件[树 Tree]添加highlightDisabled配置，解决多选模式下禁用节点高亮问题
+    - 组件[气泡确认框 Popover] 添加属性

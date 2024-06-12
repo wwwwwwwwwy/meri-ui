@@ -28,8 +28,12 @@ sidebarDepth: 2
 | **名称**            | **类型**                                 | **可选值**                   | **默认值** | **说明**                                |
 | ------------------- | ---------------------------------------- | ---------------------------- | ---------- | --------------------------------------- |
 | content             | string                                   | -                            | -          | 弹出框的显示内容                        |
-| confirm-button-text | boolean                                  | -                            | `确定`     | 确认按钮文字                            |
+| confirm-button-text | string                                  | -                            | `确定`     | 确认按钮文字                            |
 | cancel-button-text  | string                                   | -                            | `取消 `    | 取消按钮文字                            |
+| confirm-button-id  | string                                   | -                            |   -  | 确认按钮Id                            |
+| cancel-button-id  | string                                   | -                            |   -  | 取消按钮Id                            |
+| confirm-button-class  | string                                   | -                            |  -   | 确认按钮class                            |
+| cancel-button-class  | string                                   | -                            | -   | 取消按钮class                            |
 | status              | string                                   | default \| danger \| primary | `default`  | 二次确认框状态，`default`下没有图标     |
 | before-cancel       | function(done)，done 用于关闭 Popconfirm | -                            | -          | 取消前的回调，会暂停 `Popconfirm`的关闭 |
 | before-confirm      | function(done)，done 用于关闭 Popconfirm | -                            | -          | 确定前的回调，会暂停 `Popconfirm`的关闭 |
