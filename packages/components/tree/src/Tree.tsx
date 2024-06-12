@@ -253,6 +253,10 @@ const Tree = defineComponent({
             if(currentNode.value === node){
                 return 
             }
+            // 配置禁用节点禁用高亮后 阻止交互
+            if(!props.highlightDisabled && node.disabled){
+                return
+            }
             // 当前高亮节点展开父节点
             openNode(node)
             currentNode.value = node
