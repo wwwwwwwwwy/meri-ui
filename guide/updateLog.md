@@ -398,6 +398,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] 修改表格是复选框对齐+tooltips 的z-index 层级
 -   3.2.31
     - 组件[树 Tree]对子父级不联动且多选的树,不重置勾选状态,由节点自身checked状态控制
--   待发版
+-   3.2.32
     - 组件[树 Tree]添加highlightDisabled配置，解决多选模式下禁用节点高亮问题
     - 组件[气泡确认框 Popover] 添加属性
+    - 组件[文本溢出指令 v-ellipsis] 优化改版
