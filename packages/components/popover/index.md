@@ -137,8 +137,8 @@ sidebarDepth: 2
 
 | **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
 | ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
-| disabled | boolean | - | false | 是否禁用 |
-| theme | string | 'light' | false | 主题 |
+| ellipsis-disabled | boolean | - | false | 是否禁用(需写在绑定元素上) |
+| theme | string | 'dark' \| 'light' \| 'darkTransparent' | 'darkTransparent' | 主题 |
 | title | string | - | innerHTML | 显示的内容 |
 | enterable | boolean | - | true | 鼠标是否可移入tips |
 | time | munber | - | 300 | 延迟的时间 |

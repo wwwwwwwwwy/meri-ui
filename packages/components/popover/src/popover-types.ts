@@ -122,8 +122,9 @@ export type PopoverProps = ExtractPropTypes<typeof popoverProps>
 export interface UsePopoverEvent {
 	placement: string
 	handlePositionChange: (pos: Placement) => void
-	onMouseenter: () => void
+	onMouseenter: (e: { target: any }) => void
 	onMouseleave: () => void
 	manuallyHide: () => void
-	manuallyOpen: () => void
+	manuallyOpen: (data: string) => void,
+	content: Ref<string>
 }
