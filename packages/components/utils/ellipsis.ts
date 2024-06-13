@@ -2,151 +2,111 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-05-30 18:38:04
+ * @LastEditTime: 2024-06-13 15:35:26
  */
-import { Directive, ref } from 'vue'
-import { getScrollParent } from '../overlay/src/flexible-overlay/utils'
-import { useZIndex } from './z-index'
-import { isArray } from 'lodash'
-
-const EllipsisID = ref<string>('EllipsisID')
-const isRemoveElement = ref<boolean>(true)
-let scrollNode: HTMLElement[] = []
-const overTime = ref<number>(0)
-const outTime = ref<number>(0)
-const overTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
-const outTimer = ref<string | number | NodeJS.Timeout | undefined>(undefined)
-const originParent = ref()
-function clearTime() {
-	outTime.value = 0
-	overTime.value = 0
-	clearTimeout(overTimer.value)
-	clearTimeout(outTimer.value)
-}
-function clearEllipsis() {
-	let box = document.querySelector('#' + EllipsisID.value)
-	box?.remove()
-}
-const EllipsisOverFun: (...arg: any) => any = (e: MouseEvent, el: HTMLElement, binding: any, disabled) => {
-	clearEllipsis()
-	clearTime()
-	if (disabled) return
-	isRemoveElement.value = true
-	// 获取鼠标进入元素的时间
-	overTime.value = new Date().getTime()
-	overTimer.value = setTimeout(() => {
-		if (document.querySelector('#' + EllipsisID.value)) {
-			document.querySelector('#' + EllipsisID.value)?.remove()
-		}
-		const Ellipsis: HTMLDivElement = document.createElement('div')
-
-		Ellipsis.classList.add('ellipsis-title')
-		if (binding.value?.class) {
-			if (isArray(binding.value?.class)) {
-				binding.value?.class.forEach((item: string) => {
-					Ellipsis.classList.add(item)
-				})
-			} else {
-				Ellipsis.classList.add(binding.value?.class)
-			}
-		}
-		if (binding.value?.theme) {
-			Ellipsis.classList.add(binding.value?.theme)
-		}
-		Ellipsis.id = EllipsisID.value
-		// 暂时固定最大宽度420px(有提相关还原度需求)
-		if (el.scrollWidth === 0) {
-			return
-		}
-
-		// 设置元素位置
-		// 根据鼠标移入位置判断浮层位于左侧还是右侧，避免遮挡
-		if (window.innerWidth - e.clientX < 400) {
-			Ellipsis.style.right = `${window.innerWidth - e.clientX}px`
-		} else {
-			Ellipsis.style.left = `${e.clientX + 20}px`
-		}
-		// 根据鼠标移入位置判断浮层位于上方还是下方，避免遮挡
-		if (window.innerHeight - e.clientY < 600) {
-			Ellipsis.style.bottom = `${window.innerHeight - e.clientY}px`
-		} else {
-			Ellipsis.style.top = `${e.clientY}px`
-		}
-		// 设置元素内容
-		Ellipsis.style['z-index'] = useZIndex().nextZIndex()
-		Ellipsis.innerHTML = binding.value?.title || el.innerHTML
-		if (binding.value?.enterable == undefined || binding.value?.enterable) {
-			Ellipsis.addEventListener('mouseover', () => {
-				isRemoveElement.value = false
-			})
-			Ellipsis.addEventListener('mouseout', () => {
-				Ellipsis.remove()
-			})
-		}
-		scrollNode = []
-		// 滚动时清除元素
-		bindScrollEvent(el)
-		document.querySelector('body')?.append(Ellipsis)
-		clearTime()
-	}, binding.value?.time || 300)
-}
-const EllipsisOutFun: (...arg: any) => any = (e: MouseEvent, binding) => {
-	// 获取离开元素的时间
-	outTime.value = new Date().getTime()
-
-	if (outTime.value - overTime.value < 300) {
-		clearTime()
-	} else {
-		outTimer.value = setTimeout(() => {
-			if (isRemoveElement.value) {
-				clearEllipsis()
-				clearTime()
-			}
-		}, binding.value?.time || 300)
+import { Directive, Ref, createApp, h, nextTick, ref } from 'vue'
+import Popover from '../popover/src/Popover'
+import Scrollbar from '../scrollbar/src/scrollbar'
+import { uniqueId } from 'lodash'
+let controller = new AbortController()
+const handleFun = (el: any, binding: any) => {
+	const createObj = () => ({
+		id: uniqueId('PopoverEllipsisObj-'),
+		instance: null
+	})
+	el.PopoverEllipsisObj = createObj()
+	let enterTimer = ref(0)
+	let levelTimer = ref(0)
+	let oFragment: DocumentFragment
+	const options = binding.value || {}
+	let app: any = null
+	function clear() {
+		el.PopoverEllipsisObj.instance = null
+		app?.unmount()
+		app = null
 	}
+	function createAppFun() {
+		return createApp(
+			h(
+				Popover,
+				{
+					virtualTriggering: true,
+					virtualRef: el,
+					content: binding.value?.title || el.innerHTML,
+					showArrow: false,
+					theme: 'darkTransparent',
+					trigger: 'manually',
+					isOpen: ref(false),
+					autoUpdatePosition: false,
+					...options,
+					class: ['ellipsis-popover', ...(options.class || [])],
+					onMouseEnter: () => {
+						if (options?.enterable == undefined || options?.enterable) {
+							clearTimeout(levelTimer.value)
+						}
+					},
+					onMouseLeave: () => {
+						el.PopoverEllipsisObj.instance?.manuallyHide()
+						clear()
+					}
+				},
+				{
+					content: () =>
+						h(
+							Scrollbar,
+							{ class: 'ellipsis-popover-scrollbar', 'max-height': '420px' },
+							h('div', { style: { 'max-width': '400px' } }, binding.value?.title || el.innerHTML)
+						)
+				}
+			)
+		)
+	}
+	function hasEllipsis() {
+		let isExceed = el.scrollWidth > el.offsetWidth
+		if (!binding.value?.y) {
+			isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
+		}
+		return isExceed
+	}
+	oFragment = document.createDocumentFragment()
+	el.addEventListener(
+		'mouseenter',
+		() => {
+			clearTimeout(levelTimer.value)
+			if (el.getAttribute('ellipsis-disabled') === 'true') return
+			if (hasEllipsis()) {
+				enterTimer.value = window.setTimeout(() => {
+					app = createAppFun()
+					el.PopoverEllipsisObj.instance = app.mount(oFragment as any)
+					document.body.appendChild(oFragment)
+					el.PopoverEllipsisObj.instance?.manuallyOpen()
+					clearTimeout(enterTimer.value)
+				}, binding.value?.time || 400)
+			}
+		},
+		{ signal: controller.signal }
+	)
+	el.addEventListener(
+		'mouseleave',
+		() => {
+			clearTimeout(enterTimer.value)
+			clearTimeout(levelTimer.value)
+			if (hasEllipsis()) {
+				levelTimer.value = window.setTimeout(() => {
+					console.log(11111)
+					el.PopoverEllipsisObj.instance?.manuallyHide()
+					clearTimeout(levelTimer.value)
+					nextTick(() => {
+						clear()
+					})
+				}, binding.value?.time || 400)
+			}
+		},
+		{ signal: controller.signal }
+	)
 }
-// 当滚动事件触发后移除元素
-function onScrollEvent() {
-	clearEllipsis()
-}
-// 获取绑定元素的父级元素的滚动事件
-function bindScrollEvent(e: HTMLElement) {
-	originParent.value = getScrollParent(e)
-	originParent.value.addEventListener('scroll', onScrollEvent)
-}
-export const vEllipsis: Directive = {
-	mounted(el, binding) {
-		if (binding.value?.disabled) return
-
-		el.addEventListener('mouseover', (e: MouseEvent) => {
-			let isExceed = el.scrollWidth > el.offsetWidth
-			if (!binding.value?.y) {
-				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
-			}
-			if (isExceed) {
-				EllipsisOverFun(e, el, binding)
-			}
-		})
-		el.addEventListener('mouseout', (e: MouseEvent) => {
-			let isExceed = el.scrollWidth > el.offsetWidth
-			if (!binding.value?.y) {
-				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
-			}
-			if (isExceed) {
-				EllipsisOutFun(e, binding)
-			}
-		})
+export const vEllipsis: any = {
+	mounted(el: any, binding: any) {
+		handleFun(el, binding)
 	},
-	updated(el, binding) {
-		clearEllipsis()
-		el.addEventListener('mouseover', (e: MouseEvent) => {
-			let isExceed = el.scrollWidth > el.offsetWidth
-			if (!binding.value?.y) {
-				isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
-			}
-			if (isExceed) {
-				EllipsisOverFun(e, el, binding, binding.value?.disabled)
-			}
-		})
-	}
 }

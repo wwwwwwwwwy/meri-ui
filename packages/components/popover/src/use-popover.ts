@@ -19,7 +19,6 @@ export function usePopover(
 	popoverRef: Ref,
 	emit: (event: 'show' | 'hide' | 'clickEvent', ...args: any[]) => void
 ): { overlayStyles: ComputedRef; popoverClass: PopoverClass[] } {
-	console.log(popoverRef.value);
 	const { trigger, isOpen, zIndex, width } = toRefs(props)
 	const overlayStyles = computed(() => ({
 		zIndex: zIndex || useZIndex().nextZIndex(),
@@ -66,7 +65,7 @@ export function usePopoverEvent(
 	const placementDefault = ref<Placement>(props.placement)
 	const isClick: ComputedRef<boolean> = computed(() => trigger.value === 'click')
 	const isEnter: Ref<boolean> = ref(false)
-
+	const content = ref(props.content)
 	const onClick = () => {
 		if (disabled.value) {
 			return
@@ -80,10 +79,8 @@ export function usePopoverEvent(
 		!isEnter.value && (visible.value = false)
 	}, mouseLeaveDelay.value)
 	const onMouseenter = (e: { target: any }) => {
-		console.log(e.target === origin.value);
-
 		emit('mouseEnter')
-		if (disabled.value ) {
+		if (disabled.value) {
 			return
 		}
 		if (e.target !== origin.value && !props.enterable) {
@@ -96,6 +93,9 @@ export function usePopoverEvent(
 	}
 	const onMouseleave = () => {
 		emit('mouseLeave')
+		if (trigger.value === 'manually') {
+			return
+		}
 		if (!isClick.value) {
 			isEnter.value = false
 			leave()
@@ -116,7 +116,10 @@ export function usePopoverEvent(
 	const manuallyHide = () => {
 		visible.value = false
 	}
-	const manuallyOpen = () => {
+	const manuallyOpen = (data: string) => {
+		if (data) {
+			content.value = data
+		}
 		visible.value = true
 	}
 	const addEvent = () => {
@@ -134,6 +137,9 @@ export function usePopoverEvent(
 		},
 		{ deep: true }
 	)
+	watch(() => props.content, () => {
+		content.value = props.content
+	})
 	onMounted(() => {
 		addEvent()
 	})
@@ -144,6 +150,7 @@ export function usePopoverEvent(
 		onMouseenter,
 		onMouseleave,
 		manuallyHide,
-		manuallyOpen
+		manuallyOpen,
+		content
 	}
 }

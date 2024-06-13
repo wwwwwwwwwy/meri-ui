@@ -4,7 +4,14 @@
 	<br />
 	<br />
 	<br />
-	<m-popover virtualTriggering content="我是提示文字" :virtual-ref="Btn" trigger="manually" :isOpen="isOpen">
+	<m-popover
+		virtualTriggering
+		content="我是提示文字"
+		:virtual-ref="Btn"
+		trigger="manually"
+		:isOpen="isOpen"
+		@mouseEnter="mouseEnter"
+	>
 	</m-popover>
 </template>
 <script lang="ts" setup>
@@ -15,6 +22,9 @@ const list = ref([{ id: 'btn' }])
 const click = (id: string) => {
 	Btn.value = document.querySelector('#' + id)
 	isOpen.value = !isOpen.value
+}
+const mouseEnter = () => {
+	console.log(123123)
 }
 </script>
 <style lang="less" scoped></style>

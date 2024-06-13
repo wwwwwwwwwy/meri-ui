@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2023-09-13 14:14:35
- * @LastEditors: chenpeng chenpeng@persagy.com
+ * @LastEditTime: 2024-06-13 11:24:31
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
 import {
@@ -31,12 +31,12 @@ export default defineComponent({
 	props: popoverProps,
 	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
-		const { content, offset, showAnimation } = toRefs(props)
+		const { offset, showAnimation } = toRefs(props)
 		// 定义
 		const origin = ref<HTMLElement>()
 		const popoverRef = ref<HTMLElement>()
 		const visible = ref(false)
-		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen } =
+		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen, content } =
 			usePopoverEvent(props, visible, origin, emit)
 		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef, emit)
 		expose({ manuallyHide, manuallyOpen, popoverRef })
@@ -62,8 +62,8 @@ export default defineComponent({
 			onClick: props.trigger === 'manually' ? null : withModifiers(() => ({}), ['stop']),
 			onPositionChange: handlePositionChange,
 			onPointerup: withModifiers(() => ({}), ['stop']),
-			onMouseenter: props.trigger === 'manually' ? null : onMouseenter,
-			onMouseleave: props.trigger === 'manually' ? null : onMouseleave
+			onMouseenter,
+			onMouseleave
 		}
 		const defaultVNode = () => {
 			if (props.virtualTriggering) {
