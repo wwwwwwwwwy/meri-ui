@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-06-13 15:35:26
+ * @LastEditTime: 2024-06-13 15:47:32
  */
 import { Directive, Ref, createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -93,7 +93,6 @@ const handleFun = (el: any, binding: any) => {
 			clearTimeout(levelTimer.value)
 			if (hasEllipsis()) {
 				levelTimer.value = window.setTimeout(() => {
-					console.log(11111)
 					el.PopoverEllipsisObj.instance?.manuallyHide()
 					clearTimeout(levelTimer.value)
 					nextTick(() => {
