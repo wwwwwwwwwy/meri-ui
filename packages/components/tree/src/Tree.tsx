@@ -217,7 +217,9 @@ const Tree = defineComponent({
                             target.checked = 'checked'
                         }
                     }else{
-                        target.checked = target.checked || 'checked'
+                        if(!(props.checkStrictly && props.multiple)){
+                            target.checked = 'checked'
+                        }
                     }
                     // 当前选中节点展开，如果配置currentExpand为false或者为虚拟列表 则不展开选中项
                     if(props.selectedExpand && !props.virtual){
@@ -252,6 +254,10 @@ const Tree = defineComponent({
             }
             if(currentNode.value === node){
                 return 
+            }
+            // 配置禁用节点禁用高亮后 阻止交互
+            if(!props.highlightDisabled && node.disabled){
+                return
             }
             // 当前高亮节点展开父节点
             openNode(node)

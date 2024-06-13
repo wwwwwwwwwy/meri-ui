@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2023-12-19
+ * @LastEditTime: 2024-06-12
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -25,12 +25,12 @@
 				:filter-value="filterValue"
 				:highlightItem="highlightItem"
 				ref="tree"
-				@nodeClick="nodeClick"
-				@change="treeChange"
+				multiple
+				multipleHighlight
+				:checkHighlight="false"
+				:highlightDisabled="false"
 				:searchAsTree="true"
 				:maxScrollHeight="240"
-				@nodeEnter="nodeenter"
-				@nodeLeave="nodeleave"
 			>
 			<template v-slot:nodeSlot="node">
 				{{ node.name }}
@@ -65,6 +65,7 @@ export default defineComponent({
 						id: 'SESD',
 						name: '强电人防系统',
 						uncheckable: true,
+						disabled:true,
 						children: [
 							{
 								id: 'SDCU',
