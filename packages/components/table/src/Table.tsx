@@ -498,7 +498,7 @@ const Table = defineComponent({
 			// 单元格上的样式
 			const thClassList = GetScrollClass(col, ['meri-table-element-th', col.sorter ? 'operate' : ''])
 
-			const bind = { theme: 'dark', 'mouse-leave-delay': 30000 }
+			const bind = { theme: 'darkTransparent', 'mouse-leave-delay': 30000 }
 
 			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
 			const headerFun = () => {
@@ -702,7 +702,7 @@ const Table = defineComponent({
 								<div
 									class="meri-table-body-cell-title"
 									v-ellipsis={{
-										theme: 'dark',
+										theme: 'darkTransparent',
 										class: 'meri-table-body-cell-title-tips-back'
 									}}
 								>
