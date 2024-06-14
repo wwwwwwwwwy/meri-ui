@@ -46,7 +46,7 @@
 		"genarate": "vite build -c vite.config.ts",
 		"cp": "npm run build && cp -r ./dist ~/Documents/coding/codingmanage/packages/meri-plus",
 		"npm": "pnpm run push_build && pnpm run push",
-		"winnpm": "npm run build && npm version patch"
+		"winnpm": "npm run build && npm version patch && copy ./package.json ./dist && npm run push"
 	},
 	"browserslist": [
 		"last 2 versions",
