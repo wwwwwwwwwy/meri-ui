@@ -39,6 +39,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableAlign.vue" langue="vue"  title="展示表头" desc="表头列不同方式的展示">
 </demo>
 
+### tooltip 渲染方式
+
+<demo src="./test/BaseTableToolTip.vue" langue="vue"  title="tooltip 弹窗的定位方式" desc="默认absolut 定位,如果修改为fixed 的情况会直接渲染到body 上面，用来规避 table 父级 overflow:hidden 的情况">
+</demo>
+
 ### 表格大小
 
 <demo src="./test/BaseTableSize.vue" langue="vue"  title="表格大小" desc="表头高度：表头的高度默认分为两种尺寸，Medium常规表格：表头38px
@@ -183,6 +188,7 @@ sidebarDepth: 2
 | cellClassNameFn  | `(row: Row, col: Column) => string[]`                                                               |                                      | undefined | 单元格 Td 的样式类回调                                       |
 | cellIdFn         | `(row: Row, col: Column) => string`                                                                 |                                      | undefined | 单元格 Td 的 Id 回调                                         |
 | cellStyleFn      | `(row: Row, col: Column) => object`                                                                 |                                      | undefined | 单元格 Td 的内联样式回调                                     |
+| tooltipPosition  | string                                                                                              | absolute/fixed                       | undefined | tooltip 的渲染方式                                           |
 
 ### Column Attr
 

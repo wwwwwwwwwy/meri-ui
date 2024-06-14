@@ -308,7 +308,8 @@ const InputNumber = defineComponent({
 			if (isNull.value) {
 				isSingleTips.value = false
 			}
-			return slots.default?.() || <span>{currentValue.value}</span>
+			let tipsNum = fomatFloat(currentValue.value, props.precision)
+			return slots.default?.() || <span>{tipsNum}</span>
 		}
 
 		const single = templateRef<HTMLElement>('inputRef', null)

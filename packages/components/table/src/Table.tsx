@@ -353,7 +353,6 @@ const Table = defineComponent({
 
 		// 计算两边是否显示阴影
 		const computedSrollArrived = () => {
-
 			if (refScrollbar.value) {
 				const el = refScrollbar.value.boxRef
 				if (el) {
@@ -393,17 +392,39 @@ const Table = defineComponent({
 			const click = () => {
 				headerCheckChange(CheckboxState.uncheck)
 			}
+
 			// 弹窗对应的变量
-			const tooltipStyle: CSSProperties = {
-				position: 'absolute',
-				top: `${tableSize.top.value}px`,
-				left: `${tableSize.left.value}px`,
-				width: `${tableSize.width.value}px`,
-				transform: 'translateY(calc(-100% - 8px))',
-				zIndex: useZIndex().nextZIndex()
+			let tooltipStyle: CSSProperties | null = null
+
+			if (props.tooltipPosition === 'absolute') {
+				// 弹窗对应的变量
+				tooltipStyle = {
+					position: 'absolute',
+					bottom: `cacl(-100% - 8px)`,
+					left: 0,
+					width: `${tableSize.width.value}px`,
+					zIndex: useZIndex().nextZIndex()
+				}
+			} else {
+				// 弹窗对应的变量
+				tooltipStyle = {
+					position: 'absolute',
+					top: `${tableSize.top.value}px`,
+					left: `${tableSize.left.value}px`,
+					width: `${tableSize.width.value}px`,
+					transform: 'translateY(calc(-100% - 8px))',
+					zIndex: useZIndex().nextZIndex()
+				}
 			}
 
-			return (
+			return props.tooltipPosition === 'absolute' ? (
+				<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
+					<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
+					<span class="meri-table-tooltips—cancel" onClick={click}>
+						取消选择
+					</span>
+				</div>
+			) : (
 				<Teleport to={'body'}>
 					<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
 						<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>

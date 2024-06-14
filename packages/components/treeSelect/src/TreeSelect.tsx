@@ -77,11 +77,11 @@ const TreeSelect = defineComponent({
 		const searchLabel = (node: TreeNode) => {
 			let current = node
 			let list = [node[nodeLabel]]
-			if (!props.checkStrictly) {
+			// if (!props.checkStrictly) {
 				while (current.parent) {
 					list.unshift(current.parent[nodeLabel])
 					current = current.parent
-				}
+				// }
 			}
 			return list.join('/')
 		}

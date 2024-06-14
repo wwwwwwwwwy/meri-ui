@@ -402,3 +402,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[树 Tree]添加highlightDisabled配置，解决多选模式下禁用节点高亮问题
     - 组件[气泡确认框 Popover] 添加属性
     - 组件[文本溢出指令 v-ellipsis] 优化改版
+-   待发版
+    - 组件[树选择 TreeSelect]使showParentName优先级高于子父级不关联配置checkStrictly,showParentName为true时无论子父级是否关联都回显路径
+    - 组件[输入框 InputNumber]优化修改tips首次显示精度问题

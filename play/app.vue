@@ -1,81 +1,63 @@
 <!--
- * @FilePath: search.vue
- * @Author: zhangjiaqi
- * @Date: 2024-01-29 10:18:29
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2024-03-18 14:39:58
- * Copyright: 2024 xxxTech CO.,LTD. All Rights Reserved.
- * @Descripttion: 
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<div class="search-demo">
-		<m-search
-			@focus="focus"
-			@input="input"
-			@change="change"
-			@blur="blur"
-			@enter="enter"
-			@cancel="cancel"
-			@clear="clear"
-			immediate
-			type="enter"
-		>
-		</m-search>
-		<m-button @click="remove">清空</m-button>
-		<ul>
-			<li v-for="item of list" v-text="item"></li>
-		</ul>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" :tooltipPosition="'fixed'" :checkbox="true">
+			<template #tooltip="{ checkeds }">
+				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
+				<m-button>下载</m-button>
+				<m-button>删除</m-button>
+				(这块内容是插槽自己填写)
+			</template>
+		</m-table>
 	</div>
 </template>
 
-<script setup lang="ts">
-import { ref } from 'vue'
 
-const list = ref<string[]>([])
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+	components: {},
+	setup() {
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
 
-const remove = () => (list.value = [])
+		const list = ref(
+			_.range(4).map(index => ({
+				dataIndex: index.toString(),
+				title: `占位文字-${index}`,
+				sorter: !index,
+				weight: 1
+			}))
+		)
 
-const cancel = () => {
-	list.value.push('cancel')
-	console.log('cancel')
-}
-
-const enter = () => {
-	list.value.push('enter')
-	console.log('enter')
-}
-
-const change = () => {
-	list.value.push('change')
-	console.log('change')
-}
-
-const blur = () => {
-	list.value.push('blur')
-	console.log('blur')
-}
-
-const input = () => {
-	list.value.push('input')
-	console.log('input')
-}
-
-const focus = () => {
-	list.value.push('focus')
-	console.log('focus')
-}
-
-const clear = () => {
-	list.value.push('clear')
-	console.log('clear')
-}
+		return { list, data }
+	}
+})
 </script>
-
-<style scoped>
-.search-demo {
-	display: flex;
-	flex-flow: column nowrap;
-	justify-content: flex-start;
-	align-items: flex-start;
+<style>
+.container {
+	width: 100%;
+	height: 450px;
+	margin-top: 300px;
 }
 </style>
