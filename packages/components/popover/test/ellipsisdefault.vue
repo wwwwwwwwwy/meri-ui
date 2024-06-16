@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-06 18:18:59
- * @LastEditTime: 2024-06-13 15:37:00
+ * @LastEditTime: 2024-06-14 16:35:25
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
 -->
@@ -20,7 +20,7 @@
 			v-ellipsis
 			:ellipsis-disabled="disabled"
 		>
-			{{ text }}
+			<span style="color: red;">https://baidu.comhttps://baidu.comhttps://baidu.comhttps://baidu.com</span>
 		</div>
 	</m-popover>
 
@@ -41,7 +41,7 @@ import { defineComponent, reactive, ref, toRefs } from 'vue'
 export default defineComponent({
 	setup() {
 		const state = reactive({
-			text: '只要你肯回头望,会发现我一直都在,会发现我一直都在',
+			text: '只要你肯回头望,会发现我一直都在,会发现我一直都在,只要你肯回头望,只要你肯回头望',
 			open: false
 		})
 		const add = () => {

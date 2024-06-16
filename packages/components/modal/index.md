@@ -51,33 +51,31 @@ componentIndex: 2
 <demo src="./test/type6.vue" langue="vue"  title="关闭控制权移交到开发，不自动进行关闭" desc="可能出现关闭弹窗二次确认的情况，点击顶部×或取消不直接进行关闭，由用户自己通过visible 的值进行控制">
 </demo>
 
-## API
+### API
 
-### 属性
-
-| 名称             | 类型    | 可选值                      | 默认值            | 说明                                                     |
-| :--------------- | :------ | :-------------------------- | :---------------- | :------------------------------------------------------- |
-| type             | String  | info/error/deafult/full     | info              | 类型控制                                                 |
-| closeable        | Boolean | true/false                  | false             | 是否关闭按                                               |
-| autoClose        | Boolean | true/false                  | true              | 是否自动关闭弹窗               |
-| v-model:visible  | Boolean | true/false                  | 默认关闭           | 弹窗的打开和开起                                         |
+| 名称             | 类型    | 可选值                                      | 默认值            | 说明                                          |
+| :--------------- | :------ | :---------------------------------------- | :---------------- | :------------------------------------------ |
+| type             | String  | info \| error\| deafult \| full           | info              | 类型控制                                                 |
+| closeable        | Boolean | true \| false                             | false             | 是否隐藏X图标                                               |
+| autoClose        | Boolean | true \| false                  | true              | 是否自动关闭弹窗               |
+| v-model:visible  | Boolean | true \| false                  | 默认关闭           | 弹窗的打开和开起                                         |
 | title            | String  | ''                          | 默认值为空          | 弹窗标题                                                 |
-| titleOverflow    | Boolean | true/false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
-| align-center     | Boolean | true/false                  | false             | 弹窗水平垂直对齐                             |
+| titleOverflow    | Boolean | true \| false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
+| align-center     | Boolean | true \| false                  | false             | 弹窗水平垂直对齐 默认高度元素撑开，height优先级最高                            |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
 | height           | Number  | number                      | 580               | deafult 类型弹窗的自定义高度                             |
 | maxHeight        | Number  | number                      | 0                 | deafult 类型弹窗最大高度设置                             |
 | content          | String  | ''                          | 默认值为空          | 二次弹窗内容                                             |
-| escable          | Boolean | true/false                  | true              | 是否支持按键 esc 关闭                                    |
-| topY             | Number/Srring  | 0                    | true              | 距离顶部距离，设置弹框水平垂直时number格式生效                                             |
+| escable          | Boolean | true \| false                  | true              | 是否支持按键 esc 关闭                                    |
+| topY             | Number/String  | px \| %                  | %                 | 距离顶部距离，设置弹框水平垂直时number格式生效                                             |
 | zIndex           | Number  | 大于 0                      | 组件计算的zIndex    | 层级                                                     |
-| footer           | Boolean | true/false                  | true              | type 类型为 deafult 时，需要隐藏 footer 部分的情况下使用 |
+| footer           | Boolean | true \| false                  | true              | type 类型为 deafult 时，false不展示底部操作按钮，有插槽footer时不生效 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
 | contentClassName | String  | ''                          | ''                | 内容区域自定义类名                                       |
-| needScrollbar | Boolean  | true/false                          | true                | 是否使用组件滚动条                                       |
+| needScrollbar | Boolean  | true \| false                          | true                | 是否使用组件滚动条                                       |
 | scrollbarAttrs | ScrollbarProps  | ScrollbarProps                          | {}                | 滚动条属性和方法                                       |
 
-### 事件
+### Events
 
 | 名称   | 参数       | 说明                                         |
 | :----- | :--------- | :------------------------------------------- |

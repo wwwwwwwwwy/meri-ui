@@ -2,9 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-06-13 15:47:32
+ * @LastEditTime: 2024-06-14 16:25:38
  */
-import { Directive, Ref, createApp, h, nextTick, ref } from 'vue'
+import { Directive, Ref, createApp, h, nextTick, ref, createTextVNode } from 'vue'
 import Popover from '../popover/src/Popover'
 import Scrollbar from '../scrollbar/src/scrollbar'
 import { uniqueId } from 'lodash'
@@ -26,13 +26,14 @@ const handleFun = (el: any, binding: any) => {
 		app = null
 	}
 	function createAppFun() {
+		const content = binding.value?.title ? binding.value?.title : el.innerHTML
 		return createApp(
 			h(
 				Popover,
 				{
 					virtualTriggering: true,
 					virtualRef: el,
-					content: binding.value?.title || el.innerHTML,
+					content,
 					showArrow: false,
 					theme: 'darkTransparent',
 					trigger: 'manually',
@@ -55,7 +56,14 @@ const handleFun = (el: any, binding: any) => {
 						h(
 							Scrollbar,
 							{ class: 'ellipsis-popover-scrollbar', 'max-height': '420px' },
-							h('div', { style: { 'max-width': '400px' } }, binding.value?.title || el.innerHTML)
+							h('div', {
+								style: {
+									'max-width': '400px',
+									'overflow-wrap': 'break-word',
+									'word-wrap': 'break-word'
+								},
+								innerHTML: content
+							})
 						)
 				}
 			)
@@ -107,5 +115,5 @@ const handleFun = (el: any, binding: any) => {
 export const vEllipsis: any = {
 	mounted(el: any, binding: any) {
 		handleFun(el, binding)
-	},
+	}
 }
