@@ -407,3 +407,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[输入框 InputNumber]优化修改tips首次显示精度问题
 -   3.2.37
     - 组件[文本溢出指令 v-ellipsis]修改文本溢出英文自动换行和区innerHTML显示错误
+-   待发版
+    - 组件[对话框 Modal]修改topY属性支持百分比参数，居中弹框传入topY高度自适应

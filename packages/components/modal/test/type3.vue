@@ -7,17 +7,10 @@
 -->
 <template>
 	<div>
-		<m-modal
-			type="default"
-			v-model:visible="shows"
-			:title="'我是一个小弹窗'"
-			@close="close"
-			:topY="150"
-			align-center
-		>
+		<m-modal type="default" v-model:visible="show" :title="'我是一个小弹窗'" @close="close" align-center>
 			<template #content>
 				<div>
-					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会主义思想，弘扬伟大建党精神，自信自强、守正创新，踔厉奋发、勇毅前行，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗。
+					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜
 				</div>
 			</template>
 			<template #footer>
@@ -25,7 +18,43 @@
 				<m-button type="primary" @click.stop="closeModals">确定</m-button>
 			</template>
 		</m-modal>
-		<m-button type="primary" @click="openModals">固定顶部底部距离居中弹框</m-button>
+		<m-modal
+			type="default"
+			v-model:visible="show1"
+			:title="'我是一个小弹窗'"
+			@close="close1"
+			align-center
+			topY="20%"
+		>
+			<template #content>
+				<div>123</div>
+			</template>
+			<template #footer>
+				<m-button type="default" @click.stop="closeModals1">取消</m-button>
+				<m-button type="primary" @click.stop="closeModals1">确定</m-button>
+			</template>
+		</m-modal>
+		<m-modal
+			type="default"
+			v-model:visible="show2"
+			:title="'我是一个小弹窗'"
+			@close="close2"
+			align-center
+			height="600"
+		>
+			<template #content>
+				<div>
+					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜
+				</div>
+			</template>
+			<template #footer>
+				<m-button type="default" @click.stop="closeModals2">取消</m-button>
+				<m-button type="primary" @click.stop="closeModals2">确定</m-button>
+			</template>
+		</m-modal>
+		<m-button type="primary" @click="openModals" style="margin-right: 20px">默认元素撑开</m-button>
+		<m-button type="primary" @click="openModals1" style="margin-right: 20px">固定顶部距离</m-button>
+		<m-button type="primary" @click="openModals2">固定高度</m-button>
 	</div>
 </template>
 
@@ -34,30 +63,48 @@ import { defineComponent, ref } from 'vue'
 export default defineComponent({
 	setup() {
 		const show = ref(false)
-		const shows = ref(false)
-		const closeModal = () => {
+		const show1 = ref(false)
+		const show2 = ref(false)
+		const closeModals = () => {
 			show.value = false
 		}
-		const closeModals = () => {
-			shows.value = false
+		const closeModals1 = () => {
+			show1.value = false
+		}
+		const closeModals2 = () => {
+			show2.value = false
 		}
 		const close = () => {
 			show.value = false
 		}
-		const openModal = () => {
-			show.value = true
+		const close1 = () => {
+			show1.value = false
+		}
+		const close2 = () => {
+			show2.value = false
 		}
 		const openModals = () => {
-			shows.value = true
+			show.value = true
+		}
+		const openModals1 = () => {
+			show1.value = true
+		}
+		const openModals2 = () => {
+			show2.value = true
 		}
 		return {
 			show,
-			shows,
+			show1,
+			show2,
 			openModals,
+			closeModals1,
+			closeModals2,
+			openModals1,
+			openModals2,
 			closeModals,
-			closeModal,
 			close,
-			openModal
+			close1,
+			close2
 		}
 	}
 })

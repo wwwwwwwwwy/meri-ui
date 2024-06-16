@@ -7,6 +7,8 @@
  */
 import {
     defineComponent,
+    computed,
+    onMounted,
     h,
     ref,
     Transition,
@@ -46,6 +48,20 @@ const Modal = defineComponent({
         onUnmounted(removeBodyAdditions)
         const zIndex = ref(props.zIndex || useZIndex().nextZIndex())
         const { visible, type, autoClose } = toRefs(props)
+
+        onMounted(() => {
+            nextTick(() => {
+                if (props.escable) {
+                    document.addEventListener('keydown', (e) => {
+                        if (e.code == 'Escape') {
+                            emit('update:visible', false)
+                        }
+                    });
+                }
+
+            })
+
+        })
 
         // 关闭弹窗
         const close_modal = () => {
@@ -103,6 +119,94 @@ const Modal = defineComponent({
 
         nextTick(() => {
             initScroll()
+        })
+
+        const topYRef = computed(() => {
+            let unit = ''
+            if (parseInt(props.topY) === NaN) return
+            if (props.topY && typeof props.topY === 'string') {
+                if (props.topY.endsWith('%')) {
+                    unit = '%'
+                } else {
+                    unit = 'px'
+                }
+            } else {
+                if (props.topY.toString().endsWith('%')) {
+                    unit = '%'
+                } else {
+                    unit = 'px'
+                }
+            }
+            return {
+                topY: parseInt(props.topY),
+                unit: unit
+            }
+        })
+
+        const headerContent = ref(null)
+        const footerContent = ref(null)
+        const offsetHeight = document.body.offsetHeight
+
+        const defaultHeightRef = computed(() => {
+            const headerHeight = headerContent.value?.offsetHeight || 0
+            const footerHeight = footerContent.value?.offsetHeight || 0
+            let topYHeight
+            if (props.topY) {
+                topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight - (headerHeight + footerHeight)) : topYRef.value.topY * 2
+            } else {
+                if (props.alignCenter) {
+                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight + footerHeight)) * 2
+                } else {
+                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight + footerHeight))
+
+                }
+            }
+            let defaultHeight
+            if (props.alignCenter) {
+                if (props.topY) {
+                    defaultHeight = offsetHeight - (headerHeight + footerHeight + topYHeight)
+                } else {
+                    if (props.height) {
+                        defaultHeight = props.height
+                    }
+                }
+            } else {
+                if (props.height) {
+                    defaultHeight = props.height
+                }
+            }
+            return `${defaultHeight}px`
+        })
+
+        const maxHeightRef = computed(() => {
+            const headerHeight1 = headerContent.value?.offsetHeight || 0
+            const footerHeight1 = footerContent.value?.offsetHeight || 0
+            let topYHeight
+            if (props.topY) {
+                topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
+            } else {
+                if (props.alignCenter) {
+                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight1 + footerHeight1)) * 2
+                } else {
+                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight1 + footerHeight1))
+                }
+            }
+            let maxHeight
+            if (props.alignCenter) {
+                if (props.topY) {
+                    maxHeight = offsetHeight - (headerHeight1 + footerHeight1 + topYHeight)
+
+                } else {
+                    if (props.maxHeight) {
+                        maxHeight = props.maxHeight
+                    }
+                }
+            } else {
+                if (props.maxHeight) {
+                    maxHeight = props.maxHeight
+                }
+            }
+            return `${maxHeight}px`
         })
 
         return () => {
@@ -166,13 +270,6 @@ const Modal = defineComponent({
                 // 获取弹窗类型
                 const is_error = type === 'error'
 
-                const style: CSSProperties = {}
-
-                // 如果有宽则添加对应的宽
-                if (props.width) {
-                    style.width = props.width
-                }
-
                 return (
                     <aside class="m-modal-main-type m-modal-window">
                         <section class="m-modal-info-svg">
@@ -208,14 +305,14 @@ const Modal = defineComponent({
                     </aside>
                 )
             }
-
             // 表单弹窗
             const ordinary = () => {
                 // 弹窗的样式
                 const style: CSSProperties = {
                     // 设置弹窗宽度
                     width: props.width ? `${props.width}px` : void 0,
-                    top: props.topY ? formateHeight(props.topY) : void 0
+                    top: props.topY ? `${topYRef.value?.topY}${topYRef.value?.unit}` : void 0,
+                    transform: props.alignCenter && props.topY ? 'translateX(-50%)' : void 0
                 }
 
                 if (props.footer) {
@@ -238,13 +335,14 @@ const Modal = defineComponent({
                                 slots.header ? (
                                     <div
                                         class='m-modal-main-title'
+                                        ref={headerContent}
                                     >
                                         {slots.header()}
                                     </div>
                                 ) : (
                                     <div
                                         class={{ 'm-modal-main-title': true, 'm-ellipsis': props.titleOverflow == true }}
-                                        v-ellipsis={{ disabled: !props.titleOverflow }}>
+                                        v-ellipsis={{ disabled: !props.titleOverflow }} ref={headerContent}>
                                         {props.title}
                                     </div>
 
@@ -267,13 +365,13 @@ const Modal = defineComponent({
                 // 渲染操作区域
                 const genarate_footer = () => {
                     if (slots.footer) {
-                        return <div class={['m-main-handle', mainHandleClassList]}>{slots.footer?.()}</div>
+                        return <div class={['m-main-handle', mainHandleClassList]} ref={footerContent}>{slots.footer?.()}</div>
                     }
 
                     // 判断是否需要隐藏底部
                     if (props.footer) {
                         return (
-                            <div class={['m-main-handle', mainHandleClassList]}>
+                            <div class={['m-main-handle', mainHandleClassList]} ref={footerContent}>
                                 <m-button onClick={cancel}>取消</m-button>
                                 <m-button type={props.type == 'error' ? 'danger' : 'primary'} onClick={submit}>
                                     确定
@@ -285,18 +383,18 @@ const Modal = defineComponent({
                     return null
                 }
                 return (
-                    <aside class={['m-modal-main', 'm-modal-window', props.alignCenter == true && !props.topY && 'm-modal-main-align-center']} style={style} ref="modal">
+                    <aside class={['m-modal-main', 'm-modal-window', props.alignCenter && 'm-modal-main-align-center']} style={style} ref="modal">
                         {/* 头部信息 */}
                         {genarate_header()}
                         {/* 内容信息 */}
                         {
                             props.needScrollbar ?
                                 <m-scrollbar {...props.scrollbarAttrs}>
-                                    <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (props.footer ? `${document.body.offsetHeight - 120 - props.topY * 2}px` : `${document.body.offsetHeight - 57 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                    <div class={['m-modal-main-content', !props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
                                         {slots.content?.()}
                                     </div>
                                 </m-scrollbar> :
-                                <div class={['m-modal-main-content', (props.alignCenter == true && props.topY) ? '' : 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: props.height ? `${props.height}px` : (props.alignCenter == true && props.topY ? (props.footer ? `${document.body.offsetHeight - 120 - props.topY * 2}px` : `${document.body.offsetHeight - 57 - props.topY * 2}px`) : void 0), maxHeight: props.maxHeight ? `${props.maxHeight}px` : void 0 }}>
+                                <div class={['m-modal-main-content', props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
                                     {slots.content?.()}
                                 </div>
                         }
@@ -334,19 +432,6 @@ const Modal = defineComponent({
                 return ordinary()
             }
 
-            const formateHeight = (data) => {
-                console.log(data)
-                if (typeof data === 'number' && String(data) != 'NaN') {
-                    // 传入的是数字
-                    console.log(data)
-
-                    return `${data}px`
-                } else {
-                    console.log(data)
-
-                    return data
-                }
-            }
 
             return (
                 <div class="m-modal">
