@@ -18,17 +18,19 @@ export default defineComponent({
 		expose({ handleScroll })
 		return () => (
 			<>
-				<Thumb
-					move={moveX.value}
-					ratio={props.ratioX}
-					size={props.width}
-					always={props.always}
-					barBackgroundColor={props.barBackgroundColor}
-					barSize={props.barSize}
-					barHoverString={props.barHoverString}
-					thumbColor={props.thumbColor}
-					thumbHoverColor={props.thumbHoverColor}
-				></Thumb>
+				<m-popover content="按住【shift】滚动滚轮，可横向滚动鼠标所在区域" showArrow={false} theme="darkTransparent">
+					<Thumb
+						move={moveX.value}
+						ratio={props.ratioX}
+						size={props.width}
+						always={props.always}
+						barBackgroundColor={props.barBackgroundColor}
+						barSize={props.barSize}
+						barHoverString={props.barHoverString}
+						thumbColor={props.thumbColor}
+						thumbHoverColor={props.thumbHoverColor}
+					></Thumb>
+				</m-popover>
 				<Thumb
 					move={moveY.value}
 					ratio={props.ratioY}

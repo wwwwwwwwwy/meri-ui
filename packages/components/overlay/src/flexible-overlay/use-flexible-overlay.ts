@@ -85,6 +85,9 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	const updatePosition = async () => {
 		// 获取起点元素的实例
 		const hostEl = <HTMLElement>props.origin
+		if (window.getComputedStyle(hostEl).getPropertyValue('display') === 'none' || !hostEl) {
+			return
+		}
 		// 获取遮罩层元素实例
 		const overlayEl = <HTMLElement>unref(overlayRef.value)
 		// 获取小箭头元素实例
