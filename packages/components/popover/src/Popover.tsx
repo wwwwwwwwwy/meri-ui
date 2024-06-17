@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-06-13 11:24:31
+ * @LastEditTime: 2024-06-17 14:27:47
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -71,9 +71,8 @@ export default defineComponent({
 			}
 			return <PopperTrigger>{slots.default?.()}</PopperTrigger>
 		}
-		return () => (
-			<>
-				{defaultVNode()}
+		function renderNode() {
+			return (<>
 				<Teleport to={props.appendTo}>
 					<Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}>
 						<FlexibleOverlay
@@ -98,6 +97,12 @@ export default defineComponent({
 						</FlexibleOverlay>
 					</Transition>
 				</Teleport>
+			</>)
+		}
+		return () => (
+			<>
+				{defaultVNode()}
+				{origin.value || props.virtualTriggering ? renderNode() : null}
 			</>
 		)
 	}

@@ -71,6 +71,11 @@ sidebarDepth: 2
 <demo src="./test/showArrow.vue" langue="vue" title="是否显示箭头">
 </demo>
 
+### 嵌套的Popover
+
+<demo src="./test/qiantaoshiyong.vue" langue="vue" title="嵌套的Popover">
+</demo>
+
 ### 文本溢出基础用法
 
 <demo src="./test/ellipsisdefault.vue" langue="vue" title="文本溢出基础用法">
