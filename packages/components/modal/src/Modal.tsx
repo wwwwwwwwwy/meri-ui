@@ -50,6 +50,8 @@ const Modal = defineComponent({
         const { visible, type, autoClose } = toRefs(props)
 
         onMounted(() => {
+            window.addEventListener('resize', updateBodyHeight);
+            updateBodyHeight();
             nextTick(() => {
                 if (props.escable) {
                     document.addEventListener('keydown', (e) => {
@@ -62,6 +64,10 @@ const Modal = defineComponent({
             })
 
         })
+
+        onUnmounted(() => {
+            window.removeEventListener('resize', updateBodyHeight);
+        });
 
         // 关闭弹窗
         const close_modal = () => {
@@ -145,26 +151,29 @@ const Modal = defineComponent({
 
         const headerContent = ref(null)
         const footerContent = ref(null)
-        const offsetHeight = document.body.offsetHeight
+        const offsetHeight = ref(0);
+        const updateBodyHeight = () => {
+            offsetHeight.value = document.body.offsetHeight;
+        }
 
         const defaultHeightRef = computed(() => {
             const headerHeight = headerContent.value?.offsetHeight || 0
             const footerHeight = footerContent.value?.offsetHeight || 0
             let topYHeight
             if (props.topY) {
-                topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight - (headerHeight + footerHeight)) : topYRef.value.topY * 2
+                topYHeight = topYRef.value.unit === '%' ? (topYRef.value.topY / 100 * offsetHeight?.value) * 2 : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
-                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight + footerHeight)) * 2
+                    topYHeight = 12.3 / 100 * (offsetHeight.value - (headerHeight + footerHeight)) * 2
                 } else {
-                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight + footerHeight))
+                    topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight + footerHeight))
 
                 }
             }
             let defaultHeight
             if (props.alignCenter) {
                 if (props.topY) {
-                    defaultHeight = offsetHeight - (headerHeight + footerHeight + topYHeight)
+                    defaultHeight = offsetHeight?.value - (headerHeight + footerHeight + topYHeight)
                 } else {
                     if (props.height) {
                         defaultHeight = props.height
@@ -183,18 +192,18 @@ const Modal = defineComponent({
             const footerHeight1 = footerContent.value?.offsetHeight || 0
             let topYHeight
             if (props.topY) {
-                topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
+                topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
-                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight1 + footerHeight1)) * 2
+                    topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) * 2
                 } else {
-                    topYHeight = 12.3 / 100 * (offsetHeight - (headerHeight1 + footerHeight1))
+                    topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1))
                 }
             }
             let maxHeight
             if (props.alignCenter) {
                 if (props.topY) {
-                    maxHeight = offsetHeight - (headerHeight1 + footerHeight1 + topYHeight)
+                    maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
 
                 } else {
                     if (props.maxHeight) {
