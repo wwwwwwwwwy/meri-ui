@@ -96,7 +96,7 @@ export const popoverProps = {
 	},
 	arrowOverflow: {
 		type: Boolean as PropType<boolean>,
-		default: true
+		default: false
 	},
 	mainAxis: {
 		type: Boolean,
