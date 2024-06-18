@@ -88,6 +88,15 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		if (window.getComputedStyle(hostEl).getPropertyValue('display') === 'none' || !hostEl) {
 			return
 		}
+		if (
+			hostEl &&
+			hostEl?.getBoundingClientRect().width === 0 &&
+			hostEl?.getBoundingClientRect().height === 0 &&
+			hostEl?.getBoundingClientRect().x === 0 &&
+			hostEl?.getBoundingClientRect().y === 0
+		) {
+			return
+		}
 		// 获取遮罩层元素实例
 		const overlayEl = <HTMLElement>unref(overlayRef.value)
 		// 获取小箭头元素实例
