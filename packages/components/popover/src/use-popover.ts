@@ -80,6 +80,9 @@ export function usePopoverEvent(
 	}, mouseLeaveDelay.value)
 	const onMouseenter = (e: { target: any }) => {
 		emit('mouseEnter')
+		if (trigger.value === 'manually') {
+			return
+		}
 		if (disabled.value) {
 			return
 		}
