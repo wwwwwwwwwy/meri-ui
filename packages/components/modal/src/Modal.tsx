@@ -390,11 +390,11 @@ const Modal = defineComponent({
                         {
                             props.needScrollbar ?
                                 <m-scrollbar {...props.scrollbarAttrs}>
-                                    <div class={['m-modal-main-content', !props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
+                                    <div class={['m-modal-main-content', !props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ minHeight: defaultHeightRef?.value, height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
                                         {slots.content?.()}
                                     </div>
                                 </m-scrollbar> :
-                                <div class={['m-modal-main-content', props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
+                                <div class={['m-modal-main-content', props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, minHeight: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
                                     {slots.content?.()}
                                 </div>
                         }

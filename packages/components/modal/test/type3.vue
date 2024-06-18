@@ -7,24 +7,13 @@
 -->
 <template>
 	<div>
-		<m-modal type="default" v-model:visible="show" :title="'我是一个小弹窗'" @close="close" align-center>
-			<template #content>
-				<div>
-					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜
-				</div>
-			</template>
-			<template #footer>
-				<m-button type="default" @click.stop="closeModals">取消</m-button>
-				<m-button type="primary" @click.stop="closeModals">确定</m-button>
-			</template>
-		</m-modal>
 		<m-modal
 			type="default"
 			v-model:visible="show1"
 			:title="'我是一个小弹窗'"
 			@close="close1"
 			align-center
-			topY="20%"
+			topY="12%"
 		>
 			<template #content>
 				<div>123</div>
@@ -34,27 +23,8 @@
 				<m-button type="primary" @click.stop="closeModals1">确定</m-button>
 			</template>
 		</m-modal>
-		<m-modal
-			type="default"
-			v-model:visible="show2"
-			:title="'我是一个小弹窗'"
-			@close="close2"
-			align-center
-			height="600"
-		>
-			<template #content>
-				<div>
-					高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜，全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜全面贯彻新时代中国特色社会高举中国特色社会主义伟大旗帜高举中国特色社会主义伟大旗帜
-				</div>
-			</template>
-			<template #footer>
-				<m-button type="default" @click.stop="closeModals2">取消</m-button>
-				<m-button type="primary" @click.stop="closeModals2">确定</m-button>
-			</template>
-		</m-modal>
-		<m-button type="primary" @click="openModals" style="margin-right: 20px">默认元素撑开</m-button>
+
 		<m-button type="primary" @click="openModals1" style="margin-right: 20px">固定顶部距离</m-button>
-		<m-button type="primary" @click="openModals2">固定高度</m-button>
 	</div>
 </template>
 
