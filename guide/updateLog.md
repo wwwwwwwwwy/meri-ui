@@ -411,3 +411,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[对话框 Modal]修改topY属性支持百分比参数，居中弹框传入topY高度自适应
     - 组件[滚动条 Scrollbar] 新增横向滚动条tip提示
     - 组件[提示说明 Popover] 修复目标元素消失时位置错误问题
+-   待发布
+		- 组件[提示说明 Popover] 修改popover手动模式下不应该进入enter，优化popover显示逻辑
