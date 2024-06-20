@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-06-12
+ * @LastEditTime: 2024-06-20
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -98,7 +98,7 @@ const Tree = defineComponent({
         const nodeList:Ref<TreeNode[]> = ref([])
 
         const updateSource = ()=>{
-            source.value = props.data
+            source.value = _.cloneDeep(props.data)
             nodeList.value = flatten(source.value,0,null)
         }
         props.modelValue.forEach(item=>{
@@ -202,10 +202,7 @@ const Tree = defineComponent({
         }
         //处理已选中节点状态
         const changeSelectedNode = () =>{
-            // 非 父子不联动且多选的情况
-            if(!(props.checkStrictly && props.multiple)){
-                treeChangeField(source.value,'checked','uncheck')
-            }
+            treeChangeField(source.value,'checked','uncheck')
             for(let i = 0;i<props.modelValue.length;i++){
                 let id = props.modelValue[i]
                 let target = nodeList.value.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
@@ -217,9 +214,7 @@ const Tree = defineComponent({
                             target.checked = 'checked'
                         }
                     }else{
-                        if(!(props.checkStrictly && props.multiple)){
                             target.checked = 'checked'
-                        }
                     }
                     // 当前选中节点展开，如果配置currentExpand为false或者为虚拟列表 则不展开选中项
                     if(props.selectedExpand && !props.virtual){
@@ -266,21 +261,20 @@ const Tree = defineComponent({
         }
         //全部展开菜单
         watch(()=>props.data,(newVal,oldVal)=>{
-            if(!isEqual(newVal,oldVal)){
+            if(!isEqual(newVal,source.value)){
                 // 更新数据源
                 updateSource()
                 // 若配置全部展开 则修改节点展开状态
                 if(props.defaultExpandAll){
                     treeChangeField(source.value,'open',true)
                 }
-                changeSelectedNode()
+                props.dataAutoSelect && changeSelectedNode()
                 updateCurrentNode()
             }
         },{immediate:true,deep:true})
 
         //监听modelValue变化
         watch(()=>props.modelValue,(newVal,oldVal)=>{
-
             let oldSelected = Array.from(selected.value).map(i=>i[props.nodeKey])
             if(!isEqual(newVal,oldSelected)){
                 // treeChangeField(source.value,'checked','uncheck')

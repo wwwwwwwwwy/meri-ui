@@ -183,6 +183,11 @@ const treeProps = {
 	},
 	beforeClick:{
 		type: Function as PropType<(curNode: TreeNode,prevNode: TreeNode|null,fn:Function) => void>
+	},
+	// 是否根据data变化自动计算节点选中状态
+	dataAutoSelect:{
+		type: Boolean as PropType<boolean>,
+		default: true
 	}
 }
 

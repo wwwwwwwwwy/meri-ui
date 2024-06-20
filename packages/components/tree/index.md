@@ -128,6 +128,7 @@ sidebarDepth: 2
 | highlightItem         | String         |                                                 | ''  | 手动定义当前高亮元素的id或者自定义nodeKey 默认是空串       |
 | checkHighlight         | Boolean         | true/ false                                                | true  | 多选情况下勾选节点是否高亮当前行        |
 | searchAsTree         | Boolean         | true/ false                                                | false  | 搜索面板是否以树型展示结果        |
+| dataAutoSelect         | Boolean         | true/ false                                                | true  | 特殊场景适用，为false时树data节点checked状态由数据控制且不会触发自动计算关联节点勾选状态        |
 | beforeClick  | Function |                                                            |        | 节点点击事件前钩子函数，会返回当前点击节点，上一个点击节点，和放行函数，若放行函数不执行则该次点击无效
 
 ### 事件
