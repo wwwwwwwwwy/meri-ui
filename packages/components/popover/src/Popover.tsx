@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-06-17 14:27:47
+ * @LastEditTime: 2024-06-21 17:58:11
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -17,13 +17,18 @@ import {
 	withModifiers,
 	h,
 	Fragment,
-	onMounted
+	onMounted,
+	reactive,
+	inject,
+	computed
 } from 'vue'
 import { FlexibleOverlay } from '../../overlay'
 import { PopperTrigger } from './popper-trigger'
-import { Placement, popoverProps, PopoverProps } from './popover-types'
+import { Placement, PopoverContext, popoverProps, PopoverProps } from './popover-types'
 import { POPPER_TRIGGER_TOKEN } from './popper-trigger/src/popper-trigger-types'
 import { usePopover, usePopoverEvent } from './use-popover'
+import { uniqueId } from 'lodash'
+import { PopoverKey } from '../../utils/injectionKey'
 
 export default defineComponent({
 	name: 'Popover',
@@ -31,10 +36,12 @@ export default defineComponent({
 	props: popoverProps,
 	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
+		const injectPopover = inject(PopoverKey)
 		const { offset, showAnimation } = toRefs(props)
 		// 定义
 		const origin = ref<HTMLElement>()
 		const popoverRef = ref<HTMLElement>()
+		const classId = ref(uniqueId('m-popover-') + '-' + Date.now())
 		const visible = ref(false)
 		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen, content } =
 			usePopoverEvent(props, visible, origin, emit)
@@ -71,9 +78,23 @@ export default defineComponent({
 			}
 			return <PopperTrigger>{slots.default?.()}</PopperTrigger>
 		}
+		const context: PopoverContext = reactive({
+			...toRefs(props),
+			popoverRef,
+			classId: classId.value
+		})
+		provide(PopoverKey, context)
+		const appendTo = computed(() => {
+			if (props.appendTo) {
+				return props.appendTo
+			} else if (injectPopover?.classId) {
+				return `.${injectPopover.classId}`
+			}
+			return 'body'
+		})
 		function renderNode() {
 			return (<>
-				<Teleport to={props.appendTo}>
+				<Teleport to={appendTo.value}>
 					<Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}>
 						<FlexibleOverlay
 							v-model={visible.value}
@@ -81,7 +102,7 @@ export default defineComponent({
 							origin={origin.value}
 							placement={placement as any}
 							offset={offset.value}
-							class={popoverClass}
+							class={[...popoverClass, classId.value]}
 							is-arrow-center={false}
 							style={overlayStyles.value}
 							showArrow={props.showArrow}
