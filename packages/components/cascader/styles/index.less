@@ -145,6 +145,10 @@
         }
       }
 
+      .caption{
+        color:var(--gray-600);
+      }
+
     }
 
     &.disabled {
@@ -156,6 +160,7 @@
       span {
         cursor: not-allowed !important;
       }
+
 
       &:hover {
         border-color: var(--gray-400);
@@ -293,6 +298,15 @@
           }
         }
       }
+    }
+
+    &_nodata {
+      height: 96px;
+      font-size: 14px;
+      color: var(--gray-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 
