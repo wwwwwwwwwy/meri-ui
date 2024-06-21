@@ -278,7 +278,7 @@ const DatePicker = defineComponent({
                         color="#1B2129"
                         class="date-icon"
                     />
-                    {props.caption && <span>{props.caption}</span>}
+                    {props.caption && <span class="m-date-picker__result_caption">{props.caption}</span>}
                     <span
                         class={[
                             'm-date-picker__result_text',

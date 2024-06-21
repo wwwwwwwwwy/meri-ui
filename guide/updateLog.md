@@ -418,3 +418,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	- 组件[树 Tree]处理3.2.24以来的数据响应问题，新增特殊场景适用的配置dataAutoSelect
 -   待发版
     - 组件[级联选择器 Cascader]新增暂无数据样式
+    - 组件[日期 DatePicker]修改caption文案颜色
