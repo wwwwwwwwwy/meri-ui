@@ -69,89 +69,100 @@ const Step = defineComponent({
             }
 
             return (
-                <div
-                    class={[`m-step-item-${layout}`]}
-                    onClick={e => itemChange(props, e?.target)}
-                    style={
-                        {
-                            '--padding-vertical': stylePadding.value['--padding-vertical'],
-                            '--padding-horizontal': stylePadding.value['--padding-horizontal']
-                        } as any
-                    }
-                >
-                    <div class={lineClass}></div>
-                    <div class={markClass}>
-                 {category === 'icon' ? (defaultSet ? (
-                            slots.defaultImg || slots.activeImg ? <span class={[size === 'small' ? 'item-img16' : 'item-img20']}>{active.value >= index ? slots.defaultImg?.() : slots.activeImg?.()}</span> : (<CurrenIcon
-                                size={size === 'small' ? 16 : 20}
-                                color={active.value >= index ? '#246FE5' : ''}
-                            ></CurrenIcon>)
-
-                        ) :  <span class={[size === 'small' ? 'item-img16' : 'item-img20']}>{slots.defaultImg?.()}</span> ) : defaultColor == 'false' && category === 'default' && color ? (
-                            <div
-                                class={markContentClass}
-                                style={{ backgroundColor: category === 'default' && !status ? color : '' }}
-                            ></div>
-                        ) : (
-                            <div
-                                class={markContentClass}
-                                class={[
-                                    active.value == index && category !== 'default' && 'm-step-mark-active',
-                                    index < active.value && category !== 'default' && 'm-step-mark-success'
-                                ]}
-                                style={{ backgroundColor: category === 'default' && !status ? color : '' }}
-                            >
-                                {category === 'number' ? (
-                                    index < active.value ? (
-                                        <svg
-                                            width={size === 'small' ? 8 : 10}
-                                            height={size === 'small' ? 8 : 10}
-                                            viewBox="0 0 9 7"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
-                                            <path
-                                                d="M7.9413 1.31435L3.31446 5.94119L1.00011 3.62684"
-                                                stroke="#246FE5"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                            />
-                                        </svg>
-                                    ) : (
-                                        <span class={'m-step-index'}>{index + 1}</span>
-                                    )
-                                ) : null}
-                            </div>
-                        )}
-                    </div>
-                    <div
-                        class={mainClassName}
-                        style={{
-                            marginLeft:
-                                layout === 'vertical'
-                                    ? category === 'default'
-                                        ? '16px'
-                                        : size === 'medium'
-                                            ? '32px'
-                                            : '24px'
-                                    : 0,
-                            marginTop:
-                                layout == 'horizontal'
-                                    ? size === 'medium'
-                                        ? category === 'default'
-                                            ? '16px'
-                                            : '28px'
-                                        : category === 'default'
-                                            ? '14px'
-                                            : '20px'
-                                    : 0
-                        }}
-                    >
-                        {renderTitle()}
-                        <div class="m-step-description" v-ellipsis>{slots.description ? slots.description?.() : description}</div>
-                    </div>
-                </div>
-            )
+				<div
+					class={[`m-step-item-${layout}`]}
+					onClick={e => itemChange(props, e?.target)}
+					style={
+						{
+							'--padding-vertical': stylePadding.value['--padding-vertical'],
+							'--padding-horizontal': stylePadding.value['--padding-horizontal']
+						} as any
+					}
+				>
+					<div class={lineClass}></div>
+					<div class={markClass}>
+						{category === 'icon' ? (
+							defaultSet ? (
+								slots.defaultImg || slots.activeImg ? (
+									<span class={[size === 'small' ? 'item-img16' : 'item-img20']}>
+										{active.value >= index ? slots.defaultImg?.() : slots.activeImg?.()}
+									</span>
+								) : (
+									<CurrenIcon
+										size={size === 'small' ? 16 : 20}
+										color={active.value >= index ? '#246FE5' : ''}
+									></CurrenIcon>
+								)
+							) : (
+								<span class={[size === 'small' ? 'item-img16' : 'item-img20']}>
+									{slots.defaultImg?.()}
+								</span>
+							)
+						) : defaultColor == 'false' && category === 'default' && color ? (
+							<div
+								class={markContentClass}
+								style={{ backgroundColor: category === 'default' && !status ? color : '' }}
+							></div>
+						) : (
+							<div
+								class={markContentClass}
+								class={[
+									active.value == index && category !== 'default' && 'm-step-mark-active',
+									index < active.value && category !== 'default' && 'm-step-mark-success'
+								]}
+								style={{ backgroundColor: category === 'default' && !status ? color : '' }}
+							>
+								{category === 'number' ? (
+									index < active.value ? (
+										<svg
+											width={size === 'small' ? 8 : 10}
+											height={size === 'small' ? 8 : 10}
+											viewBox="0 0 9 7"
+											fill="none"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<path
+												d="M7.9413 1.31435L3.31446 5.94119L1.00011 3.62684"
+												stroke="#246FE5"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+									) : (
+										<span class={'m-step-index'}>{index + 1}</span>
+									)
+								) : null}
+							</div>
+						)}
+					</div>
+					<div
+						class={mainClassName}
+						style={{
+							marginLeft:
+								layout === 'vertical'
+									? category === 'default'
+										? '16px'
+										: size === 'medium'
+										? '32px'
+										: '24px'
+									: 0,
+							marginTop:
+								layout == 'horizontal'
+									? size === 'medium'
+										? category === 'default'
+											? '16px'
+											: '28px'
+										: category === 'default'
+										? '14px'
+										: '20px'
+									: 0
+						}}
+					>
+						{renderTitle()}
+						<div class="m-step-description">{slots.description ? slots.description?.() : description}</div>
+					</div>
+				</div>
+			)
         }
     }
 })
