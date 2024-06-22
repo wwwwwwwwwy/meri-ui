@@ -853,7 +853,7 @@ const Cascader: any = defineComponent({
                         </div>
                     ) : (
                         <div class="m-cascader__list-box">
-                            {itemList.map((o: any, level: number) => {
+                            {Array.isArray(props.options) && props.options.length ? itemList.map((o: any, level: number) => {
                                 return (
                                     <MScrollbar
                                         maxHeight={216}
@@ -908,8 +908,9 @@ const Cascader: any = defineComponent({
                                         </div>
                                     </MScrollbar>
                                 )
-                            })}
-                            {/*{(props.multiple && <div><MButton>取消</MButton><MButton type='primary'>确定</MButton></div>)}*/}
+                            }) : <div
+                                class="m-cascader__list-box_nodata"
+                                style={{width: `${props.width}px`}}>暂无数据</div>}
                         </div>
                     )}
                 </div>

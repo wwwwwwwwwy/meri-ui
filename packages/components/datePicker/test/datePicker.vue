@@ -3,6 +3,7 @@
     <section>
       <div>基础用法</div>
       <m-date-picker
+          caption="筛选时间："
           v-model="selectValue1"
           @change="handleChange"
           format="YYYY-MM-DD"

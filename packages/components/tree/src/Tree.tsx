@@ -98,7 +98,7 @@ const Tree = defineComponent({
         const nodeList:Ref<TreeNode[]> = ref([])
 
         const updateSource = ()=>{
-            source.value = _.cloneDeep(props.data)
+            source.value = props.data
             nodeList.value = flatten(source.value,0,null)
         }
         props.modelValue.forEach(item=>{

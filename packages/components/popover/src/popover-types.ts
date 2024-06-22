@@ -113,7 +113,7 @@ export const popoverProps = {
 	observerDom: Object as PropType<HTMLElement>,
 	appendTo: {
 		type: String as PropType<string>,
-		default: 'body'
+		default: ''
 	}
 }
 
@@ -127,4 +127,11 @@ export interface UsePopoverEvent {
 	manuallyHide: () => void
 	manuallyOpen: (data: string) => void,
 	content: Ref<string>
+}
+
+
+
+export interface PopoverContext extends PopoverProps {
+	popoverRef: HTMLElement | undefined
+	classId: string
 }
