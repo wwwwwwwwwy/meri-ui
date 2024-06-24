@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-06-21 17:58:11
+ * @LastEditTime: 2024-06-21 18:06:53
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -36,7 +36,7 @@ export default defineComponent({
 	props: popoverProps,
 	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
-		const injectPopover = inject(PopoverKey)
+		const injectPopover = inject(PopoverKey, {classId: ''})
 		const { offset, showAnimation } = toRefs(props)
 		// 定义
 		const origin = ref<HTMLElement>()
@@ -79,8 +79,6 @@ export default defineComponent({
 			return <PopperTrigger>{slots.default?.()}</PopperTrigger>
 		}
 		const context: PopoverContext = reactive({
-			...toRefs(props),
-			popoverRef,
 			classId: classId.value
 		})
 		provide(PopoverKey, context)

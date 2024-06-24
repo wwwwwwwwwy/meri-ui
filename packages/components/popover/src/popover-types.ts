@@ -131,7 +131,6 @@ export interface UsePopoverEvent {
 
 
 
-export interface PopoverContext extends PopoverProps {
-	popoverRef: HTMLElement | undefined
+export interface PopoverContext {
 	classId: string
 }
