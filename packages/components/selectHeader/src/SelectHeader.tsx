@@ -69,7 +69,6 @@ const SelectHeader = defineComponent({
 
 		const SelectItems = computed(() => {
 			return props.modelValue.map(el => {
-				console.log(`el:${JSON.stringify(el)}`)
 				return {
 					...el,
 					textName: el.showName || el[select.props.labelKey]
@@ -199,7 +198,7 @@ const SelectHeader = defineComponent({
 				switch (mode) {
 					// tag形式展示多选值
 					case 'tags': {
-						const tags = (SelectItems.value)
+						const tags = SelectItems.value
 							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
 							.map((item, index) => {
 								return (
@@ -222,37 +221,28 @@ const SelectHeader = defineComponent({
 							content: () => {
 								return (
 									<div class="m-select-inner-multiple-tips">
-										{(SelectItems.value)
-											.slice(props.maxTagCount)
-											.map((item, index) => {
-												return (
-													<Tag closable={false} isShowTip={false}>
-														{props.tipsTagHandleName
-															? props.tipsTagHandleName?.(
+										{SelectItems.value.slice(props.maxTagCount).map((item: any, index) => {
+											return (
+												<Tag closable={false} isShowTip={false}>
+													{props.tipsTagHandleName
+														? props.tipsTagHandleName?.(
 																item.textName,
 																index,
 																getSelectItems.value
-															)
-															: item.textName}
-													</Tag>
-												)
-											})}
+														  )
+														: item.textName}
+												</Tag>
+											)
+										})}
 									</div>
 								)
 							},
 							default: () => {
 								return (
 									<span>
-										<Tag
-											closable={false}
-											isShowTip={false}
-											disabled={props.disabled}
-											onClick={(e: MouseEvent) => {
-												handleClickTrigger(e)
-											}}
-										>
-											+{getHideNum.value}
-										</Tag>
+										<span class="m-select-tag">
+											<span class="m-select-tag-content">+{getHideNum.value}</span>
+										</span>
 									</span>
 								)
 							}
