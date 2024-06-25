@@ -101,7 +101,7 @@ const ModalProps = {
 	// 弹框是否居中
 	alignCenter: {
 		type: Boolean as PropType<boolean>,
-		default: false
+		default: true
 	},
 	// 传入的最大高度
 	maxHeight: {
