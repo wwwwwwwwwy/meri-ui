@@ -177,8 +177,6 @@ const Modal = defineComponent({
                 } else {
                     if (props.height) {
                         defaultHeight = props.height
-                    } else {
-                        defaultHeight = offsetHeight?.value - (headerHeight + footerHeight + topYHeight)
                     }
                 }
             } else {
@@ -197,7 +195,7 @@ const Modal = defineComponent({
                 topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
-                    topYHeight = 10 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) * 2
+                    topYHeight = 10 / 100 * offsetHeight.value * 2
                 } else {
                     topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1))
                 }
@@ -209,6 +207,8 @@ const Modal = defineComponent({
                 } else {
                     if (props.maxHeight) {
                         maxHeight = props.maxHeight
+                    } else {
+                        maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
                     }
                 }
             } else {
@@ -321,8 +321,8 @@ const Modal = defineComponent({
                 const style: CSSProperties = {
                     // 设置弹窗宽度
                     width: props.width ? `${props.width}px` : void 0,
-                    top: props.topY ? `${topYRef.value?.topY}${topYRef.value?.unit}` : props.alignCenter ? '10%' : void 0,
-                    transform: props.alignCenter ? 'translateX(-50%)' : void 0
+                    top: props.topY ? `${topYRef.value?.topY}${topYRef.value?.unit}` : void 0,
+                    transform: props.alignCenter && props.topY ? 'translateX(-50%)' : void 0
                 }
 
                 if (props.footer) {
