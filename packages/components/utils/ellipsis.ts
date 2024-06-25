@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-06-14 16:25:38
+ * @LastEditTime: 2024-06-21 18:04:53
  */
 import { Directive, Ref, createApp, h, nextTick, ref, createTextVNode } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -56,7 +56,7 @@ const handleFun = (el: any, binding: any) => {
 						h(
 							Scrollbar,
 							{ class: 'ellipsis-popover-scrollbar', 'max-height': '420px' },
-							h('div', {
+							() => h('div', {
 								style: {
 									'max-width': '400px',
 									'overflow-wrap': 'break-word',

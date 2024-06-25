@@ -164,7 +164,7 @@ const Modal = defineComponent({
                 topYHeight = topYRef.value.unit === '%' ? (topYRef.value.topY / 100 * offsetHeight?.value) * 2 : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
-                    topYHeight = 12.3 / 100 * (offsetHeight.value - (headerHeight + footerHeight)) * 2
+                    topYHeight = 10 / 100 * offsetHeight.value * 2
                 } else {
                     topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight + footerHeight))
 
@@ -195,7 +195,7 @@ const Modal = defineComponent({
                 topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
-                    topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) * 2
+                    topYHeight = 10 / 100 * offsetHeight.value * 2
                 } else {
                     topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1))
                 }
@@ -204,10 +204,11 @@ const Modal = defineComponent({
             if (props.alignCenter) {
                 if (props.topY) {
                     maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
-
                 } else {
                     if (props.maxHeight) {
                         maxHeight = props.maxHeight
+                    } else {
+                        maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
                     }
                 }
             } else {

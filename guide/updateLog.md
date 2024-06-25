@@ -419,3 +419,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发版
     - 组件[级联选择器 Cascader]新增暂无数据样式、还原度问题修复
     - 组件[日期 DatePicker]修改caption文案颜色
+    - 组件[对话框 Modal] 修改居中弹框内容自适应，不传参数topY则默认距离顶部最大为10% 修复底部阴影
