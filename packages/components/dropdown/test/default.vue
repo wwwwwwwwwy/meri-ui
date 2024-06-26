@@ -13,6 +13,7 @@
 			placement="bottom-end"
 			v-model="data"
 		>
+			<m-tips content="包含岗位实例不支持添加" theme="darkTransparent"> <div>123</div> </m-tips>
 		</m-dropdown>
 		<m-button @click="changeData">修改</m-button>
 	</div>
