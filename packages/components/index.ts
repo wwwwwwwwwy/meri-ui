@@ -8,7 +8,12 @@ import '../theme/theme.css'
 import 'meri-icon/lib/style.css'
 const install = (app: App, prefix: string = 'M') => {
 	app.directive('ellipsis', vEllipsis)
-	Object.values(components).forEach(comp => app.use(comp as any, prefix))
+	Object.values(components).forEach(comp => {
+		// Message 不用注册到对应得全局组件中，因为 Message 需要单独注册
+		if (comp.install) {
+			app.use(comp as any, prefix)
+		}
+	})
 }
 
 export default install
