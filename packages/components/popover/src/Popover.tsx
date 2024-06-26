@@ -81,15 +81,13 @@ export default defineComponent({
 		const context: PopoverContext = reactive({
 			classId: classId.value
 		})
-		provide(PopoverKey, context)
+		if (props.allowNesting) {
+			provide(PopoverKey, context)
+		}
 		const appendTo = computed(() => {
 			if (props.appendTo) {
 				return props.appendTo
 			} else if (injectPopover && injectPopover?.classId) {
-				const injectPopoverDom = document.querySelector(appendTo.value)
-				if (!injectPopoverDom) {
-					return 'body'
-				}
 				return `.${injectPopover.classId}`
 			}
 			return 'body'

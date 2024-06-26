@@ -164,6 +164,7 @@ export default defineComponent({
 				transition="m-select-zoom"
 				display-directive="if"
 				width={this.contentRef?.clientWidth + 'px'}
+				allowNesting={false}
 				{...this.$attrs}
 			>
 				{{
