@@ -72,7 +72,7 @@ const ModalProps = {
 	// 距离顶部的距离
 	topY: {
 		type: String as PropType<string>,
-		default: 0
+		default: '0'
 	},
 	// 弹窗的z-index 层级
 	zIndex: {

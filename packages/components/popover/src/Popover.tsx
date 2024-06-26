@@ -36,7 +36,10 @@ export default defineComponent({
 	props: popoverProps,
 	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
-		const injectPopover = inject(PopoverKey)
+		console.log(PopoverKey)
+		const injectPopover = inject(PopoverKey, {
+			classId: ''
+		})
 		const { offset, showAnimation } = toRefs(props)
 		// 定义
 		const origin = ref<HTMLElement>()
@@ -93,32 +96,36 @@ export default defineComponent({
 			return 'body'
 		})
 		function renderNode() {
-			return (<>
-				<Teleport to={appendTo.value}>
-					<Transition name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}>
-						<FlexibleOverlay
-							v-model={visible.value}
-							ref={popoverRef}
-							origin={origin.value}
-							placement={placement as any}
-							offset={offset.value}
-							class={[...popoverClass, classId.value]}
-							is-arrow-center={false}
-							style={overlayStyles.value}
-							showArrow={props.showArrow}
-							autoUpdatePosition={props.autoUpdatePosition}
-							arrowOverflow={props.arrowOverflow}
-							isArrowCenter={props.isArrowCenter}
-							mainAxis={props.mainAxis}
-							observerDom={props.observerDom}
-							{...attrs}
-							{...flexFun}
+			return (
+				<>
+					<Teleport to={appendTo.value}>
+						<Transition
+							name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}
 						>
-							{slots.content?.() || <span>{content.value}</span>}
-						</FlexibleOverlay>
-					</Transition>
-				</Teleport>
-			</>)
+							<FlexibleOverlay
+								v-model={visible.value}
+								ref={popoverRef}
+								origin={origin.value}
+								placement={placement as any}
+								offset={offset.value}
+								class={[...popoverClass, classId.value]}
+								is-arrow-center={false}
+								style={overlayStyles.value}
+								showArrow={props.showArrow}
+								autoUpdatePosition={props.autoUpdatePosition}
+								arrowOverflow={props.arrowOverflow}
+								isArrowCenter={props.isArrowCenter}
+								mainAxis={props.mainAxis}
+								observerDom={props.observerDom}
+								{...attrs}
+								{...flexFun}
+							>
+								{slots.content?.() || <span>{content.value}</span>}
+							</FlexibleOverlay>
+						</Transition>
+					</Teleport>
+				</>
+			)
 		}
 		return () => (
 			<>

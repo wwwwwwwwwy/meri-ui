@@ -416,7 +416,9 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	- 组件[对话框 Modal] 修改modal自适应高度，全屏弹框内容区域左右padding间距，modal最小高度
 -   3.2.42
 	- 组件[树 Tree]处理3.2.24以来的数据响应问题，新增特殊场景适用的配置dataAutoSelect
--   待发版
+-   3.2.45
     - 组件[级联选择器 Cascader]新增暂无数据样式、还原度问题修复
     - 组件[日期 DatePicker]修改caption文案颜色
     - 组件[对话框 Modal] 修改居中弹框内容自适应，不传参数topY则默认距离顶部最大为10% 修复底部阴影
+    - 系统：整体加载时重复加载组件报错的问题
+    - 组件[对话框 Modal] inject(PopoverKey) 获取不到默认报警的问题
