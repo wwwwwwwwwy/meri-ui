@@ -21,12 +21,12 @@ componentIndex: 2
 <demo src="./test/type4.vue" langue="vue"  title="底部也是完全开放式的插槽" desc="底部内容自己插入">
 </demo>
 
-### 默认对话框 deafult
+### 居中对话框 deafult
 
 <demo src="./test/type2.vue" langue="vue"  title="" desc="默认弹出对话框的一些设置">
 </demo>
 
-### 居中对话框 deafult
+### 默认对话框 deafult
 
 <demo src="./test/type3.vue" langue="vue"  title="" desc="水平垂直居中弹出对话框的一些设置">
 </demo>
@@ -61,7 +61,7 @@ componentIndex: 2
 | v-model:visible  | Boolean | true \| false                  | 默认关闭           | 弹窗的打开和开起                                         |
 | title            | String  | ''                          | 默认值为空          | 弹窗标题                                                 |
 | titleOverflow    | Boolean | true \| false                  | true              | 弹窗标题超过一行部分是否...展示 false 为换行             |
-| align-center     | Boolean | true \| false                  | false             | 弹窗水平垂直对齐 默认高度元素撑开，height优先级最高                            |
+| align-center     | Boolean | true \| false                  | true             | 弹窗水平垂直对齐 默认高度元素撑开，height优先级最高                            |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
 | height           | Number  | number                      | 580               | deafult 类型弹窗的自定义高度                             |
 | maxHeight        | Number  | number                      | 0                 | deafult 类型弹窗最大高度设置                             |

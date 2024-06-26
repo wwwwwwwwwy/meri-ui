@@ -114,7 +114,11 @@ export const popoverProps = {
 	appendTo: {
 		type: String as PropType<string>,
 		default: ''
-	}
+	},
+	allowNesting: {
+		type: Boolean,
+		default: true
+	},
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>

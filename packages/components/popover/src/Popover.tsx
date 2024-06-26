@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-06-21 18:06:53
+ * @LastEditTime: 2024-06-26 14:26:43
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -36,7 +36,7 @@ export default defineComponent({
 	props: popoverProps,
 	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave'],
 	setup(props: PopoverProps, { slots, attrs, emit, expose }) {
-		const injectPopover = inject(PopoverKey, {classId: ''})
+		const injectPopover = inject(PopoverKey)
 		const { offset, showAnimation } = toRefs(props)
 		// 定义
 		const origin = ref<HTMLElement>()
@@ -81,11 +81,13 @@ export default defineComponent({
 		const context: PopoverContext = reactive({
 			classId: classId.value
 		})
-		provide(PopoverKey, context)
+		if (props.allowNesting) {
+			provide(PopoverKey, context)
+		}
 		const appendTo = computed(() => {
 			if (props.appendTo) {
 				return props.appendTo
-			} else if (injectPopover?.classId) {
+			} else if (injectPopover && injectPopover?.classId) {
 				return `.${injectPopover.classId}`
 			}
 			return 'body'
