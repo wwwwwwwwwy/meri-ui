@@ -424,3 +424,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[对话框 Modal] inject(PopoverKey) 获取不到默认报警的问题
 -   3.2.46
     - 组件[提示说明 Popover] 修改z-index自定义不生效问题
+-   3.2.47
+    - 组件[对话框 Modal] 修改modal中topY传值类型修改造成的bug
+	- 组件[提示说明 Popover] 优化嵌套元素位置判定规则
+	
