@@ -422,3 +422,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[对话框 Modal] 修改居中弹框内容自适应，不传参数topY则默认距离顶部最大为10% 修复底部阴影
     - 系统：整体加载时重复加载组件报错的问题
     - 组件[对话框 Modal] inject(PopoverKey) 获取不到默认报警的问题
+-   3.2.46
+    - 组件[提示说明 Popover] 修改z-index自定义不生效问题
