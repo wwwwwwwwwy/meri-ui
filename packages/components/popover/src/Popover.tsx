@@ -117,6 +117,7 @@ export default defineComponent({
 								isArrowCenter={props.isArrowCenter}
 								mainAxis={props.mainAxis}
 								observerDom={props.observerDom}
+								zIndex={props.zIndex}
 								{...attrs}
 								{...flexFun}
 							>
