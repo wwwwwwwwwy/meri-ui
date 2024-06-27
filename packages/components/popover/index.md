@@ -112,6 +112,7 @@ sidebarDepth: 2
 | main-axis | boolean | - | true | 是否允许沿主轴方向移动 |
 | enterable | boolean | - | true | 鼠标是否可移入popover |
 | append-to | string | - | body | Popover 挂载到哪个 DOM 元素 |
+| z-index | number | - | - | Popover 自定义层级 |
 
 ### Popover 插槽
 

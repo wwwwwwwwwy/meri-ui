@@ -130,7 +130,7 @@ const Modal = defineComponent({
         const topYRef = computed(() => {
             let unit = ''
             if (parseInt(props.topY) === NaN) return
-            if (props.topY && typeof props.topY === 'string') {
+            if (parseInt(props.topY) && typeof props.topY === 'string') {
                 if (props.topY.endsWith('%')) {
                     unit = '%'
                 } else {
@@ -160,7 +160,7 @@ const Modal = defineComponent({
             const headerHeight = headerContent.value?.offsetHeight || 0
             const footerHeight = footerContent.value?.offsetHeight || 0
             let topYHeight
-            if (props.topY) {
+            if (parseInt(props.topY)) {
                 topYHeight = topYRef.value.unit === '%' ? (topYRef.value.topY / 100 * offsetHeight?.value) * 2 : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
@@ -172,7 +172,7 @@ const Modal = defineComponent({
             }
             let defaultHeight
             if (props.alignCenter) {
-                if (props.topY) {
+                if (parseInt(props.topY)) {
                     defaultHeight = offsetHeight?.value - (headerHeight + footerHeight + topYHeight)
                 } else {
                     if (props.height) {
@@ -191,7 +191,7 @@ const Modal = defineComponent({
             const headerHeight1 = headerContent.value?.offsetHeight || 0
             const footerHeight1 = footerContent.value?.offsetHeight || 0
             let topYHeight
-            if (props.topY) {
+            if (parseInt(props.topY)) {
                 topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
@@ -202,7 +202,7 @@ const Modal = defineComponent({
             }
             let maxHeight
             if (props.alignCenter) {
-                if (props.topY) {
+                if (parseInt(props.topY)) {
                     maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
                 } else {
                     if (props.maxHeight) {
@@ -321,8 +321,8 @@ const Modal = defineComponent({
                 const style: CSSProperties = {
                     // 设置弹窗宽度
                     width: props.width ? `${props.width}px` : void 0,
-                    top: props.topY ? `${topYRef.value?.topY}${topYRef.value?.unit}` : void 0,
-                    transform: props.alignCenter && props.topY ? 'translateX(-50%)' : void 0
+                    top: parseInt(props.topY) ? `${topYRef.value?.topY}${topYRef.value?.unit}` : void 0,
+                    transform: props.alignCenter && parseInt(props.topY) ? 'translateX(-50%)' : void 0
                 }
 
                 if (props.footer) {
