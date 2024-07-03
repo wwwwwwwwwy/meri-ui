@@ -427,4 +427,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.47
     - 组件[对话框 Modal] 修改modal中topY传值类型修改造成的bug
 	- 组件[提示说明 Popover] 优化嵌套元素位置判定规则
+- 待发版
+    - 组件[日期 DatePicker]修改当前天样式
 	
