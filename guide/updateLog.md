@@ -429,4 +429,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	- 组件[提示说明 Popover] 优化嵌套元素位置判定规则
 - 待发版
     - 组件[日期 DatePicker]修改当前天样式
+    - 组件[树 Tree]搜索列表key修改，处理视图未更新的情况
 	

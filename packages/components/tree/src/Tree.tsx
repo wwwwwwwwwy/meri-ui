@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-06-20
+ * @LastEditTime: 2024-07-04
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -1002,7 +1002,7 @@ const Tree = defineComponent({
                                 const children = data[nodeChildren]
                                 const open = children?.length
                                 const option = {
-                                    key:data.id,
+                                    key:data.id+'_'+index,
                                     style:{
                                         height:`${props.itemHeight}px`
                                     }
@@ -1051,7 +1051,7 @@ const Tree = defineComponent({
                                         let {data,index} = node
                                         const children = data[nodeChildren]
                                         const option = {
-                                            key:data.id,
+                                            key:data.id+'_'+index,
                                             style:{
                                                 height:`${props.itemHeight}px`
                                             }
