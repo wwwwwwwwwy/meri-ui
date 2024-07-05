@@ -2,7 +2,7 @@
 	<div class="select">
 		<div class="">
 			<span>多选</span>
-			<m-select-create v-model="select" :options="options" repeat @change="change" :multiple="false"/>
+			<m-select-create v-model="select" :options="options" repeat @change="change"  />
 		</div>
 		<div class="">
 			<span>单选，触发器搜索</span>
