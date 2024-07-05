@@ -118,7 +118,7 @@ export default defineComponent({
 		const isActive = computed(() => (id: any) => {
 			let flag = false
 			if (props.multiple) {
-				;(modelValue.value as ListItem[]).forEach(item => {
+				; (modelValue.value as ListItem[]).forEach(item => {
 					if (item.id === id) {
 						flag = true
 					}
@@ -169,22 +169,26 @@ export default defineComponent({
 			if (props.multiple) {
 				// 如果可以重复选择的话直接添加进去
 				if (props.repeat) {
-					;(modelValue.value as ListItem[])?.push(data)
+					; (modelValue.value as ListItem[])?.push(data)
 				} else {
 					// 找到重复的项进行删除
 					const findIndex = (modelValue.value as ListItem[]).findIndex(item => data.id === item.id)
 					if (findIndex !== -1) {
-						;(modelValue.value as ListItem[])?.splice(findIndex, 1)
+						; (modelValue.value as ListItem[])?.splice(findIndex, 1)
 					} else {
-						;(modelValue.value as ListItem[])?.push(data)
+						; (modelValue.value as ListItem[])?.push(data)
 					}
 				}
 				updateModelValue()
+				changeModelValue()
+
 			} else {
 				isOpen.value = false
 				modelValue.value = data.id
+				nextTick(() => {
+					changeModelValue()
+				})
 			}
-			changeModelValue()
 		}
 		const createSelectFun = () => {
 			if (searchValue.value && !hasSearchOptions.value) {
@@ -312,11 +316,11 @@ export default defineComponent({
 			}
 			const deleteKeydownHandle = props.multiple
 				? withEventModifiers(
-						{
-							onKeydown: deleteTagFun
-						},
-						['delete']
-				  )
+					{
+						onKeydown: deleteTagFun
+					},
+					['delete']
+				)
 				: {}
 			return (
 				<Draggable
@@ -448,8 +452,6 @@ export default defineComponent({
 		}
 		return () => (
 			<Popover
-				placement="bottom"
-				showArrow={false}
 				{...props.popoverAttrs}
 				transition="m-select-zoom"
 				trigger="manually"

@@ -64,7 +64,7 @@ export const selectCreateProps = {
 	},
 	popoverAttrs: {
 		type: Object as PropType<PopoverProps>,
-		default: () => ({})
+		default: () => ({ showArrow: false })
 	},
 	multiple: {
 		type: Boolean as PropType<boolean>,

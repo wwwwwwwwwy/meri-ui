@@ -2,7 +2,7 @@
 	<div class="select">
 		<div class="">
 			<span>多选</span>
-			<m-select-create v-model="select" :options="options" repeat />
+			<m-select-create v-model="select" :options="options" repeat @change="change" :multiple="false"/>
 		</div>
 		<div class="">
 			<span>单选，触发器搜索</span>
@@ -14,17 +14,14 @@
 		</div>
 		<div class="">
 			<span>tab类型</span>
-			<m-select-create  v-model="select3" option-type-tab :tab-data-and-options="items" :multiple="false" />
+			<m-select-create v-model="select3" option-type-tab :tab-data-and-options="items" :multiple="false" />
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const select = ref([
-	{ id: 1, name: '11111111111111111111111111111' },
-	{ id: 2, name: '2222222222222222222' }
-])
+const select = ref([])
 const select1 = ref(7)
 const select2 = ref(6)
 const select3 = ref('')
@@ -42,44 +39,48 @@ const options = ref([
 	{ id: 11, name: '11' }
 ])
 const items = ref<any[]>([
-  {
-    id: '1',
-    name: '指标',
-    disabled: false,
-    options: options.value
-  },
-  {
-    id: '2',
-    name: '运算符号',
-    disabled: false,
-    options: [
-      {
-        id: '+',
-        name: '+'
-      },
-      {
-        id: '-',
-        name: '-'
-      },
-      {
-        id: 'x',
-        name: 'x'
-      },
-      {
-        id: '÷',
-        name: '÷'
-      },
-      {
-        id: '(',
-        name: '('
-      },
-      {
-        id: ')',
-        name: ')'
-      }
-    ]
-  }
+	{
+		id: '1',
+		name: '指标',
+		disabled: false,
+		options: options.value
+	},
+	{
+		id: '2',
+		name: '运算符号',
+		disabled: false,
+		options: [
+			{
+				id: '+',
+				name: '+'
+			},
+			{
+				id: '-',
+				name: '-'
+			},
+			{
+				id: 'x',
+				name: 'x'
+			},
+			{
+				id: '÷',
+				name: '÷'
+			},
+			{
+				id: '(',
+				name: '('
+			},
+			{
+				id: ')',
+				name: ')'
+			}
+		]
+	}
 ])
+const change = (data, val) => {
+	console.log(data)
+	console.log(val)
+}
 </script>
 
 <style lang="less" scoped>
