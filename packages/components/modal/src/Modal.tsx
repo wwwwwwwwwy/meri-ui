@@ -159,29 +159,22 @@ const Modal = defineComponent({
         const defaultHeightRef = computed(() => {
             const headerHeight = headerContent.value?.offsetHeight || 0
             const footerHeight = footerContent.value?.offsetHeight || 0
-            let topYHeight
+            let topYHeight, defaultHeight
             if (parseInt(props.topY)) {
                 topYHeight = topYRef.value.unit === '%' ? (topYRef.value.topY / 100 * offsetHeight?.value) * 2 : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
                     topYHeight = 10 / 100 * offsetHeight.value * 2
                 } else {
-                    topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight + footerHeight))
+                    topYHeight = 12.3 / 100 * offsetHeight.value * 2
 
                 }
             }
-            let defaultHeight
-            if (props.alignCenter) {
+            if (props.height) {
+                defaultHeight = props.height
+            } else {
                 if (parseInt(props.topY)) {
                     defaultHeight = offsetHeight?.value - (headerHeight + footerHeight + topYHeight)
-                } else {
-                    if (props.height) {
-                        defaultHeight = props.height
-                    }
-                }
-            } else {
-                if (props.height) {
-                    defaultHeight = props.height
                 }
             }
             return `${defaultHeight}px`
@@ -190,30 +183,23 @@ const Modal = defineComponent({
         const maxHeightRef = computed(() => {
             const headerHeight1 = headerContent.value?.offsetHeight || 0
             const footerHeight1 = footerContent.value?.offsetHeight || 0
-            let topYHeight
+            let topYHeight, maxHeight
             if (parseInt(props.topY)) {
-                topYHeight = topYRef.value.unit === '%' ? topYRef.value.topY * 2 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1)) : topYRef.value.topY * 2
+                topYHeight = topYRef.value.unit === '%' ? (topYRef.value.topY / 100 * offsetHeight?.value) * 2 : topYRef.value.topY * 2
             } else {
                 if (props.alignCenter) {
                     topYHeight = 10 / 100 * offsetHeight.value * 2
                 } else {
-                    topYHeight = 12.3 / 100 * (offsetHeight?.value - (headerHeight1 + footerHeight1))
+                    topYHeight = 12.3 / 100 * offsetHeight.value * 2
+
                 }
             }
-            let maxHeight
-            if (props.alignCenter) {
+
+            if (props.maxHeight) {
+                maxHeight = props.maxHeight
+            } else {
                 if (parseInt(props.topY)) {
                     maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
-                } else {
-                    if (props.maxHeight) {
-                        maxHeight = props.maxHeight
-                    } else {
-                        maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
-                    }
-                }
-            } else {
-                if (props.maxHeight) {
-                    maxHeight = props.maxHeight
                 }
             }
             return `${maxHeight}px`
@@ -400,11 +386,11 @@ const Modal = defineComponent({
                         {
                             props.needScrollbar ?
                                 <m-scrollbar {...props.scrollbarAttrs}>
-                                    <div class={['m-modal-main-content', !props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ minHeight: defaultHeightRef?.value, height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
+                                    <div class={['m-modal-main-content', !props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
                                         {slots.content?.()}
                                     </div>
                                 </m-scrollbar> :
-                                <div class={['m-modal-main-content', props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, minHeight: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
+                                <div class={['m-modal-main-content', props.alignCenter && 'm-modal-main-content-max', props.contentClassName]} ref={contentRef} style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}>
                                     {slots.content?.()}
                                 </div>
                         }

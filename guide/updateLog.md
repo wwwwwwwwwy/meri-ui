@@ -430,3 +430,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 	3.2.49
     - 组件[日期 DatePicker]修改当前天样式
     - 组件[树 Tree]搜索列表key修改，处理视图未更新的情况
+-   - 待发布
+    - 组件[对话框 Modal]修改属性align-center默认为true
