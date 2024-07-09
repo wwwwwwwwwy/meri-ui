@@ -27,6 +27,11 @@ sidebarDepth: 2
 
 <demo src="./test/showAllLevels.vue" langue="vue"  title="" desc="showAllLevels设置为false，选中结果中不带父级路径"></demo>
 
+## 右侧选中列表虚拟滚动
+
+<demo src="./test/virtual.vue" langue="vue"  title="" desc="virtual设置为true，开启右侧选中列表虚拟滚动，用于数据量大的情况"></demo>
+
+
 ## API
 
 ### 属性

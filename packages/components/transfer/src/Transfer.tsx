@@ -1,9 +1,10 @@
-import {defineComponent, h, ref, PropType, computed, reactive, watch, nextTick} from 'vue';
+import {defineComponent, h, ref, PropType, computed, reactive, watch, nextTick, onMounted} from 'vue';
 import {TreeNode, selectIds} from "./TransferProps"
 import TransferProps from "./TransferProps"
 import {IconMeriComponentCancel} from 'meri-icon'
 import _ from 'lodash'
 import {vEllipsis} from '../../utils/ellipsis'
+import {useVirtualList, templateRef} from '@vueuse/core'
 
 const Transfer = defineComponent({
     name: "Transfer",
@@ -333,9 +334,29 @@ const Transfer = defineComponent({
             isNeedSetDefault = true;
         })
 
-        return () => {
-            const clearNames = ['m-transfer-right-clear', !data.selectedData.length ? 'disabled' : '', 'm-transfer-right-clear-active'];
+        // 虚拟滚动 - start
+        const rightList = computed(() => {
+            return data.selectedData
+        })
 
+        const virtualListData = useVirtualList(
+            rightList,
+            {
+                // Keep `itemHeight` in sync with the item's row.
+                itemHeight: 38,
+            },
+        )
+
+        const virtualRef = templateRef<any>('virtualRef', null)
+        const {containerProps: {ref: containerRef}} = virtualListData
+
+        onMounted(() => {
+            containerRef.value = virtualRef.value?.boxRef
+        })
+
+        // 虚拟滚动 - end
+
+        return () => {
             const transferSelectedList = data.selectedData.map((item, index) => {
                 const {name, id} = item;
                 return <li class={'m-transfer-selected-item'}>
@@ -406,6 +427,34 @@ const Transfer = defineComponent({
                 </m-button>
             </section>
 
+            // 右侧虚拟列表
+            const {list, containerProps, wrapperProps} = virtualListData
+            const {ref, ...others} = containerProps
+            const containerPropsCopy = ref.value ? {...others} : {}
+            const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
+            const transferSelectedListBodyVirtual = (
+                <m-scrollbar
+                    ref="virtualRef"
+                    {...containerPropsCopy}
+                    class={'m-transfer-selected-body'}>
+                    <div {...wrapperPropsCopy}>
+                        {list.value.map((item: any) => {
+                            return <div class={'m-transfer-selected-item'}>
+                                    <span
+                                        class="m-transfer-selected-item__text"
+                                        v-ellipsis
+                                    >{item.data.name}</span>
+                                <IconMeriComponentCancel
+                                    class={'m-transfer-selected-item-clear'}
+                                    onClick={() => removeItem(item.index, item.data)}
+                                    hoverColor={'#246fe5'}
+                                />
+                            </div>
+                        })}
+                    </div>
+                </m-scrollbar>
+            )
+
             // 右侧选中内容
             const transferSelectedListBody =
                 <div class={'m-transfer-selected-body'}>
@@ -422,7 +471,7 @@ const Transfer = defineComponent({
             // 右侧展示
             const transferRight = <div class={['m-transfer-main-child', 'm-transfer-right']}>
                 {transferRightHead}
-                {transferSelectedListBody}
+                {props.virtual ? transferSelectedListBodyVirtual : transferSelectedListBody}
             </div>
 
             return (

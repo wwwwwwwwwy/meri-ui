@@ -62,6 +62,13 @@ const transfer = {
         type: Boolean,
         default: true
     },
+    // 右侧选中列表开启虚拟滚动
+    virtual: {
+        type: Boolean,
+        default: false
+    },
+    // 右侧选中是否拼接完整路径
+
 } as const
 
 export default transfer;
