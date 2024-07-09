@@ -77,6 +77,10 @@ export const selectCreateProps = {
 	disabledDraggable: {
 		type: Boolean as PropType<boolean>,
 		default: false
+	},
+	autoCreateOption: {
+		type: Boolean as PropType<boolean>,
+		default: true
 	}
 }
 

@@ -430,8 +430,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 	3.2.49
     - 组件[日期 DatePicker]修改当前天样式
     - 组件[树 Tree]搜索列表key修改，处理视图未更新的情况
--   - 待发布
+-   3.2.50
     - 组件[对话框 Modal]修改属性align-center默认为true
     - 组件[对话框 Transfer] 新增virtual属性，用于控制右侧选中列表是否开启虚拟滚动
     - 组件[级联选择器 Cascader] 将下拉框改为Popover组件
+    - 组件[选择器 SelectCreate] 添加autoCreateOption属性
+-   待发版
     - 组件[日期 DatePicker] 新增singlePanel属性，控制范围类型是否仅显示单个看板（用于不允许跨年、跨月的情况）

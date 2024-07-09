@@ -202,7 +202,10 @@ export default defineComponent({
 					searchValue.value = ''
 				}
 				searchValue.value = ''
-				createOptions.value.push(params)
+
+				if (props.autoCreateOption) {
+					createOptions.value.push(params)
+				}
 				emit('createSelect', params)
 			}
 		}
@@ -277,7 +280,6 @@ export default defineComponent({
 					const index = optionsList.value.findIndex(item => item.id === props.modelValue)
 					if (index >= 2) {
 						const scrollTop = (index - 2) * 40
-						console.log(scrollbarRef.value)
 						scrollbarRef.value.setScrollTop(scrollTop)
 					}
 				})
