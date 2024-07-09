@@ -184,6 +184,7 @@ sidebarDepth: 2
 | optionTypeTab                      | boolean                                                      | --     | false          | 是否使用 Tab 形式的下拉选项 |
 | tabDataAndOptions                  | object                                                       | --     | {}             | tab 的 data 属性            |
 | tabAttrs                           | object                                                       | --     | {}             | tab 组件的属性              |
+| autoCreateOption                   | boolean                                                       | --     | true             | 自动添加选项              |
 
 ### SelectCreate 事件
 
