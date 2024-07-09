@@ -434,3 +434,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[对话框 Modal]修改属性align-center默认为true
     - 组件[对话框 Transfer] 新增virtual属性，用于控制右侧选中列表是否开启虚拟滚动
     - 组件[级联选择器 Cascader] 将下拉框改为Popover组件
+    - 组件[日期 DatePicker] 新增singlePanel属性，控制范围类型是否仅显示单个看板（用于不允许跨年、跨月的情况）

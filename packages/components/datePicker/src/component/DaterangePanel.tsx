@@ -381,29 +381,23 @@ const DaterangePanel = defineComponent({
                                     selectTime: firstPanel.value,
                                     selectResult: selectResult.value,
                                     hoverLastValue: hoverLastValue.value,
-                                    scopeStart: attrs.scopeStart,
-                                    scopeEnd: attrs.scopeEnd,
                                     otherPanelShow: secondPanelShow.value,
-                                    maxAllowedDays: attrs.maxAllowedDays,
-                                    yearSelectHide: attrs.yearSelectHide,
+                                    ...attrs,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange
                                 })
                             }
                             {
-                                h(dateType.value, {
+                                !attrs.singlePanel && h(dateType.value, {
                                     key: '2',
                                     rangeType: 'end',
                                     isRange: true,
                                     selectTime: secondPanel.value,
                                     selectResult: selectResult.value,
                                     hoverLastValue: hoverLastValue.value,
-                                    scopeStart: attrs.scopeStart,
-                                    scopeEnd: attrs.scopeEnd,
                                     otherPanelShow: firstPanelShow.value,
-                                    maxAllowedDays: attrs.maxAllowedDays,
-                                    yearSelectHide: attrs.yearSelectHide,
+                                    ...attrs,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleSecondPanelShowChange

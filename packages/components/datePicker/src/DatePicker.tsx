@@ -318,14 +318,9 @@ const DatePicker = defineComponent({
                         </section>
                     ) : (
                         h(dateType.value, {
-                            type: props.type,
-                            modelValue: props.modelValue || '',
-                            timePicker: props.timePicker,
                             scopeStart,
                             scopeEnd,
-                            maxAllowedDays: props.maxAllowedDays,
-                            yearSelectHide:props.yearSelectHide,
-                            disabledTips:props.disabledTips,
+                            ...props,
                             onChange: handleChange,
                             onCancle: blur,
                             onRangeSelected: handleRangeSelected,

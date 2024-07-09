@@ -125,6 +125,11 @@ const DatePickerProps = {
     disabledTips: {
         type: String,
         default: '请选择日期'
+    },
+    // 范围类型是否仅显示单个看板 - 用于不允许跨年、跨月的情况
+    singlePanel: {
+        type: Boolean,
+        default: false
     }
 }
 
