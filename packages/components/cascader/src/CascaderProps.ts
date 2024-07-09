@@ -1,5 +1,6 @@
 import type {PropType, Ref} from 'vue'
 import {Flow} from "../../utils/types";
+import {PopoverProps} from "../../popover";
 
 type CascaderNodeValue = string | number;
 type CascaderNodePathValue = CascaderNodeValue[]
@@ -175,7 +176,12 @@ const CascaderProps = {
     multiplePopverMaxHeight: {
         type: Number,
         default: 360
-    }
+    },
+    // 同popover属性
+    popoverAttrs: {
+        type: Object as PropType<PopoverProps>,
+        default: () => ({})
+    },
 }
 
 export {CascaderProps, Trigger};

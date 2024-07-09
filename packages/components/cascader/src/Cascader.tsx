@@ -34,6 +34,7 @@ import {FormItemContextKey} from '../../utils/injectionKey'
 import {vEllipsis} from '../../utils/ellipsis'
 import {useZIndex} from '../../utils/z-index'
 import Tag from "../../selectHeader/src/Tag";
+import Popover from "../../popover/src/Popover";
 
 const Cascader: any = defineComponent({
     name: 'Cascader',
@@ -916,7 +917,7 @@ const Cascader: any = defineComponent({
                 </div>
             )
             // 滚动条区域
-            const popup = (
+            const popup = () => (
                 <div
                     ref="popup"
                     class="m-select-menu"
@@ -946,14 +947,30 @@ const Cascader: any = defineComponent({
                     </Transition>
                 </Teleport>
             )
-            return (
+            const defaultDom = () => (
                 <div
                     ref="target"
-                    class="m-cascader"
+                    class={['m-cascader']}
                 >
                     {inputUI}
-                    {window}
                 </div>
+            )
+
+            return (
+                <Popover
+                    {...props.popoverAttrs}
+                    transition="m-datepicker-zoom"
+                    trigger="manually"
+                    isOpen={selfOpen.value}
+                    showArrow={false}
+                    placement="bottom-start"
+                    class="m-select-window"
+                >
+                    {{
+                        default: () => defaultDom(),
+                        content: () => popup()
+                    }}
+                </Popover>
             )
         }
 
