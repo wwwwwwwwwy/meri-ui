@@ -43,7 +43,7 @@ sidebarDepth: 2
 | change | (value: string) | 输入框输入回调 |
 | focus | (ev: Event) | 获取焦点回调 |
 | input | (ev: Event) | 失去焦点回调 |
-| clear |             | 清空按钮回调 |
+| clear |  (value: string,type:string) | 清空按钮回调，type有值代表内部clear触发，没值代表手动调用clearInp |
 | select | (obj: sugggestion) | 选择下拉回调 |
 
 ## expose

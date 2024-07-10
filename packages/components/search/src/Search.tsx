@@ -196,7 +196,7 @@ const Search = defineComponent({
 			onBlur
 		}
 		// 清空
-		const clearInp = (event: Event) => {
+		const clearInp = (type?:string) => {
 			modelValue.value = ''
 			if (openPopup.value) {
 				getSuggestions()
@@ -206,7 +206,7 @@ const Search = defineComponent({
 				emit('change', modelValue.value)
 			}
 			emit("update:modelValue", "");
-			emit('clear', '');
+			emit('clear', '',type);
 		}
 		//回车
 		const enterConfirm = () => {
@@ -284,7 +284,7 @@ const Search = defineComponent({
 				<span class={[
 					'm-search-icon clear',
 					props.disabled && 'disabled',
-				]} onClick={clearInp}>
+				]} onClick={() => clearInp('in')}>
 					<IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} />
 				</span>
 			) : ''
