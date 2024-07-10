@@ -408,7 +408,7 @@ const Table = defineComponent({
 			} else {
 				// 弹窗对应的变量
 				tooltipStyle = {
-					position: 'absolute',
+					position: 'fixed',
 					top: `${tableSize.top.value}px`,
 					left: `${tableSize.left.value}px`,
 					width: `${tableSize.width.value}px`,
