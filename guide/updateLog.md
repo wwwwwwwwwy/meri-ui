@@ -437,3 +437,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 SelectCreate] 添加autoCreateOption属性
 -   3.2.51
     - 组件[日期 DatePicker] 新增singlePanel属性，控制范围类型是否仅显示单个看板（用于不允许跨年、跨月的情况）
+-   3.2.52
+    - 组件[搜索 Search] 扩展clear事件回调参数，区分是内部触发还是手动清空时候触发
