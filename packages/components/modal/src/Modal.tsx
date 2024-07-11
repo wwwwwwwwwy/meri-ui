@@ -198,9 +198,7 @@ const Modal = defineComponent({
             if (props.maxHeight) {
                 maxHeight = props.maxHeight
             } else {
-                if (parseInt(props.topY)) {
-                    maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
-                }
+                maxHeight = offsetHeight?.value - (headerHeight1 + footerHeight1 + topYHeight)
             }
             return `${maxHeight}px`
         })
