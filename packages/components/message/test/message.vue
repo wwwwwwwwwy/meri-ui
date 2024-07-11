@@ -1,4 +1,5 @@
 <template>
+	<m-button type="primary" @click="openSuccessTitle">支持传递标题</m-button>
 	<m-button type="primary" @click="openDefaultMessage">普通信息提示</m-button>
 	<m-button type="primary" @click="closeAll">关闭所有</m-button>
 	<m-button type="primary" @click="success">成功信息提示</m-button>
@@ -16,13 +17,15 @@ import { $Message } from '../index'
 export default defineComponent({
 	components: {},
 	setup() {
+		const openSuccessTitle = () => {
+			$Message.success('仅传递标题')
+		}
 		const closeAll = () => {
 			$Message.closeAll()
 		}
 		const openOneCustomIcon = () => {
 			$Message.customIcon({
 				title: '成功信息提示，',
-				showClose: true,
 				duration: 3000,
 				customIcon: 'IconMeriComponentShow',
 				className: 'message_custom',
@@ -94,6 +97,7 @@ export default defineComponent({
 			})
 		}
 		const success = () => {
+			// $Message.success('成功信息提示成功信息提示成功信息提示')
 			$Message.success({
 				title: '成功信息提示成功信息提示成功信息提示',
 				showClose: true,
@@ -127,7 +131,8 @@ export default defineComponent({
 			openAreaDefault,
 			openCustomIcon,
 			openOneCustomIcon,
-			closeAll
+			closeAll,
+			openSuccessTitle
 		}
 	}
 })

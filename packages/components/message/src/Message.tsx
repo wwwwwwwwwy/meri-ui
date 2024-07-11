@@ -291,7 +291,7 @@ function handleData(type: string, obj: Object): void {
 	}
 	let id = create_uuid()
 	state.arr.unshift(0)
-	state.messageList.unshift({ type, ...obj, id })
+	state.messageList.unshift({ type, ...obj, id, showClose: obj.showClose === false ? false : true })
 	// 数据删除
 	setTimeout(() => {
 		if (state.messageList.length > 0) {
@@ -331,24 +331,24 @@ class MessageClass implements MessageImplements {
 		handleData('closeAll')
 	}
 	// 普通提示
-	success(obj: object): void {
-		handleData('success', { ...obj })
+	success(obj: object | string): void {
+		handleData('success', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 	// 错误提示
 	error(obj: object): void {
-		handleData('error', { ...obj })
+		handleData('error', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 
 	Info(obj: object): void {
-		handleData('info', { ...obj })
+		handleData('info', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 
 	Default(obj: object): void {
-		handleData('default', { ...obj })
+		handleData('default', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 
 	customIcon(obj: object): void {
-		handleData('customIcon', { ...obj })
+		handleData('customIcon', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 }
 
