@@ -443,3 +443,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[对话框 Modal]修复默认的maxHeight
 -   3.2.54
     - 组件[全局消息 Message] 更改显示关闭按钮默认值，支持仅传递标题
+-   待发版
+    - 组件[级联选择 Cascader] 新增懒加载功能

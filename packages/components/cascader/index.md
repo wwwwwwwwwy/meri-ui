@@ -7,7 +7,6 @@ sidebarDepth: 2
 
 # 级联选择器 Cascader
 
-
 ## 单选级联
 
 <demo src="./test/cascader.vue" langue="vue"  title="单选级联选择" desc="v-model 的值为当前被选中的 item 的 id 属性值">
@@ -25,8 +24,6 @@ sidebarDepth: 2
 <demo src="./test/showAllLevels.vue" langue="vue"  title="选中结果只显示最后一级" desc="通过showAllLevels为false设置选中项只显示最后一级的标签，而不是选中项所在的完整路径">
 </demo>
 
-
-
 ## 多选级联
 
 <demo src="./test/multiple.vue" langue="vue"  title="多种回显风格" desc="设置multiple属性开启多选模式">
@@ -42,75 +39,86 @@ sidebarDepth: 2
 <demo src="./test/width.vue" langue="vue"  title="自定义宽度" desc="通过width设置选择框宽度">
 </demo>
 
-
 ## 自定义分隔符
+
 <demo src="./test/separator.vue" langue="vue"  title="自定义分隔符" desc="通过rangeSeparator设置选中结果分隔符">
 </demo>
 
 ## 自定义弹出方向(待完善)
+
 <demo src="./test/placement.vue" langue="vue"  title="自定义弹出方向" desc="通过placement自定义下拉框弹出方向">
 </demo>
 
 ## 子父级不联动
+
 <demo src="./test/checkStrictly.vue" langue="vue"  title="子父级不联动" desc="设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级">
 </demo>
 
 ## 仅末级显示复选框（多选）
+
 <demo src="./test/lastStage.vue" langue="vue"  title="仅末级显示复选框" desc="设置lastStage属性为true，设置仅仅末级显示复选框">
 </demo>
 
 ## 自定义节点右侧标签
+
 <demo src="./test/label.vue" langue="vue"  title="自定义右侧显示内容" desc="设置数据项label对象来设置右侧显示内容，label.style自定义样式">
 </demo>
 
 ## 简易样式
+
 <demo src="./test/simple.vue" langue="vue"  title="开启简易样式" desc="仅样式不同，其它交互和普通类型一致">
 </demo>
 
+## 懒加载
+
+<demo src="./test/load.vue" langue="vue"  title="懒加载" desc="">
+</demo>
 
 ## API
 
 ### Attributes
 
-| 名称               | 类型              | 可选值         | 默认值                    | 说明                                         |
-| ------------------ |-----------------|-------------|------------------------|--------------------------------------------|
-| modelValue/v-model | string/string[] | --          | ''/[]                  | 绑定值, 单选是字符串, 多选是字符串数组                      |
-| options            | Item[]          | --          | []                     | 下拉列表选项数组, item 类型`{id:string,name:string}` |
-| disabled           | boolean         | --          | false                  | 禁用整个组件                                     |
-| caption             | string          | --          | ''                     | 前置标签                                       |
-| clearable          | boolean         | --          | true                   | 是否可以清空                                     |
-| multiple           | boolean         | --          | false                  | 是否多选                                       |
-| showSelectCount    | boolean         | true/false  | true                   | 仅开启多选有效,是否仅仅显示选中数量                         |
-| placeholder        | string          | --          | '请选择'&#124; '搜索或选择'    | <br />                                     |
-| maxTagCount        | number          | --          | 1                      | 最多显示多少个，默认显示一个, tag 剩余的显示+n ，0 表示全部展开      |
-| trigger            | string          | click/hover | click                  | 触发方式                                       |
-| popoverClass       | string          | --          | ''                     | 设置下拉框的class                                |
-| rangeSeparator     | string          | --          | ' / '                  | 选中结果连接符                                    |
-| width              | number          | --          | 300                    | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px)    |
-| lastStage          | boolean         | --          | false                  | 设置lastStage属性为true，设置仅仅末级显示复选框             |
-| checkStrictly       | boolean         | --          | false                  | 设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级 |
-| valueKey       | string          | --          | id                     | 属性自定义数据字段                                  |
-| labelKey       | string          | --          | name                   | 属性自定义数据字段                                  |
-| childrenKey       | string          | --          | children               | 属性自定义数据字段                                  |
-| multipleTagsMaxHeight   | number          | --          | 0                      | 多选tags最大高度，超出出现滚动条，默认高度自动撑开                |
-| dropPanelSingleWidth   | number          | --          | 0                      | 下拉看板每一层级的宽度，默认为width的一半                    |
-| placeholderStyle   | object          | --          | "{color: 'var(--gray-400)'}" | 自定义placeholder样式                           |
-| teleportTo   | string,object   | --          | body                   | 下拉看板渲染到指定元素下                               |
-| simpleStyle   | boolean         | --          | false                        | 开启简易样式                                     |
+| 名称                    | 类型              | 可选值         | 默认值                          | 说明                                         |
+|-----------------------|-----------------|-------------|------------------------------|--------------------------------------------|
+| modelValue/v-model    | string/string[] | --          | ''/[]                        | 绑定值, 单选是字符串, 多选是字符串数组                      |
+| options               | Item[]          | --          | []                           | 下拉列表选项数组, item 类型`{id:string,name:string}` |
+| disabled              | boolean         | --          | false                        | 禁用整个组件                                     |
+| caption               | string          | --          | ''                           | 前置标签                                       |
+| clearable             | boolean         | --          | true                         | 是否可以清空                                     |
+| filterable            | boolean         | --          | false                        | 是否支持搜索                                     |
+| multiple              | boolean         | --          | false                        | 是否多选                                       |
+| showSelectCount       | boolean         | true/false  | true                         | 仅开启多选有效,是否仅仅显示选中数量                         |
+| placeholder           | string          | --          | '请选择'&#124; '搜索或选择'          | <br />                                     |
+| maxTagCount           | number          | --          | 1                            | 最多显示多少个，默认显示一个, tag 剩余的显示+n ，0 表示全部展开      |
+| trigger               | string          | click/hover | click                        | 触发方式                                       |
+| popoverClass          | string          | --          | ''                           | 设置下拉框的class                                |
+| rangeSeparator        | string          | --          | ' / '                        | 选中结果连接符                                    |
+| width                 | number          | --          | 300                          | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px)    |
+| lastStage             | boolean         | --          | false                        | 设置lastStage属性为true，设置仅仅末级显示复选框             |
+| checkStrictly         | boolean         | --          | false                        | 设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级 |
+| valueKey              | string          | --          | id                           | 属性自定义数据字段                                  |
+| labelKey              | string          | --          | name                         | 属性自定义数据字段                                  |
+| childrenKey           | string          | --          | children                     | 属性自定义数据字段                                  |
+| multipleTagsMaxHeight | number          | --          | 0                            | 多选tags最大高度，超出出现滚动条，默认高度自动撑开                |
+| dropPanelSingleWidth  | number          | --          | 0                            | 下拉看板每一层级的宽度，默认为width的一半                    |
+| placeholderStyle      | object          | --          | "{color: 'var(--gray-400)'}" | 自定义placeholder样式                           |
+| teleportTo            | string,object   | --          | body                         | 下拉看板渲染到指定元素下                               |
+| simpleStyle           | boolean         | --          | false                        | 开启简易样式                                     |
+| loadData              | function        | --          | --                           | 懒加载（与filterable不可同时使用）                     |
 
 ### Events
 
-| 名称    | 回调参数                       | 说明                                   |
-| ------- | ------------------------------ | -------------------------------------- |
-| change  | (value: string&#124; string[]) | 绑定值变化时触发                       |
-| removeTag  | (value: Item)              | tag 的移除事件, 返回被移除的 Item 对象 |
-| clear   | --                             | clear 事件                             |
-| blur    | --                             | blur 事件                              |
-| focus   | --                             | focus 事件                             |
+| 名称        | 回调参数                           | 说明                        |
+|-----------|--------------------------------|---------------------------|
+| change    | (value: string&#124; string[]) | 绑定值变化时触发                  |
+| removeTag | (value: Item)                  | tag 的移除事件, 返回被移除的 Item 对象 |
+| clear     | --                             | clear 事件                  |
+| blur      | --                             | blur 事件                   |
+| focus     | --                             | focus 事件                  |
 
 ### Function
 
-| 方法名 | 说明                                   | 参数 |
-| ------ | -------------------------------------- | ---- |
-| focus  | 使选择器的输入框获取焦点, 并打开下拉框 | -    |
-| blur   | 使选择器的输入框失去焦点, 并隐藏下拉框 | -    |
+| 方法名   | 说明                   | 参数 |
+|-------|----------------------|----|
+| focus | 使选择器的输入框获取焦点, 并打开下拉框 | -  |
+| blur  | 使选择器的输入框失去焦点, 并隐藏下拉框 | -  |

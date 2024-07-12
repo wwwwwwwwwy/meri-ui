@@ -14,7 +14,7 @@ interface CascaderOption extends Record<string, unknown> {
     name?: CascaderNodeValue
     children?: CascaderOption[]
     disabled?: boolean
-    leaf?: boolean
+    isLeaf?: boolean
 }
 
 enum Trigger {
@@ -182,6 +182,11 @@ const CascaderProps = {
         type: Object as PropType<PopoverProps>,
         default: () => ({})
     },
+    // 懒加载
+    loadData: {
+        type: Object,
+        default: () => null
+    }
 }
 
 export {CascaderProps, Trigger};

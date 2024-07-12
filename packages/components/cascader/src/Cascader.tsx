@@ -22,7 +22,8 @@ import {
     IconMeriComponentArrowDown,
     IconMeriComponentChevronRight,
     IconMeriComponentClose,
-    IconMeriComponentCancel
+    IconMeriComponentCancel,
+    IconMeriComponentButtonGrey
 } from 'meri-icon'
 import 'meri-icon/lib/style.css'
 import MCheckbox from '../../checkbox'
@@ -82,10 +83,12 @@ const Cascader: any = defineComponent({
                 item.id = props.valueKey ? item[props.valueKey] : item.id
                 item.name = props.labelKey ? item[props.labelKey] : item.name
                 item.children = props.childrenKey ? item[props.childrenKey] : item.children
+                // 加载中
+                item.loading = false
                 // 是否是叶子节点
-                item.isLeaf = true
+                item.isLeaf = false
                 if (Array.isArray(item.children) && !!item.children.length) {
-                    item.isLeaf = false
+                    // item.isLeaf = false
                     helpGetTreeData(item.children, item, level + 1)
                 }
                 // 获取平铺结构数据
@@ -310,62 +313,90 @@ const Cascader: any = defineComponent({
             itemList = reactive([newDataList])
         }
 
+        // 帮助方法 - 单选选中回填
+        const helpSetSingleSelect = (item: any, close = false) => {
+            if (!props.multiple) {
+                let fullpath: any = []
+                helpGetFullPath(item, fullpath)
+                props.showAllLevels
+                    ? (inputValue.value = fullpath
+                        .map((o: any) => o.name)
+                        .reverse()
+                        .join(props.rangeSeparator))
+                    : (inputValue.value = item.name)
+
+                // 单选 - 触发选中事件
+                emit('update:modelValue', item.id)
+                emit('change', item, event)
+                nextTick(() => {
+                    FormItemContext && FormItemContext?.validate('change').catch(() => {
+                    })
+                })
+                // 获取当前选中项所有父级id列表
+                selectParentIdsClone.value = fullpath.map((o: any) => o.id)
+                // 关闭下拉框
+                close && (selfOpen.value = false)
+            }
+        }
+
         // 事件 - 点击显示子级
-        const handleClick = (item: any, level: number, event: Event) => {
+        const handleClick = async (item: any, level: number, event: Event) => {
             // if (item.disabled) return
             if (Array.isArray(itemList)) {
-                // 是否有子集
-                const isHasChildren = Array.isArray(item.children) && item.children.length
+                // 1. 删除已有的展开项
+                isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
+                // 懒加载
+                if (props.loadData && !(Array.isArray(item.children) && item.children.length) && !item.isLeaf) {
+                    // 多选时，仅支持末级可选、子父级不联动的情况
+                    if (props.multiple && !props.checkStrictly) return
+                    if (!item.isLeaf) {
+                        item.loading = true;
+                        await props.loadData([item])
+                        item.loading = false;
+                        if (Array.isArray(item.children) && item.children) {
+                            itemList.push(item.children.map((child: any) => (Object.assign(child, {parent: item}))))
+                            // 1. 任何一级都可选，选中回填
+                            if (props.checkStrictly) {
+                                helpSetSingleSelect(item)
+                            }
+                        } else {
+                            // 2. 末级选中回填
+                            item.isLeaf = true
+                            helpSetSingleSelect(item)
+                        }
+                    }
+                } else {
+                    // 2. 展开子节点:(1)有子节点；&& (2)仅末级可选；&& (3)点击触发展开； || (4)禁用
+                    // 是否有子集
+                    const isHasChildren = Array.isArray(item.children) && item.children.length
 
-                //0.有子集、hover方式触发、仅末级可选点击事件失效
-                if (isHasChildren && props.trigger === Trigger.HOVER && !props.checkStrictly) return
-                if (!isHasChildren && (item.disabled || props.multiple)) return
-
-
+                    //0.有子集、hover方式触发、仅末级可选点击事件失效
+                    if (isHasChildren && props.trigger === Trigger.HOVER && !props.checkStrictly) return
+                    if (!isHasChildren && (item.disabled || props.multiple)) return
+                    if (
+                        isHasChildren &&
+                        !props.checkStrictly &&
+                        props.trigger === Trigger.CLICK ||
+                        props.multiple ||
+                        item.disabled
+                    ) {
+                        // 2.1 从右往左;2.2 从左往右
+                        isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children)
+                        // 事件 - 展开子节点
+                        emit('expandChange', item, event)
+                    } else {
+                        //3. 叶子节点/可选中的非叶子节点，带着父级路径回显到input框中
+                        if (!props.multiple) {
+                            helpSetSingleSelect(item, true)
+                        }
+                        selectId.value = item.id
+                        isNeedRefreshWatch.value = false
+                    }
+                }
+                // 获取当前选中项所有父级id列表
                 // 获取完整路径
                 let fullpath: any = []
                 helpGetFullPath(item, fullpath)
-                // 1. 删除已有的展开项
-                isFromRight.value ? itemList.splice(0, level) : itemList.splice(level + 1)
-
-                // 2. 展开子节点:(1)有子节点；&& (2)仅末级可选；&& (3)点击触发展开； || (4)禁用
-                if (
-                    isHasChildren &&
-                    !props.checkStrictly &&
-                    props.trigger === Trigger.CLICK ||
-                    props.multiple ||
-                    item.disabled
-                ) {
-                    // 2.1 从右往左;2.2 从左往右
-                    isFromRight.value ? itemList.unshift(item.children) : itemList.push(item.children)
-                    // 事件 - 展开子节点
-                    emit('expandChange', item, event)
-                } else {
-                    //3. 叶子节点/可选中的非叶子节点，带着父级路径回显到input框中
-                    if (!props.multiple) {
-                        props.showAllLevels
-                            ? (inputValue.value = fullpath
-                                .map((o: any) => o.name)
-                                .reverse()
-                                .join(props.rangeSeparator))
-                            : (inputValue.value = item.name)
-
-                        // 单选 - 触发选中事件
-                        emit('update:modelValue', item.id)
-                        emit('change', item, event)
-                        nextTick(() => {
-                            FormItemContext && FormItemContext?.validate('change').catch(() => {
-                            })
-                        })
-                        // 获取当前选中项所有父级id列表
-                        selectParentIdsClone.value = fullpath.map((o: any) => o.id)
-                        // 关闭下拉框
-                        selfOpen.value = false
-                    }
-                    selectId.value = item.id
-                    isNeedRefreshWatch.value = false
-                }
-                // 获取当前选中项所有父级id列表
                 selectParentIds.value = fullpath.map((o: any) => o.id)
             }
         }
@@ -879,7 +910,7 @@ const Cascader: any = defineComponent({
                                                             handleRowMuouseenter(item, level, event)
                                                         }}
                                                     >
-													{(props.lastStage ? props.multiple && item.isLeaf : props.multiple) && (
+													{(props.lastStage ? props.multiple && !(Array.isArray(item.children) && item.children.length) : props.multiple) && (
                                                         <MCheckbox
                                                             v-model={item.checked}
                                                             disabled={item.disabled}
@@ -898,9 +929,13 @@ const Cascader: any = defineComponent({
                                                             class="m-cascader__list_item-label"
                                                             style={item.label?.style}>{item.label?.text}</span>
                                                             {/*有子集的显示右侧的展开箭头*/}
-                                                            {Array.isArray(item.children) && !!item.children.length && (
-                                                                <IconMeriComponentChevronRight color={selectParentIds.value.includes(item.id) ? '#246fe5' : '#8B949E'}/>
-                                                            )}
+                                                            {props.loadData ? (item.loading ?
+                                                                    <IconMeriComponentButtonGrey class="loading-icon"/> :
+                                                                    !item.isLeaf &&
+                                                                    <IconMeriComponentChevronRight color={selectParentIds.value.includes(item.id) ? '#246fe5' : '#8B949E'}/>) :
+                                                                Array.isArray(item.children) && !!item.children.length && (
+                                                                    <IconMeriComponentChevronRight color={selectParentIds.value.includes(item.id) ? '#246fe5' : '#8B949E'}/>
+                                                                )}
 													</span>
 												</span>
 

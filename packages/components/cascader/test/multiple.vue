@@ -1,15 +1,15 @@
 <template>
   <div class="select">
-    <section>
-      <div>基础多选tempalte风格</div>
-      <m-cascader
-          multiple
-          :showSelectCount="false"
-          :options="list"
-          caption="标签标签"
-          :maxTagWidth="78"
-      ></m-cascader>
-    </section>
+<!--    <section>-->
+<!--      <div>基础多选tempalte风格</div>-->
+<!--      <m-cascader-->
+<!--          multiple-->
+<!--          :showSelectCount="false"-->
+<!--          :options="list"-->
+<!--          caption="标签标签"-->
+<!--          :maxTagWidth="78"-->
+<!--      ></m-cascader>-->
+<!--    </section>-->
     <section>
       <div>回显tag模式(可自定义标签宽度)</div>
       <m-cascader
