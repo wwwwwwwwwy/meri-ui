@@ -133,7 +133,7 @@
 	border-radius: calc(4 * var(--border-x));
 	// border: solid var(--border-x) var(--gray-300);
 	// overflow: hidden;
-	border-left: solid var(--border-x) var(--gray-300);
+	// border-left: solid var(--border-x) var(--gray-300);
 	// border-right: solid var(--border-x) var(--gray-300);
 
 	// border-bottom: 1px solid var(--gray-300);
@@ -170,6 +170,7 @@
 	.@{meri-element}{
 		border-top: solid var(--border-x) var(--gray-300);
 		border-bottom: 1px solid var(--gray-300);
+		border-left: solid var(--border-x) var(--gray-300);
 	}
 
 	&-scroll {
@@ -310,6 +311,10 @@
 	font-size: 14px;
 	z-index: 1;
 	background: var(--gray-0);
+	box-sizing:border-box;
+
+
+	border-left: solid var(--border-x) var(--gray-300);
 
 	overflow-y: overlay;
 
@@ -418,36 +423,12 @@
 		}
 	}
 
-	// 表格行hover Active 显示高亮
-	&-tr:hover {
-		.@{meri-element}-td {
-			background: rgb(236,239,240);
-			// border-top-color: transparent;
-
-			&:first-child {
-				border-top-left-radius: 4px;
-				border-bottom-left-radius: 4px;
-			}
-
-			&:last-child {
-				border-top-right-radius: 4px;
-				border-bottom-right-radius: 4px;
-			}
-		}
-
-		& + tr {
-			.@{meri-element}-td {
-				// border-top-color: transparent;
-			}
-		}
-	}
-
 	&-tr {
 		height: var(--line-height);
 		max-height: var(--line-height);
 		&&-active {
 			.@{meri-element}-td {
-				background: var(--blue-100);
+				background: var(--blue-100) !important;
 				border-top-color: transparent;
 
 				&:first-child {
@@ -465,6 +446,24 @@
 				.@{meri-element}-td {
 					border-top-color: transparent;
 				}
+			}
+		}
+	}
+
+		// 表格行hover Active 显示高亮
+	&-tr:hover {
+		.@{meri-element}-td {
+			background: rgb(236,239,240) !important;
+			// border-top-color: transparent;
+
+			&:first-child {
+				border-top-left-radius: 4px;
+				border-bottom-left-radius: 4px;
+			}
+
+			&:last-child {
+				border-top-right-radius: 4px;
+				border-bottom-right-radius: 4px;
 			}
 		}
 	}

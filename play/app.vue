@@ -1,63 +1,107 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :tooltipPosition="'fixed'" :checkbox="true">
-			<template #tooltip="{ checkeds }">
-				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
-				<m-button>下载</m-button>
-				<m-button>删除</m-button>
-				(这块内容是插槽自己填写)
-			</template>
-		</m-table>
+	<div style="width: 100%">
+		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
+		<m-tabs type="line" :data="items1" :style="{ width: '375px' }" v-model="on" />
 	</div>
+
+	<div style="width: 100%">
+		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
+		<m-tabs type="segment" :data="items1" :style="{ width: '375px' }" v-model="on" />
+	</div>
+
+	<div style="width: 100%">
+		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
+		<m-tabs type="border" :data="items1" :style="{ width: '375px' }" v-model="on" />
+	</div>
+	<!--  <m-tabs :data="items" v-model="on" size="large"/>-->
 </template>
 
+<script setup lang="ts">
+import { ref, h, render } from 'vue'
 
-<script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-	components: {},
-	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
+const on = ref('3')
 
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				sorter: !index,
-				weight: 1
-			}))
-		)
-
-		return { list, data }
+const items1 = ref<any[]>([
+	{
+		id: '1',
+		name: `页签一`,
+		disabled: false
+	},
+	{
+		id: '2',
+		name: `页签二`,
+		disabled: true
+	},
+	{
+		id: '3',
+		name: `页签三322`,
+		disabled: false
+		// renderSlot: {
+		//   html: `<div>(<span style="color: red">23</span>/100)</div>`,
+		// }
+		// renderSlot: {
+		//   component: h(MLogo, {count: 10, show: true}),
+		//   style: {
+		//     margin: '-7px 0px 4px 16px'
+		//   }
+		// },
+	},
+	{
+		id: '4',
+		name: `页签四`,
+		disabled: false
+	},
+	{
+		id: '5',
+		name: `页签五`
+	},
+	{
+		id: '6',
+		name: `页签六333`
+	},
+	{
+		id: '7',
+		name: `页签七`
 	}
-})
+])
+
+const items2 = ref<any[]>([
+	{
+		id: '1',
+		name: `页签一`,
+		disabled: false,
+		slotName: 'name'
+	},
+	{
+		id: '2',
+		name: `页签二`,
+		disabled: true
+	},
+	{
+		id: '3',
+		name: `页签三322`,
+		disabled: false,
+		renderSlot: {
+			style: {
+				margin: '-7px 0px 4px 16px'
+			}
+		}
+	},
+	{
+		id: '4',
+		name: `页签四`,
+		disabled: false
+	},
+	{
+		id: '5',
+		name: `页签五`,
+		renderSlot: {
+			html: `<div>(<span style="color: red">23</span>/100)</div>`
+		}
+	},
+	{
+		id: '6',
+		name: `页签六333`
+	}
+])
 </script>
-<style scoped>
-.container {
-	width: 100%;
-	height: 23450px;
-	margin-top: 3200px;
-}
-</style>
