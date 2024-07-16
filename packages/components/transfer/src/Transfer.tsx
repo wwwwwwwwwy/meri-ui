@@ -14,13 +14,35 @@ const Transfer = defineComponent({
         ellipsis: vEllipsis
     },
     setup(props, {slots, attrs, emit}) {
+        const labelKey = attrs?.props?.label || 'name'
+
+        // 帮助方法 - 处理数据
+        const helpGetTreeData = (treeData: any[], result: any[]) => {
+            treeData.forEach((item: any) => {
+                const rItem = {
+                    id: item.id,
+                    [labelKey]: item[labelKey],
+                    name: item[labelKey],
+                } as any
+
+                if (item.children) {
+                    rItem.children = []
+                    helpGetTreeData(item.children, rItem.children)
+                }
+                result.push(rItem)
+            })
+        }
+
+
         const treeProps = reactive({
             ...props,
             ...attrs,
             multiple: true,
             checkStrictly: !props.linkage,
-            data: _.cloneDeep(props.data)
+            data: []
         })
+        helpGetTreeData(props.data, treeProps.data)
+
         // 左侧树组件绑定的modelValue值
         let treeModelValue = [] as string[];
         let isNextTick = false;
@@ -134,7 +156,7 @@ const Transfer = defineComponent({
         // 帮助方法 - 设置默认选中项
         const helpSetDefaultValue = () => {
             if (Array.isArray(props.modelValue) && props.modelValue.length) {
-                treeModelValue = _.cloneDeep(props.modelValue);
+                // treeModelValue = _.cloneDeep(props.modelValue);
                 let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
                 // 设置子集选中
                 props.linkage && helpSetChildrenChecked(selectedRows)
@@ -321,7 +343,11 @@ const Transfer = defineComponent({
 
         // 1. 监听数据变化
         watch(() => props.data, (newData) => {
-            treeProps.data = _.cloneDeep(newData);
+            console.log("执行", newData)
+            // treeProps.data = _.cloneDeep(newData);
+            treeProps.data = []
+            helpGetTreeData(newData, treeProps.data)
+
             nodeList = flatten(treeProps.data, 0, null);
             helpSetDefaultValue();
         }, {deep: true, immediate: true})

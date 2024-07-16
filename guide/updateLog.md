@@ -445,3 +445,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[全局消息 Message] 更改显示关闭按钮默认值，支持仅传递标题
     - 组件[级联选择 Cascader] 新增懒加载功能
     - 组件[日期 DatePicker] type="datetimerange"完善scope功能
+    - 组件[对话框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题
