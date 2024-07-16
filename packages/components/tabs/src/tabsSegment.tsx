@@ -146,6 +146,11 @@ export default defineComponent({
 			useResizeObserver(navScroll, entries => {
 				isOverflow(navScroll) ? (visibleTrigger.value = true) : (visibleTrigger.value = false)
 				setBarStyle()
+                if(props.scrollPosition==='start'){
+                    iconClick('left')
+                }else if(props.scrollPosition==='end'){
+                    iconClick('right')
+                }
 			})
 		}
 

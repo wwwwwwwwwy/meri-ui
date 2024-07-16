@@ -20,7 +20,7 @@
 
 	<div style="width: 100%">
 		<div style="color: #ffa53d; margin-bottom: 10px">size：large + 设置长度显示左右箭头：</div>
-		<m-tabs :data="items2" type="border" :style="{ width: '658px' }" v-model="on2" size="large"></m-tabs>
+		<m-tabs :data="items2" type="border" :style="{ width: '658px' }" :scrollPosition="'end'" v-model="on2" size="large"></m-tabs>
 	</div>
 
 	<div style="width: 100%">
@@ -123,7 +123,7 @@ export default defineComponent({
 		])
 
 		const on = ref('1')
-		const on2 = ref('1')
+		const on2 = ref('12')
 
 		return { items, on, on2, items2 }
 	}

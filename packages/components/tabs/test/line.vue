@@ -1,7 +1,7 @@
 <template>
 	<div style="width: 100%">
 		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
-		<m-tabs :data="items1" :style="{ width: '375px' }" v-model="on" />
+		<m-tabs :data="items1" :style="{ width: '375px' }" :scrollPosition="'end'" v-model="on" />
 	</div>
 
 	<div style="width: 100%">
@@ -18,7 +18,7 @@
 import { ref, h, render } from 'vue'
 import MBadge from '../../badge'
 
-const on = ref('3')
+const on = ref('6')
 
 const items1 = ref<any[]>([
 	{

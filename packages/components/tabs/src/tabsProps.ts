@@ -34,5 +34,10 @@ export const tabsProps = {
     style: {
         type: Object as PropType<Record<string, any>>,
         default: () => {}
+    },
+    // 滑块滚动最终停留的位置
+    scrollPosition:{
+        type: String,
+        default: 'start'
     }
 };
