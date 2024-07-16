@@ -97,7 +97,6 @@ const DaterangePanel = defineComponent({
 
         // 点击确定后的结果
         const confirmResult = computed(() => {
-            debugger
             const {startTime, endTime} = selectResult.value;
             let startResult = startTime;
             let endResult = endTime;
@@ -338,11 +337,9 @@ const DaterangePanel = defineComponent({
                 // 1. 选中开始时间和scope开始时间相同
                 if (dateStart === startTime) {
                     firstScopeTime = `${timeStart}-23:59:59`;
-                    secondScopeTime = ''
                 }
                 // 2. 选中的结束时间和scope结束时间相同
                 if (dateEnd === endTime) {
-                    firstScopeTime = '';
                     secondScopeTime = `00:00:00-${timeEnd}`
                 }
             }
