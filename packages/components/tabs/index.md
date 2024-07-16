@@ -40,6 +40,7 @@ sidebarDepth: 2
 | data                  | [ ]    | -                                                 | [ ]    | 选项集合 详细解释如下                          |
 | type                  | string | `line` - `segment` - `border`                     | line   | 类型                                   |
 | size                  | string | `large` - `medium` - `small`                      | medium | tabs大小，line模式下只有`large` - `medium`可选 |
+| scrollPosition        | string | `start` - `end`                                   | start  | Tab较多的时候，选中滑块滚动最终停留的位置    |
 | item-width            | string | -                                                 | -      | 每一个tabs-item的width设置                 |
 | renderSlot            | object | ` {component:component,html:string,style:object}` | -      | item中的插槽渲染                           |
 | renderPreSlot            | object | ` {component:component,html:string,style:object,iconName: string,iconSize: number,iconColor: string}` | -      | item中的前置插槽渲染 

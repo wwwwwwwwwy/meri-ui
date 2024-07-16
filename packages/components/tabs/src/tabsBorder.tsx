@@ -120,6 +120,11 @@ export default defineComponent({
             // 监听元素变化
             useResizeObserver(navScroll, (entries) => {
                 isOverflow(navScroll) ? visibleTrigger.value = true : visibleTrigger.value = false;
+                if(props.scrollPosition==='start'){
+                    iconClick('left')
+                }else if(props.scrollPosition==='end'){
+                    iconClick('right')
+                }
             })
 
         }

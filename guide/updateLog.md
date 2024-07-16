@@ -441,8 +441,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[搜索 Search] 扩展clear事件回调参数，区分是内部触发还是手动清空时候触发
 -   3.2.53
     - 组件[对话框 Modal]修复默认的maxHeight
--   待发版
+-   3.2.54
     - 组件[全局消息 Message] 更改显示关闭按钮默认值，支持仅传递标题
     - 组件[级联选择 Cascader] 新增懒加载功能
     - 组件[日期 DatePicker] type="datetimerange"完善scope功能
-    - 组件[对话框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题
+    - 组件[页签 Tabs]新增scrollPosition参数,Tab较多的时候，选中滑块滚动最终停留的位置,默认start,可选end。
+-   待发版
+    - 组件[对话框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题 
