@@ -17,7 +17,7 @@ export default defineComponent({
     data.value = [
 			{
 				id: 'SE',
-				name: '强电专业',
+				name: '强电专业222',
 				children: [
 					{
 						id: 'SESD',
@@ -229,7 +229,7 @@ export default defineComponent({
 				children: []
 			}
 		]
-    const selected = ref([])
+    const selected = ref(['SDCU'])
     watch(selected,()=>{
       console.log(selected.value)
     })
