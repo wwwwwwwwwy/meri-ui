@@ -232,7 +232,7 @@ export default defineComponent({
       // 	children: []
       // }
     ]
-    const selected = ref([])
+    const selected = ref(['SDCU'])
     watch(selected, () => {
       console.log(selected.value)
     })

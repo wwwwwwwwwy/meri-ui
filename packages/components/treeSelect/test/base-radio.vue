@@ -2,6 +2,7 @@
   <m-tree-select
     :data="data"
     v-model="selected"
+    @change="handleChange"
   >
 
   </m-tree-select>
@@ -233,7 +234,11 @@ export default defineComponent({
     watch(selected,()=>{
       console.log(selected.value)
     })
-    return { data,selected };
+
+    const handleChange = (data1,data2) => {
+      console.log("触发change事件：",data1,data2)
+    }
+    return { data,selected,handleChange};
   },
 });
 </script>
