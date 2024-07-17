@@ -176,12 +176,14 @@ const TreeSelect = defineComponent({
 			{ immediate: true }
 		)
 		const treeChange = (ids: selectIds[], node: TreeNode, data: any) => {
+			if (!multiple && data) {
+				select.value?.blur()
+				return
+			}
 			nextTick(()=>{
 				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-			if (!multiple && data) {
-				select.value?.blur()
-			}
+
 			emit("change", ids, node,data)
 		}
 		const blur = ()=>{
