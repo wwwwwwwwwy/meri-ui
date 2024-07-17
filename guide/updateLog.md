@@ -447,5 +447,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[日期 DatePicker] type="datetimerange"完善scope功能
     - 组件[页签 Tabs]新增scrollPosition参数,Tab较多的时候，选中滑块滚动最终停留的位置,默认start,可选end。
 -   待发版
-    - 组件[对话框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题 
-    - 组件[对话框 Select] 将下拉框改为Popover组件
+    - 组件[穿梭框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题 
+    - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件
