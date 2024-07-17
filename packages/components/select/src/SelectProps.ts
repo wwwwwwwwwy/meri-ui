@@ -177,7 +177,11 @@ export const selectProps = {
 	beforeClickItem: {
 		type: Function as PropType<BeforeClickItemFn>
 	},
-	tipsTagHandleName: Function
+	tipsTagHandleName: Function,
+	popoverAttrs:{
+		type:Object,
+		default:()=>({})
+	}
 } as const
 
 /* 下拉框的插槽 */

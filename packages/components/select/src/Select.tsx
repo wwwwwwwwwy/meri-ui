@@ -40,6 +40,7 @@ import { FormItemContextKey } from '../../utils/injectionKey'
 import { useZIndex } from '../../utils/z-index'
 
 import 'meri-icon/lib/style.css'
+import Popover from "../../popover/src/Popover";
 
 const Select = defineComponent({
 	name: 'Select',
@@ -494,8 +495,8 @@ const Select = defineComponent({
 			) : null
 
 			/* 滚动条区域 */
-			const popup = (
-				<div ref="popup" class="m-select-menu">
+			const popup = () => (
+				<div ref="popup" class="m-select-menu" style={{...getMenuSizeProp.value}}>
 					{slots.panelHeader?.()}
 					{panelSearch}
 					{slots.default ? (
@@ -534,12 +535,35 @@ const Select = defineComponent({
 				</Teleport>
 			)
 
+			const defaultDom = () => (
+				<div
+					ref="target"
+					class={['m-select-wrap']}
+				>
+					{input}
+				</div>
+			)
+
 			/* 选择器的渲染内容 */
 			return (
-				<div ref="target" class="m-select-wrap">
-					{input}
-					{window}
-				</div>
+				// <div ref="target" class="m-select-wrap">
+				// 	{input}
+				// 	{window}
+				// </div>
+			<Popover
+				{...props.popoverAttrs}
+				transition="m-select-zoom"
+				trigger="manually"
+				isOpen={selfOpen.value}
+				showArrow={false}
+				placement="bottom-start"
+				class="m-select-window"
+			>
+				{{
+					default: () => defaultDom(),
+					content: () => popup()
+				}}
+			</Popover>
 			)
 		}
 	}
