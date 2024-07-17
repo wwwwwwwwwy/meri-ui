@@ -7,6 +7,7 @@
       :data="transferData.treeData"
       :props="{label:'moduleName'}"
       v-model="transferData.selectedIds"
+      @change="handleChange"
   ></m-transfer>
 </template>
 <script lang="ts">
@@ -17,7 +18,7 @@ export default defineComponent({
     const transferData = reactive({
       treeData: [],
       value: '',
-      selectedIds: ['1726763389965066241']
+      selectedIds: []
     })
 
     const findSelected = (list: any) => {
@@ -7004,8 +7005,11 @@ export default defineComponent({
       findSelected(transferData.treeData)
     }, 300)
 
+    const handleChange = (data,data2) => {
+      console.log('选中：',data,data2)
+    }
 
-    return {transferData};
+    return {transferData,handleChange};
   }
 });
 </script>

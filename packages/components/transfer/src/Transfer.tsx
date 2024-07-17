@@ -165,6 +165,8 @@ const Transfer = defineComponent({
                     helpGetSelected(selectedRows)
                     isNextTick = true;
                 })
+            } else {
+                isNextTick = true;
             }
         }
 
@@ -174,6 +176,7 @@ const Transfer = defineComponent({
          * @param row 当前选中的数据
          */
         const treeChange = (selected: any, row: TreeNode) => {
+            if(Array.isArray(row)) return;
             helpGetSelected([row])
             if (isNextTick) {
                 emit('update:modelValue', data.selectedData.map(o => o.id))
@@ -343,7 +346,6 @@ const Transfer = defineComponent({
 
         // 1. 监听数据变化
         watch(() => props.data, (newData) => {
-            console.log("执行", newData)
             // treeProps.data = _.cloneDeep(newData);
             treeProps.data = []
             helpGetTreeData(newData, treeProps.data)
