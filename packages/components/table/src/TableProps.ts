@@ -338,6 +338,11 @@ const tooltipPosition = {
 	default: 'absolute'
 }
 
+export const showHeaderCheckbox = {
+	type: Boolean as PropType<boolean>,
+	default: true
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -360,5 +365,6 @@ export default {
 	evenColor,
 	formatter,
 	emptyText,
-	tooltipPosition
+	tooltipPosition,
+	showHeaderCheckbox
 }

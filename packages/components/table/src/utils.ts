@@ -1,5 +1,5 @@
 import { CSSProperties } from 'vue'
-import { get, isArray, isNumber, isUndefined, isNil} from 'lodash'
+import { get, isArray, isNumber, isUndefined, isNil } from 'lodash'
 import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from './TableProps'
 import { Size } from '../../utils/types'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
@@ -140,13 +140,15 @@ export const GetStyleOfColWidth = (width = 48, minWidth?: number, maxWidth?: num
 /**
  * 根据传入的配置返回文字的样式
  * @param rect 矩形配置信息
+ * @param last 是否是最后一个
+ * @param width 需要额外添加的宽度
  */
-export const GetStyleOfCol = (rect: Column, last = false) => {
+export const GetStyleOfCol = (rect: Column, last = false, width = 0) => {
 	// 获取矩形配置
 	const { colWidth, minWidth, maxWidth } = rect
 
 	const style: CSSProperties = {
-		width: colWidth ? `${colWidth}px` : void 0,
+		width: colWidth ? `${colWidth + width}px` : void 0,
 		minWidth: minWidth ? `${minWidth}px` : void 0,
 		maxWidth: maxWidth ? `${maxWidth}px` : void 0
 	}
@@ -811,15 +813,15 @@ export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
  * @param value 值
  */
 export const isNotEmpty = (value: any) => {
- // 如果值为 null 或 undefined，则返回 false  
- if (isNil(value)) {  
-    return false;  
-  }  
- // 如果值为空字符串，则返回 false  
-  if (value ==='') {  
-    return false;  
-  }  
-  
-  // 对于其他情况，返回 true（即使值为 0）  
-  return true; 
+	// 如果值为 null 或 undefined，则返回 false
+	if (isNil(value)) {
+		return false
+	}
+	// 如果值为空字符串，则返回 false
+	if (value === '') {
+		return false
+	}
+
+	// 对于其他情况，返回 true（即使值为 0）
+	return true
 }
