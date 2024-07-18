@@ -449,3 +449,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.57
     - 组件[穿梭框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题 
     - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件
+-   3.2.61
+    - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件bug修复
+-   待发版
+    - 组件[级联选择 Cascader] 新增多选末级节点点击整行选中

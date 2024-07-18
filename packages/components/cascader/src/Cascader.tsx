@@ -369,6 +369,11 @@ const Cascader: any = defineComponent({
                     // 2. 展开子节点:(1)有子节点；&& (2)仅末级可选；&& (3)点击触发展开； || (4)禁用
                     // 是否有子集
                     const isHasChildren = Array.isArray(item.children) && item.children.length
+                    // 补充：多选、末级，点击整行选中
+                    if (props.multiple && !isHasChildren) {
+                        item.checked = item.checked === 'uncheck' ? 'checked' : 'uncheck'
+                        handleCheckChange(item, event)
+                    }
 
                     //0.有子集、hover方式触发、仅末级可选点击事件失效
                     if (isHasChildren && props.trigger === Trigger.HOVER && !props.checkStrictly) return
@@ -392,6 +397,7 @@ const Cascader: any = defineComponent({
                         selectId.value = item.id
                         isNeedRefreshWatch.value = false
                     }
+
                 }
                 // 获取当前选中项所有父级id列表
                 // 获取完整路径
