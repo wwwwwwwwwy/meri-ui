@@ -47,9 +47,9 @@ import {ref} from 'vue'
 
 const selectValue = ref([])
 const selectValue1 = ref([])
-const selectValue2 = ref(['1-1-1', '1-3'])
+const selectValue2 = ref([])
 setTimeout(() => {
-  selectValue2.value.push('1-2')
+  // selectValue2.value.push('1-2')
 }, 3000)
 const list = ref([
   {

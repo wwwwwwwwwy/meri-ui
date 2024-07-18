@@ -39,6 +39,7 @@ import Popover from "../../popover/src/Popover";
 
 const Cascader: any = defineComponent({
     name: 'Cascader',
+    inheritAttrs: false,
     props: CascaderProps,
     emits: ['change', 'expandChange', 'clear', 'removeTag', 'visibleChange', 'focus', 'blur', 'update:modelValue'],
     components: {
@@ -799,6 +800,7 @@ const Cascader: any = defineComponent({
                                             placement="top"
                                             popover-class="cascader-popver"
                                             v-slots={popverSlot}
+                                            append-to=".m-cascader__result"
                                         >
 											{multipleSelected.value.length}
 										</MPopover>
@@ -830,6 +832,7 @@ const Cascader: any = defineComponent({
                                             placement="top"
                                             popover-class="cascader-popver"
                                             v-slots={popverSlot}
+                                            append-to=".m-cascader__result"
                                         >
 											<span class="label">
 												+{multipleSelected.value.length - props.maxTagCount}
@@ -992,6 +995,7 @@ const Cascader: any = defineComponent({
                 <div
                     ref="target"
                     class={['m-cascader']}
+                    {...attrs}
                 >
                     {inputUI}
                 </div>

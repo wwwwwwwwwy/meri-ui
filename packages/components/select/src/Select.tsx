@@ -44,10 +44,11 @@ import Popover from "../../popover/src/Popover";
 
 const Select = defineComponent({
 	name: 'Select',
+	inheritAttrs: false,
 	props: selectProps,
 	emits: selectEmits,
 	/* setup */
-	setup(props, { slots, emit, expose }) {
+	setup(props, { slots,  attrs,emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
 
 		const target = templateRef<HTMLElement>('target', null)
@@ -539,6 +540,7 @@ const Select = defineComponent({
 				<div
 					ref="target"
 					class={['m-select-wrap']}
+					{...attrs}
 				>
 					{input}
 				</div>

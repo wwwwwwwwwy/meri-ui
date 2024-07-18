@@ -249,7 +249,7 @@ const SelectHeader = defineComponent({
 						}
 						const endTag =
 							getHideNum.value > 0 ? (
-								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" append-to=".m-select-wrap"></Tips>
 							) : null
 						return (
 							<span data-searchable={props.searchable} class="m-select-inner-tags">
@@ -287,7 +287,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top" append-to=".m-select-wrap"></Tips>
 					}
 					// 单选状态值显示/默认显示
 					default:
@@ -307,6 +307,7 @@ const SelectHeader = defineComponent({
 								style="padding:8px;"
 								theme="darkTransparent"
 								showArrow={false}
+								append-to=".m-select-wrap"
 							>
 								<span
 									ref="single"

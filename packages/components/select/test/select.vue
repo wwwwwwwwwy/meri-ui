@@ -3,7 +3,7 @@
 		<!-- <div v-if="isShow" style="width: 100px; height: 300px"></div> -->
 		<section>
 			<div>单选选择器</div>
-			<m-select v-model="selectValue" :teleport="modal" :beforeClickItem="beforeClick" :options="list">
+			<m-select v-model="selectValue" :teleport="modal" :beforeClickItem="beforeClick" :options="list" class="test" id="1111">
 			</m-select>
 		</section>
 		<section>

@@ -7,6 +7,9 @@
           v-model="selectValue1"
           @change="handleChange"
           format="YYYY-MM-DD"
+          class="test"
+          id="111"
+          :popoverAttrs="{popoverClass:'test333'}"
       ></m-date-picker>
     </section>
     <section>

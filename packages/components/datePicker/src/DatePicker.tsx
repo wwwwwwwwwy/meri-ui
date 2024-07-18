@@ -20,6 +20,7 @@ import Popover from '../../popover/src/Popover'
 
 const DatePicker = defineComponent({
     name: 'DatePicker',
+    inheritAttrs: false,
     props: DatePickerProps,
     emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear'],
     components: {
@@ -216,6 +217,9 @@ const DatePicker = defineComponent({
                 let start = props.format && startTime ? dayjs(startTime).format(props.format) : startTime
                 let end = props.format && endTime ? dayjs(endTime).format(props.format) : endTime
                 placeholderRange.value = `${start}${props.rangeSeparator}${end}`
+            }else {
+                // singlePanel = true:切换年份时清空placeholder
+                placeholderRange.value = props.placeholder
             }
         }
 
@@ -334,6 +338,7 @@ const DatePicker = defineComponent({
                 <div
                     ref="target"
                     class={['m-date-picker']}
+                    {...attrs}
                 >
                     {resultUI}
                 </div>

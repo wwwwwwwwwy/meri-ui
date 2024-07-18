@@ -6,7 +6,6 @@
           singlePanel
           type="monthrange"
           v-model="selectValue1"
-          scope="2024.02-2024.11"
           @change="handleChange"
       ></m-date-picker>
     </section>

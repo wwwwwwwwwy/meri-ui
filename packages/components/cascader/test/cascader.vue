@@ -3,6 +3,8 @@
     <section>
       <div>基础用法</div>
       <m-cascader
+          class="test"
+          id="222"
           :teleportTo="cascaderRef"
           :options="list"
           :placeholderStyle="{color:'red'}"

@@ -211,6 +211,15 @@ const DaterangePanel = defineComponent({
             firstPanelShow.value = newValue;
         }
 
+        // 事件 - 第一个看板(singlePanel=true) - 清空
+        const handleClear = () => {
+            firstPanel.value = {startTime: '', endTime: ''};
+            // 1.3 重置hover值
+            hoverLastValue.value = '';
+            // 触发父组件看板日期选中
+            emit('rangeSelected', confirmResult.value)
+        }
+
         // 事件 - 第二个看板年、月（年）变更
         const handleSecondPanelShowChange = (newValue) => {
             secondPanelShow.value = newValue;
@@ -382,7 +391,8 @@ const DaterangePanel = defineComponent({
                                     ...attrs,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
-                                    onHandlePanelShowChange: handleFirstPanelShowChange
+                                    onHandlePanelShowChange: handleFirstPanelShowChange,
+                                    onHandleClear:handleClear
                                 })
                             }
                             {
