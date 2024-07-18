@@ -453,3 +453,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件bug修复
 -   待发版
     - 组件[级联选择 Cascader] 新增多选末级节点点击整行选中
+    - 组件[树选择器 TreeSelect] 修复搜索值空格的问题

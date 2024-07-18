@@ -85,7 +85,7 @@ const treeProps = {
 	},
 	// 树过滤方法
 	filterNodeMethod: {
-		type: [String, Function] as PropType<string | Function>,
+		type: Function as PropType<Function>,
 		default: ''
 	},
 	// 多选状态下是否将check动作同行点击事件分离

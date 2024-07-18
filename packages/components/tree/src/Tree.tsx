@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-07-04
+ * @LastEditTime: 2024-07-18
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -391,8 +391,8 @@ const Tree = defineComponent({
         //操作父级展开操作
         const handleOpen =async (node:TreeNode)=>{
             // let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
-            const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
-            let field = showSearch && props.searchAsTree && searchTreeData.value.length>0?'_tree_search_isOpen':'open'
+            // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+            let field = hasFilter.value && props.searchAsTree && searchTreeData.value.length>0?'_tree_search_isOpen':'open'
 
             // // 此处添加逻辑判断lazy情况下调用load方法
             // if(props.lazy && !node._tree_lazy_isLoaded){
@@ -565,7 +565,7 @@ const Tree = defineComponent({
             updateSelected()
             emitChange(node)
             // 树型搜索情况下 节点追加到集合中 方便回显
-            if(props.searchAsTree && (props.filterValue || props.filterNodeMethod)){
+            if(props.searchAsTree && hasFilter.value){
                 searchSelected.value.add(node)
             }
         }
@@ -579,18 +579,31 @@ const Tree = defineComponent({
               overscan: 30,
             },
         )
-
+        // 关键字
+        const keyword = computed(()=>{
+            if(![undefined,'',null].includes(props.filterValue) && typeof props.filterValue ==='string'){
+                return props.filterValue.trim()
+            }
+            return ''
+        })
+        // 是否存在搜索选项
+        const hasFilter = computed(()=>{
+            if((props.filterNodeMethod && typeof props.filterNodeMethod === 'function') || keyword.value.length>0){
+                return true
+            }
+            return false
+        })
         // search列表数据处理
         // 1、搜索结果常规显示数据处理只命中单个节点
         const searchItems = computed(()=>nodeList.value.filter((i)=>{
             if(!i.disabled){
-                if(!props.filterValue && !props.filterNodeMethod){
+                if(!hasFilter.value){
                     return true
                 }
                 if(typeof props.filterNodeMethod ==='function'){
-                    return props.filterNodeMethod(i,nodeList.value,props.filterValue)
-                }else if(props.filterNodeMethod || props.filterValue){
-                    return i[nodeLabel].includes(props.filterNodeMethod || props.filterValue)
+                    return props.filterNodeMethod(i,nodeList.value,keyword.value)
+                }else{
+                    return i[nodeLabel].includes(keyword.value)
                 }
             }
         }))
@@ -624,15 +637,15 @@ const Tree = defineComponent({
                 }
                 i._tree_search_istarget = false
                 // if(!i.disabled){
-                    if(!props.filterValue && !props.filterNodeMethod){
+                    if(!hasFilter.value){
                         return
                     }
                     if(typeof props.filterNodeMethod ==='function'){
-                        if(props.filterNodeMethod(i,nodeList.value,props.filterValue)){
+                        if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
                             i._tree_search_istarget = true
                         }
-                    }else if(props.filterNodeMethod || props.filterValue){
-                        if(i[nodeLabel].includes(props.filterNodeMethod || props.filterValue)){
+                    }else{
+                        if(i[nodeLabel].includes(keyword.value)){
                             i._tree_search_istarget = true
                         }
                     }
@@ -660,16 +673,10 @@ const Tree = defineComponent({
          //搜索状态获取显示label
          const searchLabel = (node:TreeNode)=>{
             let current = node
-            let keyword;
-            if(typeof props.filterNodeMethod==='function'){
-                keyword = props.filterValue
-            }else{
-                keyword = props.filterNodeMethod || props.filterValue
-            }
-            let list = [node[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`)]
+            let list = [node[nodeLabel].replace(keyword.value,`<span class="search-keyword">${keyword.value}</span>`)]
             if((!props.checkStrictly || props.searchShowParentName) && !props.searchAsTree){
                 while(current.parent){
-                    list.unshift(current.parent[nodeLabel].replace(keyword,`<span class="search-keyword">${keyword}</span>`))
+                    list.unshift(current.parent[nodeLabel].replace(keyword.value,`<span class="search-keyword">${keyword.value}</span>`))
                     current = current.parent
                 }
             }
@@ -750,7 +757,7 @@ const Tree = defineComponent({
                 if(maxLv.value===0){
                     return null   
                 }
-                const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+                // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
                 // 懒加载相关代码
                 // let hasChildren;
                 // if(props.lazy){
@@ -765,7 +772,7 @@ const Tree = defineComponent({
                 //     :node[nodeChildren]?.length
                 // }
 
-                let hasChildren = showSearch && props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
+                let hasChildren = hasFilter.value && props.searchAsTree? 
                 ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
                 :node[nodeChildren]?.length
                 return hasChildren?
@@ -1082,11 +1089,11 @@ const Tree = defineComponent({
                 </>
             }
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
-            const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
+            // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             return (
                 <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'',props.readonly?'m-tree_readonly':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {
-                        nodeList.value.length>0?showSearch?searchList():props.virtual?virtualList():deepDom(source.value,0)
+                        nodeList.value.length>0?hasFilter.value?searchList():props.virtual?virtualList():deepDom(source.value,0)
                         :
                         <div class="m-tree-empty">暂无内容</div>
                     }
