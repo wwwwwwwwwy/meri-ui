@@ -779,7 +779,8 @@ const Tree = defineComponent({
                 <span class={['icon icon-arrow',node[field]?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
                     <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
                 </span>
-                :<span class="icon"></span>
+                :<span class={["icon",props.multiple && props.lastStage ? "icon-m-last" : '']}></span>
+                // 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
             }
                 
 
