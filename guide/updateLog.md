@@ -447,7 +447,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[日期 DatePicker] type="datetimerange"完善scope功能
     - 组件[页签 Tabs]新增scrollPosition参数,Tab较多的时候，选中滑块滚动最终停留的位置,默认start,可选end。
 -   3.2.57
-    - 组件[穿梭框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题 
+    - 组件[穿梭框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题
     - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件
 -   3.2.61
     - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件bug修复
@@ -457,6 +457,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 Select][树选择 TreeSelect] 修复多选结果popover丢失问题、修复id、class等原生属性无法绑定问题
     - 组件[日期 DatePicker] 修复id、class等原生属性无法绑定问题、修复singlePanel未true时，无法限制只能选择当前看板数据问题
     - 组件[树 Tree] 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
--   待发版
+-   3.2.63
     - 组件[选择器 Select]兼容popoverClass属性
     - 组件[级联选择 Cascader]兼容popoverClass属性
