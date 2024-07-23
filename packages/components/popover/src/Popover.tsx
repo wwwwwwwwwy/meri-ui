@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-06-27 18:13:09
+ * @LastEditTime: 2024-07-23 16:26:55
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -137,16 +137,13 @@ export default defineComponent({
 			if (injectPopover && typeof injectPopover.classId === 'string' && injectPopover.classId.trim() !== '') {
 				// 如果classId有效，尝试获取对应元素
 				const classId = injectPopover.classId;
-				if (!cache) {
-					const dom = document.querySelector(`.${classId}`);
-					if (dom) {
-						cache = `.${classId}`; // 缓存查询结果
-					} else {
-						console.warn(`Warning: Could not find element with classId '${classId}'. Fallback to 'body'.`); // 异常处理
-						cache = 'body'; // 如果未找到元素，则缓存'body'作为结果
-					}
+				const dom = document.querySelector(`.${classId}`);
+				if (dom) {
+					return `.${classId}`;
+				} else {
+					console.warn(`Warning: Could not find element with classId '${classId}'. Fallback to 'body'.`); // 异常处理
+					return 'body'; // 如果未找到元素，则缓存'body'作为结果
 				}
-				return cache;
 			}
 
 			// 默认情况下将popver附加到body上
@@ -154,9 +151,14 @@ export default defineComponent({
 		});
 		// 渲染popover元素。
 		function renderNode() {
+			let to = 'body';
+			const dom = document.querySelector(appendTo.value);
+			if (dom) {
+				to = appendTo.value
+			}
 			return (
 				<>
-					<Teleport to={appendTo.value}>
+					<Teleport to={to}>
 						<Transition
 							name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}
 						>

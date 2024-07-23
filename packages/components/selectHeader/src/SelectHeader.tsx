@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-07-23 15:59:17
+ * @LastEditTime: 2024-07-23 16:16:14
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -249,7 +249,7 @@ const SelectHeader = defineComponent({
 						}
 						const endTag =
 							getHideNum.value > 0 ? (
-								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" append-to="body"></Tips>
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 							) : null
 						return (
 							<span data-searchable={props.searchable} class="m-select-inner-tags">
@@ -262,7 +262,6 @@ const SelectHeader = defineComponent({
 					case 'multiple': {
 						const tipsSlots = {
 							content: () => {
-								console.log(getSelectItems.value)
 								return (
 									<div class="m-select-inner-multiple-tips">
 										{(getSelectNames.value as unknown as string[]).map((name, index) => {
@@ -287,7 +286,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top" append-to=".m-select-wrap"></Tips>
+						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 					}
 					// 单选状态值显示/默认显示
 					default:
@@ -307,7 +306,6 @@ const SelectHeader = defineComponent({
 								style="padding:8px;"
 								theme="darkTransparent"
 								showArrow={false}
-								append-to=".m-select-wrap"
 							>
 								<span
 									ref="single"
