@@ -538,6 +538,15 @@ const Table = defineComponent({
 			const bind = { theme: 'darkTransparent', 'mouse-leave-delay': 30000 }
 
 			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
+
+			let column = col
+
+			// 如果需要使用表格整体的复选框，并且需要隐藏表头的复选框则需要去掉对应得left值
+			let leftValue = col.left
+			if (props.checkbox && !props.showHeaderCheckbox && col.left) {
+				leftValue = col.left - checkboxWidth
+			}
+
 			const headerFun = () => {
 				return (
 					<>
@@ -558,7 +567,7 @@ const Table = defineComponent({
 			return (
 				<th
 					class={thClassList}
-					style={GetPositionStyle(col)}
+					style={GetPositionStyle(col, leftValue)}
 					onClick={sort}
 					rowspan={col.rowspan}
 					colspan={col.colspan}
@@ -656,8 +665,6 @@ const Table = defineComponent({
 					return null
 				}
 			}
-
-			console.log(row)
 
 			return props.checkbox ? (
 				<td rowspan={rowspan} colspan={1} style={style} class="meri-table-element-td meri-table-checkbox">

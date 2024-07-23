@@ -44,6 +44,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableToolTip.vue" langue="vue"  title="tooltip 弹窗的定位方式" desc="默认absolut 定位,如果修改为fixed 的情况会直接渲染到body 上面，用来规避 table 父级 overflow:hidden 的情况">
 </demo>
 
+### showHeaderCheckbox 隐藏头部的复选框
+
+<demo src="./test/showHeaderCheckbox.vue" langue="vue"  title="showHeaderCheckbox 隐藏头部复选框" desc="默认显示头部复选框,如果修改为false 则会隐藏头部的复选框">
+</demo>
+
 ### 表格大小
 
 <demo src="./test/BaseTableSize.vue" langue="vue"  title="表格大小" desc="表头高度：表头的高度默认分为两种尺寸，Medium常规表格：表头38px
@@ -168,27 +173,28 @@ sidebarDepth: 2
 
 ### Table Attr
 
-| 名称             | 类型                                                                                                | 可选值/示例                          | 默认值    | 说明                                                         |
-| :--------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------- | :-------- | :----------------------------------------------------------- |
-| checkbox         | Boolean                                                                                             |                                      | false     | 表格允许复选                                                 |
-| evenColor        | Boolean                                                                                             |                                      | false     | 是否开启奇偶行变色                                           |
-| setting          | Boolean                                                                                             |                                      | false     | 设置对应的列展示                                             |
-| columns          | Column[]                                                                                            | 例如：`{dataIndex:"1",title:"标题"}` | {}        | 列信息                                                       |
-| dataSource       | Row                                                                                                 | 例如：`{id:"1"}`                     | {}        | 节点唯一标识                                                 |
-| size             | string                                                                                              | medium / small                       | medium    | 表格尺寸                                                     |
-| colunmMinWidth   | number                                                                                              | 100                                  | 89        | 最小宽                                                       |
-| mergeMethod      | `(row: Row, col: Column, rowIndex: number, colIndex: number) => { rowspan: number,colspan: number}` |                                      | undefined | 合并行的回调                                                 |
-| columnLine       | Boolean                                                                                             | true/ false                          | false     | 是否显示列的竖线                                             |
-| resizable        | Boolean                                                                                             | true/ false                          | false     | 是否可以通过设置面板拖拽列的排序（合并表头的情况下无效）     |
-| disableSelectAll | Boolean                                                                                             | true/ false                          | false     | 禁用全选 CheckBox                                            |
-| rowClassName     | `(row: Row, rowIndex: number) => string`                                                            |                                      | undefined | 自定义行样式                                                 |
-| activeRows       | String[]                                                                                            | 例如：`["id-1"]`                     | undefined | 需要高亮显示的行                                             |
-| treeLinkage      | Boolean                                                                                             | true/ false                          | true      | 树形表格复选的时候是否联动（默认上下级联动）                 |
-| emptyText        | String                                                                                              | "--"                                 | ""        | 当值不为空时，单元格 null/undefined/空字符串，自动转为传入值 |
-| cellClassNameFn  | `(row: Row, col: Column) => string[]`                                                               |                                      | undefined | 单元格 Td 的样式类回调                                       |
-| cellIdFn         | `(row: Row, col: Column) => string`                                                                 |                                      | undefined | 单元格 Td 的 Id 回调                                         |
-| cellStyleFn      | `(row: Row, col: Column) => object`                                                                 |                                      | undefined | 单元格 Td 的内联样式回调                                     |
-| tooltipPosition  | string                                                                                              | absolute/fixed                       | undefined | tooltip 的渲染方式                                           |
+| 名称               | 类型                                                                                                | 可选值/示例                          | 默认值    | 说明                                                            |
+| :----------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------- | :-------- | :-------------------------------------------------------------- |
+| checkbox           | Boolean                                                                                             |                                      | false     | 表格允许复选                                                    |
+| evenColor          | Boolean                                                                                             |                                      | false     | 是否开启奇偶行变色                                              |
+| setting            | Boolean                                                                                             |                                      | false     | 设置对应的列展示                                                |
+| columns            | Column[]                                                                                            | 例如：`{dataIndex:"1",title:"标题"}` | {}        | 列信息                                                          |
+| dataSource         | Row                                                                                                 | 例如：`{id:"1"}`                     | {}        | 节点唯一标识                                                    |
+| size               | string                                                                                              | medium / small                       | medium    | 表格尺寸                                                        |
+| colunmMinWidth     | number                                                                                              | 100                                  | 89        | 最小宽                                                          |
+| mergeMethod        | `(row: Row, col: Column, rowIndex: number, colIndex: number) => { rowspan: number,colspan: number}` |                                      | undefined | 合并行的回调                                                    |
+| columnLine         | Boolean                                                                                             | true/ false                          | false     | 是否显示列的竖线                                                |
+| resizable          | Boolean                                                                                             | true/ false                          | false     | 是否可以通过设置面板拖拽列的排序（合并表头的情况下无效）        |
+| disableSelectAll   | Boolean                                                                                             | true/ false                          | false     | 禁用全选 CheckBox                                               |
+| rowClassName       | `(row: Row, rowIndex: number) => string`                                                            |                                      | undefined | 自定义行样式                                                    |
+| activeRows         | String[]                                                                                            | 例如：`["id-1"]`                     | undefined | 需要高亮显示的行                                                |
+| treeLinkage        | Boolean                                                                                             | true/ false                          | true      | 树形表格复选的时候是否联动（默认上下级联动）                    |
+| emptyText          | String                                                                                              | "--"                                 | ""        | 当值不为空时，单元格 null/undefined/空字符串，自动转为传入值    |
+| cellClassNameFn    | `(row: Row, col: Column) => string[]`                                                               |                                      | undefined | 单元格 Td 的样式类回调                                          |
+| cellIdFn           | `(row: Row, col: Column) => string`                                                                 |                                      | undefined | 单元格 Td 的 Id 回调                                            |
+| cellStyleFn        | `(row: Row, col: Column) => object`                                                                 |                                      | undefined | 单元格 Td 的内联样式回调                                        |
+| tooltipPosition    | string                                                                                              | absolute/fixed                       | undefined | tooltip 的渲染方式                                              |
+| showHeaderCheckbox | boolean                                                                                             | true/ false                          | true      | checkbox 设置为 true 的是否，该属性可以控制是否隐藏头部的复选框 |
 
 ### Column Attr
 

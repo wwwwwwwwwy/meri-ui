@@ -84,11 +84,14 @@ export const GetScrollClass = (col: Column, classList: string[]) => {
  * 获取列的定位信息
  * @param col 列信息
  */
-export const GetPositionStyle = (col: Column) => {
+export const GetPositionStyle = (col: Column, left?: number) => {
 	// 获取每行的定位属性
 	const style: CSSProperties = {}
 	if (col.fixed === 'left') {
 		style.left = `${col.left}px`
+		if (isNumber(left)) {
+			style.left = `${left}px`
+		}
 		style.zIndex = 1
 	}
 	if (col.fixed === 'right') {
