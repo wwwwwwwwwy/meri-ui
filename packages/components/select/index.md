@@ -93,7 +93,6 @@ sidebarDepth: 2
 | maxTagCount            | number                    | --                                                                          | 0                           | 最多显示多少个 ,0 表示不限制, tag 剩余的显示+n                                                               |
 | maxTagTextLength       | number                    | <br />                                                                      | 0                           | 最大显示的 tag 文本长度                                                                                      |
 | maxTagWidth            | number                    | <br />                                                                      | 0                           | 最大 tag 宽度，例子:设置 100,则 tag 最大宽是 100px                                                           |
-| placement              | string                    | Flow                                                                        | --                          | 设定下拉框的弹出方向                                                                                         |
 | level                  | string                    | "Left",'Right'                                                              | --                          | 设定下拉框的弹出方向(仅控制水平方向, 左对齐或者右对齐触发器)                                                 |
 | virtual                | boolean                   | --                                                                          | false                       | 是否开启虚拟列表                                                                                             |
 | isShowEmpty            | boolean                   | --                                                                          | undefined                   | 自定义显示空插槽                                                                                             |
@@ -103,6 +102,7 @@ sidebarDepth: 2
 | teleport               | string/Ref                | --                                                                          | body                        | 将下拉菜单渲染到指定元素, 传值同 teleport 元素的 to 属性                                                     |
 | beforeClickItem        | (Item,done)=>void         | --                                                                          | undefined                   | 选项点击的前置事件,可以阻拦点击事件                                                                          |
 | tipsTagHandleName      | (name,index,items) => any | --                                                                          | undefined                   | 自定义 select 多选 tips 中的 tag 文案                                                                        |
+| popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 |
 
 ### Events
 

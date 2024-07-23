@@ -457,3 +457,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 Select][树选择 TreeSelect] 修复多选结果popover丢失问题、修复id、class等原生属性无法绑定问题
     - 组件[日期 DatePicker] 修复id、class等原生属性无法绑定问题、修复singlePanel未true时，无法限制只能选择当前看板数据问题
     - 组件[树 Tree] 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
+-   待发版
+    - 组件[选择器 Select]兼容popoverClass属性
+    - 组件[级联选择 Cascader]兼容popoverClass属性

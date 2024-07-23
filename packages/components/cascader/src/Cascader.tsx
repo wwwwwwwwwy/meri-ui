@@ -1003,7 +1003,7 @@ const Cascader: any = defineComponent({
 
             return (
                 <Popover
-                    {...props.popoverAttrs}
+                    { ...Object.assign({popoverClass:props.popoverClass},props.popoverAttrs)}
                     transition="m-datepicker-zoom"
                     trigger="manually"
                     isOpen={selfOpen.value}

@@ -517,24 +517,24 @@ const Select = defineComponent({
 				</div>
 			)
 			/* window */
-			const window = (
-				<Teleport to={props.teleport || 'body'}>
-					<Transition name="m-select-zoom">
-						<div
-							v-show={selfOpen.value}
-							class={['m-select-window', props.popoverClass]}
-							data-placement={windowStyle.placement}
-							style={{
-								...windowStyle,
-								...getMenuSizeProp.value,
-								...{ 'z-index': props.zIndex || useZIndex().nextZIndex() }
-							}}
-						>
-							{popup}
-						</div>
-					</Transition>
-				</Teleport>
-			)
+			// const window = (
+			// 	<Teleport to={props.teleport || 'body'}>
+			// 		<Transition name="m-select-zoom">
+			// 			<div
+			// 				v-show={selfOpen.value}
+			// 				class={['m-select-window', props.popoverClass]}
+			// 				data-placement={windowStyle.placement}
+			// 				style={{
+			// 					...windowStyle,
+			// 					...getMenuSizeProp.value,
+			// 					...{ 'z-index': props.zIndex || useZIndex().nextZIndex() }
+			// 				}}
+			// 			>
+			// 				{popup}
+			// 			</div>
+			// 		</Transition>
+			// 	</Teleport>
+			// )
 
 			const defaultDom = () => (
 				<div
@@ -553,7 +553,7 @@ const Select = defineComponent({
 				// 	{window}
 				// </div>
 			<Popover
-				{...props.popoverAttrs}
+				{ ...Object.assign({popoverClass:props.popoverClass},props.popoverAttrs)}
 				transition="m-select-zoom"
 				trigger="manually"
 				isOpen={selfOpen.value}
