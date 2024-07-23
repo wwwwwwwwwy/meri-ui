@@ -2,8 +2,8 @@
  * @Descripttion: select组件触发器
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2024-01-10 10:27:31
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2024-07-23 15:59:17
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -249,7 +249,7 @@ const SelectHeader = defineComponent({
 						}
 						const endTag =
 							getHideNum.value > 0 ? (
-								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" append-to=".m-select-wrap"></Tips>
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" append-to="body"></Tips>
 							) : null
 						return (
 							<span data-searchable={props.searchable} class="m-select-inner-tags">
