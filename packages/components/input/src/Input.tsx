@@ -217,8 +217,10 @@ const Input = defineComponent({
                 }
                 if (typeof props.maxlength == "number") {
                     showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.modelValue.length}/{props.maxlength}</div> : null;
-                    if (props.modelValue.length / props.maxlength > 1) {
-                        showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.maxlength}/{props.maxlength}</div> : null;
+                    if(!!props.modelValue){
+                        if (props.modelValue.length / props.maxlength > 1) {
+                            showWordLimit = props.showWordLimit ? <div class={totalClass}>{props.maxlength}/{props.maxlength}</div> : null;
+                        }
                     }
                     if (props.errorText) {
                         classNamesInner.value.add("error");

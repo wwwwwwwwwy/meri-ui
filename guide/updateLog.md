@@ -460,3 +460,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.63
     - 组件[选择器 Select]兼容popoverClass属性
     - 组件[级联选择 Cascader]兼容popoverClass属性
+    - 组件[输入框 Input]兼容异常默认值
