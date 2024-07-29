@@ -1,107 +1,200 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<div style="width: 100%">
-		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
-		<m-tabs type="line" :data="items1" :style="{ width: '375px' }" v-model="on" />
+	<div class="container">
+		<m-table
+			:columns="list"
+			:mergeMethod="mergeMethod"
+			:dataSource="data"
+			:setting="true"
+			:checkbox="true"
+			:showHeaderCheckbox="false"
+			:columnLine="true"
+		>
+			<template #tooltip="{ checkeds }">
+				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
+				<m-button>下载</m-button>
+				<m-button>删除</m-button>
+				(这块内容是插槽自己填写)
+			</template>
+		</m-table>
 	</div>
-
-	<div style="width: 100%">
-		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
-		<m-tabs type="segment" :data="items1" :style="{ width: '375px' }" v-model="on" />
-	</div>
-
-	<div style="width: 100%">
-		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
-		<m-tabs type="border" :data="items1" :style="{ width: '375px' }" v-model="on" />
-	</div>
-	<!--  <m-tabs :data="items" v-model="on" size="large"/>-->
 </template>
 
-<script setup lang="ts">
-import { ref, h, render } from 'vue'
 
-const on = ref('3')
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+	components: {},
+	setup() {
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': index * 2,
+					'3': index * 3,
+					'4': index * 4,
+					'5': index * 5,
+					'6': index * 6,
+					'7': index * 7,
+					'8': `占位文字-${index}`,
+					'9': `占位文字-${index}`,
+					'10': `占位文字-${index}`,
+					'11': `占位文字-${index}`,
+					'12': `占位文字-${index}`
+				}
+			})
+		)
 
-const items1 = ref<any[]>([
-	{
-		id: '1',
-		name: `页签一`,
-		disabled: false
-	},
-	{
-		id: '2',
-		name: `页签二`,
-		disabled: true
-	},
-	{
-		id: '3',
-		name: `页签三322`,
-		disabled: false
-		// renderSlot: {
-		//   html: `<div>(<span style="color: red">23</span>/100)</div>`,
-		// }
-		// renderSlot: {
-		//   component: h(MLogo, {count: 10, show: true}),
-		//   style: {
-		//     margin: '-7px 0px 4px 16px'
-		//   }
-		// },
-	},
-	{
-		id: '4',
-		name: `页签四`,
-		disabled: false
-	},
-	{
-		id: '5',
-		name: `页签五`
-	},
-	{
-		id: '6',
-		name: `页签六333`
-	},
-	{
-		id: '7',
-		name: `页签七`
-	}
-])
+		let num = 0
 
-const items2 = ref<any[]>([
-	{
-		id: '1',
-		name: `页签一`,
-		disabled: false,
-		slotName: 'name'
-	},
-	{
-		id: '2',
-		name: `页签二`,
-		disabled: true
-	},
-	{
-		id: '3',
-		name: `页签三322`,
-		disabled: false,
-		renderSlot: {
-			style: {
-				margin: '-7px 0px 4px 16px'
+		const mergeMethod = (row: any, col: any, rowIndex: number, colIndex: number) => {
+			// if (rowIndex == 0 && (colIndex == 0 || colIndex == 2)) {
+			// 	return {
+			// 		rowspan: 3,
+			// 		colspan: 1
+			// 	}
+			// }
+
+			// if ((rowIndex == 1 || rowIndex == 2) && (colIndex == 0 || colIndex == 2)) {
+			// 	return {
+			// 		rowspan: 0
+			// 	}
+			// }
+
+			return {
+				rowspan: 1,
+				colspan: 1
 			}
 		}
-	},
-	{
-		id: '4',
-		name: `页签四`,
-		disabled: false
-	},
-	{
-		id: '5',
-		name: `页签五`,
-		renderSlot: {
-			html: `<div>(<span style="color: red">23</span>/100)</div>`
-		}
-	},
-	{
-		id: '6',
-		name: `页签六333`
+
+		const list = ref([
+			{
+				dataIndex: '1',
+				title: '一级标题1',
+				fixed: 'left',
+				sorter: true,
+				resizable: true
+			},
+			{
+				dataIndex: '11',
+				title: '一级标题2',
+				resizable: true,
+				children: [
+					{
+						dataIndex: '12',
+						title: '二级标题2-1',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '2',
+								title: '三级标题2-1-1',
+								sorter: true,
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '3',
+								title: '三级标题2-1-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					},
+					{
+						dataIndex: '13',
+						title: '二级标题2-2',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '4',
+								title: '三级标题2-2-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '5',
+								title: '三级标题2-2-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					}
+				]
+			},
+			{
+				dataIndex: '14',
+				title: '一级标题3',
+				resizable: true,
+				children: [
+					{
+						dataIndex: '15',
+						title: '二级标题3-1',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '6',
+								title: '三级标题3-1-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '7',
+								title: '三级标题3-1-2',
+								sorter: true,
+								resizable: true,
+								children: []
+							}
+						]
+					},
+					{
+						dataIndex: '16',
+						title: '二级标题3-2',
+						resizable: true,
+						children: [
+							{
+								dataIndex: '8',
+								title: '三级标题3-2-1',
+								resizable: true,
+								children: []
+							},
+							{
+								dataIndex: '9',
+								title: '三级标题3-2-2',
+								resizable: true,
+								children: []
+							}
+						]
+					}
+				]
+			},
+			{
+				dataIndex: '10',
+				title: '一级标题4',
+				width: 200,
+				resizable: false,
+				fixed: 'right'
+			}
+		])
+
+		console.log(JSON.stringify(list.value))
+
+		return { list, data, mergeMethod }
 	}
-])
+})
 </script>
+<style>
+.container {
+	width: 100%;
+	height: 450px;
+}
+</style>

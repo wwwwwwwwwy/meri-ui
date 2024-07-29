@@ -131,12 +131,6 @@
 	}
 
 	border-radius: calc(4 * var(--border-x));
-	// border: solid var(--border-x) var(--gray-300);
-	// overflow: hidden;
-	// border-left: solid var(--border-x) var(--gray-300);
-	// border-right: solid var(--border-x) var(--gray-300);
-
-	// border-bottom: 1px solid var(--gray-300);
 
 	&.x-line {
 		--border-x: 1px;
@@ -166,11 +160,17 @@
 	color: var(--gray-600);
 
 	border-radius: calc(4 * var(--border-x));
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+
+	border-top: var(--border-x) solid var(--gray-300);
+	border-bottom: 1px solid var(--gray-300);
+	border-left: var(--border-x) solid var(--gray-300);
 
 	.@{meri-element}{
-		border-top: solid var(--border-x) var(--gray-300);
-		border-bottom: 1px solid var(--gray-300);
-		border-left: solid var(--border-x) var(--gray-300);
+		// border-top: var(--border-x) solid var(--gray-300);
+		// border-bottom: 1px solid var(--gray-300);
+		// border-left: var(--border-x) solid var(--gray-300);
 	}
 
 	&-scroll {
@@ -181,7 +181,7 @@
 		// overflow: overlay;
 		overflow: hidden;
 		// 额外预留滚动条高度
-		padding-bottom: @scroll-width;
+		// padding-bottom: @scroll-width;
 	}
 
 	&-tr {
@@ -242,7 +242,7 @@
 		position: absolute;
 		display: flex;
 		top: 0;
-		bottom: calc(@scroll-width + 1px);
+		bottom: 0;
 		right: 0;
 		justify-content: center;
 		align-items: center;
@@ -253,8 +253,8 @@
 		background: var(--gray-100);
 		border: none;
 		cursor: pointer;
-		border-top: solid var(--border-x) var(--gray-300);
-		border-right: solid var(--border-x) var(--gray-300);
+		// border-top:var(--border-x) solid var(--gray-300);
+		border-right: var(--border-x) solid var(--gray-300);
 		// box-shadow: 0px -2px 8px rgba(31, 36, 41, 0.2);
 
 		&::after {
@@ -307,14 +307,14 @@
 	overflow-y: hidden;
 	overflow-x: auto;
 	// 覆盖滚动条的高度
-	margin-top: -@scroll-width;
+	// margin-top: -@scroll-width;
 	font-size: 14px;
 	z-index: 1;
 	background: var(--gray-0);
 	box-sizing:border-box;
 
 
-	border-left: solid var(--border-x) var(--gray-300);
+	border-left: var(--border-x) solid var(--gray-300);
 
 	overflow-y: overlay;
 
@@ -329,8 +329,6 @@
 
 	.meri-table-element{
 		border-bottom: 1px solid var(--gray-300);
-		// border-left: solid var(--border-x) var(--gray-300);
-		// border-right:solid var(--border-x) var(--gray-300);
 	}
 
 	&::-webkit-scrollbar {

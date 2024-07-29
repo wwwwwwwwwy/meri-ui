@@ -87,6 +87,8 @@ const Table = defineComponent({
 		const tableClassList = ['meri-table']
 		// 记录合并复选框的关系
 		const mergeRelation = new Map<Row, Row[]>()
+		// 是否需要显示头部复选框
+		const showHeaderCheckbox = props.checkbox && props.showHeaderCheckbox
 
 		tableClassList.push(`meri-table-${props.size}`)
 		//
@@ -141,7 +143,6 @@ const Table = defineComponent({
 				if (!tableWidth) return
 
 				let result = getGroupColumns(columns, dataColumnMap)
-
 				// 设置表头的显示选中状态
 				setChecked(result.levelGroupColumns)
 				// 计算单个单元格的宽度
@@ -442,15 +443,24 @@ const Table = defineComponent({
 		 * @param checkbox 是否需要设置复选框
 		 * @returns
 		 */
-		const colgroup = () => {
+		const colgroup = (isHeader = false) => {
+			/**
+			 *
+			 * 表格允许复选的情况下,需要支持隐藏头部的复选框， 导致Table Header 和 Body 中渲染的 col 可能数量不一致
+			 */
+			let width = 0
+			if (isHeader && checkbox.value && !showHeaderCheckbox) {
+				width = 48
+			}
+
 			// 获取对应得矩形
 			return (
 				<colgroup>
 					{/* 如果设置的复现需要额外渲染复选的格子 */}
-					{checkbox.value ? <col style={GetStyleOfColWidth()}></col> : null}
+					{(isHeader ? showHeaderCheckbox : checkbox.value) ? <col style={GetStyleOfColWidth()}></col> : null}
 					{/* 正常渲染列 */}
 					{showlastLevelColumns.value.map((col, index, content) => (
-						<col style={GetStyleOfCol(col, index === content.length - 1)}></col>
+						<col style={GetStyleOfCol(col, index === content.length - 1, !index ? width : 0)}></col>
 					))}
 				</colgroup>
 			)
@@ -501,8 +511,14 @@ const Table = defineComponent({
 			) : null
 		}
 
-		// 渲染表中的每一个数据列
-		const renderColumn = (col: Column) => {
+		/**
+		 * 渲染表头列的内容
+		 * @param col 当前列对象
+		 * @param index 当前列的索引
+		 * @param showHeaderCheckbox 是否要隐藏头部的复选框
+		 * @returns 头部列的内容
+		 */
+		const renderColumn = (col: Column, index: number, showHeaderCheckbox: boolean) => {
 			// 点击一列进行排序
 			const sort = () => {
 				if (!col.sorter) return
@@ -522,6 +538,15 @@ const Table = defineComponent({
 			const bind = { theme: 'darkTransparent', 'mouse-leave-delay': 30000 }
 
 			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
+
+			let column = col
+
+			// 如果需要使用表格整体的复选框，并且需要隐藏表头的复选框则需要去掉对应得left值
+			let leftValue = col.left
+			if (props.checkbox && !props.showHeaderCheckbox && col.left) {
+				leftValue = col.left - checkboxWidth
+			}
+
 			const headerFun = () => {
 				return (
 					<>
@@ -542,7 +567,7 @@ const Table = defineComponent({
 			return (
 				<th
 					class={thClassList}
-					style={GetPositionStyle(col)}
+					style={GetPositionStyle(col, leftValue)}
 					onClick={sort}
 					rowspan={col.rowspan}
 					colspan={col.colspan}
@@ -581,15 +606,17 @@ const Table = defineComponent({
 					<div class="meri-table-header-scroll" ref={refHeader} onScroll={scroll as any}>
 						<table class="meri-table-element" cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
-							{colgroup()}
+							{colgroup(true)}
 							<thead style="position: sticky; top: 0">
 								{levelGroupColumns.value.map((rows, index) => (
 									<tr class="meri-table-element-tr meri-table-header-tr" key={index}>
 										{
 											// 第一行渲染复选框
-											checkbox.value && !index ? renderHeaderCheckBox() : null
+											showHeaderCheckbox && !index ? renderHeaderCheckBox() : null
 										}
-										{rows.map(col => (GetShowOfColumn(col) ? renderColumn(col) : null))}
+										{rows.map(col =>
+											GetShowOfColumn(col) ? renderColumn(col, index, showHeaderCheckbox) : null
+										)}
 									</tr>
 								))}
 							</thead>
@@ -638,8 +665,6 @@ const Table = defineComponent({
 					return null
 				}
 			}
-
-			console.log(row)
 
 			return props.checkbox ? (
 				<td rowspan={rowspan} colspan={1} style={style} class="meri-table-element-td meri-table-checkbox">
@@ -854,7 +879,7 @@ const Table = defineComponent({
 					<Scrollbar onScroll={scroll} ref={refScrollbar}>
 						<table class={classList} cellpadding="0" cellspacing="0">
 							{/* 渲染每行的宽 */}
-							{colgroup()}
+							{colgroup(false)}
 							<tbody key={tbodyKey.value}>
 								{tableDataSource.value.map((row, rowIndex) => renderBodyRow(row, rowIndex))}
 							</tbody>
