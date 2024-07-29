@@ -115,7 +115,6 @@ export default defineComponent({
 				id: 'id-1',
 				open: true,
 				checkbox: true,
-				children: []
 			}
 		])
 

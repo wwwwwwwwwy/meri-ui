@@ -49,7 +49,7 @@ export const GetMergeAttrs = (
 export const GetTreePaddingLeftStyle = (row: Row, LevelMap: Map<string, boolean>) => {
 	const style: CSSProperties = {}
 	console.log(`${row['0']}:${row.level}`)
-	if (row.level) {
+	if (isNumber(row.level)) {
 		let width = 0
 
 		width += row.level * (24 * 2)
