@@ -46,17 +46,23 @@ export const GetMergeAttrs = (
  * @param row 当前行
  * @returns
  */
-export const GetTreePaddingLeftStyle = (row: Row) => {
+export const GetTreePaddingLeftStyle = (row: Row, LevelMap: Map<string, boolean>) => {
 	const style: CSSProperties = {}
+	console.log(`${row['0']}:${row.level}`)
 	if (row.level) {
-		let width = (row.level || 0) * 4 + 18
+		let width = 0
 
-		if (row.level && (!row.children || !row.children.length)) {
-			width += 14
+		width += row.level * (24 * 2)
+
+		// 如果当前行没有子级，但是同级有也需要保留位置
+		if (!row.children && LevelMap.get(row.level.toString())) {
+			width += 24
 		}
 
 		style.paddingLeft = `${width}px`
 	}
+
+	console.log(style)
 	return style
 }
 
@@ -548,12 +554,14 @@ export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
 export const getGroupRows = (
 	rows: Row[],
 	dataSourceMap: Map<string, Row>,
+	dataSrouceLevelMap: Map<string, boolean>,
 	lienHeight: number,
-	headerLineHeight: number,
 	borderWidth = 1
 ) => {
 	// 清空原有内容
 	dataSourceMap.clear()
+	// 清空所有层级相关的信息
+	dataSrouceLevelMap.clear()
 
 	const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
 		const total = []
@@ -574,6 +582,12 @@ export const getGroupRows = (
 			total.push(row)
 			// 保存每行的数据
 			dataSourceMap.set(row.id, row)
+
+			// 如果当前行需要展开子级在保存全局的状态
+			if (Array.isArray(row.children)) {
+				// 保存到当前层级是否包含子级
+				dataSrouceLevelMap.set(level.toString(), true)
+			}
 
 			if (Array.isArray(row.children) && row.children.length) {
 				// 如果当前行存在子行继续进行递归

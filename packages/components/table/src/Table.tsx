@@ -102,10 +102,6 @@ const Table = defineComponent({
 			return props.size === 'small' ? 36 : 48
 		})
 
-		const headerLineHeight = computed(() => {
-			return props.size === 'small' ? 28 : 38
-		})
-
 		// 对列进行扁平化处理
 		const dataColumnMap = reactive(new Map<string, Column>())
 		// 取最末级的列集合
@@ -118,6 +114,8 @@ const Table = defineComponent({
 		const groupColumns = ref<Column[]>([])
 		// 当前的表格数据(对树形数据进行扁平化)
 		const dataSourceMap = ref<Map<string, Row>>(new Map())
+		// 记录当前的全局各级菜单是否有子级（需要根据全局的同层级来计算的是否需要预留展开收起的宽度）
+		const dataSrouceLevelMap = ref<Map<string, boolean>>(new Map())
 		// 当前的表格数据
 		const tableDataSource = ref<Row[]>([])
 		// 每次计算完成时候的表格数据进行备份（用于还原默认排序）
@@ -173,11 +171,12 @@ const Table = defineComponent({
 
 		// 监听外部传入的表格数据对数据类型进行处理
 		watch(
-			[dataSource, lineHeight, headerLineHeight],
-			([dataSource, lineHeight, headerLineHeight]) => {
+			[dataSource, lineHeight],
+			([dataSource, lineHeight]) => {
 				tableDataSource.value = Array.from(
-					getGroupRows(dataSource, dataSourceMap.value, lineHeight, headerLineHeight)
+					getGroupRows(dataSource, dataSourceMap.value, dataSrouceLevelMap.value, lineHeight)
 				)
+
 				// 对计算完后的数据进行备份（用于还原默认排序）
 				tableDataSourceBak.value = [...tableDataSource.value]
 			},
@@ -697,7 +696,7 @@ const Table = defineComponent({
 		const renderBodyRowCell = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
 			const textStyle = GetTextStyle(col)
 
-			const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row)
+			const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row, dataSrouceLevelMap.value)
 
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 
@@ -730,7 +729,7 @@ const Table = defineComponent({
 			const value = props.formatter ? props.formatter(row, col, rowIndex, colIndex) : row[col.dataIndex]
 
 			return (
-				<td rowspan={rowspan} colspan={colspan} class={classList} style={style} key={col.dataIndex} id={id}>
+				<td rowspan={rowspan} colspan={colspan} class={classList} key={col.dataIndex} id={id}>
 					<div class="meri-table-body-cell" style={style}>
 						{/* 渲染对应的下拉 */}
 						{!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}

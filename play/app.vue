@@ -6,189 +6,132 @@
 -->
 <template>
 	<div class="container">
-		<m-table
-			:columns="list"
-			:mergeMethod="mergeMethod"
-			:dataSource="data"
-			:setting="true"
-			:checkbox="true"
-			:showHeaderCheckbox="false"
-			:columnLine="true"
-		>
-			<template #tooltip="{ checkeds }">
-				已选择 {{ checkeds.length }} 项目 (这块内容是插槽自己填写)
-				<m-button>下载</m-button>
-				<m-button>删除</m-button>
-				(这块内容是插槽自己填写)
-			</template>
-		</m-table>
+		<m-table :columns="list" :dataSource="data" :setting="true"> </m-table>
 	</div>
 </template>
 
-
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
+import { defineComponent, ref } from 'vue'
 import _ from 'lodash'
 export default defineComponent({
 	components: {},
 	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': index * 2,
-					'3': index * 3,
-					'4': index * 4,
-					'5': index * 5,
-					'6': index * 6,
-					'7': index * 7,
-					'8': `占位文字-${index}`,
-					'9': `占位文字-${index}`,
-					'10': `占位文字-${index}`,
-					'11': `占位文字-${index}`,
-					'12': `占位文字-${index}`
-				}
-			})
-		)
-
-		let num = 0
-
-		const mergeMethod = (row: any, col: any, rowIndex: number, colIndex: number) => {
-			// if (rowIndex == 0 && (colIndex == 0 || colIndex == 2)) {
-			// 	return {
-			// 		rowspan: 3,
-			// 		colspan: 1
-			// 	}
-			// }
-
-			// if ((rowIndex == 1 || rowIndex == 2) && (colIndex == 0 || colIndex == 2)) {
-			// 	return {
-			// 		rowspan: 0
-			// 	}
-			// }
-
-			return {
-				rowspan: 1,
-				colspan: 1
-			}
-		}
-
-		const list = ref([
+		const data = ref([
 			{
-				dataIndex: '1',
-				title: '一级标题1',
-				fixed: 'left',
-				sorter: true,
-				resizable: true
-			},
-			{
-				dataIndex: '11',
-				title: '一级标题2',
-				resizable: true,
+				'0': '1',
+				'1': '内容1-0',
+				'2': '内容2-0',
+				'3': 0,
+				'4': 1000,
+				'5': '内容5-0',
+				'6': '内容6-0',
+				'7': '内容7-0',
+				id: 'id-0',
+				open: true,
+				checkbox: true,
 				children: [
 					{
-						dataIndex: '12',
-						title: '二级标题2-1',
-						resizable: true,
+						'0': '1-1',
+						'1': '内容1-0-0',
+						'2': '内容2-0-0',
+						'3': 0,
+						'4': 1000,
+						'5': '内容5-0-0',
+						'6': '内容6-0-0',
+						'7': '内容7-0-0',
+						id: 'id-0-0',
+						checkbox: true,
+						open: true,
 						children: [
 							{
-								dataIndex: '2',
-								title: '三级标题2-1-1',
-								sorter: true,
-								resizable: true,
-								children: []
-							},
-							{
-								dataIndex: '3',
-								title: '三级标题2-1-2',
-								sorter: true,
-								resizable: true,
-								children: []
+								'0': '1-1-1',
+								'1': '内容1-0-1',
+								'2': '内容2-0-1',
+								'3': 1,
+								'4': 999,
+								'5': '内容5-0-1',
+								'6': '内容6-0-1',
+								'7': '内容7-0-1',
+								id: 'id-0-1',
+								checkbox: true,
+								open: true
 							}
 						]
 					},
 					{
-						dataIndex: '13',
-						title: '二级标题2-2',
-						resizable: true,
+						'0': '1-2',
+						'1': '内容1-0-1',
+						'2': '内容2-0-1',
+						'3': 1,
+						'4': 999,
+						'5': '内容5-0-1',
+						'6': '内容6-0-1',
+						'7': '内容7-0-1',
+						id: 'id-0-1',
+						checkbox: true,
+						open: true,
 						children: [
 							{
-								dataIndex: '4',
-								title: '三级标题2-2-1',
-								resizable: true,
-								children: []
-							},
-							{
-								dataIndex: '5',
-								title: '三级标题2-2-2',
-								sorter: true,
-								resizable: true,
-								children: []
+								'0': '1-2-1',
+								'1': '内容1-0-1',
+								'2': '内容2-0-1',
+								'3': 1,
+								'4': 999,
+								'5': '内容5-0-1',
+								'6': '内容6-0-1',
+								'7': '内容7-0-1',
+								id: 'id-0-1',
+								checkbox: true,
+								open: true,
+								children: [
+									{
+										'0': '1-2-1-1',
+										'1': '内容1-0-1',
+										'2': '内容2-0-1',
+										'3': 1,
+										'4': 999,
+										'5': '内容5-0-1',
+										'6': '内容6-0-1',
+										'7': '内容7-0-1',
+										id: 'id-0-1',
+										checkbox: true,
+										open: true
+									}
+								]
 							}
 						]
 					}
 				]
 			},
 			{
-				dataIndex: '14',
-				title: '一级标题3',
-				resizable: true,
-				children: [
-					{
-						dataIndex: '15',
-						title: '二级标题3-1',
-						resizable: true,
-						children: [
-							{
-								dataIndex: '6',
-								title: '三级标题3-1-1',
-								resizable: true,
-								children: []
-							},
-							{
-								dataIndex: '7',
-								title: '三级标题3-1-2',
-								sorter: true,
-								resizable: true,
-								children: []
-							}
-						]
-					},
-					{
-						dataIndex: '16',
-						title: '二级标题3-2',
-						resizable: true,
-						children: [
-							{
-								dataIndex: '8',
-								title: '三级标题3-2-1',
-								resizable: true,
-								children: []
-							},
-							{
-								dataIndex: '9',
-								title: '三级标题3-2-2',
-								resizable: true,
-								children: []
-							}
-						]
-					}
-				]
-			},
-			{
-				dataIndex: '10',
-				title: '一级标题4',
-				width: 200,
-				resizable: false,
-				fixed: 'right'
+				'0': '2',
+				'1': '内容1-1',
+				'2': '内容2-1',
+				'3': 1,
+				'4': 999,
+				'5': '内容5-1',
+				'6': '内容6-1',
+				'7': '内容7-1',
+				id: 'id-1',
+				open: true,
+				checkbox: true,
+				children: []
 			}
 		])
 
-		console.log(JSON.stringify(list.value))
+		const list = ref(
+			_.range(5).map(index => ({
+				dataIndex: index.toString(),
+				fixed: !index ? 'left' : index === 4 ? 'right' : 'center',
+				title: `标题-${index}`,
+				sorter: index === 3,
+				resizable: index === 2,
+				ellipsis: true,
+				weight: 1
+			}))
+		)
 
-		return { list, data, mergeMethod }
+		return { list, data }
 	}
 })
 </script>
