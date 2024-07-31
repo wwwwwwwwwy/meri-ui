@@ -729,7 +729,14 @@ const Table = defineComponent({
 			const value = props.formatter ? props.formatter(row, col, rowIndex, colIndex) : row[col.dataIndex]
 
 			return (
-				<td rowspan={rowspan} colspan={colspan} class={classList} key={col.dataIndex} id={id}>
+				<td
+					rowspan={rowspan}
+					colspan={colspan}
+					class={classList}
+					style={GetPositionStyle(col)}
+					key={col.dataIndex}
+					id={id}
+				>
 					<div class="meri-table-body-cell" style={style}>
 						{/* 渲染对应的下拉 */}
 						{!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}
