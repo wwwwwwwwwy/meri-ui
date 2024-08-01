@@ -430,10 +430,22 @@ const Tree = defineComponent({
             }
             
         }
+        const hasChildren = (node:TreeNode)=>{
+            if(props.lazy){
+                // 加载后且无子节点
+                if(node._tree_lazy_isLoaded){
+                    return !node[nodeChildren]?.length
+                }else{
+                    return node.hasOwnProperty(nodeChildren)
+                }
+            }else{
+                return node[nodeChildren]?.length
+            }
+        }
         //两套点击事件处理方式
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
-            if(node.disabled && !node[nodeChildren]?.length)return
-            if((node.uncheckable && node[nodeChildren]?.length) || ((node.hideCheckbox && props.multiple))){
+            if(node.disabled && !hasChildren(node))return
+            if((node.uncheckable && hasChildren(node)) || ((node.hideCheckbox && props.multiple))){
                 handleOpen(node)
                 return
             }
@@ -447,7 +459,7 @@ const Tree = defineComponent({
                         }
                     }
                     if(!props.multiple){
-                        if(props.lastStage && node[nodeChildren]?.length){
+                        if(props.lastStage && hasChildren(node)){
                             // node.open = !node.open
                             handleOpen(node)
                         }else{
@@ -463,7 +475,7 @@ const Tree = defineComponent({
                         }
                     }else{
                         if(props.lastStage){
-                            if(node[nodeChildren]?.length){
+                            if(hasChildren(node)){
                                 handleOpen(node)
                             }else{
                                 !node.disabled && !props.readonly && clickCheckbox(node,e)
@@ -482,7 +494,7 @@ const Tree = defineComponent({
             }
         }
         const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
-            if(node.disabled && !node[nodeChildren]?.length)return
+            if(node.disabled && !hasChildren(node))return
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
@@ -493,7 +505,7 @@ const Tree = defineComponent({
                         }
                     }
                     if(!props.multiple){
-                        if(props.lastStage && node[nodeChildren]?.length){
+                        if(props.lastStage && hasChildren(node)){
                             // node.open = !node.open
                             handleOpen(node)
                         }else{
@@ -774,7 +786,7 @@ const Tree = defineComponent({
         const renderFn = () => {
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
-                if(maxLv.value===0){
+                if(maxLv.value===0 && !props.lazy){
                     return null   
                 }
                 // 懒加载相关代码
