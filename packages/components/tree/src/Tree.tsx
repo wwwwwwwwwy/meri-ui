@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-07-18
+ * @LastEditTime: 2024-08-01
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -12,7 +12,7 @@ import treeProps, {selectIds, TreeNode} from "./TreeProps"
 // import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
-import {IconMeriComponentArrowDown} from 'meri-icon'
+import {IconMeriComponentArrowDown,IconMeriComponentButtonGrey} from 'meri-icon'
 import _, { isEqual,cloneDeep } from 'lodash'
 import { FormItemContextKey } from '../../utils/injectionKey';
 import {vEllipsis} from '../../utils/ellipsis'
@@ -393,29 +393,45 @@ const Tree = defineComponent({
             // let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
             // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             let field = hasFilter.value && props.searchAsTree && searchTreeData.value.length>0?'_tree_search_isOpen':'open'
-
-            // // 此处添加逻辑判断lazy情况下调用load方法
-            // if(props.lazy && !node._tree_lazy_isLoaded){
-            //     emit(node[field]?'nodeCollapse':'nodeExpand',node)
-            //     if(props.load){
-            //         await props.load(node)
-            //         node._tree_lazy_isLoaded = true
-            //     }
-            // }  
-            if(node[nodeChildren]?.length){
-                emit(node[field]?'nodeCollapse':'nodeExpand',node)
-                node[field] = !node[field]
-                if(node[field]){
-                    treeChangeField(node[nodeChildren],'visible',true,true)
-                }else{
-                    treeChangeField(node[nodeChildren],'visible',false,false)
-                    treeChangeField(node[nodeChildren],field,false,false)
+            const open = ()=>{
+                if(node[nodeChildren]?.length){
+                    emit(node[field]?'nodeCollapse':'nodeExpand',node)
+                    node[field] = !node[field]
+                    if(node[field]){
+                        treeChangeField(node[nodeChildren],'visible',true,true)
+                    }else{
+                        treeChangeField(node[nodeChildren],'visible',false,false)
+                        treeChangeField(node[nodeChildren],field,false,false)
+                    }
                 }
             }
+            // // 此处添加逻辑判断lazy情况下调用load方法
+            if(props.lazy && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)){
+                if(props.load){
+                    node._tree_lazy_loading = true
+                    props.load(node,(children:TreeNode[])=>{
+                        if(Array.isArray(children)){
+                            node[nodeChildren] = children
+                        }
+                        node._tree_lazy_isLoaded = true
+                        node._tree_lazy_loading = false
+                        // 多选且父子联动情况下 同步勾选状态
+                        if(props.multiple && !props.checkStrictly && node.checked==='checked'){
+                            treeChangeField([node],'checked','checked')
+                            updateTree()
+                            updateSelected()
+                            emitChange()
+                        }
+                        open()
+                    })
+                }
+            }else{
+                open()
+            }
+            
         }
         //两套点击事件处理方式
         const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
-            e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
             if((node.uncheckable && node[nodeChildren]?.length) || ((node.hideCheckbox && props.multiple))){
                 handleOpen(node)
@@ -466,7 +482,6 @@ const Tree = defineComponent({
             }
         }
         const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
-            e.stopPropagation()
             if(node.disabled && !node[nodeChildren]?.length)return
             switch (type) {
                 case 'content':
@@ -511,6 +526,7 @@ const Tree = defineComponent({
             props.detachCheckAction?clickTypeTwo(e,node,type):clickTypeOne(e,node,type)
         }
         const handleClickItem = (e:Event,node:TreeNode,type:string)=>{
+            e.stopPropagation()
             // 节点点击前钩子函数
             if(props.beforeClick && typeof props.beforeClick ==='function'){
                 props.beforeClick(node,currentNode.value,()=>{
@@ -535,6 +551,8 @@ const Tree = defineComponent({
             node.disabled && iClassNames.add('is-disabled')
             node.uncheckable && iClassNames.add('is-uncheckable')
             !props.widthAuto && iClassNames.add('isBlock')
+            props.lastStage && node[nodeChildren] && iClassNames.add('is-notlast')
+            node.open && iClassNames.add('is-expanded')
             props.setNodeClass && iClassNames.add(props.setNodeClass(node))
             // 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
             props.multiple && props.lastStage && !(Array.isArray(node.children) && node.children.length) && iClassNames.add('multiple-last-node')
@@ -759,27 +777,24 @@ const Tree = defineComponent({
                 if(maxLv.value===0){
                     return null   
                 }
-                // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
                 // 懒加载相关代码
-                // let hasChildren;
-                // if(props.lazy){
-                //     if(!node._tree_lazy_isLoaded){
-                //         hasChildren = true
-                //     }else{
-                //         hasChildren = node[nodeChildren]?.length
-                //     }
-                // }else{
-                //     hasChildren = showSearch && props.searchAsTree && (props.filterValue || props.filterNodeMethod)? 
-                //     ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
-                //     :node[nodeChildren]?.length
-                // }
-
-                let hasChildren = hasFilter.value && props.searchAsTree? 
-                ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
-                :node[nodeChildren]?.length
+                let hasChildren=false;
+                if(props.lazy && node.hasOwnProperty(nodeChildren) && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)){
+                    hasChildren = true
+                }else{
+                    hasChildren = hasFilter.value && props.searchAsTree? 
+                    ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
+                    :node[nodeChildren]?.length
+                }
                 return hasChildren?
-                <span class={['icon icon-arrow',node[field]?'icon-open':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
-                    <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
+                <span class={['icon icon-arrow',node[field]?'icon-open':'',node._tree_lazy_loading?'icon-loading':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
+                    {
+                        node._tree_lazy_loading?
+                        <IconMeriComponentButtonGrey size={16} color="#626C78"></IconMeriComponentButtonGrey>
+                        :
+                        <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
+                    }
+
                 </span>
                 :<span class="icon"></span>
             }

@@ -96,6 +96,12 @@ sidebarDepth: 2
     </demo>
 </figure>
 
+## 节点懒加载
+<figure>
+    <demo src="./test/radio-tree-lazy.vue" langue="vue"  title="节点懒加载" desc="解决业务节点过多或异步请求的问题">
+    </demo>
+</figure>
+
 ## API
 
 ### 属性
@@ -129,7 +135,9 @@ sidebarDepth: 2
 | checkHighlight         | Boolean         | true/ false                                                | true  | 多选情况下勾选节点是否高亮当前行        |
 | searchAsTree         | Boolean         | true/ false                                                | false  | 搜索面板是否以树型展示结果        |
 | dataAutoSelect         | Boolean         | true/ false                                                | true  | 特殊场景适用，为false时树data节点checked状态由数据控制且不会触发自动计算关联节点勾选状态        |
-| beforeClick  | Function |                                                            |        | 节点点击事件前钩子函数，会返回当前点击节点，上一个点击节点，和放行函数，若放行函数不执行则该次点击无效
+| beforeClick  | Function |                                                            |        | 节点点击事件前钩子函数，会返回当前点击节点，上一个点击节点，和放行函数，若放行函数不执行则该次点击无效|
+| lazy         | Boolean         | true/ false                                                | false  | 懒加载节点，需配合load属性使用,可懒加载节点通过children对应字段标记        |
+| load         | Function         |  (node,done)=>done([])                                              |   | lazy为true时生效,节点展开前触发,函数形参为当前节点和回调函数，回调函数中需返回数据为当前节点的子节点数据 |
 
 ### 事件
 
@@ -157,3 +165,13 @@ sidebarDepth: 2
 | nodeSuffix | 节点后缀   |
 | rowSuffix  | 节点行后缀 |
 | nodeSlot | 节点插槽,用于自定义渲染节点 |
+
+### 节点属性
+
+| 名称       | 说明       |
+| :--------- | :--------- |
+| id |  节点默认唯一标识 可通过配置修改字段|
+| name |  节点默认label 可通过配置修改字段  |
+| children  | 节点子集 |
+| uncheckable | 节点是否不可选 |
+| disabled | 节点是否禁用 |

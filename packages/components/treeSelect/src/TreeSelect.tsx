@@ -155,6 +155,10 @@ const TreeSelect = defineComponent({
 			() => {
 					if(!isEqual(treeData.value, selectData.value)){
 						treeData.value = selectData.value
+						// popover未渲染元素时 代替树组件触发change事件 兼容没有初次触发的问题
+						if(!tree.value){
+							emit("change",treeData.value)
+						}
 					}
 
 					// if (!multiple) {
@@ -177,8 +181,7 @@ const TreeSelect = defineComponent({
 		)
 		const treeChange = (ids: selectIds[], node: TreeNode, data: any) => {
 			// 单选且初始化时不再触发change事件
-			if(!multiple && !data) return
-
+			// if(!multiple && !data) return
 			if (!multiple && data) {
 				select.value?.blur()
 			}

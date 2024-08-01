@@ -134,6 +134,11 @@
                         transform: rotate(0);
                     }
                 }
+                &-loading{
+                    svg{
+                        animation: spin 1s linear infinite;
+                    }
+                }
             }
             .label{
                 //padding-right: 20px;
@@ -171,6 +176,16 @@
             }
             color: #246FE5 !important;
         }
+        &.is-notlast{
+            &>.m-tree-node__content{
+                color: var(--gray-600);
+                background-color: transparent;
+                cursor:pointer;
+                &:hover{
+                    background-color:var(--alpha-30)
+                }
+            }
+        }
         &.is-disabled{
             &>.m-tree-node__content{
                 color: var(--gray-400);
@@ -188,7 +203,6 @@
                 }
             }
         }
-
         &.multiple-last-node {
             .icon {
                 width: 0;

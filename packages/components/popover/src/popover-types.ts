@@ -112,7 +112,7 @@ export const popoverProps = {
 	},
 	observerDom: Object as PropType<HTMLElement>,
 	appendTo: {
-		type: String as PropType<string>,
+		type: [String, Object] as PropType<string | Ref<HTMLElement>>,
 		default: ''
 	},
 	allowNesting: {

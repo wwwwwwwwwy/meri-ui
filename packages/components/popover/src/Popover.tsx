@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-07-23 16:26:55
- * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2024-08-01
+ * @LastEditors: 高铭 gaoming@persagy.com
  * @Reference:
  */
 import {
@@ -20,7 +20,8 @@ import {
 	onMounted,
 	reactive,
 	inject,
-	computed
+	computed,
+	Ref
 } from 'vue'
 import { FlexibleOverlay } from '../../overlay'
 import { PopperTrigger } from './popper-trigger'
@@ -29,6 +30,7 @@ import { POPPER_TRIGGER_TOKEN } from './popper-trigger/src/popper-trigger-types'
 import { usePopover, usePopoverEvent } from './use-popover'
 import { uniqueId } from 'lodash'
 import { PopoverKey } from '../../utils/injectionKey'
+import { useZIndex } from '../../utils/z-index'
 
 export default defineComponent({
 	name: 'Popover',
@@ -151,11 +153,16 @@ export default defineComponent({
 		});
 		// 渲染popover元素。
 		function renderNode() {
-			let to = 'body';
-			const dom = document.querySelector(appendTo.value);
-			if (dom) {
+			let to:string | Ref<HTMLElement>= 'body';
+			if(typeof appendTo.value === 'string'){
+				const dom = document.querySelector(appendTo.value);
+				if (dom) {
+					to = appendTo.value
+				}
+			}else if(appendTo.value instanceof Node || appendTo.value instanceof Element){
 				to = appendTo.value
 			}
+			
 			return (
 				<>
 					<Teleport to={to}>

@@ -179,7 +179,7 @@ const treeProps = {
 	},
 	// lazy时load函数
 	load:{
-		type: Function as PropType<(node: TreeNode) => void>
+		type: Function as PropType<(node: TreeNode,fn:Function) => void>
 	},
 	beforeClick:{
 		type: Function as PropType<(curNode: TreeNode,prevNode: TreeNode|null,fn:Function) => void>

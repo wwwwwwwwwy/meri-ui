@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-05-15
+ * @LastEditTime: 2024-08-01
  */
 import {
 	defineComponent,
@@ -545,27 +545,29 @@ const Select = defineComponent({
 					{input}
 				</div>
 			)
-
+			const appendTo = props.popoverAttrs?.appendTo?props.popoverAttrs.appendTo:props.teleport
 			/* 选择器的渲染内容 */
 			return (
 				// <div ref="target" class="m-select-wrap">
 				// 	{input}
 				// 	{window}
 				// </div>
-			<Popover
-				{ ...Object.assign({popoverClass:props.popoverClass},props.popoverAttrs)}
-				transition="m-select-zoom"
-				trigger="manually"
-				isOpen={selfOpen.value}
-				showArrow={false}
-				placement="bottom-start"
-				class="m-select-window"
-			>
-				{{
-					default: () => defaultDom(),
-					content: () => popup()
-				}}
-			</Popover>
+				<Popover
+					appendTo={appendTo}
+					{...{popoverClass:props.popoverClass}}
+					transition="m-select-zoom"
+					trigger="manually"
+					isOpen={selfOpen.value}
+					showArrow={false}
+					placement="bottom-start"
+					class="m-select-window"
+					zIndex={props.zIndex || useZIndex().nextZIndex()}
+				>
+					{{
+						default: () => defaultDom(),
+						content: () => popup()
+					}}
+				</Popover>
 			)
 		}
 	}
