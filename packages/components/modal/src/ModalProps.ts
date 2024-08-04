@@ -51,7 +51,7 @@ const ModalProps = {
 	},
 	// 弹框高度
 	height: {
-		type: Number as PropType<number>,
+		type: Number as PropType<string | number>,
 		default: 0
 	},
 	// 二次弹窗的内容

@@ -464,3 +464,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.68
     - 组件[选择器 Select]修复teleport属性;修复zIndex手动赋值;
     - 组件[树选择 TreeSelect] 兼容老版本初始化change特性;支持懒加载;仅末季可选情况下非末级节点颜色默认为grey/600;
+-   待发布
+    - 组件[对话框 Modal]修改height属性，支持定义百分比高度;

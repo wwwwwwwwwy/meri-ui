@@ -171,7 +171,11 @@ const Modal = defineComponent({
                 }
             }
             if (props.height) {
-                defaultHeight = props.height
+                if (typeof props.height === 'string' && props.height.endsWith('%')) {
+                    defaultHeight = offsetHeight.value * (parseInt(props.height.slice(0, -1)) / 100)
+                } else {
+                    defaultHeight = props.height
+                }
             } else {
                 if (parseInt(props.topY)) {
                     defaultHeight = offsetHeight?.value - (headerHeight + footerHeight + topYHeight)
