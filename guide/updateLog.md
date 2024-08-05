@@ -360,109 +360,114 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 解决默认不显示某列的问题
     -   组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置
 -   3.2.3
-    -   组件[表格 Table] 新增emptyText 参数，解决默认显示 -- 的问题
+    -   组件[表格 Table] 新增 emptyText 参数，解决默认显示 -- 的问题
 -   3.2.5
-    -   组件[表格 TreeSelect] 解决clear事件不触发的问题
+    -   组件[表格 TreeSelect] 解决 clear 事件不触发的问题
     -   组件[消息提示 Message] 解决右侧按钮与标题重叠问题
 -   3.2.9
-    -   组件[输入框 Input] 解决输入过程中，将字符串进行计算后更新数值，导致输入不成功  -0. => 0 的情况
+    -   组件[输入框 Input] 解决输入过程中，将字符串进行计算后更新数值，导致输入不成功 -0. => 0 的情况
 -   3.2.13
-    -   组件[级联选择器 Cascader] 解决showAllLevels为false时，默认选中项带出全路径
+    -   组件[级联选择器 Cascader] 解决 showAllLevels 为 false 时，默认选中项带出全路径
     -   组件[侧弹窗 drawer] 解决关闭按钮背景色大小、圆角改变
 -   3.2.15
-    - 组件[级联选择器 Cascader]修复hover类型，回显选中样式错误
-    - 组件[输入框 input]优化修改输入框字体大小
-    - 组件[选择器 Select]修复id为number类型的0时数据更新问题
-    - 组件[表格 Table]修改树形表格，点击展开收起，还能触发行点击事件，修改表格的padding为 16px 12px
+    -   组件[级联选择器 Cascader]修复 hover 类型，回显选中样式错误
+    -   组件[输入框 input]优化修改输入框字体大小
+    -   组件[选择器 Select]修复 id 为 number 类型的 0 时数据更新问题
+    -   组件[表格 Table]修改树形表格，点击展开收起，还能触发行点击事件，修改表格的 padding 为 16px 12px
 -   3.2.16
-    - 组件[级联选择器 Cascader]修复单选看板再次打开时，选中状态错误；还原度bug修复
-    - 组件[表格 Table]
-        - 修改复选的 tooltip 为基于屏幕定位，避免父级overflow 导致提示框无法正常显示的问题
-        - 表格扩展scrollToById 方法，负责制定表格滚到到固定的行
+    -   组件[级联选择器 Cascader]修复单选看板再次打开时，选中状态错误；还原度 bug 修复
+    -   组件[表格 Table]
+        -   修改复选的 tooltip 为基于屏幕定位，避免父级 overflow 导致提示框无法正常显示的问题
+        -   表格扩展 scrollToById 方法，负责制定表格滚到到固定的行
 -   3.2.17
-    - 组件[表格 Table] Row 对象新增 checkDisableTip 字段，用于复选框上disable 后的文本提示
+    -   组件[表格 Table] Row 对象新增 checkDisableTip 字段，用于复选框上 disable 后的文本提示
 -   3.2.23
-    - 组件[选择器 SelectCreate] 修复已选标签删除的deleteSelect事件
-    - 组件[表格 Table] 修改表格数据为空时，底框的线还进行渲染
+    -   组件[选择器 SelectCreate] 修复已选标签删除的 deleteSelect 事件
+    -   组件[表格 Table] 修改表格数据为空时，底框的线还进行渲染
 -   3.2.24
-    - 组件[树 Tree] 添加节点点击前回调函数配置，处理点击拦截;解决vue@3.3.9以上版本控制台报最大递归数问题
+    -   组件[树 Tree] 添加节点点击前回调函数配置，处理点击拦截;解决vue@3.3.9以上版本控制台报最大递归数问题
 -   3.2.25
-    - 组件[表格 Table] 修改树形表格的缩进
+    -   组件[表格 Table] 修改树形表格的缩进
 -   3.2.27
-    - 组件[页签 Tabs] 解决segment状态左右切换时选择态白色背景错乱
+    -   组件[页签 Tabs] 解决 segment 状态左右切换时选择态白色背景错乱
 -   3.2.28
-    - 组件[页签 Tabs] border状态默认背景由无色改为白色
-    - 组件[提示说明 Popover] popover添加append-to属性
+    -   组件[页签 Tabs] border 状态默认背景由无色改为白色
+    -   组件[提示说明 Popover] popover 添加 append-to 属性
 -   3.2.30
-    - 组件[日期 DatePicker]新增属性disabledTips：按钮禁用时的tips提示文案
-    - 组件[表格 Table] 修改表格是复选框对齐+tooltips 的z-index 层级
+    -   组件[日期 DatePicker]新增属性 disabledTips：按钮禁用时的 tips 提示文案
+    -   组件[表格 Table] 修改表格是复选框对齐+tooltips 的 z-index 层级
 -   3.2.31
-    - 组件[树 Tree]对子父级不联动且多选的树,不重置勾选状态,由节点自身checked状态控制
+    -   组件[树 Tree]对子父级不联动且多选的树,不重置勾选状态,由节点自身 checked 状态控制
 -   3.2.34
-    - 组件[树 Tree]添加highlightDisabled配置，解决多选模式下禁用节点高亮问题
-    - 组件[气泡确认框 Popover] 添加属性
-    - 组件[文本溢出指令 v-ellipsis] 优化改版
+    -   组件[树 Tree]添加 highlightDisabled 配置，解决多选模式下禁用节点高亮问题
+    -   组件[气泡确认框 Popover] 添加属性
+    -   组件[文本溢出指令 v-ellipsis] 优化改版
 -   3.2.36
-    - 组件[树选择 TreeSelect]使showParentName优先级高于子父级不关联配置checkStrictly,showParentName为true时无论子父级是否关联都回显路径
-    - 组件[输入框 InputNumber]优化修改tips首次显示精度问题
+    -   组件[树选择 TreeSelect]使 showParentName 优先级高于子父级不关联配置 checkStrictly,showParentName 为 true 时无论
+        子父级是否关联都回显路径
+    -   组件[输入框 InputNumber]优化修改 tips 首次显示精度问题
 -   3.2.37
-    - 组件[文本溢出指令 v-ellipsis]修改文本溢出英文自动换行和区innerHTML显示错误
+    -   组件[文本溢出指令 v-ellipsis]修改文本溢出英文自动换行和区 innerHTML 显示错误
 -   3.2.40
-    - 组件[对话框 Modal]修改topY属性支持百分比参数，居中弹框传入topY高度自适应
-    - 组件[滚动条 Scrollbar] 新增横向滚动条tip提示
-    - 组件[提示说明 Popover] 修复目标元素消失时位置错误问题
+    -   组件[对话框 Modal]修改 topY 属性支持百分比参数，居中弹框传入 topY 高度自适应
+    -   组件[滚动条 Scrollbar] 新增横向滚动条 tip 提示
+    -   组件[提示说明 Popover] 修复目标元素消失时位置错误问题
 -   3.2.41
-	- 组件[提示说明 Popover] 修改popover手动模式下不应该进入enter，优化popover显示逻辑
-	- 组件[对话框 Modal] 修改modal自适应高度，全屏弹框内容区域左右padding间距，modal最小高度
+    -   组件[提示说明 Popover] 修改 popover 手动模式下不应该进入 enter，优化 popover 显示逻辑
+    -   组件[对话框 Modal] 修改 modal 自适应高度，全屏弹框内容区域左右 padding 间距，modal 最小高度
 -   3.2.42
-	- 组件[树 Tree]处理3.2.24以来的数据响应问题，新增特殊场景适用的配置dataAutoSelect
+    -   组件[树 Tree]处理 3.2.24 以来的数据响应问题，新增特殊场景适用的配置 dataAutoSelect
 -   3.2.45
-    - 组件[级联选择器 Cascader]新增暂无数据样式、还原度问题修复
-    - 组件[日期 DatePicker]修改caption文案颜色
-    - 组件[对话框 Modal] 修改居中弹框内容自适应，不传参数topY则默认距离顶部最大为10% 修复底部阴影
-    - 系统：整体加载时重复加载组件报错的问题
-    - 组件[对话框 Modal] inject(PopoverKey) 获取不到默认报警的问题
+    -   组件[级联选择器 Cascader]新增暂无数据样式、还原度问题修复
+    -   组件[日期 DatePicker]修改 caption 文案颜色
+    -   组件[对话框 Modal] 修改居中弹框内容自适应，不传参数 topY 则默认距离顶部最大为 10% 修复底部阴影
+    -   系统：整体加载时重复加载组件报错的问题
+    -   组件[对话框 Modal] inject(PopoverKey) 获取不到默认报警的问题
 -   3.2.46
-    - 组件[提示说明 Popover] 修改z-index自定义不生效问题
+    -   组件[提示说明 Popover] 修改 z-index 自定义不生效问题
 -   3.2.47
-    - 组件[对话框 Modal] 修改modal中topY传值类型修改造成的bug
-	- 组件[提示说明 Popover] 优化嵌套元素位置判定规则
-- 	3.2.49
-    - 组件[日期 DatePicker]修改当前天样式
-    - 组件[树 Tree]搜索列表key修改，处理视图未更新的情况
+    -   组件[对话框 Modal] 修改 modal 中 topY 传值类型修改造成的 bug
+    -   组件[提示说明 Popover] 优化嵌套元素位置判定规则
+-         3.2.49
+    -   组件[日期 DatePicker]修改当前天样式
+    -   组件[树 Tree]搜索列表 key 修改，处理视图未更新的情况
 -   3.2.50
-    - 组件[对话框 Modal]修改属性align-center默认为true
-    - 组件[对话框 Transfer] 新增virtual属性，用于控制右侧选中列表是否开启虚拟滚动
-    - 组件[级联选择器 Cascader] 将下拉框改为Popover组件
-    - 组件[选择器 SelectCreate] 添加autoCreateOption属性
+    -   组件[对话框 Modal]修改属性 align-center 默认为 true
+    -   组件[对话框 Transfer] 新增 virtual 属性，用于控制右侧选中列表是否开启虚拟滚动
+    -   组件[级联选择器 Cascader] 将下拉框改为 Popover 组件
+    -   组件[选择器 SelectCreate] 添加 autoCreateOption 属性
 -   3.2.51
-    - 组件[日期 DatePicker] 新增singlePanel属性，控制范围类型是否仅显示单个看板（用于不允许跨年、跨月的情况）
+    -   组件[日期 DatePicker] 新增 singlePanel 属性，控制范围类型是否仅显示单个看板（用于不允许跨年、跨月的情况）
 -   3.2.52
-    - 组件[搜索 Search] 扩展clear事件回调参数，区分是内部触发还是手动清空时候触发
+    -   组件[搜索 Search] 扩展 clear 事件回调参数，区分是内部触发还是手动清空时候触发
 -   3.2.53
-    - 组件[对话框 Modal]修复默认的maxHeight
+    -   组件[对话框 Modal]修复默认的 maxHeight
 -   3.2.54
-    - 组件[全局消息 Message] 更改显示关闭按钮默认值，支持仅传递标题
-    - 组件[级联选择 Cascader] 新增懒加载功能
-    - 组件[日期 DatePicker] type="datetimerange"完善scope功能
-    - 组件[页签 Tabs]新增scrollPosition参数,Tab较多的时候，选中滑块滚动最终停留的位置,默认start,可选end。
+    -   组件[全局消息 Message] 更改显示关闭按钮默认值，支持仅传递标题
+    -   组件[级联选择 Cascader] 新增懒加载功能
+    -   组件[日期 DatePicker] type="datetimerange"完善 scope 功能
+    -   组件[页签 Tabs]新增 scrollPosition 参数,Tab 较多的时候，选中滑块滚动最终停留的位置,默认 start,可选 end。
 -   3.2.57
-    - 组件[穿梭框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题
-    - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件
+    -   组件[穿梭框 Transfer] 右侧虚拟加载解决异步加载数据慢的问题
+    -   组件[选择器 Select][树选择 TreeSelect] 将下拉框改为 Popover 组件
 -   3.2.61
-    - 组件[选择器 Select][树选择 TreeSelect] 将下拉框改为Popover组件bug修复
+    -   组件[选择器 Select][树选择 TreeSelect] 将下拉框改为 Popover 组件 bug 修复
 -   3.2.62
-    - 组件[级联选择 Cascader] 新增多选末级节点点击整行选中、修复多选结果popover丢失问题、修复id、class等原生属性无法绑定问题
-    - 组件[树选择器 TreeSelect] 修复搜索值空格的问题
-    - 组件[选择器 Select][树选择 TreeSelect] 修复多选结果popover丢失问题、修复id、class等原生属性无法绑定问题
-    - 组件[日期 DatePicker] 修复id、class等原生属性无法绑定问题、修复singlePanel未true时，无法限制只能选择当前看板数据问题
-    - 组件[树 Tree] 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
+    -   组件[级联选择 Cascader] 新增多选末级节点点击整行选中、修复多选结果 popover 丢失问题、修复 id、class 等原生属性无
+        法绑定问题
+    -   组件[树选择器 TreeSelect] 修复搜索值空格的问题
+    -   组件[选择器 Select][树选择 TreeSelect] 修复多选结果 popover 丢失问题、修复 id、class 等原生属性无法绑定问题
+    -   组件[日期 DatePicker] 修复 id、class 等原生属性无法绑定问题、修复 singlePanel 未 true 时，无法限制只能选择当前看
+        板数据问题
+    -   组件[树 Tree] 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
 -   3.2.63
-    - 组件[选择器 Select]兼容popoverClass属性
-    - 组件[级联选择 Cascader]兼容popoverClass属性
-    - 组件[输入框 Input]兼容异常默认值
+    -   组件[选择器 Select]兼容 popoverClass 属性
+    -   组件[级联选择 Cascader]兼容 popoverClass 属性
+    -   组件[输入框 Input]兼容异常默认值
 -   3.2.68
-    - 组件[选择器 Select]修复teleport属性;修复zIndex手动赋值;
-    - 组件[树选择 TreeSelect] 兼容老版本初始化change特性;支持懒加载;仅末季可选情况下非末级节点颜色默认为grey/600;
--   待发布
-    - 组件[对话框 Modal]修改height属性，支持定义百分比高度;
+    -   组件[选择器 Select]修复 teleport 属性;修复 zIndex 手动赋值;
+    -   组件[树选择 TreeSelect] 兼容老版本初始化 change 特性;支持懒加载;仅末季可选情况下非末级节点颜色默认为 grey/600;
+-   3.2.69
+    -   组件[对话框 Modal]修改 height 属性，支持定义百分比高度;
+    -   组件[表格 Table]修改 cellStyleFn 渲染的 DOM;
+    -   组件[表格 Table]新增 tableSetChange 回调，用于返回表格头部修改后值的保存;
