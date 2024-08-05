@@ -63,7 +63,7 @@ import { useZIndex } from '../../utils/z-index'
 const Table = defineComponent({
 	name: 'Table',
 	props: tableProps,
-	emits: ['checkedChange', 'sortChange', 'rowClick', 'expandChange'],
+	emits: ['checkedChange', 'sortChange', 'rowClick', 'expandChange', 'tableSetChange'],
 	setup(props, { slots, attrs, emit, expose }) {
 		let { columns, dataSource, colunmMinWidth, checkbox, setting, disableSelectAll } = toRefs(props)
 
@@ -89,6 +89,10 @@ const Table = defineComponent({
 		const mergeRelation = new Map<Row, Row[]>()
 		// 是否需要显示头部复选框
 		const showHeaderCheckbox = props.checkbox && props.showHeaderCheckbox
+		// 表头设置切换
+		const tableSetChange = () => {
+			emit('tableSetChange', groupColumns.value)
+		}
 
 		tableClassList.push(`meri-table-${props.size}`)
 		//
@@ -536,10 +540,6 @@ const Table = defineComponent({
 
 			const bind = { theme: 'darkTransparent', 'mouse-leave-delay': 30000 }
 
-			const meriIcon = col.desc && col.descIcon ? Icons[col.descIcon] : IconMeriActionTips
-
-			let column = col
-
 			// 如果需要使用表格整体的复选框，并且需要隐藏表头的复选框则需要去掉对应得left值
 			let leftValue = col.left
 			if (props.checkbox && !props.showHeaderCheckbox && col.left) {
@@ -593,7 +593,9 @@ const Table = defineComponent({
 						) : null}
 					</div>
 					{/* 拖拽 */}
-					{col.resizable ? <TableHeaderColumnDrag column={col}></TableHeaderColumnDrag> : null}
+					{col.resizable ? (
+						<TableHeaderColumnDrag tableSetChange={tableSetChange} column={col}></TableHeaderColumnDrag>
+					) : null}
 				</th>
 			)
 		}
@@ -623,6 +625,7 @@ const Table = defineComponent({
 					</div>
 					{setting.value ? (
 						<TableSetting
+							tableSetChange={tableSetChange}
 							resizable={props.resizable}
 							columns={groupColumns.value}
 							tbody={refBody.value}
@@ -720,23 +723,18 @@ const Table = defineComponent({
 			}
 			// 当前表格的内联样式
 			let style = Object.assign(textStyle, paddingLeftStyle, GetPositionStyle(col))
+			// 当前td 标签的样式
+			let tdStyle: CSSProperties = GetPositionStyle(col)
+
 			if (isFunction(props.cellStyleFn)) {
-				const customStyle = props.cellStyleFn(row, col)
-				style = Object.assign({}, style, customStyle)
+				tdStyle = Object.assign({}, tdStyle, props.cellStyleFn(row, col))
 			}
 
 			// 最后展示的值
 			const value = props.formatter ? props.formatter(row, col, rowIndex, colIndex) : row[col.dataIndex]
 
 			return (
-				<td
-					rowspan={rowspan}
-					colspan={colspan}
-					class={classList}
-					style={GetPositionStyle(col)}
-					key={col.dataIndex}
-					id={id}
-				>
+				<td rowspan={rowspan} colspan={colspan} class={classList} style={tdStyle} key={col.dataIndex} id={id}>
 					<div class="meri-table-body-cell" style={style}>
 						{/* 渲染对应的下拉 */}
 						{!colIndex && Array.isArray(row.children) ? renderBodyRowCellArrow(row) : null}
@@ -764,7 +762,7 @@ const Table = defineComponent({
 						}
 					</div>
 					{col.resizable && props.columnLine ? (
-						<TableHeaderColumnDrag column={col}></TableHeaderColumnDrag>
+						<TableHeaderColumnDrag tableSetChange={tableSetChange} column={col}></TableHeaderColumnDrag>
 					) : null}
 				</td>
 			)

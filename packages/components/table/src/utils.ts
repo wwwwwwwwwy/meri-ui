@@ -498,9 +498,13 @@ export const setColsWidth = (columns: Column[], avgWidth: number, minWidth: numb
 			} else {
 				col.colWidth = Math.max(mWidth, 1 * avgWidth)
 			}
+
+			col.width = col.colWidth
+
 			// 对父级得宽度进行累加
 			DeepParent<Column>(col, (parent, item) => {
 				parent.colWidth = (parent.colWidth || 0) + item.colWidth!
+				parent.width = parent.colWidth
 			})
 		} else {
 			col.colWidth = 0

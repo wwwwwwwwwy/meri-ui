@@ -6,7 +6,10 @@ import { DeepChildren, DeepParent } from './utils'
 const TableHeaderColumnDrag = defineComponent({
 	name: 'TableHeaderColumnDrag',
 	props: {
-		column: Object as PropType<Column>
+		column: Object as PropType<Column>,
+		tableSetChange: {
+			type: Function as PropType<() => void>
+		}
 	},
 	emits: [],
 	setup(props, { slots, attrs, emit }) {
@@ -59,6 +62,8 @@ const TableHeaderColumnDrag = defineComponent({
 				deepLastChild(props.column, col => {
 					col.onReSize = pressed
 				})
+
+				props.tableSetChange && props.tableSetChange()
 			}
 		})
 
@@ -95,6 +100,7 @@ const TableHeaderColumnDrag = defineComponent({
 					for (const col of cols) {
 						if (col.colWidth) {
 							col.colWidth += change_size
+							col.width = col.colWidth
 						}
 					}
 				}
