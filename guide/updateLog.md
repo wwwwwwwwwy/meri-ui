@@ -472,3 +472,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table]修改 cellStyleFn 渲染的 DOM;
     -   组件[表格 Table]新增 tableSetChange 回调，用于返回表格头部修改后值的保存;
     -   组件[表格 Input]新增 tips限制宽高;
+-  待发版
+    - 组件[级联选择 Cascader] 触发器背景色设置为#fff
