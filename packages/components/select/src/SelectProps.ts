@@ -172,7 +172,7 @@ export const selectProps = {
     // 下拉菜单渲染到指定元素的id, 默认渲染到body里
     teleport: {
         type: [String, Object] as PropType<string | Ref<HTMLElement>>,
-        default: 'body'
+        default: ''
     },
     // 点击选项触发事件,可以拦截点击事件
     beforeClickItem: {
