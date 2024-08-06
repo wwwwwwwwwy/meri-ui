@@ -265,7 +265,14 @@ const Input = defineComponent({
                 }
             }
             const content = () => {
-				return slots.default?.() || <span>{props.modelValue}</span>
+                let cont = <div style="max-width: 420px; overflow: auto">
+					<MScrollbar maxHeight={480}>
+						<div style="word-break:break-all;">
+							{slots.default?.() || <span>{props.modelValue}</span>}
+						</div>
+					</MScrollbar>
+				</div>
+				return cont
 			}
             // 计算
             const computedMinHeight = computed(() => {
