@@ -475,5 +475,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -  3.2.70
     - 	组件[级联选择 Cascader] 触发器背景色设置为#fff
 	-   组件[表格 Input]新增 tips限制宽高;
--   待发版
+-  3.2.72
     -   组件[Select ] 修复 select透传popover属性兼容问题
