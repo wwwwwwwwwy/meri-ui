@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-08-01
+ * @LastEditTime: 2024-08-07
  */
 import {
 	defineComponent,
@@ -553,15 +553,13 @@ const Select = defineComponent({
 				// 	{window}
 				// </div>
 				<Popover
-					appendTo={appendTo}
-					{...{popoverClass:props.popoverClass}}
+					{...Object.assign({popoverClass:props.popoverClass,zIndex:props.zIndex || useZIndex().nextZIndex(),appendTo},props.popoverAttrs)}
 					transition="m-select-zoom"
 					trigger="manually"
 					isOpen={selfOpen.value}
 					showArrow={false}
 					placement="bottom-start"
 					class="m-select-window"
-					zIndex={props.zIndex || useZIndex().nextZIndex()}
 				>
 					{{
 						default: () => defaultDom(),
