@@ -1,111 +1,111 @@
 <!--
- * @Author: guoxiaohuan
- * @Date: 2023-09-22 11:36:15
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2023-10-24 19:52:15
- * @Description: 
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
 -->
 <template>
-	<div>
-		<m-modal type="default" v-model:visible="show" :title="'我是一个小弹窗'" @close="close" :align-center="false">
-			<template #content>
-				<div>
-					高举中国特色社会主义伟大旗帜旗帜
-					<m-input :type="'textarea'" placeholder="请输入" :maxlength="50" v-model="value" :height="200">
-					</m-input>
-				</div>
-			</template>
-			<template #footer>
-				<m-button type="default" @click.stop="closeModals">取消</m-button>
-				<m-button type="primary" @click.stop="closeModals">确定</m-button>
-			</template>
-		</m-modal>
-		<m-button type="primary" @click="openModals" style="margin-right: 20px">默认弹框</m-button>
+	<div class="container">
+		<p>
+			<m-input placeholder="请输入对象ID" v-model="id"></m-input>
+			<m-button @click="scorllTo">滚动至对应行</m-button>
+		</p>
+		<m-table :columns="list" :dataSource="data" :treeLinkage="false" ref="table" :setting="true"> </m-table>
 	</div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
+	components: {},
 	setup() {
-		const value = ref('')
-		const show = ref(false)
-		const show1 = ref(false)
-		const show2 = ref(false)
-		const closeModals = () => {
-			show.value = false
+		const table: any = ref<any>()
+
+		const id = ref('id-1-0-1')
+
+		const data = ref(
+			_.range(8).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': `内容0-${index}`,
+					'1': `内容1-${index}`,
+					'2': `内容2-${index}`,
+					'3': index,
+					'4': 1000 - index,
+					'5': `内容5-${index}`,
+					'6': `内容6-${index}`,
+					'7': `内容7-${index}`,
+					open: true,
+					checkbox: true,
+					children: _.range(2).map(i => ({
+						id: `id-${index}-${i}`,
+						'0': `内容0-${index}-${i}`,
+						'1': `内容1-${index}-${i}`,
+						'2': `内容2-${index}-${i}`,
+						'3': index + i,
+						'4': 1000 - index - i,
+						'5': `内容5-${index}-${i}`,
+						'6': `内容6-${index}-${i}`,
+						'7': `内容7-${index}-${i}`,
+						checkbox: true,
+						open: true,
+						children: _.range(2).map(ii => ({
+							id: `id-${index}-${i}-${ii}`,
+							'0': `内容0-${index}-${i}-${ii}`,
+							'1': `内容1-${index}-${i}-${ii}`,
+							'2': `内容2-${index}-${i}-${ii}`,
+							'3': index + i + ii,
+							'4': 1000 - index - i - ii,
+							'5': `内容5-${index}-${i}-${ii}`,
+							'6': `内容6-${index}-${i}-${ii}`,
+							'7': `内容7-${index}-${i}-${ii}`,
+							checkbox: true,
+							open: true
+						}))
+					}))
+				}
+			})
+		)
+
+		const list = ref(
+			_.range(5)
+				.map(index => ({
+					dataIndex: index.toString(),
+					fixed: !index ? 'left' : index === 4 ? 'right' : 'center',
+					title: `标题-${index}`,
+					sorter: index === 3,
+					resizable: index === 2,
+					ellipsis: true,
+					weight: 1
+				}))
+				.concat({
+					dataIndex: 'id',
+					title: `对象ID`,
+					weight: 1
+				} as any)
+		)
+
+		const scorllTo = () => {
+
+			table.value.scrollToById(id.value)
 		}
-		const closeModals1 = () => {
-			show1.value = false
-		}
-		const closeModals2 = () => {
-			show2.value = false
-		}
-		const close = () => {
-			show.value = false
-		}
-		const close1 = () => {
-			show1.value = false
-		}
-		const close2 = () => {
-			show2.value = false
-		}
-		const openModals = () => {
-			show.value = true
-		}
-		const openModals1 = () => {
-			show1.value = true
-		}
-		const openModals2 = () => {
-			show2.value = true
-		}
-		return {
-			value,
-			show,
-			show1,
-			show2,
-			openModals,
-			closeModals1,
-			closeModals2,
-			openModals1,
-			openModals2,
-			closeModals,
-			close,
-			close1,
-			close2
-		}
+
+		return { list, data, id, scorllTo, table }
 	}
 })
 </script>
 <style>
-html,
-body,
-#app {
-	height: 100%;
+.container {
 	width: 100%;
-	margin: 0;
+	height: 450px;
 }
-* {
-	box-sizing: border-box;
+
+.container > p {
+	display: flex;
+	flex-flow: row nowrap;
 }
-.aaa {
-	width: 200px;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-}
-.left {
-	flex: 1;
-	overflow: auto;
+.container > p > * {
 	margin-right: 20px;
-}
-.left > div {
-	height: 200px;
-}
-.left > div:nth-of-type(even) {
-	background-color: bisque;
-}
-.right {
-	flex: 0 0 230px;
 }
 </style>

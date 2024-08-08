@@ -907,7 +907,7 @@ const Table = defineComponent({
 				for (const item of list) {
 					if (!finded) {
 						if (item.id != id) {
-							if (item.children && item.children.length) {
+							if (item.children && item.children.length && item.open) {
 								deep(item.children)
 							}
 							TopHeight += line_height
