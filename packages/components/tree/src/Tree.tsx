@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-08-01
+ * @LastEditTime: 2024-08-13
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -1003,7 +1003,7 @@ const Tree = defineComponent({
                                        <div class="container-content">
                                             {checkbox(node)}
                                             {prefixSlot(node)}
-                                            <span class="m-tree-node__label" v-html={searchLabel(node)}></span>
+                                            {slots.nodeSlot?nodeSlot(node):<span class="m-tree-node__label" v-html={searchLabel(node)}></span>}
                                             {suffixSlot(node)}
                                        </div>
                                         {rowSuffixSlot(node)}
@@ -1100,7 +1100,7 @@ const Tree = defineComponent({
                                                     <div class="container-content container-content-search">
                                                         {checkbox(data)}
                                                         {prefixSlot(data)}
-                                                        <span class="m-tree-node__label" v-html={searchLabel(data)}></span>
+                                                        {slots.nodeSlot?nodeSlot(data):<span class="m-tree-node__label" v-html={searchLabel(data)}></span>}
                                                         {suffixSlot(data)}
                                                     </div>
                                                     {rowSuffixSlot(data)}

@@ -477,3 +477,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	-   组件[表格 Input]新增 tips限制宽高;
 -  3.2.72
     -   组件[Select ] 修复 select透传popover属性兼容问题
+-  待发版
+    -   组件[Tree ] 自定义节点支持关键字搜索渲染

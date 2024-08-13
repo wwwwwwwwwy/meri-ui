@@ -1,7 +1,7 @@
 <!--
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-06-12
+ * @LastEditTime: 2024-08-13
  * @Description: 
  * @Date: 2023-10-26
  * @FilePath: \meri-ui\packages\components\tree\test\test.vue
@@ -21,20 +21,20 @@
 		<!-- <Scrollbar> -->
 			<m-tree
 				:data="data"
-				:detach-check-action="true"
 				:filter-value="filterValue"
-				:highlightItem="highlightItem"
+				:filterNodeMethod="filterNodeMethod"
 				ref="tree"
 				multiple
-				multipleHighlight
-				:checkHighlight="false"
-				:highlightDisabled="false"
 				:searchAsTree="true"
 				:maxScrollHeight="240"
+				v-model="selected"
+				checkStrictly
 			>
-			<template v-slot:nodeSlot="node">
-				{{ node.name }}
-			</template>
+				<template #nodeSlot="node">
+					<div>
+						<span v-html="showText(node.id)"></span>
+					</div>
+				</template>
 			</m-tree>
 		<!-- </Scrollbar> -->
 	</div>
@@ -50,12 +50,21 @@ export default defineComponent({
 		Scrollbar
 	},
 	setup() {
+		
+		const selected = ref([])
 		const highlightItem = ref('')
 		const setHighlight = () => {
 			highlightItem.value = 'SPNP'
 		}
 		const filterValue = ref('')
 		const data: Ref<TreeNode[]> = ref([])
+		const showText = (id)=>{
+			if(filterValue.value.length===0){
+				return id
+			}else{
+				return id.replace(filterValue.value,`<span class="search-keyword">${filterValue.value}</span>`)
+			}
+		}
 		data.value = [
 			{
 				id: 'SE',
@@ -481,7 +490,13 @@ export default defineComponent({
 		const nodeenter = (e,node) => {
 			console.log('nodeenter==>',e,node)
 		}
-		return { data, treeChange, filterValue, nodeClick, highlightItem, setHighlight, switchData,switchOpen,tree,nodeleave,nodeenter }
+		const filterNodeMethod = (node)=>{
+			if(node.id.includes(filterValue.value)){
+				return true
+			}
+			return false
+		}
+		return { data,filterNodeMethod, treeChange, showText,filterValue, nodeClick, highlightItem, setHighlight, switchData,switchOpen,tree,nodeleave,nodeenter,selected }
 	}
 })
 </script>
