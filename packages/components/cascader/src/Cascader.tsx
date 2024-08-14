@@ -227,7 +227,7 @@ const Cascader: any = defineComponent({
         }
 
         // 帮助方法 - 设置默认选中项
-        const helpSetDefaultValue = (selectValue = props.modelValue) => {
+        const helpSetDefaultValue = (selectValue = props.modelValue,isNeedClear = false) => {
             if (selectValue) {
                 if (props.multiple) {
                     // 多选
@@ -282,7 +282,7 @@ const Cascader: any = defineComponent({
                     }
                 }
             } else {
-                handleClear(null, false)
+                isNeedClear && handleClear(null, false)
             }
         }
 
@@ -577,7 +577,7 @@ const Cascader: any = defineComponent({
                     selectParentIds.value = _.cloneDeep(selectParentIdsClone.value)
                     const singleSelectId = selectId.value;
                     helpSetDataInit(itemList[0], true)
-                    helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue)
+                    helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue,true)
                 }
                 emit('blur')
             }
