@@ -410,15 +410,21 @@ const Table = defineComponent({
 					zIndex: useZIndex().nextZIndex()
 				}
 			} else {
-				// 弹窗对应的变量
-				tooltipStyle = {
-					position: 'fixed',
-					top: `${tableSize.top.value}px`,
-					left: `${tableSize.left.value}px`,
-					width: `${tableSize.width.value}px`,
-					transform: 'translateY(calc(-100% - 8px))',
-					zIndex: useZIndex().nextZIndex()
+
+				if (refTable.value) {
+					const rect = refTable.value.getBoundingClientRect()
+					console.log(rect)
+					// 弹窗对应的变量
+					tooltipStyle = {
+						position: 'fixed',
+						top: `${rect.top}px`,
+						left: `${rect.left}px`,
+						width: `${rect.width}px`,
+						transform: 'translateY(calc(-100% - 8px))',
+						zIndex: useZIndex().nextZIndex()
+					}
 				}
+
 			}
 
 			return props.tooltipPosition === 'absolute' ? (
