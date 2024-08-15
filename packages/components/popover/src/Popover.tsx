@@ -128,9 +128,7 @@ export default defineComponent({
 
 		// 增加一个简单的缓存机制，避免重复查询DOM
 		let cache: string | null = null;
-		console.log(injectPopover);
 		const appendTo = computed(() => {
-			console.log(props.appendTo);
 			// 检查props中是否指定了appendTo
 			if (props.appendTo) {
 				return props.appendTo;
@@ -155,7 +153,6 @@ export default defineComponent({
 		// 渲染popover元素。
 		function renderNode() {
 			let to: string | Ref<HTMLElement> = 'body';
-			console.log(appendTo.value);
 			if (typeof appendTo.value === 'string') {
 				const dom = document.querySelector(appendTo.value);
 				if (dom) {
@@ -164,7 +161,6 @@ export default defineComponent({
 			} else if (appendTo.value instanceof Node || appendTo.value instanceof Element) {
 				to = appendTo.value
 			}
-			console.log(to);
 			return (
 				<>
 					<Teleport to={to}>

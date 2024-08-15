@@ -54,6 +54,12 @@ export default defineComponent({
 			if (Object.keys(errors).length === 0) {
 				return callback?.(true)
 			} else {
+				if (props.scrollToError) {
+					const field = Object.keys(errors)[0]
+					if (field) {
+						scrollToField(field)
+					}
+				}
 				if (callback) {
 					callback?.(false, errors)
 				} else {
@@ -79,7 +85,6 @@ export default defineComponent({
 				return result
 			} catch (e) {
 				const validateFields = e as ValidateFieldsError
-
 				if (props.scrollToError) {
 					scrollToField(Object.keys(validateFields.fields)[1])
 				}
@@ -90,7 +95,7 @@ export default defineComponent({
 		const scrollToField = (prop: Arrayable<string>) => {
 			const field = filterFields(fields, prop)[0] as any
 			if (field) {
-				field.FormItem?.scrollIntoView({ behavior: 'smooth' })
+				field.FormItem?.scrollIntoView({ behavior: 'smooth', block: "center" })
 			}
 		}
 		const doValidateField = async (props: Arrayable<string> = []): Promise<boolean> => {
@@ -125,7 +130,7 @@ export default defineComponent({
 		}
 		const context: FormContext = reactive({ ...toRefs(props), addField, delField, clearValidate, validateField })
 		provide(FormContextKey, context)
-		expose({ validate, clearValidate, validateField })
+		expose({ validate, clearValidate, validateField, scrollToField })
 		return () => (
 			<form class={formClass.value} action="javascript:" novalidate={props.novalidate}>
 				{slots.default?.()}

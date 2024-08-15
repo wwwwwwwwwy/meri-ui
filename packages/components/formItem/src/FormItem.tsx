@@ -133,7 +133,6 @@ export default defineComponent({
 					.catch(error => {
 						const { errors } = error
 						const errorMsg = errors ? errors[0].message : ''
-						console.log(6666);
 						onValidationFailedHandle(errorMsg)
 						return Promise.reject(error)
 					})
