@@ -227,7 +227,7 @@ const Cascader: any = defineComponent({
         }
 
         // 帮助方法 - 设置默认选中项
-        const helpSetDefaultValue = (selectValue = props.modelValue,isNeedClear = false) => {
+        const helpSetDefaultValue = (selectValue = props.modelValue, isNeedClear = false) => {
             if (selectValue) {
                 if (props.multiple) {
                     // 多选
@@ -577,7 +577,7 @@ const Cascader: any = defineComponent({
                     selectParentIds.value = _.cloneDeep(selectParentIdsClone.value)
                     const singleSelectId = selectId.value;
                     helpSetDataInit(itemList[0], true)
-                    helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue,true)
+                    helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue, true)
                 }
                 emit('blur')
             }
@@ -665,6 +665,11 @@ const Cascader: any = defineComponent({
             })
             searchResult.value = searchList
             searchInputValue.value = searchValue
+            // 解决单选搜索时，tip不消失问题
+            const tipList = document.getElementsByClassName('m-cascader-single-tips')
+            tipList?.forEach((item: any) => {
+                item?.remove()
+            })
         }
         // 事件 - 搜索 - 单选选中
         const handleSearchClick = (searchItem: any, event: Event) => {
@@ -685,7 +690,7 @@ const Cascader: any = defineComponent({
             isFromRight.value
                 ? (itemList = resultList.concat(itemListTop))
                 : (itemList = itemListTop.concat(resultList))
-
+            itemList = reactive(itemList)
         }
         // 事件 - 搜索 - 多选选中
         const handleSearchMultipleChange = (searchItem: any, event: Event) => {
@@ -766,7 +771,7 @@ const Cascader: any = defineComponent({
                         />) : (
                             // 仅仅为了兼容单选-选中项超出显示省略号
                             <span
-                                v-ellipsis
+                                v-ellipsis={{class: ['m-cascader-single-tips']}}
                                 class="m-cascader__result_input-single"
                                 style={{maxWidth: props.simpleStyle ? `${props.maxWidth}px` : 'auto'}}
                             >{inputModelValue.value}</span>
@@ -865,7 +870,7 @@ const Cascader: any = defineComponent({
                             style={{width: `${props.width}px`}}
                         >
                             {searchResult.value.length ? (
-                                <div class="search-list">
+                                <MScrollbar class="search-list" max-height={216}>
                                     {searchResult.value.map(o => (
                                         <div
                                             class={["search-item", o.disabled ? 'disabled' : '']}
@@ -887,7 +892,7 @@ const Cascader: any = defineComponent({
                                                 v-html={o.fullPath}></span>
                                         </div>
                                     ))}
-                                </div>
+                                </MScrollbar>
                             ) : (
                                 <div class="no-data">暂无数据</div>
                             )}
@@ -1003,7 +1008,7 @@ const Cascader: any = defineComponent({
 
             return (
                 <Popover
-                    { ...Object.assign({popoverClass:props.popoverClass},props.popoverAttrs)}
+                    {...Object.assign({popoverClass: props.popoverClass}, props.popoverAttrs)}
                     transition="m-datepicker-zoom"
                     trigger="manually"
                     isOpen={selfOpen.value}
