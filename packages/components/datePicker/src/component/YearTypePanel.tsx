@@ -7,6 +7,7 @@ import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon
 import MSelect from "../../../select";
 import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult, helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
+import dayjs from "dayjs";
 
 const YearTypePanel = defineComponent({
     name: "YearTypePanel",
@@ -70,13 +71,21 @@ const YearTypePanel = defineComponent({
             let startYear = _.floor(bannerSelectedYear.value, -1);
             let endYear = startYear + 11;
             let list = [];
+            // 单独处理需要禁用的年份
+            let disabledDate: string[] = []
+            if (Array.isArray(attrs.sigleDisabledDate) && attrs.sigleDisabledDate.length) {
+                attrs.sigleDisabledDate.forEach(item => {
+                    item && dayjs(item).isValid() && disabledDate.push(dayjs(item).format('YYYY'))
+                })
+            }
             for (let i = startYear; i <= endYear; i++) {
                 list.push({
                     id: i.toString(),
                     name: `${i}年`,
                     type: endYear - i < 2 ? 'next' : '', // 是否是下个看板的年份
                     disabled: (!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) ||
-                        (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string))
+                        (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string)),
+                    singleDisabled: disabledDate.includes(i.toString())
                 })
             }
             return _.chunk(list, 3);
@@ -226,21 +235,35 @@ const YearTypePanel = defineComponent({
                                                     ]}
                                                 >
                                                     <div class={['year-node']}>
-                                                        <span
+                                                        {tdItem.singleDisabled && attrs.sigleDisabledDateTips ? (
+                                                            <m-popover
+                                                                show-arrow={false}
+                                                                content={attrs.sigleDisabledDateTips}
+                                                                theme="darkTransparent"
+                                                            >
+                                                            <span
+                                                                class={[
+                                                                    'year-node__text','disabled',
+                                                                    (tdItem && tdItem.id === currentYear.toString()) && 'today',
+                                                                    (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
+                                                                    tdItem.type && 'other',
+                                                                ]}
+                                                            >{tdItem.name}</span>
+                                                            </m-popover>) : (<span
                                                             class={[
                                                                 'year-node__text',
                                                                 (tdItem && tdItem.id === currentYear.toString()) && 'today',
                                                                 (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
                                                                 tdItem.type && 'other',
-                                                                tdItem.disabled && 'disabled'
+                                                                tdItem.disabled || tdItem.singleDisabled && 'disabled'
                                                             ]}
                                                             onClick={() => {
-                                                                handleYearClick(tdItem.id, tdItem.disabled, tdItem.type)
+                                                                handleYearClick(tdItem.id, tdItem.disabled || tdItem.singleDisabled, tdItem.type)
                                                             }}
                                                             onMouseenter={() => {
                                                                 handleNodeMouseenter(tdItem.id, tdItem.disabled)
                                                             }}
-                                                        >{tdItem.name}</span>
+                                                        >{tdItem.name}</span>)}
                                                         {tdItem && tdItem.id === currentYear.toString() &&
                                                             <span class="year-node__dot"></span>}
                                                     </div>

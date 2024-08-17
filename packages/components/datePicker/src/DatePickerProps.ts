@@ -130,6 +130,16 @@ const DatePickerProps = {
     singlePanel: {
         type: Boolean,
         default: false
+    },
+    // 单选禁用日期数组，用于指定某些年、月、天节点禁用（目前仅支持year类型）
+    sigleDisabledDate: {
+        type: Array,
+        default: () => ([])
+    },
+    // 单选禁用日期，hover时提示文案
+    sigleDisabledDateTips: {
+        type: String,
+        default: ''
     }
 }
 

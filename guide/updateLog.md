@@ -485,3 +485,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表单 Form] 添加scrollToField方法，修复scrollToError不生效问题
 -  待发版
     - 组件[级联选择 Cascader] 修复tips不消失问题，搜索结果添加最大高度
+    - 组件[日期 DatePicker] type="year"新增sigleDisabledDate、sigleDisabledDateTips属性
