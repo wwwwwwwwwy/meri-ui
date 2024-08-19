@@ -486,3 +486,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -  3.2.77
     - 组件[级联选择 Cascader] 修复tips不消失问题，搜索结果添加最大高度
     - 组件[日期 DatePicker] type="year"新增sigleDisabledDate、sigleDisabledDateTips属性
+-  待发版
+    - 组件[日期 DatePicker] type="year"修复scope不生效问题

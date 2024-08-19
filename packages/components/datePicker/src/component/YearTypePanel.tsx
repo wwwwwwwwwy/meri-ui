@@ -235,7 +235,7 @@ const YearTypePanel = defineComponent({
                                                     ]}
                                                 >
                                                     <div class={['year-node']}>
-                                                        {tdItem.singleDisabled && attrs.sigleDisabledDateTips ? (
+                                                        {(tdItem.disabled || tdItem.singleDisabled) && attrs.sigleDisabledDateTips ? (
                                                             <m-popover
                                                                 show-arrow={false}
                                                                 content={attrs.sigleDisabledDateTips}
@@ -255,7 +255,7 @@ const YearTypePanel = defineComponent({
                                                                 (tdItem && tdItem.id === currentYear.toString()) && 'today',
                                                                 (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
                                                                 tdItem.type && 'other',
-                                                                tdItem.disabled || tdItem.singleDisabled && 'disabled'
+                                                                (tdItem.disabled || tdItem.singleDisabled) && 'disabled'
                                                             ]}
                                                             onClick={() => {
                                                                 handleYearClick(tdItem.id, tdItem.disabled || tdItem.singleDisabled, tdItem.type)
