@@ -428,7 +428,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.47
     -   组件[对话框 Modal] 修改 modal 中 topY 传值类型修改造成的 bug
     -   组件[提示说明 Popover] 优化嵌套元素位置判定规则
--         3.2.49
+-           3.2.49
     -   组件[日期 DatePicker]修改当前天样式
     -   组件[树 Tree]搜索列表 key 修改，处理视图未更新的情况
 -   3.2.50
@@ -471,21 +471,22 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[对话框 Modal]修改 height 属性，支持定义百分比高度;
     -   组件[表格 Table]修改 cellStyleFn 渲染的 DOM;
     -   组件[表格 Table]新增 tableSetChange 回调，用于返回表格头部修改后值的保存;
-    -   组件[表格 Input]新增 tips限制宽高;
--  3.2.70
-    - 	组件[级联选择 Cascader] 触发器背景色设置为#fff
-	-   组件[表格 Input]新增 tips限制宽高;
--  3.2.72
-    -   组件[Select ] 修复 select透传popover属性兼容问题
--  3.2.74
+    -   组件[表格 Input]新增 tips 限制宽高;
+-   3.2.70
+    -       组件[级联选择 Cascader] 触发器背景色设置为#fff
+    -   组件[表格 Input]新增 tips 限制宽高;
+-   3.2.72
+    -   组件[Select ] 修复 select 透传 popover 属性兼容问题
+-   3.2.74
     -   组件[Loading ] 修复 v-loading 下 loadTextOptions 参数无法传递的问题
--  3.2.76
+-   3.2.76
     -   组件[Tree ] 自定义节点支持关键字搜索渲染
     -   组件[级联选择 Cascader] 修复异步赋值不生效问题
-    -   组件[表单 Form] 添加scrollToField方法，修复scrollToError不生效问题
--  3.2.77
-    - 组件[级联选择 Cascader] 修复tips不消失问题，搜索结果添加最大高度
-    - 组件[日期 DatePicker] type="year"新增sigleDisabledDate、sigleDisabledDateTips属性
--  待发版
-    - 组件[日期 DatePicker] type="year"修复scope不生效问题
-    - 组件[全局消息 Message] 增加defaultPadding设置右侧间距
+    -   组件[表单 Form] 添加 scrollToField 方法，修复 scrollToError 不生效问题
+-   3.2.77
+    -   组件[级联选择 Cascader] 修复 tips 不消失问题，搜索结果添加最大高度
+    -   组件[日期 DatePicker] type="year"新增 sigleDisabledDate、sigleDisabledDateTips 属性
+-   3.2.79
+    -   组件[日期 DatePicker] type="year"修复 scope 不生效问题
+    -   组件[全局消息 Message] 增加 defaultPadding 设置右侧间距
+    -   组件[文件上传 FileUpload] 文件加载添加target = '_blank'
