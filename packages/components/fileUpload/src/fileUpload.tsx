@@ -1,4 +1,16 @@
-import { defineComponent, h, ref, reactive, toRefs, watch, withModifiers, inject, nextTick, CSSProperties, computed } from 'vue'
+import {
+	defineComponent,
+	h,
+	ref,
+	reactive,
+	toRefs,
+	watch,
+	withModifiers,
+	inject,
+	nextTick,
+	CSSProperties,
+	computed
+} from 'vue'
 import Button from '../../button/src/Button'
 import axios from 'axios'
 import {
@@ -88,8 +100,8 @@ const FileUpload = defineComponent({
 		})
 
 		const uploadBtnDisabled = computed(() => {
-			return disabled.value || (!!limit.value && files.length >= limit.value);
-		});
+			return disabled.value || (!!limit.value && files.length >= limit.value)
+		})
 
 		// 上传方法
 		const upload = async (item: FileType) => {
@@ -152,6 +164,7 @@ const FileUpload = defineComponent({
 			if (href) {
 				let aTag = document.createElement('a')
 				aTag.download = item.name
+				aTag.target = '_blank'
 				aTag.href = href
 				aTag.click()
 				URL.revokeObjectURL(href) //释放url
@@ -218,7 +231,7 @@ const FileUpload = defineComponent({
 				emit('upload', files, fileList)
 				emit('update:files', files)
 				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => { })
+					FormItemContext && FormItemContext?.validate('change').catch(() => {})
 				})
 			}
 		}
@@ -255,7 +268,12 @@ const FileUpload = defineComponent({
 					refFile.value?.click()
 				}
 				return (
-					<Button disabled={uploadBtnDisabled.value} onClick={click} size={size.value} style={uplaodStlye.value}>
+					<Button
+						disabled={uploadBtnDisabled.value}
+						onClick={click}
+						size={size.value}
+						style={uplaodStlye.value}
+					>
 						<div class="m-file-upload-btn">
 							点击上传
 							<span class="desc">{`${files.length || 0}/${limit.value || 1}`}</span>
@@ -275,7 +293,9 @@ const FileUpload = defineComponent({
 							<span class="m-file-upload-drag-title-icon">
 								<DropIcon></DropIcon>
 							</span>
-							{`${dropTitle.value || '点击或将文件拖拽到此处上传'} ${files.length || 0}/${limit.value || 1}`}
+							{`${dropTitle.value || '点击或将文件拖拽到此处上传'} ${files.length || 0}/${
+								limit.value || 1
+							}`}
 						</div>
 						<div class="m-file-upload-drag-desc" title={desc}>
 							{dropContent.value || accepts.value ? desc : ''}
