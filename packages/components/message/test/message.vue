@@ -25,10 +25,11 @@ export default defineComponent({
 		}
 		const openOneCustomIcon = () => {
 			$Message.customIcon({
-				title: '成功信息提示，',
+				title: '成功信息提示',
 				duration: 3000,
 				customIcon: 'IconMeriComponentShow',
 				className: 'message_custom',
+				defaultPadding: '200',
 				button: 'default',
 				buttonClick: () => {
 					console.log(1111)
