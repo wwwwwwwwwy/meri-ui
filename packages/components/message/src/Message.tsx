@@ -100,6 +100,7 @@ const Message = defineComponent({
 									key={item.id}
 									class={`message-item message-item-${item.type} ${item.className ? item.className : ''
 										} ${!item.button ? 'oneButton' : ''}`}
+									style={`padding: 6px ${item.defaultPadding} 6px 16px`}
 								>
 									<span>
 										{
@@ -291,7 +292,7 @@ function handleData(type: string, obj: Object): void {
 	}
 	let id = create_uuid()
 	state.arr.unshift(0)
-	state.messageList.unshift({ type, ...obj, id, showClose: obj.showClose === false ? false : true })
+	state.messageList.unshift({ type, ...obj, id, showClose: obj.showClose === false ? false : true, defaultPadding: obj.defaultPadding || '100' })
 	// 数据删除
 	setTimeout(() => {
 		if (state.messageList.length > 0) {

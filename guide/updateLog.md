@@ -488,3 +488,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[日期 DatePicker] type="year"新增sigleDisabledDate、sigleDisabledDateTips属性
 -  待发版
     - 组件[日期 DatePicker] type="year"修复scope不生效问题
+    - 组件[全局消息 Message] 增加defaultPadding设置右侧间距

@@ -23,6 +23,7 @@ componentIndex: 2
 | className | string | -- | '' | 自定义类名 |
 | shadowClick | boolean | -- | false | 点击蒙层是否关闭弹窗 |
 | button | string | -- | default | 显示按钮、按钮显示名称 |
+| defaultPadding | string | -- | 100 | 设置右侧padding（单行使用）|
 
 
 
