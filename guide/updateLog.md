@@ -490,3 +490,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[日期 DatePicker] type="year"修复 scope 不生效问题
     -   组件[全局消息 Message] 增加 defaultPadding 设置右侧间距
     -   组件[文件上传 FileUpload] 文件加载添加target = '_blank'
+-   待发版
+    - 组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题

@@ -115,21 +115,30 @@ const DaterangePanel = defineComponent({
                     //     end = `${endTime} ${et}${completion}`;
                     // }
 
+                    //1. 手动选择的时间点
                     if (firstTimeValue.value && secondTimeValue.value) {
                         // 手动补全原因：dayjs解析 'YYY.MM.DD HH'格式的字符串时报错，手动转化为YYYY.MM.DD HH:mm:ss的形式
                         endTime && (start = `${startTime} ${firstTimeValue.value}${completion}`);
                         endTime && (end = `${endTime} ${secondTimeValue.value}${completion}`);
                     } else {
-                        // 开始时间默认选中00:00:00;结束时间默认选中23:59:59
-                        const {stepH, stepM, stepS} = attrs.timePicker
-                        let endTimeH = stepH ? (Math.floor(24 / stepH) - 1) * stepH : 23
-                        let endTimeM = stepM ? (Math.floor(60 / stepM) - 1) * stepM : 59
-                        let endTimeS = stepS ? (Math.floor(60 / stepS) - 1) * stepS : 59
-                        // endTimeH = endTimeH <10 ? `0${endTimeH}` : endTimeH
+                        // 2. 只选择了日期，需要默认赋值开始、结束时间点
+                        // 2.1 无scope,开始时间默认选中00:00:00;结束时间默认选中23:59:59
+                        // 2.2 有scope，需要根据scope动态赋值
+                        const {firstScopeTime, secondScopeTime} = scopeData.value
+                        const startScopeTimeArr = firstScopeTime ? firstScopeTime.split('-') : []
+                        const endScopeTimeArr = secondScopeTime ? secondScopeTime.split('-') : []
+                        const startScopeTime = `${startScopeTimeArr.length ? startScopeTimeArr[0] : '00:00:00'}`
+                        const endScopeTime = `${endScopeTimeArr.length > 1 ? endScopeTimeArr[1] : '23:59:59'}`
+                        // const {stepH, stepM, stepS} = attrs.timePicker
+                        // let endTimeH = stepH ? (Math.floor(24 / stepH) - 1) * stepH : 23
+                        // let endTimeM = stepM ? (Math.floor(60 / stepM) - 1) * stepM : 59
+                        // let endTimeS = stepS ? (Math.floor(60 / stepS) - 1) * stepS : 59
+                        // endTime && (end = `${endTime} ${endTimeH}:${endTimeM}:${endTimeS}`);
 
-
-                        startTime && (start = `${startTime} 00:00:00`);
-                        endTime && (end = `${endTime} ${endTimeH}:${endTimeM}:${endTimeS}`);
+                        startTime && (start = `${startTime} ${startScopeTime}`);
+                        endTime && (end = `${endTime} ${endScopeTime}`);
+                        firstTimeValue.value = startScopeTime;
+                        secondTimeValue.value = endScopeTime;
                     }
 
                     formatResult = `YYYY.MM.DD ${formatResult}`;
@@ -256,6 +265,9 @@ const DaterangePanel = defineComponent({
                     firstPanel.value = value as IRangeSelectTime;
                 }
             }
+            // 日期选中变更时初始化选中时间
+            firstTimeValue.value = ''
+            secondTimeValue.value = ''
             // 触发父组件看板日期选中
             emit('rangeSelected', confirmResult.value)
         }
@@ -293,6 +305,9 @@ const DaterangePanel = defineComponent({
                     secondPanel.value = value as IRangeSelectTime;
                 }
             }
+            // 日期选中变更时初始化选中时间
+            firstTimeValue.value = ''
+            secondTimeValue.value = ''
             // 触发父组件看板日期选中
             emit('rangeSelected', confirmResult.value)
         }
@@ -325,6 +340,10 @@ const DaterangePanel = defineComponent({
             isShowTimePicker.value = !isShowTimePicker.value;
         }
 
+        const handleTimePickerChange = (data) => {
+            emit('rangeSelected', confirmResult.value)
+        }
+
         // timePicker组件scope
         let scopeData = computed(() => {
             let startArr = attrs.scopeStart.split(' ');
@@ -342,15 +361,18 @@ const DaterangePanel = defineComponent({
             const {startTime, endTime} = selectResult.value;
 
             // 日期看板已选择
-            if (startTime && endTime) {
-                // 1. 选中开始时间和scope开始时间相同
-                if (dateStart === startTime) {
-                    firstScopeTime = `${timeStart}-23:59:59`;
-                }
-                // 2. 选中的结束时间和scope结束时间相同
-                if (dateEnd === endTime) {
-                    secondScopeTime = `00:00:00-${timeEnd}`
-                }
+            // 1. 选中开始时间和scope开始时间相同
+            if (startTime && (dateStart === startTime)) {
+                firstScopeTime = `${timeStart}-23:59:59`;
+            }
+            // 2. 选中的结束时间和scope结束时间相同
+            if (endTime && (dateEnd === endTime)) {
+                secondScopeTime = `00:00:00-${timeEnd}`
+            }
+            // 3. 选中的开始日期和结束日期相同
+            if (startTime && endTime && (startTime === endTime)) {
+                firstScopeTime = `${timeStart}-${timeEnd}`;
+                secondScopeTime = `${timeStart}-${timeEnd}`;
             }
 
             return {
@@ -371,11 +393,13 @@ const DaterangePanel = defineComponent({
                                 v-model={firstTimeValue.value}
                                 {...attrs.timePicker}
                                 scopeTime={scopeData.value.firstScopeTime}
+                                onChange={handleTimePickerChange}
                             />
                             <TimePickerPanel
                                 v-model={secondTimeValue.value}
                                 {...attrs.timePicker}
                                 scopeTime={scopeData.value.secondScopeTime}
+                                onChange={handleTimePickerChange}
                             />
                         </div>) :
                         (<div class="m-date-range-panel__content">
@@ -392,7 +416,7 @@ const DaterangePanel = defineComponent({
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange,
-                                    onHandleClear:handleClear
+                                    onHandleClear: handleClear
                                 })
                             }
                             {
