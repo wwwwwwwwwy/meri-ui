@@ -822,6 +822,7 @@ const Cascader: any = defineComponent({
                                         return (
                                             (index < props.maxTagCount || props.maxTagCount === 0) && (
                                                 <Tag
+                                                    disabled={props.disabled}
                                                     maxTagWidth={props.maxTagWidth}
                                                     content={o.name}
                                                     onClose={(event: Event) => {

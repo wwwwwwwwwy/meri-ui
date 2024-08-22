@@ -169,9 +169,17 @@
       }
 
       .m-cascader__result_multiple .tags .tags__search {
-
         background: var(--gray-200);
       }
+
+      .m-cascader__result_caption,
+      .m-cascader__result_multiple .caption,
+      .m-cascader__result_input-single,
+      .m-cascader__result_multiple .count,
+      .m-cascader__result_multiple .count__number {
+        color: var(--gray-400);
+      }
+
 
     }
 
@@ -285,6 +293,7 @@
           white-space: nowrap;
           text-overflow: ellipsis;
           color: var(--gray-900);
+          line-height: 20px;
         }
 
         > span {
@@ -394,6 +403,10 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

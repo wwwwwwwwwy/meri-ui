@@ -73,7 +73,7 @@ const Tag = defineComponent({
 
 		return () => {
 
-			let color: string = "";
+			let color: string = "var(--gray-700)";
 
 			if (props.disabled) {
 				color = "var(--gray-400)";
