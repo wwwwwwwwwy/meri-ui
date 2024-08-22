@@ -492,3 +492,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[文件上传 FileUpload] 文件加载添加target = '_blank'
 -   待发版
     - 组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题
+    - 组件[级联选择 Cascader] 还原度bug修复
