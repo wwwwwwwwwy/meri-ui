@@ -631,7 +631,6 @@ const Cascader: any = defineComponent({
                 event.preventDefault()
                 return
             }
-
             selfOpen.value = !selfOpen.value
             // 触发下拉框出现/隐藏事件
             emit('visibleChange', selfOpen.value, event)
@@ -659,7 +658,7 @@ const Cascader: any = defineComponent({
                     id: o.id,
                     name: o.name,
                     fullPath,
-                    checked: 'uncheck',
+                    checked: o.checked,
                     disabled: o.disabled
                 }
             })
@@ -732,6 +731,16 @@ const Cascader: any = defineComponent({
             }
         }
 
+        // 多选搜索input
+        const multipleInput = (className:string) => (<input
+            ref="multipleSearchInput"
+            readonly={!props.filterable}
+            value={inputModelValue.value}
+            class={className}
+            placeholder={!multipleSelected.value.length ? props.placeholder : ''}
+            onInput={handleSearchInput}
+        />)
+
         const renderUI = () => {
             const inputUI = (
                 <div
@@ -794,10 +803,7 @@ const Cascader: any = defineComponent({
                         <div class="m-cascader__result_multiple">
                             {props.caption ?
                                 <span class="caption">{props.caption ? `${props.caption}：` : ''}</span> : ''}
-                            {!multipleSelected.value.length && !selfOpen.value && <span
-                                class="m-cascader__result_placeholder"
-                                style={props.placeholderStyle}>{placeholderText.value}</span>}
-                            {(props.showSelectCount || props.simpleStyle) && multipleSelected.value.length ? (
+                            {multipleSelected.value.length > 0 && ((props.showSelectCount || props.simpleStyle) ? (
                                 <div class="count">
                                     已选择
                                     <span class="count__number">
@@ -845,19 +851,11 @@ const Cascader: any = defineComponent({
 											</span>
                                         </MPopover>
                                     )}
-                                    {(props.filterable || !multipleSelected.value.length) && <input
-                                        ref="multipleSearchInput"
-                                        type="text"
-                                        class="tags__search"
-                                        value={
-                                            inputModelValue.value
-                                        }
-                                        readonly={!props.filterable}
-                                        placeholder={!multipleSelected.value.length && selfOpen.value ? props.placeholder : ''}
-                                        onInput={handleSearchInput}
-                                    />}
+                                    {(props.filterable || !multipleSelected.value.length) && multipleInput('tags__search')}
                                 </div>
-                            )}
+                            ))}
+                            {/*1. 多选为空；2. 多选、显示选中数量、有搜索*/}
+                            {(!multipleSelected.value.length || (props.showSelectCount && props.filterable && !props.simpleStyle)) && multipleInput('m-cascader__result_placeholder-input')}
                         </div>
                     )}
                 </div>
@@ -871,7 +869,9 @@ const Cascader: any = defineComponent({
                             style={{width: `${props.width}px`}}
                         >
                             {searchResult.value.length ? (
-                                <MScrollbar class="search-list" max-height={216}>
+                                <MScrollbar
+                                    class="search-list"
+                                    max-height={216}>
                                     {searchResult.value.map(o => (
                                         <div
                                             class={["search-item", o.disabled ? 'disabled' : '']}

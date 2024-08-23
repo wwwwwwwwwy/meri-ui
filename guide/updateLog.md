@@ -473,7 +473,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table]新增 tableSetChange 回调，用于返回表格头部修改后值的保存;
     -   组件[表格 Input]新增 tips 限制宽高;
 -   3.2.70
-    -       组件[级联选择 Cascader] 触发器背景色设置为#fff
+    -   组件[级联选择 Cascader] 触发器背景色设置为#fff
     -   组件[表格 Input]新增 tips 限制宽高;
 -   3.2.72
     -   组件[Select ] 修复 select 透传 popover 属性兼容问题
@@ -492,4 +492,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[文件上传 FileUpload] 文件加载添加target = '_blank'
 -   待发版
     - 组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题
-    - 组件[级联选择 Cascader] 还原度bug修复
+    - 组件[级联选择 Cascader] 还原度bug修复、多选搜索bug修复

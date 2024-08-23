@@ -18,6 +18,17 @@
           clearable
           multiple
           filterable
+      >
+      </m-cascader>
+    </section>
+    <section>
+      <div>多选</div>
+      <m-cascader
+          :options="list"
+          caption="标签"
+          clearable
+          multiple
+          filterable
           :showSelectCount="false"
       >
       </m-cascader>
