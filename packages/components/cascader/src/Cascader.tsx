@@ -672,6 +672,11 @@ const Cascader: any = defineComponent({
         }
         // 事件 - 搜索 - 单选选中
         const handleSearchClick = (searchItem: any, event: Event) => {
+            if (props.multiple) {
+                searchItem.checked = searchItem.checked === 'uncheck' ? 'checked' : 'uncheck';
+                handleSearchMultipleChange(searchItem, event)
+                return;
+            }
             const {id, disabled} = searchItem
             if (disabled) return
             // 1. 设置选中项
@@ -732,7 +737,7 @@ const Cascader: any = defineComponent({
         }
 
         // 多选搜索input
-        const multipleInput = (className:string) => (<input
+        const multipleInput = (className: string) => (<input
             ref="multipleSearchInput"
             readonly={!props.filterable}
             value={inputModelValue.value}
