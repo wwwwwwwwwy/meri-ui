@@ -62,6 +62,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	const originObserver = ref()
 	const overlayObserver = ref()
 	const observerDom = ref()
+	const mutationObserver = ref()
 	// 更新小箭头的位置
 	const updateArrowPosition = (arrowEl: HTMLElement, placement: Placement, point: Point, overlayEl: HTMLElement) => {
 		let { x, y } = adjustArrowPosition(props.isArrowCenter, point, placement, overlayEl.getBoundingClientRect())
@@ -195,6 +196,12 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 				if (props.observerDom) {
 					observerDom.value = new ResizeObserver(watchChange)
 					observerDom.value.observe(props.observerDom)
+				}
+				if (props.mutationObserverDom) {
+					// 观察器的配置（需要观察什么变动）
+					const config = { attributes: true, childList: true, subtree: true };
+					mutationObserver.value = new MutationObserver(watchChange)
+					mutationObserver.value.observe(props.mutationObserverDom, config)
 				}
 			} catch (error) {}
 

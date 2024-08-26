@@ -84,7 +84,8 @@ export const flexibleOverlayProps = {
 		type: Boolean,
 		default: true
 	},
-	observerDom: Object as PropType<HTMLElement>
+	observerDom: Object as PropType<HTMLElement>,
+	mutationObserverDom: Object as PropType<HTMLElement>
 }
 
 export type FlexibleOverlayProps = ExtractPropTypes<typeof flexibleOverlayProps>

@@ -111,6 +111,7 @@ export const popoverProps = {
 		default: true
 	},
 	observerDom: Object as PropType<HTMLElement>,
+	mutationObserverDom: Object as PropType<HTMLElement>,
 	appendTo: {
 		type: [String, Object] as PropType<string | Ref<HTMLElement>>,
 		default: ''
