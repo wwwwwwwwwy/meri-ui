@@ -493,3 +493,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发版
     - 组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题
     - 组件[级联选择 Cascader] 还原度bug修复、多选搜索bug修复
+    - 组件[对话框 Modal] 修改垂直居中弹窗动画的初始位置

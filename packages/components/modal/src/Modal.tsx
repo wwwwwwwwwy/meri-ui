@@ -420,6 +420,7 @@ const Modal = defineComponent({
             }
 
             const create_modal = () => {
+                debugger
                 // 全局弹窗
                 if (type.value === 'full') {
                     return full()
