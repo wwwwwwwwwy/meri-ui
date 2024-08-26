@@ -225,6 +225,10 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 			observerDom.value?.disconnect()
 			observerDom.value = null
 		}
+		if (props.mutationObserverDom) {
+			mutationObserver.value?.disconnect()
+			mutationObserver.value = null
+		}
 	})
 
 	return { arrowRef, overlayRef, updatePosition, placement: placementChange }
