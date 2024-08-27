@@ -465,7 +465,7 @@ const Cascader: any = defineComponent({
                 )
                 isNeedRefreshWatch.value = false
                 // 触发多选选中事件
-                emit('change', multipleSelected, event)
+                emit('change', multipleSelected, event, multipleSelected.value)
                 nextTick(() => {
                     helpSetRefTriggerHeight()
                     FormItemContext && FormItemContext?.validate('change').catch(() => {
@@ -664,12 +664,17 @@ const Cascader: any = defineComponent({
             })
             searchResult.value = searchList
             searchInputValue.value = searchValue
+        }
+
+        // 事件 - 搜索框获取焦点
+        const handleSearchFocus = () => {
             // 解决单选搜索时，tip不消失问题
             const tipList = document.getElementsByClassName('m-cascader-single-tips')
             tipList?.forEach((item: any) => {
                 item?.remove()
             })
         }
+
         // 事件 - 搜索 - 单选选中
         const handleSearchClick = (searchItem: any, event: Event) => {
             if (props.multiple) {
@@ -744,6 +749,7 @@ const Cascader: any = defineComponent({
             class={className}
             placeholder={!multipleSelected.value.length ? props.placeholder : ''}
             onInput={handleSearchInput}
+            onFocus={handleSearchFocus}
         />)
 
         const renderUI = () => {
@@ -782,6 +788,7 @@ const Cascader: any = defineComponent({
                             style={{fontSize: props.multiple && selfOpen.value && props.clearable ? `0px` : 'auto'}}
                             readonly={!props.filterable || props.multiple}
                             onInput={handleSearchInput}
+                            onFocus={handleSearchFocus}
                         />) : (
                             // 仅仅为了兼容单选-选中项超出显示省略号
                             <span
