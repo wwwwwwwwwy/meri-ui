@@ -2,9 +2,9 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-06-21 18:04:53
+ * @LastEditTime: 2024-07-05 10:32:22
  */
-import { Directive, Ref, createApp, h, nextTick, ref, createTextVNode } from 'vue'
+import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
 import Scrollbar from '../scrollbar/src/scrollbar'
 import { uniqueId } from 'lodash'
@@ -39,6 +39,7 @@ const handleFun = (el: any, binding: any) => {
 					trigger: 'manually',
 					isOpen: ref(false),
 					autoUpdatePosition: false,
+					appdenTo: 'body',
 					...options,
 					class: ['ellipsis-popover', ...(options.class || [])],
 					onMouseEnter: () => {
