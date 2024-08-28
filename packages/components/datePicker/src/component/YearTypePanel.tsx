@@ -237,6 +237,7 @@ const YearTypePanel = defineComponent({
                                                     <div class={['year-node']}>
                                                         {(tdItem.disabled || tdItem.singleDisabled) && attrs.sigleDisabledDateTips ? (
                                                             <m-popover
+                                                                enterable={false}
                                                                 show-arrow={false}
                                                                 content={attrs.sigleDisabledDateTips}
                                                                 theme="darkTransparent"

@@ -449,6 +449,7 @@ const DaterangePanel = defineComponent({
                             >取消</MButton>
                             {!(selectResult.value.startTime && selectResult.value.endTime) ?
                                 <m-tips
+                                    enterable={false}
                                     content={attrs.disabledTips}
                                     theme="darkTransparent"
                                     placement="top-center"
