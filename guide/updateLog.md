@@ -491,10 +491,12 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[全局消息 Message] 增加 defaultPadding 设置右侧间距
     -   组件[文件上传 FileUpload] 文件加载添加target = '_blank'
 -   3.2.80
-    - 组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题
-    - 组件[级联选择 Cascader] 还原度bug修复、多选搜索bug修复
-    - 组件[对话框 Modal] 修改垂直居中弹窗动画的初始位置
+    -   组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题
+    -   组件[级联选择 Cascader] 还原度bug修复、多选搜索bug修复
+    -   组件[对话框 Modal] 修改垂直居中弹窗动画的初始位置
 -   3.2.81
-    - 组件[级联选择 Cascader] 修复单选tips不消失问题;多选change新增第三个回调参数([选中项].value)
+    -   组件[级联选择 Cascader] 修复单选tips不消失问题;多选change新增第三个回调参数([选中项].value)
 -   待发版
-    - 组件[日期 DatePicker] type="year"禁用提示修改为enterable={false}
+    -   组件[日期 DatePicker] type="year"禁用提示修改为enterable={false}
+    -   组件[树Tree] [树选择 TreeSelect]修复开启虚拟渲染dom重建时，节点展开状态异常的问题
+    -   组件[Select ] OptionGroup添加属性options，该数组为空时 当前分组不展示

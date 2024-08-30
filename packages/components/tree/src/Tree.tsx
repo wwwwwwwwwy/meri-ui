@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-08-13
+ * @LastEditTime: 2024-08-30
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -51,7 +51,9 @@ const Tree = defineComponent({
             list.forEach((node)=>{
                 maxLv.value = Math.max(maxLv.value,lv)
                 node.lv = lv
-                node.visible = props.defaultExpandAll || lv===0
+                if(!('visible' in node)){
+                    node.visible = props.defaultExpandAll || lv===0
+                }
                 node.parent = parent
                 node.disabled = node.disabled || node.uncheckable || false
                 arr.push(node)
