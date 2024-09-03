@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-13 11:37:24
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-08-30
+ * @LastEditTime: 2024-09-03
  */
 
 import { h, defineComponent, Fragment, PropType } from 'vue'
@@ -27,7 +27,8 @@ const OptionGroup = defineComponent({
 		}
 	},
 	setup(props, { slots }) {
-		if(props.options?.length===0){
+		// 当配置了options且该数组为空时 不渲染该分组 ，兼容历史写法 不传options时正常渲染
+		if(props.options && Array.isArray(props.options) && props.options?.length===0){
 			return null
 		}
 		return () => (
