@@ -2,8 +2,8 @@
 	<div class="select">
 		<section>
 			<div>带分组的单选</div>
-			<m-select v-model="selectValue" clearable searchable>
-				<m-option-group v-for="item in list" :key="item.id" :label="item.name">
+			<m-select v-model="selectValue" clearable searchable >
+				<m-option-group v-for="item in list" :key="item.id" :label="item.name" :options="item.children">
 					<m-option v-for="el in item.children" :key="el.id" :value="el.id" :label="el.name"></m-option>
 				</m-option-group>
 			</m-select>
@@ -11,7 +11,7 @@
 		<section>
 			<div>带分组的多选</div>
 			<m-select v-model="selectValue2" multiple clearable>
-				<m-option-group v-for="item in list" :key="item.id" :label="item.name">
+				<m-option-group v-for="item in list" :key="item.id" :label="item.name" :options="item.children">
 					<m-option v-for="el in item.children" :key="el.id" :value="el.id" :label="el.name"></m-option>
 				</m-option-group>
 			</m-select>
