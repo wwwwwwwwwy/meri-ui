@@ -502,3 +502,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[选择器 Select] OptionGroup添加属性options，该数组为空时 当前分组不展示
 -   3.2.83
     -   组件[选择器 Select] 修复tips显示异常问题
+-   待发版
+    -   组件[穿梭框 Transfer] 修复change事件返回值属性丢失问题

@@ -19,11 +19,17 @@ const Transfer = defineComponent({
         // 帮助方法 - 处理数据
         const helpGetTreeData = (treeData: any[], result: any[]) => {
             treeData.forEach((item: any) => {
-                const rItem = {
+                let rItem = {
                     id: item.id,
                     [labelKey]: item[labelKey],
                     name: item[labelKey],
                 } as any
+
+                for (let key in item) {
+                    if (key !== 'children') {
+                        rItem[key] = item[key]
+                    }
+                }
 
                 if (item.children) {
                     rItem.children = []
