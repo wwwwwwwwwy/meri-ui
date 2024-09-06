@@ -24,7 +24,6 @@ const OptionGroup = defineComponent({
 		}
 	},
 	setup(props, { slots }) {
-		debugger
 		// 当配置了options且该数组为空时 不渲染该分组 ，兼容历史写法 不传options时正常渲染
 		if(props.options && Array.isArray(props.options) && props.options?.length===0){
 			return null
