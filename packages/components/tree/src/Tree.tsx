@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-08-30
+ * @LastEditTime: 2024-09-09
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -465,7 +465,10 @@ const Tree = defineComponent({
                             // node.open = !node.open
                             handleOpen(node)
                         }else{
-                            if(node.disabled || props.readonly)return
+                            if(node.disabled || props.readonly){
+                                emitNodeClick(node)
+                                return
+                            }
                             selected.value.forEach((node:TreeNode)=>node.checked='uncheck')
                             selected.value.clear()
                             node.checked = 'checked'
@@ -511,7 +514,10 @@ const Tree = defineComponent({
                             // node.open = !node.open
                             handleOpen(node)
                         }else{
-                            if(node.disabled || props.readonly)return
+                            if(node.disabled || props.readonly){
+                                emitNodeClick(node)
+                                return
+                            }
                             selected.value.forEach((node:TreeNode)=>node.checked='uncheck')
                             selected.value.clear()
                             node.checked = 'checked'
