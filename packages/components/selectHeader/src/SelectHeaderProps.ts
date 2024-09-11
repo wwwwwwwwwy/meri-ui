@@ -102,7 +102,12 @@ export const selectHeaderProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
-	tipsTagHandleName: Function
+	tipsTagHandleName: Function,
+	// 当前面板展开状态  
+	openStatus:{
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 } as const
 
 // 下拉框的插槽

@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-08-07
+ * @LastEditTime: 2024-09-11
  */
 import {
 	defineComponent,
@@ -407,6 +407,7 @@ const Select = defineComponent({
 				maxTagWidth: props.maxTagWidth,
 				noborder: props.noborder,
 				tipsTagHandleName: props.tipsTagHandleName,
+				openStatus:selfOpen.value,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,

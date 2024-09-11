@@ -506,3 +506,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[穿梭框 Transfer] 修复change事件返回值属性丢失问题
 -   3.2.85
     -   组件[选择器 Select] OptionGroup的options属性问题处理
+-   待发版
+    -   组件[选择器 Select] 面板展开时 tips取消显示

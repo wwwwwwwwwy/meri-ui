@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-09-02
+ * @LastEditTime: 2024-09-11
  */
 import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -249,7 +249,7 @@ const SelectHeader = defineComponent({
 						}
 						const endTag =
 							getHideNum.value > 0 ? (
-								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body"></Tips>
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body" is-open={!props.openStatus}></Tips>
 							) : null
 						return (
 							<span data-searchable={props.searchable} class="m-select-inner-tags">
@@ -286,7 +286,7 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top" is-open={!props.openStatus}></Tips>
 					}
 					// 单选状态值显示/默认显示
 					default:
@@ -301,7 +301,7 @@ const SelectHeader = defineComponent({
 							<Tips
 								v-slots={{ content: singleContent }}
 								trigger="manually"
-								isOpen={isSingleTips.value}
+								isOpen={isSingleTips.value && !props.openStatus}
 								placement="top"
 								style="padding:8px;"
 								theme="darkTransparent"
