@@ -509,4 +509,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.86
     -   组件[选择器 Select] 面板展开时 tips取消显示
 -   待发版
-    -   组件[选择器 Select] 修复初次搜索情况下scrollBar不显示的问题
+    -   组件[选择器 Select] 修复初次搜索情况下scrollBar不显示的问题;面板展开时tips隐藏处理

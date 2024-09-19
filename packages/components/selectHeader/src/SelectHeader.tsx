@@ -5,7 +5,7 @@
  * @LastEditors: 高铭 gaoming@persagy.com
  * @LastEditTime: 2024-09-11
  */
-import { defineComponent, h, ref, computed, inject, nextTick } from 'vue'
+import { defineComponent, h, ref, computed, inject, nextTick, watch } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import { ItemType, SelectContext, selectKey } from '../../select/src/token'
@@ -248,8 +248,14 @@ const SelectHeader = defineComponent({
 							}
 						}
 						const endTag =
-							getHideNum.value > 0 ? (
-								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body" is-open={!props.openStatus}></Tips>
+							getHideNum.value > 0?isActive.value?(
+								<span>
+									<span class="m-select-tag">
+										<span class="m-select-tag-content">+{getHideNum.value}</span>
+									</span>
+								</span>
+							):(
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body"></Tips>
 							) : null
 						return (
 							<span data-searchable={props.searchable} class="m-select-inner-tags">
@@ -286,7 +292,12 @@ const SelectHeader = defineComponent({
 							}
 						}
 
-						return <Tips v-slots={tipsSlots} style="padding:8px;" placement="top" is-open={!props.openStatus}></Tips>
+						return isActive.value?(
+							<span data-searchable={props.searchable} class="m-select-inner-multiple">
+								已选择
+								<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
+							</span>
+						):<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
 					}
 					// 单选状态值显示/默认显示
 					default:
@@ -297,11 +308,19 @@ const SelectHeader = defineComponent({
 								</MScrollbar>
 							</div>
 						)
-						return (
+						return isActive.value?(<span
+							ref="single"
+							data-searchable={props.searchable}
+							data-size={props.size}
+							class="m-select-inner-value"
+							style={props.size === 'auto' ? `max-width: ${props.maxWidth}px` : ''}
+						>
+							{getSelectNames.value}
+						</span>):(
 							<Tips
 								v-slots={{ content: singleContent }}
 								trigger="manually"
-								isOpen={isSingleTips.value && !props.openStatus}
+								isOpen={isSingleTips.value}
 								placement="top"
 								style="padding:8px;"
 								theme="darkTransparent"

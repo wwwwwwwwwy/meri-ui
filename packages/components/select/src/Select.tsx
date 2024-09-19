@@ -407,7 +407,6 @@ const Select = defineComponent({
 				maxTagWidth: props.maxTagWidth,
 				noborder: props.noborder,
 				tipsTagHandleName: props.tipsTagHandleName,
-				openStatus:selfOpen.value,
 				onSearch: onSearchChange,
 				onRemove: handleTagClose,
 				onClear: handleClear,
