@@ -459,6 +459,7 @@ const Select = defineComponent({
 					class="m-select-menu-content"
 					max-height={props.maxScrollHeight || 308}
 					data-isEmpty={getIsEmpty.value}
+					key={searchVal.value}
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						<MOption
@@ -507,6 +508,7 @@ const Select = defineComponent({
 							class="m-select-menu-content"
 							max-height={props.maxScrollHeight || 308}
 							data-isEmpty={getIsEmpty.value}
+							key={searchVal.value}
 						>
 							{slots.default?.()}
 						</MScrollbar>
