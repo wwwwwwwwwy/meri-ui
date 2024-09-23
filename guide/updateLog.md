@@ -510,5 +510,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[选择器 Select] 面板展开时 tips取消显示
 -   3.2.87
     -   组件[选择器 Select] 修复初次搜索情况下scrollBar不显示的问题;面板展开时tips隐藏处理
--   待发版
+-   3.2.88
     -   组件[级联选择 Cascader] 修复任意一级可选时搜索结果只能展示末级问题
+    -   组件[表格 Table]  扩展Table 表格组件 mergeMethod 方法，新增 isCheckBox 入参来区分第一列和复选框
