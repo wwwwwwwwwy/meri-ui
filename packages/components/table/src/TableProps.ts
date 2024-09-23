@@ -265,7 +265,9 @@ export const SortCallBack = {
 
 // 合并单元格的方法
 export const mergeMethod = {
-	type: Function as PropType<(row: Row, col: Column, rowIndex: number, colIndex: number) => TypeAttrs>
+	type: Function as PropType<
+		(row: Row, col: Column, rowIndex: number, colIndex: number, isCheckBox?: boolean) => TypeAttrs
+	>
 }
 
 // 是否可以拖拽改变列的排序
@@ -338,11 +340,18 @@ const tooltipPosition = {
 	default: 'absolute'
 }
 
-
 /**
  * 开启表格复现的时候，单独隐藏头部的全部的复选框
  */
 export const showHeaderCheckbox = {
+	type: Boolean as PropType<boolean>,
+	default: true
+}
+
+/**
+ * 表格行复选框默认跟随第一列合并
+ */
+export const checkboxDefaultMerge = {
 	type: Boolean as PropType<boolean>,
 	default: true
 }
@@ -370,5 +379,6 @@ export default {
 	formatter,
 	emptyText,
 	tooltipPosition,
-	showHeaderCheckbox
+	showHeaderCheckbox,
+	checkboxDefaultMerge
 }

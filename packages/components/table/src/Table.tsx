@@ -46,13 +46,7 @@ import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { useElementBounding, useVirtualList } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
 import TableSetting from './TableSetting'
-import {
-	IconMeriComponentArrowUp,
-	IconMeriComponentArrowDown,
-	IconMeriActionTips,
-	IconMeriComponentArrowRight
-} from 'meri-icon'
-import * as Icons from 'meri-icon'
+import { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
@@ -410,7 +404,6 @@ const Table = defineComponent({
 					zIndex: useZIndex().nextZIndex()
 				}
 			} else {
-
 				if (refTable.value) {
 					const rect = refTable.value.getBoundingClientRect()
 					console.log(rect)
@@ -424,7 +417,6 @@ const Table = defineComponent({
 						zIndex: useZIndex().nextZIndex()
 					}
 				}
-
 			}
 
 			return props.tooltipPosition === 'absolute' ? (
@@ -660,7 +652,7 @@ const Table = defineComponent({
 
 			let rowspan = 1
 			if (lastLevelColumns.value[0]) {
-				const merge = GetMergeAttrs(row, lastLevelColumns.value[0], rowIndex, 0, props.mergeMethod)
+				const merge = GetMergeAttrs(row, lastLevelColumns.value[0], rowIndex, 0, props.mergeMethod, true)
 
 				rowspan = merge.rowspan
 				// 如果要合并复现框则创建合并的关系用于勾选的时候选中所有的对象

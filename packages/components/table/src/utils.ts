@@ -24,7 +24,8 @@ export const GetMergeAttrs = (
 	col: Column,
 	rowIndex: number,
 	colIndex: number,
-	callback?: (row: Row, col: Column, rowIndex: number, colIndex: number) => TypeAttrs
+	callback?: (row: Row, col: Column, rowIndex: number, colIndex: number, isCheckBox?: boolean) => TypeAttrs,
+	isCheckBox?: boolean
 ) => {
 	let merge = {
 		rowspan: 1,
@@ -32,7 +33,7 @@ export const GetMergeAttrs = (
 	}
 
 	if (callback) {
-		const result = callback(row, col, rowIndex, colIndex)
+		const result = callback(row, col, rowIndex, colIndex, isCheckBox)
 
 		merge.rowspan = isUndefined(result.rowspan) ? 1 : result.rowspan
 		merge.colspan = isUndefined(result.colspan) ? 1 : result.colspan
