@@ -108,7 +108,7 @@ const DatePicker = defineComponent({
                 }
                 blur()
             },
-            {ignore: [refPopup], capture: false}
+            {ignore: [refPopup]}
         )
 
         const {windowStyle} = usePopupStyle(target, {
