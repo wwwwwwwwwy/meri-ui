@@ -643,7 +643,7 @@ const Cascader: any = defineComponent({
         const handleSearchInput = (event: Event) => {
             const searchValue = event.target.value
             let searchList = _.cloneDeep(
-                optionFlatList.value.filter(o => o.name.includes(searchValue) && !(o.children && o.children.length))
+                optionFlatList.value.filter(o => o.name.includes(searchValue) && (!(o.children && o.children.length) || props.checkStrictly))
             )
             searchList = searchList.map(o => {
                 const regName = new RegExp(searchValue, 'g')
