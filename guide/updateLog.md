@@ -428,7 +428,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.47
     -   组件[对话框 Modal] 修改 modal 中 topY 传值类型修改造成的 bug
     -   组件[提示说明 Popover] 优化嵌套元素位置判定规则
--           3.2.49
+-             3.2.49
     -   组件[日期 DatePicker]修改当前天样式
     -   组件[树 Tree]搜索列表 key 修改，处理视图未更新的情况
 -   3.2.50
@@ -489,31 +489,32 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.79
     -   组件[日期 DatePicker] type="year"修复 scope 不生效问题
     -   组件[全局消息 Message] 增加 defaultPadding 设置右侧间距
-    -   组件[文件上传 FileUpload] 文件加载添加target = '_blank'
+    -   组件[文件上传 FileUpload] 文件加载添加 target = '\_blank'
 -   3.2.80
-    -   组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope不生效问题
-    -   组件[级联选择 Cascader] 还原度bug修复、多选搜索bug修复
+    -   组件[日期 DatePicker] type="datetimerange"修复选择同一边界天时，scope 不生效问题
+    -   组件[级联选择 Cascader] 还原度 bug 修复、多选搜索 bug 修复
     -   组件[对话框 Modal] 修改垂直居中弹窗动画的初始位置
 -   3.2.81
-    -   组件[级联选择 Cascader] 修复单选tips不消失问题;多选change新增第三个回调参数([选中项].value)
+    -   组件[级联选择 Cascader] 修复单选 tips 不消失问题;多选 change 新增第三个回调参数([选中项].value)
 -   3.2.82
-    -   组件[日期 DatePicker] type="year"禁用提示修改为enterable={false}
-    -   组件[树 Tree] [树选择 TreeSelect]修复开启虚拟渲染dom重建时，节点展开状态异常的问题
-    -   组件[选择器 Select] OptionGroup添加属性options，该数组为空时 当前分组不展示
+    -   组件[日期 DatePicker] type="year"禁用提示修改为 enterable={false}
+    -   组件[树 Tree] [树选择 TreeSelect]修复开启虚拟渲染 dom 重建时，节点展开状态异常的问题
+    -   组件[选择器 Select] OptionGroup 添加属性 options，该数组为空时 当前分组不展示
 -   3.2.83
-    -   组件[选择器 Select] 修复tips显示异常问题
+    -   组件[选择器 Select] 修复 tips 显示异常问题
 -   3.2.84
-    -   组件[穿梭框 Transfer] 修复change事件返回值属性丢失问题
+    -   组件[穿梭框 Transfer] 修复 change 事件返回值属性丢失问题
 -   3.2.85
-    -   组件[选择器 Select] OptionGroup的options属性问题处理
+    -   组件[选择器 Select] OptionGroup 的 options 属性问题处理
 -   3.2.86
-    -   组件[选择器 Select] 面板展开时 tips取消显示
+    -   组件[选择器 Select] 面板展开时 tips 取消显示
 -   3.2.87
-    -   组件[选择器 Select] 修复初次搜索情况下scrollBar不显示的问题;面板展开时tips隐藏处理
+    -   组件[选择器 Select] 修复初次搜索情况下 scrollBar 不显示的问题;面板展开时 tips 隐藏处理
 -   3.2.88
     -   组件[级联选择 Cascader] 修复任意一级可选时搜索结果只能展示末级问题
-    -   组件[表格 Table]  扩展Table 表格组件 mergeMethod 方法，新增 isCheckBox 入参来区分第一列和复选框
+    -   组件[表格 Table] 扩展 Table 表格组件 mergeMethod 方法，新增 isCheckBox 入参来区分第一列和复选框
 -   待更新
-    -   组件[表格 Table]  表头设置样式优化
-    -   组件[表格 Table]  固定列不参与拖动，拖动不可拖拽到固定列相关
-    -   组件[面包屑 Breadcrumb]  新增单个节点自定义样式
+    -   组件[表格 Table] 表头设置样式优化
+    -   组件[表格 Table] 固定列不参与拖动，拖动不可拖拽到固定列相关
+    -   组件[面包屑 Breadcrumb] 新增单个节点自定义样式
+    -   组件[日期 DatePicker] 修复嵌套在 popover 中，点击空白处组件不会收起问题
