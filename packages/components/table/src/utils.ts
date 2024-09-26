@@ -813,9 +813,17 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
  * @param arr 需要被操作的数组
  * @returns 需要被操作的数组
  */
-export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
+export const arrMoveTo = (item: Column, index: number, arr: Column[]) => {
+	const { minIndex, maxIndex } = getDragScope(arr)
+
 	// 获取原有的位置
 	const oldIndex = arr.indexOf(item)
+
+	if (index < minIndex) {
+		index = minIndex
+	} else if (index > maxIndex) {
+		index = maxIndex
+	}
 
 	if (oldIndex === index) return arr
 
@@ -826,6 +834,19 @@ export const arrMoveTo = <T>(item: T, index: number, arr: T[]) => {
 	arr.splice(index, 0, item)
 
 	return arr
+}
+
+/**
+ * 获取拖动区域的范围(锁定的左侧和右侧的都不能被逾越)
+ */
+export const getDragScope = (columns: Column[]) => {
+	// 查找最左边的索引
+	const minIndex = columns.findLastIndex(item => item.fixed === 'left') + 1 || 0
+	// 查询最右边的索引
+	const rightIndex = columns.findIndex(item => item.fixed === 'right')
+	const maxIndex = rightIndex < 0 ? columns.length - 1 : rightIndex
+
+	return { minIndex, maxIndex }
 }
 
 /**

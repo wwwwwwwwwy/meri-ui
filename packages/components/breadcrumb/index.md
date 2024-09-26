@@ -44,6 +44,7 @@ sidebarDepth: 2
 export type Item = {
     url: string;
     name: string;
+    style?: CSSProperties  // 单个面包屑的样式
 }
 ```
 

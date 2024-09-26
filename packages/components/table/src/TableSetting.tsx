@@ -19,7 +19,7 @@ import { onClickOutside, useElementBounding } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { round } from 'lodash'
-import { arrMoveTo, linkageChangeCheckState } from './utils'
+import { arrMoveTo, linkageChangeCheckState, getDragScope } from './utils'
 import dots from '../../../static/img/dots.png'
 import { useZIndex } from '../../utils/z-index'
 
@@ -85,11 +85,17 @@ const TableSetting = defineComponent({
 			// 获取原有的位置
 			const oldIndex = columns.value.indexOf(item)
 			// 获取目标的索引
-			const targetIndex = oldIndex + len
+			let targetIndex = oldIndex + len
+
+			let { minIndex, maxIndex } = getDragScope(columns.value)
+
+			if (targetIndex < minIndex) {
+				targetIndex = minIndex
+			} else if (targetIndex > maxIndex) {
+				targetIndex = maxIndex
+			}
 
 			future_placeholder_index.value = targetIndex
-
-			console.log(targetIndex)
 		}
 
 		/**
@@ -203,7 +209,7 @@ const TableSetting = defineComponent({
 						)}
 						class={classList}
 					>
-						{props.resizable ? (
+						{props.resizable && col.fixed == 'center' ? (
 							<img
 								draggable="false"
 								onMouseenter={() => (draggable.value = true)}

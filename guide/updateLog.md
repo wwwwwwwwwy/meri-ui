@@ -513,3 +513,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.88
     -   组件[级联选择 Cascader] 修复任意一级可选时搜索结果只能展示末级问题
     -   组件[表格 Table]  扩展Table 表格组件 mergeMethod 方法，新增 isCheckBox 入参来区分第一列和复选框
+-   待更新
+    -   组件[表格 Table]  表头设置样式优化
+    -   组件[表格 Table]  固定列不参与拖动，拖动不可拖拽到固定列相关
+    -   组件[面包屑 Breadcrumb]  新增单个节点自定义样式
