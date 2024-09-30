@@ -518,3 +518,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 固定列不参与拖动，拖动不可拖拽到固定列相关
     -   组件[面包屑 Breadcrumb] 新增单个节点自定义样式
     -   组件[日期 DatePicker] 修复嵌套在 popover 中，点击空白处组件不会收起问题
+- 待发布
+    -   组件[对话框 Modal] 修改头部，底部间距
