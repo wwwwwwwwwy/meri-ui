@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-09-09
+ * @LastEditTime: 2024-10-10
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -436,7 +436,7 @@ const Tree = defineComponent({
             if(props.lazy){
                 // 加载后且无子节点
                 if(node._tree_lazy_isLoaded){
-                    return !node[nodeChildren]?.length
+                    return !!node[nodeChildren]?.length
                 }else{
                     return node.hasOwnProperty(nodeChildren)
                 }

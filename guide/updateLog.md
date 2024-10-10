@@ -520,3 +520,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[日期 DatePicker] 修复嵌套在 popover 中，点击空白处组件不会收起问题
 - 待发布
     -   组件[对话框 Modal] 修改头部，底部间距
+    -   组件[树 Tree] 修复懒加载+仅末级可选情况的交互判断
