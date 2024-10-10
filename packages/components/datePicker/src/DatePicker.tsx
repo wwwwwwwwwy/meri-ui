@@ -17,6 +17,7 @@ import {FormItemContextKey} from '../../utils/injectionKey'
 import {useZIndex} from '../../utils/z-index'
 import dayjs from 'dayjs'
 import Popover from '../../popover/src/Popover'
+import {helpGetTimeFormat} from "./component/dateTool";
 
 const DatePicker = defineComponent({
     name: 'DatePicker',
@@ -143,15 +144,18 @@ const DatePicker = defineComponent({
         const inputValueFormatRange = computed(() => {
             if (!props.format) return inputValue.value
 
-            const start = inputValue.value.split('-')[0]
-            const end = inputValue.value.split('-')[1]
+            let { completion} = helpGetTimeFormat(props.timePicker.format);
+
+            const start = `${inputValue.value.split('-')[0]}${completion}`
+            const end = `${inputValue.value.split('-')[1]}${completion}`
             return `${dayjs(start).format(props.format)}${props.rangeSeparator}${dayjs(end).format(
                 props.format
             )}`
         })
         // 最终的placeholder
         const placeholderResult = computed(() => {
-            let result = inputValue.value ? (props.format ? dayjs(inputValue.value).format(props.format) : inputValue.value) : props.placeholder;
+            let { completion} = helpGetTimeFormat(props.timePicker.format);
+            let result = inputValue.value ? (props.format ? dayjs(`${inputValue.value}${completion}`).format(props.format) : inputValue.value) : props.placeholder;
             switch (props.type) {
                 case typeList.DATERANGE:
                 case typeList.MONTHRANGE:
@@ -214,10 +218,11 @@ const DatePicker = defineComponent({
         // 事件 - 范围看板选择回调
         const handleRangeSelected = ({startTime, endTime}: IRangeSelectTime) => {
             if (startTime || endTime) {
-                let start = props.format && startTime ? dayjs(startTime).format(props.format) : startTime
-                let end = props.format && endTime ? dayjs(endTime).format(props.format) : endTime
+                let { completion} = helpGetTimeFormat(props.timePicker.format);
+                let start = props.format && startTime ? dayjs(`${startTime}${completion}`).format(props.format) : startTime
+                let end = props.format && endTime ? dayjs(`${endTime}${completion}`).format(props.format) : endTime
                 placeholderRange.value = `${start}${props.rangeSeparator}${end}`
-            }else {
+            }else{
                 // singlePanel = true:切换年份时清空placeholder
                 placeholderRange.value = props.placeholder
             }

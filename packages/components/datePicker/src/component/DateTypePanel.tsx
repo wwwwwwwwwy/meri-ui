@@ -167,10 +167,12 @@ const DateTypePanel = defineComponent({
                 }
                 // 3.判断是否禁用
                 if (item.value) {
-                    const scopeStart = attrs.scopeStart && dayjs(attrs.scopeStart as string).isValid() ? dayjs(attrs.scopeStart as string).format('YYYY.MM.DD') : ''
+                    const iScopeStart = attrs.scopeStart && attrs.scopeStart?.split(' ')?.length ? attrs.scopeStart?.split(' ')[0] : ''
+                    const iScopeEnd = attrs.scopeEnd && attrs.scopeEnd?.split(' ')?.length ? attrs.scopeEnd?.split(' ')[0] : ''
+                    const scopeStart = iScopeStart && dayjs(iScopeStart as string).isValid() ? dayjs(iScopeStart as string).format('YYYY.MM.DD') : ''
                     const actualValue = `${item.actualYear}.${item.actualMonth}.${item.value}`;
                     item.disabled = (!!scopeStart && dayjs(actualValue).isBefore(dayjs(scopeStart))) ||
-                        (!!attrs.scopeEnd && dayjs(actualValue).isAfter(dayjs(attrs.scopeEnd as string)))
+                        (!!iScopeEnd && dayjs(actualValue).isAfter(dayjs(iScopeEnd as string)))
 
                     // 日范围且maxAllowedDays存在
                     let maxAllowedDays: number = attrs.maxAllowedDays ? (attrs.maxAllowedDays as number - 1) : 0;

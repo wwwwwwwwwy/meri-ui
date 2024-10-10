@@ -127,8 +127,8 @@ const DaterangePanel = defineComponent({
                         const {firstScopeTime, secondScopeTime} = scopeData.value
                         const startScopeTimeArr = firstScopeTime ? firstScopeTime.split('-') : []
                         const endScopeTimeArr = secondScopeTime ? secondScopeTime.split('-') : []
-                        const startScopeTime = `${startScopeTimeArr.length ? startScopeTimeArr[0] : '00:00:00'}`
-                        const endScopeTime = `${endScopeTimeArr.length > 1 ? endScopeTimeArr[1] : '23:59:59'}`
+                        const startScopeTime = `${startScopeTimeArr.length ? `${startScopeTimeArr[0]}${completion}` : '00:00:00'}`
+                        const endScopeTime = `${endScopeTimeArr.length > 1 ? `${endScopeTimeArr[1]}${completion}` : '23:59:59'}`
                         // const {stepH, stepM, stepS} = attrs.timePicker
                         // let endTimeH = stepH ? (Math.floor(24 / stepH) - 1) * stepH : 23
                         // let endTimeM = stepM ? (Math.floor(60 / stepM) - 1) * stepM : 59
@@ -340,7 +340,12 @@ const DaterangePanel = defineComponent({
             isShowTimePicker.value = !isShowTimePicker.value;
         }
 
-        const handleTimePickerChange = (data) => {
+        const handleTimePickerChange = (data, type) => {
+            if (type === 'start') {
+                firstTimeValue.value = data;
+            } else {
+                secondTimeValue.value = data;
+            }
             emit('rangeSelected', confirmResult.value)
         }
 
@@ -393,13 +398,13 @@ const DaterangePanel = defineComponent({
                                 v-model={firstTimeValue.value}
                                 {...attrs.timePicker}
                                 scopeTime={scopeData.value.firstScopeTime}
-                                onChange={handleTimePickerChange}
+                                onChange={(data) => handleTimePickerChange(data, 'start')}
                             />
                             <TimePickerPanel
                                 v-model={secondTimeValue.value}
                                 {...attrs.timePicker}
                                 scopeTime={scopeData.value.secondScopeTime}
-                                onChange={handleTimePickerChange}
+                                onChange={(data) => handleTimePickerChange(data, 'end')}
                             />
                         </div>) :
                         (<div class="m-date-range-panel__content">
