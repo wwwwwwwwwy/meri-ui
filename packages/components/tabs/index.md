@@ -43,13 +43,18 @@ sidebarDepth: 2
 | scrollPosition        | string | `start` - `end`                                   | start  | Tab较多的时候，选中滑块滚动最终停留的位置    |
 | item-width            | string | -                                                 | -      | 每一个tabs-item的width设置                 |
 | renderSlot            | object | ` {component:component,html:string,style:object}` | -      | item中的插槽渲染                           |
-| renderPreSlot            | object | ` {component:component,html:string,style:object,iconName: string,iconSize: number,iconColor: string}` | -      | item中的前置插槽渲染 
+| renderPreSlot            | object | ` {component:component,html:string,style:object,iconName: string,iconSize: number,iconColor: string}` | -      | item中的前置插槽渲染
 ### Events
 
 | 名称     | 类型                                   | 可选值 | 默认值 | 说明     |
 |:-------|:-------------------------------------|:----|:----|:-------|
 | change | function(item: object, event: Event) | -   | -   | 点击回调事件 |
 
+### Tabs 方法
+
+| 名称 | 类型 | 说明                   |
+| :----- | :--- | :--------------------- |
+| setBarStyle   | -    | 计算tab宽度 |
 ``` javascript
 // 单个对象
 export type Item = {

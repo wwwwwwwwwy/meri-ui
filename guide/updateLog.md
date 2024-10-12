@@ -521,5 +521,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.91
     -   组件[对话框 Modal] 修改头部，底部间距
     -   组件[树 Tree] 修复懒加载+仅末级可选情况的交互判断
--   待发版
+-   3.2.92
     -   组件[日期 DatePicker] 修复type=datetimerange&&timePicker={format:'h'}时，时间格式回显错误bug
+    -   组件[页签 Tabs] 抛出setBarStyle方法
