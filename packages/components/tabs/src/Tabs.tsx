@@ -62,7 +62,7 @@ const Tabs = defineComponent({
 		)
 
 		provide('valueId', valueId)
-		expose({tabRef})
+		expose({setBarStyle: () => tabRef.value?.setBarStyle()})
 		return () => {
 			return (
 				// @ts-ignore
