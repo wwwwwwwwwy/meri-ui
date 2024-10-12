@@ -138,7 +138,7 @@ sidebarDepth: 2
 | :----- | :--- | :--------------------- |
 | manuallyHide   | -    | 手动隐藏Popover |
 | manuallyOpen   | -    | 手动展开Popover |
-| popoverRef   | -    | Popover的ref |
+| popoverRef   | -    | Popover的ref(updatePosition等方法) |
 
 ### v-ellipsis指令参数
 
