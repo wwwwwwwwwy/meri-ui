@@ -15,7 +15,7 @@ export default defineComponent({
     props: tabsProps,
     emits: ["update:modelValue", "change"],
 
-    setup(props, {slots, attrs, emit}) {
+    setup(props, {slots, attrs, emit,expose}) {
 
         // 当前组件
         const el = useCurrentElement();
@@ -140,7 +140,7 @@ export default defineComponent({
 			} else {
 				initScrollCeil.value --
 				initScrollCeil.value = 0 >= initScrollCeil.value ? 0 : initScrollCeil.value
-				
+
 			}
 			const scrollX =  initScrollCeil.value*navScrollRealWidth.value > diffVal ? -diffVal : -initScrollCeil.value*navScrollRealWidth.value
 			navScrollConfig.value.translateX = scrollX
@@ -160,7 +160,6 @@ export default defineComponent({
         void nextTick(() => {
             overflowScroll();
         })
-
 
         return () => {
 
@@ -184,12 +183,12 @@ export default defineComponent({
             // 获取前置插槽
 			const getRenderPreSlot = (item: any) => {
 				if (item?.renderPreSlot?.iconName) {
-					
+
 					const CurrenIcon = components[item?.renderPreSlot?.iconName];
 					let iconColor = item?.renderPreSlot.iconColor || ''
 					return (
-						<CurrenIcon 
-							style={item?.renderPreSlot?.style} 
+						<CurrenIcon
+							style={item?.renderPreSlot?.style}
 							class='m-tabs-pre-slot'
 							size={item?.renderPreSlot.iconSize || 16}
 							color={valueId.value === item?.id ? `var(--blue-500)` : iconColor}></CurrenIcon>
@@ -221,7 +220,7 @@ export default defineComponent({
                                         return (
                                             <li {...itemAttr(item, index)}>
                                                 {getRenderPreSlot(item)}
-                                                {slots[item.slotName]?.({item, index}) || 
+                                                {slots[item.slotName]?.({item, index}) ||
                                                 <span class="m-tabs-name" {...textAttr(item)}>
                                                     {item.name}
                                                 </span>}

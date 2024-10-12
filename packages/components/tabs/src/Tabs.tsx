@@ -31,7 +31,8 @@ const Tabs = defineComponent({
 		segmentCop,
 		borderCop
 	},
-	setup(props, { slots, attrs, emit }) {
+	setup(props, { slots, attrs, emit, expose }) {
+		const tabRef = ref()
 		// props
 		const ps = ref({
 			...props,
@@ -61,11 +62,11 @@ const Tabs = defineComponent({
 		)
 
 		provide('valueId', valueId)
-
+		expose({tabRef})
 		return () => {
 			return (
 				// @ts-ignore
-				<>{h(resolveComponent(props.type + 'Cop'), ps.value, { ...slots })}</>
+				<>{h(resolveComponent(props.type + 'Cop'), { ...ps.value, ref: tabRef }, { ...slots })}</>
 			)
 		}
 	}

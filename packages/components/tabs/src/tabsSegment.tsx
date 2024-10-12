@@ -15,7 +15,7 @@ export default defineComponent({
 	props: tabsProps,
 	emits: ['update:modelValue', 'change'],
 
-	setup(props, { slots, attrs, emit }) {
+	setup(props, { slots, attrs, emit, expose }) {
 		// 当前组件
 		const el = useCurrentElement()
 
@@ -196,7 +196,7 @@ export default defineComponent({
 			overflowScroll()
 			setBarStyle()
 		})
-
+		expose({setBarStyle})
 		return () => {
 			// 获取插槽
 			const getRenderSlot = (item: any) => {
