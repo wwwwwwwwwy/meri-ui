@@ -11,7 +11,7 @@
   cursor: pointer;
 }
 .m-dropdown .m-dropdown-text {
-  margin-right: 7px;
+  margin-right: 4px;
 }
 .m-dropdown .m-dropdown-button {
   cursor: pointer;
@@ -75,14 +75,14 @@
   padding: 8px 0;
 }
 .m-dropdown-menu .m-scrollbar {
-  padding: 0 8px;
+  padding: 0 4px;
 }
 .m-dropdown-menu .m-dropdown-menu_warp {
   max-height: 310px;
 }
 .m-dropdown-menu .m-dropdown-item {
   min-height: 40px;
-  padding: 9px 12px;
+  padding: 10px 8px;
   cursor: pointer;
 }
 .m-dropdown-menu .m-dropdown-item:hover {

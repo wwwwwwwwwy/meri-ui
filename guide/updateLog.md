@@ -524,3 +524,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.92
     -   组件[日期 DatePicker] 修复type=datetimerange&&timePicker={format:'h'}时，时间格式回显错误bug
     -   组件[页签 Tabs] 抛出setBarStyle方法
+-   待发版
+    -   组件[表格 Input]修改下拉模式样式;
