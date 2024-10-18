@@ -1,12 +1,14 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
+ * @LastEditors: chenpeng chenpeng1@persagy.com
+ * @LastEditTime: 2023-07-07 18:55:16
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true"> </m-table>
+		<m-table :columns="list" :dataSource="data" :columnLine="true" :setting="true" :checkbox="true">
+			<template #right>123</template>
+		</m-table>
 	</div>
 </template>
 
@@ -33,18 +35,39 @@ export default defineComponent({
 			})
 		)
 
-		const list = ref(
-			_.range(6).map(index => ({
-				dataIndex: index.toString(),
-				fixed: !index ? 'left' : index === 5 ? 'right' : 'center',
-				// fixed: 'center',
-				title: `占位文字-${index}`,
-				resizable: index != 3,
-				width: 300
-			}))
-		)
-
-		return { list, data }
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: '序号',
+				weight: 1
+			},
+			{
+				dataIndex: '1',
+				title: '大小'
+			},
+			{
+				dataIndex: '2',
+				title: `右对齐`,
+				weight: 1,
+				headerSlot: 'right'
+			}
+		])
+		const add = () => {
+			const index = data.value.length
+			data.value.push({
+				id: `id-${index}`,
+				'0': index,
+				'1': 100 - index,
+				'2': `占位文字-${index}`,
+				'3': `占位文字-${index}`,
+				'4': `占位文字-${index}`,
+				'5': `占位文字`,
+				'6': `占位文字-${index}`,
+				'7': `占位文字`,
+				'8': `占位文字-${index}`
+			})
+		}
+		return { list, data, add }
 	}
 })
 </script>
