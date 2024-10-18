@@ -527,3 +527,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.93
     -   组件[输入框 Input]修改下拉模式样式;
     -   组件[复选框 Radio]修改禁用样式;
+-   3.2.94
+    -   组件[表格 Table] 修改表格选择竖线的时候数据量少时，左侧会多出线
