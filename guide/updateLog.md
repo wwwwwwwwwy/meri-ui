@@ -529,3 +529,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[复选框 Radio]修改禁用样式;
 -   3.2.94
     -   组件[表格 Table] 修改表格选择竖线的时候数据量少时，左侧会多出线
+-   待发版
+    -   组件[树 Tree] 兼容节点label属性为空时搜索报错问题

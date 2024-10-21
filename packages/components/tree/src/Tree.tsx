@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-10-10
+ * @LastEditTime: 2024-10-21
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -643,7 +643,7 @@ const Tree = defineComponent({
                 if(typeof props.filterNodeMethod ==='function'){
                     return props.filterNodeMethod(i,nodeList.value,keyword.value)
                 }else{
-                    return i[nodeLabel].includes(keyword.value)
+                    return ![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)
                 }
             }
         }))
@@ -685,7 +685,7 @@ const Tree = defineComponent({
                             i._tree_search_istarget = true
                         }
                     }else{
-                        if(i[nodeLabel].includes(keyword.value)){
+                        if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
                             i._tree_search_istarget = true
                         }
                     }
