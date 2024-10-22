@@ -428,7 +428,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.47
     -   组件[对话框 Modal] 修改 modal 中 topY 传值类型修改造成的 bug
     -   组件[提示说明 Popover] 优化嵌套元素位置判定规则
--             3.2.49
+-                 3.2.49
     -   组件[日期 DatePicker]修改当前天样式
     -   组件[树 Tree]搜索列表 key 修改，处理视图未更新的情况
 -   3.2.50
@@ -522,13 +522,16 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[对话框 Modal] 修改头部，底部间距
     -   组件[树 Tree] 修复懒加载+仅末级可选情况的交互判断
 -   3.2.92
-    -   组件[日期 DatePicker] 修复type=datetimerange&&timePicker={format:'h'}时，时间格式回显错误bug
-    -   组件[页签 Tabs] 抛出setBarStyle方法
+    -   组件[日期 DatePicker] 修复 type=datetimerange&&timePicker={format:'h'}时，时间格式回显错误 bug
+    -   组件[页签 Tabs] 抛出 setBarStyle 方法
 -   3.2.93
     -   组件[输入框 Input]修改下拉模式样式;
     -   组件[复选框 Radio]修改禁用样式;
 -   3.2.94
     -   组件[表格 Table] 修改表格选择竖线的时候数据量少时，左侧会多出线
 -   3.2.96
-    -   组件[树 Tree] 兼容节点label属性为空时搜索报错问题
+    -   组件[树 Tree] 兼容节点 label 属性为空时搜索报错问题
     -   组件[侧边栏 Sidebar] 新增侧边栏组件
+-   待发版
+    -   组件[树 Tree] 兼容节点 label 属性为空时搜索报错问题
+    -   组件[数字输入框 InputNumber]修复特殊数值四合五入情况

@@ -27,9 +27,11 @@ const InputNumber = defineComponent({
 			if (value === '' || value === null || typeof value === 'undefined') {
 				return value
 			}
-			console.log(n)
-			if (n + '') {
-				const f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
+			if (n+'') {
+				// const f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
+				const factor = Math.pow(10, n);
+    			const f =  Math.round((value + 0.0000001) * factor) / factor;
+				console.log('fomatFloat-f',f)
 				let s = f.toString()
 				const rs = s.indexOf('.')
 				if (rs < 0 && n > 0) {
@@ -38,8 +40,10 @@ const InputNumber = defineComponent({
 				for (var i = s.length - s.indexOf('.'); i <= n; i++) {
 					s += '0'
 				}
+				console.log('fomatFloat-s',s)
 				return s
 			}
+			console.log('结果',value)
 			return value
 		}
 		const inputRef = templateRef<HTMLElement>('inputRef')
@@ -133,7 +137,6 @@ const InputNumber = defineComponent({
 		}
 		// 处理值
 		const handelValue = (isCheckedFormItemContext = true, type?: boolean) => {
-			console.log(currentValue.value)
 			let value: string | number = ''
 			if (isNull.value) {
 				value = currentValue.value
