@@ -16,39 +16,15 @@ import SlideIconRight from './icon/right'
 const Sidebar = defineComponent({
 	name: 'Sidebar',
 	props: SidebarProps,
-	emits: ['change'],
-	setup(props, { slots, attrs, emit }) {
-		/**
-		 *  当前侧弹窗是否展开
-		 */
-		const show = ref(props.show)
-
-		watch(
-			() => props.show,
-			value => {
-				show.value = value
-			}
-		)
-
-		/**
-		 *  当前侧弹窗的宽度
-		 */
-		const width = ref(props.width)
-
-		watch(
-			() => props.width,
-			value => {
-				width.value = value
-			}
-		)
-
+	emits: ['change', 'update:show', 'update:width'],
+	setup(props, { slots, emit }) {
 		/**
 		 * @returns 当前组件的状态
 		 */
 		const getValue = () => {
 			return {
-				width: width.value,
-				show: show.value
+				width: props.width,
+				show: props.show
 			}
 		}
 
@@ -121,22 +97,21 @@ const Sidebar = defineComponent({
 		 */
 		const mousemove = (e: MouseEvent) => {
 			if (e.movementX && draging.value) {
-				let num = +width.value + e.movementX
+				let num = +props.width + e.movementX
 
 				if (num < props.minwidth) {
 					num = props.minwidth
 
 					draging.value = false
-
-					// mouseup()
 				}
 
 				if (num > props.maxwidth) {
 					num = props.maxwidth
 					draging.value = false
-					// mouseup()
 				}
-				width.value = num
+
+				emit('update:width', num)
+
 				synchronization()
 			}
 		}
@@ -166,15 +141,13 @@ const Sidebar = defineComponent({
 		})
 
 		const toggle = () => {
-			show.value = !show.value
-
 			synchronization()
-			emit('update:show', show.value)
+			emit('update:show', !props.show)
 		}
 
 		return () => {
 			const meriSidebarStyle: CSSProperties = {
-				width: `${show.value ? +width.value : 12}px`
+				width: `${props.show ? +props.width : 12}px`
 			}
 
 			/**
@@ -185,7 +158,7 @@ const Sidebar = defineComponent({
 					ref={dom_ref_line}
 					class={[
 						'meri-sidebar-line',
-						!show.value || !props.changeSize ? 'meri-sidebar-hidden' : '',
+						!props.show || !props.changeSize ? 'meri-sidebar-hidden' : '',
 						draging.value ? 'meri-sidebar-line-hover' : ''
 					]}
 				>
@@ -200,21 +173,21 @@ const Sidebar = defineComponent({
 				return (
 					<div
 						ref={dom_ref_btn}
-						class={['meri-sidebar-toggle', !show.value ? 'meri-sidebar-rotate' : '']}
+						class={['meri-sidebar-toggle', !props.show ? 'meri-sidebar-rotate' : '']}
 						onClick={toggle}
 					>
-						{show.value ? <SlideIconLeft /> : <SlideIconRight />}
+						{props.show ? <SlideIconLeft /> : <SlideIconRight />}
 					</div>
 				)
 			}
 
-			const showToggleIcon = props.resident || hover.value || !show.value
+			const showToggleIcon = props.resident || hover.value || !props.show
 
 			return (
 				<div class={['meri-sidebar', draging.value ? '' : 'meri-sidebar-transition']} style={meriSidebarStyle}>
 					{line}
 					{showToggleIcon ? btn() : null}
-					<div class="meri-sidebar-content">{show.value ? slots.default && slots.default() : null}</div>
+					<div class="meri-sidebar-content">{props.show ? slots.default && slots.default() : null}</div>
 				</div>
 			)
 		}

@@ -43,6 +43,7 @@ export * from './search'
 export * from './drawer'
 export * from './popover'
 export * from './SidebarCustom'
+export * from './Sidebar'
 export * from './messageBox'
 
 export * from './timepicker'
