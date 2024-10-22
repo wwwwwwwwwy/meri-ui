@@ -531,3 +531,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 修改表格选择竖线的时候数据量少时，左侧会多出线
 -   待发版
     -   组件[树 Tree] 兼容节点label属性为空时搜索报错问题
+    -   组件[数字输入框 InputNumber]修复特殊数值四合五入情况
