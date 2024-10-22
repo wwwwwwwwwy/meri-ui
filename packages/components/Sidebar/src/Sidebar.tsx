@@ -188,7 +188,10 @@ const Sidebar = defineComponent({
 			}
 
 			return (
-				<div class={['meri-sidebar', draging.value ? '' : 'meri-sidebar-transition']} style={meriSidebarStyle}>
+				<div
+					class={['meri-sidebar', draging.value ? '' : 'meri-sidebar-transition', ...props.classList]}
+					style={meriSidebarStyle}
+				>
 					{line}
 					{showToggleIcon ? btn() : null}
 					<div class="meri-sidebar-content">{props.show ? slots.default && slots.default() : close()}</div>
