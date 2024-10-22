@@ -34,20 +34,21 @@
 			left: 1px;
 			transform: translate(-50%, -50%);
 			height: 24px;
-			width: 12px;
+			width: 10px;
 			border-radius: 2px;
 			--sidebar-icon-color-text: var(--gray-400);
 			--sidebar-icon-color-bg: var(--gray-50);
 			border: 1px solid var(--sidebar-icon-color-text);
 			background: var(--sidebar-icon-color-bg);
 			z-index: 1;
+			box-shadow: var(--shadow-2);
 
 			&::after {
 				position: absolute;
 				content: ' ';
 				top: 6px;
 				width: 1px;
-				left: calc(33% - 1px);
+				left: 3px;
 				height: 12px;
 				background: var(--sidebar-icon-color-text);
 			}
@@ -56,7 +57,7 @@
 				position: absolute;
 				content: ' ';
 				top: 6px;
-				left: calc(66% - 1px);
+				left: 6px;
 				width: 1px;
 				height: 12px;
 				background: var(--sidebar-icon-color-text);
@@ -102,7 +103,7 @@
 		justify-content: center;
 		--fill-text-color: #626c78;
 		--fill-bg-color: #626c78;
-        transform: rotate(180deg);
+		transform: rotate(180deg);
 
 		&:hover {
 			background: var(--blue-400);
