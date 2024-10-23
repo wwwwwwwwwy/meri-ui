@@ -27,5 +27,10 @@ export const SidebarProps = {
 	changeSize: {
 		type: Boolean as PropType<boolean>,
 		default: true
+	},
+	// 添加到弹窗上的样式
+	classList: {
+		type: Object as PropType<string[]>,
+		default: () => []
 	}
 }

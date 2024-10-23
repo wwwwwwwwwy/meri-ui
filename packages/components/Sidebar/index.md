@@ -19,14 +19,15 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称       | 类型     | 可选值       | 默认值 | 说明                 |
-| :--------- | :------- | :----------- | :----- | :------------------- |
-| changeSize | Booleans | true / false | true   | 是否可以改变宽度     |
-| width      | number   | number       | 680    | 当前组件的宽度(必传) |
-| minwidth   | number   | number       | 240    | 当前组件的最小宽度   |
-| maxwidth   | number   | number       | 680    | 当前组件的最大宽度   |
-| show       | Booleans | true / false | true   | 显示隐藏内容组件     |
-| resident   | Booleans | true / false | true   | 常驻收缩按钮         |
+| 名称       | 类型     | 可选值       | 默认值 | 说明                     |
+| :--------- | :------- | :----------- | :----- | :----------------------- |
+| changeSize | Booleans | true / false | true   | 是否可以改变宽度         |
+| width      | number   | number       | 680    | 当前组件的宽度(必传)     |
+| minwidth   | number   | number       | 240    | 当前组件的最小宽度       |
+| maxwidth   | number   | number       | 680    | 当前组件的最大宽度       |
+| show       | Booleans | true / false | true   | 显示隐藏内容组件         |
+| resident   | Booleans | true / false | true   | 常驻收缩按钮             |
+| classList  | string[] | []           | []     | 需要添加到组件上的样式类 |
 
 ### Event
 

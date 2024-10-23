@@ -14,6 +14,7 @@
 	&-content {
 		height: 100%;
 		width: 100%;
+		background: var(--gray-100);
 	}
 
 	&-line {
@@ -30,23 +31,24 @@
 		&-icon {
 			position: absolute;
 			top: 50%;
-			left: 0;
+			left: 1px;
 			transform: translate(-50%, -50%);
 			height: 24px;
-			width: 12px;
+			width: 10px;
 			border-radius: 2px;
 			--sidebar-icon-color-text: var(--gray-400);
 			--sidebar-icon-color-bg: var(--gray-50);
 			border: 1px solid var(--sidebar-icon-color-text);
 			background: var(--sidebar-icon-color-bg);
 			z-index: 1;
+			box-shadow: var(--shadow-2);
 
 			&::after {
 				position: absolute;
 				content: ' ';
-				top: 6px;
+				top: 5px;
 				width: 1px;
-				left: calc(33% - 1px);
+				left: 2px;
 				height: 12px;
 				background: var(--sidebar-icon-color-text);
 			}
@@ -54,8 +56,8 @@
 			&::before {
 				position: absolute;
 				content: ' ';
-				top: 6px;
-				left: calc(66% - 1px);
+				top: 5px;
+				left: 5px;
 				width: 1px;
 				height: 12px;
 				background: var(--sidebar-icon-color-text);
@@ -93,7 +95,7 @@
 		cursor: pointer;
 		background: var(--gray-0);
 		border-radius: 50%;
-		box-shadow: var(--shadow-1);
+		box-shadow: var(--shadow-2);
 		box-sizing: border-box;
 		border: 1px solid var(--gray-0);
 		display: flex;
@@ -101,7 +103,7 @@
 		justify-content: center;
 		--fill-text-color: #626c78;
 		--fill-bg-color: #626c78;
-        transform: rotate(180deg);
+		transform: rotate(180deg);
 
 		&:hover {
 			background: var(--blue-400);
