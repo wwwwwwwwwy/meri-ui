@@ -536,3 +536,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[树 Tree] 兼容节点 label 属性为空时搜索报错问题
     -   组件[数字输入框 InputNumber]修复特殊数值四合五入情况
     -   组件[日期 DatePicker] 完善yearSelectHide=true隐藏年份选择面板功能；修复datetimerange类型scope错误问题
+-   3.2.99
+    -   组件[对话框 Modal] 修改每次弹窗渲染的时候自增其z-index
