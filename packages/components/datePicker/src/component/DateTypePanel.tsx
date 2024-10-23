@@ -2,7 +2,7 @@
  * @Description: 日选择
  */
 import dayjs from 'dayjs';
-import _ from 'lodash';
+import _, {at} from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";
@@ -20,10 +20,10 @@ const DateTypePanel = defineComponent({
     },
     setup: function (props, {slots, attrs, emit}) {
         // 当前年
-        const currentYear = new Date().getFullYear();
+        const currentYear = attrs.yearSelectHide ? 2024 : new Date().getFullYear();
         // 当前月
-        const currentMonth = new Date().getMonth() + 1;
-        // 看板选中年份 - 默认选中当前年
+        const currentMonth = !attrs.modelValue && attrs.yearSelectHide ? 1 : new Date().getMonth() + 1;
+        // 看板选中年份 - 默认选中当前年(注意：设置隐藏年份选择时，默认选中2024年，为了保证2月显示29天)
         let selectedYear = ref(currentYear.toString());
         // 看板选中月份 - 默认选中当前月
         let selectedMonth = ref(currentMonth.toString());
@@ -66,14 +66,15 @@ const DateTypePanel = defineComponent({
             singleResult,
             start,
             end,
-        } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM.DD');
+        } = helpGetDefaultValue((attrs.modelValue) as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM.DD');
 
-        year && (selectedYear.value = year);
+        year && (selectedYear.value = attrs.yearSelectHide ? '2024' : year);
         month && (selectedMonth.value = month);
         date && (selectedDate.value = date);
         if (props.isRange) {
-            startTimeResult.value = start;
-            endTimeResult.value = end;
+
+            startTimeResult.value =start&& attrs.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start;
+            endTimeResult.value =end&& attrs.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end;
         } else {
             selectedResult.value = singleResult;
         }
@@ -202,6 +203,7 @@ const DateTypePanel = defineComponent({
 
         // 监听年份变更
         watch(() => selectedYear.value, (newValue: any) => {
+            if (attrs.yearSelectHide) return
             // 当前选中月的第一天
             let startTime = dayjs(`${newValue}.${selectedMonth.value}.01`).format('YYYY.MM.DD');
             // 当前选中月的最后一天
@@ -329,7 +331,7 @@ const DateTypePanel = defineComponent({
             // UI - 下版内容
             const contentUI = (
                 <div class="m-date-panel__content">
-                    <div class={['m-date-panel__content_header',attrs.yearSelectHide ? '':'date']}>
+                    <div class={['m-date-panel__content_header', attrs.yearSelectHide ? '' : 'date']}>
                         {/*切换年*/}
                         {!attrs.yearSelectHide && (<div class="year">
                             <div class="arrow-icon-box">

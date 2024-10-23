@@ -68,6 +68,10 @@ sidebarDepth: 2
 <demo src="./test/singlePanel.vue" langue="vue"  title="" desc="选择范围时，仅显示一个看板，用于不允许跨年、跨月的情况">
 </demo>
 
+### 隐藏年份选择
+<demo src="./test/yearSelectHide.vue" langue="vue"  title="" desc="隐藏选择年份下拉框，用于无需区分年份，选择月、日的场景">
+</demo>
+
 
 ## API
 
@@ -91,6 +95,7 @@ sidebarDepth: 2
 | simpleStyle     | boolean      | false                                                                 | --      | 是否开启简易样式 |
 | maxAllowedDays     | Number       | 0                                                                     | --      | 天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用 |
 | singlePanel     | boolean      | false                                                                 | --      | 范围类型是否仅显示单个看板 - 用于不允许跨年、跨月的情况 |
+| yearSelectHide     | boolean      | false                                                                 | --      | 隐藏选择年份下拉框，用于无需区分年份，选择月、日的场景 |
 
 ### Events
 

@@ -60,8 +60,8 @@ const DaterangePanel = defineComponent({
             const startTime = resultList.length ? resultList[0] : '';
             const endTime = resultList.length > 1 ? resultList[1] : '';
             return {
-                startTime,
-                endTime,
+                startTime: startTime && attrs.yearSelectHide && !startTime.includes('2024.') ? `2024.${startTime}` : startTime,
+                endTime: endTime && attrs.yearSelectHide && !endTime.includes('2024.') ? `2024.${endTime}` : endTime,
                 // 开始、结束时间都已被选中时， "allFirst"：选中项都在第一个面板；'allSecond'：选中项都在第二个面板
                 type: (startTime && endTime) ? (fStart && fEnd ? 'allFirst' : (sStart && sEnd ? 'allSecond' : '')) : '',
             }
@@ -147,8 +147,8 @@ const DaterangePanel = defineComponent({
                 }
             }
             return {
-                startTime: startResult,
-                endTime: endResult
+                startTime: startResult && attrs.yearSelectHide && !startResult.includes('2024.') ? `2024.${dayjs(startResult).format(attrs.format || 'MM.DD')}` : startResult,
+                endTime: endResult && attrs.yearSelectHide && !endResult.includes('2024.') ? `2024.${dayjs(endResult).format(attrs.format || 'MM.DD')}` : endResult,
             }
         })
         /*计算属性 - end*/
@@ -374,8 +374,8 @@ const DaterangePanel = defineComponent({
             if (endTime && (dateEnd === endTime)) {
                 secondScopeTime = `00:00:00-${timeEnd}`
             }
-            // 3. 选中的开始日期和结束日期相同
-            if (startTime && endTime && (startTime === endTime)) {
+            // 3. 选中的开始日期和结束日期相同、选中开始时间和scope开始时间相同
+            if (startTime && endTime && (startTime === endTime) && (dateStart === startTime)) {
                 firstScopeTime = `${timeStart}-${timeEnd}`;
                 secondScopeTime = `${timeStart}-${timeEnd}`;
             }

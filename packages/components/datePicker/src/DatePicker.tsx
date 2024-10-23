@@ -144,7 +144,7 @@ const DatePicker = defineComponent({
         const inputValueFormatRange = computed(() => {
             if (!props.format) return inputValue.value
 
-            let { completion} = helpGetTimeFormat(props.timePicker.format);
+            let {completion} = helpGetTimeFormat(props.timePicker.format);
 
             const start = `${inputValue.value.split('-')[0]}${completion}`
             const end = `${inputValue.value.split('-')[1]}${completion}`
@@ -154,7 +154,7 @@ const DatePicker = defineComponent({
         })
         // 最终的placeholder
         const placeholderResult = computed(() => {
-            let { completion} = helpGetTimeFormat(props.timePicker.format);
+            let {completion} = helpGetTimeFormat(props.timePicker.format);
             let result = inputValue.value ? (props.format ? dayjs(`${inputValue.value}${completion}`).format(props.format) : inputValue.value) : props.placeholder;
             switch (props.type) {
                 case typeList.DATERANGE:
@@ -186,12 +186,21 @@ const DatePicker = defineComponent({
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
             inputValue.value = value
+            let rValue = value;
+            // 兼容隐藏年份选择时的返回格式
+            if (props.yearSelectHide && props.type === typeList.DATERANGE) {
+                const rangeList = value.split(props.rangeSeparator)
+                const rStart = rangeList?.length ? dayjs(rangeList[0]).format('MM.DD') : ''
+                const rEnd = rangeList?.length > 1 ? dayjs(rangeList[1]).format('MM.DD') : ''
+                rStart && rEnd && (rValue = `${rStart}${props.rangeSeparator}${rEnd}`)
+            }
+            const yearSelectHideValue = value && value.split(props.rangeSeparator)?.length
             // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
             setTimeout(() => {
                 selfOpen.value = false
             }, 50)
             emit('update:modelValue', value)
-            emit('change', value, event)
+            emit('change', rValue, event)
             nextTick(() => {
                 FormItemContext && FormItemContext?.validate('change').catch(() => {
                 })
