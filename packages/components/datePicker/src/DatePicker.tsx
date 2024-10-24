@@ -173,11 +173,13 @@ const DatePicker = defineComponent({
         // 最终的显示结果
         const formatDate = computed(() => {
             let inputResult = inputValue.value
+
+            const {completion} = helpGetTimeFormat(props.timePicker.format);
             // 兼容自定义回显格式
             if (props.format && inputValue.value) {
                 props.type.includes('range') ?
                     inputResult = inputValueFormatRange.value :
-                    inputResult = dayjs(inputValue.value).format(props.format)
+                    inputResult = dayjs(`${inputValue.value}${completion}`).format(props.format)
             }
             return inputResult && !selfOpen.value ? inputResult : placeholderResult.value
         })
@@ -239,7 +241,9 @@ const DatePicker = defineComponent({
 
         // 事件 - 日期+时间点选择回调
         const handleDatetimeSelected = (value) => {
-            placeholderDatetime.value = value
+            let { completion} = helpGetTimeFormat(props.timePicker.format);
+
+            placeholderDatetime.value = value && props.format ? dayjs(`${value}${completion}`).format(props.format) : value
         }
 
         // 帮助 - 获取可选择的日期范围
