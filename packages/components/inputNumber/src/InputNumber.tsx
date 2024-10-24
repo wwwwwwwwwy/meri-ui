@@ -30,7 +30,7 @@ const InputNumber = defineComponent({
 			if (n+'') {
 				// const f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
 				const factor = Math.pow(10, n);
-    			const f =  Math.round((value + 0.0000001) * factor) / factor;
+    			const f =  Math.round((Number(value) + 0.0000001) * factor) / factor;
 				console.log('fomatFloat-f',f)
 				let s = f.toString()
 				const rs = s.indexOf('.')
