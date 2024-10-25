@@ -201,7 +201,7 @@ const DatePicker = defineComponent({
             setTimeout(() => {
                 selfOpen.value = false
             }, 50)
-            emit('update:modelValue', value)
+            emit('update:modelValue', rValue)
             emit('change', rValue, event)
             nextTick(() => {
                 FormItemContext && FormItemContext?.validate('change').catch(() => {

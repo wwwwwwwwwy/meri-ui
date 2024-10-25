@@ -73,8 +73,8 @@ const DateTypePanel = defineComponent({
         date && (selectedDate.value = date);
         if (props.isRange) {
 
-            startTimeResult.value =start&& attrs.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start;
-            endTimeResult.value =end&& attrs.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end;
+            startTimeResult.value = start && attrs.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start;
+            endTimeResult.value = end && attrs.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end;
         } else {
             selectedResult.value = singleResult;
         }
@@ -260,7 +260,7 @@ const DateTypePanel = defineComponent({
                     selectedMonth.value = (month - 1).toString();
                 } else {
                     // 1.2 当前为1月，再减切换到上一年12月
-                    selectedYear.value = (parseInt(selectedYear.value) - 1).toString();
+                    selectedYear.value = attrs.yearSelectHide ? '2024' : (parseInt(selectedYear.value) - 1).toString();
                     selectedMonth.value = '12'
                 }
             }
@@ -270,7 +270,7 @@ const DateTypePanel = defineComponent({
                     selectedMonth.value = (month + 1).toString();
                 } else {
                     // 2.2 当前为12月，再加切换到下一年1月
-                    selectedYear.value = (parseInt(selectedYear.value) + 1).toString();
+                    selectedYear.value = attrs.yearSelectHide ? '2024' : (parseInt(selectedYear.value) + 1).toString();
                     selectedMonth.value = '1'
                 }
             }
