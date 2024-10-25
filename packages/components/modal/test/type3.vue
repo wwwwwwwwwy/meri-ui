@@ -7,7 +7,14 @@
 -->
 <template>
 	<div>
-		<m-modal type="default" v-model:visible="show" :title="'我是一个小弹窗'" @close="close" :align-center="false">
+		<m-modal
+			type="default"
+			v-model:visible="show"
+			:title="'我是一个小弹窗'"
+			@close="close"
+			:align-center="false"
+			:max-width="'80%'"
+		>
 			<template #content>
 				<div>
 					高举中国特色社会主义伟大旗帜旗帜

@@ -318,6 +318,7 @@ const Modal = defineComponent({
 				const style: CSSProperties = {
 					// 设置弹窗宽度
 					width: props.width ? `${props.width}px` : void 0,
+                    maxWidth: props?.maxWidth,
 					top: parseInt(props.topY) ? `${topYRef.value?.topY}${topYRef.value?.unit}` : void 0,
 					transform: props.alignCenter && parseInt(props.topY) ? 'translateX(-50%)' : void 0
 				}
