@@ -3,7 +3,7 @@
  * @Description: 日期选择器
  */
 import dayjs from "dayjs";
-import _ from "lodash";
+import _, {at} from "lodash";
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import MButton from '../../../button';
 import DateTypePanel from "./DateTypePanel";
@@ -156,8 +156,12 @@ const DaterangePanel = defineComponent({
         // 设置默认选中项
         const modelValue = (attrs.modelValue || '') as string;
         const timeList = modelValue.split('-');
-        const startTime = timeList.length ? timeList[0] : '';
-        const endTime = timeList.length > 1 ? timeList[1] : '';
+        let startTime = timeList.length ? timeList[0] : '';
+        let endTime = timeList.length > 1 ? timeList[1] : '';
+
+        attrs.yearSelectHide && startTime && !startTime.includes('2024.') && (startTime = `2024.${startTime}`)
+        attrs.yearSelectHide && endTime && !endTime.includes('2024.') && (endTime = `2024.${endTime}`)
+
         // if (dayjs(startTime).isValid() && dayjs(endTime).isValid()) {
 
         if (props.type === typeList.DATETIMERANGE) {

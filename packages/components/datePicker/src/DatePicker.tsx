@@ -148,9 +148,9 @@ const DatePicker = defineComponent({
 
             const start = `${inputValue.value.split('-')[0]}${completion}`
             const end = `${inputValue.value.split('-')[1]}${completion}`
-            return `${dayjs(start).format(props.format)}${props.rangeSeparator}${dayjs(end).format(
-                props.format
-            )}`
+            const startTime = start && props.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start
+            const endTime = end && props.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end
+            return `${dayjs(startTime).format(props.format)}${props.rangeSeparator}${dayjs(endTime).format(props.format)}`
         })
         // 最终的placeholder
         const placeholderResult = computed(() => {
@@ -229,11 +229,11 @@ const DatePicker = defineComponent({
         // 事件 - 范围看板选择回调
         const handleRangeSelected = ({startTime, endTime}: IRangeSelectTime) => {
             if (startTime || endTime) {
-                let { completion} = helpGetTimeFormat(props.timePicker.format);
+                let {completion} = helpGetTimeFormat(props.timePicker.format);
                 let start = props.format && startTime ? dayjs(`${startTime}${completion}`).format(props.format) : startTime
                 let end = props.format && endTime ? dayjs(`${endTime}${completion}`).format(props.format) : endTime
                 placeholderRange.value = `${start}${props.rangeSeparator}${end}`
-            }else{
+            } else {
                 // singlePanel = true:切换年份时清空placeholder
                 placeholderRange.value = props.placeholder
             }
@@ -241,7 +241,7 @@ const DatePicker = defineComponent({
 
         // 事件 - 日期+时间点选择回调
         const handleDatetimeSelected = (value) => {
-            let { completion} = helpGetTimeFormat(props.timePicker.format);
+            let {completion} = helpGetTimeFormat(props.timePicker.format);
 
             placeholderDatetime.value = value && props.format ? dayjs(`${value}${completion}`).format(props.format) : value
         }
