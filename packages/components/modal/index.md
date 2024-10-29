@@ -64,6 +64,7 @@ componentIndex: 2
 | align-center     | Boolean | true \| false                  | true             | 弹窗水平垂直对齐 默认高度元素撑开，height优先级最高                            |
 | width            | Number  | number                      | 640               | deafult 类型弹窗的自定义宽度                             |
 | height           | Number  | number                      | 580               | deafult 类型弹窗的自定义高度                             |
+| maxWidth         | Number  | number                      | 640               | deafult 类型弹窗最大宽度设置                             |
 | maxHeight        | Number  | number                      | 0                 | deafult 类型弹窗最大高度设置                             |
 | content          | String  | ''                          | 默认值为空          | 二次弹窗内容                                             |
 | escable          | Boolean | true \| false                  | true              | 是否支持按键 esc 关闭                                    |

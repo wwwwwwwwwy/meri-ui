@@ -49,6 +49,10 @@ const ModalProps = {
 		type: Number as PropType<number>,
 		default: 640
 	},
+	maxWidth: {
+		type: Number as PropType<number>,
+		default: 640
+	},
 	// 弹框高度
 	height: {
 		type: Number as PropType<string | number>,
