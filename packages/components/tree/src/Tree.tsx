@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-10-21
+ * @LastEditTime: 2024-10-30
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -13,7 +13,7 @@ import treeProps, {selectIds, TreeNode} from "./TreeProps"
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
 import {IconMeriComponentArrowDown,IconMeriComponentButtonGrey} from 'meri-icon'
-import _, { isEqual,cloneDeep } from 'lodash'
+import _, { isEqual,cloneDeep,escapeRegExp } from 'lodash'
 import { FormItemContextKey } from '../../utils/injectionKey';
 import {vEllipsis} from '../../utils/ellipsis'
 const Tree = defineComponent({
@@ -636,16 +636,17 @@ const Tree = defineComponent({
         // search列表数据处理
         // 1、搜索结果常规显示数据处理只命中单个节点
         const searchItems = computed(()=>nodeList.value.filter((i)=>{
-            if(!i.disabled){
+            // if(!i.disabled){  //去除禁用不显示
                 if(!hasFilter.value){
                     return true
                 }
                 if(typeof props.filterNodeMethod ==='function'){
                     return props.filterNodeMethod(i,nodeList.value,keyword.value)
                 }else{
-                    return ![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)
+                    const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
+                    return ![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].search(Reg) !== -1
                 }
-            }
+            // }
         }))
         const searchVirtualData = useVirtualList(
             ref(searchItems),
@@ -713,10 +714,11 @@ const Tree = defineComponent({
          //搜索状态获取显示label
          const searchLabel = (node:TreeNode)=>{
             let current = node
-            let list = [node[nodeLabel].replace(keyword.value,`<span class="search-keyword">${keyword.value}</span>`)]
+            const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
+            let list = [node[nodeLabel].replace(Reg,`<span class="search-keyword">$&</span>`)]
             if((!props.checkStrictly || props.searchShowParentName) && !props.searchAsTree){
                 while(current.parent){
-                    list.unshift(current.parent[nodeLabel].replace(keyword.value,`<span class="search-keyword">${keyword.value}</span>`))
+                    list.unshift(current.parent[nodeLabel].replace(Reg,`<span class="search-keyword">$&</span>`))
                     current = current.parent
                 }
             }
