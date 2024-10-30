@@ -20,7 +20,7 @@ const typeObj = {
 const SidebarCustom = defineComponent({
     name: "SidebarCustom",
     props: SidebarCustomProps,
-    emits: ['click', "change", 'update:modelValue'],
+    emits: ['click', "change", 'update:modelValue','shrinkChange'],
     setup(props, { slots, attrs, emit }) {
         const num = ref(1)
         const ifButtonShow = ref(props.show) // 左侧还是右侧图标
@@ -94,6 +94,7 @@ const SidebarCustom = defineComponent({
                 }, 400);
             }
             onMouns.clickDon = false
+            emit('shrinkChange',ifButtonShow.value)
         }
         const getPoint = (obj: any) => { //获取某元素以浏览器左上角为原点的坐标
             var t = obj.offsetTop; //获取该元素对应父容器的上边距
