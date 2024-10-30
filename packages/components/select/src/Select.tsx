@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-09-11
+ * @LastEditTime: 2024-10-30
  */
 import {
 	defineComponent,
@@ -124,7 +124,7 @@ const Select = defineComponent({
 			if (keyword === '') {
 				return optionsArray.value
 			}
-			const Reg = new RegExp(escapeRegExp(keyword), 'g')
+			const Reg = new RegExp(escapeRegExp(keyword), 'gi')
 			const searchArr = cloneDeep(optionsArray.value.filter(el => el[props.labelKey]?.search(Reg) !== -1))
 			return searchArr.map(el => {
 				el.html = el[props.labelKey]?.replace(Reg, `<span style="color:var(--primary-color)">$&</span>`)
