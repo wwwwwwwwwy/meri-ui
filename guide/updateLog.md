@@ -541,7 +541,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.100
     -   组件[数字输入框 InputNumber]修复字符串数值
     -   组件[日期 DatePicker] type=datetime类型完善format功能
--   待发版
+-   3.2.102
     -   组件[日期 DatePicker] 修复yearSelectHide=true时，月份切换bug/选择2月29号回显错误问题
     -   组件[对话框 Modal] 新增maxWidth属性
     -   组件[树 Tree] [选择器 Select] [树选择器 TreeSelect] 搜索忽略大小写;搜索结果展示不过滤禁用节点
