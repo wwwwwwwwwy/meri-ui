@@ -47,7 +47,7 @@ export default defineComponent({
 					options={this.sizeList}
 					level="Right"
 					menuSize={120}
-					size={102}
+					size="auto"
 				></m-select>
 			</div>
 		)
