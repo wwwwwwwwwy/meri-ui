@@ -51,4 +51,4 @@ sidebarDepth: 2
 
 | 名称    | 说明             |
 | :------ | :--------------- |
-| default | 任意内容插入 |
+| message | message任意内容插入 |

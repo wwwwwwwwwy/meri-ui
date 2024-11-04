@@ -68,7 +68,7 @@ const Banner = defineComponent({
                         {slots.line ? null : closable}
                         <div class='m-icon-message'>
                             <div class="m-banner-icon" >{iconRenderMap[props.type]()}</div>
-                            <div class="m-banner-message">{props.message} </div>
+                            <div class="m-banner-message">{slots.message ? slots.message?.() : props.message} </div>
                         </div>
                         <div class='m-icon-slot'>
                             <div>{slots.line?.()}</div>
