@@ -547,3 +547,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[树 Tree] [选择器 Select] [树选择器 TreeSelect] 搜索忽略大小写;搜索结果展示不过滤禁用节点
 -   3.2.103
     -   组件[横幅 Banner] 增加message插槽  
+-   待发布
+    -   组件[横幅 Modal] 修复弹框嵌套属性变动导致弹框层级错位问题  
