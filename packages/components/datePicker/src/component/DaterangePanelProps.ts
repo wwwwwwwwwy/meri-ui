@@ -31,5 +31,10 @@ export const DaterangePanelProps = {
     otherPanelShow: {
         type: Object as PropType<IRangeSelectTime>,
         default: () => ({})
-    }
+    },
+    // 当前看板显示的开始、结束时间
+    currentPanelShow: {
+        type: Object as PropType<IRangeSelectTime>,
+        default: () => ({})
+    },
 }

@@ -549,3 +549,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[横幅 Banner] 增加message插槽  
 -   待发布
     -   组件[横幅 Modal] 修复弹框嵌套属性变动导致弹框层级错位问题  
+    -   组件[日期 DatePicker] 修复yearSelectHide=true时，1月份选择上个看板日期显示错误问题

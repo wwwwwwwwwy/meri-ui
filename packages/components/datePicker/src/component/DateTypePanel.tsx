@@ -139,7 +139,7 @@ const DateTypePanel = defineComponent({
                         value: (preventDayItem).toString(),
                         type: 'prevent',
                         actualMonth: preventMonth,
-                        actualYear: parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value),
+                        actualYear: attrs.yearSelectHide ? 2024 : (parseInt(selectedMonth.value) === 1 ? parseInt(selectedYear.value) - 1 : parseInt(selectedYear.value)),
                     };
                     // }
                 } else if (currentMonthEndDay + firstDayWeek <= i) {
@@ -152,7 +152,7 @@ const DateTypePanel = defineComponent({
                         value: (nextDayItem).toString(),
                         type: 'next',
                         actualMonth: nextMonth,// 当前节点真实的月份，用于区分看板选中月
-                        actualYear: parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value)
+                        actualYear: attrs.yearSelectHide ? 2024 : (parseInt(selectedMonth.value) > 11 ? parseInt(selectedYear.value) + 1 : parseInt(selectedYear.value))
                     }
                     // }
                 } else {
@@ -402,7 +402,8 @@ const DateTypePanel = defineComponent({
                                                     props.hoverLastValue,
                                                     props.rangeType,
                                                     'YYYY.MM.DD',
-                                                    props.otherPanelShow
+                                                    props.otherPanelShow,
+                                                    props.currentPanelShow
                                                 ) ? 'range' : '',
                                                     helpGetTdCurrentClassName(
                                                         props.isRange,

@@ -7,13 +7,19 @@ import {IRangeSelectTime} from '../DatePickerProps'
 export const helpGetIsRange = (value: string, selectResult: object, hoverLastValue: string, rangeType: string, formatType: string, otherPanalShow: IRangeSelectTime = {
     startTime: '',
     endTime: ''
-}) => {
+}, currentPanelShow: IRangeSelectTime = {
+    startTime: '',
+    endTime: ''
+},) => {
     const selectedValue = dayjs(value).format(formatType);
     const {startTime = '', endTime = '', type = ''} = selectResult as IRangeSelectTime;
     const currentSelect = startTime || endTime;
     const otherStartTime = otherPanalShow.startTime;
     const otherEndTime = otherPanalShow.endTime;
     let isBetween = formatType !== 'YYYY.MM' && !(otherEndTime && dayjs(selectedValue).isAfter(otherEndTime) || otherStartTime && dayjs(selectedValue).isBefore(otherStartTime));
+
+    // 选择范围、开始看板和结束看板显示的日期相同
+    (otherPanalShow.startTime && otherPanalShow.endTime && otherPanalShow.startTime === currentPanelShow.startTime && otherPanalShow.endTime === currentPanelShow.endTime) && (isBetween = false)
 
     if (!currentSelect // 1. 开始、结束时间都未选中
         || (!hoverLastValue && startTime && !endTime)// 2. 只选中了开始时间，还未hover到任何节点
@@ -111,7 +117,7 @@ export const helpGetDefaultValue = (modelValue: string, isRange: boolean, select
 
         //3. 开始、结束时间都未在当前面板上，但有选中项，默认选中第一个面板选中的下一个月
         if (!(startTime || endTime) && selectResultStartTime) {
-            switch(formatType){
+            switch (formatType) {
                 case 'YYYY':
                     selectedYear = (_.floor(parseInt(selectResultStartTime), -1) + 10).toString();
                     break
@@ -124,7 +130,7 @@ export const helpGetDefaultValue = (modelValue: string, isRange: boolean, select
                     // 选中当前选中月份的下一个月
                     selectedMonth = (dayjs(selectResultStartTime).month() + 2).toString()
                     // 当前为12月份，需要选中下年的一月份
-                    if(dayjs(selectResultStartTime).month() + 2 > 12){
+                    if (dayjs(selectResultStartTime).month() + 2 > 12) {
                         selectedYear = (dayjs(selectResultStartTime).year() + 1).toString()
                         selectedMonth = '1'
                     }
@@ -176,5 +182,5 @@ export const helpGetTimeFormat = (timeFormat: string) => {
         default:
             break;
     }
-    return {formatResult,completion};
+    return {formatResult, completion};
 }
