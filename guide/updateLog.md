@@ -550,3 +550,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发布
     -   组件[对话框 Modal] 修复弹框嵌套属性变动导致弹框层级错位问题  
     -   组件[日期 DatePicker] 修复yearSelectHide=true时，1月份选择上个看板日期显示错误问题
+    -   组件[级联选择 Cascader] 修复多选时，placeholderStyle不生效问题
