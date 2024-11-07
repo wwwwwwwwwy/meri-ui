@@ -45,10 +45,11 @@ const Modal = defineComponent({
                 }
             }
         )
+        
         onUnmounted(removeBodyAdditions)
-        // const zIndex = ref(props.zIndex || useZIndex().nextZIndex())
-        const { visible, type, autoClose } = toRefs(props)
-
+		// const zIndex = ref(props.zIndex || useZIndex().nextZIndex())
+		const { visible, type, autoClose } = toRefs(props)
+        
         onMounted(() => {
             window.addEventListener('resize', updateBodyHeight)
             updateBodyHeight()
