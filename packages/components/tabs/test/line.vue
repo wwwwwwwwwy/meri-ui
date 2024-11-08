@@ -30,7 +30,7 @@ const items1 = ref<any[]>([
 	{
 		id: '2',
 		name: `页签二`,
-		disabled: true
+		disabled: true,
 	},
 	{
 		id: '3',
@@ -57,7 +57,13 @@ const items1 = ref<any[]>([
 	},
 	{
 		id: '6',
-		name: `页签六333`
+    name: `页签六333`,
+    renderSlot: {
+			component: h(MBadge, { count: 100, show: true }),
+			style: {
+				margin: '-10px 0px 4px 16px'
+			}
+		}
 	},
 	{
 		id: '7',
@@ -82,7 +88,7 @@ const items2 = ref<any[]>([
 		name: `页签三322`,
 		disabled: false,
 		renderSlot: {
-			component: h(MBadge, { count: 10, show: true }),
+			component: h(MBadge, { count: 100, show: true }),
 			style: {
 				margin: '-7px 0px 4px 16px'
 			}
