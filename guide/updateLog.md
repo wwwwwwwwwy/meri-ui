@@ -428,7 +428,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.47
     -   组件[对话框 Modal] 修改 modal 中 topY 传值类型修改造成的 bug
     -   组件[提示说明 Popover] 优化嵌套元素位置判定规则
--                 3.2.49
+-                   3.2.49
     -   组件[日期 DatePicker]修改当前天样式
     -   组件[树 Tree]搜索列表 key 修改，处理视图未更新的情况
 -   3.2.50
@@ -535,20 +535,22 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.98
     -   组件[树 Tree] 兼容节点 label 属性为空时搜索报错问题
     -   组件[数字输入框 InputNumber]修复特殊数值四合五入情况
-    -   组件[日期 DatePicker] 完善yearSelectHide=true隐藏年份选择面板功能；修复datetimerange类型scope错误问题
+    -   组件[日期 DatePicker] 完善 yearSelectHide=true 隐藏年份选择面板功能；修复 datetimerange 类型 scope 错误问题
 -   3.2.99
-    -   组件[对话框 Modal] 修改每次弹窗渲染的时候自增其z-index
+    -   组件[对话框 Modal] 修改每次弹窗渲染的时候自增其 z-index
 -   3.2.100
     -   组件[数字输入框 InputNumber]修复字符串数值
-    -   组件[日期 DatePicker] type=datetime类型完善format功能
+    -   组件[日期 DatePicker] type=datetime 类型完善 format 功能
 -   3.2.102
-    -   组件[日期 DatePicker] 修复yearSelectHide=true时，月份切换bug/选择2月29号回显错误问题
-    -   组件[对话框 Modal] 新增maxWidth属性
+    -   组件[日期 DatePicker] 修复 yearSelectHide=true 时，月份切换 bug/选择 2 月 29 号回显错误问题
+    -   组件[对话框 Modal] 新增 maxWidth 属性
     -   组件[树 Tree] [选择器 Select] [树选择器 TreeSelect] 搜索忽略大小写;搜索结果展示不过滤禁用节点
 -   3.2.103
-    -   组件[横幅 Banner] 增加message插槽  
--   待发布
-    -   组件[对话框 Modal] 修复弹框嵌套属性变动导致弹框层级错位问题  
-    -   组件[日期 DatePicker] 修复yearSelectHide=true时，1月份选择上个看板日期显示错误问题
-    -   组件[级联选择 Cascader] 修复多选时，placeholderStyle不生效问题
+    -   组件[横幅 Banner] 增加 message 插槽
+-   3.2.105
+    -   组件[对话框 Modal] 修复弹框嵌套属性变动导致弹框层级错位问题
+    -   组件[日期 DatePicker] 修复 yearSelectHide=true 时，1 月份选择上个看板日期显示错误问题
+    -   组件[级联选择 Cascader] 修复多选时，placeholderStyle 不生效问题
     -   组件[页签 Tabs] 修复徽标样式
+    -   组件[表格 Table] 修改树形表格缩进的宽度由48px修改24px
+    -   组件[表格 Table] 修改表格是设置表头单元格，在有固定右侧列时候，不显示阴影，修改为显示分隔线
