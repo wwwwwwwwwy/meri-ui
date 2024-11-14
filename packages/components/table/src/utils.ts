@@ -52,10 +52,14 @@ export const GetTreePaddingLeftStyle = (row: Row, LevelMap: Map<string, boolean>
 	if (isNumber(row.level)) {
 		let width = 0
 
-		width += row.level * (24 * 2)
+		width += row.level * 24
 
-		// 如果当前行没有子级，但是同级有也需要保留位置
-		if (!row.children && LevelMap.get(row.level.toString())) {
+		// if (row[0] === '内容0-0-0-0') {
+		// 	debugger
+		// }
+		// if (!row.children && LevelMap.get(row.level.toString())) {
+		if (!row.children || row.children.length === 0) {
+			// 如果当前行没有子级，但是同级有也需要保留位置
 			width += 24
 		}
 

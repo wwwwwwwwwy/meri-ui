@@ -258,9 +258,18 @@ const TableSetting = defineComponent({
 		}
 
 		return () => {
+			/**
+			 * 是否有固定右边的列（如果有的话设置按钮需要显示分割线而不是阴影）
+			 */
+			const hasFixedRight = columns.value.some(item => item.fixed === 'right')
+
+			const settingClassList = ['meri-table-header-setting']
+
+			if (hasFixedRight) settingClassList.push('meri-table-header-setting-right')
+
 			return (
 				// 单元格
-				<div class="meri-table-header-setting" onClick={onClick} ref={refIcon}>
+				<div class={settingClassList} onClick={onClick} ref={refIcon}>
 					<IconMeriActionSetting></IconMeriActionSetting>
 					{open.value ? (
 						<Teleport to="body">

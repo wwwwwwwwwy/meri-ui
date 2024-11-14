@@ -241,6 +241,22 @@
 		}
 	}
 
+	&-setting-right{
+			&::after {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 0;
+				width: 10px;
+				box-shadow: none !important;
+				border-right: 1px solid var(--gray-300);
+				transform: translate(-100%);
+				transition: box-shadow 0.1s cubic-bezier(0, 0, 1, 1);
+				content: '';
+				pointer-events: none;
+			}
+		}
+
 	&-setting {
 		position: absolute;
 		display: flex;
@@ -259,6 +275,8 @@
 		// border-top:var(--border-x) solid var(--gray-300);
 		border-right: var(--border-x) solid var(--gray-300);
 		// box-shadow: 0px -2px 8px rgba(31, 36, 41, 0.2);
+
+		
 
 		&::after {
 			position: absolute;
