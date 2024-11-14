@@ -244,7 +244,7 @@ const DaterangePanel = defineComponent({
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = secondPanelShow.value;
             const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
-            if (type && type === 'next' && isBetween) {
+            if (type && isBetween) {
                 handleSecondPanelChange(value, selectValue, type)
                 return;
             }
@@ -262,7 +262,7 @@ const DaterangePanel = defineComponent({
                 //    2.1 通过第二个面板触发第一个面板的选中：
                 //        2.1.1 当前选中的开始时间在第一个面板上：当前选中值赋给第一个看板的endTime
                 //        2.1.2 当前选中的开始时间在第二个面板上：当前选中值赋给第一个看板的startTime
-                if (type && type === 'prevent') {
+                if (type) {
                     startTime ? firstPanel.value.endTime = selectValue : firstPanel.value.startTime = selectValue;
                 } else {
                     // 2.2 常规触发第一个面板的选中，直接给第一个看板的开始、结束时间赋值
@@ -281,7 +281,7 @@ const DaterangePanel = defineComponent({
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = firstPanelShow.value;
             const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
-            if (type && type === 'prevent' && isBetween) {
+            if (type && isBetween) {
                 handleFirstPanelChange(value, selectValue, type)
                 return;
             }
@@ -300,7 +300,7 @@ const DaterangePanel = defineComponent({
                 // 2.1 通过第一个面板触发的第二个面板的选中：
                 //     2.1.1 当前选中的开始时间属于第二个面板，需要将原有的startTime赋值给endTime，startTime重新赋值为当前选中时间
                 //     2.1.2 当前选中的开始时间属于第一个面板，需要给第二看板的开始时间赋值
-                if (type && type === 'next') {
+                if (type) {
                     startTime ?
                         secondPanel.value = {startTime: selectValue, endTime: startTime} :
                         secondPanel.value = {startTime: selectValue, endTime: ''};

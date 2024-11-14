@@ -37,6 +37,9 @@
       flex: 1;
       border: none;
       width: 0;
+      font-size: 14px;
+      padding: 0;
+      line-height: 20px;
     }
 
     &_input {
@@ -54,6 +57,10 @@
         width: 100%;
         font-family: var(--font-family-base);
         padding: 0;
+
+        &[readonly] {
+          cursor: pointer;
+        }
 
         &:focus-visible {
           outline: none;
@@ -80,6 +87,7 @@
       display: flex;
       align-items: center;
       width: calc(100% - 50px);
+      cursor: pointer;
 
       .count {
         display: flex;
@@ -194,7 +202,7 @@
     &.readonly {
       cursor: pointer;
 
-      .m-cascader__result_input > input {
+      .m-cascader__result_input > input, .m-cascader__result_placeholder-input {
         cursor: pointer;
       }
     }

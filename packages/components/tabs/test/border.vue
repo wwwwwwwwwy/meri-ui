@@ -30,8 +30,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
-
+import { defineComponent, ref,h } from 'vue'
+// import { ref, , render } from 'vue'
+import MBadge from '../../badge'
 export default defineComponent({
 	setup() {
 		const items = ref<any[]>([
@@ -49,7 +50,13 @@ export default defineComponent({
 			{
 				id: '3',
 				name: `选项三`,
-				disabled: false
+        disabled: false,
+        renderSlot: {
+          component: h(MBadge, { count: 100, show: true }),
+          style: {
+            margin: '-10px 0px 4px 16px'
+          }
+        }
 			},
 			{
 				id: '4',

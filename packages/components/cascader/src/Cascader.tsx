@@ -742,15 +742,18 @@ const Cascader: any = defineComponent({
         }
 
         // 多选搜索input
-        const multipleInput = (className: string) => (<input
-            ref="multipleSearchInput"
-            readonly={!props.filterable}
-            value={inputModelValue.value}
-            class={className}
-            placeholder={!multipleSelected.value.length ? props.placeholder : ''}
-            onInput={handleSearchInput}
-            onFocus={handleSearchFocus}
-        />)
+        const multipleInput = (className: string) => (!multipleSelected.value.length && !(props.filterable && selfOpen.value) ?
+            <span class="m-cascader__result_placeholder"
+                  style={props.placeholderStyle}
+                  >{props.placeholder}</span> : (<input
+                ref="multipleSearchInput"
+                readonly={!props.filterable}
+                value={inputModelValue.value}
+                class={className}
+                placeholder={!multipleSelected.value.length ? props.placeholder : ''}
+                onInput={handleSearchInput}
+                onFocus={handleSearchFocus}
+            />))
 
         const renderUI = () => {
             const inputUI = (
