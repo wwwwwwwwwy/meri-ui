@@ -54,12 +54,9 @@ export const GetTreePaddingLeftStyle = (row: Row, LevelMap: Map<string, boolean>
 
 		width += row.level * 24
 
-		// if (row[0] === '内容0-0-0-0') {
-		// 	debugger
-		// }
 		// if (!row.children && LevelMap.get(row.level.toString())) {
-		if (!row.children || row.children.length === 0) {
-			// 如果当前行没有子级，但是同级有也需要保留位置
+		if (row.level && (!row.children || row.children.length === 0)) {
+			// 如果当前行没有子级，但是同级有也需要保留位置(如果当前级有父级的情况下，父级肯定会有展开收起按钮（会占用24px,如果不增加 24px边距，会与上一级的文字对齐）)
 			width += 24
 		}
 
