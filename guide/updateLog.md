@@ -556,3 +556,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 修改表格是设置表头单元格，在有固定右侧列时候，不显示阴影，修改为显示分隔线
 -   3.2.106
     -   组件[表格 Table] 修改树形表格缩进的宽度由48px修改24px
+-   待发版
+    -   组件[树 Tree] [选择器 Select] SelectHeader修改元素引用;树组件修复元素行点击事件;

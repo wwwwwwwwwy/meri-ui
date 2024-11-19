@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-10-30
+ * @LastEditTime: 2024-11-19
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -528,9 +528,10 @@ const Tree = defineComponent({
                             emitChange(node)
                         }
                     }else{
-                        if(props.lastStage){
-                            handleOpen(node)
-                        }
+                        // if(props.lastStage){
+                        //     handleOpen(node)
+                        // }
+                        handleOpen(node)
                     }
                     emitNodeClick(node)
                     break;
