@@ -558,3 +558,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 修改树形表格缩进的宽度由48px修改24px
 -   待发版
     -   组件[树 Tree] [选择器 Select] SelectHeader修改元素引用;树组件修复元素行点击事件;
+    -   组件[对话框 Modal] 默认弹框类型topY的默认值调整为5%

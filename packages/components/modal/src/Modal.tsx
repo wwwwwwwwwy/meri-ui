@@ -168,7 +168,7 @@ const Modal = defineComponent({
                 if (props.alignCenter) {
                     topYHeight = (10 / 100) * offsetHeight.value * 2
                 } else {
-                    topYHeight = (12.3 / 100) * offsetHeight.value * 2
+                    topYHeight = (5 / 100) * offsetHeight.value * 2
                 }
             }
             if (props.height) {
@@ -198,7 +198,7 @@ const Modal = defineComponent({
                 if (props.alignCenter) {
                     topYHeight = (10 / 100) * offsetHeight.value * 2
                 } else {
-                    topYHeight = (12.3 / 100) * offsetHeight.value * 2
+                    topYHeight = (5 / 100) * offsetHeight.value * 2
                 }
             }
 
