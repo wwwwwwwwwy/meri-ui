@@ -342,6 +342,8 @@ const Cascader: any = defineComponent({
 
         // 事件 - 点击显示子级
         const handleClick = async (item: any, level: number, event: Event) => {
+            //0.有子集、hover方式触发、仅末级可选点击事件失效
+            if (Array.isArray(item?.children) && item.children?.length && props.trigger === Trigger.HOVER && !props.checkStrictly) return
             // if (item.disabled) return
             if (Array.isArray(itemList)) {
                 // 1. 删除已有的展开项
@@ -531,12 +533,14 @@ const Cascader: any = defineComponent({
             isNeedRefreshWatch.value = false
             // 清空v-model绑定值
             emit('update:modelValue', props.multiple ? [] : '')
-            // 触发清空事件
-            emit('clear', event)
-            isNeedValidate && (nextTick(() => {
-                FormItemContext && FormItemContext?.validate('change').catch(() => {
+            if (isNeedValidate) {
+                // 触发清空事件
+                emit('clear', event)
+                nextTick(() => {
+                    FormItemContext && FormItemContext?.validate('change').catch(() => {
+                    })
                 })
-            }))
+            }
         }
 
         // 事件 - input框鼠标移入事件
@@ -598,18 +602,16 @@ const Cascader: any = defineComponent({
         watch(
             () => props.modelValue,
             (newValue, oldValue) => {
-
                 // 主动操作点击事件不执行更新
                 if (!isNeedRefreshWatch.value) {
                     isNeedRefreshWatch.value = true
                     return
                 }
-                // console.log("执行监听：", multipleSelected.value,selectId.value)
 
                 // // 初始化数据
                 helpSetDataInit(props.options)
                 // 设置默认选中项
-                helpSetDefaultValue()
+                helpSetDefaultValue(props.modelValue, true)
                 // 设置placeholder
                 helpSetSearchPlaceholder()
             }, {
@@ -743,9 +745,10 @@ const Cascader: any = defineComponent({
 
         // 多选搜索input
         const multipleInput = (className: string) => (!multipleSelected.value.length && !(props.filterable && selfOpen.value) ?
-            <span class="m-cascader__result_placeholder"
-                  style={props.placeholderStyle}
-                  >{props.placeholder}</span> : (<input
+            <span
+                class="m-cascader__result_placeholder"
+                style={props.placeholderStyle}
+            >{props.placeholder}</span> : (<input
                 ref="multipleSearchInput"
                 readonly={!props.filterable}
                 value={inputModelValue.value}
