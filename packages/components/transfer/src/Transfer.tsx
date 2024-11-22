@@ -430,7 +430,7 @@ const Transfer = defineComponent({
                         {data.isSearchList ?
                             <mTree
                                 {...treeProps}
-                                filterNodeMethod={data.searchValue}
+                                filterValue={data.searchValue}
                                 onChange={treeChange.bind(this)}
                                 v-model={treeModelValue}
                             >
