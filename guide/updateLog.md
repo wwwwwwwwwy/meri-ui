@@ -556,7 +556,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 修改表格是设置表头单元格，在有固定右侧列时候，不显示阴影，修改为显示分隔线
 -   3.2.106
     -   组件[表格 Table] 修改树形表格缩进的宽度由48px修改24px
--   待发版
+-   3.2.107
     -   组件[树 Tree] [选择器 Select] SelectHeader修改元素引用;树组件修复元素行点击事件;
     -   组件[对话框 Modal] 默认弹框类型topY的默认值调整为5%
     -   组件[级联选择 Cascader] 修复未选中数据下拉框显示会触发clear事件;修复手动清空modelValue回显数据未清空
