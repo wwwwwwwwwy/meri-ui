@@ -67,7 +67,12 @@ const transfer = {
         type: Boolean,
         default: false
     },
-    // 右侧选中是否拼接完整路径
+    // 右侧选中项，是否同步跟随左侧树数据变化，默认为true（左侧树有筛选插槽时，需要设置为false，否则右侧选中结果会同步更新）
+    leftAndRightLinkage: {
+        type: Boolean,
+        default: true
+    },
+
 
 } as const
 

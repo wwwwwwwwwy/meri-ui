@@ -37,11 +37,14 @@
     // 左侧tree
     .m-transfer-left {
       border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+
 
       .m-transfer-left-input {
         padding: var(--padding-2) var(--padding-4);
         border-bottom: 1px solid var(--border-color);
-        height: 48px;
+        //height: 48px;
 
         .m-input {
           width: 100% !important;
@@ -49,6 +52,7 @@
       }
 
       .m-transfer-left-content {
+        flex:1;
 
         // padding-left: var(--padding-4);
         .search-text {

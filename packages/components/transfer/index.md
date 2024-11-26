@@ -31,6 +31,9 @@ sidebarDepth: 2
 
 <demo src="./test/virtual.vue" langue="vue"  title="" desc="virtual设置为true，开启右侧选中列表虚拟滚动，用于数据量大的情况"></demo>
 
+## 自定义左侧筛选
+
+<demo src="./test/leftAndRightLinkage.vue" langue="vue"  title="左侧树筛选插槽" desc="#leftFilter需要配合leftAndRightLinkage=false使用，否则左侧树筛选时，右侧选中项会同步更新。注意：由于notNull=true(返回半选数据)跟该逻辑有冲突，不支持同时使用"></demo>
 
 ## API
 
@@ -47,9 +50,10 @@ sidebarDepth: 2
 
 ### slots
 
-| 名称    | 默认       | 说明         |
-| :------ | :--------- | :----------- |
-| selectedCount |已选+数量|右侧选中数量插槽
+| 名称    | 默认    | 说明         |
+| :------ |:------| :----------- |
+| selectedCount | 已选+数量 |右侧选中数量插槽
+| leftFilter |       |左侧筛选插槽，配合leftAndRightLinkage=false使用，注意：由于notNull=true(返回半选数据)跟该逻辑有冲突，不支持同时使用
 
 
 ### 事件

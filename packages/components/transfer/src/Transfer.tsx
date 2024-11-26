@@ -111,9 +111,8 @@ const Transfer = defineComponent({
          */
         const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>): any => {
             tree.forEach(d => {
-
                 if (!d.disabled) {
-                    if (props.notNull && props.returnParentNode) {
+                    if (props.notNull) {
                         if (d.checked === 'checked' || d.checked === 'notNull') {
                             data.push({
                                 id: d.id,
@@ -137,14 +136,36 @@ const Transfer = defineComponent({
             return data;
         }
 
+        // 设置右侧选中 - 用于setRightSelectDataFilter=false的情况
+        const setRightSelectDataFilter = (list: Array<TreeNode>): any => {
+            if (Array.isArray(list) && list.length) {
+                list.forEach(row => {
+                    // 末级节点
+                    if (!(row.children && row.children.length)) {
+                        if (row?.checked === 'checked') {
+                            data.selectedData.push({id: row.id, name: `${getParentName(row.parent)}${row.name}`});
+                        } else {
+                            data.selectedData = data.selectedData.filter(d => d.id !== row?.id);
+                        }
+                    } else {
+                        setRightSelectDataFilter(row.children)
+                    }
+                })
+            }
+        }
+
         // 帮助方法 - 设置右侧选中项
-        const helpGetSelected = (list: Array<TreeNode>) => {
+        const helpGetSelected = (list: Array<TreeNode>, leftAndRightLinkage = props.leftAndRightLinkage) => {
             if (Array.isArray(list)) {
                 list.forEach((row: TreeNode) => {
                     if (!row) return;
                     if (props.linkage) {
                         // 联动
-                        data.selectedData = setSelectedData([], treeProps.data)
+                        if (leftAndRightLinkage) {
+                            data.selectedData = setSelectedData([], treeProps.data)
+                        } else {
+                            setRightSelectDataFilter([row])
+                        }
                     } else {
                         // 不联动
                         // lastStage为true表示只能选择末级，处理方式与不联动一样
@@ -160,7 +181,7 @@ const Transfer = defineComponent({
         }
 
         // 帮助方法 - 设置默认选中项
-        const helpSetDefaultValue = () => {
+        const helpSetDefaultValue = (leftAndRightLinkage = props.leftAndRightLinkage) => {
             if (Array.isArray(props.modelValue) && props.modelValue.length) {
                 // treeModelValue = _.cloneDeep(props.modelValue);
                 let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
@@ -168,7 +189,7 @@ const Transfer = defineComponent({
                 props.linkage && helpSetChildrenChecked(selectedRows)
                 nextTick(() => {
                     // 设置右侧选中
-                    helpGetSelected(selectedRows)
+                    leftAndRightLinkage && helpGetSelected(selectedRows, leftAndRightLinkage)
                     isNextTick = true;
                 })
             } else {
@@ -182,7 +203,7 @@ const Transfer = defineComponent({
          * @param row 当前选中的数据
          */
         const treeChange = (selected: any, row: TreeNode) => {
-            if(Array.isArray(row)) return;
+            if (Array.isArray(row)) return;
             helpGetSelected([row])
             if (isNextTick) {
                 emit('update:modelValue', data.selectedData.map(o => o.id))
@@ -202,6 +223,8 @@ const Transfer = defineComponent({
             }
             data.selectedData = []
             isNeedSetDefault = false
+            treeModelValue = []
+
             emit('update:modelValue', [])
             emit("clear", event)
         }
@@ -235,6 +258,11 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
+            const tIndex = treeModelValue.findIndex(id => id === row.id)
+            if (tIndex > -1) {
+                treeModelValue.splice(tIndex, 1)
+            }
+
             removeChecked(row, treeProps.data);
             isNeedSetDefault = false;
             emit('update:modelValue', data.selectedData.map(o => o.id));
@@ -337,7 +365,8 @@ const Transfer = defineComponent({
                 changeParentStatus(nodeData.parent || [])
             }
 
-            data.selectedData = setSelectedData([], mulData)
+            props.leftAndRightLinkage && (data.selectedData = setSelectedData([], mulData))
+            console.log("treeModelValue:", treeModelValue)
         }
 
 
@@ -364,7 +393,7 @@ const Transfer = defineComponent({
         watch(() => props.modelValue, (newValue, oldValue) => {
             // 通过内部操作更新的modelValue值，不需要再执行一遍
             if (!isNeedSetDefault) return;
-            helpSetDefaultValue();
+            helpSetDefaultValue(true);
             isNeedSetDefault = true;
         })
 
@@ -418,6 +447,7 @@ const Transfer = defineComponent({
                         onInput={changeSearch}
                         onClear={changeSearch}
                     />
+                    {slots.leftFilter ? slots.leftFilter() : ''}
                 </section>
                 <div
                     class={['m-transfer-left-content']}
