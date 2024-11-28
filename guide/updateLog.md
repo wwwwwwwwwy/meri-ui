@@ -561,6 +561,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[对话框 Modal] 默认弹框类型topY的默认值调整为5%
     -   组件[级联选择 Cascader] 修复未选中数据下拉框显示会触发clear事件;修复手动清空modelValue回显数据未清空
     -   组件[穿梭框 Transfer] 修复左侧筛选树不生效问题
--   待发版
+-   3.2.108
     -   组件[穿梭框 Transfer]新增左侧筛选插槽（leftFilter）
     -   组件[日期 DatePicker]新增width='auto'样式
