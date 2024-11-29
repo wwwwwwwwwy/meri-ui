@@ -289,9 +289,9 @@ const Input = defineComponent({
             const CurrenIcon = components[type];
             if (props.type === "password") {
                 showPsdIcon = props.modelValue?.length && props.showPassword ? <div class="suffix-icon" ref="showPsd" > <CurrenIcon size={18} hoverColor={`var(--blue-500)`}></CurrenIcon> </div> : null;
-                input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
+                input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 4  + 'px' }} value={props.modelValue}    {...inputAttrs} type={show.value || !props.showPassword ? 'password' : 'text'} placeholder={props.placeholder} />;
             } else if (props.type === "vericode") {
-                input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
+                input = <input disabled={props.disabled} ref="input"  style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 4  + 'px' }} value={props.modelValue}   {...inputAttrs} placeholder={props.placeholder} />;
             } else if (props.type === "textarea") {
                 if(props.autosize){
                     // console.log('autosize',props.autosize,props.rows);
@@ -315,7 +315,7 @@ const Input = defineComponent({
                     placement="top"
                     theme="dark"
                     showArrow={false}>
-                        <input ref="input" disabled={props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 2  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
+                        <input ref="input" disabled={props.disabled} style={{ lineHeight: Number(props.height)  + 'px' , height:Number(props.height) - 4  + 'px'}} value={props.modelValue} type={props.type}  {...inputAttrs} placeholder={props.placeholder} maxlength={typeof props.maxlength == "object" ? '' : props.maxlength} />;
                     </Tips>
             }
             return (
