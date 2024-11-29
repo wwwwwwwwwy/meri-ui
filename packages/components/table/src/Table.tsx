@@ -12,7 +12,8 @@ import {
 	CSSProperties,
 	withModifiers,
 	nextTick,
-	Teleport
+	Teleport,
+	resolveDynamicComponent
 } from 'vue'
 import tableProps, { Column, index, Row, SortOrder } from './TableProps'
 import {
@@ -46,13 +47,17 @@ import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { useElementBounding, useVirtualList } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
 import TableSetting from './TableSetting'
-import { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
+import * as meriIcon from 'meri-icon'
 import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 import { isFunction } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
+
+const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon;
+
+console.log(meriIcon)
 
 const Table = defineComponent({
 	name: 'Table',
@@ -554,7 +559,18 @@ const Table = defineComponent({
 						{col.desc ? (
 							<div class="meri-table-header-cell-icon">
 								<Popover content={col.desc} theme="dark">
-									<meriIcon size={14}></meriIcon>
+									{/* 修改动态组件 */}
+									{
+										h(
+											(
+												resolveDynamicComponent)(meriIcon[col.descIcon || "IconMeriActionTips"]) as string,
+											{
+												size:14
+											},
+										)
+									}
+								
+									{/* <IconMeriComponentArrowRight></IconMeriComponentArrowRight> */}
 								</Popover>
 							</div>
 						) : null}
