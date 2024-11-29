@@ -478,7 +478,7 @@ textarea::-ms-input-placeholder {
 }
 .m-input .inner-input input,
 .m-input-textarea .inner-input input {
-  min-height: 30px;
+  min-height: 28px;
   flex: 1;
   padding: 0 12px;
 }
