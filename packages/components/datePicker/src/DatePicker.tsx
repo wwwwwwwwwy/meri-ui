@@ -15,7 +15,7 @@ import {usePopupStyle} from '../../select/src/usePopupStyle'
 import MButton from '../../button'
 import {FormItemContextKey} from '../../utils/injectionKey'
 import {useZIndex} from '../../utils/z-index'
-import dayjs from 'dayjs'
+import dayjs from './component/compatibleDayjs'
 import Popover from '../../popover/src/Popover'
 import {helpGetTimeFormat} from "./component/dateTool";
 

@@ -6,7 +6,7 @@ import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import DateTypePanel from "./DateTypePanel";
 import MButton from '../../../button';
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
-import dayjs from "dayjs";
+import dayjs from "./compatibleDayjs";
 import {helpGetTimeFormat} from './dateTool';
 
 const DatetimePanel = defineComponent({

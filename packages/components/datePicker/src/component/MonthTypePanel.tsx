@@ -2,7 +2,7 @@
  * @Description: 月选择
  */
 import _ from 'lodash';
-import dayjs from "dayjs";
+import dayjs from "./compatibleDayjs";
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";
 import MSelect from "../../../select";

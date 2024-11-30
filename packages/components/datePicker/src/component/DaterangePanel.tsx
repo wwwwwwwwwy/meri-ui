@@ -2,7 +2,7 @@
 /*
  * @Description: 日期选择器
  */
-import dayjs from "dayjs";
+import dayjs from './compatibleDayjs';
 import _, {at} from "lodash";
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import MButton from '../../../button';
@@ -243,7 +243,7 @@ const DaterangePanel = defineComponent({
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = secondPanelShow.value;
-            const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
+            const isBetween = endTime && !(dayjs(selectValue).isAfter(dayjs(endTime)) || startTime && dayjs(selectValue).isBefore(dayjs(startTime)));
             if (type && isBetween) {
                 handleSecondPanelChange(value, selectValue, type)
                 return;
@@ -280,7 +280,7 @@ const DaterangePanel = defineComponent({
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = firstPanelShow.value;
-            const isBetween = !(dayjs(selectValue).isAfter(endTime) || dayjs(selectValue).isBefore(startTime));
+            const isBetween = endTime && !(dayjs(selectValue).isAfter(dayjs(endTime)) || startTime && dayjs(selectValue).isBefore(dayjs(startTime)));
             if (type && isBetween) {
                 handleFirstPanelChange(value, selectValue, type)
                 return;

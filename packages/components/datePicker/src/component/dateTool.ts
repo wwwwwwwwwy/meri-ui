@@ -1,4 +1,4 @@
-import dayjs from "dayjs";
+import dayjs from './compatibleDayjs';
 import _ from "lodash";
 import {IRangeSelectTime} from '../DatePickerProps'
 
@@ -16,7 +16,7 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
     const currentSelect = startTime || endTime;
     const otherStartTime = otherPanalShow.startTime;
     const otherEndTime = otherPanalShow.endTime;
-    let isBetween = formatType !== 'YYYY.MM' && !(otherEndTime && dayjs(selectedValue).isAfter(otherEndTime) || otherStartTime && dayjs(selectedValue).isBefore(otherStartTime));
+    let isBetween = formatType !== 'YYYY.MM' && !((otherEndTime && dayjs(selectedValue).isAfter(dayjs(otherEndTime))) || (otherStartTime && dayjs(selectedValue).isBefore(dayjs(otherStartTime))));
 
     // 选择范围、开始看板和结束看板显示的日期相同
     (otherPanalShow.startTime && otherPanalShow.endTime && otherPanalShow.startTime === currentPanelShow.startTime && otherPanalShow.endTime === currentPanelShow.endTime) && (isBetween = false)

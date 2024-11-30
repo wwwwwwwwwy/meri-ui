@@ -1,7 +1,7 @@
 /*
  * @Description: 日选择
  */
-import dayjs from 'dayjs';
+import dayjs from './compatibleDayjs';
 import _, {at} from 'lodash';
 import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
 import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon";

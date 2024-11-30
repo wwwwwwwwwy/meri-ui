@@ -7,7 +7,7 @@ import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon
 import MSelect from "../../../select";
 import {helpGetDefaultValue, helpGetIsRange, helpGetRangeSelectResult, helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
-import dayjs from "dayjs";
+import dayjs from "./compatibleDayjs";
 
 const YearTypePanel = defineComponent({
     name: "YearTypePanel",
