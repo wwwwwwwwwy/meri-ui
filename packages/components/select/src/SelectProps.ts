@@ -131,8 +131,8 @@ export const selectProps = {
     },
     // 下拉框弹出方向
     placement: {
-        type: String as PropType<Flow | undefined>,
-        default: undefined
+        type: String as PropType<Flow>,
+        default: "bottom-start"
     },
     // 下拉框弹出方向仅控制左右对齐
     level: {

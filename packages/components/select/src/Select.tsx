@@ -555,12 +555,19 @@ const Select = defineComponent({
 				// 	{window}
 				// </div>
 				<Popover
-					{...Object.assign({popoverClass:props.popoverClass,zIndex:props.zIndex || useZIndex().nextZIndex(),appendTo},props.popoverAttrs)}
+					{...Object.assign(
+						{
+							popoverClass: props.popoverClass,
+							zIndex: props.zIndex || useZIndex().nextZIndex(),
+							appendTo
+						},
+						props.popoverAttrs
+					)}
 					transition="m-select-zoom"
 					trigger="manually"
 					isOpen={selfOpen.value}
 					showArrow={false}
-					placement="bottom-start"
+					placement={props.placement as any}
 					class="m-select-window"
 				>
 					{{
