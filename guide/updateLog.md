@@ -569,3 +569,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 表头列修改自定义图标
     3.2.110
     -   组件[日期 DatePicker]兼容safari浏览器
+    待发版
+    -   组件[输入框 Input]兼容浏览器缩放disabled问题

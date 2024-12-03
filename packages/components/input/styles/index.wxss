@@ -586,3 +586,36 @@ textarea::-ms-input-placeholder {
 [class^=m-][disabled]:not([disabled=false]).m-input-textarea .inner-input .suffix-icon-right * {
   pointer-events: none;
 }
+[class^=m-].disabled.disabled {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.disabled * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).disabled {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).disabled * {
+  pointer-events: none;
+}
+[class^=m-].disabled.disabled .inner-input {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-].disabled.disabled .inner-input * {
+  pointer-events: none;
+}
+[class^=m-][disabled]:not([disabled=false]).disabled .inner-input {
+  background: var(--gray-200);
+  cursor: not-allowed;
+}
+[class^=m-][disabled]:not([disabled=false]).disabled .inner-input * {
+  pointer-events: none;
+}
+.disabled .inner-input .suffix-icon-right,
+.disabled .inner-input .prefix-icon,
+.disabled .inner-input .suffix-icon {
+  border-radius: 4px;
+}
