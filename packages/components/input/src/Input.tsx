@@ -321,7 +321,7 @@ const Input = defineComponent({
             return (
                 <div disabled={props.disabled} class={Array.from(classNames.value)} style={{ height: props.type !== "textarea" ? (props.type === "password" || props.type === "vericode" ? (props.height || 40) + 'px' : props.height + 'px') : '', width: props.type !== "textarea" ? isPercentage(props.width) : '' }} >
                     {prefixText}
-                        <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve}>
+                        <div class={["inner-input", Array.from(classNamesInner.value)]} onMousemove={mousemove} onMouseleave={mouseleve} style={{ background:props.disabled?'var(--gray-200)':''}}>
                             {prefixIcon}
                             {input}
                             {total}

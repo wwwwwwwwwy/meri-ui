@@ -292,6 +292,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
             min-width: 30px;
             min-height: 30px;
             .g-disabled-bg();
+            border-radius: 4px;
             .icon{
                 text-align: center;
                 display: inline-flex;
@@ -310,6 +311,7 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         }
         .prefix-icon-right {
             margin-right: -8px;
+            border-radius: 4px;
             .g-disabled-bg();
         }
 
@@ -320,14 +322,4 @@ input::-ms-input-placeholder ,textarea::-ms-input-placeholder{ /* Microsoft Edge
         
     }
 
-}
-
-.disabled{
-    .g-disabled-bg();
-    .inner-input{ 
-        .g-disabled-bg();
-        .suffix-icon-right,.prefix-icon,.suffix-icon{
-            border-radius: 4px;
-        }
-    }
 }
