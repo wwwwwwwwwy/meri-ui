@@ -573,3 +573,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[输入框 Input]兼容浏览器缩放disabled问题
 -   3.2.113
     -   组件[输入框 Input]修复样式隔离问题
+-   3.2.113
+    -   组件[输入框 Input]修复样式隔离问题
+    -   组件[穿梭框 Transfer]修复手动清空选中数据不生效问题
+    -   组件[输按钮 Button] 修复loading按钮与同排带文本按钮占位上下不一致的问题
+    -   组件[日期 DatePicker]新增beforeConfirmClick属性

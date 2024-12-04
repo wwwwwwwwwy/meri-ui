@@ -140,6 +140,11 @@ const DatePickerProps = {
     sigleDisabledDateTips: {
         type: String,
         default: ''
+    },
+    // 点击确定时的钩子函数，用于确定前的校验
+    beforeConfirmClick: {
+        type: Function,
+        default: undefined
     }
 }
 

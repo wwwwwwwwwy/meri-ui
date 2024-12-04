@@ -194,6 +194,7 @@ const Transfer = defineComponent({
                 })
             } else {
                 isNextTick = true;
+                handleEmpty(null)
             }
         }
 
@@ -213,7 +214,7 @@ const Transfer = defineComponent({
         }
 
         // 清空选中的数据
-        const handleEmpty = (event: Event) => {
+        const handleEmpty = (event: any) => {
             if (!data.selectedData.length) return;
 
             if (flat.value === 'mt') {
@@ -225,8 +226,10 @@ const Transfer = defineComponent({
             isNeedSetDefault = false
             treeModelValue = []
 
-            emit('update:modelValue', [])
-            emit("clear", event)
+            if(event) {
+                emit('update:modelValue', [])
+                emit("clear", event)
+            }
         }
 
         // 设置树形结构全部取消选中
@@ -392,9 +395,12 @@ const Transfer = defineComponent({
         // 2. 监听选中项变化
         watch(() => props.modelValue, (newValue, oldValue) => {
             // 通过内部操作更新的modelValue值，不需要再执行一遍
-            if (!isNeedSetDefault) return;
+            if (!isNeedSetDefault) {
+                isNeedSetDefault = true;
+                return;
+            }
             helpSetDefaultValue(true);
-            isNeedSetDefault = true;
+            // isNeedSetDefault = true;
         })
 
         // 虚拟滚动 - start

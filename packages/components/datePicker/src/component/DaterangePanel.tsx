@@ -324,11 +324,14 @@ const DaterangePanel = defineComponent({
         // 事件 - 确定
         const handleConfim = (event: Event) => {
             const {startTime, endTime} = confirmResult.value
-            // 开始时间>结束时间，调换选中结果
-            if (startTime > endTime) {
-                emit('change', `${endTime}-${startTime}`, event);
+            const emitResult = startTime > endTime ? `${endTime}-${startTime}` : `${startTime}-${endTime}`
+
+            if (attrs.beforeConfirmClick && typeof attrs.beforeConfirmClick === 'function') {
+                attrs.beforeConfirmClick(emitResult, () => {
+                    emit('change', emitResult, event);
+                })
             } else {
-                emit('change', `${startTime}-${endTime}`, event);
+                emit('change', emitResult, event);
             }
         }
 
