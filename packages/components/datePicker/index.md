@@ -72,30 +72,34 @@ sidebarDepth: 2
 <demo src="./test/yearSelectHide.vue" langue="vue"  title="" desc="隐藏选择年份下拉框，用于无需区分年份，选择月、日的场景">
 </demo>
 
+### range类型点击确定前的拦截
+<demo src="./test/beforeConfirmClick.vue" langue="vue"  title="" desc="范围类型点击确定前的拦截，用于需要特殊处理是否允许回显选中结果的情况">
+</demo>
 
 ## API
 
 ### Attributes
 
-| 名称               | 类型           | 可选值                                                                   | 默认值                      | 说明                                                                  |
-| ------------------ |--------------|-----------------------------------------------------------------------| --------------------------- | --------------------------------------------------------------------- |
-| modelValue/v-model | string       | --                                                                    | ''                          | 绑定值                                |
-| width              | number       | --                                                                    | 240                         | 触发器宽度 |
-| disabled           | boolean      | --                                                                    | false                       | 禁用整个组件                                                          |
-| caption             | string       | --                                                                    | ''                          | 前置标签                                                              |
-| clearable          | boolean      | --                                                                    | true                       | 是否可以清空                                                          |
+| 名称               | 类型           | 可选值                                                            | 默认值                      | 说明                                                                  |
+| ------------------ |--------------|----------------------------------------------------------------| --------------------------- | --------------------------------------------------------------------- |
+| modelValue/v-model | string       | --                                                             | ''                          | 绑定值                                |
+| width              | number       | --                                                             | 240                         | 触发器宽度 |
+| disabled           | boolean      | --                                                             | false                       | 禁用整个组件                                                          |
+| caption             | string       | --                                                             | ''                          | 前置标签                                                              |
+| clearable          | boolean      | --                                                             | true                       | 是否可以清空                                                          |
 | type               | string       | year/month/date/datetime/yearrange/monthrange/daterange/datetimerange | date         | 日期类型                                                              |
-| placeholder        | string       | --                                                                    |选择日期              | 提示文案                                                  |
-| scope              | string       | --                                                                    |''                | 限定可选时间段                                                |
-| timePicker         | object       | '{format:"hms",stepH:1,stepM:15,stepS:15}'                            |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                                                |
-| format | string       | --                                                                    |'' | 显示在输入框中的格式 |
-| range-separator | string       | --                                                                    |- | 选择范围时的分隔符,配合format使用 |
-| popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 |
-| placeholderStyle     | object       | {}                                                                    | --      | 自定义placeholder样式 | 
-| simpleStyle     | boolean      | false                                                                 | --      | 是否开启简易样式 |
-| maxAllowedDays     | Number       | 0                                                                     | --      | 天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用 |
-| singlePanel     | boolean      | false                                                                 | --      | 范围类型是否仅显示单个看板 - 用于不允许跨年、跨月的情况 |
-| yearSelectHide     | boolean      | false                                                                 | --      | 隐藏选择年份下拉框，用于无需区分年份，选择月、日的场景 |
+| placeholder        | string       | --                                                             |选择日期              | 提示文案                                                  |
+| scope              | string       | --                                                             |''                | 限定可选时间段                                                |
+| timePicker         | object       | '{format:"hms",stepH:1,stepM:15,stepS:15}'                     |'{format:"hms"}'                | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                                                |
+| format | string       | --                                                             |'' | 显示在输入框中的格式 |
+| range-separator | string       | --                                                             |- | 选择范围时的分隔符,配合format使用 |
+| popoverAttrs     | PopoverProps | {}                                                             | --      | popover组件的属性 |
+| placeholderStyle     | object       | {}                                                             | --      | 自定义placeholder样式 | 
+| simpleStyle     | boolean      | false                                                          | --      | 是否开启简易样式 |
+| maxAllowedDays     | Number       | 0                                                              | --      | 天范围选择时，最大可选天数：开始日期选择后，超出最大天数的日期将被禁用 |
+| singlePanel     | boolean      | false                                                          | --      | 范围类型是否仅显示单个看板 - 用于不允许跨年、跨月的情况 |
+| yearSelectHide     | boolean      | false                                                          | --      | 隐藏选择年份下拉框，用于无需区分年份，选择月、日的场景 |
+| beforeConfirmClick     | function     |                                                                | --      | 范围类型点击确定前的拦截，用于需要特殊处理是否允许回显选中结果的情况 |
 
 ### Events
 
