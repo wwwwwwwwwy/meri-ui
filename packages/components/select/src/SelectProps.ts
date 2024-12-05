@@ -183,6 +183,10 @@ export const selectProps = {
     popoverAttrs: {
         type: Object,
         default: () => ({})
+    },
+    clickOutSideIgnore: {
+        type: [String, Object] as PropType<string | Ref<HTMLElement> | HTMLElement>,
+        default: ''
     }
 } as const
 

@@ -103,6 +103,7 @@ sidebarDepth: 2
 | beforeClickItem        | (Item,done)=>void         | --                                                                          | undefined                   | 选项点击的前置事件,可以阻拦点击事件                                                                          |
 | tipsTagHandleName      | (name,index,items) => any | --                                                                          | undefined                   | 自定义 select 多选 tips 中的 tag 文案                                                                        |
 | popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 |
+| clickOutSideIgnore     | string/HTMLElement |--                                                                   | ''      | 设置点击外部区域时要忽略的元素来防止下拉面板收起,可传入选择器字符串或dom
 
 ### Events
 
