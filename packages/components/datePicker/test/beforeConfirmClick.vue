@@ -7,8 +7,25 @@
           v-model="selectValue1"
           @change="handleChange"
           :beforeConfirmClick="beforeConfirmClick"
+          :forbidPanelHide="forbidPanelHide"
       ></m-date-picker>
     </section>
+    <m-modal
+        type="error"
+        v-model:visible="showError"
+        :title="'默认的警告弹窗'"
+        :content="'底部样式可以自定义，标题可以没有，只有内容'"
+    >
+      <template #footer>
+        <div class="footers">
+          <m-button @click="showError = false">取消</m-button>
+          <m-button
+              @click="handleConfim"
+              type="primary">确定
+          </m-button>
+        </div>
+      </template>
+    </m-modal>
   </div>
 </template>
 <script lang="ts">
@@ -19,6 +36,8 @@ export default defineComponent({
   data() {
     return {
       selectValue1: '',
+      forbidPanelHide: false,
+      showError: false
     }
   },
   methods: {
@@ -28,10 +47,16 @@ export default defineComponent({
     beforeConfirmClick(value, done) {
       console.log('222222222:', value)
       if (value.includes('2024.12.11')) {
-        $Message.error('不允许选择2024.12.11')
+        this.showError = true
+        this.forbidPanelHide = true;
       } else {
+        this.forbidPanelHide = false
         done()
       }
+    },
+    handleConfim() {
+      this.showError = false
+      this.forbidPanelHide = false
     }
   }
 });

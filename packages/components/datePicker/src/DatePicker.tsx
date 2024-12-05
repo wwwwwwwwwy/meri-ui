@@ -84,7 +84,7 @@ const DatePicker = defineComponent({
         }
         // 事件 - 选择框失去焦点
         const blur = () => {
-            selfOpen.value = false
+            !props.forbidPanelHide && (selfOpen.value = false)
         }
         // 事件 - 显示下拉面板
         const handleClickTrigger = (event: Event) => {
@@ -199,7 +199,7 @@ const DatePicker = defineComponent({
             const yearSelectHideValue = value && value.split(props.rangeSeparator)?.length
             // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
             setTimeout(() => {
-                selfOpen.value = false
+                !props.forbidPanelHide && (selfOpen.value = false)
             }, 50)
             emit('update:modelValue', rValue)
             emit('change', rValue, event)
@@ -214,7 +214,7 @@ const DatePicker = defineComponent({
             inputValue.value = ''
             // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
             setTimeout(() => {
-                selfOpen.value = false
+                !props.forbidPanelHide && (selfOpen.value = false)
             }, 50)
             emit('clear', event)
             emit('update:modelValue', '')

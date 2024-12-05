@@ -145,6 +145,11 @@ const DatePickerProps = {
     beforeConfirmClick: {
         type: Function,
         default: undefined
+    },
+    // 下拉看板禁止关闭，用于特殊场景下用户需要控制看板不关闭的情况
+    forbidPanelHide: {
+        type: Boolean,
+        default: false
     }
 }
 
