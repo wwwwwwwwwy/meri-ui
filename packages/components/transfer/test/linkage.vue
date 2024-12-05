@@ -122,7 +122,7 @@ export default defineComponent({
           ]
         }
       ]
-      transferData1.selectedIds = ['1']
+      transferData1.selectedIds = ['12']
     }, 1000)
 
     const handleChange = (row: TreeNode, selectNode: Array<TreeNode>) => {

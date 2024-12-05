@@ -580,3 +580,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[日期 DatePicker]新增beforeConfirmClick属性
 -   待发版
     -   组件[按钮 Button] 修复带图标的按钮占位异常问题
+    -   组件[穿梭框 Transfer] 优化大数据量卡顿问题

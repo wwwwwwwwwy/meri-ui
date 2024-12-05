@@ -27,9 +27,10 @@ sidebarDepth: 2
 
 <demo src="./test/showAllLevels.vue" langue="vue"  title="" desc="showAllLevels设置为false，选中结果中不带父级路径"></demo>
 
-## 右侧选中列表虚拟滚动
+## 虚拟滚动(左侧为虚拟树，右侧为虚拟列表)
 
 <demo src="./test/virtual.vue" langue="vue"  title="" desc="virtual设置为true，开启右侧选中列表虚拟滚动，用于数据量大的情况"></demo>
+<demo src="./test/much.vue" langue="vue"  title="" desc="virtual设置为true，开启右侧选中列表虚拟滚动，用于数据量大的情况"></demo>
 
 ## 自定义左侧筛选
 
@@ -39,14 +40,15 @@ sidebarDepth: 2
 
 ### 属性
 
-| 名称     | 类型    | 可选值/示例                                   | 默认值  | 说明                                                       |
-| :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
-| modelValue | Array |                         | []      | 绑定值，节点id集合 |                                       |
-| data     | Array   |                         | []      | 树结构数据  |                                       |
-| notNull  | Boolean | true/ false                                   | false   | 是否返回半选状态的数据
-| linkage  | Boolean | true/ false                             | true   | 是否严格的遵循父子互相关联的做法
-| lastStage  | Boolean | true/ false                                  | false   | 是否仅末级可选
-| placeholderSearch | String |                                   | '请输入'   | 搜索框占位符
+| 名称     | 类型      | 可选值/示例                                   | 默认值   | 说明                                                       |
+| :------- |:--------| :--------------------------------------- |:------| :--------------------------------------------------------- |
+| modelValue | Array   |                         | []    | 绑定值，节点id集合 |                                       |
+| data     | Array   |                         | []    | 树结构数据  |                                       |
+| notNull  | Boolean | true/ false                                   | false | 是否返回半选状态的数据
+| linkage  | Boolean | true/ false                             | true  | 是否严格的遵循父子互相关联的做法
+| lastStage  | Boolean | true/ false                                  | false | 是否仅末级可选
+| placeholderSearch | String  |                                   | '请输入' | 搜索框占位符
+| virtual | Boolean |                                   | false | 开启虚拟滚动(左侧为虚拟树，右侧为虚拟列表)，用于数据量大的场景
 
 ### slots
 

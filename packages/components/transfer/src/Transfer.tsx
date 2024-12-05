@@ -50,7 +50,7 @@ const Transfer = defineComponent({
         helpGetTreeData(props.data, treeProps.data)
 
         // 左侧树组件绑定的modelValue值
-        let treeModelValue = [] as string[];
+        let treeModelValue = ref([]) as any;
         let isNextTick = false;
         let isNeedSetDefault = true;
 
@@ -74,7 +74,7 @@ const Transfer = defineComponent({
         const helpSetChildrenChecked = (list: Array<TreeNode>) => {
             list.forEach(item => {
                 item.checked = 'checked';
-                !item.disabled && treeModelValue.push(item.id as string);
+                !item.disabled && treeModelValue.value.push(item.id as string);
                 item.children && helpSetChildrenChecked(item.children)
             })
         }
@@ -109,7 +109,7 @@ const Transfer = defineComponent({
          * @param data 接收的结果
          * @param tree 遍历列表
          */
-        const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>): any => {
+        const setSelectedData = (data: Array<TreeNode>, tree: Array<TreeNode>,isTree = true): any => {
             tree.forEach(d => {
                 if (!d.disabled) {
                     if (props.notNull) {
@@ -131,7 +131,7 @@ const Transfer = defineComponent({
                         }
                     }
                 }
-                if (d.children && d.children.length) setSelectedData(data, d.children);
+                if (isTree && d.children && d.children.length) setSelectedData(data, d.children);
             });
             return data;
         }
@@ -182,14 +182,21 @@ const Transfer = defineComponent({
 
         // 帮助方法 - 设置默认选中项
         const helpSetDefaultValue = (leftAndRightLinkage = props.leftAndRightLinkage) => {
+            debugger
             if (Array.isArray(props.modelValue) && props.modelValue.length) {
                 // treeModelValue = _.cloneDeep(props.modelValue);
                 let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
+                treeModelValue.value = props.modelValue
                 // 设置子集选中
-                props.linkage && helpSetChildrenChecked(selectedRows)
+                // props.linkage && helpSetChildrenChecked(selectedRows)
                 nextTick(() => {
                     // 设置右侧选中
-                    leftAndRightLinkage && helpGetSelected(selectedRows, leftAndRightLinkage)
+                    // leftAndRightLinkage && helpGetSelected(selectedRows, leftAndRightLinkage)
+
+                    if(leftAndRightLinkage) {
+                        data.selectedData = setSelectedData([], selectedRows,false)
+                    }
+
                     isNextTick = true;
                 })
             } else {
@@ -224,7 +231,7 @@ const Transfer = defineComponent({
             }
             data.selectedData = []
             isNeedSetDefault = false
-            treeModelValue = []
+            treeModelValue.value = []
 
             if(event) {
                 emit('update:modelValue', [])
@@ -261,9 +268,9 @@ const Transfer = defineComponent({
          */
         const removeItem = (i: number, row: TreeNode) => {
             data.selectedData.splice(i, 1);
-            const tIndex = treeModelValue.findIndex(id => id === row.id)
+            const tIndex = treeModelValue.value.findIndex(id => id === row.id)
             if (tIndex > -1) {
-                treeModelValue.splice(tIndex, 1)
+                treeModelValue.value.splice(tIndex, 1)
             }
 
             removeChecked(row, treeProps.data);
@@ -385,6 +392,7 @@ const Transfer = defineComponent({
         // 1. 监听数据变化
         watch(() => props.data, (newData) => {
             // treeProps.data = _.cloneDeep(newData);
+            debugger
             treeProps.data = []
             helpGetTreeData(newData, treeProps.data)
 
@@ -394,6 +402,7 @@ const Transfer = defineComponent({
 
         // 2. 监听选中项变化
         watch(() => props.modelValue, (newValue, oldValue) => {
+            debugger
             // 通过内部操作更新的modelValue值，不需要再执行一遍
             if (!isNeedSetDefault) {
                 isNeedSetDefault = true;
@@ -468,7 +477,7 @@ const Transfer = defineComponent({
                                 {...treeProps}
                                 filterValue={data.searchValue}
                                 onChange={treeChange.bind(this)}
-                                v-model={treeModelValue}
+                                v-model={treeModelValue.value}
                             >
                                 {{...slots}}
                             </mTree>

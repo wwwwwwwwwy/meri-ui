@@ -102,7 +102,7 @@ export default defineComponent({
         }
       ],
       value: '',
-      selectedIds: ['1']
+      selectedIds: ['12']
     })
 
     const handleChange = (row: TreeNode, selectNode: Array<TreeNode>) => {

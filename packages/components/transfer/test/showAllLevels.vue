@@ -71,7 +71,7 @@ export default defineComponent({
         }
       ],
       value: '',
-      selectedIds: []
+      selectedIds: ['12']
     })
 
     const transferData1 = reactive({
