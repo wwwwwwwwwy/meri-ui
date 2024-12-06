@@ -182,7 +182,6 @@ const Transfer = defineComponent({
 
         // 帮助方法 - 设置默认选中项
         const helpSetDefaultValue = (leftAndRightLinkage = props.leftAndRightLinkage) => {
-            debugger
             if (Array.isArray(props.modelValue) && props.modelValue.length) {
                 // treeModelValue = _.cloneDeep(props.modelValue);
                 let selectedRows = nodeList.filter(o => (props.modelValue.includes(o.id as string)))
@@ -392,7 +391,6 @@ const Transfer = defineComponent({
         // 1. 监听数据变化
         watch(() => props.data, (newData) => {
             // treeProps.data = _.cloneDeep(newData);
-            debugger
             treeProps.data = []
             helpGetTreeData(newData, treeProps.data)
 
@@ -402,7 +400,6 @@ const Transfer = defineComponent({
 
         // 2. 监听选中项变化
         watch(() => props.modelValue, (newValue, oldValue) => {
-            debugger
             // 通过内部操作更新的modelValue值，不需要再执行一遍
             if (!isNeedSetDefault) {
                 isNeedSetDefault = true;
