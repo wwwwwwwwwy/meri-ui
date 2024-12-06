@@ -116,5 +116,9 @@ const handleFun = (el: any, binding: any) => {
 export const vEllipsis: any = {
 	mounted(el: any, binding: any) {
 		handleFun(el, binding)
+	},
+	unmounted(el: any) {
+		el.PopoverEllipsisObj?.instance?.manuallyHide()
+		el.PopoverEllipsisObj = null;
 	}
 }

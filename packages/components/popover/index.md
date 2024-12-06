@@ -140,7 +140,7 @@ sidebarDepth: 2
 | manuallyOpen   | -    | 手动展开Popover |
 | popoverRef   | -    | Popover的ref(updatePosition等方法) |
 
-### v-ellipsis指令参数
+### v-ellipsis指令参数 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props)
 
 | **名称**          | **类型**                  | **可选值**                                                   | **默认值** | **说明**                                                     |
 | ----------------- | ------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------ |
