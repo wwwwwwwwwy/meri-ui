@@ -1,70 +1,40 @@
 <template>
-  <div class="container">
-    <m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
-      <template #headerSlot="col"> <span v-text="col.title"></span> <span>示例</span></template>
-    </m-table>
-  </div>
+	<div class="container">
+		<m-virtual-list style="max-height: 240px" :item-size="42" :items="items">
+			<template #default="{ item }">
+				<div :key="item.key" class="item" style="height: 42px">
+					<img class="avatar" :src="item.avatar" alt="" />
+					<span> {{ item.value }}</span>
+				</div>
+			</template>
+		</m-virtual-list>
+	</div>
 </template>
 
-<script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-  components: {},
-  setup() {
-    const data = ref(
-      _.range(20).map(index => {
-        return {
-          id: `id-${index}`,
-          '0': index,
-          '1': 100 - index,
-          '2': index,
-          '3': `占位文字-${index}`,
-          '4': `占位文字-${index}`,
-          '5': `占位文字`,
-          '6': `占位文字-${index}`,
-          '7': `占位文字`,
-          '8': `占位文字-${index}`
-        }
-      })
-    )
+<script setup>
+const avatars = [
+	'https://element-plus.org/images/element-plus-logo.svg',
+	'https://echarts.apache.org/zh/images/logo.png?_v_=20240226'
+]
 
-    const list = ref([
-      {
-        dataIndex: '0',
-        title: `纯文字表头`,
-        weight: 1
-      },
-      {
-        dataIndex: '1',
-        title: `注释表头1`,
-        desc: '注释内容1',
-        width: 200,
-        headerSlot: 'headerSlot'
-      },
-      {
-        dataIndex: '2',
-        title: `注释表头2`,
-        desc: '注释内容2',
-        width: 200,
-        descIcon: 'IconMeriActionPublish'
-      },
-      {
-        dataIndex: '3',
-        title: `注释表头3`,
-        desc: '注释内容3',
-        weight: 1,
-        descIcon: 'IconMeriActionSetting'
-      }
-    ])
-
-    return { list, data }
-  }
-})
+const items = Array.from({ length: 10000 }, (_, i) => ({
+	key: `${i}`,
+	value: i,
+	avatar: avatars[i % avatars.length]
+}))
 </script>
 <style>
 .container {
-  width: 100%;
-  height: 450px;
+	width: 400px;
+	height: 450px;
+}
+.item {
+	display: flex;
+	align-items: center;
+}
+.avatar {
+	width: 28px;
+	border-radius: 50%;
+	margin-right: 10px;
 }
 </style>

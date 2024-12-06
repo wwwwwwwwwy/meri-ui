@@ -23,8 +23,8 @@ export default defineComponent({
 	emits: ['scroll', 'scrollToBoundary'],
 	setup(props, { emit, expose, slots }) {
 		const scrollbarRef = ref<HTMLDivElement>()
-		const boxRef = ref<HTMLDivElement>()
-		const resizeRef = ref<HTMLElement>()
+		const containerRef = ref<HTMLDivElement>()
+		const contentRef = ref<HTMLElement>()
 		const sizeWidth = ref('0')
 		const sizeHeight = ref('0')
 		const scrollTop = ref(0)
@@ -32,30 +32,42 @@ export default defineComponent({
 		const barRef = ref<BarInstance>()
 		const ratioY = ref(1)
 		const ratioX = ref(1)
-		const style = computed<StyleValue>(() => {
-			const style: CSSProperties = {}
-			if (props.height) style.height = addUnit(props.height)
-			if (props.maxHeight) style.maxHeight = addUnit(props.maxHeight)
-			return [props.boxStyle, style]
+		const containerStyle = computed<StyleValue>(() => {
+			const containerStyle: any = {}
+			if (props.height) containerStyle.height = addUnit(props.height)
+			if (props.maxHeight) containerStyle.maxHeight = addUnit(props.maxHeight)
+			return [props.boxStyle, containerStyle]
 		})
-		const boxClass = computed(() => {
+		const containerClass = computed(() => {
 			return [
 				props.boxClass,
 				classNamespace('box'),
 				{ [classNamespace('box--hidden-default')]: !props.native }
 			]
 		})
-		const resizeClass = computed(() => {
+		const contentClass = computed(() => {
 			return [classNamespace('content'), props.contentClass]
 		})
+		const mergedContainerRef = computed(() => {
+			const { container } = props
+			if (container)
+				return container()
+			return containerRef.value
+		})
+		const mergedContentRef = computed(() => {
+			const { content } = props
+			if (content)
+				return content()
+			return contentRef.value
+		})
 		const handleScroll = () => {
-			if (boxRef.value) {
-				barRef.value?.handleScroll(boxRef.value)
-				scrollTop.value = boxRef.value.scrollTop
-				scrollLeft.value = boxRef.value.scrollLeft
+			if (mergedContainerRef.value) {
+				barRef.value?.handleScroll(mergedContainerRef.value)
+				scrollTop.value = mergedContainerRef.value.scrollTop
+				scrollLeft.value = mergedContainerRef.value.scrollLeft
 				emit('scroll', {
-					scrollTop: boxRef.value.scrollTop,
-					scrollLeft: boxRef.value.scrollLeft
+					scrollTop: mergedContainerRef.value.scrollTop,
+					scrollLeft: mergedContainerRef.value.scrollLeft
 				})
 			}
 		}
@@ -63,33 +75,33 @@ export default defineComponent({
 		function scrollTo(options: ScrollToOptions): void
 		function scrollTo(arg1: unknown, arg2?: number) {
 			if (isObject(arg1)) {
-				boxRef.value!.scrollTo(arg1)
+				mergedContainerRef.value!.scrollTo(arg1)
 			} else if (isNumber(arg1) && isNumber(arg2)) {
-				boxRef.value!.scrollTo(arg1, arg2)
+				mergedContainerRef.value!.scrollTo(arg1, arg2)
 			}
 		}
 		const setScrollTop = (value: number | BOUNDARY) => {
 			if (value === BOUNDARY) {
-				boxRef.value!.scrollTop = boxRef.value?.scrollHeight!
+				mergedContainerRef.value!.scrollTop = mergedContainerRef.value?.scrollHeight!
 			}
 			if (!isNumber(value)) return
-			boxRef.value!.scrollTop = value
+			mergedContainerRef.value!.scrollTop = value
 		}
 		const setScrollLeft = (value: number | BOUNDARY) => {
 			if (value === BOUNDARY) {
-				boxRef.value!.scrollLeft = boxRef.value?.scrollWidth!
+				mergedContainerRef.value!.scrollLeft = mergedContainerRef.value?.scrollWidth!
 			}
 			if (!isNumber(value)) return
-			boxRef.value!.scrollLeft = value
+			mergedContainerRef.value!.scrollLeft = value
 		}
 		// 更新滚动条状态
 		const update = () => {
-			if (!boxRef.value) return
-			const offsetHeight = boxRef.value.offsetHeight - BAROFFSET
-			const offsetWidth = boxRef.value.offsetWidth - BAROFFSET
+			if (!mergedContainerRef.value) return
+			const offsetHeight = mergedContainerRef.value.offsetHeight - BAROFFSET
+			const offsetWidth = mergedContainerRef.value.offsetWidth - BAROFFSET
 
-			const originalHeight = offsetHeight ** 2 / boxRef.value.scrollHeight
-			const originalWidth = offsetWidth ** 2 / boxRef.value.scrollWidth
+			const originalHeight = offsetHeight ** 2 / mergedContainerRef.value.scrollHeight
+			const originalWidth = offsetWidth ** 2 / mergedContainerRef.value.scrollWidth
 			const height = Math.max(originalHeight, props.minSize)
 			const width = Math.max(originalWidth, props.minSize)
 
@@ -106,7 +118,7 @@ export default defineComponent({
 					stopResizeObserver?.()
 					stopResizeListener?.()
 				} else {
-					; ({ stop: stopResizeObserver } = useResizeObserver(resizeRef, update))
+					; ({ stop: stopResizeObserver } = useResizeObserver(mergedContentRef, update))
 					stopResizeListener = useEventListener('resize', update)
 				}
 			},
@@ -116,7 +128,7 @@ export default defineComponent({
 			scrollbarContextKey,
 			reactive<any>({
 				scrollbarElement: scrollbarRef,
-				boxElement: boxRef
+				boxElement: mergedContainerRef
 			})
 		)
 		watch(
@@ -125,8 +137,8 @@ export default defineComponent({
 				if (!props.native)
 					nextTick(() => {
 						update()
-						if (boxRef.value) {
-							barRef.value?.handleScroll(boxRef.value)
+						if (mergedContainerRef.value) {
+							barRef.value?.handleScroll(mergedContainerRef.value)
 						}
 					})
 			}
@@ -134,7 +146,7 @@ export default defineComponent({
 		watch(
 			() => scrollLeft.value,
 			() => {
-				const width = boxRef.value?.scrollWidth! - boxRef.value?.clientWidth!
+				const width = mergedContainerRef.value?.scrollWidth! - mergedContainerRef.value?.clientWidth!
 				if (scrollLeft.value === 0) {
 					emit('scrollToBoundary', 'left')
 				} else if (Math.abs(width - scrollLeft.value) < 1) {
@@ -145,7 +157,7 @@ export default defineComponent({
 		watch(
 			() => scrollTop.value,
 			() => {
-				const height = boxRef.value?.scrollHeight! - boxRef.value?.clientHeight!
+				const height = mergedContainerRef.value?.scrollHeight! - mergedContainerRef.value?.clientHeight!
 				if (scrollTop.value === 0) {
 					emit('scrollToBoundary', 'top')
 				} else if (Math.abs(height - scrollTop.value) < 1) {
@@ -158,11 +170,14 @@ export default defineComponent({
 				nextTick(() => {
 					update()
 				})
+			if (props.container) {
+				mergedContainerRef.value?.addEventListener('scroll', handleScroll)
+			}
 		})
 		onUpdated(() => update())
 		expose({
 			// 滚动条包裹的 ref 对象
-			boxRef,
+			boxRef: containerRef,
 			// 手动更新滚动条状态
 			update,
 			// 滚动到一组特定坐标
@@ -174,13 +189,18 @@ export default defineComponent({
 			// 触发滚动事件
 			handleScroll
 		})
-		return () => (
-			<div ref={scrollbarRef} class="m-scrollbar">
-				<div ref={boxRef} class={boxClass.value} style={style.value} onScroll={handleScroll}>
-					<div ref={resizeRef} class={resizeClass.value} style={props.contentStyle as any}>
+		const containerRender = () => {
+			return props.container ?
+				slots.default?.() :
+				(<div ref={containerRef} class={containerClass.value} style={containerStyle.value} onScroll={handleScroll}>
+					<div ref={contentRef} class={contentClass.value} style={props.contentStyle as any}>
 						{slots.default?.()}
 					</div>
-				</div>
+				</div>)
+		}
+		return () => (
+			<div ref={scrollbarRef} class="m-scrollbar">
+				{containerRender()}
 				{!props.native && (
 					<Bar
 						ref={barRef}

@@ -102,7 +102,7 @@ sidebarDepth: 2
 | teleport               | string/Ref                | --                                                                          | body                        | 将下拉菜单渲染到指定元素, 传值同 teleport 元素的 to 属性                                                     |
 | beforeClickItem        | (Item,done)=>void         | --                                                                          | undefined                   | 选项点击的前置事件,可以阻拦点击事件                                                                          |
 | tipsTagHandleName      | (name,index,items) => any | --                                                                          | undefined                   | 自定义 select 多选 tips 中的 tag 文案                                                                        |
-| popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 |
+| popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 属性参考 [Popover props](/meri-plus/packages/components/popover/#popover-props) |
 | clickOutSideIgnore     | string/HTMLElement |--                                                                   | ''      | 设置点击外部区域时要忽略的元素来防止下拉面板收起,可传入选择器字符串或dom
 
 ### Events
@@ -179,7 +179,7 @@ sidebarDepth: 2
 | searchPlaceholder                  | string                                                       | --     | 搜索或添加选项 |                             |
 | panelHeader                        | boolean                                                      | --     | false          | 是否再下拉框中搜索          |
 | maxHeight                          | number                                                       | --     | 280            | 下拉框高度                  |
-| popoverAttrs                       | PopoverProps                                                 | --     | {}             | popover 组件的属性          |
+| popoverAttrs                       | PopoverProps                                                 | --     | {}             | popover 组件的属性   属性参考 [Popover props](/meri-plus/packages/components/popover/#popover-props)       |
 | multiple                           | boolean                                                      | --     | true           | 是否多选                    |
 | repeat                             | boolean                                                      | --     | false          | 是否可以重复选择            |
 | disabledDraggable                  | boolean                                                      | --     | false          | 是否禁用排序                |

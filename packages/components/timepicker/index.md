@@ -53,7 +53,7 @@ sidebarDepth: 2
 | hideClear    | boolean |  true/false     | false      | 是否显示清空icon |
 | errorText | string |    |       | 错误文本 |
 | currentTime     | boolean | true/false      | false      | 下拉展开是否显示当前时间 |
-| popoverAttrs     | PopoverProps | {}      | --      | popover组件的属性 |
+| popoverAttrs     | PopoverProps | {}      | --      | popover组件的属性 属性参考 [Popover props](/meri-plus/packages/components/popover/#popover-props) |
 ### Events
 
 | 名称              | 参数               | 说明         |

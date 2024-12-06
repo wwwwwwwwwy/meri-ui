@@ -47,15 +47,15 @@ export const scrollbarProps = {
 		type: String,
 		default: 'transparent'
 	},
-  barSize: {
+	barSize: {
 		type: String,
 		default: '6px'
 	},
-  barHoverString: {
+	barHoverString: {
 		type: String,
 		default: '8px'
 	},
-  thumbColor: {
+	thumbColor: {
 		type: String,
 		default: 'rgba(196, 201, 207, 0.8)'
 	},
@@ -63,6 +63,8 @@ export const scrollbarProps = {
 		type: String,
 		default: 'rgba(196, 201, 207, 1)'
 	},
+	container: Function as PropType<() => HTMLElement | null | undefined>,
+	content: Function as PropType<() => HTMLElement | null | undefined>
 }
 export type ScrollbarProps = ExtractPropTypes<typeof scrollbarProps>
 
