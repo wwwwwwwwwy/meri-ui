@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-10-30
+ * @LastEditTime: 2024-12-05
  */
 import {
 	defineComponent,
@@ -18,9 +18,10 @@ import {
 	provide,
 	reactive,
 	inject,
-	watchEffect
+	watchEffect,
+	ComputedRef
 } from 'vue'
-import { templateRef, onClickOutside, useVirtualList, useDebounceFn } from '@vueuse/core'
+import { templateRef, onClickOutside, useVirtualList, useDebounceFn, MaybeElement } from '@vueuse/core'
 import { cloneDeep, escapeRegExp, isEqual, isNil } from 'lodash'
 
 import type { SelectContext, ItemType, SelectExpose, ScrollBarExpose, SearchExpose } from './token'
@@ -317,7 +318,17 @@ const Select = defineComponent({
 			event.stopPropagation()
 			handleClickItem(event, el)
 		}
-
+		const ignoreDom:ComputedRef<MaybeElement> = computed(()=>{
+			if(props.clickOutSideIgnore){
+				let dom
+				if(typeof props.clickOutSideIgnore === 'string'){
+					dom = document.querySelector(props.clickOutSideIgnore) as HTMLElement
+				}else{
+					dom = props.clickOutSideIgnore as HTMLElement
+				}
+				return dom || ''
+			}
+		})
 		onClickOutside(
 			target,
 			event => {
@@ -325,7 +336,7 @@ const Select = defineComponent({
 					handleCancel()
 				}
 			},
-			{ ignore: [refPopup] }
+			{ ignore: [refPopup,ignoreDom]}
 		)
 
 		const { windowStyle } = usePopupStyle(target, {
