@@ -1,6 +1,6 @@
 ---
 index: 0
-text: 虚拟列表 VirtualList (3.2.117)
+text: 虚拟列表 VirtualList
 componentIndex: 0
 sidebarDepth: 2
 ---
