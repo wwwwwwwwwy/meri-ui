@@ -1,19 +1,19 @@
 ---
 index: 0
-text: 虚拟列表 VirtualList
+text: 虚拟列表 VirtualList (3.2.117)
 componentIndex: 0
 sidebarDepth: 2
 ---
 
 # 虚拟列表 VirtualList
-
+`3.2.117` 版本开始提供该组件。
 ## 示例
 
 ### 固定尺寸
 <demo src="./test/default.vue" langue="vue"></demo>
 
 ### 动态尺寸
-设定 item-resizable 它可以渲染未知大小的项目。
+设定 item-resizable 它可以渲染不固定大小的项目。
 <demo src="./test/resize.vue" langue="vue"></demo>
 
 ### 属性
