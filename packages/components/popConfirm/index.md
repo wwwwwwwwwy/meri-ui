@@ -23,7 +23,7 @@ sidebarDepth: 2
 
 ## API
 
-### Popover Props 属性参考 [Popover props](/meri-plus/packages/components/popover/#popover-props)
+### Popover Props 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props)
 
 | **名称**            | **类型**                                 | **可选值**                   | **默认值** | **说明**                                |
 | ------------------- | ---------------------------------------- | ---------------------------- | ---------- | --------------------------------------- |

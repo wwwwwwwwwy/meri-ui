@@ -30,7 +30,7 @@ sidebarDepth: 2
 | key-field            | `string`                               | `'key'`     | 选项 key 的字段名                                            |
 | padding-top          | `string | number`                      | `undefined` | 距离上部的距离                                               |
 | padding-bottom       | `string | number`                      | `undefined` | 距离底部的距离                                               |
-| scrollbar-props      | `ScrollbarProps`                       | `undefined` | 属性参考 [Scrollbar props](/meri-plus/packages/components/scrollbar/#attributes) |
+| scrollbar-props      | `ScrollbarProps`                       | `undefined` | 属性参考 [Scrollbar props](https://dev.meos.center/meri-plus/packages/components/scrollbar/#attributes) |
 | visible-items-tag    | `string`                               | `'div'`     | 全部内容的容器标签                                           |
 | visible-items-props  | `object`                               | `undefined` | 全部内容的容器属性                                           |
 | on-scroll            | `(event: Event) => void`               | `undefined` | 滚动的回调函数                                               |

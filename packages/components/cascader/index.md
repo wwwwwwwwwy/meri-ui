@@ -105,7 +105,7 @@ sidebarDepth: 2
 | teleportTo            | string,object   | --          | body                         | 下拉看板渲染到指定元素下                               |
 | simpleStyle           | boolean         | --          | false                        | 开启简易样式                                     |
 | loadData              | function        | --          | --                           | 懒加载（与filterable不可同时使用）                     |
-| popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 属性参考 [Popover props](/meri-plus/packages/components/popover/#popover-props) |
+| popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props) |
 
 ### Events
 
