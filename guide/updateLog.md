@@ -586,3 +586,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[选择器 Select] 新增clickOutSideIgnore属性
 -   3.2.117
     -   组件[虚拟列表 VirtualList] 新增
+-   3.2.118
+	-   指令[v-ellipsis] 销毁时隐藏
