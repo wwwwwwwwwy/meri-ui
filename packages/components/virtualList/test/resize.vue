@@ -1,5 +1,5 @@
 <template>
-	<div style="width: 100%">
+	<div style="width: 50%">
 		<m-virtual-list style="max-height: 240px" :item-size="42" :items="items" item-resizable>
 			<template #default="{ item, index }">
 				<div :key="item.key">
