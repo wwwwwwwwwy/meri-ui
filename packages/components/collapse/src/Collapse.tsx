@@ -65,7 +65,7 @@ export default defineComponent({
 		}
 
 		// 提供内容以供子组件注入
-		const content = { activeIds, handleItemClick }
+		const content = { activeIds, handleItemClick , ...props }
 		watchEffect(() => {
 			// 如果是手风琴模式且活动项多于一个，则抛出错误
 			if (props.accordion && activeIds.value.length > 1) {

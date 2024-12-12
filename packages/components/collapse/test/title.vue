@@ -2,8 +2,16 @@
 	<div style="width: 100%">
 		<m-collapse v-model="data">
 			<m-collapse-item title="黑铁" id="1">
-				<template #title>
-					<span>123 <IconMeriComponentDialogDelete /></span>
+				<template #title="{ isActive }">
+					<div style="color: var(--blue-500); display: flex; align-items: center">
+						<span class="m-collapse-item__header-icon" :class="{ 'is-active': isActive }" style="margin: 0">
+							<IconMeriComponentChevronRight color="var(--blue-500)" />
+						</span>
+						展开更多
+					</div>
+				</template>
+				<template #icon>
+					<span></span>
 				</template>
 				<div class="text">坚韧黑铁</div>
 			</m-collapse-item>
@@ -22,7 +30,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { IconMeriComponentDialogDelete } from 'meri-icon'
+import { IconMeriComponentChevronRight } from 'meri-icon'
 const data = ref(['1'])
 </script>
 <style scoped>

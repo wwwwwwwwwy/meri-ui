@@ -9,7 +9,10 @@ export const collapseProps = {
 		type: Boolean,
 		default: false
 	},
-
+	headerPosition: {
+		type: String,
+		default: 'top'
+	},
 	beforeClick: Function
 } as const
 export const collapseItemProps = {
@@ -28,6 +31,14 @@ export const collapseItemProps = {
 	disabled: {
 		type: Boolean,
 		default: false
+	},
+	headerPosition: {
+		type: String,
+		default: undefined
+	},
+	minHeight: {
+		type: String,
+		default: undefined
 	}
 } as const
 

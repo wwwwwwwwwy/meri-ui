@@ -32,6 +32,10 @@ sidebarDepth: 2
 
 <demo src="./test/click.vue" langue="vue"  title="点击回调用法" desc="点击回调用法"></demo>
 
+### 自定义位置
+
+<demo src="./test/position.vue" langue="vue"  title="自定义位置" desc="自定义位置"></demo>
+
 ## Collapse API
 
 ### Collapse Attributes
@@ -41,6 +45,7 @@ sidebarDepth: 2
 | model-value / v-model | 当前活动面板                                                 | `array`                                                      | `[]`    |
 | accordion             | 是否手风琴模式                                               | `boolean`                                                    | `false` |
 | before-click          | `function(id, isActive, done)，id 的值为当前点击项, isActive 是否激活, done用于触发点击事件` | `(id: string \| number,isActive: boolean, done: () => void ) => void` | —       |
+| headerPosition        | `Header`位置（优先采用`Collapse Item`自身的）                | `string`                                                     | `top`   |
 
 ### Collapse Events
 
@@ -65,6 +70,7 @@ sidebarDepth: 2
 | title    | 面板标题       | `string`            | ''                            |
 | icon     | 折叠项目的图标 | `Component`         | `IconMeriComponentArrowRight` |
 | disabled | 是否禁用       | `boolean`           | `false`                       |
+| headerPosition | `Header`位置 | `string` | `top` |
 
 ### Collapse Item Slot
 
