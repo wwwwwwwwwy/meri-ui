@@ -40,7 +40,7 @@ const beforeclick = (id, isActive, done) => {
 	}, 2000)
 }
 </script>
-<style>
+<style scoped>
 .text {
 	height: 100px;
 	width: 100%;

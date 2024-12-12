@@ -21,7 +21,7 @@
 import { ref } from 'vue'
 const data = ref([])
 </script>
-<style>
+<style scoped>
 .text {
 	height: 100px;
 	width: 100%;

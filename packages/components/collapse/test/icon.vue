@@ -38,7 +38,7 @@ import {
 } from 'meri-icon'
 const data = ref([])
 </script>
-<style>
+<style scoped>
 .text {
 	height: 100px;
 	width: 100%;

@@ -25,7 +25,7 @@ import { ref } from 'vue'
 import { IconMeriComponentDialogDelete } from 'meri-icon'
 const data = ref(['1'])
 </script>
-<style>
+<style scoped>
 .text {
 	height: 100px;
 	width: 100%;
