@@ -588,3 +588,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[虚拟列表 VirtualList] 新增
 -   3.2.118
 	-   指令[v-ellipsis] 销毁时隐藏
+-   3.2.119
+	-   组件[折叠面板 Collapse] 新增
