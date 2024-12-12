@@ -1,0 +1,40 @@
+.m-collapse-item {
+	color: var(--gray-900);
+	--collapse-header-height: 24px;
+	--collapse-icon-size: 24px;
+	&__header {
+		width: 100%;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		outline: none;
+		min-height: var(--collapse-header-height);
+		background-color: var(--gray-0);
+		user-select: none;
+		&.is-disabled {
+			cursor: not-allowed;
+			color: var(--gray-400);
+			background-color: var(--gray-200);
+		}
+		&-icon {
+			margin: 0 8px 0 auto;
+			transition: transform 0.3s;
+			height: var(--collapse-icon-size);
+			width: var(--collapse-icon-size);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			&.is-active {
+				transform: rotate(90deg);
+			}
+		}
+	}
+	&__wapper {
+		will-change: height;
+	}
+}
+.m-collapse-transition-leave-active,
+.m-collapse-transition-enter-active {
+	transition: 0.3s max-height ease-in-out, 0.3s padding-top ease-in-out, 0.3s padding-bottom ease-in-out;
+}

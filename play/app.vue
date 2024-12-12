@@ -1,40 +1,26 @@
 <template>
 	<div class="container">
-		<m-virtual-list style="max-height: 240px" :item-size="42" :items="items">
-			<template #default="{ item }">
-				<div :key="item.key" class="item" style="height: 42px">
-					<img class="avatar" :src="item.avatar" alt="" />
-					<span> {{ item.value }}</span>
-				</div>
-			</template>
-		</m-virtual-list>
+		<m-collapse v-model="data" :beforeClick="beforeClick" >
+			<m-collapse-item title="标题1" name="1" :icon="IconMeriComponentChevronRight">
+				<div style="height: 100px; background-color: #ccc"></div>
+			</m-collapse-item>
+			<m-collapse-item title="标题2" name="2">内容2</m-collapse-item>
+		</m-collapse>
 	</div>
 </template>
 
 <script setup>
-const avatars = [
-	'https://element-plus.org/images/element-plus-logo.svg',
-	'https://echarts.apache.org/zh/images/logo.png?_v_=20240226'
-]
-
-const items = Array.from({ length: 10000 }, (_, i) => ({
-	key: `${i}`,
-	value: i,
-	avatar: avatars[i % avatars.length]
-}))
+import { ref } from 'vue'
+import { IconMeriComponentChevronRight } from 'meri-icon'
+const data = ref(['1'])
+const beforeClick = (name, data, done) => {
+	setTimeout(() => {
+		done()
+	}, 2000)
+}
 </script>
 <style>
 .container {
-	width: 400px;
-	height: 450px;
-}
-.item {
-	display: flex;
-	align-items: center;
-}
-.avatar {
-	width: 28px;
-	border-radius: 50%;
-	margin-right: 10px;
+	height: 200px;
 }
 </style>
