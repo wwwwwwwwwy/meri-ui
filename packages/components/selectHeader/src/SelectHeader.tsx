@@ -297,7 +297,7 @@ const SelectHeader = defineComponent({
 								已选择
 								<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
 							</span>
-						):<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+						):<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body"></Tips>
 					}
 					// 单选状态值显示/默认显示
 					default:
@@ -318,6 +318,7 @@ const SelectHeader = defineComponent({
 								theme="darkTransparent"
 								showArrow={false}
 								disabled={isActive.value}
+								appendTo="body"
 							>
 								<span
 									ref="single"

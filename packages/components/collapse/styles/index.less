@@ -12,10 +12,15 @@
 		min-height: var(--collapse-header-height);
 		background-color: var(--gray-0);
 		user-select: none;
+		border-radius: var(--big-radius);
+		padding: 8px 12px;
 		&.is-disabled {
 			cursor: not-allowed;
 			color: var(--gray-400);
 			background-color: var(--gray-200);
+		}
+		&:hover {
+			background-color: var(--alpha-30);
 		}
 		&-icon {
 			margin: 0 8px 0 auto;
@@ -25,8 +30,15 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			&.is-active {
+			border-radius: var(--big-radius);
+			& > svg {
+				transition: transform 0.3s;
+			}
+			&.is-active svg {
 				transform: rotate(90deg);
+			}
+			&:hover {
+				background-color: var(--alpha-30);
 			}
 		}
 	}
