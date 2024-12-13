@@ -590,3 +590,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	-   指令[v-ellipsis] 销毁时隐藏
 -   3.2.119
 	-   组件[折叠面板 Collapse] 新增
+-   3.2.120
+	-   组件[选择器 Select] 修改selectHeader的tips默认在appendTo="body"
