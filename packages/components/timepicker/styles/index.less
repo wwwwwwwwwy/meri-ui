@@ -40,7 +40,7 @@
 	&-trigger {
 		width: 208px;
 		height: 32px;
-		line-height: 32px;
+		line-height: 30px;
 		border: 1px solid var(--gray-400);
 		border-radius: 4px;
 		cursor: pointer;
@@ -184,4 +184,22 @@
 .m-select-zoom-leave-from {
 	opacity: 1;
 	transform: scaleY(1);
+}
+::-webkit-scrollbar {
+	background: transparent;
+	width: 6px !important;
+	height: 8px !important;
+	border-radius: 4px !important;
+}
+::-webkit-scrollbar-thumb {
+	background: transparent;
+	border-radius: 4px !important;
+	border: 2px solid transparent !important;
+	cursor: pointer !important;
+}
+::-webkit-scrollbar-corner {
+	background: transparent !important;
+}
+::-webkit-scrollbar-track {
+	background: transparent !important;
 }

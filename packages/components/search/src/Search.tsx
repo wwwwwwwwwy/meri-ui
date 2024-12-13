@@ -22,7 +22,7 @@ const Search = defineComponent({
 
 		const containerClassNames = ref(new Set(['m-search']))
 		// 输入框值
-		const modelValue = ref(props.defaultValue || '')
+		const modelValue = ref(props.defaultValue || props.modelValue || '')
 		// 下拉选项
 		const suggestions = ref<Record<string, any>[]>([])
 		// 前置省略号
@@ -165,7 +165,9 @@ const Search = defineComponent({
 			const val = (ev.target as any).value
 			modelValue.value = val
 			if (props.type === SearchType.REAL) {
+				emit('update:modelValue', modelValue.value)
 				emit('change', modelValue.value)
+				
 			}
 			getSuggestions()
 		}, 50)
@@ -184,7 +186,9 @@ const Search = defineComponent({
 		}
 		const onKeyup = (ev: KeyboardEvent) => {
 			if (ev.keyCode === 13 && props.type === SearchType.ENTER) {
+				emit('update:modelValue', modelValue.value)
 				emit('change', modelValue.value)
+				
 			}
 		}
 		// input 输入框属性
@@ -210,7 +214,9 @@ const Search = defineComponent({
 		}
 		//回车
 		const enterConfirm = () => {
+			emit('update:modelValue', modelValue.value)
 			emit('change', modelValue.value)
+			
 		}
 		// 点击建议项
 		const onClickSuggest = (item: any) => {
@@ -255,7 +261,7 @@ const Search = defineComponent({
 					placement="top"
 					theme="dark"
 					showArrow={false}>
-					<input ref="input" type="text" class={[props.disabled && 'disabled']} value={modelValue.value} {...inputAttrs} />
+					<input ref="input" type="text" class={[props.disabled && 'disabled']}  maxlength={props.maxlength} value={modelValue.value} {...inputAttrs} />
 				</Tips>
 			const searchIcon = (
 				<span class={[
