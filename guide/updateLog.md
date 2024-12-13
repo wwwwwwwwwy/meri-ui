@@ -592,3 +592,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	-   组件[折叠面板 Collapse] 新增
 -   3.2.120
 	-   组件[选择器 Select] 修改selectHeader的tips默认在appendTo="body"
+-   代发版
+    -   search增加输入字数限制，增加双向绑定值
