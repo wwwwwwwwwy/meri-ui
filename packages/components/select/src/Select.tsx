@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-12-05
+ * @LastEditTime: 2024-12-16
  */
 import {
 	defineComponent,
@@ -111,6 +111,15 @@ const Select = defineComponent({
 		const optionsArray = computed(() => {
 			return props.options ? props.options : cachedOptions.value
 		})
+		const optionsMap = computed(() => {
+			let obj = {}
+			if(optionsArray.value.length>0){
+				optionsArray.value.forEach(i=>{
+					obj[i[props.valueKey]]=i
+				})
+			}
+			return obj
+		})
 
 		/* 搜索逻辑 */
 		const searchVal = ref<string>('')
@@ -204,11 +213,7 @@ const Select = defineComponent({
 				// 保证tag显示顺序
 				selectItems.value = []
 				newIds.forEach(item => {
-					optionsArray.value.forEach(val => {
-						if (val[props.valueKey] === item) {
-							selectItems.value.push(val)
-						}
-					})
+					optionsMap.value[item] && selectItems.value.push(optionsMap[item])
 				})
 				cacheSelectItems.value = [...selectItems.value]
 			},
@@ -223,11 +228,7 @@ const Select = defineComponent({
 					: [props.modelValue]
 				selectItems.value = []
 				newIds.forEach(item => {
-					optionsArray.value.forEach(val => {
-						if (val[props.valueKey] === item) {
-							selectItems.value.push(val)
-						}
-					})
+					optionsMap.value[item] && selectItems.value.push(optionsMap[item])
 				})
 				cacheSelectItems.value = [...selectItems.value]
 			},
