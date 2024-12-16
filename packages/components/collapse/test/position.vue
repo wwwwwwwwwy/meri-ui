@@ -21,7 +21,7 @@
 			<m-collapse-item title="青铜bottom" id="2">
 				<div class="text">英勇黄铜</div>
 			</m-collapse-item>
-			<m-collapse-item title="白银top" id="3" headerPosition="top">
+			<m-collapse-item title="白银top" id="3">
 				<div class="text">不屈白银</div>
 			</m-collapse-item>
 			<m-collapse-item title="黄金bottom" id="4">
@@ -59,6 +59,21 @@
 				</div>
 			</m-collapse-item>
 		</m-collapse>
+		<h2>Icon Left</h2>
+		<m-collapse v-model="data2" iconPosition="left">
+			<m-collapse-item title="青铜bottom" id="2">
+				<div class="text">英勇黄铜</div>
+			</m-collapse-item>
+			<m-collapse-item title="白银top" id="3" headerPosition="top">
+				<div class="text">不屈白银</div>
+			</m-collapse-item>
+			<m-collapse-item title="黄金bottom" id="4">
+				<div class="text">荣耀黄金</div>
+			</m-collapse-item>
+			<m-collapse-item title="黑铁bottom" id="1">
+				<m-list-skeleton />
+			</m-collapse-item>
+		</m-collapse>
 	</div>
 </template>
 
@@ -67,6 +82,7 @@ import { IconMeriComponentChevronDown } from 'meri-icon'
 import { ref } from 'vue'
 const data = ref(['1'])
 const data1 = ref(['1'])
+const data2 = ref([])
 </script>
 <style scoped>
 .text {

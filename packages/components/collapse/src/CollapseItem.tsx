@@ -1,4 +1,4 @@
-import { computed, CSSProperties, defineComponent, h, inject, mergeProps, nextTick, ref } from "vue"
+import { computed, CSSProperties, defineComponent, Fragment, h, inject, mergeProps, nextTick, ref } from "vue"
 import { CollapseKey } from "../../utils/injectionKey"
 import { collapseItemProps } from "./collapse-types"
 import { IconMeriComponentArrowRight } from 'meri-icon'
@@ -19,7 +19,9 @@ export default defineComponent({
 				'is-disabled': props.disabled
 			}
 		})
-		const mergHeaderPosition = computed(() => props.headerPosition || Collapse?.headerPosition)
+		const mergeHeaderPosition = computed(() => props.headerPosition || Collapse?.headerPosition)
+		const mergeIconPosition = computed(() => props.iconPosition || Collapse?.iconPosition)
+		const mergeHoverStyle = computed(() => props.hoverStyle || Collapse?.hoverStyle)
 		const getClass = (className: string) => [`${baseClass}__${className}`, statusClass.value]
 		const handleClick = () => {
 			if (props.disabled) return
@@ -28,8 +30,10 @@ export default defineComponent({
 		return {
 			isActive,
 			statusClass,
-			mergHeaderPosition,
+			mergeHeaderPosition,
+			mergeIconPosition,
 			CollapseItemRef,
+			mergeHoverStyle,
 			handleClick,
 			getClass
 		}
@@ -37,12 +41,27 @@ export default defineComponent({
 	render() {
 		const slotData = { isActive: this.isActive, id: this.id, title: this.title, disabled: this.disabled }
 		const renderHeader = () => {
-			return <div class={this.getClass('header')} onClick={this.handleClick}>
+			const hover = this.mergeHoverStyle ? 'header-hover' : 'no-header-hover'
+			return <div class={[this.getClass('header ' + hover), this.mergeHeaderPosition]} onClick={this.handleClick}>
+				{iconAndTitleRender()}
+			</div>
+		}
+		const iconAndTitleRender = () => {
+
+			if (this.mergeIconPosition === 'left') {
+				return <Fragment>
+					{this.$slots.icon?.(slotData) ??
+						<span class={[...this.getClass('header-icon'), 'icon-left']}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
+					}
+					{this.$slots.title?.(slotData) ?? this.title}
+				</Fragment>
+			}
+			return <Fragment>
 				{this.$slots.title?.(slotData) ?? this.title}
 				{this.$slots.icon?.(slotData) ??
-					<span class={this.getClass('header-icon')}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
+					<span class={[...this.getClass('header-icon'), 'icon-right']}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
 				}
-			</div>
+			</Fragment>
 		}
 		const renderContent = () => {
 			const style: CSSProperties = {}
@@ -68,7 +87,7 @@ export default defineComponent({
 			</MCollapseTransition>
 		}
 		let renderHtml;
-		if (this.mergHeaderPosition === 'bottom') {
+		if (this.mergeHeaderPosition === 'bottom') {
 			renderHtml = <div class={baseClass}>
 				{renderContent()}
 				{renderHeader()}

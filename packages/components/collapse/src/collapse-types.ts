@@ -13,6 +13,14 @@ export const collapseProps = {
 		type: String,
 		default: 'top'
 	},
+	iconPosition: {
+		type: String,
+		default: 'right'
+	},
+	hoverStyle: {
+		type: Boolean,
+		default: true
+	},
 	beforeClick: Function
 } as const
 export const collapseItemProps = {
@@ -34,6 +42,14 @@ export const collapseItemProps = {
 	},
 	headerPosition: {
 		type: String,
+		default: undefined
+	},
+	iconPosition: {
+		type: String,
+		default: undefined
+	},
+	hoverStyle: {
+		type: Boolean,
 		default: undefined
 	},
 	minHeight: {

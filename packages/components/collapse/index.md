@@ -47,6 +47,8 @@ sidebarDepth: 2
 | accordion             | 是否手风琴模式                                               | `boolean`                                                    | `false` |
 | before-click          | `function(id, isActive, done)，id 的值为当前点击项, isActive 是否激活, done用于触发点击事件` | `(id: string \| number,isActive: boolean, done: () => void ) => void` | —       |
 | headerPosition        | `Header`位置（优先采用`Collapse Item`自身的）                | `string`                                                     | `top`   |
+| iconPosition          | `Icon`位置（优先采用`Collapse Item`自身的）                  | `string`                                                     | `right` |
+| hoverStyle            | `hover`样式（优先采用`Collapse Item`自身的）                 | `boolean`                                                    | `true`  |
 
 ### Collapse Events
 
@@ -72,6 +74,8 @@ sidebarDepth: 2
 | icon     | 折叠项目的图标 | `Component`         | `IconMeriComponentArrowRight` |
 | disabled | 是否禁用       | `boolean`           | `false`                       |
 | headerPosition | `Header`位置 | `string` | `top` |
+| iconPosition | `Icon`位置 | `string` | `right` |
+| hoverStyle | `hover`样式 | `boolean` | `true` |
 
 ### Collapse Item Slot
 
