@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-11-19
+ * @LastEditTime: 2024-12-16
  */
 import { defineComponent, h, ref, computed, inject, nextTick, watch } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -284,10 +284,7 @@ const SelectHeader = defineComponent({
 							},
 							default: () => {
 								return (
-									<span data-searchable={props.searchable} class="m-select-inner-multiple">
-										已选择
-										<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
-									</span>
+										<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>
 								)
 							}
 						}
@@ -297,7 +294,16 @@ const SelectHeader = defineComponent({
 								已选择
 								<span class="m-select-inner-multiple-num">{getSelectItems.value.length}</span>项
 							</span>
-						):<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body"></Tips>
+						):(
+							<span data-searchable={props.searchable} class="m-select-inner-multiple">
+								已选择
+								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top"></Tips>
+								项
+							</span>
+						)
+						
+						
+						
 					}
 					// 单选状态值显示/默认显示
 					default:

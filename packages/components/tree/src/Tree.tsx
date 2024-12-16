@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-11-19
+ * @LastEditTime: 2024-12-16
  * @Description: 
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -661,49 +661,119 @@ const Tree = defineComponent({
         const searchWrapper = searchVirtualData.wrapperProps
         const searchScrollTo = searchVirtualData.scrollTo
 
-        // 2、搜索结果树结构展示
-        const searchTreeData = props.searchAsTree?computed(()=>{
-            nodeList.value.forEach((i)=>{
+
+
+        const searchTreeDataAll = ref([])
+        const searchTreeData = computed(()=>{
+            return searchTreeDataAll.value.filter(i=>i.visible) || []
+        }) 
+        const searchTreeInfo = useVirtualList(
+            ref(searchTreeData),
+            {
+              itemHeight: props.itemHeight,
+              overscan: 30,
+            },
+        )
+        const searchTreeShowData = searchTreeInfo.list
+        const searchTreeContainer = searchTreeInfo.containerProps
+        const searchTreeWrapper = searchTreeInfo.wrapperProps
+
+        const deepFn = (list:Array<TreeNode>,parentIsTarget:boolean=false)=>{
+            let arr:Array<TreeNode> = []
+            list.forEach((node)=>{
+                node._tree_search_parentIsTarget = parentIsTarget
+                arr.push(node)
+                if(node[nodeChildren]&&node[nodeChildren].length){
+                    arr.concat(deepFn(node[nodeChildren],parentIsTarget || node._tree_search_istarget))
+                }
+            })
+            return arr.filter(i=>i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget)
+        }
+        watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
+            let list = _.cloneDeep(nodeList.value)
+            list.forEach((i)=>{
                 // 当前节点是否命中
                 i._tree_search_istarget = false
                 // 当前节点子级是否有命中
                 i._tree_search_istargetParent = false
                 // 当前节点的icon展开状态
                 i._tree_search_isOpen = false
+                // 当前节点的父级是否是命中节点
+                i._tree_search_parentIsTarget = false
+                i.visible = true
             })
-            const list = nodeList.value
             list.forEach((i)=>{
                 if(i._tree_search_istarget || i._tree_search_istargetParent){
                     i._tree_search_isOpen = true
                     return
                 }
                 i._tree_search_istarget = false
-                // if(!i.disabled){
-                    if(!hasFilter.value){
-                        return
+                if(!hasFilter.value){
+                    return
+                }
+                if(typeof props.filterNodeMethod ==='function'){
+                    if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
+                        i._tree_search_istarget = true
                     }
-                    if(typeof props.filterNodeMethod ==='function'){
-                        if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
-                            i._tree_search_istarget = true
-                        }
-                    }else{
-                        if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
-                            i._tree_search_istarget = true
-                        }
+                }else{
+                    if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
+                        i._tree_search_istarget = true
                     }
-                    if(i._tree_search_istarget){
-                        let parent = i.parent
-                        while(parent){
-                            parent._tree_search_istargetParent = true
-                            parent._tree_search_isOpen = true
-                            parent = parent.parent
-                        }
+                }
+                if(i._tree_search_istarget){
+                    let parent = i.parent
+                    while(parent){
+                        parent._tree_search_istargetParent = true
+                        parent._tree_search_isOpen = true
+                        parent = parent.parent
                     }
-                // }
+                }
             })
-            // 只保留root节点即可
-            return list.filter(k=>(k._tree_search_istarget || k._tree_search_istargetParent) && k.lv===0)
-        }):ref([])
+            searchTreeDataAll.value = deepFn(list)
+        },{immediate:true,deep:true})
+        // 2、搜索结果树结构展示
+        // const searchTreeData = props.searchAsTree?computed(()=>{
+        //     nodeList.value.forEach((i)=>{
+        //         // 当前节点是否命中
+        //         i._tree_search_istarget = false
+        //         // 当前节点子级是否有命中
+        //         i._tree_search_istargetParent = false
+        //         // 当前节点的icon展开状态
+        //         i._tree_search_isOpen = false
+        //     })
+        //     const list = nodeList.value
+        //     list.forEach((i)=>{
+        //         if(i._tree_search_istarget || i._tree_search_istargetParent){
+        //             i._tree_search_isOpen = true
+        //             return
+        //         }
+        //         i._tree_search_istarget = false
+        //         // if(!i.disabled){
+        //             if(!hasFilter.value){
+        //                 return
+        //             }
+        //             if(typeof props.filterNodeMethod ==='function'){
+        //                 if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
+        //                     i._tree_search_istarget = true
+        //                 }
+        //             }else{
+        //                 if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
+        //                     i._tree_search_istarget = true
+        //                 }
+        //             }
+        //             if(i._tree_search_istarget){
+        //                 let parent = i.parent
+        //                 while(parent){
+        //                     parent._tree_search_istargetParent = true
+        //                     parent._tree_search_isOpen = true
+        //                     parent = parent.parent
+        //                 }
+        //             }
+        //         // }
+        //     })
+        //     // 只保留root节点即可
+        //     return list.filter(k=>(k._tree_search_istarget || k._tree_search_istargetParent) && k.lv===0)
+        // }):ref([])
         //节点定位滚动
         let itemRefs = ref({})
         const setItemRef = (el:HTMLElement,key:string|number) => {
@@ -1001,37 +1071,77 @@ const Tree = defineComponent({
                 )
             }
             // parentIsTarget 父节点是否被命中
-            const searchAsTreeDom = (nodeList:Array<TreeNode>,lv:number,parentIsTarget:boolean=false) =>{
-                return (
-                    nodeList.map((node:TreeNode)=>{
-                        const children = node[nodeChildren]
-                        const open = children?.length
-                        return (node._tree_search_istarget || node._tree_search_istargetParent || parentIsTarget)?(
-                            <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(node) &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
-                                    {icon(node,'_tree_search_isOpen',parentIsTarget)}
-                                    <div class="container">
-                                       <div class="container-content">
-                                            {checkbox(node)}
-                                            {prefixSlot(node)}
-                                            {slots.nodeSlot?nodeSlot(node):<span class="m-tree-node__label" v-html={searchLabel(node)}></span>}
-                                            {suffixSlot(node)}
-                                       </div>
-                                        {rowSuffixSlot(node)}
-                                    </div>
-                                </div>
-                                <Transition {...on} >
-                                    {
-                                        open && node._tree_search_isOpen?<div class={pre('children')}>
-                                            {searchAsTreeDom(children,lv+1,parentIsTarget || node._tree_search_istarget)}
-                                        </div>:null
-                                    }
-                                </Transition>
-                            </div>
+            // const searchAsTreeDom = (nodeList:Array<TreeNode>,lv:number,parentIsTarget:boolean=false) =>{
+            //     return (
+            //         nodeList.map((node:TreeNode)=>{
+            //             const children = node[nodeChildren]
+            //             const open = children?.length
+            //             return (node._tree_search_istarget || node._tree_search_istargetParent || parentIsTarget)?(
+            //                 <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
+            //                     <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(node) &&  currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
+            //                         {icon(node,'_tree_search_isOpen',parentIsTarget)}
+            //                         <div class="container">
+            //                            <div class="container-content">
+            //                                 {checkbox(node)}
+            //                                 {prefixSlot(node)}
+            //                                 {slots.nodeSlot?nodeSlot(node):<span class="m-tree-node__label" v-html={searchLabel(node)}></span>}
+            //                                 {suffixSlot(node)}
+            //                            </div>
+            //                             {rowSuffixSlot(node)}
+            //                         </div>
+            //                     </div>
+            //                     <Transition {...on} >
+            //                         {
+            //                             open && node._tree_search_isOpen?<div class={pre('children')}>
+            //                                 {searchAsTreeDom(children,lv+1,parentIsTarget || node._tree_search_istarget)}
+            //                             </div>:null
+            //                         }
+            //                     </Transition>
+            //                 </div>
 
-                        ):null
-                    })
-                )
+            //             ):null
+            //         })
+            //     )
+            // }
+
+            const searchAsTreeDom = () =>{
+                let height = treeHeight
+                // 如果是树选择且树高度为0
+                if(props.isTreeSelect && !treeHeight){
+                    height = Math.min(308,searchTreeData.value.length*(props.itemHeight || 40))
+                }
+                return <div {...searchTreeContainer} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
+                    <div class={Array.from(classNames.value)} {...searchTreeWrapper.value}>
+                        {
+                            searchTreeShowData.value.map((node:UseVirtualListItem<TreeNode>)=>{
+                                let {data,index} = node
+                                const option = {
+                                    key:data.id+'_'+index,
+                                    style:{
+                                        height:`${props.itemHeight}px`
+                                    }
+                                }
+                                return (
+                                    <div class={nodeClass(data)} {...option}>
+                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) &&  currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(data)}>
+                                            {icon(data,'_tree_search_isOpen',data._tree_search_istargetParent || data._tree_search_parentIsTarget)}
+                                            <div class="container">
+                                                <div class="container-content">
+                                                    {checkbox(data)}
+                                                    {prefixSlot(data)}
+                                                    {slots.nodeSlot?nodeSlot(data):<span class="m-tree-node__label" v-html={searchLabel(data)}></span>}
+                                                    {suffixSlot(data)}
+                                                </div>
+                                                {rowSuffixSlot(data)}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                )
+                            })
+                        }
+                    </div>
+                </div>
             }
 
             //虚拟列表
@@ -1041,7 +1151,7 @@ const Tree = defineComponent({
                 if(props.isTreeSelect && !treeHeight){
                     height = Math.min(308,list.value.length*(props.itemHeight || 40))
                 }
-                return <div {...containerProps} class="virtual-list-container" style={height>0?{height:`${height}px`}:{}}>
+                return <div {...containerProps} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
                     <div class={Array.from(classNames.value)} {...wrapperProps.value}>
                         {
                             list.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -1056,7 +1166,7 @@ const Tree = defineComponent({
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(node)}>
+                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(data)}>
                                             {icon(data)}
                                             <div class="container">
                                                 <div class="container-content">
@@ -1088,7 +1198,7 @@ const Tree = defineComponent({
                     height = Math.min(308,searchItems.value.length*(props.itemHeight || 40))
                 }
                 return <>{
-                        props.searchAsTree?(searchTreeData.value.length>0?searchAsTreeDom(searchTreeData.value,0):<div class="search-list-empty">暂无内容</div>)
+                        props.searchAsTree?(searchTreeData.value.length>0?searchAsTreeDom():<div class="search-list-empty">暂无内容</div>)
                         :
                         <div {...searchContainer} style={height>0?{height:`${height}px`}:{}} class="search-list">
                             {   
@@ -1107,7 +1217,7 @@ const Tree = defineComponent({
                                             // props.lastStage && children?.length?
                                             // null:
                                             <div class={nodeClass(data)} {...option}>
-                                                <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(node)}>
+                                                <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(data)}>
                                                     <div class="container-content container-content-search">
                                                         {checkbox(data)}
                                                         {prefixSlot(data)}
