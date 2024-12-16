@@ -596,3 +596,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[选择器 Search]增加输入字数限制，增加双向绑定值
 	-   组件[标签 Tag] 修复icon插槽不生效问题
 	-   组件[折叠面板 Collapse] 新增iconPosition，hoverStyle属性
+-   3.2.122
+	-   组件[折叠面板 Collapse] 样式修改
