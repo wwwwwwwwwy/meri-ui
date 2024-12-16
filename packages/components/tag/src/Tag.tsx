@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-05-10 13:51:56
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-05-29 16:37:56
+ * @LastEditTime: 2024-12-16 11:32:57
  */
 import { defineComponent, h, computed, ref, CSSProperties, watch, toRefs } from 'vue'
 import { commonProps, TagHeight } from './props'
@@ -61,18 +61,29 @@ export default defineComponent({
 	},
 	render() {
 		const { Classes, cssVars, typeStyle, type, icon, dot, textColor, TypeStyleIcon } = this
-
+		console.log(this.$slots);
+		const iconRender = () => {
+			if (dot) {
+				return <div class="m-tag__dot" style={{ '--m-tag-dot-bg-color': textColor } as CSSProperties}></div>
+			}
+			if (type || icon || this.$slots.suffix || this.$slots.icon) {
+				return <div class="m-tag__suffix" onClick={() => this.$emit('clickSuffix')}>
+					{suffixRender()}
+				</div>
+			}
+		}
+		const suffixRender = () => {
+			if (this.$slots.suffix) {
+				return this.$slots.suffix?.({ color: this.textColor })
+			}
+			if (this.$slots.icon) {
+				return this.$slots.icon?.({ color: this.textColor })
+			}
+			return <TypeStyleIcon size={14} color={textColor} />
+		}
 		return (
 			<div class={Classes} style={cssVars as CSSProperties}>
-				{dot ? (
-					<div class="m-tag__dot" style={{ '--m-tag-dot-bg-color': textColor } as CSSProperties}></div>
-				) : type || icon || this.$slots.suffix ? (
-					<div class="m-tag__suffix" onClick={() => this.$emit('clickSuffix')}>
-						{this.$slots.suffix?.({ color: this.textColor }) || (
-							<TypeStyleIcon size={14} color={textColor} />
-						)}
-					</div>
-				) : null}
+				{iconRender()}
 				<span class={`m-tag__content`} ref="contentRef">
 					{this.$slots.default?.()}
 				</span>
