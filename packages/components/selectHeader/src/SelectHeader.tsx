@@ -270,7 +270,7 @@ const SelectHeader = defineComponent({
 							content: () => {
 								return (
 									<div class="m-select-inner-multiple-tips">
-										{(getSelectNames.value as unknown as string[]).map((name, index) => {
+										{(getSelectNames.value as unknown as string[]).slice(0,40).map((name, index) => {
 											return (
 												<Tag closable={false} isShowTip={false}>
 													{props.tipsTagHandleName
@@ -279,6 +279,11 @@ const SelectHeader = defineComponent({
 												</Tag>
 											)
 										})}
+										{(getSelectNames.value as unknown as string[]).length>40?
+										<Tag closable={false} isShowTip={false}>
+											...
+										</Tag>
+										:null}
 									</div>
 								)
 							},
@@ -301,9 +306,9 @@ const SelectHeader = defineComponent({
 								项
 							</span>
 						)
-						
-						
-						
+
+
+
 					}
 					// 单选状态值显示/默认显示
 					default:

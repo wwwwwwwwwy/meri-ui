@@ -2,12 +2,12 @@
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
  * @LastEditTime: 2024-12-16
- * @Description: 
+ * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
  */
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList,useIntersectionObserver,useElementVisibility } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect, inject } from 'vue';
+import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect, inject, ComputedRef } from 'vue';
 import treeProps, {selectIds, TreeNode} from "./TreeProps"
 // import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
@@ -98,7 +98,15 @@ const Tree = defineComponent({
             return ids
         }
         const nodeList:Ref<TreeNode[]> = ref([])
-
+        const nodeMap:ComputedRef<TreeNode> = computed(()=>{
+            let obj = {}
+            if(nodeList.value.length>0){
+                nodeList.value.forEach((i:TreeNode)=>{
+					obj[i[props.nodeKey]]=i
+				})
+            }
+            return obj
+        })
         const updateSource = ()=>{
             source.value = props.data
             nodeList.value = flatten(source.value,0,null)
@@ -207,7 +215,7 @@ const Tree = defineComponent({
             treeChangeField(source.value,'checked','uncheck')
             for(let i = 0;i<props.modelValue.length;i++){
                 let id = props.modelValue[i]
-                let target = nodeList.value.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
+                let target = nodeMap.value[id] as TreeNode
                 //如果父子关联 删除父级 子级同步删除
                 if(target){
                     if(!props.checkStrictly && props.multiple && !props.lastStage){
@@ -234,7 +242,7 @@ const Tree = defineComponent({
             }
         }
         changeSelectedNode()
-        
+
         //节点点击事件
         //更新当前节点信息
         const updateCurrentNode = (node?:TreeNode | undefined)=>{
@@ -250,7 +258,7 @@ const Tree = defineComponent({
                 }
             }
             if(currentNode.value === node){
-                return 
+                return
             }
             // 配置禁用节点禁用高亮后 阻止交互
             if(!props.highlightDisabled && node.disabled){
@@ -335,7 +343,7 @@ const Tree = defineComponent({
                 changeSelectedNode()
             }
         },{immediate:false,deep:true})
-        
+
 
         //判断当前节点下可选项是否全部选中
         const allChecked = (node:TreeNode)=>{
@@ -430,7 +438,7 @@ const Tree = defineComponent({
             }else{
                 open()
             }
-            
+
         }
         const hasChildren = (node:TreeNode)=>{
             if(props.lazy){
@@ -557,7 +565,7 @@ const Tree = defineComponent({
                 clickItem(e,node,type)
             }
         }
-        
+
 
         //pre处理
         const pre = (str:string)=>{
@@ -666,7 +674,7 @@ const Tree = defineComponent({
         const searchTreeDataAll = ref([])
         const searchTreeData = computed(()=>{
             return searchTreeDataAll.value.filter(i=>i.visible) || []
-        }) 
+        })
         const searchTreeInfo = useVirtualList(
             ref(searchTreeData),
             {
@@ -690,46 +698,50 @@ const Tree = defineComponent({
             return arr.filter(i=>i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget)
         }
         watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
-            let list = _.cloneDeep(nodeList.value)
-            list.forEach((i)=>{
-                // 当前节点是否命中
-                i._tree_search_istarget = false
-                // 当前节点子级是否有命中
-                i._tree_search_istargetParent = false
-                // 当前节点的icon展开状态
-                i._tree_search_isOpen = false
-                // 当前节点的父级是否是命中节点
-                i._tree_search_parentIsTarget = false
-                i.visible = true
-            })
-            list.forEach((i)=>{
-                if(i._tree_search_istarget || i._tree_search_istargetParent){
-                    i._tree_search_isOpen = true
-                    return
-                }
-                i._tree_search_istarget = false
-                if(!hasFilter.value){
-                    return
-                }
-                if(typeof props.filterNodeMethod ==='function'){
-                    if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
-                        i._tree_search_istarget = true
-                    }
-                }else{
-                    if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
-                        i._tree_search_istarget = true
-                    }
-                }
-                if(i._tree_search_istarget){
-                    let parent = i.parent
-                    while(parent){
-                        parent._tree_search_istargetParent = true
-                        parent._tree_search_isOpen = true
-                        parent = parent.parent
-                    }
-                }
-            })
-            searchTreeDataAll.value = deepFn(list)
+            if(hasFilter.value && props.searchAsTree){
+                nextTick(()=>{
+                    let list = nodeList.value
+                    list.forEach((i)=>{
+                        // 当前节点是否命中
+                        i._tree_search_istarget = false
+                        // 当前节点子级是否有命中
+                        i._tree_search_istargetParent = false
+                        // 当前节点的icon展开状态
+                        i._tree_search_isOpen = false
+                        // 当前节点的父级是否是命中节点
+                        i._tree_search_parentIsTarget = false
+                        i.visible = true
+                    })
+                    list.forEach((i)=>{
+                        if(i._tree_search_istarget || i._tree_search_istargetParent){
+                            i._tree_search_isOpen = true
+                            return
+                        }
+                        i._tree_search_istarget = false
+                        if(!hasFilter.value){
+                            return
+                        }
+                        if(typeof props.filterNodeMethod ==='function'){
+                            if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
+                                i._tree_search_istarget = true
+                            }
+                        }else{
+                            if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
+                                i._tree_search_istarget = true
+                            }
+                        }
+                        if(i._tree_search_istarget){
+                            let parent = i.parent
+                            while(parent){
+                                parent._tree_search_istargetParent = true
+                                parent._tree_search_isOpen = true
+                                parent = parent.parent
+                            }
+                        }
+                    })
+                    searchTreeDataAll.value = deepFn(list)
+                })
+            }
         },{immediate:true,deep:true})
         // 2、搜索结果树结构展示
         // const searchTreeData = props.searchAsTree?computed(()=>{
@@ -868,14 +880,14 @@ const Tree = defineComponent({
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
                 if(maxLv.value===0 && !props.lazy){
-                    return null   
+                    return null
                 }
                 // 懒加载相关代码
                 let hasChildren=false;
                 if(props.lazy && node.hasOwnProperty(nodeChildren) && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)){
                     hasChildren = true
                 }else{
-                    hasChildren = hasFilter.value && props.searchAsTree? 
+                    hasChildren = hasFilter.value && props.searchAsTree?
                     ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
                     :node[nodeChildren]?.length
                 }
@@ -891,7 +903,7 @@ const Tree = defineComponent({
                 </span>
                 :<span class="icon"></span>
             }
-                
+
 
             const label = (text:string)=><span class="label" v-ellipsis>{text}</span>
             //复选框
@@ -1201,7 +1213,7 @@ const Tree = defineComponent({
                         props.searchAsTree?(searchTreeData.value.length>0?searchAsTreeDom():<div class="search-list-empty">暂无内容</div>)
                         :
                         <div {...searchContainer} style={height>0?{height:`${height}px`}:{}} class="search-list">
-                            {   
+                            {
                                 searchListData.value.length>0?<div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto',minWidth:'100%'}}>
                                 {
                                     searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
@@ -1227,7 +1239,7 @@ const Tree = defineComponent({
                                                     {rowSuffixSlot(data)}
                                                 </div>
                                             </div>
-        
+
                                         )
                                     })
                                 }

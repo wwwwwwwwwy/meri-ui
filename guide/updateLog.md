@@ -598,3 +598,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 	-   组件[折叠面板 Collapse] 新增iconPosition，hoverStyle属性
 -   3.2.122
 	-   组件[折叠面板 Collapse] 样式修改
+-   待发版
+	-   组件[树 Tree][选择器 Select] 修复了部分性能问题及vue3新版本适配问题

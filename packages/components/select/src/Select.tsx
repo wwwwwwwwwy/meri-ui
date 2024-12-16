@@ -213,7 +213,9 @@ const Select = defineComponent({
 				// 保证tag显示顺序
 				selectItems.value = []
 				newIds.forEach(item => {
-					optionsMap.value[item] && selectItems.value.push(optionsMap[item])
+					if(optionsMap.value[item]){
+						selectItems.value.push(optionsMap.value[item])
+					}
 				})
 				cacheSelectItems.value = [...selectItems.value]
 			},
@@ -228,7 +230,9 @@ const Select = defineComponent({
 					: [props.modelValue]
 				selectItems.value = []
 				newIds.forEach(item => {
-					optionsMap.value[item] && selectItems.value.push(optionsMap[item])
+					if(optionsMap.value[item]){
+						selectItems.value.push(optionsMap.value[item])
+					}
 				})
 				cacheSelectItems.value = [...selectItems.value]
 			},
