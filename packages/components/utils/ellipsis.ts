@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-07-05 10:32:22
+ * @LastEditTime: 2024-12-17 18:50:12
  */
 import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -54,10 +54,8 @@ const handleFun = (el: any, binding: any) => {
 				},
 				{
 					content: () =>
-						h(
-							Scrollbar,
-							{ class: 'ellipsis-popover-scrollbar', 'max-height': '420px' },
-							() => h('div', {
+						h(Scrollbar, { class: 'ellipsis-popover-scrollbar', 'max-height': '420px' }, () =>
+							h('div', {
 								style: {
 									'max-width': '400px',
 									'overflow-wrap': 'break-word',
@@ -86,9 +84,11 @@ const handleFun = (el: any, binding: any) => {
 			if (hasEllipsis()) {
 				enterTimer.value = window.setTimeout(() => {
 					app = createAppFun()
-					el.PopoverEllipsisObj.instance = app.mount(oFragment as any)
-					document.body.appendChild(oFragment)
-					el.PopoverEllipsisObj.instance?.manuallyOpen()
+					if (el.PopoverEllipsisObj) {
+						el.PopoverEllipsisObj.instance = app.mount(oFragment as any)
+						document.body.appendChild(oFragment)
+						el.PopoverEllipsisObj.instance?.manuallyOpen()
+					}
 					clearTimeout(enterTimer.value)
 				}, binding.value?.time || 400)
 			}
@@ -119,6 +119,6 @@ export const vEllipsis: any = {
 	},
 	unmounted(el: any) {
 		el.PopoverEllipsisObj?.instance?.manuallyHide()
-		el.PopoverEllipsisObj = null;
+		el.PopoverEllipsisObj = null
 	}
 }
