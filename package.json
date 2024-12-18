@@ -1,6 +1,6 @@
 {
   "name": "meri-plus",
-  "version": "3.2.122",
+  "version": "3.2.123",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
@@ -42,6 +42,7 @@
     "build": "gulp -f build/index.ts",
     "push_build": "npm run sync_version && gulp -f build/index.ts",
     "push": "cd ./dist && npm publish && cnpm sync meri-plus",
+    "winpush": "cd ./dist && npm config set registry https://registry.npmjs.org/ && npm config set proxy='http://127.0.0.1:7890' && npm publish && cnpm sync meri-plus && npm config set proxy=null",
     "make": "gulp -f build/make.ts",
     "genarate": "vite build -c vite.config.ts",
     "cp": "npm run build && cp -r ./dist ~/Documents/coding/codingmanage/packages/meri-plus",
