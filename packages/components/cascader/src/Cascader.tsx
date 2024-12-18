@@ -1051,7 +1051,8 @@ const Cascader: any = defineComponent({
             selfOpen,
             focus,
             isHoverInput,
-            optionFlatList
+            optionFlatList,
+            blur
         }
     },
     render() {
