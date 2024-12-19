@@ -381,7 +381,8 @@ const DatePicker = defineComponent({
         }
         return {
             renderUI,
-            dateType
+            dateType,
+            blur
         }
     },
     render() {
