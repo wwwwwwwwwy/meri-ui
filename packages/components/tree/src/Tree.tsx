@@ -88,7 +88,7 @@ const Tree = defineComponent({
                 // if(!(node.disabled && ignoreDisabled)){
                 //     node[field] = value
                 // }
-                if(!(node.disabled)){
+                if (!(node.disabled && field === 'checked')) { 
                     node[field] = value
                 }
                 if(!once && node[nodeChildren] && node[nodeChildren].length){
