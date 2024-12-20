@@ -65,10 +65,6 @@ const searchProps = {
     type: Boolean as PropType<boolean>,
     default: false
   },
-  maxlength : {
-    type: Number as PropType<number>,
-    default: 20
-  },
   // 当前输入框的值
   modelValue: {
     type: String as PropType<string>,

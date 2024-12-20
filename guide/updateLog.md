@@ -607,3 +607,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -  待发版
     - 组件[穿梭框 Transfer]修改样式问题
     - 组件[日期 DatePicker][级联选择 Cascader]暴露blur方法，用于隐藏下拉看板
+    - 组件[选择器 Search]去掉输入字数限制

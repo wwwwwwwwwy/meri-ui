@@ -37,7 +37,6 @@ sidebarDepth: 2
 | triggerOnFocus | boolean | true/false | false | 获取焦点时，显示下拉选项 |
 | fetchSuggestions | function | 无 | 无 | 下拉选项回调，(query, cb) => cb([])，通过cb回调展示需要显示的下拉选项 |
 | model-value / v-model   | number / undefined | —              | —      | 输入的值    |
-| maxlength       | number        |        |    20            |  最大字数
 
 ## Events
 | 名称    | 参数       | 说明         |

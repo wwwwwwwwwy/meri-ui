@@ -261,7 +261,7 @@ const Search = defineComponent({
 					placement="top"
 					theme="dark"
 					showArrow={false}>
-					<input ref="input" type="text" class={[props.disabled && 'disabled']}  maxlength={props.maxlength} value={modelValue.value} {...inputAttrs} />
+					<input ref="input" type="text" class={[props.disabled && 'disabled']} value={modelValue.value} {...inputAttrs} />
 				</Tips>
 			const searchIcon = (
 				<span class={[
