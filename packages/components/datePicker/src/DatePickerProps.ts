@@ -150,6 +150,11 @@ const DatePickerProps = {
     forbidPanelHide: {
         type: Boolean,
         default: false
+    },
+    // type=range类型，确定按钮属性，需要配合forbidPanelHide，否则点击确定后会自动关闭看板
+    confirmBtnAttr: {
+        disabled: false,
+        loading: false
     }
 }
 

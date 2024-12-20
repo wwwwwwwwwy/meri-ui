@@ -101,6 +101,7 @@ sidebarDepth: 2
 | yearSelectHide     | boolean      | false                                                                 | --      | 隐藏选择年份下拉框，用于无需区分年份，选择月、日的场景                                                                  |
 | beforeConfirmClick     | function     |                                                                       | --      | 范围类型点击确定前的拦截，用于需要特殊处理是否允许回显选中结果的情况                                                           |
 | forbidPanelHide     | boolean      | false                                                                 | --      | 下拉看板禁止关闭，用于特殊场景下用户需要自主控制看板不关闭的情况                                                             |
+| confirmBtnAttr     | object       | '{disabled: false,loading: false}'                                                                 | --      | type=range类型，确定按钮属性，需要配合forbidPanelHide，否则点击确定后会自动关闭看板                                                             |
 
 ### Events
 

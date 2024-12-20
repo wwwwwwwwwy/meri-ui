@@ -477,6 +477,7 @@ const DaterangePanel = defineComponent({
                                 <MButton
                                     type="primary"
                                     size="small"
+                                    {...attrs.confirmBtnAttr}
                                     onClick={(event: Event) => {
                                         handleConfim(event)
                                     }}
