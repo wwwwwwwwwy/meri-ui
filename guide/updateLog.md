@@ -604,7 +604,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[选择器 SelectHeader] 修复搜索问题
 -   3.2.123
 	-   组件[树 Tree][选择器 Select] 修复了部分性能问题及vue3新版本适配问题
--  待发版
+-  3.2.125
     - 组件[穿梭框 Transfer]修改样式问题
     - 组件[日期 DatePicker][级联选择 Cascader]暴露blur方法，用于隐藏下拉看板
     - 组件[选择器 Search]去掉输入字数限制
