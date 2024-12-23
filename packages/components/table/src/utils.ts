@@ -1,6 +1,6 @@
 import { CSSProperties } from 'vue'
-import { get, isArray, isNumber, isUndefined, isNil } from 'lodash'
-import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from './TableProps'
+import { isNumber, isUndefined, isNil } from 'lodash'
+import { Children, Column, Fixed, Parent, Row, SortOrder, TypeAttrs } from './TableProps'
 import { Size } from '../../utils/types'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 
@@ -48,7 +48,7 @@ export const GetMergeAttrs = (
  * @returns
  */
 export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelFoldingMap: Map<string, boolean>, dataSrouceLevelCheckMap: Map<string, boolean>) => {
-	
+
 	const style: CSSProperties = {}
 
 	console.log(row.level);
@@ -58,11 +58,11 @@ export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelFoldingMap: Map
 		width += row.level * 24
 
 		// 如果当前行没有子级
-		if (!row.children || row.children.length === 0) { 
+		if (!row.children || row.children.length === 0) {
 			// 如果当前行有子级，但是同级有，需要保留位置
 			if (dataSrouceLevelFoldingMap.get(row.level.toString())) {
 				width += 24
-			} else if (dataSrouceLevelFoldingMap.get((row.level-1).toString())){ 
+			} else if (dataSrouceLevelFoldingMap.get((row.level - 1).toString())) {
 				// 如果父级有进行相关缩进也需要保留位置（保证子级和父级能进行对齐）
 				width += 24
 			}
