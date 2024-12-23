@@ -18,7 +18,7 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(8).map(index => {
+			_.range(2).map(index => {
 				return {
 					id: `id-${index}`,
 					'0': `内容0-${index}`,
@@ -31,7 +31,7 @@ export default defineComponent({
 					'7': `内容7-${index}`,
 					open: true,
 					checkbox: true,
-					children: _.range(2).map(i => ({
+					children: _.range(1).map(i => ({
 						id: `id-${index}-${i}`,
 						'0': `内容0-${index}-${i}`,
 						'1': `内容1-${index}-${i}`,
@@ -43,7 +43,7 @@ export default defineComponent({
 						'7': `内容7-${index}-${i}`,
 						checkbox: true,
 						open: true,
-						children: _.range(2).map(ii => ({
+						children: _.range(1).map(ii => ({
 							id: `id-${index}-${i}-${ii}`,
 							'0': `内容0-${index}-${i}-${ii}`,
 							'1': `内容1-${index}-${i}-${ii}`,
@@ -61,7 +61,7 @@ export default defineComponent({
 			})
 		)
 
-		data.value[0].children = [];
+		data.value[0].children = void 0;
 
 		const list = ref(
 			_.range(5).map(index => ({

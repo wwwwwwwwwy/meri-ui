@@ -118,8 +118,10 @@ const Table = defineComponent({
 		// 当前的表格数据(对树形数据进行扁平化)
 		const dataSourceMap = ref<Map<string, Row>>(new Map())
 		// 记录当前的全局各级菜单是否有子级（需要根据全局的同层级来计算的是否需要预留展开收起的宽度）
-		const dataSrouceLevelMap = ref<Map<string, boolean>>(new Map())
-		// 当前的表格数据
+		const dataSrouceLevelFoldingMap = ref<Map<string, boolean>>(new Map())
+		// 记录当前的全局各级是否有复选框（需要根据全局的同层级来计算的是否需要预留展开收起的宽度）
+		const dataSrouceLevelCheckMap = ref<Map<string, boolean>>(new Map())
+		// 当前的表格数据de
 		const tableDataSource = ref<Row[]>([])
 		// 每次计算完成时候的表格数据进行备份（用于还原默认排序）
 		const tableDataSourceBak = ref<Row[]>([])
@@ -177,7 +179,7 @@ const Table = defineComponent({
 			[dataSource, lineHeight],
 			([dataSource, lineHeight]) => {
 				tableDataSource.value = Array.from(
-					getGroupRows(dataSource, dataSourceMap.value, dataSrouceLevelMap.value, lineHeight)
+					getGroupRows(dataSource, dataSourceMap.value, dataSrouceLevelFoldingMap.value,dataSrouceLevelCheckMap.value, lineHeight)
 				)
 
 				// 对计算完后的数据进行备份（用于还原默认排序）
@@ -560,16 +562,15 @@ const Table = defineComponent({
 							<div class="meri-table-header-cell-icon">
 								<Popover content={col.desc} theme="dark">
 									{/* 修改动态组件 */}
-									{
-										h(
-											(
-												resolveDynamicComponent)(meriIcon[col.descIcon || "IconMeriActionTips"]) as string,
-											{
-												size:14
-											},
-										)
-									}
-								
+									{h(
+										resolveDynamicComponent(
+											meriIcon[col.descIcon || 'IconMeriActionTips']
+										) as string,
+										{
+											size: 14
+										}
+									)}
+
 									{/* <IconMeriComponentArrowRight></IconMeriComponentArrowRight> */}
 								</Popover>
 							</div>
@@ -713,7 +714,9 @@ const Table = defineComponent({
 		const renderBodyRowCell = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
 			const textStyle = GetTextStyle(col)
 
-			const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row, dataSrouceLevelMap.value)
+			const paddingLeftStyle = colIndex
+				? {}
+				: GetTreePaddingLeftStyle(row, dataSrouceLevelFoldingMap.value, dataSrouceLevelCheckMap.value)
 
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 
