@@ -1,6 +1,6 @@
 import { CSSProperties } from 'vue'
-import { get, isArray, isNumber, isUndefined, isNil } from 'lodash'
-import { Children, Column, Fixed, Parent, Rect, Row, SortOrder, TypeAttrs } from './TableProps'
+import { isNumber, isUndefined, isNil } from 'lodash'
+import { Children, Column, Fixed, Parent, Row, SortOrder, TypeAttrs } from './TableProps'
 import { Size } from '../../utils/types'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 
@@ -47,19 +47,26 @@ export const GetMergeAttrs = (
  * @param row 当前行
  * @returns
  */
-export const GetTreePaddingLeftStyle = (row: Row, LevelMap: Map<string, boolean>) => {
+export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelFoldingMap: Map<string, boolean>, dataSrouceLevelCheckMap: Map<string, boolean>) => {
+
 	const style: CSSProperties = {}
+
+	console.log(row.level);
 	if (isNumber(row.level)) {
 		let width = 0
-
+		// 不同层级的行，需要增加24px的偏移量
 		width += row.level * 24
 
-		// if (!row.children && LevelMap.get(row.level.toString())) {
-		if (row.level && (!row.children || row.children.length === 0)) {
-			// 如果当前行没有子级，但是同级有也需要保留位置(如果当前级有父级的情况下，父级肯定会有展开收起按钮（会占用24px,如果不增加 24px边距，会与上一级的文字对齐）)
-			width += 24
+		// 如果当前行没有子级
+		if (!row.children || row.children.length === 0) {
+			// 如果当前行有子级，但是同级有，需要保留位置
+			if (dataSrouceLevelFoldingMap.get(row.level.toString())) {
+				width += 24
+			} else if (dataSrouceLevelFoldingMap.get((row.level - 1).toString())) {
+				// 如果父级有进行相关缩进也需要保留位置（保证子级和父级能进行对齐）
+				width += 24
+			}
 		}
-
 		style.paddingLeft = `${width}px`
 	}
 
@@ -558,14 +565,17 @@ export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
 export const getGroupRows = (
 	rows: Row[],
 	dataSourceMap: Map<string, Row>,
-	dataSrouceLevelMap: Map<string, boolean>,
+	dataSrouceLevelFoldingMap: Map<string, boolean>,
+	dataSrouceLevelCheckMap: Map<string, boolean>,
 	lienHeight: number,
 	borderWidth = 1
 ) => {
 	// 清空原有内容
 	dataSourceMap.clear()
 	// 清空所有层级相关的信息
-	dataSrouceLevelMap.clear()
+	dataSrouceLevelFoldingMap.clear()
+	// 清空所有的层级相关信息
+	dataSrouceLevelCheckMap.clear();
 
 	const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
 		const total = []
@@ -590,7 +600,11 @@ export const getGroupRows = (
 			// 如果当前行需要展开子级在保存全局的状态
 			if (Array.isArray(row.children)) {
 				// 保存到当前层级是否包含子级
-				dataSrouceLevelMap.set(level.toString(), true)
+				dataSrouceLevelFoldingMap.set(level.toString(), true)
+			}
+
+			if (row.checkbox) {
+				dataSrouceLevelCheckMap.set(level.toString(), true)
 			}
 
 			if (Array.isArray(row.children) && row.children.length) {
