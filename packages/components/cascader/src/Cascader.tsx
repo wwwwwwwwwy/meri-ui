@@ -109,6 +109,8 @@ const Cascader: any = defineComponent({
         let itemList: any = reactive([_.cloneDeep(props.options)])
         // 多选选中项
         let multipleSelected: any = ref([])
+        // 多选选中项 - 有确认按钮 - 临时存储
+        let multipleSelectedHasConfirm: any = ref([])
         // watch中，是否需要更新多选选中值
         let isNeedRefreshMultiple: any = ref(true)
         // watch中，是否需要更新选中值
@@ -177,7 +179,9 @@ const Cascader: any = defineComponent({
 
         // 帮助方法 - 多选tags删除、新增
         const helpSetTagsData = (item: any) => {
-            const index = multipleSelected.value.findIndex((o: any) => o.id === item.id)
+
+            const selectedData = props.hasConfirm ? multipleSelectedHasConfirm.value : multipleSelected.value
+            const index = selectedData.findIndex((o: any) => o.id === item.id)
             if (item.checked === 'checked') {
                 let fullPath: [] = []
                 helpGetFullPath(item, fullPath)
@@ -187,12 +191,12 @@ const Cascader: any = defineComponent({
                     .join(props.rangeSeparator);
 
                 (props.checkStrictly || !(Array.isArray(item.children) && item.children.length)) && index < 0 &&
-                multipleSelected.value.push(Object.assign(_.cloneDeep(item), {
+                selectedData.push(Object.assign(_.cloneDeep(item), {
                     name: props.showAllLevels ? fullPathText : item.name
                 }))
 
             } else {
-                multipleSelected.value.splice(index, 1)
+                selectedData.splice(index, 1)
             }
         }
 
@@ -448,6 +452,26 @@ const Cascader: any = defineComponent({
             }
         }
 
+
+        // 事件 - 多选 - 点击确定
+        const handleMultipleConfirm = () => {
+            multipleSelected.value = _.cloneDeep(multipleSelectedHasConfirm.value)
+            emit(
+                'update:modelValue',
+                multipleSelected.value.map(val => val.id)
+            )
+            isNeedRefreshWatch.value = false
+            // 触发多选选中事件
+            emit('change', multipleSelected, event, multipleSelected.value)
+            nextTick(() => {
+                helpSetRefTriggerHeight()
+                FormItemContext && FormItemContext?.validate('change').catch(() => {
+                })
+                blur()
+            })
+        }
+
+
         // 事件 - 多选框选中变更
         const handleCheckChange = (item: any, event: Event) => {
             if (item.disabled) return
@@ -461,18 +485,20 @@ const Cascader: any = defineComponent({
                 }
                 // 2. 末级选中，更改父级选中状态
                 !props.checkStrictly && item.parent && helpSetParentChecked(item.parent.children, item.parent)
-                emit(
-                    'update:modelValue',
-                    multipleSelected.value.map(val => val.id)
-                )
-                isNeedRefreshWatch.value = false
-                // 触发多选选中事件
-                emit('change', multipleSelected, event, multipleSelected.value)
-                nextTick(() => {
-                    helpSetRefTriggerHeight()
-                    FormItemContext && FormItemContext?.validate('change').catch(() => {
+                if(!props.hasConfirm) {
+                    emit(
+                        'update:modelValue',
+                        multipleSelected.value.map(val => val.id)
+                    )
+                    isNeedRefreshWatch.value = false
+                    // 触发多选选中事件
+                    emit('change', multipleSelected, event, multipleSelected.value)
+                    nextTick(() => {
+                        helpSetRefTriggerHeight()
+                        FormItemContext && FormItemContext?.validate('change').catch(() => {
+                        })
                     })
-                })
+                }
             })
         }
 
@@ -561,6 +587,10 @@ const Cascader: any = defineComponent({
                     helpSetSearchPlaceholder()
                 }
 
+                if(props.hasConfirm) {
+                    multipleSelectedHasConfirm.value = _.cloneDeep(multipleSelected.value)
+                }
+
                 refTrigger.value.focus()
                 nextTick(() => {
                     refTriggerInput?.value?.focus()
@@ -582,6 +612,13 @@ const Cascader: any = defineComponent({
                     const singleSelectId = selectId.value;
                     helpSetDataInit(itemList[0], true)
                     helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue, true)
+                }
+                //4.多选有确认按钮，选中项重置
+                if(props.hasConfirm) {
+                    multipleSelectedHasConfirm.value = _.cloneDeep(multipleSelected.value)
+                    // // 初始化数据
+                    helpSetDataInit(props.options)
+                    helpSetDefaultValue()
                 }
                 emit('blur')
             }
@@ -982,6 +1019,10 @@ const Cascader: any = defineComponent({
                                 style={{width: `${props.width}px`}}>暂无数据</div>}
                         </div>
                     )}
+                    {props.hasConfirm && (<div class="m-cascader__confirm-footer">
+                        <m-button size="small" onClick={blur}>取消</m-button>
+                        <m-button type="primary" size="small" onClick={handleMultipleConfirm}>确定</m-button>
+                    </div>)}
                 </div>
             )
             // 滚动条区域
