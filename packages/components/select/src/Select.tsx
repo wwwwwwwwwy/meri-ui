@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-12-16
+ * @LastEditTime: 2024-12-25
  */
 import {
 	defineComponent,
@@ -131,7 +131,7 @@ const Select = defineComponent({
 
 		const getSearchOptions = computed((): ItemType[] => {
 			const keyword = searchVal.value.trim()
-			if (keyword === '') {
+			if (keyword === '' || slots.searchSlot) {
 				return optionsArray.value
 			}
 			const Reg = new RegExp(escapeRegExp(keyword), 'gi')

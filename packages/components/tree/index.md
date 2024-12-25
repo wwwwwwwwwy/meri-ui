@@ -165,6 +165,7 @@ sidebarDepth: 2
 | nodeSuffix | 节点后缀   |
 | rowSuffix  | 节点行后缀 |
 | nodeSlot | 节点插槽,用于自定义渲染节点 |
+| searchSlot | 搜索面板插槽,用于自定义搜索结果面板 |
 
 ### 节点属性
 

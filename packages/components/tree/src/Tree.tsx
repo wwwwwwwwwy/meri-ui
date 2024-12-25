@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-12-16
+ * @LastEditTime: 2024-12-24
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -580,7 +580,7 @@ const Tree = defineComponent({
             node.disabled && iClassNames.add('is-disabled')
             node.uncheckable && iClassNames.add('is-uncheckable')
             !props.widthAuto && iClassNames.add('isBlock')
-            props.lastStage && node[nodeChildren] && iClassNames.add('is-notlast')
+            props.lastStage && node[nodeChildren]?.length && iClassNames.add('is-notlast')
             node.open && iClassNames.add('is-expanded')
             props.setNodeClass && iClassNames.add(props.setNodeClass(node))
             // 多选、仅末级节点可选、末级节点，调整距离左侧间距（复选框和父级节点文字对齐）
@@ -637,7 +637,7 @@ const Tree = defineComponent({
         })
         // 是否存在搜索选项
         const hasFilter = computed(()=>{
-            if((props.filterNodeMethod && typeof props.filterNodeMethod === 'function') || keyword.value.length>0){
+            if((props.filterNodeMethod && typeof props.filterNodeMethod === 'function' && keyword.value.length>0) || keyword.value.length>0){
                 return true
             }
             return false
@@ -1209,6 +1209,9 @@ const Tree = defineComponent({
                 if(props.isTreeSelect && !treeHeight){
                     height = Math.min(308,searchItems.value.length*(props.itemHeight || 40))
                 }
+                if(slots.searchSlot){
+                    return <>{slots.searchSlot(nodeList.value)}</>
+                }
                 return <>{
                         props.searchAsTree?(searchTreeData.value.length>0?searchAsTreeDom():<div class="search-list-empty">暂无内容</div>)
                         :
@@ -1251,7 +1254,6 @@ const Tree = defineComponent({
                 </>
             }
             const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
-            // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
             return (
                 <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'',props.readonly?'m-tree_readonly':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
                     {

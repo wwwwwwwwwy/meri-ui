@@ -9,7 +9,8 @@ import {
 	onUnmounted,
 	onMounted,
 	nextTick,
-	inject
+	inject,
+	ComputedRef
 } from 'vue'
 import { selectIds, TreeNode } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
@@ -32,13 +33,7 @@ const TreeSelect = defineComponent({
 		//节点props字段处理
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
-		const source = computed(() => {
-			return _.cloneDeep(props.data)
-		})
-		//将树数据转成一维数组给select组件回显使用
-		const options = computed(() => {
-			return flatten(source.value, null)
-		})
+		const source:Ref<TreeNode[]> = ref([])
 
 		let {
 			clearable,
@@ -60,15 +55,16 @@ const TreeSelect = defineComponent({
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
-		const flatten = (list: Array<TreeNode>, parent: TreeNode | null) => {
+		const flatten = (list: Array<TreeNode>,lv:number, parent: TreeNode | null) => {
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
 				node.parent = parent
+				node.lv = lv
 				node.showName = props.showParentName ? searchLabel(node) : node[nodeLabel]
 				arr.push(node)
 				if (node[nodeChildren] && node[nodeChildren].length) {
-					arr = [...arr, ...flatten(node[nodeChildren], node)]
+					arr = [...arr, ...flatten(node[nodeChildren],lv+1, node)]
 				}
 			})
 			return arr
@@ -85,10 +81,92 @@ const TreeSelect = defineComponent({
 			}
 			return list.join('/')
 		}
-
+		
+		const nodeList:Ref<TreeNode[]> = ref([])
+		const nodeMap:ComputedRef<TreeNode> = computed(()=>{
+				let obj:any = {}
+				if(nodeList.value.length>0){
+						nodeList.value.forEach((i:TreeNode)=>{
+							obj[i[props.nodeKey]]=i
+						})
+				}
+				return obj
+		})
+		const updateSource = ()=>{
+			source.value = props.data
+			nodeList.value = flatten(source.value,0,null)
+	}
+		// 改变节点下子级数据
+		const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,once:boolean=false) =>{
+				let ids:selectIds[] = []
+				list.map((node)=>{
+						ids.push(node[props.nodeKey])
+						if (!(node.disabled && field === 'checked')) { 
+								node[field] = value
+						}
+						if(!once && node[nodeChildren] && node[nodeChildren].length){
+								ids = [...ids,...treeChangeField(node[nodeChildren],field,value)]
+						}
+				})
+				return ids
+		}
+		// 处理父级勾选状态
+		const updateTree = ()=>{
+				const findTarget = (list:Array<TreeNode>)=>{
+						for(let i = 0;i<list.length;i++){
+								let item = list[i]
+								let children:Array<TreeNode> = item[nodeChildren]
+								if(children && children.length){
+										findTarget(children)
+										let num = 0
+										children.some((i:TreeNode)=>{
+												//正常节点判断勾选状态
+												if(i.checked ==='notNull'){
+														num=-1
+														return true
+												}else if(i.checked === 'checked'){
+														num++
+												}
+										})
+										let list = children
+										if(num===0){
+												item.checked = 'uncheck'
+										}else if(num<0 || num!==list.length){
+												item.checked = 'notNull'
+										}else{
+												item.checked = 'checked'
+										}
+								}
+						}
+				}
+				findTarget(source.value)
+		}
+		//处理已选中节点状态
+		const changeSelectedNode = () =>{
+				treeChangeField(source.value,'checked','uncheck')
+				for(let i = 0;i<treeData.value.length;i++){
+						let id = treeData.value[i]
+						let target = nodeMap.value[id] as TreeNode
+						//如果父子关联 删除父级 子级同步删除
+						if(target){
+								if(!props.checkStrictly && props.multiple && !props.lastStage){
+										//逻辑修改父子联动情况下数据处理
+										if(!target[nodeChildren]?.length){
+												target.checked = 'checked'
+										}
+								}else{
+												target.checked = 'checked'
+								}
+						}
+				}
+				if(!props.checkStrictly && props.multiple && !props.lastStage){
+						updateTree()
+				}
+		}
 		//下拉面板最大高度
 		const maxScrollHeight = 308
 		const search = ref('')
+		const isOpen = ref(false)
 		const selectOpen =  (type = true) => {
 			setTimeout(async() => {
 				let top = await tree.value!.scrollToSelected()
@@ -97,6 +175,7 @@ const TreeSelect = defineComponent({
 				})
 			}, 100)
 			if (type) {
+				isOpen.value = true
 				emit('open')
 			}
 
@@ -128,7 +207,10 @@ const TreeSelect = defineComponent({
 		}
 		const clear = () => {
 			treeData.value = selectData.value
-			emit('clear')
+			nextTick(()=>{
+				changeSelectedNode()
+				emit('clear')
+			})
 			// if(!props.hasConfirm){
 			// 	emit('clear')
 			// }
@@ -145,6 +227,7 @@ const TreeSelect = defineComponent({
 			newVal => {
 				if (!isEqual(newVal, selectData.value)) {
 					selectData.value = newVal
+					!isOpen.value && changeSelectedNode()
 				}
 			},
 			{ immediate: true,deep:true }
@@ -179,6 +262,14 @@ const TreeSelect = defineComponent({
 			},
 			{ immediate: true }
 		)
+		watch(
+			()=>props.data,
+			() => {
+				updateSource()
+				!isOpen.value && changeSelectedNode()
+			},
+			{ immediate: true }
+		)
 		const treeChange = (ids: selectIds[], node: TreeNode, data: any) => {
 			// 单选且初始化时不再触发change事件
 			// if(!multiple && !data) return
@@ -194,6 +285,9 @@ const TreeSelect = defineComponent({
 		const blur = ()=>{
 			select.value?.blur()
 		}
+		const focus = ()=>{
+			select.value?.focus()
+		}
 		const selectOptions = {
 			disabled,
 			multiple,
@@ -205,7 +299,10 @@ const TreeSelect = defineComponent({
 			onCancel: cancel,
 			onFocus: selectOpen,
 			onClear:clear,
-			onBlur:()=>emit("blur"),
+			onBlur:()=>{
+				isOpen.value = false
+				emit("blur")
+			},
 			onSearch: (word: string) => (search.value = word),
 			menuSize,
 			maxScrollHeight,
@@ -243,7 +340,7 @@ const TreeSelect = defineComponent({
 				<div class={Array.from(classNames.value)}>
 					<Select
 						ref="select"
-						options={options.value as Item[]}
+						options={nodeList.value as Item[]}
 						v-model={selectData.value}
 						isTree
 						{...selectOptions}
@@ -276,7 +373,8 @@ const TreeSelect = defineComponent({
 			select,
 			checkAll,
 			changeExpand,
-			blur
+			blur,
+			focus
 		}
 	},
 	render() {
