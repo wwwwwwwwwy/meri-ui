@@ -610,5 +610,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 Search]去掉输入字数限制
     - 组件[日期 DatePicker]新增confirmBtnAttr属性
     - 组件[树 Tree]处理虚拟树禁用属性兼容
--  待发版
+-  3.2.127
     - [级联选择 Cascader]多选新增hasConfirm属性（是否有确认、取消按钮）
