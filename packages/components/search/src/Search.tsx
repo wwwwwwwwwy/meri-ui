@@ -160,6 +160,9 @@ const Search = defineComponent({
 		watch(() => props.disabled, () => {
 			containerClassNames.value.add('disabled')
 		})
+		watch(() => props.modelValue, (nv) => {
+			modelValue.value = nv as string
+		})
 		// input 事件监听
 		const onInput = debounce((ev: Event) => {
 			const val = (ev.target as any).value
