@@ -604,13 +604,14 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[选择器 SelectHeader] 修复搜索问题
 -   3.2.123
 	-   组件[树 Tree][选择器 Select] 修复了部分性能问题及vue3新版本适配问题
--  3.2.125
+-   3.2.125
     - 组件[穿梭框 Transfer]修改样式问题
     - 组件[日期 DatePicker][级联选择 Cascader]暴露blur方法，用于隐藏下拉看板
     - 组件[选择器 Search]去掉输入字数限制
     - 组件[日期 DatePicker]新增confirmBtnAttr属性
     - 组件[树 Tree]处理虚拟树禁用属性兼容
--  3.2.127
+-   3.2.127
     - [级联选择 Cascader]多选新增hasConfirm属性（是否有确认、取消按钮）
--  待发版
+-   3.2.128
     - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加searchSlot插槽用以自定义搜索结果；树选择暴露focus方法；树节点色值修复
+    - 指令[vEllipsis] vEllipsis添加销毁取消监听 
