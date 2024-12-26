@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-12-17 18:50:12
+ * @LastEditTime: 2024-12-26 16:30:09
  */
 import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -15,13 +15,15 @@ const handleFun = (el: any, binding: any) => {
 		instance: null
 	})
 	el.PopoverEllipsisObj = createObj()
-	let enterTimer = ref(0)
-	let levelTimer = ref(0)
+	let enterTimer = 0
+	let levelTimer = 0
 	let oFragment: DocumentFragment
 	const options = binding.value || {}
 	let app: any = null
 	function clear() {
-		el.PopoverEllipsisObj.instance = null
+		if (el.PopoverEllipsisObj) {
+			el.PopoverEllipsisObj.instance = null
+		}
 		app?.unmount()
 		app = null
 	}
@@ -44,7 +46,7 @@ const handleFun = (el: any, binding: any) => {
 					class: ['ellipsis-popover', ...(options.class || [])],
 					onMouseEnter: () => {
 						if (options?.enterable == undefined || options?.enterable) {
-							clearTimeout(levelTimer.value)
+							clearTimeout(levelTimer)
 						}
 					},
 					onMouseLeave: () => {
@@ -79,17 +81,17 @@ const handleFun = (el: any, binding: any) => {
 	el.addEventListener(
 		'mouseenter',
 		() => {
-			clearTimeout(levelTimer.value)
+			clearTimeout(levelTimer)
 			if (el.getAttribute('ellipsis-disabled') === 'true') return
 			if (hasEllipsis()) {
-				enterTimer.value = window.setTimeout(() => {
+				enterTimer = window.setTimeout(() => {
 					app = createAppFun()
 					if (el.PopoverEllipsisObj) {
 						el.PopoverEllipsisObj.instance = app.mount(oFragment as any)
 						document.body.appendChild(oFragment)
 						el.PopoverEllipsisObj.instance?.manuallyOpen()
 					}
-					clearTimeout(enterTimer.value)
+					clearTimeout(enterTimer)
 				}, binding.value?.time || 400)
 			}
 		},
@@ -98,12 +100,12 @@ const handleFun = (el: any, binding: any) => {
 	el.addEventListener(
 		'mouseleave',
 		() => {
-			clearTimeout(enterTimer.value)
-			clearTimeout(levelTimer.value)
+			clearTimeout(enterTimer)
+			clearTimeout(levelTimer)
 			if (hasEllipsis()) {
-				levelTimer.value = window.setTimeout(() => {
-					el.PopoverEllipsisObj.instance?.manuallyHide()
-					clearTimeout(levelTimer.value)
+				levelTimer = window.setTimeout(() => {
+					el.PopoverEllipsisObj?.instance?.manuallyHide()
+					clearTimeout(levelTimer)
 					nextTick(() => {
 						clear()
 					})
@@ -117,8 +119,10 @@ export const vEllipsis: any = {
 	mounted(el: any, binding: any) {
 		handleFun(el, binding)
 	},
-	unmounted(el: any) {
+	beforeUnmount(el: any) {
 		el.PopoverEllipsisObj?.instance?.manuallyHide()
 		el.PopoverEllipsisObj = null
+		el.removeEventListener('mouseenter', null)
+		el.removeEventListener('mouseleave', null)
 	}
 }
