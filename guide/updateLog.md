@@ -612,6 +612,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[树 Tree]处理虚拟树禁用属性兼容
 -   3.2.127
     - [级联选择 Cascader]多选新增hasConfirm属性（是否有确认、取消按钮）
--   3.2.129
+-   3.2.130
     - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加searchSlot插槽用以自定义搜索结果；树选择暴露focus方法；树节点色值修复
-    - 指令[vEllipsis] vEllipsis添加销毁取消监听 
+    - 指令[vEllipsis] vEllipsis添加销毁取消监听
