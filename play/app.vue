@@ -11,32 +11,27 @@
 	</m-popover>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
-export default defineComponent({
-	setup() {
-		const data: Ref<any[]> = ref([])
-		function dig(path = '0', level = 2) {
-			const list: any[] = []
-			for (let i = 0; i < 10; i += 1) {
-				const key = `${path}-${i}55555555555555555555555555555555555555555555555555555555555555`
-				const treeNode: any[][number] = {
-					name: key,
-					id: key
-				}
-
-				if (level > 0) {
-					treeNode.children = dig(key, level - 1)
-				}
-
-				list.push(treeNode)
-			}
-			return list
+<script lang="ts" setup>
+import { ref, Ref } from 'vue'
+const data: Ref<any[]> = ref([])
+function dig(path = '0', level = 2) {
+	const list: any[] = []
+	for (let i = 0; i < 10; i += 1) {
+		const key = `${path}-${i}55555555555555555555555555555555555555555555555555555555555555`
+		const treeNode: any[][number] = {
+			name: key,
+			id: key
 		}
-		data.value = dig()
-		return { data }
+
+		if (level > 0) {
+			treeNode.children = dig(key, level - 1)
+		}
+
+		list.push(treeNode)
 	}
-})
+	return list
+}
+data.value = dig()
 </script>
 
 <style lang="less" scoped></style>
