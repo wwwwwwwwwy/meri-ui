@@ -87,7 +87,9 @@ const MonthTypePanel = defineComponent({
                     id: i.toString(),
                     name: `${i}月`,
                     disabled: (!!attrs.scopeStart && dayjs(actualValue).isBefore(dayjs(attrs.scopeStart as string))) ||
-                        (!!attrs.scopeEnd && dayjs(actualValue).isAfter(dayjs(attrs.scopeEnd as string)))
+                        (!!attrs.scopeEnd && dayjs(actualValue).isAfter(dayjs(attrs.scopeEnd as string))),
+                    scopeEndDisabled: !!attrs.scopeStart && (dayjs(actualValue).add(1,'month').format('YYYY.MM') === attrs.scopeStart) || actualValue === '2050.12',
+                    scopeStartDisabled: !!attrs.scopeEnd && (dayjs(actualValue).subtract(1,'month').format('YYYY.MM') === attrs.scopeEnd) || actualValue === '1900.1'
                 })
             }
             return _.chunk(list, 3);
@@ -227,7 +229,12 @@ const MonthTypePanel = defineComponent({
                                                         )
                                                     ]}
                                                 >
-                                                    <div class={['year-node']}>
+                                                    <div class={[
+                                                        'year-node',
+                                                        tdItem.disabled && 'node-disabled',
+                                                        tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
+                                                        tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
+                                                    ]}>
                                                         <span
                                                             class={['year-node__text',
                                                                 helpIsCurrentMonth(tdItem.id) && 'today',
