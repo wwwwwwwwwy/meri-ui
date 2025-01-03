@@ -227,7 +227,6 @@ const TreeSelect = defineComponent({
 			newVal => {
 				if (!isEqual(newVal, selectData.value)) {
 					selectData.value = newVal
-					!isOpen.value && changeSelectedNode()
 				}
 			},
 			{ immediate: true,deep:true }
@@ -238,6 +237,7 @@ const TreeSelect = defineComponent({
 			() => {
 					if(!isEqual(treeData.value, selectData.value)){
 						treeData.value = selectData.value
+						!isOpen.value && changeSelectedNode()
 						// popover未渲染元素时 代替树组件触发change事件 兼容没有初次触发的问题
 						if(!tree.value){
 							emit("change",treeData.value)

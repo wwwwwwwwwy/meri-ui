@@ -85,7 +85,9 @@ const YearTypePanel = defineComponent({
                     type: endYear - i < 2 ? 'next' : '', // 是否是下个看板的年份
                     disabled: (!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) ||
                         (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string)),
-                    singleDisabled: disabledDate.includes(i.toString())
+                    singleDisabled: disabledDate.includes(i.toString()),
+                    scopeEndDisabled: !!attrs.scopeStart && (parseInt(attrs.scopeStart as string) - 1  === i) || i === 2051,
+                    scopeStartDisabled: !!attrs.scopeEnd && (parseInt(attrs.scopeEnd as string) + 1  === i) || i === 1980
                 })
             }
             return _.chunk(list, 3);
@@ -100,6 +102,7 @@ const YearTypePanel = defineComponent({
                 title: `${startYear}年 - ${endYear}年`,
             };
         })
+
         /*计算属性 - end*/
 
         // 监听开始、结束时间
@@ -234,7 +237,12 @@ const YearTypePanel = defineComponent({
                                                         )
                                                     ]}
                                                 >
-                                                    <div class={['year-node']}>
+                                                    <div class={[
+                                                        'year-node',
+                                                        tdItem.disabled && !tdItem.singleDisabled && 'node-disabled',
+                                                        tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
+                                                        tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
+                                                    ]}>
                                                         {(tdItem.disabled || tdItem.singleDisabled) && attrs.sigleDisabledDateTips ? (
                                                             <m-popover
                                                                 enterable={false}

@@ -2,26 +2,66 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-12-17 18:50:12
+ * @LastEditTime: 2024-12-27 18:52:33
  */
 import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
 import Scrollbar from '../scrollbar/src/scrollbar'
 import { uniqueId } from 'lodash'
 let controller = new AbortController()
+let oFragment: DocumentFragment
+oFragment = document.createDocumentFragment()
+function hasEllipsis(el: HTMLElement, binding: any) {
+	let isExceed = el.scrollWidth > el.offsetWidth
+	if (!binding.value?.y) {
+		isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
+	}
+	return isExceed
+}
 const handleFun = (el: any, binding: any) => {
+	let app: any = null
+	let enterTimer = 0
+	let levelTimer = 0
+	const options = binding.value || {}
+
 	const createObj = () => ({
 		id: uniqueId('PopoverEllipsisObj-'),
-		instance: null
+		instance: null,
+		mouseenter() {
+			clearTimeout(levelTimer)
+			if (el.getAttribute('ellipsis-disabled') === 'true') return
+			if (hasEllipsis(el, binding)) {
+				enterTimer = window.setTimeout(() => {
+					app = createAppFun()
+					if (el.PopoverEllipsisObj) {
+						el.PopoverEllipsisObj.instance = app.mount(oFragment as any)
+						document.body.appendChild(oFragment)
+						el.PopoverEllipsisObj.instance?.manuallyOpen()
+					}
+					clearTimeout(enterTimer)
+				}, binding.value?.time || 400)
+			}
+		},
+		mouseleave() {
+			clearTimeout(enterTimer)
+			clearTimeout(levelTimer)
+			if (hasEllipsis(el, binding)) {
+				levelTimer = window.setTimeout(() => {
+					el.PopoverEllipsisObj?.instance?.manuallyHide()
+					clearTimeout(levelTimer)
+					nextTick(() => {
+						clear()
+					})
+				}, binding.value?.time || 400)
+			}
+		}
 	})
 	el.PopoverEllipsisObj = createObj()
-	let enterTimer = ref(0)
-	let levelTimer = ref(0)
-	let oFragment: DocumentFragment
-	const options = binding.value || {}
-	let app: any = null
+
 	function clear() {
-		el.PopoverEllipsisObj.instance = null
+		if (el.PopoverEllipsisObj) {
+			el.PopoverEllipsisObj.instance = null
+		}
 		app?.unmount()
 		app = null
 	}
@@ -37,14 +77,14 @@ const handleFun = (el: any, binding: any) => {
 					showArrow: false,
 					theme: 'darkTransparent',
 					trigger: 'manually',
-					isOpen: ref(false),
+					isOpen: false,
 					autoUpdatePosition: false,
 					appdenTo: 'body',
 					...options,
 					class: ['ellipsis-popover', ...(options.class || [])],
 					onMouseEnter: () => {
 						if (options?.enterable == undefined || options?.enterable) {
-							clearTimeout(levelTimer.value)
+							clearTimeout(levelTimer)
 						}
 					},
 					onMouseLeave: () => {
@@ -68,56 +108,16 @@ const handleFun = (el: any, binding: any) => {
 			)
 		)
 	}
-	function hasEllipsis() {
-		let isExceed = el.scrollWidth > el.offsetWidth
-		if (!binding.value?.y) {
-			isExceed = el.scrollWidth > el.offsetWidth || el.scrollHeight > el.offsetHeight
-		}
-		return isExceed
-	}
-	oFragment = document.createDocumentFragment()
-	el.addEventListener(
-		'mouseenter',
-		() => {
-			clearTimeout(levelTimer.value)
-			if (el.getAttribute('ellipsis-disabled') === 'true') return
-			if (hasEllipsis()) {
-				enterTimer.value = window.setTimeout(() => {
-					app = createAppFun()
-					if (el.PopoverEllipsisObj) {
-						el.PopoverEllipsisObj.instance = app.mount(oFragment as any)
-						document.body.appendChild(oFragment)
-						el.PopoverEllipsisObj.instance?.manuallyOpen()
-					}
-					clearTimeout(enterTimer.value)
-				}, binding.value?.time || 400)
-			}
-		},
-		{ signal: controller.signal }
-	)
-	el.addEventListener(
-		'mouseleave',
-		() => {
-			clearTimeout(enterTimer.value)
-			clearTimeout(levelTimer.value)
-			if (hasEllipsis()) {
-				levelTimer.value = window.setTimeout(() => {
-					el.PopoverEllipsisObj.instance?.manuallyHide()
-					clearTimeout(levelTimer.value)
-					nextTick(() => {
-						clear()
-					})
-				}, binding.value?.time || 400)
-			}
-		},
-		{ signal: controller.signal }
-	)
+	el.addEventListener('mouseenter', el.PopoverEllipsisObj.mouseenter, { signal: controller.signal })
+	el.addEventListener('mouseleave', el.PopoverEllipsisObj.mouseleave, { signal: controller.signal })
 }
 export const vEllipsis: any = {
 	mounted(el: any, binding: any) {
 		handleFun(el, binding)
 	},
-	unmounted(el: any) {
+	beforeUnmount(el: any) {
+		el.removeEventListener('mouseenter', el.PopoverEllipsisObj?.mouseenter)
+		el.removeEventListener('mouseleave', el.PopoverEllipsisObj?.mouseleave)
 		el.PopoverEllipsisObj?.instance?.manuallyHide()
 		el.PopoverEllipsisObj = null
 	}

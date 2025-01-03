@@ -44,7 +44,9 @@ const DateTypePanel = defineComponent({
             type?: string,
             actualMonth?: number,
             actualYear?: number,
-            disabled?: Boolean
+            disabled?: Boolean,
+            scopeEndDisabled?:Boolean,
+            scopeStartDisabled?:Boolean
         }
 
         // 范围 - 结束日期年、月下拉框选中项
@@ -180,6 +182,9 @@ const DateTypePanel = defineComponent({
                     if (props.isRange && maxAllowedDays && props.selectResult.startTime && !props.selectResult.endTime) {
                         (dayjs(actualValue).isAfter(dayjs(props.selectResult.startTime).add(maxAllowedDays, 'day')) || dayjs(actualValue).isBefore(dayjs(props.selectResult.startTime).subtract(maxAllowedDays, 'day'))) && (item.disabled = true)
                     }
+
+                   item.scopeEndDisabled = !!attrs.scopeStart && (dayjs(actualValue).add(1,'day').format('YYYY.MM.DD') === attrs.scopeStart) || actualValue === '2051.1.7';
+                   item.scopeStartDisabled = !!attrs.scopeEnd && (dayjs(actualValue).subtract(1,'day').format('YYYY.MM.DD') === attrs.scopeEnd) || actualValue === '1899.12.31'
                 }
                 list.push(item)
             }
@@ -414,6 +419,9 @@ const DateTypePanel = defineComponent({
                                             >
                                                 <div
                                                     class={['date-node',
+                                                        tdItem.disabled && 'node-disabled',
+                                                        tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
+                                                        tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
                                                     ]}
                                                 >
                                                     <span
