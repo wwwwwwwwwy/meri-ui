@@ -616,6 +616,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加searchSlot插槽用以自定义搜索结果；树选择暴露focus方法；树节点色值修复
 -   3.2.130
     - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加searchSlot插槽用以自定义搜索结果；树选择暴露focus方法；树节点色值修复
-    - 指令[vEllipsis] vEllipsis添加销毁取消监听
--   待发版
+    - 指令[v-ellipsis] vEllipsis添加销毁取消监听
+-   3.2.131
     - 组件[日期 DatePicker]修改禁用样式
+    - 指令[v-ellipsis] 修复v-ellipsis移除时不判断是否超出,直接关闭popover
