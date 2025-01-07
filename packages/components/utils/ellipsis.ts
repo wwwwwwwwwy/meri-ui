@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-12-27 18:52:33
+ * @LastEditTime: 2025-01-07 17:59:40
  */
 import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -45,15 +45,13 @@ const handleFun = (el: any, binding: any) => {
 		mouseleave() {
 			clearTimeout(enterTimer)
 			clearTimeout(levelTimer)
-			if (hasEllipsis(el, binding)) {
-				levelTimer = window.setTimeout(() => {
-					el.PopoverEllipsisObj?.instance?.manuallyHide()
-					clearTimeout(levelTimer)
-					nextTick(() => {
-						clear()
-					})
-				}, binding.value?.time || 400)
-			}
+			levelTimer = window.setTimeout(() => {
+				el.PopoverEllipsisObj?.instance?.manuallyHide()
+				clearTimeout(levelTimer)
+				nextTick(() => {
+					clear()
+				})
+			}, binding.value?.time || 400)
 		}
 	})
 	el.PopoverEllipsisObj = createObj()
@@ -116,6 +114,7 @@ export const vEllipsis: any = {
 		handleFun(el, binding)
 	},
 	beforeUnmount(el: any) {
+		el.PopoverEllipsisObj?.mouseleave?.()
 		el.removeEventListener('mouseenter', el.PopoverEllipsisObj?.mouseenter)
 		el.removeEventListener('mouseleave', el.PopoverEllipsisObj?.mouseleave)
 		el.PopoverEllipsisObj?.instance?.manuallyHide()
