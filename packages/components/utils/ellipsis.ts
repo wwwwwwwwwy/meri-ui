@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2025-01-07 17:59:40
+ * @LastEditTime: 2025-01-08 13:58:29
  */
 import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -10,7 +10,10 @@ import Scrollbar from '../scrollbar/src/scrollbar'
 import { uniqueId } from 'lodash'
 let controller = new AbortController()
 let oFragment: DocumentFragment
-oFragment = document.createDocumentFragment()
+if (typeof document !== 'undefined') {
+	// 区分运行环境，防止docs打包报错
+	oFragment = document?.createDocumentFragment()
+}
 function hasEllipsis(el: HTMLElement, binding: any) {
 	let isExceed = el.scrollWidth > el.offsetWidth
 	if (!binding.value?.y) {
@@ -105,6 +108,9 @@ const handleFun = (el: any, binding: any) => {
 				}
 			)
 		)
+	}
+	if (!oFragment) {
+		oFragment = document?.createDocumentFragment()
 	}
 	el.addEventListener('mouseenter', el.PopoverEllipsisObj.mouseenter, { signal: controller.signal })
 	el.addEventListener('mouseleave', el.PopoverEllipsisObj.mouseleave, { signal: controller.signal })

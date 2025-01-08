@@ -97,7 +97,7 @@ sidebarDepth: 2
 
 ### 保存拖拽后的列宽以及表头显示隐藏的设置
 
-<demo src="./test/BaseTableSetChange" langue="vue"  title="修改表格信息后的回调" desc="通过修改表格信息后的回调来进行，保存相关的值来保证重新渲染之后还保留修改后的痕迹">
+<demo src="./test/BaseTableSetChange.vue" langue="vue"  title="修改表格信息后的回调" desc="通过修改表格信息后的回调来进行，保存相关的值来保证重新渲染之后还保留修改后的痕迹">
 </demo>
 
 ### 自定义列宽（有分割线的情况）
