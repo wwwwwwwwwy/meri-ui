@@ -1,6 +1,7 @@
 <template>
 	<div>
-		<m-dropdown :options="options" text="Dropdown List" @optionClick="optionClick"> </m-dropdown>
+		<m-dropdown :options="options" :disabled="true" text="Dropdown List" @optionClick="optionClick"> </m-dropdown>&nbsp;
+		<m-dropdown type="button" :disabled="true" :options="options" text="Dropdown List" @optionClick="optionClick"> </m-dropdown>
 	</div>
 	<div>
 		<m-dropdown

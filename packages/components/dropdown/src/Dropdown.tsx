@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-06-26 14:16:50
+ * @LastEditTime: 2025-01-10 17:04:14
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue'
 import Popover from '../../popover'
@@ -34,7 +34,7 @@ export default defineComponent({
 			get() {
 				return props.modelValue
 			},
-			set() {}
+			set() { }
 		})
 
 		// 弹框的实例
@@ -82,8 +82,8 @@ export default defineComponent({
 					color: showDropdown.value
 						? 'var(--primary-color)'
 						: isHover.value
-						? 'var(--primary-color)'
-						: 'var(--gray-400)'
+							? 'var(--primary-color)'
+							: 'var(--gray-400)'
 				}
 			}
 		})
@@ -129,17 +129,17 @@ export default defineComponent({
 		const button = () => {
 			return (
 				<>
-					<button class="m-dropdown-button m-button" onClick={this.btnClick}>
+					<button disabled={this.disabled} class="m-dropdown-button m-button  " onClick={this.btnClick}>
 						{this.text}
 					</button>
-					<button class="m-dropdown-button m-button">{arrow()}</button>
+					<button disabled={this.disabled} class="m-dropdown-button m-button  ">{arrow()}</button>
 				</>
 			)
 		}
 		const content = this.type === 'text' ? text() : button()
 		const tirggerAttrs = {
 			...this.$attrs,
-			class: ['m-dropdown', 'dropdown-' + this.type, this.showDropdown ? 'open' : ''],
+			class: ['m-dropdown', 'dropdown-' + this.type, this.showDropdown ? 'open' : '', this.disabled ? 'is-disabled' : ''],
 			onMouseenter: () => {
 				this.isHover = true
 			},
