@@ -157,8 +157,13 @@ const Search = defineComponent({
 			// TODO:什么时候显示建议
 			// openPopup.value = !!suggestions.value.length && !!modelValue.value?.length && !props.triggerOnFocus
 		})
-		watch(() => props.disabled, () => {
-			containerClassNames.value.add('disabled')
+		watch(() => props.disabled, (value:boolean) => {
+			if(value){
+				containerClassNames.value.add('disabled')
+			}else{
+				containerClassNames.value.delete('disabled')
+			}
+			
 		})
 		watch(() => props.modelValue, (nv) => {
 			modelValue.value = nv as string
