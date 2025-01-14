@@ -620,7 +620,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.131
     - 组件[日期 DatePicker]修改禁用样式
     - 指令[v-ellipsis] 修复v-ellipsis移除时不判断是否超出,直接关闭popover
--   待发版
+-   3.3.0
     - 组件[搜索 Search]修改动态disabled问题
     - 组件[树 Tree]修复暂无内容最小高度问题
     - 组件[树选择 TreeSelect]修复confirm事件中未返回父级id问题
