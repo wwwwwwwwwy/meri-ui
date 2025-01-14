@@ -1,8 +1,8 @@
 <!--
  * @Author: Devin
  * @Date: 2022-06-15 11:17:07
- * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-12-26 17:42:31
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2025-01-14
 -->
 <template>
 	<m-tree defaultExpandAll :data="data" ref="tree" virtual :height="300"> </m-tree>
@@ -16,8 +16,8 @@ export default defineComponent({
 		const data: Ref<TreeNode[]> = ref([])
 		function dig(path = '0', level = 2) {
 			const list: TreeNode[] = []
-			for (let i = 0; i < 5; i += 1) {
-				const key = `${path}-${i}55555555555555555555555555555555555555555555555555555555555555`
+			for (let i = 0; i < 10; i += 1) {
+				const key = `${path}-${i}`
 				const treeNode: TreeNode[][number] = {
 					name: key,
 					id: key

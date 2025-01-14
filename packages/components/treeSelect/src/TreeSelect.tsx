@@ -201,7 +201,21 @@ const TreeSelect = defineComponent({
 			selectData.value = treeData.value
 			if(selectData.value!==props.modelValue){
 				emit('update:modelValue', selectData.value)
-				emit('confirm',selectData.value)
+				let changeIds = _.cloneDeep(selectData.value)
+				if(!props.checkStrictly && props.returnParentNode){
+						let list:Array<{lv:number,v:string}> = []
+						selectData.value.forEach(item => {
+								let target = nodeMap.value[item] as TreeNode
+								list.push({lv:target.lv,v:target[props.nodeKey]})
+								let parent = target.parent
+								while(parent && parent.checked==='checked'){
+										list.push({lv:parent.lv,v:parent[props.nodeKey]})
+										parent = parent.parent
+								}
+						});
+						changeIds = [...new Set(list.sort((a,b)=>a.lv-b.lv).map(i=>i.v))]
+				}
+				emit('confirm',changeIds)
 			}
 
 		}
