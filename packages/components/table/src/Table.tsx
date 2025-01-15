@@ -57,8 +57,6 @@ import { useZIndex } from '../../utils/z-index'
 
 const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon
 
-console.log(meriIcon)
-
 const Table = defineComponent({
 	name: 'Table',
 	props: tableProps,
@@ -118,9 +116,11 @@ const Table = defineComponent({
 		// 当前的表格数据(对树形数据进行扁平化)
 		const dataSourceMap = ref<Map<string, Row>>(new Map())
 		// 记录当前的全局各级菜单是否有子级（需要根据全局的同层级来计算的是否需要预留展开收起的宽度）
-		const dataSrouceLevelFoldingMap = ref<Map<string, boolean>>(new Map())
+		const dataSrouceLevelFoldingMap = ref<Map<number, boolean>>(new Map())
 		// 记录当前的全局各级是否有复选框（需要根据全局的同层级来计算的是否需要预留展开收起的宽度）
-		const dataSrouceLevelCheckMap = ref<Map<string, boolean>>(new Map())
+		const dataSrouceLevelCheckMap = ref<Map<number, boolean>>(new Map())
+		// 每级的偏移距离
+		const dataSrouceLevelPaddingLeft = ref<Map<number, number>>(new Map())
 		// 当前的表格数据de
 		const tableDataSource = ref<Row[]>([])
 		// 每次计算完成时候的表格数据进行备份（用于还原默认排序）
@@ -138,6 +138,60 @@ const Table = defineComponent({
 
 		// 当前渲染tbody 的 key
 		const tbodyKey = ref(0)
+
+		/**
+		 *
+		 * @param dataSrouceLevelFoldingMap 每级展开收起的状态
+		 * @param dataSrouceLevelCheckMap 每级复选框的状态
+		 * @returns
+		 */
+		const getLevelPaddingLeft = (
+			dataSrouceLevelFoldingMap: Map<number, boolean>,
+			dataSrouceLevelCheckMap: Map<number, boolean>
+		) => {
+			// 每次计算前清空
+			dataSrouceLevelPaddingLeft.value.clear()
+
+			for (const [level, value] of dataSrouceLevelFoldingMap) {
+				// 初始偏移量为 0
+				let left = 0
+
+				// 从第二级开始计算（第一级不需要偏移）
+				if (level) {
+					// 默认每级的偏移量为24px
+					left += 24 * level
+					// 获取父级的层级
+					const parentLevel = level - 1
+
+					// 如果父级的展开收起状态和当前状态不一致
+					if (dataSrouceLevelFoldingMap.get(parentLevel) != dataSrouceLevelFoldingMap.get(level)) {
+						left += 24
+					}
+
+					if (dataSrouceLevelCheckMap.get(parentLevel) != dataSrouceLevelCheckMap.get(level)) {
+						left += 24
+					}
+				}
+
+				dataSrouceLevelPaddingLeft.value.set(level, left)
+			}
+
+
+			// const padding = []
+			// for (const [id, row] of dataSourceMap.value.entries()) {
+			// 	if (row.level === 0) {
+			// 		padding.push(0)
+			// 	} else {
+			// 		const parent = dataSourceMap.value.get(row.parent)
+			// 		if (parent) {
+			// 			padding.push(parent.paddingLeft + 24)
+			// 		} else {
+			// 			padding.push(0)
+			// 		}
+			// 	}
+			// }
+			// return padding
+		}
 
 		// 监听传入的表头信息进行格式划分
 		watch(
@@ -188,6 +242,8 @@ const Table = defineComponent({
 					)
 				)
 
+				// 根据每级的复选状态和展开收起状态计算树形表格每个层级的间距
+				getLevelPaddingLeft(dataSrouceLevelFoldingMap.value, dataSrouceLevelCheckMap.value)
 				// 对计算完后的数据进行备份（用于还原默认排序）
 				tableDataSourceBak.value = [...tableDataSource.value]
 			},
@@ -419,7 +475,7 @@ const Table = defineComponent({
 			} else {
 				if (refTable.value) {
 					const rect = refTable.value.getBoundingClientRect()
-					console.log(rect)
+
 					// 弹窗对应的变量
 					tooltipStyle = {
 						position: 'fixed',
@@ -624,9 +680,6 @@ const Table = defineComponent({
 
 		// 渲染表头
 		const renderHeader = () => {
-
-
-			console.log(levelGroupColumns.value);
 			return (
 				<div class="meri-table-header">
 					<div class="meri-table-header-scroll" ref={refHeader} onScroll={scroll as any}>
@@ -726,7 +779,7 @@ const Table = defineComponent({
 
 			const paddingLeftStyle = colIndex
 				? {}
-				: GetTreePaddingLeftStyle(row, dataSrouceLevelFoldingMap.value, dataSrouceLevelCheckMap.value)
+				: GetTreePaddingLeftStyle(row, dataSrouceLevelPaddingLeft.value)
 
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 

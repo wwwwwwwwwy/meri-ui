@@ -626,5 +626,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[树选择 TreeSelect]修复confirm事件中未返回父级id问题
 -   3.3.1
     - 组件[下拉菜单 Dropdown] 样式修改
--   待发版
+-   3.3.2
     - 组件[日期 DatePicker]range类型新增底部操作插槽(footerOperate)；新增手动修改看板开始、结束时间事件
+    - 组件[表格 Table] 表格新增allExpand属性用于控制树形表格全部展开收起

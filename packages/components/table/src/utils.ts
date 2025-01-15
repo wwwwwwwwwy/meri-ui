@@ -47,27 +47,16 @@ export const GetMergeAttrs = (
  * @param row 当前行
  * @returns
  */
-export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelFoldingMap: Map<string, boolean>, dataSrouceLevelCheckMap: Map<string, boolean>) => {
+export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Map<number, number>) => {
 
 	const style: CSSProperties = {}
 
-
 	if (isNumber(row.level)) {
-		let width = 0
-		// 不同层级的行，需要增加24px的偏移量
-		width += row.level * 24
-
-		// 如果当前行没有子级
-		if (!row.children || row.children.length === 0) {
-			// 如果当前行有子级，但是同级有，需要保留位置
-			if (dataSrouceLevelFoldingMap.get(row.level.toString())) {
-				width += 24
-			} else if (dataSrouceLevelFoldingMap.get((row.level - 1).toString())) {
-				// 如果父级有进行相关缩进也需要保留位置（保证子级和父级能进行对齐）
-				width += 24
-			}
-		}
-		style.paddingLeft = `${width}px`
+		const left = dataSrouceLevelPaddingLeft.get(row.level);
+		// if (!dataSrouceLevelPaddingLeft.get(row.level)) { 
+		// 	debugger;
+		// }
+		if (left)style.paddingLeft = `${left}px`
 	}
 
 	return style
@@ -565,8 +554,8 @@ export const setColsFixed = (levelGroupColumns: Column[][], left = 48) => {
 export const getGroupRows = (
 	rows: Row[],
 	dataSourceMap: Map<string, Row>,
-	dataSrouceLevelFoldingMap: Map<string, boolean>,
-	dataSrouceLevelCheckMap: Map<string, boolean>,
+	dataSrouceLevelFoldingMap: Map<number, boolean>,
+	dataSrouceLevelCheckMap: Map<number, boolean>,
 	lienHeight: number,
 	borderWidth = 1
 ) => {
@@ -579,6 +568,14 @@ export const getGroupRows = (
 
 	const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
 		const total = []
+
+		if (dataSrouceLevelFoldingMap.get(level) === undefined) { 
+			dataSrouceLevelFoldingMap.set(level, false);
+		}
+
+		if (dataSrouceLevelCheckMap.get(level) === undefined) {
+			dataSrouceLevelCheckMap.set(level, false);
+		}
 
 		for (const item of rows) {
 			const row = { ...item }
@@ -600,11 +597,11 @@ export const getGroupRows = (
 			// 如果当前行需要展开子级在保存全局的状态
 			if (Array.isArray(row.children)) {
 				// 保存到当前层级是否包含子级
-				dataSrouceLevelFoldingMap.set(level.toString(), true)
+				dataSrouceLevelFoldingMap.set(level, true)
 			}
 
 			if (row.checkbox) {
-				dataSrouceLevelCheckMap.set(level.toString(), true)
+				dataSrouceLevelCheckMap.set(level, true)
 			}
 
 			if (Array.isArray(row.children) && row.children.length) {
