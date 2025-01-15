@@ -213,7 +213,13 @@ const DateTypePanel = defineComponent({
             let startTime = dayjs(`${newValue}.${selectedMonth.value}.01`).format('YYYY.MM.DD');
             // 当前选中月的最后一天
             let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
-            emit('handlePanelShowChange', {startTime, endTime})
+            // 看板上的第一个单元格对象
+            let panelFirstItem = rows.value[0][0]
+            let panelLastItem = rows.value[5][6]
+
+            const startTimeA = `${panelFirstItem.actualYear}.${panelFirstItem.actualMonth}.${panelFirstItem.value}`
+            const endTimeA = `${panelLastItem.actualYear}.${panelLastItem.actualMonth}.${panelLastItem.value}`
+            emit('handlePanelShowChange', {startTime, endTime,startTimeA,endTimeA})
         }, {immediate: true})
 
         // 监听月份变更
@@ -222,7 +228,12 @@ const DateTypePanel = defineComponent({
             let startTime = dayjs(`${selectedYear.value}.${newValue}.01`).format('YYYY.MM.DD');
             // 当前选中月的最后一天
             let endTime = dayjs(startTime).endOf('month').format('YYYY.MM.DD')
-            emit('handlePanelShowChange', {startTime, endTime})
+            // 看板上的第一个单元格对象
+            const panelFirstItem = rows.value[0][0]
+            const panelLastItem = rows.value[5][6]
+            const startTimeA = `${panelFirstItem.actualYear}.${panelFirstItem.actualMonth}.${panelFirstItem.value}`
+            const endTimeA = `${panelLastItem.actualYear}.${panelLastItem.actualMonth}.${panelLastItem.value}`
+            emit('handlePanelShowChange', {startTime, endTime,startTimeA,endTimeA})
         }, {immediate: true})
 
         /*事件 - 开始*/

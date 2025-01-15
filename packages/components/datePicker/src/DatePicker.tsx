@@ -23,7 +23,7 @@ const DatePicker = defineComponent({
     name: 'DatePicker',
     inheritAttrs: false,
     props: DatePickerProps,
-    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear'],
+    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear','rangSelected'],
     components: {
         IconMeriActionCalendar,
         IconMeriComponentCancel,
@@ -237,6 +237,7 @@ const DatePicker = defineComponent({
                 // singlePanel = true:切换年份时清空placeholder
                 placeholderRange.value = props.placeholder
             }
+            emit('rangSelected',{startTime, endTime})
         }
 
         // 事件 - 日期+时间点选择回调
@@ -280,6 +281,14 @@ const DatePicker = defineComponent({
                 scopeEnd: dayjs(end).isValid() ? dayjs(end).format(scopeFormat) : ''
             }
         }
+
+        // 事件 - 手动设置看板选中时间
+        const handleSetRangeSelected = ({startTime,endTime}) => {
+            // console.log(rangeRef.value)
+            rangeRef.value.handleSetRangeSelected({startTime,endTime})
+        }
+
+        const rangeRef = ref(null)
 
         const renderUI = () => {
             // UI - 选中结果
@@ -347,8 +356,9 @@ const DatePicker = defineComponent({
                             onChange: handleChange,
                             onCancle: blur,
                             onRangeSelected: handleRangeSelected,
-                            onDatetimeSelected: handleDatetimeSelected
-                        })
+                            onDatetimeSelected: handleDatetimeSelected,
+                            ref:rangeRef,
+                        },slots)
                     )}
                 </div>
             )
@@ -382,7 +392,8 @@ const DatePicker = defineComponent({
         return {
             renderUI,
             dateType,
-            blur
+            blur,
+            handleSetRangeSelected
         }
     },
     render() {

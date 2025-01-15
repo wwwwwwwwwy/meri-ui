@@ -120,7 +120,10 @@ const YearTypePanel = defineComponent({
         // 监听顶部时间范围切换
         watch(() => bannerYearText.value, (newValue) => {
             const {startYear, endYear} = newValue;
-            emit('handlePanelShowChange', {startTime: startYear.toString(), endTime: endYear.toString()})
+            // 看板上的第一个单元格对象
+            const panelFirstItem = rows.value[0][0]
+            const panelLastItem = rows.value[3][2]
+            emit('handlePanelShowChange', {startTime: startYear.toString(), endTime: endYear.toString(),startTimeA:panelFirstItem.id,endTimeA:panelLastItem.id})
         }, {deep: true, immediate: true})
 
 

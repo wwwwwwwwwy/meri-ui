@@ -393,9 +393,127 @@ const DaterangePanel = defineComponent({
             }
         })
 
+
+        // 事件 - 手动更改
+        const handleSetRangeSelected = ({startTime, endTime}) => {
+            // 帮助 - 设置firstPanel、secondPanel
+            const helpSetPanelSelected = (rStart, rEnd) => {
+                const helpGetRangeBetween = (selectValue) => {
+                    // debugger
+                    // 1. 选中项在同一个看板上：年、月相同
+                    const firstStart = firstPanelShow.value.startTime
+                    const firstEnd = firstPanelShow.value.endTime
+                    const firstStartA = firstPanelShow.value.startTimeA
+                    const firstEndA = firstPanelShow.value.endTimeA
+                    const secondStart = secondPanelShow.value.startTime
+                    const secondEnd = secondPanelShow.value.endTime
+                    const secondStartA = secondPanelShow.value.startTimeA
+                    const secondEndA = secondPanelShow.value.endTimeA
+
+                    const isBetweenFirst = selectValue && !(dayjs(selectValue).isAfter(dayjs(firstEnd)) || firstStart && dayjs(selectValue).isBefore(dayjs(firstStart)));
+                    const isBetweenSecond = selectValue && !(dayjs(selectValue).isAfter(dayjs(secondEnd)) || secondStart && dayjs(selectValue).isBefore(dayjs(secondStart)));
+                    const isBetweenFirstA = selectValue && !(dayjs(selectValue).isAfter(dayjs(firstEndA)) || firstStartA && dayjs(selectValue).isBefore(dayjs(firstStartA)));
+                    const isBetweenSecondA = selectValue && !(dayjs(selectValue).isAfter(dayjs(secondEndA)) || secondStartA && dayjs(selectValue).isBefore(dayjs(secondStartA)));
+
+                    const bResult = {isFirst: false, isSecond: false}
+                    bResult.isFirst = isBetweenFirst || (!isBetweenSecond && isBetweenFirstA)
+                    bResult.isSecond = isBetweenSecond || (!isBetweenFirst && isBetweenSecondA)
+
+                    return bResult
+                }
+
+                firstPanel.value = {startTime: '', endTime: ''}
+                secondPanel.value = {startTime: '', endTime: ''}
+                const isFirstRstart = helpGetRangeBetween(rStart).isFirst
+                const isSecondRstart = helpGetRangeBetween(rStart).isSecond;
+                const isFirstRend = helpGetRangeBetween(rEnd).isFirst
+                const isSecondRend = helpGetRangeBetween(rEnd).isSecond
+                if (rStart && rEnd) {
+                    // 1. 开始结束时间在第一个看板上
+                    if (isFirstRstart && isFirstRend) {
+                        firstPanel.value = {startTime: rStart, endTime: rEnd}
+                        return
+                    }
+                    // 2. 开始结束时间在第二个看板上
+                    if (isSecondRstart && isSecondRend) {
+                        secondPanel.value = {startTime: rStart, endTime: rEnd}
+                        return;
+                    }
+                    // 3. 开始结束时间在不同看板上
+                        // 3.1 开始时间在第一个看板、结束时间在第二个看板
+                    if (isFirstRstart && isSecondRend) {
+                        firstPanel.value = {startTime: rStart, endTime: ''};
+                        secondPanel.value = {startTime: rEnd, endTime: ''};
+                        return;
+                    }
+                      // 3.2 结束时间在第一个看板、开始时间在第二个看板
+                    if (isSecondRstart && isFirstRend) {
+                        secondPanel.value = {startTime: rStart, endTime: ''};
+                        firstPanel.value = {startTime: rEnd, endTime: ''};
+                        return;
+                    }
+                    // 4. 开始时间只有一个在看板上
+                    // 4.1 结束时间不在看板上
+                    if (!isFirstRend && !isSecondRend) {
+                        // 4.1.1 开始时间在第一个看板上
+                        if (isFirstRstart) {
+                            firstPanel.value.startTime = rStart
+                            secondPanel.value.startTime = rEnd
+                            // 4.1.2 开始时间在第二个看板上
+                        } else if (isSecondRstart) {
+                            secondPanel.value = {startTime: rStart, endTime: rEnd};
+                        }
+                        return;
+                    }
+                    // 4.2 开始时间不在看板上
+                    if (!isFirstRstart && !isSecondRstart) {
+                        // 4.2.1 结束时间在第一个看板上
+                        if (isFirstRend) {
+                            // firstPanel.value.startTime = rEnd
+                            // secondPanel.value.startTime = rStart
+                            firstPanel.value = {startTime: rStart, endTime: rEnd}
+                            // 4.2.2 结束时间在第二个看板上
+                        } else if (isSecondRend) {
+                            secondPanel.value.startTime = rEnd
+                            firstPanel.value.startTime = rStart
+                        }
+                    }
+                } else if (rStart) {
+                    isFirstRstart && (firstPanel.value.startTime = rStart)
+                    isSecondRstart && (secondPanel.value.startTime = rStart)
+                }
+            }
+
+            if (props.type === typeList.DATETIMERANGE) {
+                // 3. 天 + 时间点
+                const sList = startTime.split(' ');
+                const eList = endTime.split(' ');
+                const sd = sList.length ? sList[0] : '';
+                const st = sList.length > 1 ? sList[1] : '';
+                const ed = eList.length ? eList[0] : '';
+                const et = eList.length > 1 ? eList[1] : '';
+                const startMonth = dayjs(sd).format('YYYY.MM');
+                const endMonth = dayjs(ed).format('YYYY.MM');
+
+                // st && et && (timeValue.value = `${st}-${et}`);
+                if (st && et) {
+                    firstTimeValue.value = st;
+                    secondTimeValue.value = et;
+                }
+                helpSetPanelSelected(sd, ed)
+            } else {
+                if (!dayjs(startTime).isValid() && dayjs(endTime).isValid()) return;
+                helpSetPanelSelected(startTime, endTime)
+            }
+
+            // 触发父组件看板日期选中
+            emit('rangeSelected', confirmResult.value)
+        }
+
         const renderUI = () => {
             return (
                 <div
+                    ref="dateRangePanel"
                     class={[
                         'm-date-range-panel',
                     ]}
@@ -456,6 +574,7 @@ const DaterangePanel = defineComponent({
                                 class={['m-date-range-panel__operate_time', !isShowTimePicker.value && !(selectResult.value.startTime && selectResult.value.endTime) ? 'disabled' : '']}
                                 onClick={handleTimePickerSwitch}
                             >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
+                        {slots?.footerOperate?.()}
                         <div class="m-date-range-panel__operate_btn">
                             <MButton
                                 onClick={handleCancle}
@@ -492,7 +611,8 @@ const DaterangePanel = defineComponent({
             renderUI,
             selectResult,
             dateType,
-            isShowTimePicker
+            isShowTimePicker,
+            handleSetRangeSelected
         }
     },
     render() {

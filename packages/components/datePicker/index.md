@@ -76,6 +76,10 @@ sidebarDepth: 2
 <demo src="./test/beforeConfirmClick.vue" langue="vue"  title="" desc="范围类型点击确定前的拦截，用于需要特殊处理是否允许回显选中结果的情况">
 </demo>
 
+### range类型手动修改看板选中时间
+<demo src="./test/lock.vue" langue="vue"  title="" desc="结合底部插槽，可实现锁定周期功能">
+</demo>
+
 ## API
 
 ### Attributes
@@ -112,3 +116,14 @@ sidebarDepth: 2
 | blur    | event                             | 使选择器的输入框失去焦点, 并隐藏下拉框                              |
 | focus   | event                             | 使选择器的输入框获取焦点, 并打开下拉框                             |
 
+### Slots
+
+| 名称    | 默认 | 说明         |
+| :------ |:---| :----------- |
+| footerOperate | 无  |底部左下角插槽
+
+### Exposes
+
+| 名称    | 说明                 | 类型      |
+| :------ |:-------------------|:--------|
+| handleSetRangeSelected | 手动修改range看板开始、结束时间 | ({startTime:string,endTime:string})=>void

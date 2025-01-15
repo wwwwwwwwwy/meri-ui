@@ -12,7 +12,7 @@ import {DaterangePanelProps} from './DaterangePanelProps'
 const MonthTypePanel = defineComponent({
     name: "MonthTypePanel",
     props: DaterangePanelProps,
-    emits: ['change', 'handleMouseenter', 'handleClear'],
+    emits: ['change', 'handleMouseenter', 'handleClear','handlePanelShowChange'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
@@ -109,12 +109,16 @@ const MonthTypePanel = defineComponent({
             }
         }, {deep: true})
 
-        watch(() => selectedYear.value, () => {
+        watch(() => selectedYear.value, (newValue:any) => {
             // 范围singlePanel=true
             if (attrs.singlePanel && startTimeResult.value && !endTimeResult.value) {
                 emit('handleClear')
             }
-        })
+            const startTime = `${newValue}.01`
+            const endTime = `${newValue}.12`
+            emit('handlePanelShowChange', {startTime, endTime,startTimeA:startTime,endTimeA:endTime})
+
+        },{immediate: true})
 
         /*事件 - 开始*/
         // 事件 - 年份切换
