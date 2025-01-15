@@ -356,6 +356,12 @@ export const checkboxDefaultMerge = {
 	default: true
 }
 
+
+export const allExpand = {
+	type: Boolean as PropType<boolean>,
+	default: false
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -380,5 +386,6 @@ export default {
 	emptyText,
 	tooltipPosition,
 	showHeaderCheckbox,
-	checkboxDefaultMerge
+	checkboxDefaultMerge,
+	allExpand
 }

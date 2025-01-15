@@ -51,7 +51,7 @@ export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelFoldingMap: Map
 
 	const style: CSSProperties = {}
 
-	console.log(row.level);
+
 	if (isNumber(row.level)) {
 		let width = 0
 		// 不同层级的行，需要增加24px的偏移量

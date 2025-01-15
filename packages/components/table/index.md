@@ -127,6 +127,11 @@ sidebarDepth: 2
 <demo src="./test/RreeTable.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+### 普通树形表格整体展开收起
+
+<demo src="./test/RreeTableAllExpand.vue" langue="vue"  title="树形行内容整体展开收起" desc="通过属性控制树形表格整体展开收起">
+</demo>
+
 ### 普通树形表格滚动至对应行
 
 <demo src="./test/RreeTableScroll.vue" langue="vue"  title="滚动至对应行" desc="调用表格暴露的scrollToById方法将表格体内容滚动至对应行">

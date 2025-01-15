@@ -55,7 +55,7 @@ import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 import { isFunction } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 
-const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon;
+const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon
 
 console.log(meriIcon)
 
@@ -179,7 +179,13 @@ const Table = defineComponent({
 			[dataSource, lineHeight],
 			([dataSource, lineHeight]) => {
 				tableDataSource.value = Array.from(
-					getGroupRows(dataSource, dataSourceMap.value, dataSrouceLevelFoldingMap.value,dataSrouceLevelCheckMap.value, lineHeight)
+					getGroupRows(
+						dataSource,
+						dataSourceMap.value,
+						dataSrouceLevelFoldingMap.value,
+						dataSrouceLevelCheckMap.value,
+						lineHeight
+					)
 				)
 
 				// 对计算完后的数据进行备份（用于还原默认排序）
@@ -554,6 +560,7 @@ const Table = defineComponent({
 			const headerFun = () => {
 				return (
 					<>
+						{props.allExpand && !index ? allExpand() : null}
 						<span class={classList} v-ellipsis={bind}>
 							{col.title}
 						</span>
@@ -617,6 +624,9 @@ const Table = defineComponent({
 
 		// 渲染表头
 		const renderHeader = () => {
+
+
+			console.log(levelGroupColumns.value);
 			return (
 				<div class="meri-table-header">
 					<div class="meri-table-header-scroll" ref={refHeader} onScroll={scroll as any}>
@@ -630,7 +640,7 @@ const Table = defineComponent({
 											// 第一行渲染复选框
 											showHeaderCheckbox && !index ? renderHeaderCheckBox() : null
 										}
-										{rows.map(col =>
+										{rows.map((col, index) =>
 											GetShowOfColumn(col) ? renderColumn(col, index, showHeaderCheckbox) : null
 										)}
 									</tr>
@@ -843,6 +853,39 @@ const Table = defineComponent({
 			return (
 				<div class="meri-table-body-arrow meri-table-body-arrow-hover" onClick={e => toggleOpen(e, row)}>
 					{row.open ? <IconMeriComponentArrowDown size={24} /> : <IconMeriComponentArrowRight size={24} />}
+				</div>
+			)
+		}
+
+		const allExpandStateComputed = computed({
+			get() {
+				for (const [id, row] of dataSourceMap.value.entries()) {
+					if (!row.open) {
+						return false
+					}
+				}
+
+				return true
+			},
+			set(bool: boolean) {
+				// 修改所有行的展开收起状态
+				for (const [id, row] of dataSourceMap.value.entries()) {
+					row.open = bool
+				}
+			}
+		})
+
+		const allExpand = () => {
+			return (
+				<div
+					class="meri-table-body-arrow meri-table-body-arrow-hover"
+					onClick={() => (allExpandStateComputed.value = !allExpandStateComputed.value)}
+				>
+					{allExpandStateComputed.value ? (
+						<IconMeriComponentArrowDown size={24} />
+					) : (
+						<IconMeriComponentArrowRight size={24} />
+					)}
 				</div>
 			)
 		}
