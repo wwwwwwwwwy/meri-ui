@@ -629,3 +629,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.2
     - 组件[日期 DatePicker]range类型新增底部操作插槽(footerOperate)；新增手动修改看板开始、结束时间事件
     - 组件[表格 Table] 表格新增allExpand属性用于控制树形表格全部展开收起
+-   3.3.3
+    - 组件[表格 Table] 修改树形表格缩进规则
