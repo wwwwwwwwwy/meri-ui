@@ -635,3 +635,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[消息弹出框 MessageBox] 新增state属性loading
 -   3.3.5
     - 组件[表格 Table] 1.修改设置列的交互方式，新增重置取消确定按钮，可针对选中状态排序进行取消重置
+-   3.3.6
+    - 组件[表格 Table] 1.修改设置列的交互方式，新增取消确定按钮的回调事件

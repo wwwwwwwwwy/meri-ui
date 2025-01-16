@@ -60,7 +60,15 @@ const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentA
 const Table = defineComponent({
 	name: 'Table',
 	props: tableProps,
-	emits: ['checkedChange', 'sortChange', 'rowClick', 'expandChange', 'tableSetChange'],
+	emits: [
+		'checkedChange',
+		'sortChange',
+		'rowClick',
+		'expandChange',
+		'tableSetChange',
+		'tableSetSumit',
+		'tableSetCancel'
+	],
 	setup(props, { slots, attrs, emit, expose }) {
 		let { columns, dataSource, colunmMinWidth, checkbox, setting, disableSelectAll } = toRefs(props)
 
@@ -175,7 +183,6 @@ const Table = defineComponent({
 
 				dataSrouceLevelPaddingLeft.value.set(level, left)
 			}
-
 
 			// const padding = []
 			// for (const [id, row] of dataSourceMap.value.entries()) {
@@ -349,7 +356,7 @@ const Table = defineComponent({
 			for (const row of rows) {
 				if (props.treeLinkage) {
 					// 上下级联动取出所有的子级
-					const items = linkageChangeCheckState(row)
+					const items = linkageChangeCheckState(row, row.checked, false)
 					result.push(...items)
 				} else {
 					// 点击当前行
@@ -707,6 +714,8 @@ const Table = defineComponent({
 							resizable={props.resizable}
 							columns={groupColumns.value}
 							tbody={refBody.value}
+							onCancel={(columns: Column[]) => emit('tableSetCancel', columns)}
+							onSubmit={(columns: Column[]) => emit('tableSetSumit', columns)}
 						></TableSetting>
 					) : null}
 				</div>
@@ -777,9 +786,7 @@ const Table = defineComponent({
 		const renderBodyRowCell = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
 			const textStyle = GetTextStyle(col)
 
-			const paddingLeftStyle = colIndex
-				? {}
-				: GetTreePaddingLeftStyle(row, dataSrouceLevelPaddingLeft.value)
+			const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row, dataSrouceLevelPaddingLeft.value)
 
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 

@@ -9,6 +9,7 @@ export const DefaultAlign = 'left'
 
 // 根据当前列的选中状态判断其是否已经显示
 export const GetShowOfColumn = (col: Column) => {
+
 	if (col.onlyShow) return true
 
 	if (col.checked === CheckboxState.checked) return true
@@ -481,7 +482,7 @@ export const setColSpan = (cols: Column[][]) => {
 export const setChecked = (cols: Column[][]) => {
 	for (const columns of [...cols].reverse()) {
 		for (const col of columns) {
-			col.checked = getCheckStateFromChildren(col, CheckboxState.checked)
+			col.checked = getCheckStateFromChildren(col, CheckboxState.checked,true)
 		}
 	}
 }
@@ -784,7 +785,7 @@ export const linkageChangeCheckState = (row: Row | Column, state: CheckboxState,
  * @param col 当前行或列
  * @param state 默认的状态
  */
-export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxState.checked,sel:boolean) => {
+export const getCheckStateFromChildren = (col: Column | Row, state : CheckboxState,sel:boolean) => {
 	// 已经选中的数量
 	let checked = 0
 	// 未被选中的数据

@@ -36,7 +36,7 @@ const TableSetting = defineComponent({
 			type: Function as PropType<() => void>
 		}
 	},
-	emits: [],
+	emits: ['submit', 'cancel'],
 	setup(props, { slots, attrs, emit }) {
 		// 当前弹窗显示
 		const open = ref(false)
@@ -183,16 +183,16 @@ const TableSetting = defineComponent({
 
 			deep(columns.value)
 
-			close();
+			close()
+
+			emit('cancel', columns.value)
 		}
 
 		const reset = () => {
 			const deep = (items: Column[]) => {
 				for (const item of items) {
 					item.selChecked = item.initChecked
-					item.checked = item.initChecked
 					item.selSort = item.initSort
-					item.currntSort = item.initSort
 
 					if (item.children && item.children.length) {
 						deep(item.children)
@@ -230,6 +230,8 @@ const TableSetting = defineComponent({
 			props.tableSetChange && props.tableSetChange()
 
 			close()
+
+			emit('submit', columns.value)
 		}
 
 		/**

@@ -6,7 +6,8 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true" :disableSelectAll="true">
+		<m-table :columns="list" :dataSource="data" @tableSetCancel="log" @tableSetSumit="log"
+			:setting="true" :checkbox="true">
 		</m-table>
 	</div>
 </template>
@@ -20,6 +21,12 @@ export default defineComponent({
 
 	},
 	setup() {
+
+		const log = (...args: any) => { 
+			console.log("new")
+			console.log(...args);
+		}
+		
 		const data = ref(
 			_.range(20).map(index => {
 				return {
@@ -46,7 +53,7 @@ export default defineComponent({
 			}))
 		)
 
-		return { list, data }
+		return { list, data, log }
 	}
 })
 </script>

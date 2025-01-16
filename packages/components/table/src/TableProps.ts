@@ -210,7 +210,7 @@ export type Row = {
 	// 给虚拟表格计算的高度
 	size?: number
 	// 是否已经被选中
-	checked?: CheckboxState
+	checked: CheckboxState
 	// 行内复选框
 	checkbox?: boolean
 	// 当前行是否展开
