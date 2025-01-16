@@ -14,10 +14,10 @@ export default defineComponent({
 	setup(props, { slots, emit, attrs, expose }) {
 		const state = reactive({
 			visible: false,
-			type: 'confirm'
+			type: 'confirm',
+			loading: false
 		})
 		const { visible } = toRefs(state)
-		const loading = ref(false)
 		const { nextZIndex } = useZIndex()
 		const zIndex = ref<number>(nextZIndex())
 		// 设置显示隐藏
@@ -33,7 +33,7 @@ export default defineComponent({
 			state.type = 'confirm'
 			if (props.beforeClose) {
 				if (props.hasLoading) {
-					loading.value = true
+					state.loading = true
 				}
 				props.beforeClose?.(state.type, { state, setVisible }, () => {
 					setVisible(false)
@@ -90,8 +90,8 @@ export default defineComponent({
 								size: props.size,
 								type: props.type,
 								class: props.confirmButtonClass,
-								disabled: loading.value,
-								loading: loading.value
+								disabled: state.loading,
+								loading: state.loading
 							} as any)}
 							onClick={confirmButtonClick}
 						>
