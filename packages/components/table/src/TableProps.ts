@@ -98,6 +98,16 @@ export type Column = {
 	colWidth?: number
 	// 当前列在设置看板中是否展开
 	setViewOpen?: boolean
+	// 临时设置
+	selChecked?: CheckboxState
+	// 初始设置
+	initChecked?: CheckboxState
+	// 初始的顺序
+	initSort: number
+	// 当前的排序
+	currntSort: number
+	// 临时的排序
+	selSort: number
 } & Rect
 
 /**

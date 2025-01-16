@@ -56,6 +56,13 @@ const TableSetting = defineComponent({
 		const future_placeholder_index = ref(-1)
 
 		/**
+		 * 关闭弹窗
+		 */
+		const close = () => {
+			if (open.value) open.value = false
+		}
+
+		/**
 		 * 点击图标切换
 		 */
 		const onClick = () => {
@@ -71,7 +78,7 @@ const TableSetting = defineComponent({
 				if (refIcon.value.contains(event.srcElement)) return
 			}
 
-			if (open.value) open.value = false
+			close()
 		})
 
 		//
@@ -117,16 +124,16 @@ const TableSetting = defineComponent({
 			// 如果与之前位置相同不进行移位
 			if (oldIndex === targetIndex) return
 
-			// 处理对应的移动
+			// 处理对应的移动(只修改 selSort 的值不进行排序)
 			arrMoveTo(item, targetIndex, columns.value)
 			// 阻止拖拽后回落
 			e.preventDefault()
 			// 重新计算表头
-			if (reInitTableHeader) {
-				reInitTableHeader(columns.value)
+			// if (reInitTableHeader) {
+			// 	reInitTableHeader(columns.value)
 
-				props.tableSetChange && props.tableSetChange()
-			}
+			// 	props.tableSetChange && props.tableSetChange()
+			// }
 			// 清空预选的位置
 			future_placeholder_index.value = -1
 		}
@@ -160,21 +167,91 @@ const TableSetting = defineComponent({
 		const reInitTableHeader = inject<(items: Column[]) => void>('reInitTableHeader')
 
 		/**
-		 * 单个复现改变回调
-		 * @param item 当前列
-		 * @param state 被修改后台的装填
+		 * 回滚所有列的选中状态
 		 */
-		const onChange = (item: Column, state: CheckboxState) => {
-			if (item.onlyShow) return
+		const cancel = () => {
+			const deep = (items: Column[]) => {
+				for (const item of items) {
+					item.selChecked = item.checked
+					item.selSort = item.currntSort
 
-			linkageChangeCheckState(item, state)
+					if (item.children && item.children.length) {
+						deep(item.children)
+					}
+				}
+			}
 
-			// 重置表头
+			deep(columns.value)
+
+			close();
+		}
+
+		const reset = () => {
+			const deep = (items: Column[]) => {
+				for (const item of items) {
+					item.selChecked = item.initChecked
+					item.checked = item.initChecked
+					item.selSort = item.initSort
+					item.currntSort = item.initSort
+
+					if (item.children && item.children.length) {
+						deep(item.children)
+					}
+				}
+			}
+
+			deep(columns.value)
+		}
+
+		/**
+		 * 提交
+		 */
+		const submit = () => {
+			const deep = (items: Column[]) => {
+				for (const item of items) {
+					item.checked = item.selChecked
+					// 保存当前的排序
+					item.currntSort = item.selSort
+
+					if (item.children && item.children.length) {
+						deep(item.children)
+					}
+				}
+
+				items.sort((a, b) => a.currntSort - b.currntSort)
+			}
+
+			deep(columns.value)
+
 			if (reInitTableHeader) {
 				reInitTableHeader(columns.value)
 			}
 
 			props.tableSetChange && props.tableSetChange()
+
+			close()
+		}
+
+		/**
+		 * 单个复现改变回调
+		 * @param item 当前列
+		 * @param state 被修改后台的装填
+		 */
+		const onChange = (item: Column, state: CheckboxState) => {
+			// if (item.onlyShow) return
+			// linkageChangeCheckState(item, state)
+			// // 重置表头
+			// if (reInitTableHeader) {
+			// 	reInitTableHeader(columns.value)
+			// }
+			// props.tableSetChange && props.tableSetChange()
+		}
+
+		const onItemChange = (item: Column, state: CheckboxState) => {
+			if (item.onlyShow) return
+
+			// 变更父级与子级
+			linkageChangeCheckState(item, state, true)
 		}
 
 		const renderColums: (col: Column, index: number) => VNode = (col: Column, index: number) => {
@@ -199,9 +276,9 @@ const TableSetting = defineComponent({
 						draggable={props.resizable && draggable.value}
 						onClick={withModifiers(
 							() =>
-								onChange(
+								onItemChange(
 									col,
-									col.checked === CheckboxState.uncheck
+									col.selChecked === CheckboxState.uncheck
 										? CheckboxState.checked
 										: CheckboxState.uncheck
 								),
@@ -236,15 +313,15 @@ const TableSetting = defineComponent({
 						{/* 复选框操作显隐 */}
 						<CheckBox
 							onClick={() =>
-								onChange(
+								onItemChange(
 									col,
-									col.checked === CheckboxState.uncheck
+									col.selChecked === CheckboxState.uncheck
 										? CheckboxState.checked
 										: CheckboxState.uncheck
 								)
 							}
 							disabled={col.onlyShow}
-							modelValue={col.checked || CheckboxState.uncheck}
+							modelValue={col.selChecked || CheckboxState.uncheck}
 						>
 							{' '}
 							<span class="column-item-title">{col.title}</span>
@@ -256,6 +333,10 @@ const TableSetting = defineComponent({
 				</>
 			)
 		}
+
+		const listSort = computed(() => {
+			return [...columns.value].sort((a, b) => a.selSort - b.selSort)
+		})
 
 		return () => {
 			/**
@@ -274,7 +355,27 @@ const TableSetting = defineComponent({
 					{open.value ? (
 						<Teleport to="body">
 							<div style={position.value} ref={list} class="meri-table-setting-view">
-								{columns.value.map((col: Column, index) => renderColums(col, index))}
+								<div class="meri-table-setting-view-list">
+									{listSort.value.map((col: Column, index) => renderColums(col, index))}
+								</div>
+								<div class="meri-table-setting-view-footer">
+									<m-button onClick={reset} type="link" size="small">
+										重置
+									</m-button>
+									<span>
+										<m-button
+											class="meri-table-setting-view-footer-padding"
+											type="default"
+											size="small"
+											onClick={cancel}
+										>
+											取消
+										</m-button>
+										<m-button onClick={submit} type="primary" size="small">
+											确定
+										</m-button>
+									</span>
+								</div>
 							</div>
 						</Teleport>
 					) : null}

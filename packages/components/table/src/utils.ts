@@ -56,7 +56,7 @@ export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Ma
 		// if (!dataSrouceLevelPaddingLeft.get(row.level)) { 
 		// 	debugger;
 		// }
-		if (left)style.paddingLeft = `${left}px`
+		if (left) style.paddingLeft = `${left}px`
 	}
 
 	return style
@@ -341,6 +341,14 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 
 			const col = { level, fixed, parent, ...defineColumn(item) }
 
+			// 备份当前列的选中状态用于重置
+			col.selChecked = col.checked
+			col.initChecked = col.checked
+			// 保存当前的顺序用于重置
+			col.initSort = cols.indexOf(item); 
+			col.currntSort = col.initSort;
+			col.selSort = col.initSort; 
+
 			// 按照层级进行划分
 			if (levelGroupColumns[col.level]) {
 				levelGroupColumns[col.level].push(col)
@@ -382,6 +390,8 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 			return aValue - bValue
 		})
 	)
+
+	console.log(groupColumns)
 
 	return {
 		groupColumns,
@@ -569,7 +579,7 @@ export const getGroupRows = (
 	const deep = (rows: Row[], { level = 0, parent }: { level?: number; parent?: Row }) => {
 		const total = []
 
-		if (dataSrouceLevelFoldingMap.get(level) === undefined) { 
+		if (dataSrouceLevelFoldingMap.get(level) === undefined) {
 			dataSrouceLevelFoldingMap.set(level, false);
 		}
 
@@ -732,23 +742,27 @@ export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T
 /**
  * 联动修改父级及子集的状态
  * @param row 当前行
+ * @param state 需要修改的状态
+ * @param sel 是否临时修改
  */
-export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState) => {
+export const linkageChangeCheckState = (row: Row | Column, state: CheckboxState, sel: boolean) => {
 	const changes: (Row | Column)[] = []
 
 	changes.push(row)
 
+	const key = sel ? 'selChecked' : 'checked';
+
 	// 获取当前的选中状态
-	const newCheckState = state || getChangeCheckState(row.checked)
+	const newCheckState = state || getChangeCheckState(row[key])
 	// 修改当前行的状态
-	row.checked = newCheckState
+	row[key] = newCheckState
 	// 修改子集的状态
 	if (row.children && row.children.length) {
 		DeepChildren(
 			(item, parent) => {
 				changes.push(item)
 				if (parent) {
-					item.checked = parent.checked
+					item[key] = parent[key]
 				}
 			},
 			row.children,
@@ -759,7 +773,7 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
 	// 重新计算所有父级得状态
 	DeepParent(row, (parent, item) => {
 		changes.push(parent)
-		parent.checked = getCheckStateFromChildren(parent, CheckboxState.checked)
+		parent[key] = getCheckStateFromChildren(parent, CheckboxState.checked,sel)
 	})
 
 	return changes
@@ -770,7 +784,7 @@ export const linkageChangeCheckState = (row: Row | Column, state?: CheckboxState
  * @param col 当前行或列
  * @param state 默认的状态
  */
-export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxState.checked) => {
+export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxState.checked,sel:boolean) => {
 	// 已经选中的数量
 	let checked = 0
 	// 未被选中的数据
@@ -778,10 +792,12 @@ export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxSta
 	// 部分被选中的状态
 	let notNull = 0
 
+	const key = sel ? 'selChecked' : 'checked';
+
 	if (Array.isArray(col.children) && col.children.length) {
 		// 统计所有的状态
 		for (const item of col.children) {
-			switch (item.checked) {
+			switch (item[key]) {
 				case CheckboxState.checked:
 					checked++
 					break
@@ -803,7 +819,7 @@ export const getCheckStateFromChildren = (col: Column | Row, state = CheckboxSta
 		}
 	}
 
-	return col.checked || state
+	return col[key] || state
 }
 
 /**
@@ -828,6 +844,8 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
 export const arrMoveTo = (item: Column, index: number, arr: Column[]) => {
 	const { minIndex, maxIndex } = getDragScope(arr)
 
+	const bak = [...arr];
+
 	// 获取原有的位置
 	const oldIndex = arr.indexOf(item)
 
@@ -841,9 +859,13 @@ export const arrMoveTo = (item: Column, index: number, arr: Column[]) => {
 
 	index = oldIndex > index ? index : index - 1
 	// 删除原有的对象
-	arr.splice(oldIndex, 1)
+	bak.splice(oldIndex, 1)
 	// 将对象插入到新的文字
-	arr.splice(index, 0, item)
+	bak.splice(index, 0, item)
+
+	for (const item of bak) {
+		item.selSort = bak.indexOf(item);
+	}
 
 	return arr
 }
