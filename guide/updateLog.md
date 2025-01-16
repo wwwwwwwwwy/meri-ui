@@ -631,3 +631,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] 表格新增allExpand属性用于控制树形表格全部展开收起
 -   3.3.3
     - 组件[表格 Table] 修改树形表格缩进规则
+-   3.3.4
+    - 组件[消息弹出框 MessageBox] 新增state属性loading
