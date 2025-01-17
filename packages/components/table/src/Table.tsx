@@ -159,7 +159,7 @@ const Table = defineComponent({
 		) => {
 			// 每次计算前清空
 			dataSrouceLevelPaddingLeft.value.clear()
-
+			
 			for (const [level, value] of dataSrouceLevelFoldingMap) {
 				// 初始偏移量为 0
 				let left = 0
@@ -786,7 +786,14 @@ const Table = defineComponent({
 		const renderBodyRowCell = (row: Row, col: Column, rowIndex: number, colIndex: number) => {
 			const textStyle = GetTextStyle(col)
 
-			const paddingLeftStyle = colIndex ? {} : GetTreePaddingLeftStyle(row, dataSrouceLevelPaddingLeft.value)
+			const paddingLeftStyle = colIndex
+				? {}
+				: GetTreePaddingLeftStyle(
+						row,
+						dataSrouceLevelPaddingLeft.value,
+						dataSrouceLevelFoldingMap.value,
+						dataSrouceLevelCheckMap.value
+				  )
 
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 

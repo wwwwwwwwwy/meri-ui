@@ -48,15 +48,28 @@ export const GetMergeAttrs = (
  * @param row 当前行
  * @returns
  */
-export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Map<number, number>) => {
+export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Map<number, number>, dataSrouceLevelFoldingMap: Map<number, boolean>, dataSrouceLevelCheckMap: Map<number, boolean>) => {
 
 	const style: CSSProperties = {}
 
 	if (isNumber(row.level)) {
-		const left = dataSrouceLevelPaddingLeft.get(row.level);
-		// if (!dataSrouceLevelPaddingLeft.get(row.level)) { 
-		// 	debugger;
-		// }
+		// 获取基础的偏移量
+		let left = dataSrouceLevelPaddingLeft.get(row.level);
+
+
+		if (left) { 
+
+			// 如果第二级有折叠内容，但是当前行不需要折叠则需要留出折叠内容的宽度
+			if (dataSrouceLevelFoldingMap.get(row.level) && !row.children) { 
+				left += 24;
+			}
+
+			// 如果第二级有复选框内容，但是当前行不需要折叠则需要留出复选框内容的宽度
+			if (dataSrouceLevelCheckMap.get(row.level) && !row.checkbox) {
+				left += 24;
+			}
+		}
+		
 		if (left) style.paddingLeft = `${left}px`
 	}
 
@@ -391,8 +404,6 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 			return aValue - bValue
 		})
 	)
-
-	console.log(groupColumns)
 
 	return {
 		groupColumns,
