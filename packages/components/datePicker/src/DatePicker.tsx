@@ -307,7 +307,7 @@ const DatePicker = defineComponent({
                     onClick={handleClickTrigger}
                 >
                     <IconMeriActionCalendar
-                        color="#1B2129"
+                        color={props.disabled ? 'var(--gray-400)' : 'var(--gray-900)'}
                         class="date-icon"
                     />
                     {props.caption && <span class="m-date-picker__result_caption">{props.caption}</span>}

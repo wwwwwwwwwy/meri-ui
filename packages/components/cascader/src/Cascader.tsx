@@ -485,7 +485,7 @@ const Cascader: any = defineComponent({
                 }
                 // 2. 末级选中，更改父级选中状态
                 !props.checkStrictly && item.parent && helpSetParentChecked(item.parent.children, item.parent)
-                if(!props.hasConfirm) {
+                if (!props.hasConfirm) {
                     emit(
                         'update:modelValue',
                         multipleSelected.value.map(val => val.id)
@@ -587,7 +587,7 @@ const Cascader: any = defineComponent({
                     helpSetSearchPlaceholder()
                 }
 
-                if(props.hasConfirm) {
+                if (props.hasConfirm) {
                     multipleSelectedHasConfirm.value = _.cloneDeep(multipleSelected.value)
                 }
 
@@ -595,8 +595,17 @@ const Cascader: any = defineComponent({
                 nextTick(() => {
                     refTriggerInput?.value?.focus()
                     multipleSearchInput?.value?.focus()
+                    // 设置当前选中项滚动到看板中间
+                    if(!props.multiple) {
+                        selectParentIds.value?.reverse()?.forEach((idItem, idIndex) => {
+                            const scrollDomItem = document.getElementsByClassName('m-scrollbar__box')[idIndex]
+                            if (itemList.length > idIndex && scrollDomItem) {
+                                const rIndex = itemList[idIndex].findIndex(item => item.id === idItem)
+                                scrollDomItem.scrollTop = (40 * rIndex - 80)
+                            }
+                        })
+                    }
                 })
-
 
                 emit('focus')
             } else {
@@ -614,7 +623,7 @@ const Cascader: any = defineComponent({
                     helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue, true)
                 }
                 //4.多选有确认按钮，选中项重置
-                if(props.hasConfirm) {
+                if (props.hasConfirm) {
                     multipleSelectedHasConfirm.value = _.cloneDeep(multipleSelected.value)
                     // // 初始化数据
                     helpSetDataInit(props.options)
@@ -958,7 +967,7 @@ const Cascader: any = defineComponent({
                             {Array.isArray(props.options) && props.options.length ? itemList.map((o: any, level: number) => {
                                 return (
                                     <MScrollbar
-                                        maxHeight={216}
+                                        height={216}
                                         class="m-cascader__list-box-scrollbar">
                                         <div
                                             class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
@@ -1020,8 +1029,15 @@ const Cascader: any = defineComponent({
                         </div>
                     )}
                     {props.hasConfirm && (<div class="m-cascader__confirm-footer">
-                        <m-button size="small" onClick={blur}>取消</m-button>
-                        <m-button type="primary" size="small" onClick={handleMultipleConfirm}>确定</m-button>
+                        <m-button
+                            size="small"
+                            onClick={blur}>取消
+                        </m-button>
+                        <m-button
+                            type="primary"
+                            size="small"
+                            onClick={handleMultipleConfirm}>确定
+                        </m-button>
                     </div>)}
                 </div>
             )
