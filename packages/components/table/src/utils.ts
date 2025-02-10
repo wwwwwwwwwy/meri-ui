@@ -757,7 +757,7 @@ export const DeepParent = <T extends Parent<T>>(item: T, cb: (parent: T, item: T
  * @param state 需要修改的状态
  * @param sel 是否临时修改
  */
-export const linkageChangeCheckState = (row: Row | Column, state: CheckboxState, sel: boolean) => {
+export const linkageChangeCheckState = (row: Row | Column, state: CheckboxState | undefined, sel: boolean) => {
 	const changes: (Row | Column)[] = []
 
 	changes.push(row)
