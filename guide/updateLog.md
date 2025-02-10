@@ -641,3 +641,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] 修改树形表格对齐的逻辑，修复2级节点，部分有展开收起，部分没有展开收起文字没有对齐的问题
 -   待发版
     - 组件[日期 DatePicker] 修改整体禁用样式
+    - 组件[级联选择 Cascader] 新增选中项显示在看板中间功能
