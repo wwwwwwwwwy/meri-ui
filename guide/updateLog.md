@@ -646,3 +646,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.10
     - 组件[选择器 Select] 新增节点自定义插槽nodeSlot
     - 组件[树选择器 TreeSelect] 修复虚拟树节点初始化展开状态;修复搜索结果树型展示时节点交互问题
+-   待发版
+    - 组件[选择器 Select] 修复option空插槽问题
