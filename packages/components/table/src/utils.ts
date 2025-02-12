@@ -51,13 +51,12 @@ export const GetMergeAttrs = (
 export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Map<number, number>, dataSrouceLevelFoldingMap: Map<number, boolean>, dataSrouceLevelCheckMap: Map<number, boolean>) => {
 
 	const style: CSSProperties = {}
-
+	
 	if (isNumber(row.level)) {
 		// 获取基础的偏移量
 		let left = dataSrouceLevelPaddingLeft.get(row.level);
 
-
-		if (left) { 
+		if (isNumber(left)) { 
 
 			// 如果第二级有折叠内容，但是当前行不需要折叠则需要留出折叠内容的宽度
 			if (dataSrouceLevelFoldingMap.get(row.level) && !row.children) { 

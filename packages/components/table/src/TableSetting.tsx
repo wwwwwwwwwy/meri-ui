@@ -325,8 +325,7 @@ const TableSetting = defineComponent({
 							disabled={col.onlyShow}
 							modelValue={col.selChecked || CheckboxState.uncheck}
 						>
-							{' '}
-							<span class="column-item-title">{col.title}</span>
+							<span class="column-item-title" v-ellipsis>{col.title}</span>
 						</CheckBox>
 					</div>
 					{col.children && col.children.length && col.setViewOpen
