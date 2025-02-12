@@ -650,3 +650,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 Select] 修复option空插槽问题
 -   3.3.12
     - 组件[级联选择 Cascader] 选中项显示在看板中间功能bug修复
+-   3.3.13
+    - 组件[表格 Table] 修改树形表格第一级对齐的问题（第一行没有子级，其他行有子级，没有预留下拉按钮位置）
+    - 组件[表格 Table] 修改表头Tip 图标hover 效果修改为hover 背景颜色改变加圆角
+    - 组件[表格 Table] 修改表格列设置面板高度，滚动条样式
