@@ -456,6 +456,7 @@ const Select = defineComponent({
 					<div {...wrapperProps.value}>
 						{list.value.map(item => {
 							return (
+								slots.nodeSlot?
 								<MOption
 									notRequiredFilter
 									key={item.index}
@@ -465,6 +466,16 @@ const Select = defineComponent({
 									disabled={item.data.disabled || false}
 									itemHeight={props.itemHeight}
 								>{slots.nodeSlot?.(item.data)}</MOption>
+								:
+								<MOption
+									notRequiredFilter
+									key={item.index}
+									value={item.data[props.valueKey]}
+									label={item.data[props.labelKey]}
+									html={item.data.html}
+									disabled={item.data.disabled || false}
+									itemHeight={props.itemHeight}
+								></MOption>
 							)
 						})}
 					</div>
@@ -478,6 +489,7 @@ const Select = defineComponent({
 					key={searchVal.value}
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
+						slots.nodeSlot?
 						<MOption
 							notRequiredFilter
 							value={el[props.valueKey]}
@@ -485,6 +497,14 @@ const Select = defineComponent({
 							html={el.html}
 							disabled={el.disabled || false}
 						>{slots.nodeSlot?.(el)}</MOption>
+						:
+						<MOption
+							notRequiredFilter
+							value={el[props.valueKey]}
+							label={el[props.labelKey]}
+							html={el.html}
+							disabled={el.disabled || false}
+						></MOption>
 					))}
 				</MScrollbar>
 			)
