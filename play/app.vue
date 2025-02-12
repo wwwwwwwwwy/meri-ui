@@ -1,15 +1,8 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: chenpeng chenpeng1@persagy.com
- * @LastEditTime: 2023-07-07 18:55:16
--->
 <template>
 	<div class="container">
 		<m-table :columns="list" :dataSource="data" :setting="true" :checkbox="true">
-			<template #right>123</template>
+			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例</span></template>
 		</m-table>
-		<m-button @click="add" style="width: 100%">add</m-button>
 	</div>
 </template>
 
@@ -25,7 +18,7 @@ export default defineComponent({
 					id: `id-${index}`,
 					'0': index,
 					'1': 100 - index,
-					'2': `占位文字-${index}`,
+					'2': index,
 					'3': `占位文字-${index}`,
 					'4': `占位文字-${index}`,
 					'5': `占位文字`,
@@ -39,36 +32,33 @@ export default defineComponent({
 		const list = ref([
 			{
 				dataIndex: '0',
-				title: '序号',
+				title: `纯文字表头`,
 				weight: 1
 			},
 			{
 				dataIndex: '1',
-				title: '大小'
+				title: `注释表头1`,
+				desc: '注释内容1',
+				width: 200,
+				headerSlot: 'headerSlot'
 			},
 			{
 				dataIndex: '2',
-				title: `右对齐`,
+				title: `注释表头2`,
+				desc: '注释内容2',
+				width: 200,
+				descIcon: 'IconMeriActionPublish'
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头3`,
+				desc: '注释内容3',
 				weight: 1,
-				headerSlot: 'right'
+				descIcon: 'IconMeriActionSetting'
 			}
 		])
-		const add = () => {
-			const index = data.value.length
-			data.value.push({
-				id: `id-${index}`,
-				'0': index,
-				'1': 100 - index,
-				'2': `占位文字-${index}`,
-				'3': `占位文字-${index}`,
-				'4': `占位文字-${index}`,
-				'5': `占位文字`,
-				'6': `占位文字-${index}`,
-				'7': `占位文字`,
-				'8': `占位文字-${index}`
-			})
-		}
-		return { list, data, add }
+
+		return { list, data }
 	}
 })
 </script>
