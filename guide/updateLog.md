@@ -643,6 +643,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[日期 DatePicker] 修改整体禁用样式
     - 组件[级联选择 Cascader] 新增选中项显示在看板中间功能
     - 组件[表格 Table] 修改表格复选框失效的问题
--   待发版
+-   3.3.9
     - 组件[选择器 Select] 新增节点自定义插槽nodeSlot
     - 组件[树选择器 TreeSelect] 修复虚拟树节点初始化展开状态;修复搜索结果树型展示时节点交互问题
