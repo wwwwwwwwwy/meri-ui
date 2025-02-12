@@ -598,7 +598,7 @@ const Cascader: any = defineComponent({
                     // 设置当前选中项滚动到看板中间
                     if(!props.multiple) {
                         selectParentIds.value?.reverse()?.forEach((idItem, idIndex) => {
-                            const scrollDomItem = document.getElementsByClassName('m-scrollbar__box')[idIndex]
+                            const scrollDomItem = document.querySelectorAll('.m-cascader__list-box .m-scrollbar__box')[idIndex]
                             if (itemList.length > idIndex && scrollDomItem) {
                                 const rIndex = itemList[idIndex].findIndex(item => item.id === idItem)
                                 scrollDomItem.scrollTop = (40 * rIndex - 80)
