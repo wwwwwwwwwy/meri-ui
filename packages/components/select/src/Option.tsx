@@ -2,8 +2,8 @@
  * @Descripttion: option组件
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2023-11-15 14:46:14
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2025-02-12
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -83,6 +83,10 @@ const Option = defineComponent({
 			}
 		})
 
+		const height = computed((): string => {
+			if (!props.itemHeight) return '40px'
+			return props.itemHeight + 'px'
+		})
 		return () => {
 			const checkBox = (
 				<Checkbox
@@ -133,11 +137,11 @@ const Option = defineComponent({
 					{slots.default ? slotsRender : normalRender}
 				</Tips>
 			)
-
 			const item = (
 				<span
 					v-show={getIsShow.value}
 					class="m-select-menu-item"
+					style={{ height:height.value }}
 					data-checked={getIsCheck.value}
 					data-selected={getIsSelect.value}
 					data-disabled={props.disabled || false}

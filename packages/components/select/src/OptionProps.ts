@@ -21,7 +21,11 @@ export const optionProps = {
 	disabled: {
 		type: [Boolean] as PropType<boolean>,
 		default: false
-	}
+	},
+	itemHeight: {
+		type: [Number] as PropType<number>,
+		default: 40
+	},
 } as const
 
 /* 下拉框的插槽 */

@@ -39,6 +39,11 @@ sidebarDepth: 2
 <demo src="./test/virtual.vue" langue="vue"  title="用法说明" desc="通过 virtual 属性设置是否开启虚拟列表, 建议只有当数据量较大的时候开启虚拟列表,开启虚拟列表, 必须传入options属性">
 </demo>
 
+## 虚拟列表+节点自定义渲染的选择器
+
+<demo src="./test/virtualSlot.vue" langue="vue"  title="用法说明" desc="适合虚拟列表+节点样式自定义的业务场景,若单节点高度有改动需传itemHeight属性">
+</demo>
+
 ## 可自定义下拉列表宽度
 
 <demo src="./test/width.vue" langue="vue"  title="用法说明" desc="size属性控制触发器的宽度, menuSize 属性自定义下拉列表宽度,支持预设的string类型和number类型, 如果只设置size, 默认下拉列表和触发器同宽">
@@ -130,6 +135,7 @@ sidebarDepth: 2
 | empty       | 当下拉列表为空时显示的内容             |
 | panelHeader | 下拉框的 header                        |
 | panelFooter | 下拉框的 footer                        |
+| nodeSlot | 节点插槽                        |
 
 ### Function
 

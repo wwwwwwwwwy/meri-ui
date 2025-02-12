@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-12-24
+ * @LastEditTime: 2025-02-12
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -65,6 +65,7 @@ const Tree = defineComponent({
         }
         // 展开到节点
         const openNode = (node:TreeNode,openStatus:boolean=true)=>{
+            node.visible = true
             let parent = node.parent
             while(parent && !parent.open){
                 parent.open = true
@@ -90,6 +91,9 @@ const Tree = defineComponent({
                 // }
                 if (!(node.disabled && field === 'checked')) { 
                     node[field] = value
+                    if(field==='open'){
+                        node.visible = value
+                    }
                 }
                 if(!once && node[nodeChildren] && node[nodeChildren].length){
                     ids = [...ids,...treeChangeField(node[nodeChildren],field,value)]
@@ -277,6 +281,14 @@ const Tree = defineComponent({
                 // 若配置全部展开 则修改节点展开状态
                 if(props.defaultExpandAll){
                     treeChangeField(source.value,'open',true)
+                }else{
+                    // 根据父级节点展开状态展开节点
+                    nodeList.value.forEach((node:TreeNode)=>{
+                        if(node.parent && node.parent.open){
+                            openNode(node)
+                        }
+                    })
+
                 }
                 props.dataAutoSelect && changeSelectedNode()
                 updateCurrentNode()
@@ -438,7 +450,6 @@ const Tree = defineComponent({
             }else{
                 open()
             }
-
         }
         const hasChildren = (node:TreeNode)=>{
             if(props.lazy){
@@ -671,7 +682,7 @@ const Tree = defineComponent({
 
 
 
-        const searchTreeDataAll = ref([])
+        const searchTreeDataAll:Ref<TreeNode[]> = ref([])
         const searchTreeData = computed(()=>{
             return searchTreeDataAll.value.filter(i=>i.visible) || []
         })
@@ -686,18 +697,18 @@ const Tree = defineComponent({
         const searchTreeContainer = searchTreeInfo.containerProps
         const searchTreeWrapper = searchTreeInfo.wrapperProps
 
-        const deepFn = (list:Array<TreeNode>,parentIsTarget:boolean=false)=>{
+        const deepFn = (IList:Array<TreeNode>,parentIsTarget:boolean)=>{
             let arr:Array<TreeNode> = []
-            list.forEach((node)=>{
+            IList.forEach((node)=>{
                 node._tree_search_parentIsTarget = parentIsTarget
                 arr.push(node)
                 if(node[nodeChildren]&&node[nodeChildren].length){
-                    arr.concat(deepFn(node[nodeChildren],parentIsTarget || node._tree_search_istarget))
+                    arr = [...arr,...deepFn(node[nodeChildren],parentIsTarget || node._tree_search_istarget)]
                 }
             })
-            return arr.filter(i=>i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget)
+            return arr.filter(i=>i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget )
         }
-        watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
+        const updateSearchList = ()=>{
             if(hasFilter.value && props.searchAsTree){
                 nextTick(()=>{
                     let list = nodeList.value
@@ -738,10 +749,17 @@ const Tree = defineComponent({
                                 parent = parent.parent
                             }
                         }
+                        if(i.parent && !i.parent._tree_search_isOpen){
+                            i.visible = false
+                        }
                     })
-                    searchTreeDataAll.value = deepFn(list)
+                    // 只保留root节点即可
+                    searchTreeDataAll.value = deepFn(list.filter(i=>i.lv===0),false)
                 })
             }
+        }
+        watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
+            updateSearchList()
         },{immediate:true,deep:true})
         // 2、搜索结果树结构展示
         // const searchTreeData = props.searchAsTree?computed(()=>{

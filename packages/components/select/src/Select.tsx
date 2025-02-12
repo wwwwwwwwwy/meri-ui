@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-12-25
+ * @LastEditTime: 2025-02-12
  */
 import {
 	defineComponent,
@@ -193,7 +193,7 @@ const Select = defineComponent({
 
 		const getVirtualProp = computed(() => {
 			if (getIsEmpty.value) return { height: '0px' }
-			const dynamicHeight = 40 * getSearchOptions.value.length + 16
+			const dynamicHeight = props.itemHeight * getSearchOptions.value.length + 16
 			const staticHeight = props.maxScrollHeight || 308
 			return { height: `${dynamicHeight > staticHeight ? staticHeight : dynamicHeight}px`, padding: '8px 4px' }
 		})
@@ -353,7 +353,7 @@ const Select = defineComponent({
 
 		/* 虚拟列表设置属性 */
 		const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(getSearchOptions, {
-			itemHeight: 40,
+			itemHeight: props.itemHeight,
 			overscan: 20
 		})
 
@@ -463,7 +463,8 @@ const Select = defineComponent({
 									label={item.data[props.labelKey]}
 									html={item.data.html}
 									disabled={item.data.disabled || false}
-								></MOption>
+									itemHeight={props.itemHeight}
+								>{slots.nodeSlot?.(item.data)}</MOption>
 							)
 						})}
 					</div>
@@ -483,7 +484,7 @@ const Select = defineComponent({
 							label={el[props.labelKey]}
 							html={el.html}
 							disabled={el.disabled || false}
-						></MOption>
+						>{slots.nodeSlot?.(el)}</MOption>
 					))}
 				</MScrollbar>
 			)
@@ -517,7 +518,7 @@ const Select = defineComponent({
 				<div ref="popup" class="m-select-menu" style={{...getMenuSizeProp.value}}>
 					{slots.panelHeader?.()}
 					{panelSearch}
-					{slots.default ? (
+					{slots.default && !props.virtual ? (
 						<MScrollbar
 							ref="refPopupContent"
 							class="m-select-menu-content"

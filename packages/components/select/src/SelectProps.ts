@@ -144,6 +144,11 @@ export const selectProps = {
         type: Boolean as PropType<boolean>,
         default: false
     },
+    // 单节点高度，虚拟滚动时使用，默认40
+    itemHeight: {
+        type: Number as PropType<number>,
+        default: 40
+    },
     // 是否显示空插槽 此处可以自定义是否显示
     isShowEmpty: {
         type: Boolean as PropType<boolean | undefined>,
