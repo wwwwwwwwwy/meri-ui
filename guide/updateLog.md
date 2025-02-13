@@ -656,5 +656,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] 修改表格列设置面板高度，滚动条样式
 -   3.3.14
     - 组件[侧边栏 Sidebar] 修改侧边栏高度100vh 修改为 100%
--   待发版
+-   3.3.15
     - 组件[选择器 Select] 降低option样式权重，解决option样式冲突问题
+    - 组件[选择器 TreeSelect] 自定义插槽nodeSlot添加超出隐藏样式
