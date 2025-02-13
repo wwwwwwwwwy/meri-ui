@@ -1,6 +1,6 @@
 ---
 index: 0
-text: 自定义侧边栏 SidebarCustom
+text: 自定义侧边栏 SidebarCustom (禁用,即将废弃)
 componentIndex: 4
 sidebarDepth: 2
 ---
