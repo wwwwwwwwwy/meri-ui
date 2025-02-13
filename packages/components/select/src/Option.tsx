@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2022-07-11 18:03:09
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-02-12
+ * @LastEditTime: 2025-02-13
  */
 
 import { h, computed, defineComponent, inject, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
@@ -82,11 +82,6 @@ const Option = defineComponent({
 				select.removeCacheOptions(itemData.value)
 			}
 		})
-
-		const height = computed((): string => {
-			if (!props.itemHeight) return '40px'
-			return props.itemHeight + 'px'
-		})
 		return () => {
 			const checkBox = (
 				<Checkbox
@@ -140,8 +135,7 @@ const Option = defineComponent({
 			const item = (
 				<span
 					v-show={getIsShow.value}
-					class="m-select-menu-item"
-					style={{ height:height.value }}
+					class={['m-select-menu-item',`m-select-height-${props.itemHeight}`]}
 					data-checked={getIsCheck.value}
 					data-selected={getIsSelect.value}
 					data-disabled={props.disabled || false}
