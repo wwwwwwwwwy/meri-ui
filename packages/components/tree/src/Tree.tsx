@@ -950,7 +950,11 @@ const Tree = defineComponent({
             // 节点插槽
             const nodeSlot = (node:TreeNode)=>{
                 if (slots.nodeSlot) {
-                    return <div class="nodeSlot">{slots.nodeSlot(node)}</div>
+                    return (
+						<div class="nodeSlot" style={{ overflow: 'hidden' }}>
+							{slots.nodeSlot(node)}
+						</div>
+					)
                 }else{
                     return null
                 }

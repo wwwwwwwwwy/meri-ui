@@ -1,103 +1,244 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true">
-		</m-table>
-	</div>
+	<m-tree-select :data="data" v-model="selected" @change="handleChange" last-stage clearable default-expand-all>
+		<template #nodeSlot="node">
+			<div v-ellipsis class="m-ellipsis">
+				{{ node.name }}
+			</div>
+		</template>
+	</m-tree-select>
 </template>
 
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
-import _ from 'lodash'
+import { defineComponent, ref, watch, Ref } from "vue";
+import { TreeNode } from '../../tree/src/TreeProps'
 export default defineComponent({
-	components: {
-	},
 	setup() {
-		const index = 9999;
-		const data = ref(
-			[
-				{
-					id: `id-${index}`,
-					'0': `内容0-${index}`,
-					'1': `内容1-${index}`,
-					'2': `内容2-${index}`,
-					'3': index,
-					'4': 1000 - index,
-					'5': `内容5-${index}`,
-					'6': `内容6-${index}`,
-					'7': `内容7-${index}`,
-					open: true,
-					checkbox: true,
-					children: void 0
-				}
-			].concat(_.range(1).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': `内容0-${index}`,
-					'1': `内容1-${index}`,
-					'2': `内容2-${index}`,
-					'3': index,
-					'4': 1000 - index,
-					'5': `内容5-${index}`,
-					'6': `内容6-${index}`,
-					'7': `内容7-${index}`,
-					open: true,
-					checkbox: true,
-					children: _.range(2).map(i => ({
-						id: `id-${index}-${i}`,
-						'0': `内容0-${index}-${i}`,
-						'1': `内容1-${index}-${i}`,
-						'2': `内容2-${index}-${i}`,
-						'3': index + i,
-						'4': 1000 - index - i,
-						'5': `内容5-${index}-${i}`,
-						'6': `内容6-${index}-${i}`,
-						'7': `内容7-${index}-${i}`,
-						checkbox: true,
-						open: true,
-						children: _.range(2).map(ii => ({
-							id: `id-${index}-${i}-${ii}`,
-							'0': `内容0-${index}-${i}-${ii}`,
-							'1': `内容1-${index}-${i}-${ii}`,
-							'2': `内容2-${index}-${i}-${ii}`,
-							'3': index + i + ii,
-							'4': 1000 - index - i - ii,
-							'5': `内容5-${index}-${i}-${ii}`,
-							'6': `内容6-${index}-${i}-${ii}`,
-							'7': `内容7-${index}-${i}-${ii}`,
-							checkbox: true,
-							open: true,
-						}))
-					}))
-				}
-			}))
-		)
+		const data: Ref<TreeNode[]> = ref([])
+		data.value = [
+			{
+				id: 'SE',
+				name: '强电专业222',
+				children: [
+					{
+						id: 'SESD',
+						name: '强电人防系统',
+						children: [
+							{
+								id: 'SDCU',
+								obj_code: 'SDCU',
+								name: '强电人防强电人防控制模块强电人防控制模块强电人防控制模块强电人防控制模块强电人防控制模块控制模块'
+							}
+						]
+					},
+					{
+						id: 'SELT',
+						name: '照明系统',
+						children: [
+							{
+								id: 'LTCU',
+								obj_code: 'LTCU',
+								name: '照明控制模块'
+							},
+							{
+								id: 'LTLT',
+								obj_code: 'LTLT',
+								name: '照明灯具'
+							},
+							{
+								id: 'LTCC',
+								obj_code: 'LTCC',
+								name: '照明回路'
+							},
+							{
+								id: 'LTLG',
+								obj_code: 'LTLG',
+								name: '照明灯组'
+							}
+						]
+					}
+				]
+			},
+			{
+				id: 'LT',
+				name: '照明专业',
+				children: []
+			},
+			{
+				id: 'FG',
+				name: '燃气专业',
+				children: []
+			},
 
-		const list = ref(
-			_.range(5).map(index => ({
-				dataIndex: index.toString(),
-				fixed: !index ? "left" : index === 4 ? "right" : "center",
-				title: `标题-${index}`,
-				sorter: index === 3,
-				resizable: index === 2,
-				ellipsis: true,
-				weight: 1
-			}))
-		)
+			{
+				id: 'SP',
+				name: '安防专业',
+				children: [
+					{
+						id: 'SPNP',
+						name: '巡更系统',
+						children: [
+							{
+								id: 'NPCU',
+								obj_code: 'NPCU',
+								name: '巡更控制模块'
+							},
+							{
+								id: 'NPPS',
+								obj_code: 'NPPS',
+								name: '巡更棒'
+							},
+							{
+								id: 'NPCP',
+								obj_code: 'NPCP',
+								name: '巡更通讯座'
+							}
+						]
+					},
+					{
+						id: 'SPVS',
+						name: '视频监控系统',
+						children: [
+							{
+								id: 'VSCM',
+								obj_code: 'VSCM',
+								name: '监控摄像头'
+							},
+							{
+								id: 'VSSD',
+								obj_code: 'VSSD',
+								name: '监控视频存储设备 '
+							},
+							{
+								id: 'VSCU',
+								obj_code: 'VSCU',
+								name: '监控控制模块'
+							},
+							{
+								id: 'VSVM',
+								obj_code: 'VSVM',
+								name: '监视器'
+							},
+							{
+								id: 'VSHT',
+								obj_code: 'VSHT',
+								name: '监控主机'
+							}
+						]
+					},
+					{
+						id: 'SPEG',
+						name: '门禁系统',
+						children: [
+							{
+								id: 'EGCR',
+								obj_code: 'EGCR',
+								name: '门禁读卡器'
+							},
+							{
+								id: 'EGWT',
+								obj_code: 'EGWT',
+								name: '门禁对讲机'
+							},
+							{
+								id: 'EGHT',
+								obj_code: 'EGHT',
+								name: '门禁主机'
+							},
+							{
+								id: 'EGCP',
+								obj_code: 'EGCP',
+								name: '门禁控制面板'
+							},
+						]
+					},
+				]
+			},
+			{
+				id: 'OT',
+				name: '其他',
+				children: [
+					{
+						id: 'OTAA',
+						name: '气体管道及附件',
+						children: [
+							{
+								id: 'AAPS',
+								obj_code: 'AAPS',
+								name: '气体管道支吊架'
+							},
+							{
+								id: 'AAPL',
+								obj_code: 'AAPL',
+								name: '气体管道'
+							}
+						]
+					},
+					{
+						id: 'OTAE',
+						name: '执行器',
+						children: [
+							{
+								id: 'AERL',
+								obj_code: 'AERL',
+								name: '继电器'
+							},
+							{
+								id: 'AEIL',
+								obj_code: 'AEIL',
+								name: '提示灯'
+							},
+							{
+								id: 'AEAL',
+								obj_code: 'AEAL',
+								name: '声光报警器'
+							},
+							{
+								id: 'AEFC',
+								obj_code: 'AEFC',
+								name: '变频器'
+							}
+						]
+					},
+					{
+						id: 'OTXX',
+						name: '其他系统',
+						children: [
+							{
+								id: 'XXCD',
+								obj_code: 'XXCD',
+								name: '打码机'
+							},
+							{
+								id: 'XXCR',
+								obj_code: 'XXCR',
+								name: '扫地机器人'
+							},
+							{
+								id: 'XXUA',
+								obj_code: 'XXUA',
+								name: '无人机'
+							},
 
-		return { list, data }
-	}
-})
+						]
+					}
+				]
+			},
+			{
+				id: 'EL',
+				name: '电梯专业',
+				children: []
+			}
+		]
+		const selected = ref(['SDCU'])
+		watch(selected, () => {
+			console.log(selected.value)
+		})
+
+		const handleChange = (data1, data2) => {
+			console.log("触发change事件：", data1, data2)
+		}
+		return { data, selected, handleChange };
+	},
+});
 </script>
-<style>
-.container {
-	width: 100%;
-	height: 450px;
-}
-</style>
