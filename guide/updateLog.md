@@ -654,3 +654,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] 修改树形表格第一级对齐的问题（第一行没有子级，其他行有子级，没有预留下拉按钮位置）
     - 组件[表格 Table] 修改表头Tip 图标hover 效果修改为hover 背景颜色改变加圆角
     - 组件[表格 Table] 修改表格列设置面板高度，滚动条样式
+-   待发版
+    - 组件[选择器 Select] 降低option样式权重，解决option样式冲突问题

@@ -3,6 +3,8 @@
 .m-select-wrap {
 	display: inline-block;
 }
+
+
 .m-select {
 	&-menu {
 		box-sizing: border-box;
@@ -67,6 +69,8 @@
 				display: none;
 			}
 		}
+		
+
 		&-item {
 			box-sizing: border-box;
 			display: flex;
@@ -138,3 +142,14 @@
 	opacity: 1;
 	transform: scaleY(1);
 }
+
+.generate-height-classes(@prefix: m-select-height, @start: 0, @end: 500, @step: 1) {
+	.loop(@index) when (@index <= @end) {
+		.@{prefix}-@{index} {
+			height: ~"@{index}px";
+		}
+		.loop(@index + @step);
+	}
+	.loop(@start);
+}
+.generate-height-classes();
