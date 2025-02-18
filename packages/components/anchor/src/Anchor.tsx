@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 14:41:36
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2024-03-06 18:04:41
+ * @LastEditTime: 2025-02-18 11:14:17
  */
 import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, toRefs, nextTick, ref, h } from 'vue'
 import props from './props'
@@ -120,6 +120,8 @@ export default defineComponent({
 				scrollTop = e.target.scrollingElement.scrollTop + props.bound
 			}
 			const length = state.anchorIDs.length
+			const initialOffsetTop = state.anchorIDoffsetTop[0]
+			scrollTop += initialOffsetTop
 			let currentID
 			// 滚动距离只要大于或等于当前节点位置加上自身高度及显示下一个
 			for (let i = 0; i < length; i++) {
