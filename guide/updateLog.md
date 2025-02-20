@@ -659,6 +659,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.15
     - 组件[选择器 Select] 降低option样式权重，解决option样式冲突问题
     - 组件[选择器 TreeSelect] 自定义插槽nodeSlot添加超出隐藏样式
--   待发布
+-   3.3.17
     - 组件[锚点 Anchor] 组件选项变更位置没对应上
     - 组件[树 Tree]修复虚拟树情况下搜索值清空没有重置节点展开状态的问题
