@@ -749,28 +749,23 @@ const Tree = defineComponent({
                                 parent = parent.parent
                             }
                         }
+                    })
+                    // 只保留root节点即可
+                    let arr = deepFn(list.filter(i=>i.lv===0),false)
+                    arr.forEach(i=>{
                         if(i.parent && !i.parent._tree_search_isOpen){
                             i.visible = false
                         }
                     })
-                    // 只保留root节点即可
-                    searchTreeDataAll.value = deepFn(list.filter(i=>i.lv===0),false)
+                    searchTreeDataAll.value = arr
                 })
             }
         }
         watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
-            if(keyword.value===''){
+            if(keyword.value==='' && props.searchAsTree){
                 // 搜索清空时重置节点私有属性防止影响其他操作
                 nodeList.value.forEach((i)=>{
-                    // 当前节点是否命中
-                    i._tree_search_istarget = false
-                    // 当前节点子级是否有命中
-                    i._tree_search_istargetParent = false
-                    // 当前节点的icon展开状态
-                    i._tree_search_isOpen = false
-                    // 当前节点的父级是否是命中节点
-                    i._tree_search_parentIsTarget = false
-                    i.visible = true
+                    i._tree_search_isOpen = props.defaultExpandAll || i.open || false
                 })
             }else{
                 updateSearchList()
