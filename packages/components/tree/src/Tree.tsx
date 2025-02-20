@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-02-12
+ * @LastEditTime: 2025-02-20
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -759,7 +759,22 @@ const Tree = defineComponent({
             }
         }
         watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
-            updateSearchList()
+            if(keyword.value===''){
+                // 搜索清空时重置节点私有属性防止影响其他操作
+                nodeList.value.forEach((i)=>{
+                    // 当前节点是否命中
+                    i._tree_search_istarget = false
+                    // 当前节点子级是否有命中
+                    i._tree_search_istargetParent = false
+                    // 当前节点的icon展开状态
+                    i._tree_search_isOpen = false
+                    // 当前节点的父级是否是命中节点
+                    i._tree_search_parentIsTarget = false
+                    i.visible = true
+                })
+            }else{
+                updateSearchList()
+            }
         },{immediate:true,deep:true})
         // 2、搜索结果树结构展示
         // const searchTreeData = props.searchAsTree?computed(()=>{
