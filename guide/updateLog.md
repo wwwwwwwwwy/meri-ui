@@ -662,7 +662,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.17
     - 组件[锚点 Anchor] 组件选项变更位置没对应上
     - 组件[树 Tree]修复虚拟树情况下搜索值清空没有重置节点展开状态的问题
--   待发版
+-   3.3.18
     - 组件[表格 Table] Tooltips 弹窗在监听浏览器窗口变化的过程中zIndex 会自增
     - 组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，左侧边线丢失的问题
     - 组件[页签 Tabs] 修复segment状态下tabs高度错误问题
