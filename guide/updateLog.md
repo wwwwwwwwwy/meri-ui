@@ -662,3 +662,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.17
     - 组件[锚点 Anchor] 组件选项变更位置没对应上
     - 组件[树 Tree]修复虚拟树情况下搜索值清空没有重置节点展开状态的问题
+-   待发版
+    - 组件[页签 Tabs] 修复segment状态下tabs高度错误问题
