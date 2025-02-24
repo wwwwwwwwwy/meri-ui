@@ -464,11 +464,15 @@ const Table = defineComponent({
 			}
 		}
 
+		const zIndex = useZIndex().nextZIndex();
+
 		// 复现的弹窗
 		const renderTooltips = () => {
 			const click = () => {
 				headerCheckChange(CheckboxState.uncheck)
 			}
+
+			// const index = useZIndex().nextZIndex();
 
 			// 弹窗对应的变量
 			let tooltipStyle: CSSProperties | null = null
@@ -480,7 +484,8 @@ const Table = defineComponent({
 					bottom: `cacl(-100% - 8px)`,
 					left: 0,
 					width: `${tableSize.width.value}px`,
-					zIndex: useZIndex().nextZIndex()
+					// zIndex: useZIndex().nextZIndex()
+					zIndex
 				}
 			} else {
 				if (refTable.value) {
@@ -493,7 +498,7 @@ const Table = defineComponent({
 						left: `${rect.left}px`,
 						width: `${rect.width}px`,
 						transform: 'translateY(calc(-100% - 8px))',
-						zIndex: useZIndex().nextZIndex()
+						zIndex
 					}
 				}
 			}

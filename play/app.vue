@@ -1,50 +1,57 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<div class="anchor" style="display: flex; height: 600px">
-		<div class="anchor-demo">
-			<m-button @click="change">修改</m-button>
-			<m-anchor :sections="sections" target=".aaaa" style="margin-right: 50px; margin-top: 20px">
-			</m-anchor>
-		</div>
-		<div class="aaaa" style="height: 600px; overflow-y: auto">
-			<div v-for="item in sections" :id="item.id || item.label" style="height: 300px">{{ item.label }}</div>
-		</div>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :columnLine="false" :setting="true" :checkbox="true"> </m-table>
 	</div>
 </template>
 
-<script setup>
-import { nextTick, ref } from 'vue'
 
-const sections = ref([
-	{
-		label: '基础用法测试超出隐藏tip显示',
-		id: '基础用法'
-	},
-	{ label: '固定位置' },
-	{ label: '大小层级设置' },
-	{ label: '悬浮主题设置' },
-	{ label: '显示背景' },
-	{ label: '取消侧面的轨道' },
-	{ label: '滚动到' }
-])
-const show = ref(true)
-const change = () => {
-	sections.value = [
-		{
-			label: '基础用法测试超出隐藏tip显示',
-			id: '基础用法'
-		},
-		{ label: '固定位置' },
-		{ label: '显示背景' },
-		{ label: '滚动到' }
-	]
-	show.value = false
-	nextTick(() => {
-		show.value = true
-	})
-}
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+	components: {},
+	setup() {
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+
+		const list = ref(
+			_.range(6).map(index => ({
+				dataIndex: index.toString(),
+				fixed: !index ? 'left' : index === 5 ? 'right' : 'center',
+				title: `占位文字-${index}`,
+				resizable: index != 3,
+				width: 300
+			}))
+		)
+
+		return { list, data }
+	}
+})
 </script>
-<style lang="less" scoped>
-.anchor-demo {
-	margin-left: 20px;
+<style>
+.container {
+	margin: 200px;
+	width: calc(100vw - 400px);
+	height: 450px;
 }
 </style>
