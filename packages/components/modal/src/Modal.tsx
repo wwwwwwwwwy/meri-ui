@@ -1,8 +1,8 @@
 /*
  * @Author: yaoyujian
  * @Date: 2021-08-15 23:56:12
- * @LastEditors: guoxiaohuan
- * @LastEditTime: 2024-03-13 17:25:03
+ * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2025-02-26 17:23:14
  * @Description: 横幅组件
  */
 import {
@@ -251,7 +251,7 @@ const Modal = defineComponent({
 										ref="content"
 										style={{ minHeight: 0 + 'px' }}
 									>
-										{slots.content?.()}
+										{slots.content?.({maxHeight: maxHeightRef?.value})}
 										{slots.contentFooter?.()}
 									</div>
 								</m-scrollbar>
@@ -261,7 +261,7 @@ const Modal = defineComponent({
 									ref="content"
 									style={{ minHeight: 0 + 'px' }}
 								>
-									{slots.content?.()}
+									{slots.content?.({ maxHeight: maxHeightRef?.value })}
 									{slots.contentFooter?.()}
 								</div>
 							)}
@@ -297,7 +297,7 @@ const Modal = defineComponent({
 
 						<div class="m-modal-content">
 							<section class="m-modal-content-main-text">
-								{slots.content ? slots.content() : props.content}
+								{slots.content ? slots.content({maxHeight: maxHeightRef?.value}) : props.content}
 							</section>
 						</div>
 						{slots.footer ? (
@@ -408,7 +408,7 @@ const Modal = defineComponent({
 									ref={contentRef}
 									style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}
 								>
-									{slots.content?.()}
+									{slots.content?.({maxHeight: maxHeightRef?.value})}
 								</div>
 							</m-scrollbar>
 						) : (
@@ -421,7 +421,7 @@ const Modal = defineComponent({
 								ref={contentRef}
 								style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}
 							>
-								{slots.content?.()}
+								{slots.content?.({maxHeight: maxHeightRef?.value})}
 							</div>
 						)}
 
