@@ -668,3 +668,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[页签 Tabs] 修复segment状态下tabs高度错误问题
 -   待发版
     - 组件[对话框 Modal] 修复footer属性在type类型为deafult或者full 时，false不展示底部操作按钮
+    - 组件[选择器 Select] 带确认/取消类型，新增confirmBtnDisabled属性，hasConfirmChekedChange事件

@@ -192,6 +192,11 @@ export const selectProps = {
     clickOutSideIgnore: {
         type: [String, Object] as PropType<string | Ref<HTMLElement> | HTMLElement>,
         default: ''
+    },
+    // 确认按钮禁用
+    confirmBtnDisabled: {
+        type: Boolean as PropType<boolean>,
+        default: false
     }
 } as const
 
@@ -233,7 +238,9 @@ export const selectEmits = [
     // 点击确定事件 function (value: string[])
     'confirm',
     // 点击取消事件 function (value: string[])
-    'cancel'
+    'cancel',
+    // 带确定按钮的多选组件，选中/取消选中时触发
+    'hasConfirmChekedChange'
 ]
 export const SizeStrategy = {
     min: 96,
