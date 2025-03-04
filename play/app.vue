@@ -6,7 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :columnLine="false" :setting="true" :checkbox="true"> </m-table>
+		<m-table :columns="list" :dataSource="data" :columnLine="true" :setting="true" :checkbox="true"> </m-table>
 	</div>
 </template>
 

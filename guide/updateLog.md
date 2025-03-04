@@ -666,3 +666,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[表格 Table] Tooltips 弹窗在监听浏览器窗口变化的过程中zIndex 会自增
     - 组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，左侧边线丢失的问题
     - 组件[页签 Tabs] 修复segment状态下tabs高度错误问题
+-   待发版
+    - 组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，阴影显示的时候相关的竖线消失
