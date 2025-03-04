@@ -292,6 +292,8 @@ const Select = defineComponent({
 					cacheSelectItems.value = [...selectItems.value]
 					updateModelValue()
 					emit('change', getSelectIds.value, cacheSelectItems.value)
+				}else{
+					emit('hasConfirmChekedChange',getSelectIds.value)
 				}
 			}
 			if (props.beforeClickItem) {
@@ -515,7 +517,7 @@ const Select = defineComponent({
 					<MButton type={ButtonType.default} size={Size.small} onClick={handleCancel}>
 						取消
 					</MButton>
-					<MButton type={ButtonType.primary} size={Size.small} onClick={handleConfirm}>
+					<MButton type={ButtonType.primary} size={Size.small} disabled={props.confirmBtnDisabled} onClick={handleConfirm}>
 						确定
 					</MButton>
 				</section>

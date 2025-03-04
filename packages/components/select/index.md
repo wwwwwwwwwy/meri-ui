@@ -122,6 +122,7 @@ sidebarDepth: 2
 | focus   | --                             | focus 事件                             |
 | confirm | value: string[]                | 当有确认按钮时, 点击确认按钮事件       |
 | cancel  | value: string[]                | 当有确认取消时, 点击取消按钮事件       |
+| hasConfirmChekedChange  | value: string[] | 当有确认取消时，选中/取消选中时触发       |
 
 ### Slots
 
@@ -193,6 +194,7 @@ sidebarDepth: 2
 | tabDataAndOptions                  | object                                                       | --     | {}             | tab 的 data 属性            |
 | tabAttrs                           | object                                                       | --     | {}             | tab 组件的属性              |
 | autoCreateOption                   | boolean                                                       | --     | true             | 自动添加选项              |
+| confirmBtnDisabled                 | boolean                                                       | --     | false   | 带确认/取消功能，确认按钮禁用                                                                                                    |
 
 ### SelectCreate 事件
 

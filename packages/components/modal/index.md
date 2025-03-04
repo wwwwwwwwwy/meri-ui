@@ -70,7 +70,7 @@ componentIndex: 2
 | escable          | Boolean | true \| false                  | true              | 是否支持按键 esc 关闭                                    |
 | topY             | Number/String  | px \| %                  | %                 | 距离顶部距离，设置弹框水平垂直时number格式生效                                             |
 | zIndex           | Number  | 大于 0                      | 组件计算的zIndex    | 层级                                                     |
-| footer           | Boolean | true \| false                  | true              | type 类型为 deafult 时，false不展示底部操作按钮，有插槽footer时不生效 |
+| footer           | Boolean | true \| false                  | true              | type 类型为 deafult或者full 时，false不展示底部操作按钮 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
 | contentClassName | String  | ''                          | ''                | 内容区域自定义类名                                       |
 | needScrollbar | Boolean  | true \| false                          | true                | 是否使用组件滚动条                                       |
