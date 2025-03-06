@@ -1,6 +1,6 @@
 <template>
 	<div style="width: 100%">
-		<m-collapse v-model="data">
+		<m-collapse v-model="data" onlyIconClick>
 			<m-collapse-item title="黑铁" id="1">
 				<div class="text">坚韧黑铁</div>
 			</m-collapse-item>

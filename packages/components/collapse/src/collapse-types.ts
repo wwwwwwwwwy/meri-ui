@@ -21,6 +21,10 @@ export const collapseProps = {
 		type: Boolean,
 		default: true
 	},
+	onlyIconClick: {
+		type: Boolean,
+		default: false
+	},
 	beforeClick: Function
 } as const
 export const collapseItemProps = {
@@ -55,6 +59,10 @@ export const collapseItemProps = {
 	minHeight: {
 		type: String,
 		default: undefined
+	},
+	onlyIconClick: {
+		type: Boolean,
+		default: false
 	}
 } as const
 
