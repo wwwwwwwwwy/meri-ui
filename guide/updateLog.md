@@ -671,6 +671,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     - 组件[选择器 Select] 带确认/取消类型，新增confirmBtnDisabled属性，hasConfirmChekedChange事件
     - 组件[级联选择 Cascader] 修复小屏幕下，数据换行问题
     - 组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，阴影显示的时候相关的竖线消失
--   待发版
+-   3.3.22
     - 组件[选择器 Select] 修复较小宽度下回显数据换行问题
     - 组件[树 Tree] 修复虚拟树在树形搜索后的节点状态；修复虚拟树在树形搜索状态下的节点样式
