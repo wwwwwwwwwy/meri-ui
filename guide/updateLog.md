@@ -677,3 +677,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发版
     - 组件[级联选择 Cascader] 修复点击tags，下拉框不显示问题
     - 组件[日期 DatePicker] 修复simple类型disabled样式错误问题
+    - 组件[搜索 Search] 优化清空和回车icon显示逻辑

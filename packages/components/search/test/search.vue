@@ -13,6 +13,7 @@
       @change="handleChange"
       @clear="clear"
       ref="search"
+      v-model="test"
       immediate
       type="enter"
     > </m-search>
@@ -21,6 +22,7 @@
       @change="handleChange"
       type="enter"
       :border="false"
+      disabled
     > </m-search>
   </div>
 </template>
@@ -29,6 +31,7 @@
 
 <script setup>
 import {ref} from 'vue'
+const test = ref(32323)
 const handleChange = val => {
 	console.log(val)
 }

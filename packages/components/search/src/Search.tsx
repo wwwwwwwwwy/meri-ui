@@ -41,9 +41,8 @@ const Search = defineComponent({
 
 		// 显示清空icon
 		const hasClear = computed(() => {
-			const hasValue = !!modelValue.value?.length;
 			const hasFocus = containerClassNames.value.has('focus');
-			return hasValue && (hasFocus || !isOutside.value)
+			return (hasFocus || !isOutside.value) && !containerClassNames.value.has('disabled')
 		})
 		const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
 			const isShowTips = ref(false)
@@ -59,9 +58,9 @@ const Search = defineComponent({
 		}
 		// 显示回车icon
 		const showEnterClear = computed(() => {
-			const hasValue = !!modelValue.value?.length && props.type == 'enter'
+			const hasValue = props.type == 'enter'
 			const hasFocus = containerClassNames.value.has('focus')
-			return hasValue && (hasFocus || !isOutside.value)
+			return hasValue && (hasFocus || !isOutside.value) && !containerClassNames.value.has('disabled')
 		})
 		if (!props.border) containerClassNames.value.add('m-search-no-border')
 		if (props.disabled) containerClassNames.value.add('disabled')
