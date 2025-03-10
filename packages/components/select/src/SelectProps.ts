@@ -197,7 +197,11 @@ export const selectProps = {
     confirmBtnDisabled: {
         type: Boolean as PropType<boolean>,
         default: false
-    }
+    },
+    hasCheckAll: {
+        type: Boolean as PropType<boolean>,
+        default: false
+    },
 } as const
 
 /* 下拉框的插槽 */

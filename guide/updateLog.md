@@ -669,3 +669,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   待发版
     - 组件[对话框 Modal] 修复footer属性在type类型为deafult或者full 时，false不展示底部操作按钮
     - 组件[选择器 Select] 带确认/取消类型，新增confirmBtnDisabled属性，hasConfirmChekedChange事件
+    - 组件[选择器 Select] 修复较小宽度下回显样式
+    - 组件[树 Tree] 修复虚拟树在树形搜索后的节点状态；修复虚拟树在树形搜索状态下的节点样式

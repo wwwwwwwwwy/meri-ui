@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-02-20
+ * @LastEditTime: 2025-03-10
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -766,6 +766,7 @@ const Tree = defineComponent({
                 // 搜索清空时重置节点私有属性防止影响其他操作
                 nodeList.value.forEach((i)=>{
                     i._tree_search_isOpen = props.defaultExpandAll || i.open || false
+                    i.visible =i.parent? i.parent?.visible && i.parent?._tree_search_isOpen : true
                 })
             }else{
                 updateSearchList()
@@ -1155,7 +1156,7 @@ const Tree = defineComponent({
                     height = Math.min(308,searchTreeData.value.length*(props.itemHeight || 40))
                 }
                 return <div {...searchTreeContainer} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
-                    <div class={Array.from(classNames.value)} {...searchTreeWrapper.value}>
+                    <div class={Array.from(classNames.value)} {...searchTreeWrapper.value} style={{width:'auto',minWidth:'100%'}}>
                         {
                             searchTreeShowData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node
