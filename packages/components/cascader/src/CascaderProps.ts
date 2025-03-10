@@ -98,7 +98,7 @@ const CascaderProps = {
     // 下拉框弹出方向
     placement: {
         type: String as PropType<Flow | undefined>,
-        default: undefined
+        default: 'bottom-start'
     },
     // 弹出框class
     popoverClass: {

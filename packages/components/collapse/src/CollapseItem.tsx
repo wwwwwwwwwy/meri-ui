@@ -22,8 +22,13 @@ export default defineComponent({
 		const mergeHeaderPosition = computed(() => props.headerPosition || Collapse?.headerPosition)
 		const mergeIconPosition = computed(() => props.iconPosition || Collapse?.iconPosition)
 		const mergeHoverStyle = computed(() => props.hoverStyle || Collapse?.hoverStyle)
+		const mergeOnlyIconClick = computed(() => props.onlyIconClick || Collapse?.onlyIconClick)
 		const getClass = (className: string) => [`${baseClass}__${className}`, statusClass.value]
 		const handleClick = () => {
+			if (props.disabled || mergeOnlyIconClick.value) return
+			Collapse?.handleItemClick(props.id)
+		}
+		const iconClick = () => {
 			if (props.disabled) return
 			Collapse?.handleItemClick(props.id)
 		}
@@ -32,10 +37,12 @@ export default defineComponent({
 			statusClass,
 			mergeHeaderPosition,
 			mergeIconPosition,
+			mergeOnlyIconClick,
 			CollapseItemRef,
 			mergeHoverStyle,
 			handleClick,
-			getClass
+			getClass,
+			iconClick
 		}
 	},
 	render() {
@@ -51,7 +58,7 @@ export default defineComponent({
 			if (this.mergeIconPosition === 'left') {
 				return <Fragment>
 					{this.$slots.icon?.(slotData) ??
-						<span class={[...this.getClass('header-icon'), 'icon-left']}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
+						<span class={[...this.getClass('header-icon'), 'icon-left']} onClick={this.mergeOnlyIconClick ? this.iconClick : () => { }}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
 					}
 					{this.$slots.title?.(slotData) ?? this.title}
 				</Fragment>
@@ -59,7 +66,7 @@ export default defineComponent({
 			return <Fragment>
 				{this.$slots.title?.(slotData) ?? this.title}
 				{this.$slots.icon?.(slotData) ??
-					<span class={[...this.getClass('header-icon'), 'icon-right']}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
+					<span class={[...this.getClass('header-icon'), 'icon-right']} onClick={this.mergeOnlyIconClick ? this.iconClick : () => { }}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
 				}
 			</Fragment>
 		}

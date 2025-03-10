@@ -137,7 +137,8 @@ const Cascader: any = defineComponent({
         })
         // 是否是从右向左显示
         let isFromRight = computed(() => {
-            return props.placement && props.placement.toLowerCase().includes('right')
+            return false
+            // return props.placement && props.placement.toLowerCase().includes('left')
         })
         // input框绑定值
         let inputModelValue = computed(() => {
@@ -767,12 +768,6 @@ const Cascader: any = defineComponent({
             {ignore: [refPopup]}
         )
 
-        const {windowStyle} = usePopupStyle(target, {
-            topOffset: 10,
-            align: props.placement,
-            level: 'Left',
-            isShow: selfOpen
-        })
 
         // popver组件内容插槽
         const popverSlot = {
@@ -1046,7 +1041,6 @@ const Cascader: any = defineComponent({
                 <div
                     ref="popup"
                     class="m-select-menu"
-                    placement={windowStyle.placement}
                 >
                     {slots.panelHeader?.()}
                     {
@@ -1055,23 +1049,6 @@ const Cascader: any = defineComponent({
                 </div>
             )
 
-            // window
-            const window = (
-                <Teleport to={props.teleportTo || 'body'}>
-                    <Transition name="m-datepicker-zoom">
-                        {selfOpen.value ? (
-                            <div
-                                class={['m-select-window', props.popoverClass]}
-                                style={{...windowStyle, ...{'z-index': useZIndex().nextZIndex()}}}
-                                v-show={selfOpen.value}
-                                placement={windowStyle.placement}
-                            >
-                                {popup}
-                            </div>
-                        ) : null}
-                    </Transition>
-                </Teleport>
-            )
             const defaultDom = () => (
                 <div
                     ref="target"
@@ -1089,7 +1066,7 @@ const Cascader: any = defineComponent({
                     trigger="manually"
                     isOpen={selfOpen.value}
                     showArrow={false}
-                    placement="bottom-start"
+                    placement={props.placement}
                     class="m-select-window"
                 >
                     {{
