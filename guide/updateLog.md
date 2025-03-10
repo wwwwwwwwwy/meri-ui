@@ -674,3 +674,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.22
     - 组件[选择器 Select] 修复较小宽度下回显数据换行问题
     - 组件[树 Tree] 修复虚拟树在树形搜索后的节点状态；修复虚拟树在树形搜索状态下的节点样式
+-   待发版
+    - 组件[级联选择 Cascader] 修复点击tags，下拉框不显示问题
+    - 组件[日期 DatePicker] 修复simple类型disabled样式错误问题

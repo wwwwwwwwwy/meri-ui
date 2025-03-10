@@ -893,6 +893,7 @@ const Cascader: any = defineComponent({
                                                     onClose={(event: Event) => {
                                                         handleCheckClose(o, event)
                                                     }}
+                                                    onClick={handleClickTrigger}
                                                 ></Tag>
 
                                             )

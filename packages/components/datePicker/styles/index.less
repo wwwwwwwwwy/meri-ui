@@ -80,6 +80,15 @@
       &:hover {
         background: rgba(196, 201, 207, 0.3);
       }
+
+      &.disabled {
+        background: var(--gray-200);
+        cursor: not-allowed;
+
+        &:hover {
+          border:none;
+        }
+      }
     }
 
     &.width-auto {
