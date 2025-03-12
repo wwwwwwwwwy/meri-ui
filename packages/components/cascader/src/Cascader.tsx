@@ -806,7 +806,8 @@ const Cascader: any = defineComponent({
                         'm-cascader__result',
                         props.disabled && 'disabled',
                         !props.filterable && 'readonly',
-                        props.simpleStyle && 'simple'
+                        props.simpleStyle && 'simple',
+                        selfOpen.value && 'focus'
                     ]}
                     style={{width: !props.simpleStyle ? `${props.width}px` : 'auto'}}
                     onClick={handleClickTrigger}
@@ -1056,7 +1057,7 @@ const Cascader: any = defineComponent({
                     class={['m-cascader']}
                     {...attrs}
                 >
-                    {inputUI}
+                    {slots.trigger?.() ? (<div onClick={handleClickTrigger} ref="trigger" class="m-cascader__trigger">{slots.trigger?.()}</div>) : inputUI}
                 </div>
             )
 

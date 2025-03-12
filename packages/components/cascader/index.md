@@ -73,6 +73,10 @@ sidebarDepth: 2
 <demo src="./test/hasConfirm.vue" langue="vue"  title="确认按钮" desc="">
 </demo>
 
+## 自定义触发器
+<demo src="./test/customTrigger.vue" langue="vue"  title="自定义触发器" desc="">
+</demo>
+
 ## API
 
 ### Attributes

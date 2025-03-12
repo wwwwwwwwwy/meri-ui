@@ -301,7 +301,8 @@ const DatePicker = defineComponent({
                         props.errorInfo && 'error',
                         props.simpleStyle && 'simple',
                         props.clearable && 'clear',
-                        props.width === 'auto' && 'width-auto'
+                        props.width === 'auto' && 'width-auto',
+                        selfOpen.value && 'focus'
                     ]}
                     style={{width: !props.simpleStyle ? `${props.width}px` : 'auto'}}
                     onClick={handleClickTrigger}
