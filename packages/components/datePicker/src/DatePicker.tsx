@@ -191,10 +191,10 @@ const DatePicker = defineComponent({
             let rValue = value;
             // 兼容隐藏年份选择时的返回格式
             if (props.yearSelectHide && props.type === typeList.DATERANGE) {
-                const rangeList = value.split(props.rangeSeparator)
+                const rangeList = value.split('-')
                 const rStart = rangeList?.length ? dayjs(rangeList[0]).format('MM.DD') : ''
                 const rEnd = rangeList?.length > 1 ? dayjs(rangeList[1]).format('MM.DD') : ''
-                rStart && rEnd && (rValue = `${rStart}${props.rangeSeparator}${rEnd}`)
+                rStart && rEnd && (rValue = `${rStart}-${rEnd}`)
             }
             const yearSelectHideValue = value && value.split(props.rangeSeparator)?.length
             // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
@@ -255,6 +255,9 @@ const DatePicker = defineComponent({
             if (!(start && end)) {
                 return {scopeStart: '', scopeEnd: ''}
             }
+
+            props.yearSelectHide && (start = `2024.${start}`)
+            props.yearSelectHide && (end = `2024.${end}`)
 
             let scopeFormat = ''
             switch (props.type) {
