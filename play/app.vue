@@ -1,57 +1,26 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :columnLine="true" :setting="true" :checkbox="true"> </m-table>
-	</div>
+	<m-input v-model="value" @clear="clear" @pressEnter="pressEnter" :maxlength="{
+		length: 10,
+		errorText: ' over 10'
+	}" :error-text="'123123123'" :autofocus="false"> </m-input>
 </template>
 
 
+
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
+import { max } from "lodash";
+import { defineComponent, reactive, ref } from "vue";
+
 export default defineComponent({
-	components: {},
 	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
-
-		const list = ref(
-			_.range(6).map(index => ({
-				dataIndex: index.toString(),
-				fixed: !index ? 'left' : index === 5 ? 'right' : 'center',
-				title: `占位文字-${index}`,
-				resizable: index != 3,
-				width: 300
-			}))
-		)
-
-		return { list, data }
-	}
-})
+		const value = ref("");
+		let clear = () => {
+			console.log('hhh');
+		}
+		const pressEnter = () => {
+			console.log('回车')
+		}
+		return { value, clear, pressEnter };
+	},
+});
 </script>
-<style>
-.container {
-	margin: 200px;
-	width: calc(100vw - 400px);
-	height: 450px;
-}
-</style>

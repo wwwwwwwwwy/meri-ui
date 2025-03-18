@@ -196,6 +196,8 @@ const Input = defineComponent({
                 }
             }
             if (props.maxlength) {
+                // 报错信息
+                message = props.errorText ? <span class="message">{props.errorText}</span> : null;
                 let totalClass = props.type == 'textarea' ? ['total'] : ['error-total'];
                 if (typeof props.maxlength == "object") {
                     if (props.modelValue.length / props.maxlength.length > 1) {
@@ -205,7 +207,7 @@ const Input = defineComponent({
                         classNamesInner.value.add("error");
                     } else {
                         // 报错信息
-                        message = props.errorText ? <span class="message">{props.errorText}</span> : null;
+                        // message = props.errorText ? <span class="message">{props.errorText}</span> : null;
 
                         if (props.errorText) {
                             classNamesInner.value.add("error");
