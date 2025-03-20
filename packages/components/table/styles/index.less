@@ -258,7 +258,12 @@
 		flex-flow: row nowrap;
 		align-items: center;
 		font-weight: 400;
+		text-align: left;
 		color: var(--gray-600);
+
+		&-text{
+			line-height: 20px;
+		}
 
 		.text-overflow {
 			white-space: nowrap;
@@ -503,11 +508,20 @@
 			}
 		}
 
-		&-title {
+		&-title-ellipsis {
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			color: var(--gray-900);
+			padding: 13px 0;
+			line-height:22px;
+		}
+
+		&-title-wrap {
+			white-space: wrap;	
+			color: var(--gray-900);
+			padding: 13px 0;
+			line-height:22px;
 		}
 	}
 

@@ -6,7 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter"
+		<m-table :columns="list" :dataSource="data" :size="'middle'" :setting="true" :formatter="formatter"
 			@tableSetReset="tableSetReset" :checkbox="true"> </m-table>
 	</div>
 </template>
@@ -43,7 +43,8 @@ export default defineComponent({
 			{
 				dataIndex: '1',
 				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
-				ellipsis: false,
+				ellipsis: true,
+				align:"left",
 				width: 200
 			},
 			{

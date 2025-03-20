@@ -54,6 +54,7 @@ import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 import { isFunction } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
+import { Size } from '../../utils/types'
 
 const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon
 
@@ -614,7 +615,12 @@ const Table = defineComponent({
 				tableSortChange(col, sortOrderState)
 			}
 
-			const classList: string[] = []
+			const classList: string[] = ["meri-table-header-cell-text"]
+
+			const style: CSSProperties = {
+				padding: props.size === 'small' ? '4px 0' : '9px 0'
+			};
+
 
 			if (col.ellipsis) classList.push('text-overflow')
 
@@ -633,7 +639,7 @@ const Table = defineComponent({
 				return (
 					<>
 						{props.allExpand && !index ? allExpand() : null}
-						<span class={classList} v-ellipsis={bind}>
+						<span class={classList} style={style} v-ellipsis={bind}>
 							{col.title}
 						</span>
 						{/* 标题描述 */}
@@ -854,11 +860,16 @@ const Table = defineComponent({
 								slots[col.dataIndex]!(row)
 							) : (
 								<div
-									class="meri-table-body-cell-title"
+									class={col.textNotEllipsis ? 'meri-table-body-cell-title-wrap' : 'meri-table-body-cell-title-ellipsis'}
 									v-ellipsis={{
 										theme: 'darkTransparent',
-										class: 'meri-table-body-cell-title-tips-back'
+										class: 'meri-table-body-cell-title-tips-back',
 									}}
+									style={
+										{
+											padding: props.size === Size.small ? '7px 0' : '13px 0'
+										}
+									}
 								>
 									{isNotEmpty(value) ? value : props.emptyText}
 								</div>

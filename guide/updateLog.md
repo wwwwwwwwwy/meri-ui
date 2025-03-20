@@ -686,3 +686,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.26
     -   组件[侧弹窗 Sidebar] 鼠标移入弹窗，显示展开收起按钮
     -   组件[表格 Table] 列设置弹窗扩展 reset 事件
+-   3.3.27
+    -   组件[表格 Table] 列设置Column扩展textNotEllipsis 字段，用于设置表格体内部文字的超出不隐藏
+    -   组件[表格 Table] 调整表格每列内容文字的行高和上线padding值

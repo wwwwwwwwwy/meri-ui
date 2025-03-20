@@ -54,6 +54,8 @@ export type Column = {
 	title: string
 	// 列数据在数据项中对应的路径，支持通过数组查询嵌套路径
 	dataIndex: string
+	// 列内容是否是 超出隐藏
+	textNotEllipsis?: boolean
 	// 是否的进行排序
 	sorter?: boolean
 	// 表头插槽
