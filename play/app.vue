@@ -1,26 +1,81 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<m-input v-model="value" @clear="clear" @pressEnter="pressEnter" :maxlength="{
-		length: 10,
-		errorText: ' over 10'
-	}" :error-text="'123123123'" :autofocus="false"> </m-input>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter"
+			@tableSetReset="tableSetReset" :checkbox="true"> </m-table>
+	</div>
 </template>
 
-
-
 <script lang="ts">
-import { max } from "lodash";
-import { defineComponent, reactive, ref } from "vue";
-
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
+	components: {},
 	setup() {
-		const value = ref("");
-		let clear = () => {
-			console.log('hhh');
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index + "这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容",
+					'1': 100 - index + "这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容",
+					'2': index,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
+				weight: 1
+			},
+			{
+				dataIndex: '1',
+				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
+				ellipsis: false,
+				width: 200
+			},
+			{
+				dataIndex: '2',
+				title: `排序表头`,
+				sorter: true,
+				weight: 1
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头`,
+				desc: '注释内容注释内容注释内容注释内容',
+				weight: 1
+			}
+		])
+
+		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
+
+			return row[col.dataIndex] || "--";
 		}
-		const pressEnter = () => {
-			console.log('回车')
+
+		const tableSetReset = () => {
+			console.log("tableSetReset")
 		}
-		return { value, clear, pressEnter };
-	},
-});
+
+		return { list, data, formatter, tableSetReset }
+	}
+})
 </script>
+<style>
+.container {
+	width: 100%;
+	height: 450px;
+}
+</style>

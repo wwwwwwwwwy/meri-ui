@@ -28,6 +28,17 @@ const Sidebar = defineComponent({
 			}
 		}
 
+		const mouseOnSider = ref(false);
+
+		const onSiderMouseleave = () => {
+			mouseOnSider.value = false;
+		}
+
+		const onSiderMouseenter = () => {
+
+			mouseOnSider.value = true;
+		}
+
 		/**
 		 * 同步状态的事件
 		 */
@@ -181,7 +192,7 @@ const Sidebar = defineComponent({
 				)
 			}
 
-			const showToggleIcon = props.resident || hover.value || !props.show
+			const showToggleIcon = props.resident || hover.value || mouseOnSider.value || !props.show
 
 			const close = () => {
 				return slots.close ? slots.close() : <div class="meri-sidebar-close"></div>
@@ -194,7 +205,7 @@ const Sidebar = defineComponent({
 				>
 					{line}
 					{showToggleIcon ? btn() : null}
-					<div class="meri-sidebar-content">{props.show ? slots.default && slots.default() : close()}</div>
+					<div class="meri-sidebar-content" onMouseleave={onSiderMouseleave} onMouseenter={onSiderMouseenter}>{props.show ? slots.default && slots.default() : close()}</div>
 				</div>
 			)
 		}

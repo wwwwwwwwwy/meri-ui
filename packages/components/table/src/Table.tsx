@@ -67,7 +67,8 @@ const Table = defineComponent({
 		'expandChange',
 		'tableSetChange',
 		'tableSetSumit',
-		'tableSetCancel'
+		'tableSetCancel',
+		'tableSetReset'
 	],
 	setup(props, { slots, attrs, emit, expose }) {
 		let { columns, dataSource, colunmMinWidth, checkbox, setting, disableSelectAll } = toRefs(props)
@@ -159,7 +160,7 @@ const Table = defineComponent({
 		) => {
 			// 每次计算前清空
 			dataSrouceLevelPaddingLeft.value.clear()
-			
+
 			for (const [level, value] of dataSrouceLevelFoldingMap) {
 				// 初始偏移量为 0
 				let left = 0
@@ -724,6 +725,7 @@ const Table = defineComponent({
 							tbody={refBody.value}
 							onCancel={(columns: Column[]) => emit('tableSetCancel', columns)}
 							onSubmit={(columns: Column[]) => emit('tableSetSumit', columns)}
+							onReset={(columns: Column[]) => emit('tableSetReset', columns)}
 						></TableSetting>
 					) : null}
 				</div>
@@ -797,11 +799,11 @@ const Table = defineComponent({
 			const paddingLeftStyle = colIndex
 				? {}
 				: GetTreePaddingLeftStyle(
-						row,
-						dataSrouceLevelPaddingLeft.value,
-						dataSrouceLevelFoldingMap.value,
-						dataSrouceLevelCheckMap.value
-				  )
+					row,
+					dataSrouceLevelPaddingLeft.value,
+					dataSrouceLevelFoldingMap.value,
+					dataSrouceLevelCheckMap.value
+				)
 
 			const merge = GetMergeAttrs(row, col, rowIndex, colIndex, props.mergeMethod)
 

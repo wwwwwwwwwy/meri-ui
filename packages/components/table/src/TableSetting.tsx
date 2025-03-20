@@ -36,7 +36,7 @@ const TableSetting = defineComponent({
 			type: Function as PropType<() => void>
 		}
 	},
-	emits: ['submit', 'cancel'],
+	emits: ['submit', 'cancel', 'reset'],
 	setup(props, { slots, attrs, emit }) {
 		// 当前弹窗显示
 		const open = ref(false)
@@ -78,7 +78,7 @@ const TableSetting = defineComponent({
 				if (refIcon.value.contains(event.srcElement)) return
 			}
 
-			close()
+			cancel()
 		})
 
 		//
@@ -201,6 +201,8 @@ const TableSetting = defineComponent({
 			}
 
 			deep(columns.value)
+
+			emit('reset', columns.value)
 		}
 
 		/**

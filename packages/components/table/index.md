@@ -256,14 +256,15 @@ sidebarDepth: 2
 
 ### Event
 
-| 名称          | 类型                                             | 可选值/示例 | 默认值 | 说明                                                                                                                 |
-| :------------ | :----------------------------------------------- | :---------- | :----- | :------------------------------------------------------------------------------------------------------------------- |
-| checkedChange | `({items:Row[],selecteds:Row[]}) => void`        |             | null   | items 当前操作的行，以及影响的行例如：树形菜单取消选中第二级会把第一级和其子集都返回，selecteds 当前列表已经选中的行 |
-| sortChange    | `({col:Column,state:string}) => void`            |             | null   | 排序点击事件                                                                                                         |
-| rowClick      | `(e: Event, row: Row) => void`                   |             | null   | 行点击事件                                                                                                           |
-| expandChange  | `(e: Event, openState:boolean,row: Row) => void` |             | false  | 树形展开收起的回调                                                                                                   |
-| tableSetCancel  | `(columns: Column[]) => void` |             |    | 表格列设置弹窗确定回调                                                                                                   |
-| tableSetSumit  | `(columns: Column[]) => void` |             |    |   表格列设置弹窗取消回调                                                                                                   |
+| 名称           | 类型                                             | 可选值/示例 | 默认值 | 说明                                                                                                                 |
+| :------------- | :----------------------------------------------- | :---------- | :----- | :------------------------------------------------------------------------------------------------------------------- |
+| checkedChange  | `({items:Row[],selecteds:Row[]}) => void`        |             | null   | items 当前操作的行，以及影响的行例如：树形菜单取消选中第二级会把第一级和其子集都返回，selecteds 当前列表已经选中的行 |
+| sortChange     | `({col:Column,state:string}) => void`            |             | null   | 排序点击事件                                                                                                         |
+| rowClick       | `(e: Event, row: Row) => void`                   |             | null   | 行点击事件                                                                                                           |
+| expandChange   | `(e: Event, openState:boolean,row: Row) => void` |             | false  | 树形展开收起的回调                                                                                                   |
+| tableSetCancel | `(columns: Column[]) => void`                    |             |        | 表格列设置弹窗确定回调                                                                                               |
+| tableSetSumit  | `(columns: Column[]) => void`                    |             |        | 表格列设置弹窗取消回调                                                                                               |
+| tableSetReset  | `(columns: Column[]) => void`                    |             |        | 表格列设置弹窗重置回调                                                                                               |
 
 ### Exposes
 

@@ -428,7 +428,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.2.47
     -   组件[对话框 Modal] 修改 modal 中 topY 传值类型修改造成的 bug
     -   组件[提示说明 Popover] 优化嵌套元素位置判定规则
--                   3.2.49
+-                       3.2.49
     -   组件[日期 DatePicker]修改当前天样式
     -   组件[树 Tree]搜索列表 key 修改，处理视图未更新的情况
 -   3.2.50
@@ -552,133 +552,137 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[日期 DatePicker] 修复 yearSelectHide=true 时，1 月份选择上个看板日期显示错误问题
     -   组件[级联选择 Cascader] 修复多选时，placeholderStyle 不生效问题
     -   组件[页签 Tabs] 修复徽标样式
-    -   组件[表格 Table] 修改树形表格缩进的宽度由48px修改24px
+    -   组件[表格 Table] 修改树形表格缩进的宽度由 48px 修改 24px
     -   组件[表格 Table] 修改表格是设置表头单元格，在有固定右侧列时候，不显示阴影，修改为显示分隔线
 -   3.2.106
-    -   组件[表格 Table] 修改树形表格缩进的宽度由48px修改24px
+    -   组件[表格 Table] 修改树形表格缩进的宽度由 48px 修改 24px
 -   3.2.107
-    -   组件[树 Tree] [选择器 Select] SelectHeader修改元素引用;树组件修复元素行点击事件;
-    -   组件[对话框 Modal] 默认弹框类型topY的默认值调整为5%
-    -   组件[级联选择 Cascader] 修复未选中数据下拉框显示会触发clear事件;修复手动清空modelValue回显数据未清空
+    -   组件[树 Tree] [选择器 Select] SelectHeader 修改元素引用;树组件修复元素行点击事件;
+    -   组件[对话框 Modal] 默认弹框类型 topY 的默认值调整为 5%
+    -   组件[级联选择 Cascader] 修复未选中数据下拉框显示会触发 clear 事件;修复手动清空 modelValue 回显数据未清空
     -   组件[穿梭框 Transfer] 修复左侧筛选树不生效问题
 -   3.2.108
     -   组件[穿梭框 Transfer]新增左侧筛选插槽（leftFilter）
-    -   组件[日期 DatePicker]新增width='auto'样式
+    -   组件[日期 DatePicker]新增 width='auto'样式
 -   3.2.109
     -   组件[输入框 Input]兼容浏览器缩放问题
-    -   组件[表格 Table] 表头列修改自定义图标
-    3.2.110
-    -   组件[日期 DatePicker]兼容safari浏览器
+    -   组件[表格 Table] 表头列修改自定义图标 3.2.110
+    -   组件[日期 DatePicker]兼容 safari 浏览器
 -   3.2.111
-    -   组件[输入框 Input]兼容浏览器缩放disabled问题
+    -   组件[输入框 Input]兼容浏览器缩放 disabled 问题
 -   3.2.113
     -   组件[输入框 Input]修复样式隔离问题
 -   3.2.114
     -   组件[输入框 Input]修复样式隔离问题
     -   组件[穿梭框 Transfer]修复手动清空选中数据不生效问题
-    -   组件[按钮 Button] 修复loading按钮与同排带文本按钮占位上下不一致的问题
-    -   组件[日期 DatePicker]新增beforeConfirmClick属性
+    -   组件[按钮 Button] 修复 loading 按钮与同排带文本按钮占位上下不一致的问题
+    -   组件[日期 DatePicker]新增 beforeConfirmClick 属性
 -   3.2.115
     -   组件[按钮 Button] 修复带图标的按钮占位异常问题
     -   组件[穿梭框 Transfer] 优化大数据量卡顿问题
-    -   组件[日期 DatePicker]新增forbidPanelHide属性
+    -   组件[日期 DatePicker]新增 forbidPanelHide 属性
 -   3.2.116
-    -   组件[选择器 Select] 新增clickOutSideIgnore属性
+    -   组件[选择器 Select] 新增 clickOutSideIgnore 属性
 -   3.2.117
     -   组件[虚拟列表 VirtualList] 新增
 -   3.2.118
-	-   指令[v-ellipsis] 销毁时隐藏
+    -   指令[v-ellipsis] 销毁时隐藏
 -   3.2.119
-	-   组件[折叠面板 Collapse] 新增
+    -   组件[折叠面板 Collapse] 新增
 -   3.2.120
-	-   组件[选择器 Select] 修改selectHeader的tips默认在appendTo="body"
+    -   组件[选择器 Select] 修改 selectHeader 的 tips 默认在 appendTo="body"
 -   3.2.121
     -   组件[选择器 Search]增加输入字数限制，增加双向绑定值
-	-   组件[标签 Tag] 修复icon插槽不生效问题
-	-   组件[折叠面板 Collapse] 新增iconPosition，hoverStyle属性
+    -   组件[标签 Tag] 修复 icon 插槽不生效问题
+    -   组件[折叠面板 Collapse] 新增 iconPosition，hoverStyle 属性
 -   3.2.122
-	-   组件[折叠面板 Collapse] 样式修改
+    -   组件[折叠面板 Collapse] 样式修改
 -   3.2.117
-	-   组件[树 Tree][选择器 Select] 修复了部分性能问题及vue3新版本适配问题
-	-   组件[选择器 Select] 修复性能问题
+    -   组件[树 Tree][选择器 Select] 修复了部分性能问题及 vue3 新版本适配问题
+    -   组件[选择器 Select] 修复性能问题
     -   组件[选择器 SelectHeader] 修复搜索问题
 -   3.2.123
-	-   组件[树 Tree][选择器 Select] 修复了部分性能问题及vue3新版本适配问题
+    -   组件[树 Tree][选择器 Select] 修复了部分性能问题及 vue3 新版本适配问题
 -   3.2.125
-    - 组件[穿梭框 Transfer]修改样式问题
-    - 组件[日期 DatePicker][级联选择 Cascader]暴露blur方法，用于隐藏下拉看板
-    - 组件[选择器 Search]去掉输入字数限制
-    - 组件[日期 DatePicker]新增confirmBtnAttr属性
-    - 组件[树 Tree]处理虚拟树禁用属性兼容
+    -   组件[穿梭框 Transfer]修改样式问题
+    -   组件[日期 DatePicker][级联选择 Cascader]暴露 blur 方法，用于隐藏下拉看板
+    -   组件[选择器 Search]去掉输入字数限制
+    -   组件[日期 DatePicker]新增 confirmBtnAttr 属性
+    -   组件[树 Tree]处理虚拟树禁用属性兼容
 -   3.2.127
-    - [级联选择 Cascader]多选新增hasConfirm属性（是否有确认、取消按钮）
--  3.2.128
-    - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加searchSlot插槽用以自定义搜索结果；树选择暴露focus方法；树节点色值修复
+    -   [级联选择 Cascader]多选新增 hasConfirm 属性（是否有确认、取消按钮）
+-   3.2.128
+    -   组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加 searchSlot 插槽用以自定义搜索结果；树选择暴露
+        focus 方法；树节点色值修复
 -   3.2.130
-    - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加searchSlot插槽用以自定义搜索结果；树选择暴露focus方法；树节点色值修复
-    - 指令[v-ellipsis] vEllipsis添加销毁取消监听
+    -   组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加 searchSlot 插槽用以自定义搜索结果；树选择暴露
+        focus 方法；树节点色值修复
+    -   指令[v-ellipsis] vEllipsis 添加销毁取消监听
 -   3.2.131
-    - 组件[日期 DatePicker]修改禁用样式
-    - 指令[v-ellipsis] 修复v-ellipsis移除时不判断是否超出,直接关闭popover
+    -   组件[日期 DatePicker]修改禁用样式
+    -   指令[v-ellipsis] 修复 v-ellipsis 移除时不判断是否超出,直接关闭 popover
 -   3.3.0
-    - 组件[搜索 Search]修改动态disabled问题
-    - 组件[树 Tree]修复暂无内容最小高度问题
-    - 组件[树选择 TreeSelect]修复confirm事件中未返回父级id问题
+    -   组件[搜索 Search]修改动态 disabled 问题
+    -   组件[树 Tree]修复暂无内容最小高度问题
+    -   组件[树选择 TreeSelect]修复 confirm 事件中未返回父级 id 问题
 -   3.3.1
-    - 组件[下拉菜单 Dropdown] 样式修改
+    -   组件[下拉菜单 Dropdown] 样式修改
 -   3.3.2
-    - 组件[日期 DatePicker]range类型新增底部操作插槽(footerOperate)；新增手动修改看板开始、结束时间事件
-    - 组件[表格 Table] 表格新增allExpand属性用于控制树形表格全部展开收起
+    -   组件[日期 DatePicker]range 类型新增底部操作插槽(footerOperate)；新增手动修改看板开始、结束时间事件
+    -   组件[表格 Table] 表格新增 allExpand 属性用于控制树形表格全部展开收起
 -   3.3.3
-    - 组件[表格 Table] 修改树形表格缩进规则
+    -   组件[表格 Table] 修改树形表格缩进规则
 -   3.3.4
-    - 组件[消息弹出框 MessageBox] 新增state属性loading
+    -   组件[消息弹出框 MessageBox] 新增 state 属性 loading
 -   3.3.5
-    - 组件[表格 Table] 1.修改设置列的交互方式，新增重置取消确定按钮，可针对选中状态排序进行取消重置
+    -   组件[表格 Table] 1.修改设置列的交互方式，新增重置取消确定按钮，可针对选中状态排序进行取消重置
 -   3.3.6
-    - 组件[表格 Table] 1.修改设置列的交互方式，新增取消确定按钮的回调事件
+    -   组件[表格 Table] 1.修改设置列的交互方式，新增取消确定按钮的回调事件
 -   3.3.7
-    - 组件[表格 Table] 修改树形表格对齐的逻辑，修复2级节点，部分有展开收起，部分没有展开收起文字没有对齐的问题
+    -   组件[表格 Table] 修改树形表格对齐的逻辑，修复 2 级节点，部分有展开收起，部分没有展开收起文字没有对齐的问题
 -   3.3.8
-    - 组件[日期 DatePicker] 修改整体禁用样式
-    - 组件[级联选择 Cascader] 新增选中项显示在看板中间功能
-    - 组件[表格 Table] 修改表格复选框失效的问题
+    -   组件[日期 DatePicker] 修改整体禁用样式
+    -   组件[级联选择 Cascader] 新增选中项显示在看板中间功能
+    -   组件[表格 Table] 修改表格复选框失效的问题
 -   3.3.10
-    - 组件[选择器 Select] 新增节点自定义插槽nodeSlot
-    - 组件[树选择器 TreeSelect] 修复虚拟树节点初始化展开状态;修复搜索结果树型展示时节点交互问题
+    -   组件[选择器 Select] 新增节点自定义插槽 nodeSlot
+    -   组件[树选择器 TreeSelect] 修复虚拟树节点初始化展开状态;修复搜索结果树型展示时节点交互问题
 -   3.3.11
-    - 组件[选择器 Select] 修复option空插槽问题
+    -   组件[选择器 Select] 修复 option 空插槽问题
 -   3.3.12
-    - 组件[级联选择 Cascader] 选中项显示在看板中间功能bug修复
+    -   组件[级联选择 Cascader] 选中项显示在看板中间功能 bug 修复
 -   3.3.13
-    - 组件[表格 Table] 修改树形表格第一级对齐的问题（第一行没有子级，其他行有子级，没有预留下拉按钮位置）
-    - 组件[表格 Table] 修改表头Tip 图标hover 效果修改为hover 背景颜色改变加圆角
-    - 组件[表格 Table] 修改表格列设置面板高度，滚动条样式
+    -   组件[表格 Table] 修改树形表格第一级对齐的问题（第一行没有子级，其他行有子级，没有预留下拉按钮位置）
+    -   组件[表格 Table] 修改表头 Tip 图标 hover 效果修改为 hover 背景颜色改变加圆角
+    -   组件[表格 Table] 修改表格列设置面板高度，滚动条样式
 -   3.3.14
-    - 组件[侧边栏 Sidebar] 修改侧边栏高度100vh 修改为 100%
+    -   组件[侧边栏 Sidebar] 修改侧边栏高度 100vh 修改为 100%
 -   3.3.15
-    - 组件[选择器 Select] 降低option样式权重，解决option样式冲突问题
-    - 组件[选择器 TreeSelect] 自定义插槽nodeSlot添加超出隐藏样式
+    -   组件[选择器 Select] 降低 option 样式权重，解决 option 样式冲突问题
+    -   组件[选择器 TreeSelect] 自定义插槽 nodeSlot 添加超出隐藏样式
 -   3.3.17
-    - 组件[锚点 Anchor] 组件选项变更位置没对应上
-    - 组件[树 Tree]修复虚拟树情况下搜索值清空没有重置节点展开状态的问题
+    -   组件[锚点 Anchor] 组件选项变更位置没对应上
+    -   组件[树 Tree]修复虚拟树情况下搜索值清空没有重置节点展开状态的问题
 -   3.3.18
-    - 组件[表格 Table] Tooltips 弹窗在监听浏览器窗口变化的过程中zIndex 会自增
-    - 组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，左侧边线丢失的问题
-    - 组件[页签 Tabs] 修复segment状态下tabs高度错误问题
+    -   组件[表格 Table] Tooltips 弹窗在监听浏览器窗口变化的过程中 zIndex 会自增
+    -   组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，左侧边线丢失的问题
+    -   组件[页签 Tabs] 修复 segment 状态下 tabs 高度错误问题
 -   3.3.21
-    - 组件[对话框 Modal] 修复footer属性在type类型为deafult或者full 时，false不展示底部操作按钮
-    - 组件[选择器 Select] 带确认/取消类型，新增confirmBtnDisabled属性，hasConfirmChekedChange事件
-    - 组件[级联选择 Cascader] 修复小屏幕下，数据换行问题
-    - 组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，阴影显示的时候相关的竖线消失
+    -   组件[对话框 Modal] 修复 footer 属性在 type 类型为 deafult 或者 full 时，false 不展示底部操作按钮
+    -   组件[选择器 Select] 带确认/取消类型，新增 confirmBtnDisabled 属性，hasConfirmChekedChange 事件
+    -   组件[级联选择 Cascader] 修复小屏幕下，数据换行问题
+    -   组件[表格 Table] 修改表格开启竖线的情况下，左右滑动内容，阴影显示的时候相关的竖线消失
 -   3.3.22
-    - 组件[选择器 Select] 修复较小宽度下回显数据换行问题
-    - 组件[树 Tree] 修复虚拟树在树形搜索后的节点状态；修复虚拟树在树形搜索状态下的节点样式
+    -   组件[选择器 Select] 修复较小宽度下回显数据换行问题
+    -   组件[树 Tree] 修复虚拟树在树形搜索后的节点状态；修复虚拟树在树形搜索状态下的节点样式
 -   3.3.23
-    - 组件[级联选择 Cascader] 修复点击tags，下拉框不显示问题
-    - 组件[日期 DatePicker] 修复simple类型disabled样式错误问题
-    - 组件[搜索 Search] 优化清空和回车icon显示逻辑
-    - 组件[级联选择 Cascader] 新增自定义触发器
+    -   组件[级联选择 Cascader] 修复点击 tags，下拉框不显示问题
+    -   组件[日期 DatePicker] 修复 simple 类型 disabled 样式错误问题
+    -   组件[搜索 Search] 优化清空和回车 icon 显示逻辑
+    -   组件[级联选择 Cascader] 新增自定义触发器
 -   3.3.24
-    - 组件[日期 DatePicker] 隐藏年份类型（yearSelectHide=true）bug修复
-    - 组件[输入框 Input] 修改设置maxlength 之后 errorText 不显示的问题
+    -   组件[日期 DatePicker] 隐藏年份类型（yearSelectHide=true）bug 修复
+    -   组件[输入框 Input] 修改设置 maxlength 之后 errorText 不显示的问题
+-   3.3.26
+    -   组件[侧弹窗 Sidebar] 鼠标移入弹窗，显示展开收起按钮
+    -   组件[表格 Table] 列设置弹窗扩展 reset 事件
