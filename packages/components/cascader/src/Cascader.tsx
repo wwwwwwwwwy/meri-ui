@@ -1020,9 +1020,8 @@ const Cascader: any = defineComponent({
                                         </div>
                                     </MScrollbar>
                                 )
-                            }) : <div
-                                class="m-cascader__list-box_nodata"
-                                style={{width: `${props.width}px`}}>暂无数据</div>}
+                            }) : (<div class="m-cascader__list-box_nodata" style={{width: `${props.width}px`}}>{props.loading ? (<div v-loading={props.loading} element-loading-lottiename="circle" ></div>) : '暂无数据'}</div>)
+                            }
                         </div>
                     )}
                     {props.hasConfirm && (<div class="m-cascader__confirm-footer">

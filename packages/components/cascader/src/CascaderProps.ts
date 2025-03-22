@@ -186,6 +186,11 @@ const CascaderProps = {
     loadData: {
         type: Object,
         default: () => null
+    },
+    // 数据为空时，是否显示loading动画
+    loading:{
+        type:Boolean,
+        default: false
     }
 }
 
