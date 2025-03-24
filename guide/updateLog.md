@@ -689,5 +689,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   3.3.27
     -   组件[表格 Table] 列设置Column扩展textNotEllipsis 字段，用于设置表格体内部文字的超出不隐藏
     -   组件[表格 Table] 调整表格每列内容文字的行高和上线padding值
--   3.3.28
+-  3.3.28
     -   组件[级联选择 Cascader] 新增暂无数据时loading状态
