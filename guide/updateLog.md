@@ -691,3 +691,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[表格 Table] 调整表格每列内容文字的行高和上线padding值
 -  3.3.28
     -   组件[级联选择 Cascader] 新增暂无数据时loading状态
+-  待发布
+    -   组件[面包屑 Breadcrumb] 解决动态添加面包屑数据itemNum不生效问题

@@ -1,32 +1,40 @@
 <template>
-  <m-breadcrumb  @change="change" :data="data"  :itemNum="2"/>
+  <m-breadcrumb  @change="change" :data="data" v-model="breadId"  :itemNum="5"/>
+  <m-button @click="clickBtn">添加面包屑{{ breadId }}</m-button>
 </template>
 
 <script lang="ts" setup>
-import {reactive} from "vue";
+import {reactive, ref} from "vue";
 
 const data = reactive([
   {
     name: "全部",
-    url: "/"
+    url: "/",
+    id: '0'
   },
   {
     name: "强电专业",
-    url: "/"
+    url: "/",
+    id: '2'
   },
   {
     name: "变配电系统",
-    url: "/"
+    url: "/",
+    id: '3'
   },
-  {
-    name: "配电箱",
-    url: "/"
-  }
 ]);
-
-
+const breadId = ref('0')
+const clickBtn = () => {
+  data.push({
+    name: "变配电系统"+(data.length),
+    url: "/",
+    id: `${data.length}`
+  })
+  console.log(data)
+}
 const change = (item: object, i: number) => {
   console.log(item, i);
+  breadId.value = item?.id
 }
 
 </script>
