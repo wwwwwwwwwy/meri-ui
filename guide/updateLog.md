@@ -693,3 +693,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[级联选择 Cascader] 新增暂无数据时loading状态
 -  3.3.29
     -   组件[面包屑 Breadcrumb] 解决动态添加面包屑数据itemNum不生效问题
+-  待发版
+    -   组件[面包屑 Breadcrumb] 解决移出隐藏鼠标悬浮后无tips的问题

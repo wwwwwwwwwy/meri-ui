@@ -121,7 +121,7 @@ export default defineComponent({
 							<span
 								style={before.style}
 								class={['m-breadcrumb-item__link']}
-								v-ellipsis={"{theme:'dark'}"}
+								v-ellipsis={{ theme: 'dark' }}
 							>
 								{before[nameKey]}
 							</span>
@@ -141,6 +141,7 @@ export default defineComponent({
 										style={item.style}
 										onClick={change.bind(this, item, index + 1)}
 										class="trigger-item m-breadcrumb-item__clickable "
+										v-ellipsis={{ theme: 'dark' }}
 									>
 										{item[nameKey]}
 									</span>
@@ -149,7 +150,7 @@ export default defineComponent({
 						</li>
 
 						<li class="m-breadcrumb-item">
-							<span style={after.style} class="m-breadcrumb-item__link" v-ellipsis={"{theme:'dark'}"}>
+							<span style={after.style} class="m-breadcrumb-item__link" v-ellipsis={{ theme: 'dark' }}>
 								{after[nameKey]}
 							</span>
 							{scp}
@@ -171,7 +172,7 @@ export default defineComponent({
 									<span
 										style={item.style}
 										class="m-breadcrumb-item__link"
-										v-ellipsis={"{theme:'dark'}"}
+										v-ellipsis={{ theme: 'dark' }}
 									>
 										{item[nameKey]}
 									</span>

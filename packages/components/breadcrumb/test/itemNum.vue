@@ -8,12 +8,12 @@ import {reactive, ref} from "vue";
 
 const data = reactive([
   {
-    name: "全部",
+    name: "全部水水水水水水水水水水水水水水水水水水水",
     url: "/",
     id: '0'
   },
   {
-    name: "强电专业",
+    name: "强电专业sssssssssssssssssss",
     url: "/",
     id: '2'
   },
@@ -26,7 +26,7 @@ const data = reactive([
 const breadId = ref('0')
 const clickBtn = () => {
   data.push({
-    name: "变配电系统"+(data.length),
+    name: "变配电系统我热热热热热呃呃呃呃呃呃呃呃呃呃呃呃呃"+(data.length),
     url: "/",
     id: `${data.length}`
   })
