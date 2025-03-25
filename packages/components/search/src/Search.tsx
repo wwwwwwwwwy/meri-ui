@@ -211,16 +211,17 @@ const Search = defineComponent({
 			modelValue.value = ''
 			if (openPopup.value) {
 				getSuggestions()
-				inputRef.value.focus()
 			}
 			if (props.type === SearchType.REAL) {
 				emit('change', modelValue.value)
 			}
+			inputRef.value.focus()
 			emit("update:modelValue", "");
 			emit('clear', '',type);
 		}
 		//回车
 		const enterConfirm = () => {
+			inputRef.value.focus()
 			emit('update:modelValue', modelValue.value)
 			emit('change', modelValue.value)
 			
