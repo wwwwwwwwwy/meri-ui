@@ -154,7 +154,6 @@ export default defineComponent({
 							trigger="click"
 							show-arrow={false}
 							v-slots={popverSlot}
-							append-to=".m-breadcrumb"
 							ref={popoverRef}
 						>
 							<li
