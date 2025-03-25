@@ -5,11 +5,12 @@
  * @fileName: Breadcrumb
  */
 
-import { defineComponent, h, ref, PropType, CSSProperties, watch, nextTick } from 'vue'
+import { defineComponent, h, ref, PropType, CSSProperties, watch, nextTick, Ref } from 'vue'
 import { onClickOutside } from '@vueuse/core'
 import * as components from 'meri-icon'
 import 'meri-icon/lib/style.css'
-import modelVue from '../../checkbox/test/model.vue'
+import MPopover from '../../popover'
+import MScrollbar from '../../scrollbar'
 
 const breadcrumbProps = {
 	separator: {
@@ -49,6 +50,10 @@ export default defineComponent({
 	name: 'Breadcrumb',
 	props: breadcrumbProps,
 	emits: ['update:modelValue', 'change'],
+	components: {
+		MPopover,
+		MScrollbar
+	},
 	render() {
 		return (
 			<nav class="m-breadcrumb" aria-labm="Breadcrumb">
@@ -58,9 +63,9 @@ export default defineComponent({
 	},
 	setup(props: any, { emit }) {
 		const triggerRef: any = ref(null)
-		const valueId = ref(props.modelValue)
+		const popoverRef = ref<HTMLElement>()
+		// 是否需要省略面包屑
 		let isItem = props.data.length >= props.itemNum
-
 		//回调事件
 		const change = (item: any, index: number, el: any) => {
 			const triggerItem = el.target.classList.contains('trigger-item')
@@ -70,7 +75,7 @@ export default defineComponent({
 			}
 
 			emit('change', item, index)
-			emit('update:modelValue', item.id)
+			popoverRef.value?.manuallyHide()
 		}
 
 		// 打开关闭
@@ -90,14 +95,31 @@ export default defineComponent({
 			},
 			{ deep: true }
 		)
-		// 监听
-		watch(
-			() => props.modelValue,
-			async cb => {
-				await nextTick()
-				valueId.value = cb
+		// popver组件内容插槽
+		const popverSlot = {
+			content: () => {
+				const { data, nameKey } = props
+				let dataCopy = JSON.parse(JSON.stringify(data))
+				dataCopy.shift()
+				dataCopy.pop()
+				return (
+					<m-scrollbar height="324px">
+						<div class="m-breadcrumb-item__trigger-box">
+							{dataCopy?.map((item: any, index: number) => (
+								<span
+									style={item.style}
+									onClick={change.bind(this, item, index + 1)}
+									class="trigger-item m-breadcrumb-item__clickable "
+									v-ellipsis={{ theme: 'dark' }}
+								>
+									{item[nameKey]}
+								</span>
+							))}
+						</div>
+					</m-scrollbar>
+				)
 			}
-		)
+		}
 		const renderUI = () => {
 			let tsx: any = null
 
@@ -111,7 +133,6 @@ export default defineComponent({
 				let dataCopy = JSON.parse(JSON.stringify(data))
 				let before: any = dataCopy.shift()
 				let after: any = dataCopy.pop()
-
 				tsx = (
 					<ul>
 						<li
@@ -127,28 +148,24 @@ export default defineComponent({
 							</span>
 							{scp}
 						</li>
-
-						<li
-							onClick={trigger}
-							ref="triggerRef"
-							class="m-breadcrumb-item m-breadcrumb-item__clickable m-breadcrumb-item__trigger"
+						<MPopover
+							placement="bottom-start"
+							popover-class="breadcrumb-popver"
+							trigger="click"
+							show-arrow={false}
+							v-slots={popverSlot}
+							append-to=".m-breadcrumb"
+							ref={popoverRef}
 						>
-							<span class="m-breadcrumb-item__link">...</span>
-							{scp}
-							<div class="m-breadcrumb-item__trigger-box">
-								{dataCopy?.map((item: any, index: number) => (
-									<span
-										style={item.style}
-										onClick={change.bind(this, item, index + 1)}
-										class="trigger-item m-breadcrumb-item__clickable "
-										v-ellipsis={{ theme: 'dark' }}
-									>
-										{item[nameKey]}
-									</span>
-								))}
-							</div>
-						</li>
-
+							<li
+								ref="triggerRef"
+								class="m-breadcrumb-item m-breadcrumb-item__clickable m-breadcrumb-item__trigger"
+								onClick={trigger}
+							>
+								<span class="m-breadcrumb-item__link">...</span>
+								{scp}
+							</li>
+						</MPopover>
 						<li class="m-breadcrumb-item">
 							<span style={after.style} class="m-breadcrumb-item__link" v-ellipsis={{ theme: 'dark' }}>
 								{after[nameKey]}
@@ -190,8 +207,7 @@ export default defineComponent({
 			trigger,
 			isItem,
 			triggerRef,
-			renderUI,
-			valueId
+			renderUI
 		}
 	}
 })

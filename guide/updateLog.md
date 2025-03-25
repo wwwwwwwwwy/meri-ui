@@ -694,4 +694,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -  3.3.29
     -   组件[面包屑 Breadcrumb] 解决动态添加面包屑数据itemNum不生效问题
 -  待发版
-    -   组件[面包屑 Breadcrumb] 解决移出隐藏鼠标悬浮后无tips的问题
+    -   组件[面包屑 Breadcrumb] 解决移出隐藏鼠标悬浮后无tips的问题,中间item超过显示省略号，下拉框改为popover
