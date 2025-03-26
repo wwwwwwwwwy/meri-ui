@@ -103,7 +103,7 @@ export default defineComponent({
 				dataCopy.shift()
 				dataCopy.pop()
 				return (
-					<m-scrollbar height="324px">
+					<m-scrollbar max-height="324px">
 						<div class="m-breadcrumb-item__trigger-box">
 							{dataCopy?.map((item: any, index: number) => (
 								<span
