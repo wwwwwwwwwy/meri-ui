@@ -37,6 +37,12 @@ const MonthTypePanel = defineComponent({
             selectedYear.value = (currentYear + 1).toString();
         }
 
+        // 手动设置了看板的默认选中年
+        let panelDefaultDate = attrs.panelDefaultDate as string
+        if(panelDefaultDate && dayjs(panelDefaultDate).isValid()) {
+            selectedYear.value = dayjs(panelDefaultDate).year().toString()
+        }
+
         // 设置默认选中项
         let {
             year,

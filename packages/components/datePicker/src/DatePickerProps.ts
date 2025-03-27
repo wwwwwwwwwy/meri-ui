@@ -155,6 +155,20 @@ const DatePickerProps = {
     confirmBtnAttr: {
         disabled: false,
         loading: false
+    },
+    // 单看板默认显示的年（月）
+    panelDefaultDate: {
+        type: String,
+        default: ''
+    },
+    // type=range,第一个看板默认显示的年（月）
+    startPanelDefaultDate: {
+        type: String,
+        default: ''
+    },
+    endPanelDefaultDate: {
+        type: String,
+        default: ''
     }
 }
 

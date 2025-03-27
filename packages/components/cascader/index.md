@@ -110,6 +110,7 @@ sidebarDepth: 2
 | loadData              | function        | --          | --                           | 懒加载（与filterable不可同时使用）                                                                                          |
 | popoverAttrs     | PopoverProps    | {}          | --      | popover组件的属性 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props) |
 | hasConfirm     | boolean         | false       | --      | 多选添加取消、确认按钮                                                                                                     |
+| loading     | boolean         | false       | --      | 数据为空时，是否显示loading动画                                                                                                     |
 
 ### Events
 
