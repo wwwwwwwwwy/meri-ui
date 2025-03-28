@@ -37,12 +37,22 @@ const breadcrumbProps = {
 	},
 	itemNum: {
 		type: Number,
-		default: 10
+		default: 100
 	},
 	// 选中的值
 	modelValue: {
 		type: String as PropType<string>,
 		default: null
+	},
+	// 面包屑单个宽度
+	nameWidth: {
+		type: Number,
+		default: 100
+	},
+	// 下拉弹出框宽度
+	popWidth: {
+		type: Number,
+		default: 0
 	}
 }
 
@@ -65,7 +75,7 @@ export default defineComponent({
 		const triggerRef: any = ref(null)
 		const popoverRef = ref<HTMLElement>()
 		// 是否需要省略面包屑
-		let isItem = props.data.length >= props.itemNum
+		let isItem = props.data.length > props.itemNum
 		//回调事件
 		const change = (item: any, index: number, el: any) => {
 			const triggerItem = el.target.classList.contains('trigger-item')
@@ -91,20 +101,24 @@ export default defineComponent({
 		watch(
 			() => props.data,
 			(newValue: any, oldValue: any) => {
-				isItem = props.data.length >= props.itemNum
+				isItem = props.data.length > props.itemNum
 			},
 			{ deep: true }
 		)
 		// popver组件内容插槽
 		const popverSlot = {
 			content: () => {
-				const { data, nameKey } = props
+				let { data, nameKey, itemNum, popWidth } = props
+				itemNum = 1 > itemNum ? 1 : itemNum
 				let dataCopy = JSON.parse(JSON.stringify(data))
-				dataCopy.shift()
 				dataCopy.pop()
+				dataCopy.splice(0, data.length - (data.length - itemNum) - 1)
 				return (
 					<m-scrollbar max-height="324px">
-						<div class="m-breadcrumb-item__trigger-box">
+						<div
+							class="m-breadcrumb-item__trigger-box"
+							style={{ maxWidth: popWidth ? popWidth + 'px' : '680px' }}
+						>
 							{dataCopy?.map((item: any, index: number) => (
 								<span
 									style={item.style}
@@ -123,31 +137,45 @@ export default defineComponent({
 		const renderUI = () => {
 			let tsx: any = null
 
-			const { separator, data, nameKey, separatorIcon } = props
+			let { separator, data, nameKey, separatorIcon, itemNum, nameWidth } = props
 
 			const CurrenIcon = components[separatorIcon]
 
 			const scp = separatorIcon ? <CurrenIcon /> : <span class="m-breadcrumb-item__separator">{separator}</span>
+			// 赋值面包屑最大宽度
+			let dataCopy = JSON.parse(JSON.stringify(data))
+			dataCopy.map((item: any) => {
+				if (item.style) {
+					Reflect.set(item.style, 'maxWidth', nameWidth + 'px')
+				} else {
+					Reflect.set(item, 'style', { maxWidth: nameWidth + 'px' })
+				}
 
+				return item
+			})
 			if (isItem) {
-				let dataCopy = JSON.parse(JSON.stringify(data))
-				let before: any = dataCopy.shift()
+				itemNum = 1 > itemNum ? 1 : itemNum
 				let after: any = dataCopy.pop()
+				let beforeList: any = dataCopy.splice(0, data.length - (data.length - itemNum) - 1)
 				tsx = (
 					<ul>
-						<li
-							onClick={change.bind(this, before, 0)}
-							class="m-breadcrumb-item m-breadcrumb-item__clickable"
-						>
-							<span
-								style={before.style}
-								class={['m-breadcrumb-item__link']}
-								v-ellipsis={{ theme: 'dark' }}
-							>
-								{before[nameKey]}
-							</span>
-							{scp}
-						</li>
+						{beforeList.map((item: any, index: number) => {
+							return (
+								<li
+									onClick={change.bind(this, item, index)}
+									class="m-breadcrumb-item m-breadcrumb-item__clickable"
+								>
+									<span
+										style={item.style}
+										class="m-breadcrumb-item__link"
+										v-ellipsis={{ theme: 'dark' }}
+									>
+										{item[nameKey]}
+									</span>
+									{scp}
+								</li>
+							)
+						})}
 						<MPopover
 							placement="bottom-start"
 							popover-class="breadcrumb-popver"
@@ -176,7 +204,7 @@ export default defineComponent({
 			} else {
 				tsx = (
 					<ul>
-						{data.map((item: any, index: number) => {
+						{dataCopy.map((item: any, index: number) => {
 							return (
 								<li
 									onClick={index < data.length - 1 ? change.bind(this, item, index) : () => {}}

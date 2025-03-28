@@ -21,6 +21,9 @@ sidebarDepth: 2
 
 <demo src="./test/itemNum.vue"  title="item个数超出显示下拉框"  ></demo>
 
+### 宽度
+
+<demo src="./test/demoWidth.vue"  title="面包屑宽度，弹出框宽度可配"  ></demo>
 ## API
 
 ### Tag Props
@@ -32,7 +35,8 @@ sidebarDepth: 2
 | nameKey        | string | -       | name    | item渲染对象的取值key    |
 | itemNum        | number | -       | 10      | 中间item超过显示省略号，下拉框 |
 | data           | Array  | -       | []      | 数据列表，格式参照以下       |
-
+| nameWidth      | number  | -      |         | 面包屑单个宽度，默认自适应     |
+| popWidth       | number  | -      |         | 弹出框宽度，默认自适应，限制最小96px     |
 ## Event
 
 | **名称** | **类型**                                 | **可选值** | **默认值** | **说明** |
