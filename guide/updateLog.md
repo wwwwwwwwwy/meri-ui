@@ -695,6 +695,6 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
     -   组件[面包屑 Breadcrumb] 解决动态添加面包屑数据itemNum不生效问题
 -  3.3.30
     -   组件[面包屑 Breadcrumb] 解决移出隐藏鼠标悬浮后无tips的问题,中间item超过显示省略号，下拉框改为popover
--  待发布
-    -   组件[面包屑 Breadcrumb] 更改超出itemNum显示交互；宽度可配；修改弹出框样式
-  
+-  待发版
+   - 组件[日期 DatePicker] 新增panelDefaultDate、startPanelDefaultDate、endPanelDefaultDate属性，设置看板的默认选中年（月）
+   - 组件[面包屑 Breadcrumb] 更改超出itemNum显示交互；宽度可配；修改弹出框样式

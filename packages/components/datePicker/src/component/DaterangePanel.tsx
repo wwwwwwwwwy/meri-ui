@@ -544,6 +544,7 @@ const DaterangePanel = defineComponent({
                                     otherPanelShow: secondPanelShow.value,
                                     currentPanelShow: firstPanelShow.value,
                                     ...attrs,
+                                    panelDefaultDate: attrs.startPanelDefaultDate,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange,
@@ -561,6 +562,7 @@ const DaterangePanel = defineComponent({
                                     otherPanelShow: firstPanelShow.value,
                                     currentPanelShow: secondPanelShow.value,
                                     ...attrs,
+                                    panelDefaultDate: attrs.endPanelDefaultDate,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleSecondPanelShowChange

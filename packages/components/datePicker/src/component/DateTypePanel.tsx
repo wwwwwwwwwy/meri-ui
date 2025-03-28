@@ -45,8 +45,8 @@ const DateTypePanel = defineComponent({
             actualMonth?: number,
             actualYear?: number,
             disabled?: Boolean,
-            scopeEndDisabled?:Boolean,
-            scopeStartDisabled?:Boolean
+            scopeEndDisabled?: Boolean,
+            scopeStartDisabled?: Boolean
         }
 
         // 范围 - 结束日期年、月下拉框选中项
@@ -58,6 +58,14 @@ const DateTypePanel = defineComponent({
             } else {
                 selectedMonth.value = (currentMonth + 1).toString();
             }
+        }
+
+        // 手动设置了看板的默认选中年月
+        let panelDefaultDate = attrs.panelDefaultDate as string
+        attrs.yearSelectHide && (panelDefaultDate = `2024.${panelDefaultDate}`)
+        if (panelDefaultDate && dayjs(panelDefaultDate).isValid()) {
+            selectedYear.value = dayjs(panelDefaultDate).year().toString()
+            selectedMonth.value = (dayjs(panelDefaultDate).month() + 1).toString()
         }
 
         // 设置默认选中项
@@ -183,8 +191,8 @@ const DateTypePanel = defineComponent({
                         (dayjs(actualValue).isAfter(dayjs(props.selectResult.startTime).add(maxAllowedDays, 'day')) || dayjs(actualValue).isBefore(dayjs(props.selectResult.startTime).subtract(maxAllowedDays, 'day'))) && (item.disabled = true)
                     }
 
-                   item.scopeEndDisabled = !!attrs.scopeStart && (dayjs(actualValue).add(1,'day').format('YYYY.MM.DD') === attrs.scopeStart) || actualValue === '2051.1.7';
-                   item.scopeStartDisabled = !!attrs.scopeEnd && (dayjs(actualValue).subtract(1,'day').format('YYYY.MM.DD') === attrs.scopeEnd) || actualValue === '1899.12.31'
+                    item.scopeEndDisabled = !!attrs.scopeStart && (dayjs(actualValue).add(1, 'day').format('YYYY.MM.DD') === attrs.scopeStart) || actualValue === '2051.1.7';
+                    item.scopeStartDisabled = !!attrs.scopeEnd && (dayjs(actualValue).subtract(1, 'day').format('YYYY.MM.DD') === attrs.scopeEnd) || actualValue === '1899.12.31'
                 }
                 list.push(item)
             }
@@ -219,7 +227,7 @@ const DateTypePanel = defineComponent({
 
             const startTimeA = `${panelFirstItem.actualYear}.${panelFirstItem.actualMonth}.${panelFirstItem.value}`
             const endTimeA = `${panelLastItem.actualYear}.${panelLastItem.actualMonth}.${panelLastItem.value}`
-            emit('handlePanelShowChange', {startTime, endTime,startTimeA,endTimeA})
+            emit('handlePanelShowChange', {startTime, endTime, startTimeA, endTimeA})
         }, {immediate: true})
 
         // 监听月份变更
@@ -233,7 +241,7 @@ const DateTypePanel = defineComponent({
             const panelLastItem = rows.value[5][6]
             const startTimeA = `${panelFirstItem.actualYear}.${panelFirstItem.actualMonth}.${panelFirstItem.value}`
             const endTimeA = `${panelLastItem.actualYear}.${panelLastItem.actualMonth}.${panelLastItem.value}`
-            emit('handlePanelShowChange', {startTime, endTime,startTimeA,endTimeA})
+            emit('handlePanelShowChange', {startTime, endTime, startTimeA, endTimeA})
         }, {immediate: true})
 
         /*事件 - 开始*/
