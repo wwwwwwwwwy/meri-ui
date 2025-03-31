@@ -3,9 +3,9 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2024-12-16
+ * @LastEditTime: 2025-03-31
  */
-import { defineComponent, h, ref, computed, inject, nextTick, watch } from 'vue'
+import { defineComponent, h, ref, computed, inject, nextTick, watch, Teleport,watchEffect } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import { ItemType, SelectContext, selectKey } from '../../select/src/token'
@@ -140,7 +140,8 @@ const SelectHeader = defineComponent({
 		})
 
 		const getHideNum = computed(() => {
-			return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
+			// return props.maxTagCount ? getSelectNames.value.length - props.maxTagCount : 0
+			return getSelectNames.value.length - showTags.value.length
 		})
 
 		/* 触发器点击事件 */
@@ -180,7 +181,66 @@ const SelectHeader = defineComponent({
 		}
 
 		expose({ blur, focus })
-
+		const computedVisibleTagsRef = ref<HTMLElement>()
+		const computedVisibleTags = () => {
+			return <>
+				<Teleport to="body">
+					<div class="m-select-tags-computed" style="overflow:hidden;position:fixed;bottom:0;left:0;z-index:-99999;visibility:hidden;display:flex;" ref={computedVisibleTagsRef}>
+						{SelectItems.value.map(item=>{
+							return (
+								<Tag
+									maxTagWidth={maxTagWidth.value}
+									maxTagTextLength={props.maxTagTextLength}
+									closable={true}
+									style="margin-right:4px;"
+									disabled={props.disabled || item.disabled}
+									content={item.textName}
+								></Tag>
+							)
+						})}
+						{
+							<span style="flex-shrink:0;">
+								<span class="m-select-tag">
+									<span class="m-select-tag-content">+{SelectItems.value.length}</span>
+								</span>
+							</span>
+						}
+					</div>
+				</Teleport>
+			</>
+		}
+		const showTags:any = ref([])
+		const showValueWidth = ref(0)
+		const maxTagWidth = computed(()=>{
+			return props.maxTagWidth>getSize.value-42-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40?getSize.value-42-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40:props.maxTagWidth
+		})
+		// 重新计算回显tag
+		watchEffect(() => {
+			if(props.mode === 'tags'){
+				const items = SelectItems.value
+				nextTick(()=>{
+					let computedVisibleTags = computedVisibleTagsRef.value
+					let endTagWidth = computedVisibleTags?.children[computedVisibleTags?.children.length-1].offsetWidth
+					let targetWidth = target.value?.offsetWidth-42 - endTagWidth
+					showValueWidth.value = targetWidth
+					let currentWidth = computedVisibleTags?.offsetWidth + (items.length-1) * 4 - endTagWidth
+					if(currentWidth>targetWidth){
+						let index = 0;
+						let width = 0;
+						for(let i = 0;i<Array.from(computedVisibleTags?.children).length;i++){
+							width += Array.from(computedVisibleTags?.children)[i].offsetWidth + 4;
+							if(width>targetWidth){
+								index = i;
+								break;
+							}
+						}
+						showTags.value = items.slice(0,index)
+					}else{
+						showTags.value = items
+					}
+				})
+			}
+		})
 		return () => {
 			const classNames = ['m-select', props.disabled && 'disabled']
 
@@ -198,15 +258,18 @@ const SelectHeader = defineComponent({
 				switch (mode) {
 					// tag形式展示多选值
 					case 'tags': {
-						const tags = SelectItems.value
-							.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
+						// const tags = SelectItems.value
+						// 	.slice(0, props.maxTagCount > 0 ? props.maxTagCount : undefined)
+						const tags = showTags.value
 							.map((item, index) => {
 								return (
 									<Tag
-										maxTagWidth={props.maxTagWidth}
+										maxTagWidth={maxTagWidth.value}
 										maxTagTextLength={props.maxTagTextLength}
 										closable={true}
 										disabled={props.disabled || item.disabled}
+										theme="darkTransparent"
+										showArrow={false}
 										content={item.textName}
 										onClose={(e: MouseEvent) => {
 											handleTagClose(e, index)
@@ -221,7 +284,7 @@ const SelectHeader = defineComponent({
 							content: () => {
 								return (
 									<div class="m-select-inner-multiple-tips">
-										{SelectItems.value.slice(props.maxTagCount).map((item: any, index) => {
+										{SelectItems.value.slice(showTags.value.length).map((item: any, index) => {
 											return (
 												<Tag closable={false} isShowTip={false}>
 													{props.tipsTagHandleName
@@ -405,6 +468,7 @@ const SelectHeader = defineComponent({
 				<div ref="target" {...selectProps}>
 					{slots.trigger?.() || input}
 					{getIsShowClear.value ? clearIcon : icon}
+					{props.mode==='tags'?computedVisibleTags():null}
 				</div>
 			)
 		}

@@ -261,9 +261,13 @@ const TreeSelect = defineComponent({
 					// if (!multiple) {
 					// 	select.value?.blur()
 					// }
-					nextTick(() => {
+					if(FormItemContext){
+						nextTick(() => {
+							updateData()
+						})
+					}else{
 						updateData()
-					})
+					}
 			},
 			{ immediate: true, deep:true }
 		)

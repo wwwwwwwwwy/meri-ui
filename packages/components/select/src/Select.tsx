@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-02-12
+ * @LastEditTime: 2025-03-19
  */
 import {
 	defineComponent,
@@ -198,10 +198,11 @@ const Select = defineComponent({
 			return { height: `${dynamicHeight > staticHeight ? staticHeight : dynamicHeight}px`, padding: '8px 4px' }
 		})
 
-		const updateModelValue = () => {
+		const updateModelValue = (cb?:()=>void) => {
 			emit('update:modelValue', cloneDeep(getSelectIds.value))
 			nextTick(() => {
 				FormItemContext && FormItemContext?.validate('change').catch(() => {})
+				cb && cb()
 			})
 		}
 		watch(
@@ -311,8 +312,9 @@ const Select = defineComponent({
 
 		const handleTagClose = (item: ItemType) => {
 			selectItems.value = [...cacheSelectItems.value]
-			updateModelValue()
-			emit('remove', item)
+			updateModelValue(()=>{
+				emit('remove', item)
+			})
 		}
 
 		const handleCreate = (item: ItemType) => {

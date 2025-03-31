@@ -127,7 +127,7 @@ export const selectProps = {
     // 最大tag宽度, 设置此属性时, maxTagTextLength属性失效
     maxTagWidth: {
         type: Number as PropType<number>,
-        default: 0
+        default: 78
     },
     // 下拉框弹出方向
     placement: {

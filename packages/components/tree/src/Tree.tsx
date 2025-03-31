@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-03-10
+ * @LastEditTime: 2025-03-31
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -639,6 +639,12 @@ const Tree = defineComponent({
               overscan: 30,
             },
         )
+
+        const virtualRef = templateRef<any>('virtualRef', null)
+
+
+
+
         // 关键字
         const keyword = computed(()=>{
             if(![undefined,'',null].includes(props.filterValue) && typeof props.filterValue ==='string'){
@@ -697,6 +703,14 @@ const Tree = defineComponent({
         const searchTreeContainer = searchTreeInfo.containerProps
         const searchTreeWrapper = searchTreeInfo.wrapperProps
 
+        const searchRef = templateRef<any>('searchRef', null)
+        const searchTreeRef = templateRef<any>('searchTreeRef', null)
+        
+        onMounted(() => {
+            containerProps.ref.value = virtualRef.value?.boxRef
+            searchContainer.ref.value = searchRef.value?.boxRef
+            searchTreeContainer.ref.value = searchTreeRef.value?.boxRef
+        })
         const deepFn = (IList:Array<TreeNode>,parentIsTarget:boolean)=>{
             let arr:Array<TreeNode> = []
             IList.forEach((node)=>{
@@ -1155,8 +1169,11 @@ const Tree = defineComponent({
                 if(props.isTreeSelect && !treeHeight){
                     height = Math.min(308,searchTreeData.value.length*(props.itemHeight || 40))
                 }
-                return <div {...searchTreeContainer} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
-                    <div class={Array.from(classNames.value)} {...searchTreeWrapper.value} style={{width:'auto',minWidth:'100%'}}>
+                const {ref, ...others} = searchTreeContainer
+                const containerPropsCopy = ref.value ? {...others} : {}
+                const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
+                return <div {...containerPropsCopy} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
+                    <div class={Array.from(classNames.value)} {...wrapperPropsCopy} style={{width:'auto',minWidth:'100%'}}>
                         {
                             searchTreeShowData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node
@@ -1196,8 +1213,49 @@ const Tree = defineComponent({
                 if(props.isTreeSelect && !treeHeight){
                     height = Math.min(308,list.value.length*(props.itemHeight || 40))
                 }
-                return <div {...containerProps} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
-                    <div class={Array.from(classNames.value)} {...wrapperProps.value}>
+                const {ref, ...others} = containerProps
+                const containerPropsCopy = ref.value ? {...others} : {}
+                const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
+                // return <div {...containerProps} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
+                //     <div class={Array.from(classNames.value)} {...wrapperProps.value}>
+                //         {
+                //             list.value.map((node:UseVirtualListItem<TreeNode>)=>{
+                //                 let {data,index} = node
+                //                 const children = data[nodeChildren]
+                //                 const open = children?.length
+                //                 const option = {
+                //                     key:data.id+'_'+index,
+                //                     style:{
+                //                         height:`${props.itemHeight}px`
+                //                     }
+                //                 }
+                //                 return (
+                //                     <div class={nodeClass(data)} {...option}>
+                //                         <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(data)}>
+                //                             {icon(data)}
+                //                             <div class="container">
+                //                                 <div class="container-content">
+                //                                     {checkbox(data)}
+                //                                     {prefixSlot(data)}
+                //                                     {slots.nodeSlot?nodeSlot(data):label(data[nodeLabel])}
+                //                                     {suffixSlot(data)}
+
+                //                                 </div>
+                //                                 {rowSuffixSlot(data)}
+                //                             </div>
+                //                         </div>
+                //                     </div>
+
+                //                 )
+                //             })
+                //         }
+                //     </div>
+                // </div>
+                return <m-scrollbar
+                ref="virtualRef"
+                {...containerPropsCopy}
+                class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
+                    <div class={Array.from(classNames.value)} {...wrapperPropsCopy}>
                         {
                             list.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                 let {data,index} = node
@@ -1230,7 +1288,7 @@ const Tree = defineComponent({
                             })
                         }
                     </div>
-                </div>
+                </m-scrollbar>
             }
 
 
@@ -1245,12 +1303,15 @@ const Tree = defineComponent({
                 if(slots.searchSlot){
                     return <>{slots.searchSlot(nodeList.value)}</>
                 }
+                const {ref, ...others} = searchContainer
+                const searchContainerCopy = ref.value ? {...others} : {}
+                const searchWrapperCopy = ref.value ? {...searchWrapper.value} : {}
                 return <>{
                         props.searchAsTree?(searchTreeData.value.length>0?searchAsTreeDom():<div class="search-list-empty">暂无内容</div>)
                         :
-                        <div {...searchContainer} style={height>0?{height:`${height}px`}:{}} class="search-list">
+                        <div {...searchContainerCopy} style={height>0?{height:`${height}px`}:{}} class="search-list">
                             {
-                                searchListData.value.length>0?<div class={Array.from(classNames.value)} {...searchWrapper.value} style={{width:'auto',minWidth:'100%'}}>
+                                searchListData.value.length>0?<div class={Array.from(classNames.value)} {...searchWrapperCopy} style={{width:'auto',minWidth:'100%'}}>
                                 {
                                     searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
                                         let {data,index} = node
@@ -1262,8 +1323,6 @@ const Tree = defineComponent({
                                             }
                                         }
                                         return (
-                                            // props.lastStage && children?.length?
-                                            // null:
                                             <div class={nodeClass(data)} {...option}>
                                                 <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(data)}>
                                                     <div class="container-content container-content-search">
