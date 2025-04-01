@@ -105,7 +105,11 @@
 		flex-wrap: wrap;
 		min-height: 32px;
 		align-self: flex-start;
-
+		.m-dropdown {
+			.m-button + .m-button {
+				margin-left: 0;
+			}
+		}
 		.m-button + .m-button {
 			margin-left: var(--padding-3);
 		}
