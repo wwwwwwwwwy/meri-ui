@@ -705,5 +705,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[按钮 Button] 修改小图标内边距；增加右侧图标配置
 -  3.3.33
    - 组件[弹窗 Popconfirm] 扩展 cancel confirm 方法
--  待发版
+-  3.3.34
    - 组件[日期 DatePicker] 新增disabledTipsText属性设置整个组件禁用时的提示文案；新增scopeDisabledTipsText属性设置scope之外禁用节点的提示文案；
