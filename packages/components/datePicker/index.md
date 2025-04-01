@@ -109,6 +109,8 @@ sidebarDepth: 2
 | panelDefaultDate     | string       | ''                                                                 | --      | 单个看板，看板头部默认选中的年（年、月）（例：type=date可设置为'2024.02';type=month，可设置为'2024'）                                                       |
 | startPanelDefaultDate     | string       | ''                                                                 | --      | type=range，第一个看板头部默认选中的年（年、月）                                                                                              |
 | endPanelDefaultDate     | string       | ''                                                                 | --      | type=range，第二个看板头部默认选中的年（年、月）                                                                                              |
+| disabledTipsText     | string       | ''                                                                 | --      | 整个组件禁用时提示文案                                                                                                                |
+| scopeDisabledTipsText     | string       | ''                                                                 | --      | 禁用节点的提示文案                                                                                                                  |
 
 ### Events
 
