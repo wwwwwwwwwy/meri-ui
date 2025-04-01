@@ -49,7 +49,7 @@ sidebarDepth: 2
 | headerPosition        | `Header`位置（优先采用`Collapse Item`自身的）                | `string`                                                     | `top`   |
 | iconPosition          | `Icon`位置（优先采用`Collapse Item`自身的）                  | `string`                                                     | `right` |
 | hoverStyle            | `hover`样式（优先采用`Collapse Item`自身的）                 | `boolean`                                                    | `true`  |
-
+| onlyIconClick | 只允许icon可点击（优先采用`Collapse Item`自身的） | `boolean` | `false` |
 ### Collapse Events
 
 | 事件名 | 说明             | 类型       |
@@ -76,6 +76,7 @@ sidebarDepth: 2
 | headerPosition | `Header`位置 | `string` | `top` |
 | iconPosition | `Icon`位置 | `string` | `right` |
 | hoverStyle | `hover`样式 | `boolean` | `true` |
+| onlyIconClick | 只允许icon可点击 | `boolean` | `false` |
 
 ### Collapse Item Slot
 
