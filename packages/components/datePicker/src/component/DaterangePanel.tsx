@@ -572,10 +572,14 @@ const DaterangePanel = defineComponent({
                     }
                     <div class="m-date-range-panel__operate">
                         {typeList.DATETIMERANGE === props.type &&
-                            <span
-                                class={['m-date-range-panel__operate_time', !isShowTimePicker.value && !(selectResult.value.startTime && selectResult.value.endTime) ? 'disabled' : '']}
+                            <m-button
+                                type="link"
+                                size="medium"
+                                class="m-date-range-panel__operate_time"
+                                disabled={!isShowTimePicker.value && !(selectResult.value.startTime && selectResult.value.endTime)}
                                 onClick={handleTimePickerSwitch}
-                            >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</span>}
+                            >{!isShowTimePicker.value ? '选择时间' : '选择日期'}</m-button>
+                        }
                         {slots?.footerOperate?.()}
                         <div class="m-date-range-panel__operate_btn">
                             <MButton

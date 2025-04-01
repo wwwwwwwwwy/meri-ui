@@ -12,7 +12,7 @@ import {DaterangePanelProps} from './DaterangePanelProps'
 const MonthTypePanel = defineComponent({
     name: "MonthTypePanel",
     props: DaterangePanelProps,
-    emits: ['change', 'handleMouseenter', 'handleClear','handlePanelShowChange'],
+    emits: ['change', 'handleMouseenter', 'handleClear', 'handlePanelShowChange'],
     components: {
         IconMeriComponentArrowLeft,
         IconMeriComponentArrowRight,
@@ -39,7 +39,7 @@ const MonthTypePanel = defineComponent({
 
         // 手动设置了看板的默认选中年
         let panelDefaultDate = attrs.panelDefaultDate as string
-        if(panelDefaultDate && dayjs(panelDefaultDate).isValid()) {
+        if (panelDefaultDate && dayjs(panelDefaultDate).isValid()) {
             selectedYear.value = dayjs(panelDefaultDate).year().toString()
         }
 
@@ -94,8 +94,8 @@ const MonthTypePanel = defineComponent({
                     name: `${i}月`,
                     disabled: (!!attrs.scopeStart && dayjs(actualValue).isBefore(dayjs(attrs.scopeStart as string))) ||
                         (!!attrs.scopeEnd && dayjs(actualValue).isAfter(dayjs(attrs.scopeEnd as string))),
-                    scopeEndDisabled: !!attrs.scopeStart && (dayjs(actualValue).add(1,'month').format('YYYY.MM') === attrs.scopeStart) || actualValue === '2050.12',
-                    scopeStartDisabled: !!attrs.scopeEnd && (dayjs(actualValue).subtract(1,'month').format('YYYY.MM') === attrs.scopeEnd) || actualValue === '1900.1'
+                    scopeEndDisabled: !!attrs.scopeStart && (dayjs(actualValue).add(1, 'month').format('YYYY.MM') === attrs.scopeStart) || actualValue === '2050.12',
+                    scopeStartDisabled: !!attrs.scopeEnd && (dayjs(actualValue).subtract(1, 'month').format('YYYY.MM') === attrs.scopeEnd) || actualValue === '1900.1'
                 })
             }
             return _.chunk(list, 3);
@@ -115,16 +115,16 @@ const MonthTypePanel = defineComponent({
             }
         }, {deep: true})
 
-        watch(() => selectedYear.value, (newValue:any) => {
+        watch(() => selectedYear.value, (newValue: any) => {
             // 范围singlePanel=true
             if (attrs.singlePanel && startTimeResult.value && !endTimeResult.value) {
                 emit('handleClear')
             }
             const startTime = `${newValue}.01`
             const endTime = `${newValue}.12`
-            emit('handlePanelShowChange', {startTime, endTime,startTimeA:startTime,endTimeA:endTime})
+            emit('handlePanelShowChange', {startTime, endTime, startTimeA: startTime, endTimeA: endTime})
 
-        },{immediate: true})
+        }, {immediate: true})
 
         /*事件 - 开始*/
         // 事件 - 年份切换
@@ -239,25 +239,41 @@ const MonthTypePanel = defineComponent({
                                                         )
                                                     ]}
                                                 >
-                                                    <div class={[
-                                                        'year-node',
-                                                        tdItem.disabled && 'node-disabled',
-                                                        tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
-                                                        tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
-                                                    ]}>
+                                                    <div
+                                                        class={[
+                                                            'year-node',
+                                                            tdItem.disabled && 'node-disabled',
+                                                            tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
+                                                            tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
+                                                        ]}>
+                                                        {
+                                                            tdItem.disabled && attrs.scopeDisabledTipsText ? <m-popover
+                                                                content={attrs.scopeDisabledTipsText}
+                                                                theme="darkTransparent"
+                                                                show-arrow={false}
+                                                                enterable={false}
+                                                            >
                                                         <span
                                                             class={['year-node__text',
                                                                 helpIsCurrentMonth(tdItem.id) && 'today',
                                                                 helpIsSelectMonth(tdItem.id) && 'current',
                                                                 tdItem.disabled && 'disabled'
                                                             ]}
-                                                            onClick={() => {
-                                                                handleMonthClick(tdItem.id, tdItem.disabled)
-                                                            }}
-                                                            onMouseenter={() => {
-                                                                handleNodeMouseenter(tdItem.id, tdItem.disabled)
-                                                            }}
                                                         >{tdItem.name}</span>
+                                                            </m-popover> : <span
+                                                                class={['year-node__text',
+                                                                    helpIsCurrentMonth(tdItem.id) && 'today',
+                                                                    helpIsSelectMonth(tdItem.id) && 'current',
+                                                                    tdItem.disabled && 'disabled'
+                                                                ]}
+                                                                onClick={() => {
+                                                                    handleMonthClick(tdItem.id, tdItem.disabled)
+                                                                }}
+                                                                onMouseenter={() => {
+                                                                    handleNodeMouseenter(tdItem.id, tdItem.disabled)
+                                                                }}
+                                                            >{tdItem.name}</span>
+                                                        }
                                                         {helpIsCurrentMonth(tdItem.id) &&
                                                             <span class="year-node__dot"></span>}
                                                     </div>

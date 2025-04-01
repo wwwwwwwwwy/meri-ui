@@ -169,6 +169,16 @@ const DatePickerProps = {
     endPanelDefaultDate: {
         type: String,
         default: ''
+    },
+    // 整个组件禁用时提示文案
+    disabledTipsText: {
+        type: String,
+        default: ''
+    },
+    // scope之外禁用节点的提示文案
+    scopeDisabledTipsText: {
+        type: String,
+        default: ''
     }
 }
 

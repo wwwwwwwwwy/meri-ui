@@ -4,6 +4,7 @@
       <div>禁用</div>
       <m-date-picker
           disabled
+          disabledTipsText="禁用的提示文案"
           v-model="selectValue1"
           @change="handleChange"
       ></m-date-picker>

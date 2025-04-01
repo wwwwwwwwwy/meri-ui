@@ -246,11 +246,11 @@ const YearTypePanel = defineComponent({
                                                         tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
                                                         tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
                                                     ]}>
-                                                        {(tdItem.disabled || tdItem.singleDisabled) && attrs.sigleDisabledDateTips ? (
+                                                        {(tdItem.disabled || tdItem.singleDisabled) && (attrs.sigleDisabledDateTips || attrs.scopeDisabledTipsText) ? (
                                                             <m-popover
                                                                 enterable={false}
                                                                 show-arrow={false}
-                                                                content={attrs.sigleDisabledDateTips}
+                                                                content={attrs.sigleDisabledDateTips || attrs.scopeDisabledTipsText}
                                                                 theme="darkTransparent"
                                                             >
                                                             <span

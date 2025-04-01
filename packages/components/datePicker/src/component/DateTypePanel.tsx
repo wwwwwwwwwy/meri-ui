@@ -443,7 +443,22 @@ const DateTypePanel = defineComponent({
                                                         tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
                                                     ]}
                                                 >
-                                                    <span
+                                                    {tdItem.disabled && attrs.scopeDisabledTipsText ? <m-popover
+                                                        content={attrs.scopeDisabledTipsText}
+                                                        theme="darkTransparent"
+                                                        show-arrow={false}
+                                                        enterable={false}
+                                                    >
+                                                         <span
+                                                             class={[
+                                                                 "date-node__text",
+                                                                 helpGetIsToday(tdItem) && 'today',
+                                                                 helpGetIsCurrent(tdItem) && 'current',
+                                                                 tdItem.type && 'other',
+                                                                 tdItem.disabled && 'disabled'
+                                                             ]}
+                                                         >{tdItem.value}</span>
+                                                    </m-popover> : <span
                                                         class={[
                                                             "date-node__text",
                                                             helpGetIsToday(tdItem) && 'today',
@@ -457,7 +472,7 @@ const DateTypePanel = defineComponent({
                                                         onMouseenter={() => {
                                                             handleDayMouseenter(tdItem)
                                                         }}
-                                                    >{tdItem.value}</span>
+                                                    >{tdItem.value}</span>}
                                                     {helpGetIsToday(tdItem) &&
                                                         <span class="date-node__dot"></span>}
                                                 </div>

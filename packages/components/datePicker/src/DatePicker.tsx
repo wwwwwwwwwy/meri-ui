@@ -373,7 +373,13 @@ const DatePicker = defineComponent({
                     class={['m-date-picker']}
                     {...attrs}
                 >
-                    {resultUI}
+                    {props.disabled && props.disabledTipsText ? (<m-popover
+                        content={props.disabledTipsText}
+                        show-arrow={false}
+                        theme="darkTransparent"
+                    >
+                        {resultUI}
+                        </m-popover>) : resultUI}
                 </div>
             )
             return (
