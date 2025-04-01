@@ -41,7 +41,11 @@ const buttonProps ={
     iconBg:{
         type:Boolean as PropType<Disabled>,
         default: false
-    },
+  },
+  iconPosition: {
+    type:Boolean as PropType<Disabled>,
+    default: 'left'
+  },
     width:{
         type: String as PropType<string | number>,
     }

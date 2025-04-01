@@ -6,7 +6,7 @@
  * @LastEditors: Devin
  * @Reference:
  */
-import { defineComponent, ref, toRefs, VNode,h,Fragment } from 'vue'
+import { defineComponent, ref, toRefs, VNode, h, Fragment } from 'vue'
 import Popover from '../../popover'
 import { popConfirmProps } from './popover-confirm-types'
 import { usePopConfirm } from './use-popover-confirm'
@@ -14,7 +14,7 @@ import { IconMeriComponentDialogDelete, IconMeriComponentDialogWarning } from 'm
 export default defineComponent({
 	name: 'Popconfirm',
 	props: popConfirmProps,
-	setup(props, { slots, emit, attrs }) {
+	setup(props, { slots, emit, attrs, expose }) {
 		const { content, status } = toRefs(props)
 		const popoverRef = ref<HTMLElement>()
 		const { popConfirmClass, cancel, confirm } = usePopConfirm(props, popoverRef, emit)
@@ -40,26 +40,29 @@ export default defineComponent({
 					<div class={['m-popconfirm__footer']}>
 						{slots.footer?.({
 							cancelButtonText: props.cancelButtonText,
-							confirmButtonText: props.confirmButtonText
+							confirmButtonText: props.confirmButtonText,
+							cancel: cancel,
+							confirm: confirm
 						}) || (
-							<>
-								<m-button size="small" onClick={cancel} id={props.cancelButtonId} class={props.cancelButtonClass}>
-									{props.cancelButtonText}
-								</m-button>
-								<m-button
-									size="small"
-									type={status.value == 'danger' ? 'danger' : 'primary'}
-									onClick={confirm}
-									id={props.confirmButtonId} class={props.confirmButtonClass}
-								>
-									{props.confirmButtonText}
-								</m-button>
-							</>
-						)}
+								<>
+									<m-button size="small" onClick={cancel} id={props.cancelButtonId} class={props.cancelButtonClass}>
+										{props.cancelButtonText}
+									</m-button>
+									<m-button
+										size="small"
+										type={status.value == 'danger' ? 'danger' : 'primary'}
+										onClick={confirm}
+										id={props.confirmButtonId} class={props.confirmButtonClass}
+									>
+										{props.confirmButtonText}
+									</m-button>
+								</>
+							)}
 					</div>
 				</div>
 			)
 		}
+		expose({ cancel, confirm, popoverRef })
 		return () => (
 			<Popover {...attrs} class={popConfirmClass} ref={popoverRef} trigger={props.triggter}>
 				{{

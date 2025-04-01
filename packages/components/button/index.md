@@ -52,8 +52,7 @@ sidebarDepth: 2
 | icon-bg  | Boolean | true/  false                             | false   | icon按钮是否添加背景颜色，只针对type=icon生效
 | icon     | String  |                                          |         | 只针对type=icon生效
 | icon-size| Number  |                                          |         | 只针对type=icon生效
-
-### 事件
+| icon-position| String  | left/right                      |  left    | 有icon生效
 
 | 名称    | 参数       | 说明         |
 | :------ | :--------- | :----------- |

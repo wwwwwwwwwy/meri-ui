@@ -16,9 +16,9 @@
 		status="primary"
 		:beforeConfirm="beforeConfirm"
 	>
-		<template #footer="{ cancelButtonText, confirmButtonText }">
-			<m-button type="text" size="small">{{ cancelButtonText }}</m-button>
-			<m-button type="text" size="small">{{ confirmButtonText }}</m-button>
+		<template #footer="{ cancelButtonText, confirmButtonText, cancel, confirm }">
+			<m-button type="text" size="small" @click="cancel">{{ cancelButtonText }}</m-button>
+			<m-button type="text" size="small" @click="confirm">{{ confirmButtonText }}</m-button>
 		</template>
 		<m-button>二次确认</m-button>
 	</m-popconfirm>
