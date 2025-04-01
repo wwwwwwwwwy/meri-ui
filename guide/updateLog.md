@@ -698,7 +698,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -  3.3.31
    - 组件[日期 DatePicker] 新增panelDefaultDate、startPanelDefaultDate、endPanelDefaultDate属性，设置看板的默认选中年（月）
    - 组件[面包屑 Breadcrumb] 更改超出itemNum显示交互；宽度可配；修改弹出框样式
--  待发版
+-  3.3.32
    - 组件[树 Tree] 虚拟树容器替换为scrollbar
    - 组件[选择器 SelectHeader] 选择器废弃maxTagCount配置，自动计算显示数量;处理tips样式
    - 组件[树选择器 TreeSelect][选择器 Select] 处理remove事件触发时机
