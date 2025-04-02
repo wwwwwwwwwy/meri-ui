@@ -228,7 +228,7 @@ const SelectHeader = defineComponent({
 					let targetWidth = contentWidth - endTagWidth
 					showValueWidth.value = targetWidth
 					let currentWidth = computedVisibleTags?.offsetWidth + (items.length-1) * 4 - endTagWidth
-					if(currentWidth>targetWidth){
+					if(currentWidth>targetWidth && items.length>1){
 						let index = 0;
 						let width = 0;
 						for(let i = 0;i<Array.from(computedVisibleTags?.children).length;i++){
