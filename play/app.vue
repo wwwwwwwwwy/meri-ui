@@ -6,8 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :size="'middle'" :setting="true" :formatter="formatter"
-			@tableSetReset="tableSetReset" :checkbox="true"> </m-table>
+		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter" :checkbox="true"> </m-table>
 	</div>
 </template>
 
@@ -18,11 +17,11 @@ export default defineComponent({
 	components: {},
 	setup() {
 		const data = ref(
-			_.range(20).map(index => {
+			_.range(0).map(index => {
 				return {
 					id: `id-${index}`,
-					'0': index + "这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容",
-					'1': 100 - index + "这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容这个是内容",
+					'0': index,
+					'1': 100 - index,
 					'2': index,
 					'3': `占位文字-${index}`,
 					'4': `占位文字-${index}`,
@@ -34,43 +33,20 @@ export default defineComponent({
 			})
 		)
 
-		const list = ref([
-			{
-				dataIndex: '0',
-				title: `纯文字表头`,
-				weight: 1
-			},
-			{
-				dataIndex: '1',
-				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
-				ellipsis: true,
-				align:"left",
-				width: 200
-			},
-			{
-				dataIndex: '2',
-				title: `排序表头`,
-				sorter: true,
-				weight: 1
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头`,
-				desc: '注释内容注释内容注释内容注释内容',
+		const list = ref(_.range(30).map(index => {
+			return {
+				dataIndex: index.toString(),
+				title: `纯文字表头${index}`,
 				weight: 1
 			}
-		])
+		}))
 
 		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
 
 			return row[col.dataIndex] || "--";
 		}
 
-		const tableSetReset = () => {
-			console.log("tableSetReset")
-		}
-
-		return { list, data, formatter, tableSetReset }
+		return { list, data, formatter }
 	}
 })
 </script>

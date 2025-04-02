@@ -1096,6 +1096,7 @@ const Table = defineComponent({
 			nextTick(() => {
 				computedSrollArrived()
 			})
+
 			return (
 				<div class={tableClassList} style={cssVars} ref={refTable}>
 					{/* 复现的弹窗 */}
@@ -1105,7 +1106,7 @@ const Table = defineComponent({
 					{renderHeader()}
 					{/* 表格体 */}
 					{tableDataSource.value.length === 0 ? (
-						<div class="meri-table-body-nodata">
+						<div class="meri-table-body-nodata" ref={refBody}>
 							{slots.nodata ? (
 								slots.nodata()
 							) : (
