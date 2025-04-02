@@ -707,3 +707,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[弹窗 Popconfirm] 扩展 cancel confirm 方法
 -  3.3.34
    - 组件[日期 DatePicker] 新增disabledTipsText属性设置整个组件禁用时的提示文案；新增scopeDisabledTipsText属性设置scope之外禁用节点的提示文案；
+-  待发布
+   - 组件[Search]组件暴露方法searchHide用于手动失去焦点，并且收起下拉面板

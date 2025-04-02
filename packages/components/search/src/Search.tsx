@@ -198,6 +198,14 @@ const Search = defineComponent({
 				
 			}
 		}
+		const searchHide = () => {
+			nextTick( () =>{
+				containerClassNames.value.delete('focus')
+				openPopup.value = false
+				inputRef.value.blur()
+			})
+			
+		}
 		// input 输入框属性
 		const inputAttrs = {
 			placeholder: props.placeholder,
@@ -258,7 +266,7 @@ const Search = defineComponent({
 		const content = () => {
 			return <span>{modelValue.value}</span>
 		}
-		expose({ inputRef, clearInp })
+		expose({ inputRef, clearInp, searchHide })
 		const render = () => {
 			const input =
 				<Tips
