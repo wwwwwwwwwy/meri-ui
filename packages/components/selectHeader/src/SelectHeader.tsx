@@ -3,9 +3,9 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-03-31
+ * @LastEditTime: 2025-04-02
  */
-import { defineComponent, h, ref, computed, inject, nextTick, watch, Teleport,watchEffect } from 'vue'
+import { defineComponent, h, ref, computed, inject, nextTick, watch, Teleport,watchEffect,onMounted } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
 import { selectHeaderProps, selectHeaderEmits, selectHeaderSlots } from './SelectHeaderProps'
 import { ItemType, SelectContext, selectKey } from '../../select/src/token'
@@ -209,19 +209,23 @@ const SelectHeader = defineComponent({
 				</Teleport>
 			</>
 		}
+		const selectInnerTagsRef = ref<HTMLElement>()
 		const showTags:any = ref([])
 		const showValueWidth = ref(0)
+		// 计算tag最大宽度，若设置最大tag宽度超出触发器宽度，则取显示区宽度
 		const maxTagWidth = computed(()=>{
-			return props.maxTagWidth>getSize.value-42-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40?getSize.value-42-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40:props.maxTagWidth
+			let contentWdith = selectInnerTagsRef.value?.offsetWidth || (getSize.value-42)
+			return props.maxTagWidth>contentWdith - 8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40?contentWdith-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40:props.maxTagWidth
 		})
-		// 重新计算回显tag
+		// 重新计算回显tag数量
 		watchEffect(() => {
 			if(props.mode === 'tags'){
 				const items = SelectItems.value
 				nextTick(()=>{
+					let contentWidth = selectInnerTagsRef.value?.offsetWidth || target.value?.offsetWidth-42
 					let computedVisibleTags = computedVisibleTagsRef.value
 					let endTagWidth = computedVisibleTags?.children[computedVisibleTags?.children.length-1].offsetWidth
-					let targetWidth = target.value?.offsetWidth-42 - endTagWidth
+					let targetWidth = contentWidth - endTagWidth
 					showValueWidth.value = targetWidth
 					let currentWidth = computedVisibleTags?.offsetWidth + (items.length-1) * 4 - endTagWidth
 					if(currentWidth>targetWidth){
@@ -321,7 +325,7 @@ const SelectHeader = defineComponent({
 								<Tips v-slots={tipsSlots} style="padding:8px;" placement="top" appendTo="body"></Tips>
 							) : null
 						return (
-							<span data-searchable={props.searchable} class="m-select-inner-tags">
+							<span data-searchable={props.searchable} class="m-select-inner-tags" ref={selectInnerTagsRef}>
 								{tags}
 								{endTag}
 							</span>

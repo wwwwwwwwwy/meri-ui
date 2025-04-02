@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-03-19
+ * @LastEditTime: 2025-04-02
  */
 import {
 	defineComponent,
@@ -360,7 +360,10 @@ const Select = defineComponent({
 			itemHeight: props.itemHeight,
 			overscan: 20
 		})
-
+		const virtualRef = templateRef<any>('virtualRef', null)
+		watchEffect(()=>{
+			containerProps.ref.value = virtualRef.value?.boxRef
+		})
 		const scrollToChecked = () => {
 			const index = optionsArray.value.findIndex(item => getSelectIdsArray.value.includes(item[props.valueKey]))
 			nextTick(() => {
@@ -453,11 +456,13 @@ const Select = defineComponent({
 					{...selectHeaderProps}
 				></MSelectHeader>
 			)
-
+			const {ref, ...others} = containerProps
+			const containerPropsCopy = ref.value ? {...others} : {}
+			const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
 			/* 下拉弹窗 */
 			const option = props.virtual ? (
-				<div {...containerProps} style={getVirtualProp.value}>
-					<div {...wrapperProps.value}>
+				<MScrollbar ref="virtualRef" {...containerPropsCopy} style={getVirtualProp.value}>
+					<div {...wrapperPropsCopy}>
 						{list.value.map(item => {
 							return (
 								slots.nodeSlot?
@@ -483,7 +488,7 @@ const Select = defineComponent({
 							)
 						})}
 					</div>
-				</div>
+				</MScrollbar>
 			) : (
 				<MScrollbar
 					ref="refPopupContent"

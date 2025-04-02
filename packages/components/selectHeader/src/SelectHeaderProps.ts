@@ -54,7 +54,7 @@ export const selectHeaderProps = {
 	// 	多选时候的显示模式
 	mode: {
 		type: String as PropType<'multiple' | 'tags'>,
-		default: 'multiple'
+		default: 'tags'
 	},
 	// placeholder
 	placeholder: {

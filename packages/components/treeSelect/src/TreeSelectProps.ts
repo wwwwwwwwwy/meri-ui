@@ -111,7 +111,7 @@ const treeSelectProps = {
     },
     mode:{
         type: String as PropType<'multiple' | 'tags'>,
-		default: 'multiple'
+		default: 'tags'
     },
     disabled:{
         type:Boolean as PropType<boolean>,
