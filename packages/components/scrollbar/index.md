@@ -47,6 +47,8 @@ sidebarDepth: 2
 | barHoverString | string | 8px | 滚动条悬浮大小 |
 | thumbColor | string | rgba(196, 201, 207, 0.8) | 滑块颜色 |
 | thumbHoverColor | string | rgba(196, 201, 207, 1) | 滑块悬浮颜色 |
+| container | Function | — | 自定义包裹容器 |
+| content | Function | — | 自定义内容区域 |
 
 ### Events
 
