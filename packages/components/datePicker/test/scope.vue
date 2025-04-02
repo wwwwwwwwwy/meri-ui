@@ -3,6 +3,7 @@
     <section>
       <div>基础用法</div>
       <m-date-picker
+          scopeDisabledTipsText="禁用提示文案"
           scope="2024.03.04-2026.03.20"
           v-model="selectValue1"
           @change="handleChange"
