@@ -715,3 +715,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -  待发版
    - 组件[按钮 Button] 修改大小为small类型为primary/default最小宽度为64px
    - 组件[树 Tree] 修复异步数据空白问题
+   - 组件[表格 Table] 扩展 settingAllExpand 属性用于控制列设置看板中显示全选复选框

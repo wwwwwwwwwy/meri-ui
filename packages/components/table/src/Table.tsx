@@ -729,6 +729,7 @@ const Table = defineComponent({
 							resizable={props.resizable}
 							columns={groupColumns.value}
 							tbody={refBody.value}
+							allExpand={props.settingAllExpand}
 							onCancel={(columns: Column[]) => emit('tableSetCancel', columns)}
 							onSubmit={(columns: Column[]) => emit('tableSetSumit', columns)}
 							onReset={(columns: Column[]) => emit('tableSetReset', columns)}

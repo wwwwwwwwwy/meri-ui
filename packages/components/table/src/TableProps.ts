@@ -374,6 +374,11 @@ export const allExpand = {
 	default: false
 }
 
+export const settingAllExpand = {
+	type: Boolean as PropType<boolean>,
+	default: false
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -399,5 +404,6 @@ export default {
 	tooltipPosition,
 	showHeaderCheckbox,
 	checkboxDefaultMerge,
-	allExpand
+	allExpand,
+	settingAllExpand
 }
