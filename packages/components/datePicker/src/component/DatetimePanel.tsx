@@ -118,6 +118,7 @@ const DatetimePanel = defineComponent({
                 >
                     <div class="m-date-time-panel__content">
                         <DateTypePanel
+                            {...attrs}
                             scopeStart={scopeData.value.scopeDateStart}
                             scopeEnd={scopeData.value.scopeDateEnd}
                             v-model={dateResult.value}
