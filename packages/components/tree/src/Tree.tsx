@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-02
+ * @LastEditTime: 2025-04-03
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -705,13 +705,10 @@ const Tree = defineComponent({
 
         const searchRef = templateRef<any>('searchRef', null)
         const searchTreeRef = templateRef<any>('searchTreeRef', null)
-        
-        onMounted(() => {
-            containerProps.ref.value = virtualRef.value?.boxRef
-            searchContainer.ref.value = searchRef.value?.boxRef
-        })
         watchEffect(()=>{
             searchTreeContainer.ref.value = searchTreeRef.value?.boxRef
+            containerProps.ref.value = virtualRef.value?.boxRef
+            searchContainer.ref.value = searchRef.value?.boxRef
         })
         const deepFn = (IList:Array<TreeNode>,parentIsTarget:boolean)=>{
             let arr:Array<TreeNode> = []
