@@ -191,7 +191,7 @@ const SelectHeader = defineComponent({
 								<Tag
 									maxTagWidth={maxTagWidth.value}
 									maxTagTextLength={props.maxTagTextLength}
-									closable={true}
+									closable={false}
 									style="margin-right:4px;"
 									disabled={props.disabled || item.disabled}
 									content={item.textName}
@@ -270,7 +270,7 @@ const SelectHeader = defineComponent({
 									<Tag
 										maxTagWidth={maxTagWidth.value}
 										maxTagTextLength={props.maxTagTextLength}
-										closable={true}
+										closable={false}
 										disabled={props.disabled || item.disabled}
 										theme="darkTransparent"
 										showArrow={false}

@@ -127,13 +127,41 @@ const DaterangePanel = defineComponent({
                         const {firstScopeTime, secondScopeTime} = scopeData.value
                         const startScopeTimeArr = firstScopeTime ? firstScopeTime.split('-') : []
                         const endScopeTimeArr = secondScopeTime ? secondScopeTime.split('-') : []
-                        const startScopeTime = `${startScopeTimeArr.length ? `${startScopeTimeArr[0]}${completion}` : '00:00:00'}`
-                        const endScopeTime = `${endScopeTimeArr.length > 1 ? `${endScopeTimeArr[1]}${completion}` : '23:59:59'}`
-                        // const {stepH, stepM, stepS} = attrs.timePicker
-                        // let endTimeH = stepH ? (Math.floor(24 / stepH) - 1) * stepH : 23
-                        // let endTimeM = stepM ? (Math.floor(60 / stepM) - 1) * stepM : 59
-                        // let endTimeS = stepS ? (Math.floor(60 / stepS) - 1) * stepS : 59
-                        // endTime && (end = `${endTime} ${endTimeH}:${endTimeM}:${endTimeS}`);
+                        let startScopeTime = `${startScopeTimeArr.length ? `${startScopeTimeArr[0]}${completion}` : '00:00:00'}`
+                        let endScopeTime = `${endScopeTimeArr.length > 1 ? `${endScopeTimeArr[1]}${completion}` : '23:59:59'}`
+
+                        // 处理 timePicker有stepH, stepM, stepS设置的情况 -- start
+                        const startScopeTimeList = startScopeTime.split(':')
+                        const endScopeTimeList = endScopeTime.split(':')
+                        let sH = startScopeTimeList?.length ? parseInt(startScopeTimeList[0]) : 0
+                        let sM = startScopeTimeList?.length > 1 ? parseInt(startScopeTimeList[1]) : 0
+                        let sS = startScopeTimeList?.length > 2 ? parseInt(startScopeTimeList[2]) : 0
+
+                        let eH = endScopeTimeList?.length ? parseInt(endScopeTimeList[0]) : 23
+                        let eM = endScopeTimeList?.length > 1 ? parseInt(endScopeTimeList[1]) : 59
+                        let eS = endScopeTimeList?.length > 2 ? parseInt(endScopeTimeList[2]) : 59
+
+                        const {stepH, stepM, stepS} = attrs.timePicker
+
+                        if (stepH && stepH > 1) {
+                            sH = Math.floor(sH / stepH) * stepH
+                            eH = Math.floor(eH / stepH) * stepH
+                        }
+
+                        if (stepM && stepM > 1) {
+                            sM = Math.floor(sM / stepM) * stepM
+                            eM = Math.floor(eM / stepM) * stepM
+                        }
+
+                        if (stepS && stepS > 1) {
+                            sS = Math.floor(sS / stepH) * stepH
+                            eS = Math.floor(eS / stepH) * stepH
+                        }
+
+                        startScopeTime = `${sH < 10 ? `0${sH}` : sH}:${sM < 10 ? `0${sM}` : sM}:${sS < 10 ? `0${sS}` : sS}`
+                        endScopeTime = `${eH < 10 ? `0${eH}` : eH}:${eM < 10 ? `0${eM}` : eM}:${eS < 10 ? `0${eS}` : eS}`
+                        // 处理 timePicker有stepH, stepM, stepS设置的情况 -- end
+
 
                         startTime && (start = `${startTime} ${startScopeTime}`);
                         endTime && (end = `${endTime} ${endScopeTime}`);
@@ -440,13 +468,13 @@ const DaterangePanel = defineComponent({
                         return;
                     }
                     // 3. 开始结束时间在不同看板上
-                        // 3.1 开始时间在第一个看板、结束时间在第二个看板
+                    // 3.1 开始时间在第一个看板、结束时间在第二个看板
                     if (isFirstRstart && isSecondRend) {
                         firstPanel.value = {startTime: rStart, endTime: ''};
                         secondPanel.value = {startTime: rEnd, endTime: ''};
                         return;
                     }
-                      // 3.2 结束时间在第一个看板、开始时间在第二个看板
+                    // 3.2 结束时间在第一个看板、开始时间在第二个看板
                     if (isSecondRstart && isFirstRend) {
                         secondPanel.value = {startTime: rStart, endTime: ''};
                         firstPanel.value = {startTime: rEnd, endTime: ''};
