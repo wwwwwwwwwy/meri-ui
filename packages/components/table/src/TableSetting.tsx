@@ -22,6 +22,7 @@ import { groupBy, round } from 'lodash'
 import { arrMoveTo, linkageChangeCheckState, getDragScope } from './utils'
 import dots from '../../../static/img/dots.png'
 import { useZIndex } from '../../utils/z-index'
+import draggable from 'vuedraggable'
 
 const TableSetting = defineComponent({
 	name: 'TableSetting',
