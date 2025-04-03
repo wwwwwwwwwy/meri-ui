@@ -51,15 +51,15 @@ export const GetMergeAttrs = (
 export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Map<number, number>, dataSrouceLevelFoldingMap: Map<number, boolean>, dataSrouceLevelCheckMap: Map<number, boolean>) => {
 
 	const style: CSSProperties = {}
-	
+
 	if (isNumber(row.level)) {
 		// 获取基础的偏移量
 		let left = dataSrouceLevelPaddingLeft.get(row.level);
 
-		if (isNumber(left)) { 
+		if (isNumber(left)) {
 
 			// 如果第二级有折叠内容，但是当前行不需要折叠则需要留出折叠内容的宽度
-			if (dataSrouceLevelFoldingMap.get(row.level) && !row.children) { 
+			if (dataSrouceLevelFoldingMap.get(row.level) && !row.children) {
 				left += 24;
 			}
 
@@ -68,7 +68,7 @@ export const GetTreePaddingLeftStyle = (row: Row, dataSrouceLevelPaddingLeft: Ma
 				left += 24;
 			}
 		}
-		
+
 		if (left) style.paddingLeft = `${left}px`
 	}
 
@@ -358,9 +358,9 @@ export const getGroupColumns = (columns: Column[], columnMap: Map<string, Column
 			col.selChecked = col.checked
 			col.initChecked = col.checked
 			// 保存当前的顺序用于重置
-			col.initSort = cols.indexOf(item); 
+			col.initSort = cols.indexOf(item);
 			col.currntSort = col.initSort;
-			col.selSort = col.initSort; 
+			col.selSort = col.initSort;
 
 			// 按照层级进行划分
 			if (levelGroupColumns[col.level]) {
@@ -492,7 +492,7 @@ export const setColSpan = (cols: Column[][]) => {
 export const setChecked = (cols: Column[][]) => {
 	for (const columns of [...cols].reverse()) {
 		for (const col of columns) {
-			col.checked = getCheckStateFromChildren(col, CheckboxState.checked,true)
+			col.checked = getCheckStateFromChildren(col, CheckboxState.checked, true)
 		}
 	}
 }
@@ -784,7 +784,7 @@ export const linkageChangeCheckState = (row: Row | Column, state: CheckboxState 
 	// 重新计算所有父级得状态
 	DeepParent(row, (parent, item) => {
 		changes.push(parent)
-		parent[key] = getCheckStateFromChildren(parent, CheckboxState.checked,sel)
+		parent[key] = getCheckStateFromChildren(parent, CheckboxState.checked, sel)
 	})
 
 	return changes
@@ -795,7 +795,7 @@ export const linkageChangeCheckState = (row: Row | Column, state: CheckboxState 
  * @param col 当前行或列
  * @param state 默认的状态
  */
-export const getCheckStateFromChildren = (col: Column | Row, state : CheckboxState,sel:boolean) => {
+export const getCheckStateFromChildren = (col: Column | Row, state: CheckboxState, sel: boolean) => {
 	// 已经选中的数量
 	let checked = 0
 	// 未被选中的数据
@@ -846,39 +846,38 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
 }
 
 /**
- * 移动对象到指定位置
- * @param item 当前需要移动的对象
- * @param index 对象需要移动的位置
- * @param arr 需要被操作的数组
- * @returns 需要被操作的数组
+ * 移动数组中的元素到新位置
+ * @param arr 目标数组
+ * @param oldIndex 原位置索引
+ * @param newIndex 新位置索引
+ * @returns 修改后的新数组（不改变原数组）
  */
-export const arrMoveTo = (item: Column, index: number, arr: Column[]) => {
-	const { minIndex, maxIndex } = getDragScope(arr)
+export function moveItem(arr: Column[], oldIndex: number, newIndex: number): Column[] {
 
-	const bak = [...arr];
+	// console.log(`old:${oldIndex}=>${newIndex}`)
 
-	// 获取原有的位置
-	const oldIndex = arr.indexOf(item)
-
-	if (index < minIndex) {
-		index = minIndex
-	} else if (index > maxIndex) {
-		index = maxIndex
+	// 边界检查
+	const { minIndex, maxIndex } = getDragScope(arr as Column[])
+	if (newIndex < minIndex) {
+		newIndex = minIndex
+	} else if (newIndex > maxIndex) {
+		newIndex = maxIndex
 	}
 
-	if (oldIndex === index) return arr
+	if (oldIndex === newIndex) return arr
 
-	index = oldIndex > index ? index : index - 1
-	// 删除原有的对象
-	bak.splice(oldIndex, 1)
-	// 将对象插入到新的文字
-	bak.splice(index, 0, item)
+	// 创建新数组以避免修改原数组
+	const newArr = [...arr];
 
-	for (const item of bak) {
-		item.selSort = bak.indexOf(item);
+	// console.log(newArr[oldIndex].title);
+	const [item] = newArr.splice(oldIndex, 1); // 删除原位置的元素
+	newArr.splice(newIndex, 0, item); // 插入到新位置
+
+	for (const item of newArr) {
+		item.selSort = newArr.indexOf(item);
 	}
 
-	return arr
+	return newArr;
 }
 
 /**

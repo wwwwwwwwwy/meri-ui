@@ -1,39 +1,58 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-	<div class="file">
-	  <div class="upload-style">
-		<m-fileUpload :limit="3" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
-	  </div>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter" :settingConfirmText="'确1定'" :settingAllExpand="true" :checkbox="true"> </m-table>
 	</div>
-  </template>
-  <script lang="ts">
-  import { defineComponent, reactive } from 'vue'
-  
-  export default defineComponent({
+</template>
+
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+	components: {},
 	setup() {
-	  const change = (file: any) => {
-		console.log(file, 'file')
-	  }
-	  const changList = (arrs: Array<string>) => {
-		console.log(arrs, 'urllist')
-	  }
-	  return { changList, change }
+		const data = ref(
+			_.range(0).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': index,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+
+		const list = ref(_.range(30).map(index => {
+			return {
+				dataIndex: index.toString(),
+				title: `纯文字表头${index}`,
+				weight: 1
+			}
+		}))
+
+		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
+
+			return row[col.dataIndex] || "--";
+		}
+
+		return { list, data, formatter }
 	}
-  })
-  </script>
-  <style scoped lang="less" >
-  .file {
+})
+</script>
+<style>
+.container {
 	width: 100%;
-  
-	.upload-style {
-	  margin-top: 10px;
-	  width: 100%;
-	  display: flex;
-	  flex-direction: row;
-	  justify-content: space-between;
-  
-	  &>* {
-		margin: 0 20px;
-	  }
-	}
-  }
-  </style>
+	height: 450px;
+}
+</style>

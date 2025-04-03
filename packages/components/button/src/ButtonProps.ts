@@ -1,5 +1,5 @@
 import { PropType } from 'vue';
-import {Size, Loading, Disabled} from '../../utils/types'
+import { Size, Loading, Disabled } from '../../utils/types'
 
 //type
 export enum ButtonType {
@@ -18,36 +18,36 @@ export enum ButtonType {
 }
 
 
-const buttonProps ={
+const buttonProps = {
     size: {
         type: String as PropType<Size>,
-        default:Size.medium
+        default: Size.medium
     },
     iconSize: {
         type: Number as PropType<Number>,
     },
-    type:{
+    type: {
         type: String as PropType<ButtonType>,
         default: ButtonType.default
     },
-    loading:{
-        type:Boolean as PropType<Loading>,
+    loading: {
+        type: Boolean as PropType<Loading>,
         default: false
     },
-    disabled:{
-        type:Boolean as PropType<Disabled>,
+    disabled: {
+        type: Boolean as PropType<Disabled>,
         default: false
     },
-    iconBg:{
-        type:Boolean as PropType<Disabled>,
+    iconBg: {
+        type: Boolean as PropType<Disabled>,
         default: false
-  },
-  iconPosition: {
-    type:Boolean as PropType<Disabled>,
-    default: 'left'
-  },
-    width:{
+    },
+    iconPosition: {
+        type: String as PropType<string>,
+        default: 'left'
+    },
+    width: {
         type: String as PropType<string | number>,
     }
 } as const;
-export default  buttonProps
+export default buttonProps
