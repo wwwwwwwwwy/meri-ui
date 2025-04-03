@@ -115,6 +115,11 @@ sidebarDepth: 2
 <demo src="./test/BaseTableTooltips.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+### 列设置展开收起全选
+
+<demo src="./test/BaseTableSettingAllExpand.vue" langue="vue"  title="列设置展开收起全选" desc="通过属性控制列设置展开收起全选">
+</demo>
+
 ### 设置列必须显示
 
 <demo src="./test/BaseTableOnlyShow.vue" langue="vue"  title="设置列必须显示" desc="通过onlyShow属性设置对应得列必须显示">
@@ -205,6 +210,7 @@ sidebarDepth: 2
 | cellStyleFn        | `(row: Row, col: Column) => object`                                                                                    |                                      | undefined | 单元格 Td 的内联样式回调                                        |
 | tooltipPosition    | string                                                                                                                 | absolute/fixed                       | undefined | tooltip 的渲染方式                                              |
 | showHeaderCheckbox | boolean                                                                                                                | true/ false                          | true      | checkbox 设置为 true 的是否，该属性可以控制是否隐藏头部的复选框 |
+| settingAllExpand   | boolean                                                                                                                | true/ false                          | false     | 列设置弹窗中是否出现全部展开的复选框                            |
 
 ### Column Attr
 

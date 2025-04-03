@@ -13,12 +13,12 @@ import {
 	PropType,
 	withModifiers
 } from 'vue'
-import { Column, columns, resizable } from './TableProps'
+import { Column, columns, resizable, settingAllExpand as allExpand } from './TableProps'
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
 import { onClickOutside, useElementBounding } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
-import { round } from 'lodash'
+import { groupBy, round } from 'lodash'
 import { arrMoveTo, linkageChangeCheckState, getDragScope } from './utils'
 import dots from '../../../static/img/dots.png'
 import { useZIndex } from '../../utils/z-index'
@@ -34,7 +34,8 @@ const TableSetting = defineComponent({
 		},
 		tableSetChange: {
 			type: Function as PropType<() => void>
-		}
+		},
+		allExpand,
 	},
 	emits: ['submit', 'cancel', 'reset'],
 	setup(props, { slots, attrs, emit }) {
@@ -341,6 +342,44 @@ const TableSetting = defineComponent({
 			return [...columns.value].sort((a, b) => a.selSort - b.selSort)
 		})
 
+		const allExpandState = computed(() => {
+
+			let result = "uncheck";
+			const len = listSort.value.length
+
+			if (len) {
+				const group = groupBy(listSort.value, item => item.selChecked);
+				if (group[CheckboxState.checked]?.length === len) {
+					result = CheckboxState.checked;
+				} else if (group[CheckboxState.uncheck]?.length === len) {
+					result = CheckboxState.uncheck;
+				} else {
+					result = CheckboxState.notNull
+				}
+			}
+
+			return result;
+		})
+
+		/**
+		 * 全选
+		 */
+		const allExpandClick = () => {
+
+			const state = allExpandState.value === CheckboxState.checked ? CheckboxState.uncheck : CheckboxState.checked;
+
+			const deep = (items: Column[]) => {
+				for (const item of items) {
+					item.selChecked = state
+					if (item.children && item.children.length) {
+						deep(item.children)
+					}
+				}
+			}
+
+			deep(listSort.value)
+		}
+
 		return () => {
 			/**
 			 * 是否有固定右边的列（如果有的话设置按钮需要显示分割线而不是阴影）
@@ -351,21 +390,30 @@ const TableSetting = defineComponent({
 
 			if (hasFixedRight) settingClassList.push('meri-table-header-setting-right')
 
+			const listClass = ["meri-table-setting-view"]
+
+			if (props.allExpand) listClass.push('meri-table-setting-view-all-expand')
+
 			return (
 				// 单元格
 				<div class={settingClassList} onClick={onClick} ref={refIcon}>
 					<IconMeriActionSetting></IconMeriActionSetting>
 					{open.value ? (
 						<Teleport to="body">
-							<div style={position.value} ref={list} class="meri-table-setting-view">
+							<div style={position.value} ref={list} class={listClass}>
 								<div class="meri-table-setting-view-list">
 									{listSort.value.map((col: Column, index) => renderColums(col, index))}
 								</div>
 								<div class="meri-table-setting-view-footer">
-									<m-button onClick={reset} type="link" size="small">
-										重置
-									</m-button>
-									<span>
+									<span class="meri-table-setting-view-footer-group">
+										<m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox>
+
+										<m-button onClick={reset} type="link" size="small">
+											重置
+										</m-button>
+									</span>
+
+									<span class="meri-table-setting-view-footer-group">
 										<m-button
 											class="meri-table-setting-view-footer-padding"
 											type="default"
