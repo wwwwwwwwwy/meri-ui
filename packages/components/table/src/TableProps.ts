@@ -379,6 +379,16 @@ export const settingAllExpand = {
 	default: false
 }
 
+export const settingConfirmText = {
+	type: String as PropType<string>,
+	default: ''
+}
+
+export const settingCancelText = {
+	type: String as PropType<string>,
+	default: ''
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -405,5 +415,7 @@ export default {
 	showHeaderCheckbox,
 	checkboxDefaultMerge,
 	allExpand,
-	settingAllExpand
+	settingAllExpand,
+	settingConfirmText,
+	settingCancelText
 }

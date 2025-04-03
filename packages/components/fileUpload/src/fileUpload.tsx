@@ -306,13 +306,15 @@ const FileUpload = defineComponent({
 			}
 
 			const renderProgress = (item: FileType) => {
-				if (item.state !== 'pending') {
-					return null
-				}
+				// if (item.state !== 'pending') {
+				// 	return null
+				// }
 
 				const style = {
 					width: `${item.progress}%`
 				}
+
+				style.width = `50%`
 
 				return (
 					<div class="m-file-upload-list-item-file-progress">
@@ -369,7 +371,7 @@ const FileUpload = defineComponent({
 			const renderFileList = (items: FileType[]) => {
 				// 删除下载项
 				const remove = (item: FileType) => {
-					debugger
+					
 					const index = items.indexOf(item)
 					if (index != -1) {
 						items.splice(index, 1)

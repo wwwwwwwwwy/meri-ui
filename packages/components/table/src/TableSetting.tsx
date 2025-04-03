@@ -13,7 +13,7 @@ import {
 	PropType,
 	withModifiers
 } from 'vue'
-import { Column, columns, resizable, settingAllExpand as allExpand } from './TableProps'
+import { Column, columns, resizable, settingAllExpand as allExpand, settingConfirmText as confirmText, settingCancelText as cancelText } from './TableProps'
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
 import { onClickOutside, useElementBounding } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
@@ -36,6 +36,8 @@ const TableSetting = defineComponent({
 			type: Function as PropType<() => void>
 		},
 		allExpand,
+		confirmText,
+		cancelText,
 	},
 	emits: ['submit', 'cancel', 'reset'],
 	setup(props, { slots, attrs, emit }) {
@@ -420,10 +422,10 @@ const TableSetting = defineComponent({
 											size="small"
 											onClick={cancel}
 										>
-											取消
+											{props.cancelText || "取消"}
 										</m-button>
 										<m-button onClick={submit} type="primary" size="small">
-											确定
+											{props.confirmText || "确定"}
 										</m-button>
 									</span>
 								</div>

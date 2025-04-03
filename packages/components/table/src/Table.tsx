@@ -733,6 +733,8 @@ const Table = defineComponent({
 							onCancel={(columns: Column[]) => emit('tableSetCancel', columns)}
 							onSubmit={(columns: Column[]) => emit('tableSetSumit', columns)}
 							onReset={(columns: Column[]) => emit('tableSetReset', columns)}
+							confirmText={props.settingConfirmText}
+							cancelText={props.settingCancelText}
 						></TableSetting>
 					) : null}
 				</div>

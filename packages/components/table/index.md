@@ -211,6 +211,8 @@ sidebarDepth: 2
 | tooltipPosition    | string                                                                                                                 | absolute/fixed                       | undefined | tooltip 的渲染方式                                              |
 | showHeaderCheckbox | boolean                                                                                                                | true/ false                          | true      | checkbox 设置为 true 的是否，该属性可以控制是否隐藏头部的复选框 |
 | settingAllExpand   | boolean                                                                                                                | true/ false                          | false     | 列设置弹窗中是否出现全部展开的复选框                            |
+| settingConfirmText | string                                                                                                                 | ""                                   | "确定"    | 列设置弹窗中确定按钮的文本                                      |
+| settingCancelText  | string                                                                                                                 | ""                                   | "取消"    | 列设置弹窗中取消按钮的文本                                      |
 
 ### Column Attr
 
