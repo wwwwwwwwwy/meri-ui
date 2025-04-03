@@ -716,5 +716,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[按钮 Button] 修改大小为small类型为primary/default最小宽度为64px
    - 组件[树 Tree] 修复异步数据空白问题
    - 组件[表格 Table] 扩展 settingAllExpand 属性用于控制列设置看板中显示全选复选框,扩展settingConfirmText,settingCancelText 两个字段设置列设置弹窗中确定取消的文本
-   - 组件[选择器 SelectHeader] 处理+N标签禁用样式
+   - 组件[选择器 SelectHeader] 处理+N标签禁用样式;去除tags的close图标，兼容老代码
    - 组件[日期 DatePicker] 修复type=dateTime类型scopeDisabledTipsText属性不生效问题；修复type=datetimerange有stepH/stepM/stepS设置时选择时间报错问题
