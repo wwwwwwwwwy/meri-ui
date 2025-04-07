@@ -720,3 +720,5 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[选择器 SelectHeader] 处理+N标签禁用样式;去除tags的close图标，兼容老代码
    - 组件[日期 DatePicker] 修复type=dateTime类型scopeDisabledTipsText属性不生效问题；修复type=datetimerange有stepH/stepM/stepS设置时选择时间报错问题
    - 组件[表格 Table] 扩展 settingAllExpand 默认值未true 的问题
+-  3.3.38
+   - 组件[表格 Table] 修改拖拽样式
