@@ -506,7 +506,7 @@ const TableSetting = defineComponent({
 								</div>
 								<div class="meri-table-setting-view-footer">
 									<span class="meri-table-setting-view-footer-group">
-										<m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox>
+										{props.allExpand?<m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox>:null}
 
 										<m-button onClick={reset} type="link" size="small">
 											重置
