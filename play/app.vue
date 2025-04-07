@@ -6,7 +6,7 @@
 -->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :formatter="formatter" :settingConfirmText="'确1定'" :settingAllExpand="true" :checkbox="true"> </m-table>
+		<m-table :columns="list" :columnLine="true" :dataSource="data" :setting="true" :formatter="formatter" :checkbox="true"> </m-table>
 	</div>
 </template>
 
@@ -33,16 +33,34 @@ export default defineComponent({
 			})
 		)
 
-		const list = ref(_.range(30).map(index => {
-			return {
-				dataIndex: index.toString(),
-				title: `纯文字表头${index}`,
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
+				weight: 1
+			},
+			{
+				dataIndex: '1',
+				title: `超出隐藏的表头超出隐藏的表头超出隐藏的表头`,
+				ellipsis: true,
+				width: 200
+			},
+			{
+				dataIndex: '2',
+				title: `排序表头`,
+				sorter: true,
+				weight: 1
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头`,
+				desc: '注释内容注释内容注释内容注释内容',
 				weight: 1
 			}
-		}))
+		])
 
 		const formatter = (row: any, col: any, rowIndex: any, colIndex: any) => {
-
+			
 			return row[col.dataIndex] || "--";
 		}
 

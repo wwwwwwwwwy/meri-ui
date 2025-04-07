@@ -19,7 +19,7 @@ import CheckBox from '../../checkbox/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { cloneDeep, groupBy, round } from 'lodash'
 import { moveItem, linkageChangeCheckState, getDragScope } from './utils'
-import dots from '../../../static/img/dots.png'
+import dots from '../../../static/img/drag.png'
 import { useZIndex } from '../../utils/z-index'
 import draggableComponent from 'vuedraggable'
 
