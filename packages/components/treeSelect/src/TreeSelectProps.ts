@@ -78,8 +78,7 @@ const treeSelectProps = {
     },
     // 树过滤方法
     filterNodeMethod:{
-        type:[String,Function] as PropType<string|Function>,
-        default:''
+        type:Function as PropType<Function>,
     },
     // 节点事件类型
     detachCheckAction:{
