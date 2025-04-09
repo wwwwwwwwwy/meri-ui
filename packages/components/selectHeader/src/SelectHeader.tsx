@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-02
+ * @LastEditTime: 2025-04-03
  */
 import { defineComponent, h, ref, computed, inject, nextTick, watch, Teleport,watchEffect,onMounted } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -191,7 +191,7 @@ const SelectHeader = defineComponent({
 								<Tag
 									maxTagWidth={maxTagWidth.value}
 									maxTagTextLength={props.maxTagTextLength}
-									closable={true}
+									closable={false}
 									style="margin-right:4px;"
 									disabled={props.disabled || item.disabled}
 									content={item.textName}
@@ -270,7 +270,7 @@ const SelectHeader = defineComponent({
 									<Tag
 										maxTagWidth={maxTagWidth.value}
 										maxTagTextLength={props.maxTagTextLength}
-										closable={true}
+										closable={false}
 										disabled={props.disabled || item.disabled}
 										theme="darkTransparent"
 										showArrow={false}
@@ -307,7 +307,7 @@ const SelectHeader = defineComponent({
 							default: () => {
 								return (
 									<span>
-										<span class="m-select-tag">
+										<span class="m-select-tag" {...{"data-disabled":props.disabled}}>
 											<span class="m-select-tag-content">+{getHideNum.value}</span>
 										</span>
 									</span>
@@ -317,7 +317,7 @@ const SelectHeader = defineComponent({
 						const endTag =
 							getHideNum.value > 0?isActive.value?(
 								<span>
-									<span class="m-select-tag">
+									<span class="m-select-tag" {...{"data-disabled":props.disabled}}>
 										<span class="m-select-tag-content">+{getHideNum.value}</span>
 									</span>
 								</span>

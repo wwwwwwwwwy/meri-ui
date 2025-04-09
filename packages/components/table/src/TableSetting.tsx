@@ -8,20 +8,20 @@ import {
 	ref,
 	Teleport,
 	VNode,
-	Suspense,
 	Fragment,
 	PropType,
 	withModifiers
 } from 'vue'
-import { Column, columns, resizable, settingAllExpand as allExpand } from './TableProps'
+import { Column, columns, resizable, settingAllExpand as allExpand, settingConfirmText as confirmText, settingCancelText as cancelText } from './TableProps'
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
 import { onClickOutside, useElementBounding } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
-import { groupBy, round } from 'lodash'
-import { arrMoveTo, linkageChangeCheckState, getDragScope } from './utils'
-import dots from '../../../static/img/dots.png'
+import { groupBy } from 'lodash'
+import { moveItem, linkageChangeCheckState, getDragScope } from './utils'
+import dots from '../../../static/img/drag.png'
 import { useZIndex } from '../../utils/z-index'
+import draggableComponent from 'vuedraggable'
 
 const TableSetting = defineComponent({
 	name: 'TableSetting',
@@ -36,6 +36,11 @@ const TableSetting = defineComponent({
 			type: Function as PropType<() => void>
 		},
 		allExpand,
+		confirmText,
+		cancelText,
+	},
+	components: {
+		draggableComponent,
 	},
 	emits: ['submit', 'cancel', 'reset'],
 	setup(props, { slots, attrs, emit }) {
@@ -54,7 +59,7 @@ const TableSetting = defineComponent({
 		})
 
 		// 拖拽过程中计算预判占位（拖拽的过程中需要动态显示最后落下的位置）（-1时不进行显示，0以上则需要显示对应得蓝线）
-		const future_placeholder_index = ref(-1)
+		// const future_placeholder_index = ref(-1)
 
 		/**
 		 * 关闭弹窗
@@ -69,7 +74,6 @@ const TableSetting = defineComponent({
 		const onClick = () => {
 			open.value = !open.value
 		}
-
 		/**
 		 * 点击区域外取消弹窗
 		 */
@@ -83,28 +87,28 @@ const TableSetting = defineComponent({
 		})
 
 		//
-		const dragover = (e: any, item: Column) => {
-			e.preventDefault()
+		// const dragover = (e: any, item: Column) => {
+		// 	e.preventDefault()
 
-			// 当前鼠标的位置以及每个对象的高
-			let { layerY, srcElement } = e
-			// 计算移动的个位数
-			const len = round(layerY / srcElement.offsetHeight)
-			// 获取原有的位置
-			const oldIndex = columns.value.indexOf(item)
-			// 获取目标的索引
-			let targetIndex = oldIndex + len
+		// 	// 当前鼠标的位置以及每个对象的高
+		// 	let { layerY, srcElement } = e
+		// 	// 计算移动的个位数
+		// 	const len = round(layerY / srcElement.offsetHeight)
+		// 	// 获取原有的位置
+		// 	const oldIndex = columns.value.indexOf(item)
+		// 	// 获取目标的索引
+		// 	let targetIndex = oldIndex + len
 
-			let { minIndex, maxIndex } = getDragScope(columns.value)
+		// 	let { minIndex, maxIndex } = getDragScope(columns.value)
 
-			if (targetIndex < minIndex) {
-				targetIndex = minIndex
-			} else if (targetIndex > maxIndex) {
-				targetIndex = maxIndex
-			}
+		// 	if (targetIndex < minIndex) {
+		// 		targetIndex = minIndex
+		// 	} else if (targetIndex > maxIndex) {
+		// 		targetIndex = maxIndex
+		// 	}
 
-			future_placeholder_index.value = targetIndex
-		}
+		// 	// future_placeholder_index.value = targetIndex
+		// }
 
 		/**
 		 * 拖拽结束的事件
@@ -112,35 +116,37 @@ const TableSetting = defineComponent({
 		 * @param e 拖拽事件
 		 * @returns
 		 */
-		const dragend = (item: Column, e: any): void => {
-			// 当前鼠标的位置以及每个对象的高
-			let { layerY, srcElement } = e
-			// 计算移动的个位数
-			const len = round(layerY / srcElement.offsetHeight)
-			// 获取原有的位置
-			const oldIndex = columns.value.indexOf(item)
-			// 获取目标的索引
-			const targetIndex = oldIndex + len
+		// const dragend = (item: Column, e: any): void => {
+		// 	// 当前鼠标的位置以及每个对象的高
+		// 	let { layerY, srcElement } = e
+		// 	// 计算移动的个位数
+		// 	const len = round(layerY / srcElement.offsetHeight)
+		// 	// 获取原有的位置
+		// 	const oldIndex = columns.value.indexOf(item)
+		// 	// 获取目标的索引
+		// 	const targetIndex = oldIndex + len
 
-			// 如果与之前位置相同不进行移位
-			if (oldIndex === targetIndex) return
+		// 	// 如果与之前位置相同不进行移位
+		// 	if (oldIndex === targetIndex) return
 
-			// 处理对应的移动(只修改 selSort 的值不进行排序)
-			arrMoveTo(item, targetIndex, columns.value)
-			// 阻止拖拽后回落
-			e.preventDefault()
-			// 重新计算表头
-			// if (reInitTableHeader) {
-			// 	reInitTableHeader(columns.value)
+		// 	// 处理对应的移动(只修改 selSort 的值不进行排序)
+		// 	arrMoveTo(item, targetIndex, columns.value)
+		// 	// 阻止拖拽后回落
+		// 	e.preventDefault()
+		// 	// 重新计算表头
+		// 	// if (reInitTableHeader) {
+		// 	// 	reInitTableHeader(columns.value)
 
-			// 	props.tableSetChange && props.tableSetChange()
-			// }
-			// 清空预选的位置
-			future_placeholder_index.value = -1
+		// 	// 	props.tableSetChange && props.tableSetChange()
+		// 	// }
+		// 	// 清空预选的位置
+		// 	// future_placeholder_index.value = -1
+		// }
+
+		const dragend = (e: any) => {
+
+			moveItem(dragList.value, e.oldIndex, e.newIndex)
 		}
-
-		// 能否被拖拽
-		const draggable = ref(false)
 
 		// 计算弹窗的定位信息
 		const refIcon = ref<HTMLDivElement>()
@@ -237,20 +243,6 @@ const TableSetting = defineComponent({
 			emit('submit', columns.value)
 		}
 
-		/**
-		 * 单个复现改变回调
-		 * @param item 当前列
-		 * @param state 被修改后台的装填
-		 */
-		const onChange = (item: Column, state: CheckboxState) => {
-			// if (item.onlyShow) return
-			// linkageChangeCheckState(item, state)
-			// // 重置表头
-			// if (reInitTableHeader) {
-			// 	reInitTableHeader(columns.value)
-			// }
-			// props.tableSetChange && props.tableSetChange()
-		}
 
 		const onItemChange = (item: Column, state: CheckboxState) => {
 			if (item.onlyShow) return
@@ -259,26 +251,181 @@ const TableSetting = defineComponent({
 			linkageChangeCheckState(item, state, true)
 		}
 
+		// const renderColums: (col: Column, index: number) => VNode = (col: Column, index: number) => {
+
+
+		// 	const style: CSSProperties = {}
+
+		// 	if (col.level) {
+		// 		style.paddingLeft = `${col.level * 20 + 16}px`
+		// 	}
+
+		// 	const classList = ['column-item']
+
+		// 	if (future_placeholder_index.value === index) classList.push('insert')
+
+		// 	return (
+		// 		<>
+		// 			{/* 每行设置的信息 */}
+		// 			<div
+		// 				key={col.dataIndex}
+		// 				style={style}
+		// 				onDragend={e => dragend(col, e)}
+		// 				onDragover={e => dragover(e, col)}
+		// 				draggable={props.resizable && draggable.value}
+		// 				onClick={withModifiers(
+		// 					() =>
+		// 						onItemChange(
+		// 							col,
+		// 							col.selChecked === CheckboxState.uncheck
+		// 								? CheckboxState.checked
+		// 								: CheckboxState.uncheck
+		// 						),
+		// 					['stop']
+		// 				)}
+		// 				class={classList}
+		// 			>
+		// 				{props.resizable && col.fixed == 'center' ? (
+		// 					<img
+		// 						draggable="false"
+		// 						onMouseenter={() => (draggable.value = true)}
+		// 						onMouseout={() => (draggable.value = false)}
+		// 						class="column-item-img"
+		// 						src={dots}
+		// 					/>
+		// 				) : null}
+		// 				{/* 展开收起 */}
+		// 				{col.children && col.children.length ? (
+		// 					<div
+		// 						class="meri-table-body-arrow meri-table-body-arrow-hover"
+		// 						onClick={withModifiers(() => (col.setViewOpen = !col.setViewOpen), ['stop'])}
+		// 					>
+		// 						{col.setViewOpen ? (
+		// 							<IconMeriComponentArrowDown size={24} />
+		// 						) : (
+		// 							<IconMeriComponentArrowRight size={24} />
+		// 						)}
+		// 					</div>
+		// 				) : isTree.value ? (
+		// 					<div class="meri-table-body-arrow"></div>
+		// 				) : null}
+		// 				{/* 复选框操作显隐 */}
+		// 				<CheckBox
+		// 					onClick={() =>
+		// 						onItemChange(
+		// 							col,
+		// 							col.selChecked === CheckboxState.uncheck
+		// 								? CheckboxState.checked
+		// 								: CheckboxState.uncheck
+		// 						)
+		// 					}
+		// 					disabled={col.onlyShow}
+		// 					modelValue={col.selChecked || CheckboxState.uncheck}
+		// 				>
+		// 					<span class="column-item-title" v-ellipsis>{col.title}</span>
+		// 				</CheckBox>
+		// 			</div>
+		// 			{col.children && col.children.length && col.setViewOpen
+		// 				? col.children.map((col, index) => renderColums(col, index))
+		// 				: null}
+		// 		</>
+		// 	)
+		// }
+
+
 		const renderColums: (col: Column, index: number) => VNode = (col: Column, index: number) => {
+
+
 			const style: CSSProperties = {}
 
 			if (col.level) {
 				style.paddingLeft = `${col.level * 20 + 16}px`
 			}
 
+			if (isTree.value) {
+				const level = col.level || 0;
+				style.paddingLeft = `${level * 20 + 16}px`
+			}
+
 			const classList = ['column-item']
 
-			if (future_placeholder_index.value === index) classList.push('insert')
+			const canDrag = isTree.value ? false : props.resizable && col.fixed == 'center';
+
+			if (!canDrag) {
+				classList.push('drag-ignore');
+			}
+
+			return (
+				<div
+					key={col.dataIndex}
+					style={style}
+					onClick={withModifiers(
+						() =>
+							onItemChange(
+								col,
+								col.selChecked === CheckboxState.uncheck
+									? CheckboxState.checked
+									: CheckboxState.uncheck
+							),
+						['stop']
+					)}
+					class={classList}
+				>
+					{canDrag ? (
+						<img
+							class="column-item-img"
+							src={dots}
+						/>
+					) : null}
+					{/* 展开收起 */}
+					{col.children && col.children.length ? (
+						<div
+							class="meri-table-body-arrow meri-table-body-arrow-hover"
+							onClick={withModifiers(() => (col.setViewOpen = !col.setViewOpen), ['stop'])}
+						>
+							{col.setViewOpen ? (
+								<IconMeriComponentArrowDown size={24} />
+							) : (
+								<IconMeriComponentArrowRight size={24} />
+							)}
+						</div>
+					) : isTree.value ? (
+						<div class="meri-table-body-arrow"></div>
+					) : null}
+					{/* 复选框操作显隐 */}
+					<CheckBox
+						onClick={() =>
+							onItemChange(
+								col,
+								col.selChecked === CheckboxState.uncheck
+									? CheckboxState.checked
+									: CheckboxState.uncheck
+							)
+						}
+						disabled={col.onlyShow}
+						modelValue={col.selChecked || CheckboxState.uncheck}
+					>
+						<span class="column-item-title" v-ellipsis>{col.title}</span>
+					</CheckBox>
+				</div>
+			)
+		}
+
+		const renderColumsTree: (col: Column, index: number) => VNode = (col: Column, index: number) => {
+
+
+			const style: CSSProperties = {}
+
+			const level = col.level || 0;
+			style.paddingLeft = `${level * 20 + 16}px`
+
+			const classList = ['column-item']
 
 			return (
 				<>
-					{/* 每行设置的信息 */}
 					<div
 						key={col.dataIndex}
 						style={style}
-						onDragend={e => dragend(col, e)}
-						onDragover={e => dragover(e, col)}
-						draggable={props.resizable && draggable.value}
 						onClick={withModifiers(
 							() =>
 								onItemChange(
@@ -291,15 +438,7 @@ const TableSetting = defineComponent({
 						)}
 						class={classList}
 					>
-						{props.resizable && col.fixed == 'center' ? (
-							<img
-								draggable="false"
-								onMouseenter={() => (draggable.value = true)}
-								onMouseout={() => (draggable.value = false)}
-								class="column-item-img"
-								src={dots}
-							/>
-						) : null}
+
 						{/* 展开收起 */}
 						{col.children && col.children.length ? (
 							<div
@@ -331,24 +470,41 @@ const TableSetting = defineComponent({
 							<span class="column-item-title" v-ellipsis>{col.title}</span>
 						</CheckBox>
 					</div>
-					{col.children && col.children.length && col.setViewOpen
-						? col.children.map((col, index) => renderColums(col, index))
-						: null}
+					{
+						col.children && col.children.length && col.setViewOpen
+							? col.children.map((col, index) => renderColums(col, index))
+							: null
+					}
 				</>
 			)
 		}
 
-		const listSort = computed(() => {
-			return [...columns.value].sort((a, b) => a.selSort - b.selSort)
+		const dragList = computed(() => {
+			const result: Column[] = [];
+
+			const deep = (cols: Column[]) => {
+
+				for (const col of cols) {
+					result.push(col);
+
+					if (col.children) {
+						deep(col.children);
+					}
+				}
+			}
+
+			deep([...columns.value].sort((a, b) => a.selSort - b.selSort));
+
+			return result;
 		})
 
 		const allExpandState = computed(() => {
 
 			let result = "uncheck";
-			const len = listSort.value.length
+			const len = columns.value.length
 
 			if (len) {
-				const group = groupBy(listSort.value, item => item.selChecked);
+				const group = groupBy(columns.value, item => item.selChecked);
 				if (group[CheckboxState.checked]?.length === len) {
 					result = CheckboxState.checked;
 				} else if (group[CheckboxState.uncheck]?.length === len) {
@@ -377,8 +533,10 @@ const TableSetting = defineComponent({
 				}
 			}
 
-			deep(listSort.value)
+			deep(columns.value)
 		}
+
+		const drag = ref(false);
 
 		return () => {
 			/**
@@ -402,11 +560,26 @@ const TableSetting = defineComponent({
 						<Teleport to="body">
 							<div style={position.value} ref={list} class={listClass}>
 								<div class="meri-table-setting-view-list">
-									{listSort.value.map((col: Column, index) => renderColums(col, index))}
+									{isTree.value ? (
+										columns.value.map((col, index) => renderColumsTree(col, index))
+									) : <draggableComponent {...{
+										animation: 200,
+										group: "description",
+										disabled: false,
+										ghostClass: "ghost"
+									}}
+										filter=".drag-ignore"
+										onEnd={dragend}
+										modelValue={dragList.value}
+										item-key="dataIndex">
+										{{
+											item: ({ element: col, index }: any) => renderColums(col, index)
+										}}
+									</draggableComponent>}
 								</div>
 								<div class="meri-table-setting-view-footer">
 									<span class="meri-table-setting-view-footer-group">
-										<m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox>
+										{props.allExpand ? <m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox> : null}
 
 										<m-button onClick={reset} type="link" size="small">
 											重置
@@ -420,10 +593,10 @@ const TableSetting = defineComponent({
 											size="small"
 											onClick={cancel}
 										>
-											取消
+											{props.cancelText || "取消"}
 										</m-button>
 										<m-button onClick={submit} type="primary" size="small">
-											确定
+											{props.confirmText || "确定"}
 										</m-button>
 									</span>
 								</div>

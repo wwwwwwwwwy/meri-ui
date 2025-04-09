@@ -75,13 +75,13 @@
 			flex-flow: row nowrap;
 			justify-content: flex-start;
 			align-items: center;
-			padding: 0 0 0 16px;
+			padding: 0 0 0 32px;
 			cursor: pointer;
 			border-radius: 4px;
 	
 			&-img {
 				position: absolute;
-				left: 3px;
+				left: 0;
 				width: 6px;
 				height: 11px;
 				z-index: 0;
@@ -98,14 +98,18 @@
 				display: block;
 			}
 	
+			.column-item-img {
+				display: block;
+				cursor: pointer;
+				margin: 0 8px;
+				height: 16px;
+				width: 16px;
+				object-fit: contain;
+			}
 			&:hover {
 				background: rgb(236,239,240);
 				
 	
-				.column-item-img {
-					display: block;
-					cursor: pointer;
-				}
 			}
 		}
 	
@@ -422,7 +426,7 @@
 	box-sizing:border-box;
 
 
-	border-left: var(--border-x) solid var(--gray-300);
+	// border-left: var(--border-x) solid var(--gray-300);
 
 	overflow-y: overlay;
 
@@ -437,7 +441,7 @@
 
 	.meri-table-element{
 		border-bottom: 1px solid var(--gray-300);
-		// border-left: var(--border-x) solid var(--gray-300);
+		border-left: var(--border-x) solid var(--gray-300);
 	}
 
 	&::-webkit-scrollbar {

@@ -369,7 +369,7 @@ const FileUpload = defineComponent({
 			const renderFileList = (items: FileType[]) => {
 				// 删除下载项
 				const remove = (item: FileType) => {
-					debugger
+					
 					const index = items.indexOf(item)
 					if (index != -1) {
 						items.splice(index, 1)
