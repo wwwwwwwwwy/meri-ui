@@ -13,7 +13,7 @@
     <section>
       <div>回显tag模式(可自定义标签宽度)</div>
       <m-cascader
-          v-model="selectValue2"
+          v-model="selectValue"
           :options="list1"
           multiple
           clearable
@@ -47,7 +47,7 @@ import {ref} from 'vue'
 
 const selectValue = ref([])
 const selectValue1 = ref([])
-const selectValue2 = ref([])
+const selectValue2 = ref(['1-2','1-1-1'])
 setTimeout(() => {
   // selectValue2.value.push('1-2')
 }, 3000)
