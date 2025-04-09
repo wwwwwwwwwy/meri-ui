@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-02
+ * @LastEditTime: 2025-04-09
  */
 import {
 	defineComponent,
@@ -36,6 +36,8 @@ import MButton from '../../button/src/Button'
 import MScrollbar from '../../scrollbar'
 import MSearch from '../../search'
 import MSelectHeader from '../../selectHeader/src/SelectHeader'
+import { MCheckbox } from '../../checkbox'
+import { State } from '../../checkbox/src/CheckboxProps'
 
 import { FormItemContextKey } from '../../utils/injectionKey'
 import { useZIndex } from '../../utils/z-index'
@@ -174,21 +176,32 @@ const Select = defineComponent({
 			return props.multiple || props.isTree ? getSelectIdsArray.value : getSelectIdsArray.value.at(0)===undefined ? '' : getSelectIdsArray.value.at(0)
 		})
 
-		const countSize = (size: string | number): number => {
+		const countSize = (menuSize: string | number,size: string | number): number => {
 			let width = typeof size === 'number' ? size : SizeStrategy[size] || 240
+			if(menuSize === 'auto'){
+				if(props.hasConfirm){
+					width = width > 240 ? width : 240
+				}
+			}else{
+				let menuWidth = typeof menuSize === 'number' ? menuSize : SizeStrategy[menuSize] || 240
+				// 如果菜单宽度小于触发器宽度，则取触发器宽度
+				if(menuWidth > width){
+					width = menuWidth
+				}
+			}
 			if (width < 96) width = 96
-			if (width > 680) width = 680
+			if (width > props.maxMenuWidth) width = props.maxMenuWidth
 			return width
 		}
 
 		const getMenuSize = computed(() => {
-			return countSize(props.menuSize || props.size)
+			return countSize(props.menuSize,props.size)
 		})
 
 		const getMenuSizeProp = computed(() => {
 			return props.menuSize === 'auto'
-				? { minWidth: `${getMenuSize.value}px` }
-				: { width: `${getMenuSize.value}px` }
+				? { minWidth: `${getMenuSize.value}px`,maxWidth: `${props.maxMenuWidth}px` }
+				: { width: `${getMenuSize.value}px`,maxWidth: `${props.maxMenuWidth}px` }
 		})
 
 		const getVirtualProp = computed(() => {
@@ -390,7 +403,97 @@ const Select = defineComponent({
 				refPopupContent.value.update()
 			}
 		}
-		expose({ selectItems, cacheSelectItems, selfOpen, optionsArray, blur, focus, scrollToPos })
+		
+		const currentSelectItems = computed(()=>{
+			if(props.treeSelectCache){
+				return props.treeSelectCache.map((item)=>{
+					return optionsMap.value[item]
+				})
+			}
+			return selectItems.value
+		})
+		// 添加全选方法
+		const selectAll = () => {
+			if (!props.multiple) {
+				console.warn('全选功能只适用于多选模式')
+				return
+			}
+			// 获取所有选项和非禁用的选项（可选节点）
+			const allOptions = optionsArray.value;
+			let allSelectableOptions = allOptions.filter(item => !(item.disabled || item.uncheckable));
+			
+			if (allSelectableOptions.length === 0) return;
+			
+			// 当前已选择的值集合
+			const currentSelectedIds = new Set(currentSelectItems.value.map(item => item[props.valueKey]));
+			
+			// 可选择的值集合
+			const selectableIds = allOptions.map(item => item[props.valueKey]);
+			
+			// 计算当前已选中的可选节点数量
+			const selectedSelectableCount = [...new Set(selectableIds)].filter(id => currentSelectedIds.has(id)).length;
+			// 保留当前已选择的禁用节点
+			const disabledSelectedItems = currentSelectItems.value.filter(item => 
+				(item.disabled || item.uncheckable) || !new Set(selectableIds).has(item[props.valueKey])
+			)
+			if (selectedSelectableCount === Number(props.multipleLimit || (allSelectableOptions.length + disabledSelectedItems.length)) && selectedSelectableCount > 0) {
+				// 取消全选：只保留已选择的禁用节点
+				selectItems.value = currentSelectItems.value.filter(item => 
+					(item.disabled || item.uncheckable) || !new Set(selectableIds).has(item[props.valueKey])
+				)
+			} else {
+				// 检查是否有多选限制,有的话只选出限制数量的选项
+				if (props.multipleLimit > 0 && (allSelectableOptions.length + disabledSelectedItems.length) > props.multipleLimit) {
+					let newArr:ItemType[] = []
+					allSelectableOptions.every((item,index)=>{
+						if(newArr.length < props.multipleLimit - currentSelectedIds.size){
+							!currentSelectedIds.has(item[props.valueKey]) && newArr.push(item)
+							return true
+						}else{
+							return false
+						}
+					})
+					allSelectableOptions = [...newArr,...currentSelectItems.value]
+				}
+				// 更新选中项 = 已选的禁用节点 + 所有可选节点
+				let result = new Set([...disabledSelectedItems, ...allSelectableOptions].map(i=>i[props.valueKey]))
+				selectItems.value = allOptions.filter(item => result.has(item[props.valueKey]))
+			}
+			if(props.treeSelectCache){
+				emit('updateTreeSelectData', cloneDeep(getSelectIds.value))
+			}
+			emit('change', getSelectIds.value, cacheSelectItems.value)
+		}
+
+		// 处理 Checkbox 点击事件的函数
+		const handleCheckAllClick = (event: MouseEvent) => {
+			event.stopPropagation();
+			selectAll();
+		};
+		// 修改 finalCheckAllState 计算属性
+		const finalCheckAllState = computed(() => {
+			const currentSelectedIds = new Set(currentSelectItems.value.map(item => item[props.valueKey]));
+			const selectableIds = optionsArray.value.map(item => item[props.valueKey]);
+			const selectedSelectableCount = selectableIds.filter(id => currentSelectedIds.has(id)).length;
+			if (selectedSelectableCount === selectableIds.length && selectableIds.length > 0) {
+				return State.checked;
+			}else if(selectedSelectableCount > 0){
+				return State.notNull;
+			}else{
+				return State.uncheck;
+			}
+		});
+
+		expose({ 
+			selectItems, 
+			cacheSelectItems, 
+			selfOpen, 
+			optionsArray, 
+			blur, 
+			focus, 
+			scrollToPos
+		})
+
 		// 依赖注入
 		provide(
 			selectKey,
@@ -520,13 +623,24 @@ const Select = defineComponent({
 
 			/* footer */
 			const footer = props.hasConfirm ? (
-				<section v-show={!getIsEmpty.value} class="m-select-menu-footer">
-					<MButton type={ButtonType.default} size={Size.small} onClick={handleCancel}>
-						取消
-					</MButton>
-					<MButton type={ButtonType.primary} size={Size.small} disabled={props.confirmBtnDisabled} onClick={handleConfirm}>
-						确定
-					</MButton>
+				<section v-show={!getIsEmpty.value} class="m-select-menu-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px;">
+					{props.multiple && props.hasCheckAll ? (
+						<div style="flex: 1; display: flex; align-items: center;">
+							<MCheckbox
+								modelValue={finalCheckAllState.value}
+								onClick={(value, event) => handleCheckAllClick(event)}
+								label="全选"
+							/>
+						</div>
+					) : <div></div>}
+					<div style="display: flex; justify-content: flex-end; gap: 8px;">
+						<MButton type={ButtonType.default} size={Size.small} onClick={handleCancel}>
+							取消
+						</MButton>
+						<MButton type={ButtonType.primary} size={Size.small} disabled={props.confirmBtnDisabled} onClick={handleConfirm}>
+							确定
+						</MButton>
+					</div>
 				</section>
 			) : null
 

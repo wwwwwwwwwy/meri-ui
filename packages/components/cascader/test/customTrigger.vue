@@ -10,11 +10,11 @@
           :options="list"
           @change="handleChange"
       >
-        <template #trigger>
+        <template #trigger={list}>
           <div>
             <m-button>自定义触发器</m-button>
             <m-tag
-                v-for="item in selectList"
+                v-for="item in list"
                 :key="item.id"
                 color="#1B2129"
                 bg-color="#E8ECF0"
