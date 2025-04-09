@@ -730,3 +730,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[表格 Table] 修改 修改拖拽的边界问题
 -  待发版
    - 组件[面包屑 Breadcremb] 面包屑支持宽度自适应
+   - 组件[日期 DatePicker] 新增confirmBtnText、cancelBtnText属性，可自定义确定、取消按钮文案
