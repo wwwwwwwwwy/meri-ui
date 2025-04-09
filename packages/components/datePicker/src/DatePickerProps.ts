@@ -179,6 +179,16 @@ const DatePickerProps = {
     scopeDisabledTipsText: {
         type: String,
         default: ''
+    },
+    // type=range确定按钮文案
+    confirmBtnText: {
+        type: String,
+        default: "确定"
+    },
+    // type=range取消按钮文案
+    cancelBtnText: {
+        type: String,
+        default: "取消"
     }
 }
 
