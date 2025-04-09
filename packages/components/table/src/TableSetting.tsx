@@ -17,9 +17,9 @@ import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArr
 import { onClickOutside, useElementBounding } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
-import { cloneDeep, groupBy, round } from 'lodash'
+import { groupBy } from 'lodash'
 import { moveItem, linkageChangeCheckState, getDragScope } from './utils'
-import dots from '../../../static/img/dots.png'
+import dots from '../../../static/img/drag.png'
 import { useZIndex } from '../../utils/z-index'
 import draggableComponent from 'vuedraggable'
 
@@ -146,12 +146,7 @@ const TableSetting = defineComponent({
 		const dragend = (e: any) => {
 
 			moveItem(dragList.value, e.oldIndex, e.newIndex)
-
-			// console.log(cloneDeep(dragList).value.sort((a, b) => a.selSort - b.selSort).map(item => item.title));
 		}
-
-		// 能否被拖拽
-		const draggable = ref(false)
 
 		// 计算弹窗的定位信息
 		const refIcon = ref<HTMLDivElement>()
@@ -347,9 +342,18 @@ const TableSetting = defineComponent({
 				style.paddingLeft = `${col.level * 20 + 16}px`
 			}
 
+			if (isTree.value) {
+				const level = col.level || 0;
+				style.paddingLeft = `${level * 20 + 16}px`
+			}
+
 			const classList = ['column-item']
 
-			// if (future_placeholder_index.value === index) classList.push('insert')
+			const canDrag = isTree.value ? false : props.resizable && col.fixed == 'center';
+
+			if (!canDrag) {
+				classList.push('drag-ignore');
+			}
 
 			return (
 				<div
@@ -367,7 +371,7 @@ const TableSetting = defineComponent({
 					)}
 					class={classList}
 				>
-					{props.resizable && col.fixed == 'center' ? (
+					{canDrag ? (
 						<img
 							class="column-item-img"
 							src={dots}
@@ -404,6 +408,74 @@ const TableSetting = defineComponent({
 						<span class="column-item-title" v-ellipsis>{col.title}</span>
 					</CheckBox>
 				</div>
+			)
+		}
+
+		const renderColumsTree: (col: Column, index: number) => VNode = (col: Column, index: number) => {
+
+
+			const style: CSSProperties = {}
+
+			const level = col.level || 0;
+			style.paddingLeft = `${level * 20 + 16}px`
+
+			const classList = ['column-item']
+
+			return (
+				<>
+					<div
+						key={col.dataIndex}
+						style={style}
+						onClick={withModifiers(
+							() =>
+								onItemChange(
+									col,
+									col.selChecked === CheckboxState.uncheck
+										? CheckboxState.checked
+										: CheckboxState.uncheck
+								),
+							['stop']
+						)}
+						class={classList}
+					>
+
+						{/* 展开收起 */}
+						{col.children && col.children.length ? (
+							<div
+								class="meri-table-body-arrow meri-table-body-arrow-hover"
+								onClick={withModifiers(() => (col.setViewOpen = !col.setViewOpen), ['stop'])}
+							>
+								{col.setViewOpen ? (
+									<IconMeriComponentArrowDown size={24} />
+								) : (
+									<IconMeriComponentArrowRight size={24} />
+								)}
+							</div>
+						) : isTree.value ? (
+							<div class="meri-table-body-arrow"></div>
+						) : null}
+						{/* 复选框操作显隐 */}
+						<CheckBox
+							onClick={() =>
+								onItemChange(
+									col,
+									col.selChecked === CheckboxState.uncheck
+										? CheckboxState.checked
+										: CheckboxState.uncheck
+								)
+							}
+							disabled={col.onlyShow}
+							modelValue={col.selChecked || CheckboxState.uncheck}
+						>
+							<span class="column-item-title" v-ellipsis>{col.title}</span>
+						</CheckBox>
+					</div>
+					{
+						col.children && col.children.length && col.setViewOpen
+							? col.children.map((col, index) => renderColums(col, index))
+							: null
+					}
+				</>
 			)
 		}
 
@@ -488,25 +560,26 @@ const TableSetting = defineComponent({
 						<Teleport to="body">
 							<div style={position.value} ref={list} class={listClass}>
 								<div class="meri-table-setting-view-list">
-									{/* {listSort.value.map((col: Column, index) => renderColums(col, index))} */}
-									<draggableComponent {...{
+									{isTree.value ? (
+										columns.value.map((col, index) => renderColumsTree(col, index))
+									) : <draggableComponent {...{
 										animation: 200,
 										group: "description",
 										disabled: false,
 										ghostClass: "ghost"
 									}}
+										filter=".drag-ignore"
 										onEnd={dragend}
 										modelValue={dragList.value}
 										item-key="dataIndex">
 										{{
 											item: ({ element: col, index }: any) => renderColums(col, index)
-											// item: (item: any) => (<p>{item.element.title}</p>)
 										}}
-									</draggableComponent>
+									</draggableComponent>}
 								</div>
 								<div class="meri-table-setting-view-footer">
 									<span class="meri-table-setting-view-footer-group">
-										{props.allExpand?<m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox>:null}
+										{props.allExpand ? <m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox> : null}
 
 										<m-button onClick={reset} type="link" size="small">
 											重置
