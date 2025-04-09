@@ -1,5 +1,6 @@
 import { PropType } from "vue";
 import { TreeNode,selectIds} from "../../tree/src/TreeProps";
+import { SizeStrategy } from "../../select/src/SelectProps";
 export type NodeProps = {
     label?:string,
     class?:string,
@@ -150,7 +151,7 @@ const treeSelectProps = {
     //下拉面板宽度，不设置时与触发器同宽
     menuSize:{
         type: [String, Number] as PropType<number | 'small' | 'medium' | 'large' | 'auto'>,
-		default: 0
+		default: "auto"
     },
     //单选状态下是否显示子父级路径
     showParentName:{
@@ -200,8 +201,16 @@ const treeSelectProps = {
     multipleHighlight:{
 		type: Boolean as PropType<boolean>,
 		default: false
-	}
-
+	},
+    // 添加 hasCheckAll 属性
+    hasCheckAll: {
+        type: Boolean as PropType<boolean>,
+        default: true
+    },
+    maxMenuWidth:{
+        type: Number as PropType<number>,
+        default: SizeStrategy.max
+    }
 } as const;
 
 

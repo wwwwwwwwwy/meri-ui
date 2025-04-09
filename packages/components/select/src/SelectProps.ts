@@ -5,7 +5,13 @@ import type {ItemType} from './token'
 
 type DoneFn = (cancel?: boolean) => void
 export type BeforeClickItemFn = (el: ItemType, done: DoneFn) => void
-
+export const SizeStrategy: Record<string, number> = {
+    min: 96,
+    small: 185,
+    medium: 240,
+    large: 408,
+    max: 680
+}
 /* 下拉框的属性 */
 export const selectProps = {
     // 当前下拉框的值
@@ -106,7 +112,7 @@ export const selectProps = {
     // 尺寸选择
     menuSize: {
         type: [String, Number] as PropType<number | 'min' | 'small' | 'medium' | 'large' | 'max' | 'auto'>,
-        default: 0
+        default: "auto"
     },
 
     // 自定义下拉菜单可滚动区域的最大高度
@@ -200,8 +206,16 @@ export const selectProps = {
     },
     hasCheckAll: {
         type: Boolean as PropType<boolean>,
-        default: false
+        default: true
     },
+    treeSelectCache:{
+        type: Array as PropType<ItemType[] | undefined>,
+        default: undefined
+    },
+    maxMenuWidth:{
+        type: Number as PropType<number>,
+        default: SizeStrategy.max
+    }
 } as const
 
 /* 下拉框的插槽 */
@@ -244,14 +258,10 @@ export const selectEmits = [
     // 点击取消事件 function (value: string[])
     'cancel',
     // 带确定按钮的多选组件，选中/取消选中时触发
-    'hasConfirmChekedChange'
+    'hasConfirmChekedChange',
+    // 更新treeSelectCache时触发
+    'updateTreeSelectData'
 ]
-export const SizeStrategy = {
-    min: 96,
-    small: 185,
-    medium: 240,
-    large: 408,
-    max: 680
-}
+
 
 export default selectProps

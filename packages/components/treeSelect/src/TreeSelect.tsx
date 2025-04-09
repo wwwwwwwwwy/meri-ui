@@ -52,6 +52,7 @@ const TreeSelect = defineComponent({
 			noborder,
 			panelSearchable,
 			nodeKey,
+			maxMenuWidth
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
@@ -62,7 +63,12 @@ const TreeSelect = defineComponent({
 				node.parent = parent
 				node.lv = lv
 				node.showName = props.showParentName ? searchLabel(node) : node[nodeLabel]
-				arr.push(node)
+				
+				// 当checkStrictly为true时，返回所有节点；为false时，只返回叶节点
+				if (props.checkStrictly || !(node[nodeChildren] && node[nodeChildren].length)) {
+					arr.push(node)
+				}
+				
 				if (node[nodeChildren] && node[nodeChildren].length) {
 					arr = [...arr, ...flatten(node[nodeChildren],lv+1, node)]
 				}
@@ -297,7 +303,6 @@ const TreeSelect = defineComponent({
 			nextTick(()=>{
 				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-
 			emit("change", ids, node,data)
 		}
 		const blur = ()=>{
@@ -333,7 +338,8 @@ const TreeSelect = defineComponent({
 			noborder,
 			panelSearchable,
 			valueKey:nodeKey,
-			labelKey:nodeLabel
+			labelKey:nodeLabel,
+			maxMenuWidth
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
@@ -364,6 +370,10 @@ const TreeSelect = defineComponent({
 						{...selectOptions}
 						v-slots={{...slots,...loadingSlot}}
 						{...attrs}
+						treeSelectCache={treeData.value}
+						onUpdateTreeSelectData={(ids:selectIds[])=>{
+							treeData.value = ids
+						}}
 					>
 						<Tree
 							ref="tree"
@@ -374,7 +384,7 @@ const TreeSelect = defineComponent({
 							onChange={treeChange}
 							// onNodeClick={(node)=>emit('nodeClick',node)}
 							{...treeEventList}
-							onComfirmInit={updateData}
+							onComfirmInit={!props.hasConfirm ? updateData : null}
 							isTreeSelect
 							v-slots={slots}
 							maxScrollHeight={maxScrollHeight}
