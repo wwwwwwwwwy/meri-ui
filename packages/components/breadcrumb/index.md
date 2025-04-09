@@ -21,7 +21,7 @@ sidebarDepth: 2
 
 <demo src="./test/itemNum.vue"  title="item个数超出显示下拉框"  ></demo>
 
-### 宽度
+### 隐藏
 
 <demo src="./test/demoWidth.vue"  title="面包屑宽度，弹出框宽度可配"  ></demo>
 ## API
@@ -37,6 +37,7 @@ sidebarDepth: 2
 | data           | Array  | -       | []      | 数据列表，格式参照以下       |
 | nameWidth      | number  | -      |         | 面包屑单个宽度，默认自适应     |
 | popWidth       | number  | -      |         | 弹出框宽度，默认自适应，限制最小96px     |
+| widthAuto      | boolean| true/false   | false| 面包屑宽度是否要自适应    |
 ## Event
 
 | **名称** | **类型**                                 | **可选值** | **默认值** | **说明** |
