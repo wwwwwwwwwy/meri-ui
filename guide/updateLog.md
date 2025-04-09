@@ -722,3 +722,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[表格 Table] 扩展 settingAllExpand 默认值未true 的问题
 -  3.3.38
    - 组件[表格 Table] 修改拖拽样式
+-  3.3.39
+   - 组件[表格 Table] 修改 fixed设置为left  / right 后仍参与拖拽的问题
+-  3.3.40
+   - 组件[表格 Table] 修改 多层级树形表头，设置列时展开收起的不生效的问题
