@@ -855,7 +855,7 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
 export function moveItem(arr: Column[], oldIndex: number, newIndex: number): Column[] {
 
 	// console.log(`old:${oldIndex}=>${newIndex}`)
-
+	debugger;
 	// 边界检查
 	const { minIndex, maxIndex } = getDragScope(arr as Column[])
 	if (newIndex < minIndex) {
@@ -888,7 +888,7 @@ export const getDragScope = (columns: Column[]) => {
 	const minIndex = columns.findLastIndex(item => item.fixed === 'left') + 1 || 0
 	// 查询最右边的索引
 	const rightIndex = columns.findIndex(item => item.fixed === 'right')
-	const maxIndex = rightIndex < 0 ? columns.length - 1 : rightIndex
+	const maxIndex = rightIndex < 0 ? columns.length - 1 : rightIndex -1
 
 	return { minIndex, maxIndex }
 }

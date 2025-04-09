@@ -35,13 +35,68 @@ export default defineComponent({
 		)
 
 		const list = ref(
-			_.range(6).map(index => ({
-				dataIndex: index.toString(),
-				fixed: !index ? 'left' : index === 5 ? 'right' : 'center',
-				title: `占位文字-${index}`,
-				resizable: index != 3,
-				width: 300
-			}))
+			[
+				{ dataIndex: 'woNumber', title: '工单编号', minWidth: 96, resizable: true, checked: 'uncheck' },
+				{ dataIndex: 'woName', title: '工单名称', minWidth: 96, resizable: true, checked: 'checked' },
+				{
+					dataIndex: 'createTime',
+					title: '创建时间',
+					minWidth: 146,
+					sorter: true,
+					resizable: true,
+					sortOrder: '',
+					checked: 'checked'
+				},
+				{ dataIndex: 'jobTypeName', title: '工作类型', minWidth: 96, resizable: true, checked: 'checked' },
+				{ dataIndex: 'flowName', title: '流程', minWidth: 96, resizable: true, checked: 'checked' },
+				{ dataIndex: 'orderFromType', title: '来源渠道', minWidth: 96, resizable: true, checked: 'uncheck' },
+				{ dataIndex: 'orderState', title: '工单状态', minWidth: 114, resizable: true, checked: 'checked' },
+				{ dataIndex: 'processMajorName', title: '处理专业', minWidth: 96, resizable: true, checked: 'checked' },
+				{
+					dataIndex: 'askStartTime',
+					title: '要求开始时间',
+					minWidth: 146,
+					sorter: true,
+					resizable: true,
+					sortOrder: '',
+					checked: 'checked'
+				},
+				{
+					dataIndex: 'requiredActionTime',
+					title: '要求响应时间',
+					minWidth: 146,
+					resizable: true,
+					checked: 'checked'
+				},
+				{
+					dataIndex: 'askEndTime',
+					title: '要求完成时间',
+					minWidth: 146,
+					sorter: true,
+					resizable: true,
+					sortOrder: '',
+					checked: 'checked'
+				},
+				{
+					dataIndex: 'realFinishTime',
+					title: '实际完成时间',
+					minWidth: 146,
+					sorter: true,
+					resizable: true,
+					sortOrder: '',
+					checked: 'checked'
+				},
+				{
+					dataIndex: 'handlers',
+					title: '处理人',
+					minWidth: 97,
+					resizable: true,
+					headerSlot: 'headerSlot',
+					checked: 'checked'
+				},
+				{ dataIndex: 'overdueFlag', title: '是否逾期', minWidth: 96, resizable: true, checked: 'checked' },
+				{ dataIndex: 'option', title: '操作', width: 114, minWidth: 114, maxWidth: '', fixed: 'right', onlyShow: true }
+			]
 		)
 
 		return { list, data }
