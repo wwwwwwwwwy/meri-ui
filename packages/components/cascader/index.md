@@ -81,46 +81,46 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称                    | 类型              | 可选值         | 默认值                          | 说明                                                                                                              |
-|-----------------------|-----------------|-------------|------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| modelValue/v-model    | string/string[] | --          | ''/[]                        | 绑定值, 单选是字符串, 多选是字符串数组                                                                                           |
-| options               | Item[]          | --          | []                           | 下拉列表选项数组, item 类型`{id:string,name:string}`                                                                      |
-| disabled              | boolean         | --          | false                        | 禁用整个组件                                                                                                          |
-| caption               | string          | --          | ''                           | 前置标签                                                                                                            |
-| clearable             | boolean         | --          | true                         | 是否可以清空                                                                                                          |
-| filterable            | boolean         | --          | false                        | 是否支持搜索                                                                                                          |
-| multiple              | boolean         | --          | false                        | 是否多选                                                                                                            |
-| showSelectCount       | boolean         | true/false  | true                         | 仅开启多选有效,是否仅仅显示选中数量                                                                                              |
-| placeholder           | string          | --          | '请选择'&#124; '搜索或选择'          | <br />                                                                                                          |
-| maxTagCount           | number          | --          | 1                            | 最多显示多少个，默认显示一个, tag 剩余的显示+n ，0 表示全部展开                                                                           |
-| trigger               | string          | click/hover | click                        | 触发方式                                                                                                            |
-| popoverClass          | string          | --          | ''                           | 设置下拉框的class                                                                                                     |
-| rangeSeparator        | string          | --          | ' / '                        | 选中结果连接符                                                                                                         |
-| width                 | number          | --          | 300                          | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px)                                                                         |
-| lastStage             | boolean         | --          | false                        | 设置lastStage属性为true，设置仅仅末级显示复选框                                                                                  |
-| checkStrictly         | boolean         | --          | false                        | 设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级                                                                      |
-| valueKey              | string          | --          | id                           | 属性自定义数据字段                                                                                                       |
-| labelKey              | string          | --          | name                         | 属性自定义数据字段                                                                                                       |
-| childrenKey           | string          | --          | children                     | 属性自定义数据字段                                                                                                       |
-| multipleTagsMaxHeight | number          | --          | 0                            | 多选tags最大高度，超出出现滚动条，默认高度自动撑开                                                                                     |
-| dropPanelSingleWidth  | number          | --          | 0                            | 下拉看板每一层级的宽度，默认为width的一半                                                                                         |
-| placeholderStyle      | object          | --          | "{color: 'var(--gray-400)'}" | 自定义placeholder样式                                                                                                |
-| teleportTo            | string,object   | --          | body                         | 下拉看板渲染到指定元素下                                                                                                    |
-| simpleStyle           | boolean         | --          | false                        | 开启简易样式                                                                                                          |
-| loadData              | function        | --          | --                           | 懒加载（与filterable不可同时使用）                                                                                          |
-| popoverAttrs     | PopoverProps    | {}          | --      | popover组件的属性 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props) |
-| hasConfirm     | boolean         | false       | --      | 多选添加取消、确认按钮                                                                                                     |
-| loading     | boolean         | false       | --      | 数据为空时，是否显示loading动画                                                                                                     |
+| 名称                            | 类型            | 可选值         | 默认值                          | 说明                                                                                                              |
+|-------------------------------|---------------|-------------|------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| modelValue/v-model            | string/string[] | --          | ''/[]                        | 绑定值, 单选是字符串, 多选是字符串数组                                                                                           |
+| options                       | Item[]        | --          | []                           | 下拉列表选项数组, item 类型`{id:string,name:string}`                                                                      |
+| disabled                      | boolean       | --          | false                        | 禁用整个组件                                                                                                          |
+| caption                       | string        | --          | ''                           | 前置标签                                                                                                            |
+| clearable                     | boolean       | --          | true                         | 是否可以清空                                                                                                          |
+| filterable                    | boolean       | --          | false                        | 是否支持搜索                                                                                                          |
+| multiple                      | boolean       | --          | false                        | 是否多选                                                                                                            |
+| showSelectCount               | boolean       | true/false  | false                        | 仅开启多选有效,是否仅仅显示选中数量，默认显示tag                                                                                      |
+| placeholder                   | string        | --          | '请选择'&#124; '搜索或选择'          | <br />                                                                                                          |
+| maxTagCount(新规范已废弃)           | number        | --          | 1                            | 最多显示多少个，默认显示一个, tag 剩余的显示+n ，0 表示全部展开                                                                           |
+| trigger                       | string        | click/hover | click                        | 触发方式                                                                                                            |
+| popoverClass                  | string        | --          | ''                           | 设置下拉框的class                                                                                                     |
+| rangeSeparator                | string        | --          | ' / '                        | 选中结果连接符                                                                                                         |
+| width                         | number/string | 数字/auto    | 240                          | 自定义选择框宽度(下拉看板每一层级的宽度为该宽度的一半、且最小宽为120px)                                                                         |
+| lastStage                     | boolean       | --          | false                        | 设置lastStage属性为true，设置仅仅末级显示复选框                                                                                  |
+| checkStrictly                 | boolean       | --          | false                        | 设置checkStrictly属性为true，可取消子父级联动，从而达到选择任意一级                                                                      |
+| valueKey                      | string        | --          | id                           | 属性自定义数据字段                                                                                                       |
+| labelKey                      | string        | --          | name                         | 属性自定义数据字段                                                                                                       |
+| childrenKey                   | string        | --          | children                     | 属性自定义数据字段                                                                                                       |
+| multipleTagsMaxHeight(新规范已废弃) | number        | --          | 0                            | 多选tags最大高度，超出出现滚动条，默认高度自动撑开                                                                                     |
+| dropPanelSingleWidth          | number        | --          | 0                            | 下拉看板每一层级的宽度，默认为width的一半，width=auto时为120px，hasConfirm=true时最小宽度为165px                                            |
+| placeholderStyle              | object        | --          | "{color: 'var(--gray-400)'}" | 自定义placeholder样式（目前仅支持自定义color）                                                                                 |
+| teleportTo                    | string,object | --          | body                         | 下拉看板渲染到指定元素下                                                                                                    |
+| simpleStyle                   | boolean       | --          | false                        | 开启简易样式                                                                                                          |
+| loadData                      | function      | --          | --                           | 懒加载（与filterable不可同时使用）                                                                                          |
+| popoverAttrs                  | PopoverProps  | {}          | --                           | popover组件的属性 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props) |
+| hasConfirm                    | boolean       | false       | --                           | 多选添加取消、确认按钮                                                                                                     |
+| loading                       | boolean       | false       | --                           | 数据为空时，是否显示loading动画                                                                                             |
 
 ### Events
 
-| 名称        | 回调参数                           | 说明                        |
-|-----------|--------------------------------|---------------------------|
-| change    | (value: string&#124; string[]) | 绑定值变化时触发                  |
-| removeTag | (value: Item)                  | tag 的移除事件, 返回被移除的 Item 对象 |
-| clear     | --                             | clear 事件                  |
-| blur      | --                             | blur 事件                   |
-| focus     | --                             | focus 事件                  |
+| 名称                | 回调参数                           | 说明                        |
+|-------------------|--------------------------------|---------------------------|
+| change            | (value: string&#124; string[]) | 绑定值变化时触发                  |
+| removeTag(新规范已移除) | (value: Item)                  | tag 的移除事件, 返回被移除的 Item 对象 |
+| clear             | --                             | clear 事件                  |
+| blur              | --                             | blur 事件                   |
+| focus             | --                             | focus 事件                  |
 
 ### Function
 

@@ -8,9 +8,9 @@
       ></m-cascader>
     </section>
     <section>
-      <div>宽度设置为240</div>
+      <div>宽度设置为auto</div>
       <m-cascader
-          :width="240"
+          width="auto"
           :options="list"
       ></m-cascader>
     </section>

@@ -27,8 +27,8 @@ const CascaderProps = {
     modelValue: [Number, String, Array] as PropType<CascaderValue>,
     // 宽度
     width: {
-        type: Number,
-        default: 300,
+        type: [Number,String],
+        default: 240,
     },
     // 标题
     caption: {
@@ -58,7 +58,7 @@ const CascaderProps = {
     // 多选时，最多显示几个tab
     maxTagCount: {
         type: Number,
-        default: 1
+        default: 0
     },
     // 禁用
     disabled: {
@@ -73,7 +73,7 @@ const CascaderProps = {
     // 显示选中数量
     showSelectCount: {
         type: Boolean,
-        default: true
+        default: false
     },
     // 是否允许清空选中项
     clearable: {
@@ -83,7 +83,7 @@ const CascaderProps = {
     // 多选时tag最大宽度
     maxTagWidth: {
         type: Number,
-        default: 0
+        default: 78
     },
     // 是否支持搜索
     filterable: {
@@ -188,10 +188,17 @@ const CascaderProps = {
         default: () => null
     },
     // 数据为空时，是否显示loading动画
-    loading:{
-        type:Boolean,
+    loading: {
+        type: Boolean,
         default: false
-    }
+    },
+
+    // 失去焦点后自动清空筛选项
+    autoClearSearch: {
+        type: Boolean,
+        default: true
+    },
+    tipsTagHandleName:Function
 }
 
 export {CascaderProps, Trigger};
