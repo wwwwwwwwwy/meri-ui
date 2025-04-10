@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<m-modal type="default" v-model:visible="show" :footer="false" :title="'我是一个小弹窗'" @close="close" :width="550"
+		<m-modal type="default" v-model:visible="show" :footer="false" :title="'我是一个小弹窗'" :width="550"
 			:closeable="false">
 			<template #content>
 				<div>
@@ -8,75 +8,21 @@
 				</div>
 			</template>
 			<template #footer>
-				<m-button type="default" @click.stop="closeModal">close123</m-button>
+				<m-button type="default" @click.stop="show = false">close123</m-button>
 				<m-button type="primary">primary123</m-button>
 			</template>
 		</m-modal>
 
-		<m-button type="primary" @click="openModal" style="margin-right: 20px">隐藏footer及关闭按钮 esc可关闭</m-button>
+		<m-button type="primary" @click="show = true">隐藏footer及关闭按钮 esc可关闭</m-button>
 	</div>
 </template>
 
 <script lang="ts">
-import { log } from 'console'
 import { defineComponent, ref } from 'vue'
 export default defineComponent({
 	setup() {
 		const show = ref(false)
-		const shows = ref(false)
-		const closeModal = () => {
-			show.value = false
-		}
-		const closeModals = () => {
-			shows.value = false
-		}
-		const close = () => {
-			show.value = false
-		}
-		const openModal = () => {
-			show.value = true
-		}
-		const openModals = () => {
-			shows.value = true
-		}
-		return { show, openModals, closeModals, shows, closeModal, close, openModal }
+		return { show }
 	}
 })
 </script>
-<style>
-html,
-body,
-#app {
-	height: 100%;
-	width: 100%;
-	margin: 0;
-}
-* {
-	box-sizing: border-box;
-}
-.aaa {
-	width: 200px;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-}
-/* .ssssss {
-  height: 100%;
-  width: 100%;
-  display: flex;
-} */
-.left {
-	flex: 1;
-	overflow: auto;
-	margin-right: 20px;
-}
-.left > div {
-	height: 200px;
-}
-.left > div:nth-of-type(even) {
-	background-color: bisque;
-}
-.right {
-	flex: 0 0 230px;
-}
-</style>

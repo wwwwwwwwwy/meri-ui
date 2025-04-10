@@ -11,6 +11,14 @@ componentIndex: 2
 
 ## 演示
 
+### 二次确认弹窗 info/error
+<demo src="./test/type1.vue" langue="vue"  title="type等于info和error是二次弹窗，可不要标题，也可以自定义底部" desc="宽度固定不用设置宽度">
+</demo>
+
+### 插槽用法 header/content/footer
+<demo src="./test/type4.vue" langue="vue"  title="底部也是完全开放式的插槽" desc="底部内容自己插入">
+</demo>
+
 ### 居中对话框 deafult
 
 <demo src="./test/type2.vue" langue="vue"  title="" desc="默认弹出对话框的一些设置">
@@ -58,7 +66,7 @@ componentIndex: 2
 | maxHeight        | Number  | number                      | 0                 | deafult 类型弹窗最大高度设置                             |
 | content          | String  | ''                          | 默认值为空          | 二次弹窗内容                                             |
 | escable          | Boolean | true \| false                  | true              | 是否支持按键 esc 关闭                                    |
-| topY             | Number/String  | px \| %                  | %                 | 距离顶部距离，设置弹框水平垂直时number格式生效                                             |
+| topY             | Number/String  | px \| %                  | %                 | 距离顶部距离效                                             |
 | zIndex           | Number  | 大于 0                      | 组件计算的zIndex    | 层级                                                     |
 | footer           | Boolean | true \| false                  | true              | type 类型为 deafult或者full 时，false不展示底部操作按钮 |
 | modalClassName   | String  | ''                          | ''                | 背景蒙层自定义的 className                               |
