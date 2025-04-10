@@ -25,7 +25,7 @@ export type UseOverlayFn = {
 	placement: Ref<Placement>
 }
 
-export type EmitEventFn = (event: 'positionChange' | 'update:modelValue', result?: unknown) => void
+export type EmitEventFn = (event: 'positionChange' | 'update:modelValue' | 'scrollChange', result?: unknown) => void
 
 export interface Rect {
 	x: number

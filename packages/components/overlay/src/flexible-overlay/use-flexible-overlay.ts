@@ -1,7 +1,7 @@
 import { ref, unref, watch, nextTick, onUnmounted } from 'vue'
 import { arrow, computePosition, flip, offset, shift } from '@floating-ui/dom'
 import { FlexibleOverlayProps, Placement, Point, UseOverlayFn, EmitEventFn, Rect } from './flexible-overlay-types'
-import { getScrollParent } from './utils'
+import { getScrollParents } from './utils'
 import { getRelativePosition, getViewArea } from '../../../utils/tools'
 
 function adjustArrowPosition(isArrowCenter: boolean, point: Point, placement: Placement, originRect: Rect): Point {
@@ -54,15 +54,17 @@ function detectOverflow(
 	}
 	return { isDetectOverflow: false, placement }
 }
+
 export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseOverlayFn {
 	const overlayRef = ref<HTMLElement | undefined>()
 	const arrowRef = ref<HTMLElement | undefined>()
 	const placementChange = ref<Placement>(props.placement)
-	let originParent: any = null
+	let originParents: Array<HTMLElement | (Window & typeof globalThis)>
 	const originObserver = ref()
 	const overlayObserver = ref()
 	const observerDom = ref()
 	const mutationObserver = ref()
+
 	// 更新小箭头的位置
 	const updateArrowPosition = (arrowEl: HTMLElement, placement: Placement, point: Point, overlayEl: HTMLElement) => {
 		let { x, y } = adjustArrowPosition(props.isArrowCenter, point, placement, overlayEl.getBoundingClientRect())
@@ -166,16 +168,21 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 
 		props.showArrow && updateArrowPosition(arrowEl, placement, { x: arrowX, y: arrowY }, overlayEl)
 	}
+	const scrollChange = () => {
+		emit('scrollChange')
+	}
 	const watchChange = () => {
 		if (props.modelValue && props.origin) {
-			originParent = getScrollParent(props.origin)
+			originParents = getScrollParents(props.origin)
+			originParents.forEach(originParent => {
+				originParent?.addEventListener('scroll', scrollChange)
+			})
 			nextTick(updatePosition)
-			originParent?.addEventListener('scroll', updatePosition)
-			originParent !== window && window.addEventListener('scroll', updatePosition)
 			window.addEventListener('resize', updatePosition)
 		} else {
-			originParent?.removeEventListener('scroll', updatePosition)
-			originParent !== window && window.removeEventListener('scroll', updatePosition)
+			originParents.forEach(originParent => {
+				originParent?.removeEventListener('scroll', scrollChange)
+			})
 			window.removeEventListener('resize', updatePosition)
 		}
 	}
@@ -199,7 +206,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 				}
 				if (props.mutationObserverDom) {
 					// 观察器的配置（需要观察什么变动）
-					const config = { attributes: true, childList: true, subtree: true };
+					const config = { attributes: true, childList: true, subtree: true }
 					mutationObserver.value = new MutationObserver(watchChange)
 					mutationObserver.value.observe(props.mutationObserverDom, config)
 				}
@@ -210,8 +217,9 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	)
 
 	onUnmounted(() => {
-		originParent?.removeEventListener('scroll', updatePosition)
-		originParent !== window && window.removeEventListener('scroll', updatePosition)
+		originParents.forEach(originParent => {
+			originParent?.removeEventListener('scroll', scrollChange)
+		})
 		window.removeEventListener('resize', updatePosition)
 		if (props.autoUpdatePosition) {
 			originObserver.value?.disconnect()

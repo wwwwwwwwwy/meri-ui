@@ -35,7 +35,7 @@ export function usePopover(
 	// 计算popover的样式
 	const overlayStyles = computed(() => ({
 		zIndex: zIndex || useZIndex().nextZIndex(),
-		transformOrigin: TransformOriginMap[placement.value],
+		transformOrigin: TransformOriginMap[placement.value as keyof typeof TransformOriginMap],
 		width: width?.value
 	}))
 	// 初始化popover的类名
@@ -200,6 +200,7 @@ export function usePopoverEvent(
 		onMouseleave,
 		manuallyHide,
 		manuallyOpen,
+		quickLeave,
 		content
 	}
 }

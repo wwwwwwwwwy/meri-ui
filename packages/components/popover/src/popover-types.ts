@@ -131,6 +131,7 @@ export interface UsePopoverEvent {
 	onMouseleave: () => void
 	manuallyHide: () => void
 	manuallyOpen: (data: string) => void,
+	quickLeave:  () => void,
 	content: Ref<string>
 }
 
