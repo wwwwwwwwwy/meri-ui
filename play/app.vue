@@ -2,7 +2,7 @@
 	<div class="aaaa">
 		<div style="height: 200px;background-color: aqua;"></div>
 		<div class="cccc">
-			<m-tips content="1111" trigger="manually" :isOpen="isOpen">
+			<m-tips content="1111" trigger="manually" :isOpen="isOpen" :scrollHide="false">
 				<div  @click="isOpen = !isOpen">123123</div>
 			</m-tips>
 		</div>

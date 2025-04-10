@@ -185,6 +185,7 @@ export default defineComponent({
 								observerDom={props.observerDom}
 								mutationObserverDom={props.mutationObserverDom}
 								zIndex={props.zIndex}
+								scrollHide={props.scrollHide}
 								{...attrs}
 								{...flexFun}
 							>

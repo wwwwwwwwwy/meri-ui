@@ -85,7 +85,11 @@ export const flexibleOverlayProps = {
 		default: true
 	},
 	observerDom: Object as PropType<HTMLElement>,
-	mutationObserverDom: Object as PropType<HTMLElement>
+	mutationObserverDom: Object as PropType<HTMLElement>,
+	scrollHide: {
+		type: Boolean,
+		default: true
+	}
 }
 
 export type FlexibleOverlayProps = ExtractPropTypes<typeof flexibleOverlayProps>

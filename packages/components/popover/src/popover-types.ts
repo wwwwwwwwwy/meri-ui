@@ -120,6 +120,10 @@ export const popoverProps = {
 		type: Boolean,
 		default: true
 	},
+	scrollHide: {
+		type: Boolean,
+		default: true
+	}
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
