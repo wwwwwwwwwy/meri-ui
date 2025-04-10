@@ -62,7 +62,7 @@ export default defineComponent({
 		// 控制popover的可见性。
 		const visible = ref(false)
 		// 使用usePopoverEvent钩子来处理popover的显示、隐藏等事件。
-		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen, content , quickLeave} =
+		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen, content, quickLeave } =
 			usePopoverEvent(props, visible, origin, emit)
 		// 使用usePopover钩子来计算popover的样式和类名。
 		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef, emit)
@@ -95,7 +95,9 @@ export default defineComponent({
 			onClick: props.trigger === 'manually' ? null : withModifiers(() => ({}), ['stop']),
 			onPositionChange: handlePositionChange,
 			onPointerup: withModifiers(() => ({}), ['stop']),
-			onScrollChange: quickLeave,
+			onScrollChange: () => {
+				props.trigger !== 'manually' && quickLeave()
+			},
 			onMouseenter,
 			onMouseleave
 		}
