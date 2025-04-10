@@ -10,7 +10,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 更新日志
 
-####  待发版
+#### 3.3.42
    - 组件[面包屑 Breadcremb] 面包屑支持宽度自适应
    - 组件[日期 DatePicker] 新增confirmBtnText、cancelBtnText属性，可自定义确定、取消按钮文案
    - 组件[选择器 Select][树选择器 TreeSelec] 支持带确认面板全选功能;默认下拉面板自适应宽度
