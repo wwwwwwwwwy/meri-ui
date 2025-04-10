@@ -1,0 +1,78 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/asset-manage-web/vite.svg" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta http-equiv="Content-Security-Policy" />
+		<title>asset-manage-web</title>
+		<script src="/yiheng-common-web/static/env/apm.env.js"></script>
+        <link rel="modulepreload" crossorigin="" href="/asset-manage-web/static/js/vue-0710458b.1744270371950.js" />
+		<link rel="modulepreload" crossorigin="" href="/asset-manage-web/static/js/lodash-9e06efb5.1744270371950.js" />
+		<link
+			rel="modulepreload"
+			crossorigin=""
+			href="/asset-manage-web/static/js/lottieWeb-8f06205d.1744270371950.js"
+		/>
+		<link rel="modulepreload" crossorigin="" href="/asset-manage-web/static/js/vendor-7fb06281.1744270371950.js" />
+		<link
+			rel="modulepreload"
+			crossorigin=""
+			href="/asset-manage-web/static/js/meriIcon-36f21fcc.1744270371950.js"
+		/>
+		<link
+			rel="modulepreload"
+			crossorigin=""
+			href="/asset-manage-web/static/js/meriPlus-0d25d3c4.1744270371950.js"
+		/>
+		<script crossorigin="">
+			const _quankun = {}
+			const createDeffer = hookName => {
+				const d = new Promise((resolve, reject) => {
+					_quankun[`vite${hookName}`] = resolve
+				})
+				return props => d.then(fn => fn(props))
+			}
+			const bootstrap = createDeffer('bootstrap')
+			const mount = createDeffer('mount')
+			const unmount = createDeffer('unmount')
+			const update = createDeffer('update')
+
+			;(global => {
+				global['asset-manage-web'] = {
+					bootstrap,
+					mount,
+					unmount,
+					update
+				}
+
+
+                global['asset-manage-web1'] = {
+					bootstrap,
+					mount,
+					unmount,
+					update
+				}
+			})(window)
+
+			import(
+				(window.proxy ? window.proxy.__INJECTED_PUBLIC_PATH_BY_QIANKUN__ + '..' : '') +
+					'/asset-manage-web/static/js/main-b5473b48.1744270371950.js'
+			).finally(() => {
+				const qiankunLifeCycle = window.moudleQiankunAppLifeCycles
+				if (qiankunLifeCycle) {
+					_quankun.vitemount(props => qiankunLifeCycle.mount(props))
+					_quankun.viteunmount(props => qiankunLifeCycle.unmount(props))
+					_quankun.vitebootstrap(() => qiankunLifeCycle.bootstrap())
+					_quankun.viteupdate(props => qiankunLifeCycle.update(props))
+				}
+			})
+		</script>
+		<link rel="stylesheet" href="/asset-manage-web/static/css/vendor-b56eec52.1744270371950.css" />
+		<link rel="stylesheet" href="/asset-manage-web/static/css/meriIcon-b6a3c4c9.1744270371950.css" />
+		<link rel="stylesheet" href="/asset-manage-web/static/css/meriPlus-f5fcf01b.1744270371950.css" />
+		<link rel="stylesheet" href="/asset-manage-web/static/css/index-0d327054.1744270371950.css" />
+	</head>
+	<body>
+		<div id="asset-web-app"></div>
+	</body>
+</html>
