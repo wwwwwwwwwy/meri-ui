@@ -1,103 +1,72 @@
 <template>
-	<div class="file">
-		自定义上传方法
-		<div class="upload-style">
-			<m-fileUpload :upload="upload" @update:files="updateFiles" ref="fileUploadRef" @delete="deleteFile" :files="files"></m-fileUpload>
-		</div>
-	</div>
+    <m-button type="primary" @click="drawerStatus=true">超出隐藏</m-button>
+    <m-button type="primary" @click="drawerStatus1=true">超出不隐藏</m-button>
+    <m-button type="primary" @click="drawerStatus2=true">显示宽度为180px</m-button>
+    <m-drawer :show="drawerStatus" :shadowClick="true" :width="'340px'" :shadow="false" :footFixed="true"
+        @close="drawerStatus=false"
+        :title="`标题二标题二标题二标题二标题二标题二标题二标题二标题二标题标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二二标题二标题二标题二标题二标题二标题二`">
+        <template #content>
+            <div style="font-size: 20px; margin:16px 0">
+                设置宽度为1100px，实际宽度为最小值:960px
+            </div>
+        </template>
+        <template #handle>
+            <m-button type="primary" size="medium">超出隐藏</m-button>
+        </template>
+    </m-drawer>
+    <m-drawer :show="drawerStatus1" :shadowClick="true" :width="'340px'" :titleOverFlow="false" :shadow="false" :footFixed="true"
+        @close="drawerStatus1=false"
+        :title="`标题二标题二标题二标题二标题二标题二标题二标题二标题二标标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二题二标题二标题二标题二标题二标题二标题二`">
+        <template #content>
+            <div style="font-size: 20px; margin:16px 0">
+                设置宽度为340px，实际宽度为最小值:340px
+            </div>
+        </template>
+        <template #handle>
+            <m-button type="primary" size="medium">超出不隐藏</m-button>
+        </template>
+    </m-drawer>
+    <m-drawer :show="drawerStatus2" :shadowClick="true" :width="'180px'" :shadow="false" :footFixed="true"
+        @close="drawerStatus2=false"
+        :title="`标题三`">
+        <template #content>
+            <div style="font-size: 20px; margin:16px 0">
+                设置宽度为180px，实际宽度为最小值:240px
+            </div>
+        </template>
+        <template #handle>
+            <m-button type="primary" size="medium">自定义按钮</m-button>
+        </template>
+    </m-drawer>
 </template>
-<script setup lang="ts">
-import { computed, Ref } from 'vue'
-import { ref } from 'vue'
+  
+<script lang="ts">
+import { defineComponent, ref } from "vue";
 
-const fileUploadRef = ref();
-const files = ref([
-	{
-		src: 'https://5b0988e595225.cdn.sohucs.com/images/20181008/9f396ad1d08f43bc8fdefd016ce4e1fd.jpeg',
-		name: '日志',
-		size: 93586,
-		type: 'image/png',
-		suffix: '.png',
-		state: 'resolve'
-	},
-	{
-		src: 'https://img.clinicmed.net/uploadimg/image/20210218/20210218102143_40107.jpg',
-		name: '日志2',
-		size: 93586,
-		type: 'image/png',
-		suffix: '.png',
-		state: 'resolve'
-	}
-])
-
-const updateFiles = (newfiles: any) => {
-	files.value = newfiles
-}
-
-const deleteFile = (newfiles: any) => {
-	files.value = newfiles
-}
+export default defineComponent({
+    components: {  },
+    setup() {
+        const drawerStatus = ref<boolean>(false);
+        const drawerStatus1 = ref<boolean>(false);
+        const drawerStatus2 = ref<boolean>(false);
 
 
-const customUpload = (item: any) => {
-	return new Promise((resolve, reject) => {
-		console.log("customUpload", item)
-		setTimeout(() => {
-			console.log("customUpload resolve", item)
-			resolve(item)
-		}, 5000)
-	})
-}
-
-const loadingList: any = [];
-
-
-let timer: any;
-
-const upload = (item: any) => {
-
-	item.progress = 0;
-	item.state = 'pending';
-
-	const uploadInsaten = customUpload(item)
-
-	loadingList.push(item);
-
-	uploadInsaten.then(() => {
-		item.state = 'resolve';
-		loadingList.splice(loadingList.indexOf(item), 1)
-	})
-
-
-	timer = setInterval(() => {
-
-		if (!loadingList.length) {
-			clearInterval(timer)
-		}
-
-		for (const item of loadingList) {
-			item.progress += 1;
-		}
-	}, 50)
-
-	return item;
-}
-
+        return { drawerStatus2, drawerStatus, drawerStatus1 }
+    },
+});
 </script>
-<style scoped lang="less">
-.file {
-	width: 100%;
 
-	.upload-style {
-		margin-top: 10px;
-		width: 100%;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
+<style lang="less" scoped>
+.list {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
 
-		&>* {
-			margin: 0 20px;
-		}
-	}
+    .item {
+        height: 30px;
+        line-height: 30px;
+    }
 }
 </style>
+  

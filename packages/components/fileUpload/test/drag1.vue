@@ -17,7 +17,7 @@ export default defineComponent({
 </script>
 <style scoped lang="less" >
 .file {
-    width: 100%;
+    width: 300px;
 
     .upload-style {
         margin-top: 10px;

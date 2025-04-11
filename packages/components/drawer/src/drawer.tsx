@@ -53,6 +53,10 @@ const DrawerProps = {
 	customCloseClassName: {
 		type: String as PropType<string>,
 		default: ''
+	},
+	titleOverFlow: {
+		type: Boolean as PropType<boolean>,
+		default: true
 	}
 } as const;
 
@@ -172,6 +176,12 @@ const Drawer = defineComponent({
 				classList.push('line')
 			}
 
+			const titleClassList = ['m-drawer-container-header-title']
+
+			if (!props.titleOverFlow) {
+				titleClassList.push('title-warp');
+			}
+
 			console.log(props.footFixed)
 			return (
 				<Teleport to="body">
@@ -201,7 +211,7 @@ const Drawer = defineComponent({
 								>
 									{/* 头部 */}
 									<div className="m-drawer-container-header">
-										<span className="m-drawer-container-header-title">
+										<span class={titleClassList}>
 											{slots.title ? slots.title() : props.title}
 										</span>
 										<span className="m-drawer-container-header-icon" onclick={onCloseDrawer}>
