@@ -64,8 +64,8 @@ const TreeSelect = defineComponent({
 				node.lv = lv
 				node.showName = props.showParentName ? searchLabel(node) : node[nodeLabel]
 				
-				// 当checkStrictly为true时，返回所有节点；为false时，只返回叶节点
-				if (props.checkStrictly || !(node[nodeChildren] && node[nodeChildren].length)) {
+				// 当(multiple为true且checkStrictly为true)时，或者lastStage为false时，返回所有节点；其他情况，只返回叶节点
+				if ((props.multiple && props.checkStrictly) || props.lastStage === false || !(node[nodeChildren] && node[nodeChildren].length)) {
 					arr.push(node)
 				}
 				

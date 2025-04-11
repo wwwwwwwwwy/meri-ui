@@ -10,14 +10,15 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 更新日志
 
-
+#### 待发版
+   - 组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
 #### 3.3.43
    - 组件[文件上传 Upload]修改监听props的方式，添加deep
 
 #### 3.3.42
    - 组件[面包屑 Breadcremb] 面包屑支持宽度自适应
    - 组件[日期 DatePicker] 新增confirmBtnText、cancelBtnText属性，可自定义确定、取消按钮文案
-   - 组件[选择器 Select][树选择器 TreeSelec] 支持带确认面板全选功能;默认下拉面板自适应宽度
+   - 组件[选择器 Select][树选择器 TreeSelect] 支持带确认面板全选功能;默认下拉面板自适应宽度
    - 组件[选择器 SelectHeader] 修复设置maxWidth的情况下回显问题
    - 组件[级联选择 Cascader] 触发器修改为使用selectHeader组件
    - 组件[对话框 Modal]修改二次确认弹框弹出动画
