@@ -12,6 +12,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 #### 待发版
    - 组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
+   - 组件[级联选择 Cascader]修复clear事件未触发问题
 #### 3.3.43
    - 组件[文件上传 Upload]修改监听props的方式，添加deep
 

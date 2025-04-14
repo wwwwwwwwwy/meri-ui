@@ -254,7 +254,7 @@ const Cascader: any = defineComponent({
                     }
                 }
             } else {
-                isNeedClear && handleClear(null, false)
+                isNeedClear && handleClear(false)
             }
         }
 
@@ -479,9 +479,9 @@ const Cascader: any = defineComponent({
         }
 
         // 事件 - 清空选中项
-        const handleClear = (event: Event, isNeedValidate: Boolean) => {
+        const handleClear = (isNeedValidate: Boolean) => {
             // 阻止冒泡
-            event?.stopPropagation()
+            // event?.stopPropagation()
             if (props.filterable && searchInputValue.value.length) {
                 searchInputValue.value = ''
                 searchResult.value = []
@@ -508,7 +508,7 @@ const Cascader: any = defineComponent({
             emit('update:modelValue', props.multiple ? [] : '')
             if (isNeedValidate) {
                 // 触发清空事件
-                emit('clear', event)
+                emit('clear')
                 nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => {
                     })
@@ -695,7 +695,9 @@ const Cascader: any = defineComponent({
             tipsTagHandleName: props.tipsTagHandleName,
             onSearch: handleSearchInput,
             onRemove: handleCheckClose,
-            onClear: handleClear,
+            onClear: () => {
+                handleClear(true)
+            },
             onClick: handleClickTrigger,
         }
 
