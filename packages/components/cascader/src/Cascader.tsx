@@ -837,7 +837,7 @@ const Cascader: any = defineComponent({
                                 )
                             }) : (<div
                                 class="m-cascader__list-box_nodata"
-                                style={{width: `${props.width}px`}}>{props.loading ? (<div
+                                style={{width: `${props.width === 'auto' ? 240 : props.width}px`}}>{props.loading ? (<div
                                 v-loading={props.loading}
                                 element-loading-lottiename="circle"></div>) : '暂无数据'}</div>)
                             }
