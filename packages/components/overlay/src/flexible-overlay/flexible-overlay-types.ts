@@ -89,6 +89,10 @@ export const flexibleOverlayProps = {
 	scrollHide: {
 		type: Boolean,
 		default: true
+	},
+	trigger: {
+		type: String,
+		default: 'hover'
 	}
 }
 

@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-08-07 17:13:36
+ * @LastEditTime: 2025-04-14 14:33:54
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -188,6 +188,7 @@ export default defineComponent({
 								mutationObserverDom={props.mutationObserverDom}
 								zIndex={props.zIndex}
 								scrollHide={props.scrollHide}
+								trigger={props.trigger}
 								{...attrs}
 								{...flexFun}
 							>
