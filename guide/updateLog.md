@@ -10,7 +10,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 更新日志
 
-#### 待发版
+#### 3.3.44
+   - 组件[提示说明 Popover] 修改交互，滚动自动隐藏组件
    - 组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
    - 组件[级联选择 Cascader]修复clear事件未触发问题
 #### 3.3.43
@@ -24,7 +25,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
    - 组件[级联选择 Cascader] 触发器修改为使用selectHeader组件
    - 组件[对话框 Modal]修改二次确认弹框弹出动画
 #### 3.3.41
-- 组件[表格 Table] 修改 修改拖拽的边界问题 
+- 组件[表格 Table] 修改 修改拖拽的边界问题
 
 #### 3.3.40
 - 组件[表格 Table] 修改 多层级树形表头，设置列时展开收起的不生效的问题
@@ -165,11 +166,11 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 #### 3.3.0
 - 组件[搜索 Search]修改动态 disabled 问题
 - 组件[树 Tree]修复暂无内容最小高度问题
-- 组件[树选择 TreeSelect]修复 confirm 事件中未返回父级 id 问题 
+- 组件[树选择 TreeSelect]修复 confirm 事件中未返回父级 id 问题
 
 #### 3.2.131
 - 组件[日期 DatePicker]修改禁用样式
-- 指令[v-ellipsis] 修复 v-ellipsis 移除时不判断是否超出,直接关闭 popover 
+- 指令[v-ellipsis] 修复 v-ellipsis 移除时不判断是否超出,直接关闭 popover
 
 #### 3.2.130
 - 组件[树 Tree][树选择 TreeSelect] 初始化时节点属性处理；树组件添加 searchSlot 插槽用以自定义搜索结果；树选择暴露 focus 方法；树节点色值修复
@@ -510,10 +511,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置
 
 #### 3.2.1
-- 组件[表格 Table] 解决默认不显示某列的问题 
+- 组件[表格 Table] 解决默认不显示某列的问题
 
 #### 3.1.70
-- 组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置 
+- 组件[提示说明 Tips] 新增额外监听元素大小变化时更新位置
 
 #### 3.1.69
 - 组件[级联选择器 Cascader] 解决多选结果 tags 无间隔问题；解决 form 表单验证初始化触发验证问题
@@ -756,12 +757,12 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 #### 3.1.1
 - 组件[级联选择器 Cascader]新增 checkStrictly 属性取消子父级联动（从而可选任意一级）；修改 lastStage 属性，多选仅末级显示多选框
-- 组件[对话框 Modal] 修复弹框弹出报错问题 
+- 组件[对话框 Modal] 修复弹框弹出报错问题
 
 
 #### 0.1.179
 - 组件 [日期选择器 DatePicker]新增 placeholderStyle 属性自定义 placeholder 样式；新增 simpleStyle 属性开启简易样式
-- 组件 [表格 Table] 修改固定列无法固定的情况 
+- 组件 [表格 Table] 修改固定列无法固定的情况
 
 #### 0.1.178
 - 组件 [树 Tree] 添加树的空状态展示
@@ -941,4 +942,4 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 - 组件 [上传文件 UploadFile & 上传图片 UploadImage] 样式修改:修改报错文字的间距以及字体大小
 
 #### 0.1.102
-- 组件 [表格 Table] 新增 activeRows 属性，完成表格多行高亮显示 
+- 组件 [表格 Table] 新增 activeRows 属性，完成表格多行高亮显示
