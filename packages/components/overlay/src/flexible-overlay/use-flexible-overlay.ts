@@ -59,7 +59,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	const overlayRef = ref<HTMLElement | undefined>()
 	const arrowRef = ref<HTMLElement | undefined>()
 	const placementChange = ref<Placement>(props.placement)
-	let originParents: Array<HTMLElement | (Window & typeof globalThis)>
+	let originParents: Array<HTMLElement | (Window & typeof globalThis) | Document>
 	const originObserver = ref()
 	const overlayObserver = ref()
 	const observerDom = ref()
@@ -169,7 +169,8 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		props.showArrow && updateArrowPosition(arrowEl, placement, { x: arrowX, y: arrowY }, overlayEl)
 	}
 	const scrollChange = () => {
-		if (props.scrollHide) {
+
+		if (props.scrollHide && props.trigger !== 'manually') {
 			emit('scrollChange')
 		} else {
 			updatePosition()
@@ -178,13 +179,13 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	const watchChange = () => {
 		if (props.modelValue && props.origin) {
 			originParents = getScrollParents(props.origin)
-			originParents.forEach(originParent => {
+			originParents?.forEach(originParent => {
 				originParent?.addEventListener('scroll', scrollChange)
 			})
 			nextTick(updatePosition)
 			window.addEventListener('resize', updatePosition)
 		} else {
-			originParents.forEach(originParent => {
+			originParents?.forEach(originParent => {
 				originParent?.removeEventListener('scroll', scrollChange)
 			})
 			window.removeEventListener('resize', updatePosition)
@@ -221,7 +222,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 	)
 
 	onUnmounted(() => {
-		originParents.forEach(originParent => {
+		originParents?.forEach(originParent => {
 			originParent?.removeEventListener('scroll', scrollChange)
 		})
 		window.removeEventListener('resize', updatePosition)

@@ -1,6 +1,6 @@
-export function getScrollParents(element: HTMLElement): Array<HTMLElement | (Window & typeof globalThis)> {
+export function getScrollParents(element: HTMLElement): Array<HTMLElement | (Window & typeof globalThis) | Document> {
 	const overflowRegex = /(auto|scroll|hidden)/
-	const doms: Array<HTMLElement | (Window & typeof globalThis)> = [window]
+	const doms: Array<HTMLElement | (Window & typeof globalThis) | Document> = [window, document]
 	for (
 		let parent: HTMLElement | null = element;
 		(parent = parent.parentElement);
@@ -12,6 +12,7 @@ export function getScrollParents(element: HTMLElement): Array<HTMLElement | (Win
 			// return parent
 		}
 	}
+	console.log(doms);
 
 	return doms
 }
