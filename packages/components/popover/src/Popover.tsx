@@ -2,7 +2,7 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2024-08-07 17:13:36
+ * @LastEditTime: 2025-04-14 14:33:54
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
  * @Reference:
  */
@@ -62,7 +62,7 @@ export default defineComponent({
 		// 控制popover的可见性。
 		const visible = ref(false)
 		// 使用usePopoverEvent钩子来处理popover的显示、隐藏等事件。
-		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen, content } =
+		const { placement, handlePositionChange, onMouseenter, onMouseleave, manuallyHide, manuallyOpen, content, quickLeave } =
 			usePopoverEvent(props, visible, origin, emit)
 		// 使用usePopover钩子来计算popover的样式和类名。
 		const { overlayStyles, popoverClass } = usePopover(props, visible, placement as any, origin, popoverRef, emit)
@@ -95,6 +95,9 @@ export default defineComponent({
 			onClick: props.trigger === 'manually' ? null : withModifiers(() => ({}), ['stop']),
 			onPositionChange: handlePositionChange,
 			onPointerup: withModifiers(() => ({}), ['stop']),
+			onScrollChange: () => {
+				props.trigger !== 'manually' && quickLeave()
+			},
 			onMouseenter,
 			onMouseleave
 		}
@@ -184,6 +187,8 @@ export default defineComponent({
 								observerDom={props.observerDom}
 								mutationObserverDom={props.mutationObserverDom}
 								zIndex={props.zIndex}
+								scrollHide={props.scrollHide}
+								trigger={props.trigger}
 								{...attrs}
 								{...flexFun}
 							>

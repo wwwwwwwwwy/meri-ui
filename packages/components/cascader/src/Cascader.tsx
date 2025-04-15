@@ -254,7 +254,7 @@ const Cascader: any = defineComponent({
                     }
                 }
             } else {
-                isNeedClear && handleClear(null, false)
+                isNeedClear && handleClear(false)
             }
         }
 
@@ -427,7 +427,6 @@ const Cascader: any = defineComponent({
             if (item.disabled) return
             // 1. 非末级选中，更改所有子集的选中状态
             setTimeout(() => {
-                debugger
                 if (Array.isArray(item.children) && item.children.length && !props.checkStrictly) {
                     helpSetChildrenChecked(item.children, item.checked)
                 } else {
@@ -479,9 +478,9 @@ const Cascader: any = defineComponent({
         }
 
         // 事件 - 清空选中项
-        const handleClear = (event: Event, isNeedValidate: Boolean) => {
+        const handleClear = (isNeedValidate: Boolean) => {
             // 阻止冒泡
-            event?.stopPropagation()
+            // event?.stopPropagation()
             if (props.filterable && searchInputValue.value.length) {
                 searchInputValue.value = ''
                 searchResult.value = []
@@ -504,11 +503,15 @@ const Cascader: any = defineComponent({
             }
 
             isNeedRefreshWatch.value = false
+
+            // 清空触发器组件绑定值
+            selectHeaderValue.value = []
+
             // 清空v-model绑定值
             emit('update:modelValue', props.multiple ? [] : '')
             if (isNeedValidate) {
                 // 触发清空事件
-                emit('clear', event)
+                emit('clear')
                 nextTick(() => {
                     FormItemContext && FormItemContext?.validate('change').catch(() => {
                     })
@@ -695,7 +698,9 @@ const Cascader: any = defineComponent({
             tipsTagHandleName: props.tipsTagHandleName,
             onSearch: handleSearchInput,
             onRemove: handleCheckClose,
-            onClear: handleClear,
+            onClear: () => {
+                handleClear(true)
+            },
             onClick: handleClickTrigger,
         }
 
@@ -835,7 +840,7 @@ const Cascader: any = defineComponent({
                                 )
                             }) : (<div
                                 class="m-cascader__list-box_nodata"
-                                style={{width: `${props.width}px`}}>{props.loading ? (<div
+                                style={{width: `${props.width === 'auto' ? 240 : props.width}px`}}>{props.loading ? (<div
                                 v-loading={props.loading}
                                 element-loading-lottiename="circle"></div>) : '暂无数据'}</div>)
                             }

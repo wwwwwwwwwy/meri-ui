@@ -120,6 +120,10 @@ export const popoverProps = {
 		type: Boolean,
 		default: true
 	},
+	scrollHide: {
+		type: Boolean,
+		default: true
+	}
 }
 
 export type PopoverProps = ExtractPropTypes<typeof popoverProps>
@@ -131,6 +135,7 @@ export interface UsePopoverEvent {
 	onMouseleave: () => void
 	manuallyHide: () => void
 	manuallyOpen: (data: string) => void,
+	quickLeave:  () => void,
 	content: Ref<string>
 }
 

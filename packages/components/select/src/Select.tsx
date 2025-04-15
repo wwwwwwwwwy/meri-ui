@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-09
+ * @LastEditTime: 2025-04-11
  */
 import {
 	defineComponent,
@@ -668,6 +668,7 @@ const Select = defineComponent({
 							max-height={props.maxScrollHeight || 308}
 							data-isEmpty={getIsEmpty.value}
 							key={searchVal.value}
+							content-style={{paddingBottom: '8px'}}
 						>
 							{slots.default?.()}
 						</MScrollbar>

@@ -26,7 +26,7 @@ export default {
 	},
 	ellipsisTheme: {
 		type: String,
-		default: ''
+		default: 'darkTransparent'
 	},
 	showOverflowTooltip: {
 		type: Boolean,
