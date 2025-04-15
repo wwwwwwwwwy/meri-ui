@@ -427,7 +427,6 @@ const Cascader: any = defineComponent({
             if (item.disabled) return
             // 1. 非末级选中，更改所有子集的选中状态
             setTimeout(() => {
-                debugger
                 if (Array.isArray(item.children) && item.children.length && !props.checkStrictly) {
                     helpSetChildrenChecked(item.children, item.checked)
                 } else {
@@ -504,6 +503,10 @@ const Cascader: any = defineComponent({
             }
 
             isNeedRefreshWatch.value = false
+
+            // 清空触发器组件绑定值
+            selectHeaderValue.value = []
+
             // 清空v-model绑定值
             emit('update:modelValue', props.multiple ? [] : '')
             if (isNeedValidate) {
