@@ -1,72 +1,100 @@
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: yuanxiongfeng
+ * @LastEditTime: 2022-07-18 12:44:58
+-->
 <template>
-    <m-button type="primary" @click="drawerStatus=true">超出隐藏</m-button>
-    <m-button type="primary" @click="drawerStatus1=true">超出不隐藏</m-button>
-    <m-button type="primary" @click="drawerStatus2=true">显示宽度为180px</m-button>
-    <m-drawer :show="drawerStatus" :shadowClick="true" :width="'340px'" :shadow="false" :footFixed="true"
-        @close="drawerStatus=false"
-        :title="`标题二标题二标题二标题二标题二标题二标题二标题二标题二标题标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二二标题二标题二标题二标题二标题二标题二`">
-        <template #content>
-            <div style="font-size: 20px; margin:16px 0">
-                设置宽度为1100px，实际宽度为最小值:960px
-            </div>
-        </template>
-        <template #handle>
-            <m-button type="primary" size="medium">超出隐藏</m-button>
-        </template>
-    </m-drawer>
-    <m-drawer :show="drawerStatus1" :shadowClick="true" :width="'340px'" :titleOverFlow="false" :shadow="false" :footFixed="true"
-        @close="drawerStatus1=false"
-        :title="`标题二标题二标题二标题二标题二标题二标题二标题二标题二标标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二标题二题二标题二标题二标题二标题二标题二标题二`">
-        <template #content>
-            <div style="font-size: 20px; margin:16px 0">
-                设置宽度为340px，实际宽度为最小值:340px
-            </div>
-        </template>
-        <template #handle>
-            <m-button type="primary" size="medium">超出不隐藏</m-button>
-        </template>
-    </m-drawer>
-    <m-drawer :show="drawerStatus2" :shadowClick="true" :width="'180px'" :shadow="false" :footFixed="true"
-        @close="drawerStatus2=false"
-        :title="`标题三`">
-        <template #content>
-            <div style="font-size: 20px; margin:16px 0">
-                设置宽度为180px，实际宽度为最小值:240px
-            </div>
-        </template>
-        <template #handle>
-            <m-button type="primary" size="medium">自定义按钮</m-button>
-        </template>
-    </m-drawer>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" @tableSetChange="tableSetChange" :setting="true" :checkbox="true">
+		</m-table>
+	</div>
 </template>
-  
+
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
 export default defineComponent({
-    components: {  },
-    setup() {
-        const drawerStatus = ref<boolean>(false);
-        const drawerStatus1 = ref<boolean>(false);
-        const drawerStatus2 = ref<boolean>(false);
+	components: {},
+	setup() {
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': `占位文字-${index}`,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
 
+		const list = ref(
+			[
+				{
+					dataIndex: 'localName',
+					title: '设备本地名称',
+					ellipsis: true
+				},
+				{
+					dataIndex: 'equipStatus',
+					title: '设备状态',
+					ellipsis: true,
+					width: 88,
+					minWidth: 88
+				},
+				{
+					dataIndex: 'systems',
+					title: '所属系统',
+					ellipsis: true
+				},
+				{
+					dataIndex: 'floorDesc',
+					title: '所在楼层',
+					ellipsis: true,
+					width: 120
+				},
+				{
+					dataIndex: 'brand',
+					title: '设备品牌',
+					ellipsis: true,
+					width: 200
+				},
+				{
+					dataIndex: 'specification',
+					title: '设备型号',
+					ellipsis: true,
+					width: 120
+				},
+				{
+					dataIndex: 'action',
+					title: '操作',
+					width: 98
+				}
+			]
+		)
 
-        return { drawerStatus2, drawerStatus, drawerStatus1 }
-    },
-});
+		const tableSetChange = (cols: any) => {
+			// 需要删除相对的宽度，因为相对的宽度优先级比数值高
+			for (const item of cols) {
+				delete item.weight
+			}
+
+			list.value = cols as any
+		}
+
+		return { list, data, tableSetChange }
+	}
+})
 </script>
-
-<style lang="less" scoped>
-.list {
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: flex-start;
-    align-items: flex-start;
-
-    .item {
-        height: 30px;
-        line-height: 30px;
-    }
+<style>
+.container {
+	width: 100%;
+	height: 450px;
 }
 </style>
-  

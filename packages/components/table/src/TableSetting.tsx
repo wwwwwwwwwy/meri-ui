@@ -417,7 +417,7 @@ const TableSetting = defineComponent({
 			const style: CSSProperties = {}
 
 			const level = col.level || 0;
-			style.paddingLeft = `${level * 20 + 16}px`
+			style.paddingLeft = `${level * 24 + 12}px`
 
 			const classList = ['column-item']
 
@@ -472,7 +472,7 @@ const TableSetting = defineComponent({
 					</div>
 					{
 						col.children && col.children.length && col.setViewOpen
-							? col.children.map((col, index) => renderColums(col, index))
+							? col.children.map((col, index) => renderColumsTree(col, index))
 							: null
 					}
 				</>
@@ -566,7 +566,7 @@ const TableSetting = defineComponent({
 										animation: 200,
 										group: "description",
 										disabled: false,
-										ghostClass: "ghost"
+										ghostClass: "column-item-ghost"
 									}}
 										filter=".drag-ignore"
 										onEnd={dragend}
