@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-11
+ * @LastEditTime: 2025-04-16
  */
 import {
 	defineComponent,
@@ -253,11 +253,11 @@ const Select = defineComponent({
 			{ immediate: true, deep: true }
 		)
 
-		const handleConfirm = () => {
+		const handleConfirm = (noHasConfirm?:boolean) => {
 			cacheSelectItems.value = [...selectItems.value]
-			blur()
+			!noHasConfirm && blur()
 			updateModelValue()
-			emit('confirm', getSelectIds.value)
+			!noHasConfirm && emit('confirm', getSelectIds.value)
 		}
 
 		const handleCancel = () => {
@@ -406,11 +406,17 @@ const Select = defineComponent({
 		
 		const currentSelectItems = computed(()=>{
 			if(props.treeSelectCache){
+				if(optionsArray.value.length === 0){
+					return []
+				}
 				return props.treeSelectCache.map((item)=>{
 					return optionsMap.value[item]
 				})
 			}
 			return selectItems.value
+		})
+		const hasFooter = computed(()=>{
+			return ((props.hasConfirm || props.hasCheckAll) && props.multiple) || slots.panelFooter
 		})
 		// 添加全选方法
 		const selectAll = () => {
@@ -462,6 +468,7 @@ const Select = defineComponent({
 			if(props.treeSelectCache){
 				emit('updateTreeSelectData', cloneDeep(getSelectIds.value))
 			}
+			!props.hasConfirm && handleConfirm(true)
 			emit('change', getSelectIds.value, cacheSelectItems.value)
 		}
 
@@ -564,7 +571,7 @@ const Select = defineComponent({
 			const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
 			/* 下拉弹窗 */
 			const option = props.virtual ? (
-				<MScrollbar ref="virtualRef" {...containerPropsCopy} style={getVirtualProp.value}>
+				<MScrollbar ref="virtualRef" {...containerPropsCopy} style={getVirtualProp.value} content-style={{paddingBottom: hasFooter.value ? '8px' : '0px'}}>
 					<div {...wrapperPropsCopy}>
 						{list.value.map(item => {
 							return (
@@ -596,9 +603,11 @@ const Select = defineComponent({
 				<MScrollbar
 					ref="refPopupContent"
 					class="m-select-menu-content"
+					data-hasFooter={hasFooter.value}
 					max-height={props.maxScrollHeight || 308}
 					data-isEmpty={getIsEmpty.value}
 					key={searchVal.value}
+					content-style={{paddingBottom: hasFooter.value ? '8px' : '0px'}}
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						slots.nodeSlot?
@@ -622,9 +631,9 @@ const Select = defineComponent({
 			)
 
 			/* footer */
-			const footer = props.hasConfirm ? (
+			const footer =props.multiple && (props.hasConfirm || props.hasCheckAll) ? (
 				<section v-show={!getIsEmpty.value} class="m-select-menu-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px;">
-					{props.multiple && props.hasCheckAll ? (
+					{props.hasCheckAll ? (
 						<div style="flex: 1; display: flex; align-items: center;">
 							<MCheckbox
 								modelValue={finalCheckAllState.value}
@@ -633,14 +642,18 @@ const Select = defineComponent({
 							/>
 						</div>
 					) : <div></div>}
-					<div style="display: flex; justify-content: flex-end; gap: 8px;">
-						<MButton type={ButtonType.default} size={Size.small} onClick={handleCancel}>
-							取消
-						</MButton>
-						<MButton type={ButtonType.primary} size={Size.small} disabled={props.confirmBtnDisabled} onClick={handleConfirm}>
-							确定
-						</MButton>
-					</div>
+					{
+						props.hasConfirm ? (
+							<div style="display: flex; justify-content: flex-end; gap: 8px;">
+								<MButton type={ButtonType.default} size={Size.small} onClick={handleCancel}>
+									取消
+								</MButton>
+								<MButton type={ButtonType.primary} size={Size.small} disabled={props.confirmBtnDisabled} onClick={()=>handleConfirm()}>
+									确定
+								</MButton>
+							</div>
+						) : null
+					}
 				</section>
 			) : null
 
@@ -665,10 +678,11 @@ const Select = defineComponent({
 						<MScrollbar
 							ref="refPopupContent"
 							class="m-select-menu-content"
+							data-hasFooter={hasFooter.value}
 							max-height={props.maxScrollHeight || 308}
 							data-isEmpty={getIsEmpty.value}
 							key={searchVal.value}
-							content-style={{paddingBottom: '8px'}}
+							content-style={{paddingBottom: hasFooter.value ? '8px' : '0px'}}
 						>
 							{slots.default?.()}
 						</MScrollbar>

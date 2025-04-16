@@ -10,6 +10,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 更新日志
 
+#### 待发版
+   - 组件[树选择器 TreeSelect][选择器 Select]全选同确定配置拆分;处理数据回显问题
 #### 3.3.45
    - 组件[级联选择 Cascader]修复width=auto时，暂无数据样式；修复手动清空选中值时，触发器回显未清空问题
 #### 3.3.44

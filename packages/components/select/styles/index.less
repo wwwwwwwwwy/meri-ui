@@ -22,9 +22,12 @@
 		}
 		&-content {
 			min-height: 96px;
-			padding: 8px 4px 0px;
+			padding: 8px 4px;
 			&[data-isEmpty='true'] {
 				display: none;
+			}
+			&[data-hasFooter='true'] {
+				padding-bottom: 0px;
 			}
 		}
 		&-footer {
