@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-09
+ * @LastEditTime: 2025-04-16
  */
 import { defineComponent, h, ref, computed, inject, nextTick, watch, Teleport,watchEffect,onMounted } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -136,7 +136,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getIsShowNoBorderHover = computed(() => {
-			return isHovered.value && !props.disabled && props.noborder ? true : false
+			return (isHovered.value || isActive.value) && !props.disabled && props.noborder ? true : false
 		})
 
 		const getHideNum = computed(() => {

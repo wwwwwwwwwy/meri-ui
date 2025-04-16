@@ -179,7 +179,10 @@ const Select = defineComponent({
 		const countSize = (menuSize: string | number,size: string | number): number => {
 			let width = typeof size === 'number' ? size : SizeStrategy[size] || 240
 			if(menuSize === 'auto'){
-				if(props.hasConfirm){
+				if(size === 'auto'){
+					width = target.value?.getBoundingClientRect().width
+				}
+				if(props.hasConfirm && props.multiple){
 					width = width > 240 ? width : 240
 				}
 			}else{
