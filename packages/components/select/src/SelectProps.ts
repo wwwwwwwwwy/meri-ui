@@ -77,7 +77,7 @@ export const selectProps = {
     // 当多选时, 是否需要确定取消按钮
     hasConfirm: {
         type: Boolean as PropType<boolean>,
-        default: false
+        default: true
     },
     // 是否多选 0 就是不限制
     multipleLimit: {
