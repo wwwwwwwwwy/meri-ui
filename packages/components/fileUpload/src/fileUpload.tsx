@@ -420,7 +420,7 @@ const FileUpload = defineComponent({
 											class="m-file-upload-list-item-file-delete"
 											onClick={withModifiers(() => remove(item), ['stop'])}
 										>
-											<IconMeriActionClose size={16}></IconMeriActionClose>
+											<IconMeriActionClose size={14}></IconMeriActionClose>
 										</div>
 									) : null}
 
@@ -472,7 +472,7 @@ const FileUpload = defineComponent({
 							class="m-file-upload-list-item-file-operate-icon"
 							onClick={withModifiers(() => upload(item), ['stop'])}
 						>
-							<IconMeriActionRefresh size={16}></IconMeriActionRefresh>
+							<IconMeriActionRefresh size={14}></IconMeriActionRefresh>
 						</div>
 					)
 				}
@@ -483,7 +483,7 @@ const FileUpload = defineComponent({
 							class="m-file-upload-list-item-file-operate-icon"
 							onClick={withModifiers(() => download(item), ['stop'])}
 						>
-							<IconMeriActionDownload size={16}></IconMeriActionDownload>
+							<IconMeriActionDownload size={14}></IconMeriActionDownload>
 						</div>
 					)
 				}

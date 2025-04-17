@@ -568,7 +568,9 @@ const TableSetting = defineComponent({
 										animation: 200,
 										group: "description",
 										disabled: false,
-										ghostClass: "column-item-ghost"
+										dragClass: "column-item-ghost",
+										fallbackClass: true,
+										forceFallback: true,
 									}}
 										filter=".drag-ignore"
 										onEnd={dragend}

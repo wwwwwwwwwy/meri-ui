@@ -2,9 +2,9 @@
 	<div class="file">
 	  第一个只支持图片，第二个支持图片和PDF，第三个只支持.xls,.xlsx。
 	  <div class="upload-style">
-		<m-fileUpload accepts="image/*" :multiple='true' action='https://dev.meos.center/mid-frame-server/upload/fms'></m-fileUpload>
-		<m-fileUpload accepts="image/*,.pdf" :multiple='true' action='https://dev.meos.center/mid-frame-server/upload/fms'></m-fileUpload>
-		<m-fileUpload accepts=".xls,.xlsx" :multiple='true' action='https://dev.meos.center/mid-frame-server/upload/fms'></m-fileUpload>
+		<m-fileUpload accepts="image/*" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
+		<m-fileUpload accepts="image/*,.pdf" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
+		<m-fileUpload accepts=".xls,.xlsx" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
 	  </div>
 	</div>
   </template>
