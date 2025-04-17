@@ -367,7 +367,7 @@ const DateTypePanel = defineComponent({
                                 />
                             </div>
                             <MSelect
-                                menuSize="min"
+                                size="auto"
                                 v-slots={yearSelectSlot}
                                 v-model={selectedYear.value}
                                 options={years.value}
@@ -393,7 +393,7 @@ const DateTypePanel = defineComponent({
                                 />
                             </div>
                             <MSelect
-                                menuSize="min"
+                                size="auto"
                                 virtual
                                 v-slots={monthSelectSlot}
                                 v-model={selectedMonth.value}
