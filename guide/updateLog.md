@@ -10,7 +10,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 更新日志
 
-#### 待发版
+#### 3.3.46
    - 组件[日期 DatePicker]年、月选择下拉框改为size=auto
    - 组件[树选择器 TreeSelect][选择器 Select]全选同确定配置拆分;处理数据回显问题;多选情况下默认开启确定配置;新增了自定义触发器的下拉面板宽度随动
    - 组件[选择器 SelectHeader]面板展开时自定义触发器保持激活状态;
