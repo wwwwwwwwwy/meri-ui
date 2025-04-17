@@ -311,9 +311,9 @@ const FileUpload = defineComponent({
 			}
 
 			const renderProgress = (item: FileType) => {
-				// if (item.state !== 'pending') {
-				// 	return null
-				// }
+				if (item.state !== 'pending') {
+					return null
+				}
 
 				const style = {
 					width: `${item.progress}%`
