@@ -222,12 +222,17 @@ const FileUpload = defineComponent({
 
 				// 清空当前的文件
 				refFile.value.value = ''
+
+				const PromiseAll = [];
 				// 返回当前的文件集合
 				for (const file of fileList) {
 					files.value.push(file)
 					const upload_method = props.upload || upload
-					await upload_method(file)
+
+					PromiseAll.push(upload_method(file));
 				}
+
+				await Promise.all(PromiseAll);
 
 				emit('upload', files.value, fileList)
 				emit('update:files', files.value)
@@ -306,9 +311,9 @@ const FileUpload = defineComponent({
 			}
 
 			const renderProgress = (item: FileType) => {
-				if (item.state !== 'pending') {
-					return null
-				}
+				// if (item.state !== 'pending') {
+				// 	return null
+				// }
 
 				const style = {
 					width: `${item.progress}%`

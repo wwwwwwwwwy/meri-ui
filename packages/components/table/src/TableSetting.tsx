@@ -351,6 +351,8 @@ const TableSetting = defineComponent({
 
 			const canDrag = isTree.value ? false : props.resizable && col.fixed == 'center';
 
+
+
 			if (!canDrag) {
 				classList.push('drag-ignore');
 			}
@@ -376,7 +378,7 @@ const TableSetting = defineComponent({
 							class="column-item-img"
 							src={dots}
 						/>
-					) : null}
+					) : !isTree.value ? <div class="column-item-img"></div> : null}
 					{/* 展开收起 */}
 					{col.children && col.children.length ? (
 						<div
