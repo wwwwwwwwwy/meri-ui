@@ -23,7 +23,7 @@ const DatePicker = defineComponent({
     name: 'DatePicker',
     inheritAttrs: false,
     props: DatePickerProps,
-    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear','rangSelected'],
+    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear', 'rangSelected'],
     components: {
         IconMeriActionCalendar,
         IconMeriComponentCancel,
@@ -104,7 +104,11 @@ const DatePicker = defineComponent({
             target,
             event => {
                 try {
-                    if (event.target.className && event.target.className.includes('m-select-menu-item')) return
+                    if (event.target.className && (
+                        event.target.className.includes('m-select-menu-item') ||
+                        event.target.className.includes('m-select-menu-item-name') ||
+                        event.target.className.includes('date-picker-select-node')
+                    )) return
                 } catch {
                 }
                 blur()
@@ -237,7 +241,7 @@ const DatePicker = defineComponent({
                 // singlePanel = true:切换年份时清空placeholder
                 placeholderRange.value = props.placeholder
             }
-            emit('rangSelected',{startTime, endTime})
+            emit('rangSelected', {startTime, endTime})
         }
 
         // 事件 - 日期+时间点选择回调
@@ -286,9 +290,9 @@ const DatePicker = defineComponent({
         }
 
         // 事件 - 手动设置看板选中时间
-        const handleSetRangeSelected = ({startTime,endTime}) => {
+        const handleSetRangeSelected = ({startTime, endTime}) => {
             // console.log(rangeRef.value)
-            rangeRef.value.handleSetRangeSelected({startTime,endTime})
+            rangeRef.value.handleSetRangeSelected({startTime, endTime})
         }
 
         const rangeRef = ref(null)
@@ -361,8 +365,8 @@ const DatePicker = defineComponent({
                             onCancle: blur,
                             onRangeSelected: handleRangeSelected,
                             onDatetimeSelected: handleDatetimeSelected,
-                            ref:rangeRef,
-                        },slots)
+                            ref: rangeRef,
+                        }, slots)
                     )}
                 </div>
             )
@@ -379,7 +383,7 @@ const DatePicker = defineComponent({
                         theme="darkTransparent"
                     >
                         {resultUI}
-                        </m-popover>) : resultUI}
+                    </m-popover>) : resultUI}
                 </div>
             )
             return (

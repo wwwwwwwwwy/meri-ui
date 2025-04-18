@@ -689,7 +689,7 @@ const Cascader: any = defineComponent({
             mode: props.showSelectCount ? 'multiple' : 'tags',
             placeholder: props.placeholder,
             placeholderColor: props.placeholderStyle?.color,
-            size: props.simpleStyle ? 'auto' : props.width,
+            size: props.width,
             maxWidth: props.maxWidth,
             maxTagCount: props.maxTagCount,
             // maxTagTextLength: props.maxTagTextLength,
@@ -771,7 +771,7 @@ const Cascader: any = defineComponent({
                                     ))}
                                 </MScrollbar>
                             ) : (
-                                <div class="no-data">暂无数据</div>
+                                <div class="no-data">暂无内容</div>
                             )}
                         </div>
                     ) : (
@@ -842,7 +842,7 @@ const Cascader: any = defineComponent({
                                 class="m-cascader__list-box_nodata"
                                 style={{width: `${props.width === 'auto' ? 240 : props.width}px`}}>{props.loading ? (<div
                                 v-loading={props.loading}
-                                element-loading-lottiename="circle"></div>) : '暂无数据'}</div>)
+                                element-loading-lottiename="circle"></div>) : '暂无内容'}</div>)
                             }
                         </div>
                     )}

@@ -157,6 +157,11 @@
           &:hover {
             background: rgba(196, 201, 207, 0.3);
           }
+
+          &.disabled {
+            cursor: not-allowed;
+            background: none;
+          }
         }
       }
 
@@ -412,4 +417,10 @@
 .m-datepicker-zoom-leave-from {
   opacity: 1;
   transform: scaleY(1);
+}
+
+.date-picker-select-node {
+  height: 40px;
+  line-height: 40px;
+  display: flex;
 }

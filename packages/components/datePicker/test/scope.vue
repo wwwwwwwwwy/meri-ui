@@ -9,6 +9,16 @@
           @change="handleChange"
       ></m-date-picker>
     </section>
+    <section>
+      <div>基础用法</div>
+      <m-date-picker
+          type="month"
+          scopeDisabledTipsText="禁用提示文案"
+          scope="2024.03-2026.03"
+          v-model="selectValue2"
+          @change="handleChange"
+      ></m-date-picker>
+    </section>
   </div>
 
 </template>
@@ -20,6 +30,7 @@ export default defineComponent({
   data() {
     return {
       selectValue1: '',
+      selectValue2: '',
     }
   },
   methods: {

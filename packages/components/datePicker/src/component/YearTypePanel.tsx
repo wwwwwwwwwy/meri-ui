@@ -55,17 +55,6 @@ const YearTypePanel = defineComponent({
         year && (bannerSelectedYear.value = _.floor(parseInt(year), -1) + lastNumber);
 
         /*计算属性 - start*/
-        // 年份列表
-        let years = computed(() => {
-            let list = [];
-            for (let i = 1900; i <= 2050; i++) {
-                list.push({
-                    id: i.toString(),
-                    name: `${i}年`
-                });
-            }
-            return list;
-        })
         // 行数据，展示10年，如（2020-2029年）
         let rows = computed(() => {
             let startYear = _.floor(bannerSelectedYear.value, -1);
@@ -101,6 +90,15 @@ const YearTypePanel = defineComponent({
                 endYear,
                 title: `${startYear}年 - ${endYear}年`,
             };
+        })
+        // 左右箭头切换禁用
+        const switchArrowDisabled = computed(() => {
+            let startYear = _.floor(bannerSelectedYear.value, -1);
+            let endYear = startYear + 9;
+            return {
+                leftDisabled: !!attrs.scopeStart && startYear <= parseInt(attrs.scopeStart as string),
+                rightDisabled: !!attrs.scopeEnd && endYear >= parseInt(attrs.scopeEnd as string),
+            }
         })
 
         /*计算属性 - end*/
@@ -176,20 +174,31 @@ const YearTypePanel = defineComponent({
         /*事件 - 结束*/
 
         const renderUI = () => {
-            // 年下拉框插槽内容
-            const yearSelectSlot = {
-                trigger: (scope: any) => {
-                    return (
-                        <div class="year__select">
-                            {scope.list.map((o: any) => {
-                                return (<span
-                                    key={o.id}
-                                    class="select-item"
-                                >{o.name}</span>)
-                            })}
+            const getSwitchArrowUI = (disabled: any, status: string) => {
+                let activeDom = (<div class="arrow-icon-box">
+                    {status === 'minus' ? <IconMeriComponentArrowLeft
+                        color="#8B949E"
+                        onClick={() => {handleYearChange(status)}}
+                    /> : <IconMeriComponentArrowRight
+                        color="#8B949E"
+                        onClick={() => {handleYearChange(status)}}
+                    />
+                    }
+                </div>);
+                let disabledDom = (
+                    <m-popover
+                        content={attrs.scopeDisabledTipsText}
+                        theme="darkTransparent"
+                        show-arrow={false}
+                        enterable={false}
+                    >
+                        <div class="arrow-icon-box disabled">
+                            {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
+                                <IconMeriComponentArrowRight color="#e1e5eb"/>}
                         </div>
-                    )
-                }
+                    </m-popover>
+                );
+                return disabled ? disabledDom : activeDom
             }
 
             // UI - 下版内容
@@ -198,23 +207,9 @@ const YearTypePanel = defineComponent({
                     <div class={['m-date-panel__content_header']}>
                         {/*切换年*/}
                         <div class="year">
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowLeft
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleYearChange('minus')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI(switchArrowDisabled.value.leftDisabled,'minus')}
                             <span style="padding:0 4px;">{bannerYearText.value.title}</span>
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowRight
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleYearChange('add')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI(switchArrowDisabled.value.rightDisabled,'add')}
                         </div>
                     </div>
                     <div class="m-date-panel__content_body">
