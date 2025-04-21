@@ -47,6 +47,7 @@ sidebarDepth: 2
 | category     | String            | default \| number \| icon | default                | 是否带序号，默认不带序号无交互             | No   |
 | defaultColor | Boolean \| String | true \| false             | true                   | 当前节点默认颜色（未单独展示，可参考类别） | No   |
 | readonly     | Boolean \| String | false \| true             | false                  | 当前步骤条状态是否可编辑                   | No   |
+| defaultSet   | Boolean \| String | false \| true             | true                   | 当前步骤条状态是否默认设置                   | No   |
 
 ### Node Attributes （单个对象中的属性）
 

@@ -25,7 +25,7 @@ export type UseOverlayFn = {
 	placement: Ref<Placement>
 }
 
-export type EmitEventFn = (event: 'positionChange' | 'update:modelValue', result?: unknown) => void
+export type EmitEventFn = (event: 'positionChange' | 'update:modelValue' | 'scrollChange', result?: unknown) => void
 
 export interface Rect {
 	x: number
@@ -85,7 +85,15 @@ export const flexibleOverlayProps = {
 		default: true
 	},
 	observerDom: Object as PropType<HTMLElement>,
-	mutationObserverDom: Object as PropType<HTMLElement>
+	mutationObserverDom: Object as PropType<HTMLElement>,
+	scrollHide: {
+		type: Boolean,
+		default: true
+	},
+	trigger: {
+		type: String,
+		default: 'hover'
+	}
 }
 
 export type FlexibleOverlayProps = ExtractPropTypes<typeof flexibleOverlayProps>

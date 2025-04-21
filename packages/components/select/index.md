@@ -109,6 +109,8 @@ sidebarDepth: 2
 | tipsTagHandleName      | (name,index,items) => any | --                                                                          | undefined                   | 自定义 select 多选 tips 中的 tag 文案                                                                        |
 | popoverAttrs     | PopoverProps | {}                                                                    | --      | popover组件的属性 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props) |
 | clickOutSideIgnore     | string/HTMLElement |--                                                                   | ''      | 设置点击外部区域时要忽略的元素来防止下拉面板收起,可传入选择器字符串或dom
+| hasCheckAll     | boolean |--                                                                   | true      | 是否开启全选复选框
+| maxMenuWidth     |  number|--                                                                   | 680      | 下拉面板最大宽度
 
 ### Events
 

@@ -3,10 +3,8 @@
     <section>
       <m-cascader
           :options="list"
-          caption="标签"
           clearable
           multiple
-          filterable
           hasConfirm
           v-model="selectValue"
       >

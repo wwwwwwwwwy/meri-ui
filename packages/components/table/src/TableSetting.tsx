@@ -351,6 +351,8 @@ const TableSetting = defineComponent({
 
 			const canDrag = isTree.value ? false : props.resizable && col.fixed == 'center';
 
+
+
 			if (!canDrag) {
 				classList.push('drag-ignore');
 			}
@@ -376,7 +378,7 @@ const TableSetting = defineComponent({
 							class="column-item-img"
 							src={dots}
 						/>
-					) : null}
+					) : !isTree.value ? <div class="column-item-img"></div> : null}
 					{/* 展开收起 */}
 					{col.children && col.children.length ? (
 						<div
@@ -417,7 +419,7 @@ const TableSetting = defineComponent({
 			const style: CSSProperties = {}
 
 			const level = col.level || 0;
-			style.paddingLeft = `${level * 20 + 16}px`
+			style.paddingLeft = `${level * 24 + 12}px`
 
 			const classList = ['column-item']
 
@@ -472,7 +474,7 @@ const TableSetting = defineComponent({
 					</div>
 					{
 						col.children && col.children.length && col.setViewOpen
-							? col.children.map((col, index) => renderColums(col, index))
+							? col.children.map((col, index) => renderColumsTree(col, index))
 							: null
 					}
 				</>
@@ -566,7 +568,9 @@ const TableSetting = defineComponent({
 										animation: 200,
 										group: "description",
 										disabled: false,
-										ghostClass: "ghost"
+										dragClass: "column-item-ghost",
+										fallbackClass: true,
+										forceFallback: true,
 									}}
 										filter=".drag-ignore"
 										onEnd={dragend}

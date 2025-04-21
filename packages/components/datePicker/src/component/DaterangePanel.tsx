@@ -613,7 +613,7 @@ const DaterangePanel = defineComponent({
                             <MButton
                                 onClick={handleCancle}
                                 size="small"
-                            >取消</MButton>
+                            >{attrs.cancelBtnText}</MButton>
                             {!(selectResult.value.startTime && selectResult.value.endTime) ?
                                 <m-tips
                                     enterable={false}
@@ -625,7 +625,7 @@ const DaterangePanel = defineComponent({
                                         type="primary"
                                         size="small"
                                         disabled
-                                    >确定</MButton>
+                                    >{attrs.confirmBtnText}</MButton>
                                 </m-tips> :
                                 <MButton
                                     type="primary"
@@ -634,7 +634,7 @@ const DaterangePanel = defineComponent({
                                     onClick={(event: Event) => {
                                         handleConfim(event)
                                     }}
-                                >确定</MButton>
+                                >{attrs.confirmBtnText}</MButton>
                             }
                         </div>
                     </div>

@@ -5,6 +5,16 @@
           simpleStyle
           :clearable="false"
           caption="标签"
+          width="auto"
+          :options="list"
+      ></m-cascader>
+    </section>
+    <section>
+      <m-cascader
+          multiple
+          simpleStyle
+          :clearable="false"
+          caption="标签"
           :options="list"
       ></m-cascader>
     </section>

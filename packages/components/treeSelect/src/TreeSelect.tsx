@@ -52,6 +52,8 @@ const TreeSelect = defineComponent({
 			noborder,
 			panelSearchable,
 			nodeKey,
+			maxMenuWidth,
+			hasCheckAll
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
@@ -62,7 +64,28 @@ const TreeSelect = defineComponent({
 				node.parent = parent
 				node.lv = lv
 				node.showName = props.showParentName ? searchLabel(node) : node[nodeLabel]
-				arr.push(node)
+				// 多选情况下
+				if(props.multiple){
+					// 父子不联动情况下，所有节点都传入options
+					if(props.checkStrictly){
+						arr.push(node)
+					}else{
+						// 父子联动情况下，只传入叶节点
+						if(!node[nodeChildren] || node[nodeChildren].length === 0){
+							arr.push(node)
+						}
+					}
+				}else{
+					// 单选情况下，判断是否仅末级节点可选
+					if(props.lastStage){
+						if(!node[nodeChildren] || node[nodeChildren].length === 0){
+							arr.push(node)
+						}
+					}else{
+						arr.push(node)
+					}
+				}
+				
 				if (node[nodeChildren] && node[nodeChildren].length) {
 					arr = [...arr, ...flatten(node[nodeChildren],lv+1, node)]
 				}
@@ -297,7 +320,6 @@ const TreeSelect = defineComponent({
 			nextTick(()=>{
 				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-
 			emit("change", ids, node,data)
 		}
 		const blur = ()=>{
@@ -333,7 +355,9 @@ const TreeSelect = defineComponent({
 			noborder,
 			panelSearchable,
 			valueKey:nodeKey,
-			labelKey:nodeLabel
+			labelKey:nodeLabel,
+			maxMenuWidth,
+			hasCheckAll
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
@@ -364,6 +388,10 @@ const TreeSelect = defineComponent({
 						{...selectOptions}
 						v-slots={{...slots,...loadingSlot}}
 						{...attrs}
+						treeSelectCache={treeData.value}
+						onUpdateTreeSelectData={(ids:selectIds[])=>{
+							treeData.value = ids
+						}}
 					>
 						<Tree
 							ref="tree"
@@ -374,7 +402,7 @@ const TreeSelect = defineComponent({
 							onChange={treeChange}
 							// onNodeClick={(node)=>emit('nodeClick',node)}
 							{...treeEventList}
-							onComfirmInit={updateData}
+							onComfirmInit={!props.hasConfirm ? updateData : null}
 							isTreeSelect
 							v-slots={slots}
 							maxScrollHeight={maxScrollHeight}

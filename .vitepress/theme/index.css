@@ -1,23 +1,27 @@
 .footer .container {
-    height: inherit !important;
+	height: inherit !important;
 }
 
 .sidebar-mask .container {
-    height: inherit !important;
+	height: inherit !important;
 }
 
 .home-features .container {
-    height: inherit !important;
+	height: inherit !important;
 }
 
 .no-sidebar .footer {
-    background-color: #fff !important;
+	background-color: #fff !important;
 }
 
 .next-and-prev-link .container {
-    height: inherit !important;
+	height: inherit !important;
 }
 
-.sidebar>.sidebar-links>.sidebar-link+.sidebar-link {
-    padding-top: .5rem !important;
+.sidebar > .sidebar-links > .sidebar-link + .sidebar-link {
+	padding-top: 0.5rem !important;
+}
+
+#app > div > main > div > div.content > div {
+	max-width: 100%;
 }

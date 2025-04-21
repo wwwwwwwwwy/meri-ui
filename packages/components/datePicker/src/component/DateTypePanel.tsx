@@ -62,7 +62,7 @@ const DateTypePanel = defineComponent({
 
         // 手动设置了看板的默认选中年月
         let panelDefaultDate = attrs.panelDefaultDate as string
-        attrs.yearSelectHide && (panelDefaultDate = `2024.${panelDefaultDate}`)
+        attrs.yearSelectHide && panelDefaultDate && (panelDefaultDate = `2024.${panelDefaultDate}`)
         if (panelDefaultDate && dayjs(panelDefaultDate).isValid()) {
             selectedYear.value = dayjs(panelDefaultDate).year().toString()
             selectedMonth.value = (dayjs(panelDefaultDate).month() + 1).toString()
@@ -82,7 +82,6 @@ const DateTypePanel = defineComponent({
         month && (selectedMonth.value = month);
         date && (selectedDate.value = date);
         if (props.isRange) {
-
             startTimeResult.value = start && attrs.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start;
             endTimeResult.value = end && attrs.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end;
         } else {
@@ -105,19 +104,57 @@ const DateTypePanel = defineComponent({
         }
 
         /*计算属性 - start*/
+        // scope开始结束时间
+        const rScope = computed(() => {
+            const iScopeStart = attrs.scopeStart && attrs.scopeStart?.split(' ')?.length ? attrs.scopeStart?.split(' ')[0] : ''
+            const iScopeEnd = attrs.scopeEnd && attrs.scopeEnd?.split(' ')?.length ? attrs.scopeEnd?.split(' ')[0] : ''
+            const scopeStart = iScopeStart && dayjs(iScopeStart as string).isValid() ? dayjs(iScopeStart as string).format('YYYY.MM.DD') : ''
+            const scopeEnd = iScopeEnd && dayjs(iScopeEnd as string).isValid() ? dayjs(iScopeEnd as string).format('YYYY.MM.DD') : ''
+            return {
+                start: scopeStart,
+                end: scopeEnd
+            }
+        })
+
+        // 年月下拉选择左右切换箭头是否禁用
+        const switchArrowDisabled = computed(() => {
+            const rScopeDate = rScope.value.start ? dayjs(rScope.value.start).format('YYYY.MM') : ''
+            const eScopeDate = rScope.value.end ? dayjs(rScope.value.end).format('YYYY.MM') : ''
+            const rScopeYear = rScope.value.start ? dayjs(rScope.value.start).format('YYYY') : ''
+            const eScopeYear = rScope.value.end ? dayjs(rScope.value.end).format('YYYY') : ''
+            return {
+                yearLeftDisabled: rScope.value.start && parseInt(selectedYear.value) - 1 < parseInt(rScopeYear),
+                yearRightDisabled: rScope.value.end && parseInt(selectedYear.value) + 1 > parseInt(eScopeYear),
+                monthLeftDisabled: rScopeDate && dayjs(`${selectedYear.value}.${parseInt(selectedMonth.value) - 1}`).isBefore(rScopeDate),
+                monthRightDisabled: eScopeDate && dayjs(`${selectedYear.value}.${parseInt(selectedMonth.value) + 1}`).isAfter(eScopeDate)
+            }
+        })
+
         // 年份列表
         let years = computed(() => {
+            const rScopeYear = rScope.value.start ? dayjs(rScope.value.start).format('YYYY') : ''
+            const eScopeYear = rScope.value.end ? dayjs(rScope.value.end).format('YYYY') : ''
             let list = [];
             for (let i = 1900; i <= 2050; i++) {
-                list.push({id: i.toString(), name: `${i}年`});
+                list.push({
+                    id: i.toString(),
+                    name: `${i}年`,
+                    disabled: (rScopeYear && i < parseInt(rScopeYear)) || (eScopeYear && i > parseInt(eScopeYear))
+                });
             }
             return list;
         })
         // 月份列表
         let months = computed(() => {
+            const rScopeDate = rScope.value.start ? dayjs(rScope.value.start).format('YYYY.MM') : ''
+            const eScopeDate = rScope.value.end ? dayjs(rScope.value.end).format('YYYY.MM') : ''
             let list = [];
             for (let i = 1; i <= 12; i++) {
-                list.push({id: i.toString(), name: `${i}月`});
+                list.push({
+                    id: i.toString(),
+                    name: `${i}月`,
+                    disabled: (rScopeDate && dayjs(`${selectedYear.value}.${i}`).isBefore(dayjs(rScopeDate))) || (eScopeDate && dayjs(`${selectedYear.value}.${i}`).isAfter(dayjs(eScopeDate)))
+                });
             }
             return list;
         })
@@ -178,12 +215,11 @@ const DateTypePanel = defineComponent({
                 }
                 // 3.判断是否禁用
                 if (item.value) {
-                    const iScopeStart = attrs.scopeStart && attrs.scopeStart?.split(' ')?.length ? attrs.scopeStart?.split(' ')[0] : ''
-                    const iScopeEnd = attrs.scopeEnd && attrs.scopeEnd?.split(' ')?.length ? attrs.scopeEnd?.split(' ')[0] : ''
-                    const scopeStart = iScopeStart && dayjs(iScopeStart as string).isValid() ? dayjs(iScopeStart as string).format('YYYY.MM.DD') : ''
+                    const scopeStart = rScope.value.start
+                    const scopeEnd = rScope.value.end
                     const actualValue = `${item.actualYear}.${item.actualMonth}.${item.value}`;
                     item.disabled = (!!scopeStart && dayjs(actualValue).isBefore(dayjs(scopeStart))) ||
-                        (!!iScopeEnd && dayjs(actualValue).isAfter(dayjs(iScopeEnd as string)))
+                        (!!scopeEnd && dayjs(actualValue).isAfter(dayjs(scopeEnd as string)))
 
                     // 日范围且maxAllowedDays存在
                     let maxAllowedDays: number = attrs.maxAllowedDays ? (attrs.maxAllowedDays as number - 1) : 0;
@@ -265,6 +301,23 @@ const DateTypePanel = defineComponent({
                 emit('change', {startTime, endTime}, selectValue, type);
             }
         }
+
+        // 帮助 - 年份切换时，重新设置选中月份
+        const helpResetSelectMonth = () => {
+            const rScopeYear = rScope.value.start ? dayjs(rScope.value.start).format('YYYY') : ''
+            const eScopeYear = rScope.value.end ? dayjs(rScope.value.end).format('YYYY') : ''
+            const rScopeMonth = rScope.value.start ? dayjs(rScope.value.start).month() + 1 : ''
+            const eScopeMonth = rScope.value.end ? dayjs(rScope.value.end).month() + 1 : ''
+            //1. 切换到scope开始时间所在年份
+            if (rScopeMonth && rScopeYear === selectedYear.value && parseInt(selectedMonth.value) < rScopeMonth) {
+                selectedMonth.value = rScopeMonth.toString()
+            }
+            //2. 切换到scope结束时间所在年份
+            if (eScopeMonth && eScopeYear === selectedYear.value && parseInt(selectedMonth.value) > eScopeMonth) {
+                selectedMonth.value = '1'
+            }
+        }
+
         // 事件 - 年份切换
         const handleYearChange = (type: string) => {
             const year = parseInt(selectedYear.value);
@@ -274,6 +327,7 @@ const DateTypePanel = defineComponent({
             if (type === 'add' && year < 2050) {
                 selectedYear.value = (year + 1).toString();
             }
+            helpResetSelectMonth()
         }
         // 事件 - 月份切换
         const handleMonthChange = (type: string) => {
@@ -329,6 +383,16 @@ const DateTypePanel = defineComponent({
                             })}
                         </div>
                     )
+                },
+                nodeSlot: (node: any) => {
+                    return (node.disabled ? <m-popover
+                        content={attrs.scopeDisabledTipsText}
+                        theme="darkTransparent"
+                        show-arrow={false}
+                        enterable={false}
+                    >
+                        <span class="date-picker-select-node">{node.name}</span>
+                    </m-popover> : <span class="date-picker-select-node">{node.name}</span>)
                 }
             }
 
@@ -348,7 +412,48 @@ const DateTypePanel = defineComponent({
                             })}
                         </div>
                     )
+                },
+                nodeSlot: (node: any) => {
+                    return (node.disabled ? <m-popover
+                        content={attrs.scopeDisabledTipsText}
+                        theme="darkTransparent"
+                        show-arrow={false}
+                        enterable={false}
+                    >
+                        <span class="date-picker-select-node">{node.name}</span>
+                    </m-popover> : <span class="date-picker-select-node">{node.name}</span>)
                 }
+            }
+
+            const getSwitchArrowUI = (type: string, disabled: any, status: string) => {
+                let activeDom = (<div class="arrow-icon-box">
+                    {status === 'minus' ? <IconMeriComponentArrowLeft
+                        color="#8B949E"
+                        onClick={() => {
+                            type === 'year' ? handleYearChange(status) : handleMonthChange('minus')
+                        }}
+                    /> : <IconMeriComponentArrowRight
+                        color="#8B949E"
+                        onClick={() => {
+                            type === 'year' ? handleYearChange(status) : handleMonthChange('add')
+                        }}
+                    />
+                    }
+                </div>);
+                let disabledDom = (
+                    <m-popover
+                        content={attrs.scopeDisabledTipsText}
+                        theme="darkTransparent"
+                        show-arrow={false}
+                        enterable={false}
+                    >
+                        <div class="arrow-icon-box disabled">
+                            {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
+                                <IconMeriComponentArrowRight color="#e1e5eb"/>}
+                        </div>
+                    </m-popover>
+                );
+                return disabled ? disabledDom : activeDom
             }
 
 
@@ -358,55 +463,28 @@ const DateTypePanel = defineComponent({
                     <div class={['m-date-panel__content_header', attrs.yearSelectHide ? '' : 'date']}>
                         {/*切换年*/}
                         {!attrs.yearSelectHide && (<div class="year">
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowLeft
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleYearChange('minus')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI('year', switchArrowDisabled.value.yearLeftDisabled, 'minus')}
                             <MSelect
-                                menuSize="min"
+                                size="auto"
                                 v-slots={yearSelectSlot}
                                 v-model={selectedYear.value}
                                 options={years.value}
                                 virtual
+                                onChange={helpResetSelectMonth}
                             />
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowRight
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleYearChange('add')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI('year', switchArrowDisabled.value.yearRightDisabled, 'add')}
                         </div>)}
                         {/*切换月*/}
                         <div class="month">
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowLeft
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleMonthChange('minus')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI('month', switchArrowDisabled.value.monthLeftDisabled, 'minus')}
                             <MSelect
-                                menuSize="min"
+                                size="auto"
                                 virtual
                                 v-slots={monthSelectSlot}
                                 v-model={selectedMonth.value}
                                 options={months.value}
                             />
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowRight
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleMonthChange('add')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI('month', switchArrowDisabled.value.monthRightDisabled, 'add')}
                         </div>
                     </div>
                     <div class="m-date-panel__content_body">

@@ -7,7 +7,7 @@ export const FlexibleOverlay = defineComponent({
 	name: 'MFlexibleOverlay',
 	inheritAttrs: false,
 	props: flexibleOverlayProps,
-	emits: ['update:modelValue', 'positionChange'],
+	emits: ['update:modelValue', 'positionChange', 'scrollChange'],
 	setup(props: FlexibleOverlayProps, { slots, attrs, emit, expose }) {
 		const { arrowRef, overlayRef, updatePosition, placement } = useOverlay(props, emit)
 		// 设置z-index
@@ -23,7 +23,7 @@ export const FlexibleOverlay = defineComponent({
 			props.modelValue || props.displayDirective === 'show' ? (
 				<div
 					ref={overlayRef}
-					placement={placement.value}
+					data-placement={placement.value}
 					class="m-flexible-overlay"
 					style={{ 'z-index': zIndex.value, display: props.modelValue ? '' : 'none' } as CSSProperties}
 					{...attrs}

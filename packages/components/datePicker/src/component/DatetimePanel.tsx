@@ -139,7 +139,7 @@ const DatetimePanel = defineComponent({
                             size="small"
                             class="m-date-time-panel__btn_cancel"
                             onClick={handleCancle}
-                        >取消</MButton>
+                        >{attrs.cancelBtnText}</MButton>
                         {
                             !dateResult.value.length ? <m-tips
                                 content={attrs.disabledTips}
@@ -150,7 +150,7 @@ const DatetimePanel = defineComponent({
                                     disabled
                                     type="primary"
                                     size="small"
-                                >确定</MButton>
+                                >{attrs.confirmBtnText}</MButton>
                             </m-tips> : <MButton
                                 type="primary"
                                 size="small"

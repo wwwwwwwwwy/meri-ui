@@ -1,10 +1,3 @@
-/*
- * @Author: yaoyujian
- * @Date: 2021-08-15 23:56:12
- * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2025-02-26 17:23:14
- * @Description: 横幅组件
- */
 import {
 	defineComponent,
 	computed,
@@ -17,8 +10,8 @@ import {
 	toRefs,
 	Teleport,
 	CSSProperties,
-	watch,
-	Fragment
+	Fragment,
+	watch
 } from 'vue'
 import { IconMeriComponentDialogWarning, IconMeriComponentDialogDelete, IconMeriActionClose } from 'meri-icon'
 import ModalProps from './ModalProps'
@@ -45,9 +38,6 @@ const Modal = defineComponent({
 				}
 			}
 		)
-
-		onUnmounted(removeBodyAdditions)
-		// const zIndex = ref(props.zIndex || useZIndex().nextZIndex())
 		const { visible, type, autoClose } = toRefs(props)
 
 		onMounted(() => {
@@ -65,6 +55,7 @@ const Modal = defineComponent({
 		})
 
 		onUnmounted(() => {
+			removeBodyAdditions()
 			window.removeEventListener('resize', updateBodyHeight)
 		})
 
@@ -102,8 +93,6 @@ const Modal = defineComponent({
 			if (el) {
 				const { scrollHeight, clientHeight } = el
 				bool = scrollHeight > clientHeight
-			} else {
-				// console.error("el is null")
 			}
 			isScroll.value = bool
 		}
@@ -126,44 +115,38 @@ const Modal = defineComponent({
 			initScroll()
 		})
 
-		const topYRef = computed(() => {
-			let unit = ''
-			if (parseInt(props.topY) === NaN) return
-			if (parseInt(props.topY) && typeof props.topY === 'string') {
-				if (props.topY.endsWith('%')) {
-					unit = '%'
-				} else {
-					unit = 'px'
+		const processedValue = computed(() => {
+			if (typeof props.topY === 'number') {
+				return `${props.topY}px`
+			} else if (typeof props.topY === 'string') {
+				const pxRegex = /^\d+px$/
+				const percentRegex = /^\d+%$/
+				if (pxRegex.test(props.topY)) {
+					return props.topY
+				} else if (percentRegex.test(props.topY)) {
+					return props.topY
 				}
-			} else {
-				if (props.topY.toString().endsWith('%')) {
-					unit = '%'
-				} else {
-					unit = 'px'
-				}
+				return `${props.topY}px`
 			}
-			return {
-				topY: parseInt(props.topY),
-				unit: unit
-			}
+			return '0px'
 		})
 
-		const headerContent = ref(null)
-		const footerContent = ref(null)
+		const headerContent = ref<HTMLElement | null>(null)
+		const footerContent = ref<HTMLElement | null>(null)
 		const offsetHeight = ref(0)
 		const updateBodyHeight = () => {
-			offsetHeight.value = document.body.offsetHeight
+			offsetHeight.value = window.innerHeight
 		}
 
 		const defaultHeightRef = computed(() => {
+			const percentRegex = /^\d+%$/
 			const headerHeight = headerContent.value?.offsetHeight ?? 0
 			const footerHeight = footerContent.value?.offsetHeight ?? 0
 			let topYHeight, defaultHeight
-			if (parseInt(props.topY)) {
-				topYHeight =
-					topYRef.value.unit === '%'
-						? (topYRef.value.topY / 100) * offsetHeight?.value * 2
-						: topYRef.value.topY * 2
+			if (parseInt(processedValue.value)) {
+				topYHeight = percentRegex.test(processedValue.value)
+					? (parseInt(processedValue.value) / 100) * offsetHeight?.value * 2
+					: parseInt(processedValue.value) * 2
 			} else {
 				if (props.alignCenter) {
 					topYHeight = (10 / 100) * offsetHeight.value * 2
@@ -178,7 +161,7 @@ const Modal = defineComponent({
 					defaultHeight = props.height
 				}
 			} else {
-				if (parseInt(props.topY)) {
+				if (parseInt(processedValue.value)) {
 					defaultHeight = offsetHeight?.value - (headerHeight + footerHeight + topYHeight)
 				}
 			}
@@ -186,14 +169,14 @@ const Modal = defineComponent({
 		})
 
 		const maxHeightRef = computed(() => {
+			const percentRegex = /^\d+%$/
 			const headerHeight1 = headerContent.value?.offsetHeight ?? 0
 			const footerHeight1 = footerContent.value?.offsetHeight ?? 0
 			let topYHeight, maxHeight
-			if (parseInt(props.topY)) {
-				topYHeight =
-					topYRef.value.unit === '%'
-						? (topYRef.value.topY / 100) * offsetHeight?.value * 2
-						: topYRef.value.topY * 2
+			if (parseInt(processedValue.value)) {
+				topYHeight = percentRegex.test(processedValue.value)
+					? (parseInt(processedValue.value) / 100) * offsetHeight?.value * 2
+					: parseInt(processedValue.value) * 2
 			} else {
 				if (props.alignCenter) {
 					topYHeight = (10 / 100) * offsetHeight.value * 2
@@ -209,15 +192,25 @@ const Modal = defineComponent({
 			}
 			return `${maxHeight}px`
 		})
+		const ContentComponent = () => {
+			const content = slots.content?.({ maxHeight: maxHeightRef?.value ?? 0 })
+			const footer = slots.contentFooter?.() ?? null
+
+			return (
+				<div
+					class={['m-modal-full-content', props.contentClassName]}
+					ref="content"
+					style={{ minHeight: '0px' }}
+				>
+					{content}
+					{footer}
+				</div>
+			)
+		}
 
 		return () => {
 			const mainHandleClassList: string[] = []
-			if (isScroll.value) {
-				mainHandleClassList.push('m-main-handle-shadow')
-			} else {
-				mainHandleClassList.push('m-main-handle-line')
-			}
-
+			mainHandleClassList.push(isScroll.value ? 'm-main-handle-shadow' : 'm-main-handle-line')
 			// 全局弹窗
 			const full = () => {
 				return (
@@ -246,26 +239,11 @@ const Modal = defineComponent({
 							{/* 内容区域 */}
 							{props.needScrollbar ? (
 								<m-scrollbar {...props.scrollbarAttrs}>
-									<div
-										class={['m-modal-full-content', props.contentClassName]}
-										ref="content"
-										style={{ minHeight: 0 + 'px' }}
-									>
-										{slots.content?.({maxHeight: maxHeightRef?.value})}
-										{slots.contentFooter?.()}
-									</div>
+									<ContentComponent />
 								</m-scrollbar>
 							) : (
-								<div
-									class={['m-modal-full-content', props.contentClassName]}
-									ref="content"
-									style={{ minHeight: 0 + 'px' }}
-								>
-									{slots.content?.({ maxHeight: maxHeightRef?.value })}
-									{slots.contentFooter?.()}
-								</div>
+								<ContentComponent />
 							)}
-
 							{/* 底部操作区域 */}
 							{slots.footer && props?.footer ? (
 								<footer class={['m-full-handle', 'm-full-handle-shadow']}>{slots.footer?.()}</footer>
@@ -297,7 +275,7 @@ const Modal = defineComponent({
 
 						<div class="m-modal-content">
 							<section class="m-modal-content-main-text">
-								{slots.content ? slots.content({maxHeight: maxHeightRef?.value}) : props.content}
+								{slots.content ? slots.content({ maxHeight: maxHeightRef?.value }) : props.content}
 							</section>
 						</div>
 						{slots.footer ? (
@@ -320,8 +298,8 @@ const Modal = defineComponent({
 					// 设置弹窗宽度
 					width: props.width ? `${props.width}px` : void 0,
 					maxWidth: props?.maxWidth,
-					top: parseInt(props.topY) ? `${topYRef.value?.topY}${topYRef.value?.unit}` : void 0,
-					transform: props.alignCenter && parseInt(props.topY) ? 'translateX(-50%)' : void 0
+					top: parseInt(processedValue.value) ? `${processedValue.value}` : void 0,
+					transform: props.alignCenter && parseInt(processedValue.value) ? 'translateX(-50%)' : void 0
 				}
 
 				if (props.footer) {
@@ -408,7 +386,7 @@ const Modal = defineComponent({
 									ref={contentRef}
 									style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}
 								>
-									{slots.content?.({maxHeight: maxHeightRef?.value})}
+									{slots.content?.({ maxHeight: maxHeightRef?.value })}
 								</div>
 							</m-scrollbar>
 						) : (
@@ -421,7 +399,7 @@ const Modal = defineComponent({
 								ref={contentRef}
 								style={{ height: defaultHeightRef?.value, maxHeight: maxHeightRef?.value }}
 							>
-								{slots.content?.({maxHeight: maxHeightRef?.value})}
+								{slots.content?.({ maxHeight: maxHeightRef?.value })}
 							</div>
 						)}
 
@@ -461,7 +439,13 @@ const Modal = defineComponent({
 			return (
 				<div class="m-modal">
 					<Teleport to={props.appendTo}>
-						<Transition name="m-model-bg-show">
+						<Transition
+							name={
+								type.value === 'info' || type.value === 'error'
+									? 'm-model-bg-show-type'
+									: 'm-model-bg-show'
+							}
+						>
 							{visible.value ? bg(() => create_modal()) : null}
 						</Transition>
 					</Teleport>

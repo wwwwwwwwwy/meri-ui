@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-28 17:38:25
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2025-01-10 17:04:14
+ * @LastEditTime: 2025-04-08 14:52:08
  */
 import { computed, defineComponent, Fragment, h, ref } from 'vue'
 import Popover from '../../popover'
@@ -163,7 +163,6 @@ export default defineComponent({
 				onHide={this.hide}
 				transition="m-select-zoom"
 				display-directive="if"
-				width={this.contentRef?.clientWidth + 'px'}
 				allowNesting={false}
 				{...this.$attrs}
 			>

@@ -898,15 +898,25 @@ const Tree = defineComponent({
         //全选操作
         const checkAll=(status?:boolean)=>{
             if(!props.multiple)return
-            if(status!==undefined){
-                treeChangeField(source.value,'checked',status?'checked':'uncheck')
-            }else{
-                if(nodeList.value.some(node=>node.checked==='uncheck' && !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage))){
-                    treeChangeField(source.value,'checked','checked')
-                }else{
-                    treeChangeField(source.value,'checked','uncheck')
-                }
+            
+            // 获取所有非禁用节点（可选节点）
+            const selectableNodes = nodeList.value.filter(node => 
+                !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length === 0)) || !props.lastStage)
+            );
+            
+            if(selectableNodes.length === 0) return;
+            
+            if(status !== undefined) {
+                // 如果明确指定了状态，则直接设置
+                treeChangeField(source.value, 'checked', status ? 'checked' : 'uncheck')
+            } else {
+                // 检查是否所有可选节点都已选中
+                const allSelectableChecked = selectableNodes.every(node => node.checked === 'checked');
+                
+                // 如果所有可选节点都已选中，则取消全选，否则全选
+                treeChangeField(source.value, 'checked', allSelectableChecked ? 'uncheck' : 'checked')
             }
+            
             updateSelected()
             emitChange()
         }

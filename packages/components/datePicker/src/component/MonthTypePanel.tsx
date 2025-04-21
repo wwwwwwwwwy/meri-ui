@@ -80,7 +80,11 @@ const MonthTypePanel = defineComponent({
         let years = computed(() => {
             let list = [];
             for (let i = 1900; i <= 2050; i++) {
-                list.push({id: i.toString(), name: `${i}年`});
+                list.push({
+                    id: i.toString(),
+                    name: `${i}年`,
+                    disabled:(!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) || (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string))
+                });
             }
             return list;
         })
@@ -100,6 +104,7 @@ const MonthTypePanel = defineComponent({
             }
             return _.chunk(list, 3);
         })
+
         /*计算属性 - end*/
 
         // 监听绑定值的变化
@@ -170,6 +175,33 @@ const MonthTypePanel = defineComponent({
 
         /*事件 - 结束*/
 
+        const getSwitchArrowUI = (disabled: any, status: string) => {
+            let activeDom = (<div class="arrow-icon-box">
+                {status === 'minus' ? <IconMeriComponentArrowLeft
+                    color="#8B949E"
+                    onClick={() => {handleYearChange(status)}}
+                /> : <IconMeriComponentArrowRight
+                    color="#8B949E"
+                    onClick={() => {handleYearChange(status)}}
+                />
+                }
+            </div>);
+            let disabledDom = (
+                <m-popover
+                    content={attrs.scopeDisabledTipsText}
+                    theme="darkTransparent"
+                    show-arrow={false}
+                    enterable={false}
+                >
+                    <div class="arrow-icon-box disabled">
+                        {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
+                            <IconMeriComponentArrowRight color="#e1e5eb"/>}
+                    </div>
+                </m-popover>
+            );
+            return disabled ? disabledDom : activeDom
+        }
+
         const renderUI = () => {
             // 年下拉框插槽内容
             const yearSelectSlot = {
@@ -184,6 +216,16 @@ const MonthTypePanel = defineComponent({
                             })}
                         </div>
                     )
+                },
+                nodeSlot: (node: any) => {
+                    return (node.disabled ? <m-popover
+                        content={attrs.scopeDisabledTipsText}
+                        theme="darkTransparent"
+                        show-arrow={false}
+                        enterable={false}
+                    >
+                        <span class="date-picker-select-node">{node.name}</span>
+                    </m-popover> : <span class="date-picker-select-node">{node.name}</span>)
                 }
             }
 
@@ -193,29 +235,15 @@ const MonthTypePanel = defineComponent({
                     <div class={['m-date-panel__content_header']}>
                         {/*切换年*/}
                         <div class="year">
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowLeft
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleYearChange('minus')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI(!!attrs.scopeStart && parseInt(selectedYear.value) - 1 < parseInt(attrs.scopeStart as string),'minus')}
                             <MSelect
-                                menuSize="min"
+                                size="auto"
                                 v-slots={yearSelectSlot}
                                 v-model={selectedYear.value}
                                 options={years.value}
                                 virtual
                             />
-                            <div class="arrow-icon-box">
-                                <IconMeriComponentArrowRight
-                                    color="#8B949E"
-                                    onClick={() => {
-                                        handleYearChange('add')
-                                    }}
-                                />
-                            </div>
+                            {getSwitchArrowUI(!!attrs.scopeEnd && parseInt(selectedYear.value) + 1 > parseInt(attrs.scopeEnd as string),'add')}
                         </div>
                     </div>
                     <div class="m-date-panel__content_body">

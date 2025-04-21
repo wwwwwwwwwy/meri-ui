@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-06-13 11:11:48
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-03
+ * @LastEditTime: 2025-04-16
  */
 import { defineComponent, h, ref, computed, inject, nextTick, watch, Teleport,watchEffect,onMounted } from 'vue'
 import { templateRef, onClickOutside, useFocus, useElementHover } from '@vueuse/core'
@@ -136,7 +136,7 @@ const SelectHeader = defineComponent({
 		})
 
 		const getIsShowNoBorderHover = computed(() => {
-			return isHovered.value && !props.disabled && props.noborder ? true : false
+			return (isHovered.value || isActive.value) && !props.disabled && props.noborder ? true : false
 		})
 
 		const getHideNum = computed(() => {
@@ -214,25 +214,25 @@ const SelectHeader = defineComponent({
 		const showValueWidth = ref(0)
 		// 计算tag最大宽度，若设置最大tag宽度超出触发器宽度，则取显示区宽度
 		const maxTagWidth = computed(()=>{
-			let contentWdith = selectInnerTagsRef.value?.offsetWidth || (getSize.value-42)
-			return props.maxTagWidth>contentWdith - 8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40?contentWdith-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40:props.maxTagWidth
+			let contentWidth = props.maxWidth && props.size==='auto'?props.maxWidth:selectInnerTagsRef.value?.getBoundingClientRect().width || (getSize.value-42)
+			return props.maxTagWidth>contentWidth - 8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40?contentWidth-8 - (Math.floor(Math.log10(Math.abs(getHideNum.value))) + 1)*4 - 40:props.maxTagWidth
 		})
 		// 重新计算回显tag数量
 		watchEffect(() => {
 			if(props.mode === 'tags'){
 				const items = SelectItems.value
 				nextTick(()=>{
-					let contentWidth = selectInnerTagsRef.value?.offsetWidth || target.value?.offsetWidth-42
+					let contentWidth =props.maxWidth && props.size==='auto'?props.maxWidth:(selectInnerTagsRef.value?.getBoundingClientRect().width || target.value?.getBoundingClientRect().width - 42)
 					let computedVisibleTags = computedVisibleTagsRef.value
-					let endTagWidth = computedVisibleTags?.children[computedVisibleTags?.children.length-1].offsetWidth
+					let endTagWidth = computedVisibleTags?.children[computedVisibleTags?.children.length-1].getBoundingClientRect().width
 					let targetWidth = contentWidth - endTagWidth
 					showValueWidth.value = targetWidth
-					let currentWidth = computedVisibleTags?.offsetWidth + (items.length-1) * 4 - endTagWidth
+					let currentWidth = computedVisibleTags?.getBoundingClientRect().width + (items.length-1) * 4 - endTagWidth
 					if(currentWidth>targetWidth && items.length>1){
 						let index = 0;
 						let width = 0;
 						for(let i = 0;i<Array.from(computedVisibleTags?.children).length;i++){
-							width += Array.from(computedVisibleTags?.children)[i].offsetWidth + 4;
+							width += Array.from(computedVisibleTags?.children)[i].getBoundingClientRect().width + 4;
 							if(width>targetWidth){
 								index = i;
 								break;

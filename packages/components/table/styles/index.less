@@ -61,8 +61,8 @@
     flex-flow: column nowrap;
 
 
-	
-	
+
+
 	&-list{
 		padding: 4px 4px;
 		overflow-x: hidden;
@@ -75,12 +75,12 @@
 			flex-flow: row nowrap;
 			justify-content: flex-start;
 			align-items: center;
-			padding: 0 0 0 32px;
+			padding: 0 0 0 12px;
 			cursor: pointer;
 			border-radius: 4px;
 	
 			&-img {
-				position: absolute;
+				// position: absolute;
 				left: 0;
 				width: 6px;
 				height: 11px;
@@ -101,15 +101,19 @@
 			.column-item-img {
 				display: block;
 				cursor: pointer;
-				margin: 0 8px;
+				margin: 0 8px 0 0;
 				height: 16px;
 				width: 16px;
 				object-fit: contain;
 			}
 			&:hover {
 				background: rgb(236,239,240);
-				
-	
+			}
+
+			&.column-item-ghost{
+				background: var(--gray-0) !important;
+				box-shadow: var(--shadow-2) !important;
+				opacity: 1 !important;
 			}
 		}
 	

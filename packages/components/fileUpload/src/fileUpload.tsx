@@ -64,14 +64,14 @@ const FileUpload = defineComponent({
 		// 文件上传的DOM
 		const refFile = ref<HTMLInputElement>()
 		// 当前的文件列表
-		let files = reactive<FileType[]>([])
+		let files = ref<FileType[]>([])
 
 		let showFiles = reactive<FileType[]>([])
 		let showPreview = ref(false)
 
 		// 同步外部参数中的文件列表
 		const synchronizationFiles = (propsFiles: FileType[]) => {
-			files = propsFiles.map(item => {
+			files.value = propsFiles.map(item => {
 				let { name, file, key = '', src = '', size = 0, suffix, type, ...there } = item
 
 				return {
@@ -83,8 +83,8 @@ const FileUpload = defineComponent({
 					type,
 					suffix: suffix ? suffix : getSuffixByName(name),
 					progress: 100,
+					state: 'resolve',
 					...there,
-					state: 'resolve'
 				}
 			})
 		}
@@ -97,10 +97,12 @@ const FileUpload = defineComponent({
 
 		watch([propsFiles], ([propsFiles]) => {
 			synchronizationFiles(propsFiles)
+		}, {
+			deep: true
 		})
 
 		const uploadBtnDisabled = computed(() => {
-			return disabled.value || (!!limit.value && files.length >= limit.value)
+			return disabled.value || (!!limit.value && files.value.length >= limit.value)
 		})
 
 		// 上传方法
@@ -139,7 +141,6 @@ const FileUpload = defineComponent({
 		}
 
 		const getSrc = (item: FileType) => {
-			debugger
 			let src = ''
 
 			if (item.src) {
@@ -186,7 +187,7 @@ const FileUpload = defineComponent({
 				const fileList = Array.from(refFile.value.files)
 					.filter((file, index) => {
 						// 判断文件超出数量限制, 超出的部分直接截断
-						return !limit.value || index + files.length < limit.value
+						return !limit.value || index + files.value.length < limit.value
 					})
 					.map(file => {
 						const item: FileType = {
@@ -221,23 +222,28 @@ const FileUpload = defineComponent({
 
 				// 清空当前的文件
 				refFile.value.value = ''
+
+				const PromiseAll = [];
 				// 返回当前的文件集合
 				for (const file of fileList) {
-					files.push(file)
+					files.value.push(file)
 					const upload_method = props.upload || upload
-					await upload_method(file)
+
+					PromiseAll.push(upload_method(file));
 				}
 
-				emit('upload', files, fileList)
-				emit('update:files', files)
+				await Promise.all(PromiseAll);
+
+				emit('upload', files.value, fileList)
+				emit('update:files', files.value)
 				nextTick(() => {
-					FormItemContext && FormItemContext?.validate('change').catch(() => {})
+					FormItemContext && FormItemContext?.validate('change').catch(() => { })
 				})
 			}
 		}
 
 		expose({
-			files,
+			files: files.value,
 			input: refFile
 		})
 
@@ -276,7 +282,7 @@ const FileUpload = defineComponent({
 					>
 						<div class="m-file-upload-btn">
 							点击上传
-							<span class="desc">{`${files.length || 0}/${limit.value || 1}`}</span>
+							<span class="desc">{`${files.value.length || 0}/${limit.value || 1}`}</span>
 							{renderUploadInput(false)}
 						</div>
 					</Button>
@@ -293,9 +299,8 @@ const FileUpload = defineComponent({
 							<span class="m-file-upload-drag-title-icon">
 								<DropIcon></DropIcon>
 							</span>
-							{`${dropTitle.value || '点击或将文件拖拽到此处上传'} ${files.length || 0}/${
-								limit.value || 1
-							}`}
+							{`${dropTitle.value || '点击或将文件拖拽到此处上传'} ${files.value.length || 0}/${limit.value || 1
+								}`}
 						</div>
 						<div class="m-file-upload-drag-desc" title={desc}>
 							{dropContent.value || accepts.value ? desc : ''}
@@ -323,7 +328,7 @@ const FileUpload = defineComponent({
 
 			// 预览当前图片
 			const previewImage = (item: FileType) => {
-				debugger
+
 				if (item.state === 'reject') return
 
 				if (isPdfByType(item)) {
@@ -369,7 +374,7 @@ const FileUpload = defineComponent({
 			const renderFileList = (items: FileType[]) => {
 				// 删除下载项
 				const remove = (item: FileType) => {
-					
+
 					const index = items.indexOf(item)
 					if (index != -1) {
 						items.splice(index, 1)
@@ -415,7 +420,7 @@ const FileUpload = defineComponent({
 											class="m-file-upload-list-item-file-delete"
 											onClick={withModifiers(() => remove(item), ['stop'])}
 										>
-											<IconMeriActionClose size={16}></IconMeriActionClose>
+											<IconMeriActionClose size={14}></IconMeriActionClose>
 										</div>
 									) : null}
 
@@ -467,7 +472,7 @@ const FileUpload = defineComponent({
 							class="m-file-upload-list-item-file-operate-icon"
 							onClick={withModifiers(() => upload(item), ['stop'])}
 						>
-							<IconMeriActionRefresh size={16}></IconMeriActionRefresh>
+							<IconMeriActionRefresh size={14}></IconMeriActionRefresh>
 						</div>
 					)
 				}
@@ -478,7 +483,7 @@ const FileUpload = defineComponent({
 							class="m-file-upload-list-item-file-operate-icon"
 							onClick={withModifiers(() => download(item), ['stop'])}
 						>
-							<IconMeriActionDownload size={16}></IconMeriActionDownload>
+							<IconMeriActionDownload size={14}></IconMeriActionDownload>
 						</div>
 					)
 				}
@@ -496,7 +501,7 @@ const FileUpload = defineComponent({
 						</div>
 					) : null}
 
-					{renderFileList(files)}
+					{renderFileList(files.value)}
 
 					{/* 展示图片 */}
 					{showPreview.value ? (

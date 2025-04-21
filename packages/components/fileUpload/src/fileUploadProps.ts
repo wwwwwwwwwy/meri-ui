@@ -29,7 +29,7 @@ export type FileType = {
 	// 当前文件对象
 	file?: File
 	// 状态
-	state: 'wait' | 'pending' | 'resolve' | 'reject'
+	state?: 'wait' | 'pending' | 'resolve' | 'reject'
 	// 进度
 	progress?: number
 	// 校验失败的信息

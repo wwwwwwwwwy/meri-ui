@@ -22,7 +22,7 @@ export default defineComponent({
           key: "brown's hotel, london"
         },
         {
-          label: '袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月',
+          label: '袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月袭月11111111111',
           key: 'atlantis nahamas, nassau'
         },
         {
@@ -30,7 +30,7 @@ export default defineComponent({
           key: 'the beverly hills hotel, los angeles'
         },
         {
-          label: '他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知',
+          label: '他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知他知自行车自行车行政村这些',
           key: 'marina bay sands2'
         },
         {

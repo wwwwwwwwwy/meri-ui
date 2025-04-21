@@ -273,17 +273,23 @@
 }
 
 .m-model-bg-show-enter-active,
-.m-model-bg-show-leave-active {
+.m-model-bg-show-leave-active,
+.m-model-bg-show-type-enter-active,
+.m-model-bg-show-type-leave-active {
     transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
 }
 
 .m-model-bg-show-enter-from,
-.m-model-bg-show-leave-to {
+.m-model-bg-show-leave-to,
+.m-model-bg-show-type-enter-from,
+.m-model-bg-show-type-leave-to {
     opacity: 0;
 }
 
 .m-model-bg-show-enter-active .m-modal-window,
-.m-model-bg-show-leave-active .m-modal-window {
+.m-model-bg-show-leave-active .m-modal-window,
+.m-model-bg-show-type-enter-active .m-modal-window,
+.m-model-bg-show-type-leave-active .m-modal-window {
     transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 0.1);
 }
 
@@ -297,5 +303,17 @@
 .m-model-bg-show-enter-from .m-modal-main-align-center,
 .m-model-bg-show-leave-to .m-modal-main-align-center {
     top: calc(50% + 40px);
+    opacity: 0;
+}
+
+.m-model-bg-show-type-enter-from .m-modal-window,
+.m-model-bg-show-type-leave-to .m-modal-window {
+    transform: translate(-50%, 40px);
+    opacity: 0;
+}
+
+.m-model-bg-show-type-enter-from .m-modal-main-align-center,
+.m-model-bg-show-type-leave-to .m-modal-main-align-center {
+    transform: translate(-50%, 40px);
     opacity: 0;
 }
