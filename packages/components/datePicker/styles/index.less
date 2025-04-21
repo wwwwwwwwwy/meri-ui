@@ -401,7 +401,9 @@
 .m-datepicker-zoom-leave-active {
   transition: transform 0.2s, opacity 0.2s;
   transform-origin: center top;
-
+  &[data-placement^='top'] {
+    transform-origin: center bottom;
+  }
   &[placement^='top'] {
     transform-origin: center bottom;
   }

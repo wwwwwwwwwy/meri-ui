@@ -10,8 +10,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 更新日志
 #### 待发版
-   - 组件[日期 DatePicker]新增scope范围外的年月选择、左右切换禁用规则及文案
-   - 组件[级联选择 Cascader]修复无边框模式下width不生效问题；修改无数据时文案
+   - 组件[日期 DatePicker]新增scope范围外的年月选择、左右切换禁用规则及文案、修改弹出动画
+   - 组件[级联选择 Cascader]修复无边框模式下width不生效问题；修改无数据时文案、修改弹出动画
    - 组件[时间选择 TimePicker]扩充width属性，修复内部按钮样式
 #### 3.3.46
    - 组件[日期 DatePicker]年、月选择下拉框改为size=auto
