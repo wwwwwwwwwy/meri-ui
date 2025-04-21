@@ -32,10 +32,10 @@ const TimeSelect = defineComponent({
         }
 
         const itemWith = computed(() => {
-            return props.format.length !== 1 ? '56px' : '124px'
+            return props.format.length !== 1 ? '64px' : '140px'
         })
         const ulWith = computed(() => {
-            return props.format.length !== 1 ? '64px' : '132px'
+            return props.format.length !== 1 ? '72px' : '148px'
         })
         //预渲染time
         const isActive = (v: string, t: string) => {

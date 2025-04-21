@@ -73,6 +73,10 @@ export const TimePickerTriggerProps = {
 		type: Object as PropType<PopoverProps>,
 		default: () => ({})
 	},
+	width:{
+		type: Number as PropType<number>,//触发器宽度
+		default: 208
+	}
 } as const
 
 export const TimePickerProps = {
@@ -136,6 +140,10 @@ export const TimePickerProps = {
 	popoverAttrs: {
 		type: Object as PropType<PopoverProps>,
 		default: () => ({})
+	},
+	width:{
+		type: Number as PropType<number>,//触发器宽度
+		default: 208
 	}
 } as const
 export const TimePickerPanelProps = {
@@ -186,6 +194,6 @@ export const TimePickerPanelProps = {
 	popoverAttrs: {
 		type: Object as PropType<PopoverProps>,
 		default: () => ({})
-	}
+	},
 } as const
 export default TimePickerProps

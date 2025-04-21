@@ -201,11 +201,11 @@ const TimePickerTrigger = defineComponent({
 				//如果是单个时间点或者两个
 				if (props.format.length !== 3) {
 					return {
-						width: props.range ? '304px' : '140px'
+						width: props.range ? '320px' : '156px'
 					}
 				} else {
 					return {
-						width: props.range ? '440px' : '208px'
+						width: props.range ? '456px' : '230px'
 					}
 				}
 			})
@@ -239,6 +239,7 @@ const TimePickerTrigger = defineComponent({
 						onMouseenter={showClearIcon}
 						onMouseleave={hiddenClearIcon}
 						class={Array.from(classNames.value)}
+						style={{ width: props.width+'px'}}
 					>
 						{lefticon}
 						{content}
