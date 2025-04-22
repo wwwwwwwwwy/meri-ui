@@ -327,7 +327,9 @@ const DateTypePanel = defineComponent({
             if (type === 'add' && year < 2050) {
                 selectedYear.value = (year + 1).toString();
             }
-            helpResetSelectMonth()
+            if (year >= 1900 && year <= 2050) {
+                helpResetSelectMonth()
+            }
         }
         // 事件 - 月份切换
         const handleMonthChange = (type: string) => {
@@ -453,7 +455,17 @@ const DateTypePanel = defineComponent({
                         </div>
                     </m-popover>
                 );
-                return disabled ? disabledDom : activeDom
+                let borderDisabledDom = (<div class="arrow-icon-box disabled">
+                    {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
+                        <IconMeriComponentArrowRight color="#e1e5eb"/>}
+                </div>)
+                // 边界情况下的禁用：左侧切换到1900年，右侧切换到2050年
+                let yearInt = parseInt(selectedYear.value)
+                let monthInt = parseInt(selectedMonth.value)
+                let borderYear = type === 'year' && ((yearInt === 1900 && status === 'minus') || (yearInt === 2050 && status === 'add'))
+                let borderMonth = type === 'month' && ((yearInt === 1900 && monthInt === 1 && status === 'minus') || (yearInt === 2050 && monthInt === 12 && status === 'add'))
+
+                return disabled ? disabledDom : (borderYear || borderMonth ? borderDisabledDom : activeDom)
             }
 
 

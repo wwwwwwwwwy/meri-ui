@@ -83,7 +83,7 @@ const MonthTypePanel = defineComponent({
                 list.push({
                     id: i.toString(),
                     name: `${i}年`,
-                    disabled:(!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) || (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string))
+                    disabled: (!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) || (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string))
                 });
             }
             return list;
@@ -179,10 +179,14 @@ const MonthTypePanel = defineComponent({
             let activeDom = (<div class="arrow-icon-box">
                 {status === 'minus' ? <IconMeriComponentArrowLeft
                     color="#8B949E"
-                    onClick={() => {handleYearChange(status)}}
+                    onClick={() => {
+                        handleYearChange(status)
+                    }}
                 /> : <IconMeriComponentArrowRight
                     color="#8B949E"
-                    onClick={() => {handleYearChange(status)}}
+                    onClick={() => {
+                        handleYearChange(status)
+                    }}
                 />
                 }
             </div>);
@@ -199,7 +203,13 @@ const MonthTypePanel = defineComponent({
                     </div>
                 </m-popover>
             );
-            return disabled ? disabledDom : activeDom
+            let yearInt = parseInt(selectedYear.value)
+            let borderYear = (yearInt === 1900 && status === 'minus') || (yearInt === 2050 && status === 'add')
+            let borderDisabledDom = (<div class="arrow-icon-box disabled">
+                {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
+                    <IconMeriComponentArrowRight color="#e1e5eb"/>}
+            </div>)
+            return disabled ? disabledDom : (borderYear ? borderDisabledDom : activeDom)
         }
 
         const renderUI = () => {
@@ -235,7 +245,7 @@ const MonthTypePanel = defineComponent({
                     <div class={['m-date-panel__content_header']}>
                         {/*切换年*/}
                         <div class="year">
-                            {getSwitchArrowUI(!!attrs.scopeStart && parseInt(selectedYear.value) - 1 < parseInt(attrs.scopeStart as string),'minus')}
+                            {getSwitchArrowUI(!!attrs.scopeStart && parseInt(selectedYear.value) - 1 < parseInt(attrs.scopeStart as string), 'minus')}
                             <MSelect
                                 size="auto"
                                 v-slots={yearSelectSlot}
@@ -243,7 +253,7 @@ const MonthTypePanel = defineComponent({
                                 options={years.value}
                                 virtual
                             />
-                            {getSwitchArrowUI(!!attrs.scopeEnd && parseInt(selectedYear.value) + 1 > parseInt(attrs.scopeEnd as string),'add')}
+                            {getSwitchArrowUI(!!attrs.scopeEnd && parseInt(selectedYear.value) + 1 > parseInt(attrs.scopeEnd as string), 'add')}
                         </div>
                     </div>
                     <div class="m-date-panel__content_body">
