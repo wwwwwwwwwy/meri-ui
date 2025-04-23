@@ -2,8 +2,8 @@
  * @Description:
  * @Author: Devin
  * @Date: 2022-09-05 17:35:57
- * @LastEditTime: 2025-04-14 14:33:54
- * @LastEditors: chenpeng1 chenpeng1@persagy.com
+ * @LastEditTime: 2025-04-23 14:01:45
+ * @LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
  * @Reference:
  */
 import {
@@ -36,7 +36,7 @@ export default defineComponent({
 	name: 'Popover',
 	inheritAttrs: false,
 	props: popoverProps,
-	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave'],
+	emits: ['show', 'hide', 'clickEvent', 'mouseEnter', 'mouseLeave', 'scroll'],
 	/**
  * 设置popover组件的初始化状态和行为。
  *
@@ -97,6 +97,7 @@ export default defineComponent({
 			onPointerup: withModifiers(() => ({}), ['stop']),
 			onScrollChange: () => {
 				props.trigger !== 'manually' && quickLeave()
+				emit('scroll')
 			},
 			onMouseenter,
 			onMouseleave
