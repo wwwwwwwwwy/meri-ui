@@ -9,7 +9,7 @@
 -->
 <template>
    <p>range</p>
-  <m-time-picker v-model="testTime3" range format="hms" ></m-time-picker>
+  <m-time-picker v-model="testTime3" range format="ms" ></m-time-picker>
 
     <p>range + scopeTime</p>
   <m-time-picker v-model="testTime2" range format="hms" scopeTime="08:30:20-16:45:20" placement="bottomRight"></m-time-picker>

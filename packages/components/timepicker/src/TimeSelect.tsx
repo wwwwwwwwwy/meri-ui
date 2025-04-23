@@ -379,7 +379,15 @@ const TimeSelect = defineComponent({
                     <div class="time-content-scroll" style={{ 'width': ulWith.value }} ref="refH" onScroll={(e: Event) => { scrollH(e, 'refH') }}>
                         <ul>
                             {hours.map((i, ci) => {
-                                return (<li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refH, ci, 'smooth', props.stepH, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 'h'), 'disabled': isDisabledH(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>)
+                                return  isDisabledH(i.time) && props.scopeDisabledTipsText? <m-popover
+                                content={props.scopeDisabledTipsText}
+                                theme="darkTransparent"
+                                show-arrow={false}
+                                enterable={false}
+                            >
+                               <li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refH, ci, 'smooth', props.stepH, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 'h'), 'disabled': isDisabledH(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>
+                            </m-popover> 
+                                : <li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refH, ci, 'smooth', props.stepH, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 'h'), 'disabled': isDisabledH(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>
                             })}
                         </ul>
                     </div>
@@ -390,7 +398,15 @@ const TimeSelect = defineComponent({
                     <div class="time-content-scroll" style={{ 'width': ulWith.value }} ref="refM" onScroll={(e: Event) => { scrollH(e, 'refM') }}>
                         <ul>
                             {minutes.map((i, ci) => {
-                                return (<li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refM, ci, 'smooth', props.stepM, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 'm'), 'disabled': isDisabledM(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>)
+                                return isDisabledM(i.time) && props.scopeDisabledTipsText ? <m-popover
+                                content={props.scopeDisabledTipsText}
+                                theme="darkTransparent"
+                                show-arrow={false}
+                                enterable={false}
+                            >
+                               <li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refM, ci, 'smooth', props.stepM, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 'm'), 'disabled': isDisabledM(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>
+                            </m-popover> :<li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refM, ci, 'smooth', props.stepM, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 'm'), 'disabled': isDisabledM(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>
+                                
                             })}
                         </ul>
                     </div>
@@ -401,7 +417,15 @@ const TimeSelect = defineComponent({
                     <div class="time-content-scroll" style={{ 'width': ulWith.value }} ref="refS" onScroll={(e: Event) => { scrollH(e, 'refS') }}>
                         <ul>
                             {seconds.map((i, ci) => {
-                                return (<li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refS, ci, 'smooth', props.stepS, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 's'), 'disabled': isDisabledS(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>)
+                                return isDisabledS(i.time) && props.scopeDisabledTipsText?<m-popover
+                                content={props.scopeDisabledTipsText}
+                                theme="darkTransparent"
+                                show-arrow={false}
+                                enterable={false}
+                            >
+                              <li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refS, ci, 'smooth', props.stepS, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 's'), 'disabled': isDisabledS(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>
+                            </m-popover>:
+                                 <li key={`${i.time}_${ci}`} onClick={(e: MouseEvent) => setTime(refS, ci, 'smooth', props.stepS, '', e)} class={["time-item", { 'time-item-iscurrent': isActive(i.time, 's'), 'disabled': isDisabledS(i.time) }]} style={{ 'width': itemWith.value }}>{i.time}</li>
                             })}
                         </ul>
                     </div>

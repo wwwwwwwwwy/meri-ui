@@ -76,7 +76,15 @@ export const TimePickerTriggerProps = {
 	width:{
 		type: Number as PropType<number>,//触发器宽度
 		default: 208
-	}
+	},
+	scopeDisabledTipsText:{
+		type: String as PropType<string>,//触发器宽度
+		default: ''
+	},
+	disabledTipsText:{
+		type: String as PropType<string>,//触发器宽度
+		default: ''
+	},
 } as const
 
 export const TimePickerProps = {
@@ -144,7 +152,15 @@ export const TimePickerProps = {
 	width:{
 		type: Number as PropType<number>,//触发器宽度
 		default: 208
-	}
+	},
+	scopeDisabledTipsText:{
+		type: String as PropType<string>,//触发器宽度
+		default: ''
+	},
+	disabledTipsText:{
+		type: String as PropType<string>,//触发器宽度
+		default: ''
+	},
 } as const
 export const TimePickerPanelProps = {
 	time: {
@@ -195,5 +211,14 @@ export const TimePickerPanelProps = {
 		type: Object as PropType<PopoverProps>,
 		default: () => ({})
 	},
+	scopeDisabledTipsText:{
+		type: String as PropType<string>,//触发器宽度
+		default: ''
+	},
+	disabledTipsText:{
+		type: String as PropType<string>,//触发器宽度
+		default: ''
+	},
+	
 } as const
 export default TimePickerProps

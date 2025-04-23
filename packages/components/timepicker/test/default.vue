@@ -9,13 +9,13 @@
 -->
 <template>
    <p>errorText</p>
-  <m-time-picker v-model="testTime3" hideClear errorText="超时了" @change="change" @clearTime="clearTime" format="s" scopeTime="02-20"></m-time-picker>
+  <m-time-picker width="100" v-model="testTime3" hideClear errorText="超时了" @change="change" @clearTime="clearTime" format="s" scopeTime="02-20"></m-time-picker>
 
   <p>placeholder</p>
   <m-time-picker v-model="testTime3" placeholder="请选择" format="s" scopeTime="02-20"></m-time-picker>
 
   <p>disabled</p>
-  <m-time-picker v-model="testTime3" disabled  format="s" scopeTime="02-20"></m-time-picker>
+  <m-time-picker v-model="testTime3" disabled  disabledTipsText="禁用"  format="s" scopeTime="02-20"></m-time-picker>
 </template>
 <script lang="ts">
   import { 

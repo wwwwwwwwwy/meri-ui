@@ -231,7 +231,7 @@ const TimePickerTrigger = defineComponent({
 					</div>
 				</div>
 			)
-			const defaultDom = () => {
+			const triggerDom = () => {
 				return (
 					<div
 						ref="target"
@@ -239,7 +239,7 @@ const TimePickerTrigger = defineComponent({
 						onMouseenter={showClearIcon}
 						onMouseleave={hiddenClearIcon}
 						class={Array.from(classNames.value)}
-						style={{ width: props.width+'px'}}
+						style={{ width: props.width + 'px' }}
 					>
 						{lefticon}
 						{content}
@@ -248,14 +248,28 @@ const TimePickerTrigger = defineComponent({
 					</div>
 				)
 			}
+			const defaultDom = () => {
+				return props.disabled && props.disabledTipsText ? (
+					<m-popover
+						content={props.disabledTipsText}
+						theme="darkTransparent"
+						show-arrow={false}
+						enterable={false}
+					>
+						{triggerDom()}
+					</m-popover>
+				) : (
+					triggerDom()
+				)
+			}
 			return (
 				<Popover
 					{...props.popoverAttrs}
-					transition="m-timepicker-zoom"
+					transition="m-datepicker-zoom"
 					trigger="manually"
 					isOpen={selfOpen.value}
 					showArrow={false}
-					placement='bottom-start'
+					placement="bottom-start"
 					class="m-timepicker-window"
 				>
 					{{
