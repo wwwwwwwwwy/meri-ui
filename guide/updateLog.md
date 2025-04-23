@@ -11,6 +11,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 ### 更新日志
 #### 待发版
    - 组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框disable 时hover 的提示文字
+   - 组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
 #### 3.3.47
    - 组件[日期 DatePicker]新增scope范围外的年月选择、左右切换禁用规则及文案、修改弹出动画
    - 组件[级联选择 Cascader]修复无边框模式下width不生效问题；修改无数据时文案、修改弹出动画

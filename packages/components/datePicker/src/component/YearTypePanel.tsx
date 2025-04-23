@@ -75,8 +75,8 @@ const YearTypePanel = defineComponent({
                     disabled: (!!attrs.scopeStart && i < parseInt(attrs.scopeStart as string)) ||
                         (!!attrs.scopeEnd && i > parseInt(attrs.scopeEnd as string)),
                     singleDisabled: disabledDate.includes(i.toString()),
-                    scopeEndDisabled: !!attrs.scopeStart && (parseInt(attrs.scopeStart as string) - 1  === i) || i === 2051,
-                    scopeStartDisabled: !!attrs.scopeEnd && (parseInt(attrs.scopeEnd as string) + 1  === i) || i === 1980
+                    scopeEndDisabled: !!attrs.scopeStart && (parseInt(attrs.scopeStart as string) - 1 === i) || i === 2051,
+                    scopeStartDisabled: !!attrs.scopeEnd && (parseInt(attrs.scopeEnd as string) + 1 === i) || i === 1980
                 })
             }
             return _.chunk(list, 3);
@@ -121,7 +121,7 @@ const YearTypePanel = defineComponent({
             // 看板上的第一个单元格对象
             const panelFirstItem = rows.value[0][0]
             const panelLastItem = rows.value[3][2]
-            emit('handlePanelShowChange', {startTime: startYear.toString(), endTime: endYear.toString(),startTimeA:panelFirstItem.id,endTimeA:panelLastItem.id})
+            emit('handlePanelShowChange', {startTime: startYear.toString(), endTime: endYear.toString(), startTimeA: panelFirstItem.id, endTimeA: panelLastItem.id})
         }, {deep: true, immediate: true})
 
 
@@ -178,10 +178,14 @@ const YearTypePanel = defineComponent({
                 let activeDom = (<div class="arrow-icon-box">
                     {status === 'minus' ? <IconMeriComponentArrowLeft
                         color="#8B949E"
-                        onClick={() => {handleYearChange(status)}}
+                        onClick={() => {
+                            handleYearChange(status)
+                        }}
                     /> : <IconMeriComponentArrowRight
                         color="#8B949E"
-                        onClick={() => {handleYearChange(status)}}
+                        onClick={() => {
+                            handleYearChange(status)
+                        }}
                     />
                     }
                 </div>);
@@ -198,7 +202,13 @@ const YearTypePanel = defineComponent({
                         </div>
                     </m-popover>
                 );
-                return disabled ? disabledDom : activeDom
+                let startYear = _.floor(bannerSelectedYear.value, -1);
+                let borderYear = (startYear === 1900 && status === 'minus') || (startYear === 2040 && status === 'add')
+                let borderDisabledDom = <div class="arrow-icon-box disabled">
+                    {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
+                        <IconMeriComponentArrowRight color="#e1e5eb"/>}
+                </div>
+                return disabled ? disabledDom : (borderYear ? borderDisabledDom : activeDom)
             }
 
             // UI - 下版内容
@@ -207,9 +217,9 @@ const YearTypePanel = defineComponent({
                     <div class={['m-date-panel__content_header']}>
                         {/*切换年*/}
                         <div class="year">
-                            {getSwitchArrowUI(switchArrowDisabled.value.leftDisabled,'minus')}
+                            {getSwitchArrowUI(switchArrowDisabled.value.leftDisabled, 'minus')}
                             <span style="padding:0 4px;">{bannerYearText.value.title}</span>
-                            {getSwitchArrowUI(switchArrowDisabled.value.rightDisabled,'add')}
+                            {getSwitchArrowUI(switchArrowDisabled.value.rightDisabled, 'add')}
                         </div>
                     </div>
                     <div class="m-date-panel__content_body">
@@ -235,12 +245,13 @@ const YearTypePanel = defineComponent({
                                                         )
                                                     ]}
                                                 >
-                                                    <div class={[
-                                                        'year-node',
-                                                        tdItem.disabled && !tdItem.singleDisabled && 'node-disabled',
-                                                        tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
-                                                        tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
-                                                    ]}>
+                                                    <div
+                                                        class={[
+                                                            'year-node',
+                                                            tdItem.disabled && !tdItem.singleDisabled && 'node-disabled',
+                                                            tdItem.disabled && tdItem.scopeEndDisabled && 'scope-end-disabled',
+                                                            tdItem.disabled && tdItem.scopeStartDisabled && 'scope-start-disabled'
+                                                        ]}>
                                                         {(tdItem.disabled || tdItem.singleDisabled) && (attrs.sigleDisabledDateTips || attrs.scopeDisabledTipsText) ? (
                                                             <m-popover
                                                                 enterable={false}
@@ -250,7 +261,7 @@ const YearTypePanel = defineComponent({
                                                             >
                                                             <span
                                                                 class={[
-                                                                    'year-node__text','disabled',
+                                                                    'year-node__text', 'disabled',
                                                                     (tdItem && tdItem.id === currentYear.toString()) && 'today',
                                                                     (tdItem && helpGetIsCurrent(tdItem.id)) && 'current',
                                                                     tdItem.type && 'other',
