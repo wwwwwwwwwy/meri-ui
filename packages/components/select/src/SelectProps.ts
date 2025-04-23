@@ -77,7 +77,7 @@ export const selectProps = {
     // 当多选时, 是否需要确定取消按钮
     hasConfirm: {
         type: Boolean as PropType<boolean>,
-        default: true
+        default: false
     },
     // 是否多选 0 就是不限制
     multipleLimit: {
@@ -206,7 +206,7 @@ export const selectProps = {
     },
     hasCheckAll: {
         type: Boolean as PropType<boolean>,
-        default: true
+        default: false
     },
     treeSelectCache:{
         type: Array as PropType<ItemType[] | undefined>,
