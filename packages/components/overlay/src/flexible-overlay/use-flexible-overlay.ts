@@ -173,6 +173,7 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 		if (props.scrollHide && props.trigger !== 'manually') {
 			emit('scrollChange', e)
 		} else {
+			emit('scrollChange', e)
 			updatePosition()
 		}
 	}
