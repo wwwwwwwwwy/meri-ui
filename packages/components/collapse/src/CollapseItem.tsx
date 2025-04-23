@@ -46,7 +46,7 @@ export default defineComponent({
 		}
 	},
 	render() {
-		const slotData = { isActive: this.isActive, id: this.id, title: this.title, disabled: this.disabled }
+		const slotData = { isActive: this.isActive, id: this.id, title: this.title, disabled: this.disabled, click: this.iconClick }
 		const renderHeader = () => {
 			const hover = this.mergeHoverStyle ? 'header-hover' : 'no-header-hover'
 			return <div class={[this.getClass('header ' + hover), this.mergeHeaderPosition]} onClick={this.handleClick}>
