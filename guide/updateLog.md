@@ -9,6 +9,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
 ### 更新日志
+#### 3.3.49
+   - 组件[提示说明 Popover] 修改自定义manually时不触发scroll事件问题
 #### 3.3.48
    - 组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框disable 时hover 的提示文字
    - 组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
