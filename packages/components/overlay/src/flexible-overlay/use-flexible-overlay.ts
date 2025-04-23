@@ -168,10 +168,10 @@ export function useOverlay(props: FlexibleOverlayProps, emit: EmitEventFn): UseO
 
 		props.showArrow && updateArrowPosition(arrowEl, placement, { x: arrowX, y: arrowY }, overlayEl)
 	}
-	const scrollChange = () => {
+	const scrollChange = (e: Event) => {
 
 		if (props.scrollHide && props.trigger !== 'manually') {
-			emit('scrollChange')
+			emit('scrollChange', e)
 		} else {
 			updatePosition()
 		}

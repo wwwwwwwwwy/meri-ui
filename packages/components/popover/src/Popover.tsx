@@ -95,9 +95,9 @@ export default defineComponent({
 			onClick: props.trigger === 'manually' ? null : withModifiers(() => ({}), ['stop']),
 			onPositionChange: handlePositionChange,
 			onPointerup: withModifiers(() => ({}), ['stop']),
-			onScrollChange: () => {
+			onScrollChange: (e: Event) => {
 				props.trigger !== 'manually' && quickLeave()
-				emit('scroll')
+				emit('scroll', e)
 			},
 			onMouseenter,
 			onMouseleave

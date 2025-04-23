@@ -131,6 +131,7 @@ sidebarDepth: 2
 | clickEvent   | (e: Event, type: boolean) => void    | Popover 的点击事件，e当前点击项，type点击区域是否和当前组件相关 |
 | mouseEnter   | (e: Event) => void    | Popover 的鼠标移入事件 |
 | mouseLeave   | (e: Event) => void    | Popover 的鼠标移出事件 |
+| scroll   | (e: Event) => void    | Popover 的上级滚动事件 |
 
 ### Popover 方法
 
