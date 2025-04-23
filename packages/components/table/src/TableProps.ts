@@ -104,6 +104,8 @@ export type Column = {
 	selChecked?: CheckboxState
 	// 初始设置
 	initChecked?: CheckboxState
+	// 强制显示的文字提示
+	onlyShowText?: string
 	// 初始的顺序
 	initSort: number
 	// 当前的排序
@@ -152,6 +154,11 @@ export const checkbox = {
 export const disableSelectAll = {
 	type: Boolean as PropType<boolean>,
 	default: false
+}
+
+export const disableSelectAllText = {
+	type: String as PropType<string>,
+	default: ''
 }
 
 /**
@@ -417,5 +424,6 @@ export default {
 	allExpand,
 	settingAllExpand,
 	settingConfirmText,
-	settingCancelText
+	settingCancelText,
+	disableSelectAllText
 }

@@ -1,42 +1,74 @@
 <template>
-	<div class="file">
-	  第一个只支持图片，第二个支持图片和PDF，第三个只支持.xls,.xlsx。
-	  <div class="upload-style">
-		<m-fileUpload accepts="image/*" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
-		<m-fileUpload accepts="image/*,.pdf" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
-		<m-fileUpload accepts=".xls,.xlsx" :multiple='true' action='https://dev.yushu.cloud/mid-frame-server/upload/fms'></m-fileUpload>
-	  </div>
+	<div class="container">
+		<m-table :columns="list" :dataSource="data" :setting="true" disableSelectAllText="当前表格没有可选择的行" disableSelectAll="true" :checkbox="true">
+			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例</span></template>
+		</m-table>
 	</div>
-  </template>
-  <script lang="ts">
-  import { defineComponent, reactive } from 'vue'
-  
-  export default defineComponent({
+</template>
+
+<script lang="ts">
+import { defineComponent, h, reactive, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+	components: {},
 	setup() {
-	  const change = (file: any) => {
-		console.log(file, 'file')
-	  }
-	  const changList = (arrs: Array<string>) => {
-		console.log(arrs, 'urllist')
-	  }
-	  return { changList, change }
+		const data = ref(
+			_.range(20).map(index => {
+				return {
+					checkDisableTip: '当前行disable 之后的文本提示',
+					disable: true,
+					id: `id-${index}`,
+					'0': index,
+					'1': 100 - index,
+					'2': index,
+					'3': `占位文字-${index}`,
+					'4': `占位文字-${index}`,
+					'5': `占位文字`,
+					'6': `占位文字-${index}`,
+					'7': `占位文字`,
+					'8': `占位文字-${index}`
+				}
+			})
+		)
+
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
+				weight: 1,
+				onlyShow: true,
+				onlyShowText: '必须显示纯文字表头'
+			},
+			{
+				dataIndex: '1',
+				title: `注释表头1`,
+				desc: '注释内容1',
+				width: 200,
+				headerSlot: 'headerSlot'
+			},
+			{
+				dataIndex: '2',
+				title: `注释表头2`,
+				desc: '注释内容2',
+				width: 200,
+				descIcon: 'IconMeriActionPublish'
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头3`,
+				desc: '注释内容3',
+				weight: 1,
+				descIcon: 'IconMeriActionSetting'
+			}
+		])
+
+		return { list, data }
 	}
-  })
-  </script>
-  <style scoped lang="less" >
-  .file {
+})
+</script>
+<style>
+.container {
 	width: 100%;
-  
-	.upload-style {
-	  margin-top: 10px;
-	  width: 100%;
-	  display: flex;
-	  flex-direction: row;
-	  justify-content: space-between;
-  
-	  & > *{
-		margin: 0 20px;
-	  }
-	}
-  }
-  </style>
+	height: 450px;
+}
+</style>

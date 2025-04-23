@@ -16,6 +16,7 @@ import { Column, columns, resizable, settingAllExpand as allExpand, settingConfi
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
 import { onClickOutside, useElementBounding } from '@vueuse/core'
 import CheckBox from '../../checkbox/index'
+import Popover from '../../popover/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
 import { groupBy } from 'lodash'
 import { moveItem, linkageChangeCheckState, getDragScope } from './utils'
@@ -58,9 +59,6 @@ const TableSetting = defineComponent({
 			return item ? true : false
 		})
 
-		// 拖拽过程中计算预判占位（拖拽的过程中需要动态显示最后落下的位置）（-1时不进行显示，0以上则需要显示对应得蓝线）
-		// const future_placeholder_index = ref(-1)
-
 		/**
 		 * 关闭弹窗
 		 */
@@ -86,66 +84,39 @@ const TableSetting = defineComponent({
 			cancel()
 		})
 
-		//
-		// const dragover = (e: any, item: Column) => {
-		// 	e.preventDefault()
-
-		// 	// 当前鼠标的位置以及每个对象的高
-		// 	let { layerY, srcElement } = e
-		// 	// 计算移动的个位数
-		// 	const len = round(layerY / srcElement.offsetHeight)
-		// 	// 获取原有的位置
-		// 	const oldIndex = columns.value.indexOf(item)
-		// 	// 获取目标的索引
-		// 	let targetIndex = oldIndex + len
-
-		// 	let { minIndex, maxIndex } = getDragScope(columns.value)
-
-		// 	if (targetIndex < minIndex) {
-		// 		targetIndex = minIndex
-		// 	} else if (targetIndex > maxIndex) {
-		// 		targetIndex = maxIndex
-		// 	}
-
-		// 	// future_placeholder_index.value = targetIndex
-		// }
-
-		/**
-		 * 拖拽结束的事件
-		 * @param item 当前选中的对象
-		 * @param e 拖拽事件
-		 * @returns
-		 */
-		// const dragend = (item: Column, e: any): void => {
-		// 	// 当前鼠标的位置以及每个对象的高
-		// 	let { layerY, srcElement } = e
-		// 	// 计算移动的个位数
-		// 	const len = round(layerY / srcElement.offsetHeight)
-		// 	// 获取原有的位置
-		// 	const oldIndex = columns.value.indexOf(item)
-		// 	// 获取目标的索引
-		// 	const targetIndex = oldIndex + len
-
-		// 	// 如果与之前位置相同不进行移位
-		// 	if (oldIndex === targetIndex) return
-
-		// 	// 处理对应的移动(只修改 selSort 的值不进行排序)
-		// 	arrMoveTo(item, targetIndex, columns.value)
-		// 	// 阻止拖拽后回落
-		// 	e.preventDefault()
-		// 	// 重新计算表头
-		// 	// if (reInitTableHeader) {
-		// 	// 	reInitTableHeader(columns.value)
-
-		// 	// 	props.tableSetChange && props.tableSetChange()
-		// 	// }
-		// 	// 清空预选的位置
-		// 	// future_placeholder_index.value = -1
-		// }
 
 		const dragend = (e: any) => {
 
 			moveItem(dragList.value, e.oldIndex, e.newIndex)
+		}
+
+		const renderCheckbox = (col: Column) => {
+
+			const checkbox = (col: Column) => {
+				return <CheckBox
+					onClick={() =>
+						onItemChange(
+							col,
+							col.selChecked === CheckboxState.uncheck
+								? CheckboxState.checked
+								: CheckboxState.uncheck
+						)
+					}
+					disabled={col.onlyShow}
+					modelValue={col.selChecked || CheckboxState.uncheck}
+				>
+					<span class="column-item-title" v-ellipsis>{col.title}</span>
+				</CheckBox>
+
+			}
+
+			if (col.onlyShowText && col.onlyShow) {
+				return <Popover show-arrow={false} content={col.onlyShowText} theme='dark' trigger="hover" placement="top">
+					{checkbox(col)}
+				</Popover>
+			} else {
+				return checkbox(col);
+			}
 		}
 
 		// 计算弹窗的定位信息
@@ -251,86 +222,7 @@ const TableSetting = defineComponent({
 			linkageChangeCheckState(item, state, true)
 		}
 
-		// const renderColums: (col: Column, index: number) => VNode = (col: Column, index: number) => {
 
-
-		// 	const style: CSSProperties = {}
-
-		// 	if (col.level) {
-		// 		style.paddingLeft = `${col.level * 20 + 16}px`
-		// 	}
-
-		// 	const classList = ['column-item']
-
-		// 	if (future_placeholder_index.value === index) classList.push('insert')
-
-		// 	return (
-		// 		<>
-		// 			{/* 每行设置的信息 */}
-		// 			<div
-		// 				key={col.dataIndex}
-		// 				style={style}
-		// 				onDragend={e => dragend(col, e)}
-		// 				onDragover={e => dragover(e, col)}
-		// 				draggable={props.resizable && draggable.value}
-		// 				onClick={withModifiers(
-		// 					() =>
-		// 						onItemChange(
-		// 							col,
-		// 							col.selChecked === CheckboxState.uncheck
-		// 								? CheckboxState.checked
-		// 								: CheckboxState.uncheck
-		// 						),
-		// 					['stop']
-		// 				)}
-		// 				class={classList}
-		// 			>
-		// 				{props.resizable && col.fixed == 'center' ? (
-		// 					<img
-		// 						draggable="false"
-		// 						onMouseenter={() => (draggable.value = true)}
-		// 						onMouseout={() => (draggable.value = false)}
-		// 						class="column-item-img"
-		// 						src={dots}
-		// 					/>
-		// 				) : null}
-		// 				{/* 展开收起 */}
-		// 				{col.children && col.children.length ? (
-		// 					<div
-		// 						class="meri-table-body-arrow meri-table-body-arrow-hover"
-		// 						onClick={withModifiers(() => (col.setViewOpen = !col.setViewOpen), ['stop'])}
-		// 					>
-		// 						{col.setViewOpen ? (
-		// 							<IconMeriComponentArrowDown size={24} />
-		// 						) : (
-		// 							<IconMeriComponentArrowRight size={24} />
-		// 						)}
-		// 					</div>
-		// 				) : isTree.value ? (
-		// 					<div class="meri-table-body-arrow"></div>
-		// 				) : null}
-		// 				{/* 复选框操作显隐 */}
-		// 				<CheckBox
-		// 					onClick={() =>
-		// 						onItemChange(
-		// 							col,
-		// 							col.selChecked === CheckboxState.uncheck
-		// 								? CheckboxState.checked
-		// 								: CheckboxState.uncheck
-		// 						)
-		// 					}
-		// 					disabled={col.onlyShow}
-		// 					modelValue={col.selChecked || CheckboxState.uncheck}
-		// 				>
-		// 					<span class="column-item-title" v-ellipsis>{col.title}</span>
-		// 				</CheckBox>
-		// 			</div>
-		// 			{col.children && col.children.length && col.setViewOpen
-		// 				? col.children.map((col, index) => renderColums(col, index))
-		// 				: null}
-		// 		</>
-		// 	)
-		// }
 
 
 		const renderColums: (col: Column, index: number) => VNode = (col: Column, index: number) => {
@@ -395,20 +287,8 @@ const TableSetting = defineComponent({
 						<div class="meri-table-body-arrow"></div>
 					) : null}
 					{/* 复选框操作显隐 */}
-					<CheckBox
-						onClick={() =>
-							onItemChange(
-								col,
-								col.selChecked === CheckboxState.uncheck
-									? CheckboxState.checked
-									: CheckboxState.uncheck
-							)
-						}
-						disabled={col.onlyShow}
-						modelValue={col.selChecked || CheckboxState.uncheck}
-					>
-						<span class="column-item-title" v-ellipsis>{col.title}</span>
-					</CheckBox>
+					{renderCheckbox(col)}
+
 				</div>
 			)
 		}
@@ -457,20 +337,7 @@ const TableSetting = defineComponent({
 							<div class="meri-table-body-arrow"></div>
 						) : null}
 						{/* 复选框操作显隐 */}
-						<CheckBox
-							onClick={() =>
-								onItemChange(
-									col,
-									col.selChecked === CheckboxState.uncheck
-										? CheckboxState.checked
-										: CheckboxState.uncheck
-								)
-							}
-							disabled={col.onlyShow}
-							modelValue={col.selChecked || CheckboxState.uncheck}
-						>
-							<span class="column-item-title" v-ellipsis>{col.title}</span>
-						</CheckBox>
+						{renderCheckbox(col)}
 					</div>
 					{
 						col.children && col.children.length && col.setViewOpen

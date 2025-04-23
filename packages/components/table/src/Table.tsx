@@ -72,7 +72,7 @@ const Table = defineComponent({
 		'tableSetReset'
 	],
 	setup(props, { slots, attrs, emit, expose }) {
-		let { columns, dataSource, colunmMinWidth, checkbox, setting, disableSelectAll } = toRefs(props)
+		let { columns, dataSource, colunmMinWidth, checkbox, setting, disableSelectAll, disableSelectAllText } = toRefs(props)
 
 		const checkboxWidth = 48
 
@@ -580,6 +580,22 @@ const Table = defineComponent({
 				disabled = true
 			}
 
+			const checkbox = () => {
+
+				const box = <CheckBox
+					disabled={disabled}
+					onClick={() => headerCheckChange()}
+					modelValue={headerCheckState.value}
+				></CheckBox>
+
+				if (disableSelectAllText.value && disableSelectAll.value) {
+					return <Popover content={disableSelectAllText.value} theme='dark' show-arrow={false} trigger="hover" placement="top">
+						{box}
+					</Popover>
+				}
+				return box;
+			}
+
 			return props.checkbox ? (
 				<th
 					onClick={() => headerCheckChange()}
@@ -588,11 +604,7 @@ const Table = defineComponent({
 					class="meri-table-element-th operate checkbox-cell"
 				>
 					<div style={CheckBoxStlye}>
-						<CheckBox
-							disabled={disabled}
-							onClick={() => headerCheckChange()}
-							modelValue={headerCheckState.value}
-						></CheckBox>
+						{checkbox()}
 					</div>
 				</th>
 			) : null
