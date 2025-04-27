@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-16
+ * @LastEditTime: 2025-04-27
  */
 import {
 	defineComponent,
@@ -743,6 +743,7 @@ const Select = defineComponent({
 					)}
 					transition="m-select-zoom"
 					trigger="manually"
+					onScroll={()=>selfOpen.value=false}
 					isOpen={selfOpen.value}
 					showArrow={false}
 					placement={props.placement as any}
