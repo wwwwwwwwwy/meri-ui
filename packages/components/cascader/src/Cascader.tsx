@@ -122,6 +122,13 @@ const Cascader: any = defineComponent({
             return false
             // return props.placement && props.placement.toLowerCase().includes('left')
         })
+
+        let checkedAllStatus = computed(() => {
+            // 是否全选
+            const isAllChecked = optionFlatList.value.every((o: any) => o.checked === 'checked');
+            const isAllUnchecked = optionFlatList.value.every((o: any) => o.checked === 'uncheck');
+            return isAllChecked ? 'checked' : (isAllUnchecked ? 'uncheck' : 'notNull')
+        })
         /*计算属性 - end*/
 
         // 帮助方法 - 拼接父级路径
@@ -145,7 +152,7 @@ const Cascader: any = defineComponent({
         // 帮助方法 - 多选tags删除、新增
         const helpSetTagsData = (item: any) => {
 
-            const selectedData = props.hasConfirm ? multipleSelectedHasConfirm.value : multipleSelected.value
+            const selectedData = props.hasConfirm && props.multiple ? multipleSelectedHasConfirm.value : multipleSelected.value
             const index = selectedData.findIndex((o: any) => o.id === item.id)
             if (item.checked === 'checked') {
                 let fullPath: [] = []
@@ -519,10 +526,25 @@ const Cascader: any = defineComponent({
             }
         }
 
+        // 事件 - 全选变更
+        const handleCheckAllChange = (value: string) => {
+            const hasUnCheck = optionFlatList.value.findIndex((o: any) => !o.disabled && o.checked === 'uncheck') >= 0
+
+            let optionList = optionFlatList.value
+
+            !props.checkStrictly && (optionList = optionList.filter((o:any) => !(o.children && o.children?.length)))
+
+            // 1. 选中、取消选中、半选（有禁用子项：已选中、未选中）
+            optionList.forEach((o: any) => {
+                !o.disabled && (o.checked = hasUnCheck || checkedAllStatus.value === 'uncheck' ? 'checked' : 'uncheck')
+                handleCheckChange(o,null)
+            })
+        }
+
 
         watch(selfOpen, () => {
             if (selfOpen.value) {
-                if (props.hasConfirm) {
+                if (props.hasConfirm && props.multiple) {
                     multipleSelectedHasConfirm.value = _.cloneDeep(multipleSelected.value)
                 }
 
@@ -554,7 +576,7 @@ const Cascader: any = defineComponent({
                     helpSetDefaultValue(singleSelectId ? singleSelectId : props.modelValue, true)
                 }
                 //4.多选有确认按钮，选中项重置
-                if (props.hasConfirm) {
+                if (props.hasConfirm && props.multiple) {
                     multipleSelectedHasConfirm.value = _.cloneDeep(multipleSelected.value)
                     // // 初始化数据
                     helpSetDataInit(props.options)
@@ -785,7 +807,7 @@ const Cascader: any = defineComponent({
                                             class={['m-cascader__list', isFromRight.value ? 'fromright' : '']}
                                             style={{
                                                 width: props.dropPanelSingleWidth ? `${props.dropPanelSingleWidth}px` : `${props.width === 'auto' ? 120 : props.width / 2}px`,
-                                                minWidth: props.hasConfirm ? '165px' : 'auto'
+                                                minWidth: props.hasConfirm && props.multiple ? '240px' : 'auto'
                                             }}
                                         >
                                             {o.map((item: any) => {
@@ -840,23 +862,33 @@ const Cascader: any = defineComponent({
                                 )
                             }) : (<div
                                 class="m-cascader__list-box_nodata"
-                                style={{width: `${props.width === 'auto' ? 240 : props.width}px`}}>{props.loading ? (<div
-                                v-loading={props.loading}
-                                element-loading-lottiename="circle"></div>) : '暂无内容'}</div>)
+                                style={{width: `${props.width === 'auto' ? 240 : props.width}px`}}>{props.loading ? (
+                                <div
+                                    v-loading={props.loading}
+                                    element-loading-lottiename="circle"></div>) : '暂无内容'}</div>)
                             }
                         </div>
                     )}
-                    {props.hasConfirm && (<div class="m-cascader__confirm-footer">
-                        <m-button
-                            size="small"
-                            onClick={blur}>取消
-                        </m-button>
-                        <m-button
-                            type="primary"
-                            size="small"
-                            onClick={handleMultipleConfirm}>确定
-                        </m-button>
-                    </div>)}
+                    {(props.hasConfirm || props.hasCheckAll) && props.multiple && (
+                        <div class="m-cascader__confirm-footer">
+                            {(props.hasCheckAll &&
+                                <m-checkbox
+                                    modelValue={checkedAllStatus.value}
+                                    onChange={handleCheckAllChange}
+                                >全选</m-checkbox>
+                            )}
+                            {(props.hasConfirm && (<div class="m-cascader__confirm-footer_btn">
+                                <m-button
+                                    size="small"
+                                    onClick={blur}>取消
+                                </m-button>
+                                <m-button
+                                    type="primary"
+                                    size="small"
+                                    onClick={handleMultipleConfirm}>确定
+                                </m-button>
+                            </div>))}
+                        </div>)}
                 </div>
             )
             // 滚动条区域
