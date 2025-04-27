@@ -27,7 +27,7 @@ const CascaderProps = {
     modelValue: [Number, String, Array] as PropType<CascaderValue>,
     // 宽度
     width: {
-        type: [Number,String],
+        type: [Number, String],
         default: 240,
     },
     // 标题
@@ -198,7 +198,12 @@ const CascaderProps = {
         type: Boolean,
         default: true
     },
-    tipsTagHandleName:Function
+    tipsTagHandleName: Function,
+    // 是否开启全选复选框
+    hasCheckAll: {
+        type: Boolean,
+        default: false
+    }
 }
 
 export {CascaderProps, Trigger};

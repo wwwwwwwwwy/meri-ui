@@ -406,13 +406,21 @@
   }
 
   &__confirm-footer {
-    padding:8px 0;
+    padding: 8px 0;
     text-align: right;
     box-shadow: 0 3px 12px 0 rgba(27, 33, 41, 0.12), 0 0.5px 3px 0 rgba(27, 33, 41, 0.08);
     //border:1px solid red;
     position: relative;
-    .m-button.small{
+    display: flex;
+    justify-content: space-between;
+    padding-left: 12px;
+
+    .m-button.small {
       margin-right: 12px;
+    }
+
+    &_btn {
+      flex: 1;
     }
   }
 }
