@@ -208,7 +208,7 @@ const YearTypePanel = defineComponent({
                     {status === 'minus' ? <IconMeriComponentArrowLeft color="#e1e5eb"/> :
                         <IconMeriComponentArrowRight color="#e1e5eb"/>}
                 </div>
-                return disabled ? disabledDom : (borderYear ? borderDisabledDom : activeDom)
+                return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear ? borderDisabledDom : activeDom)
             }
 
             // UI - 下版内容

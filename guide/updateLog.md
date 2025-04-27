@@ -10,7 +10,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 
 ### 更新日志
-
+#### 待发版
+   - 组件[日期 DatePicker]修复无scopeDisabledTipsText属性时，tips显示错误问题
 #### 3.3.50
    - 组件【TimePicker】 增加了两种禁用文案粗入参**
    - 组件[树选择器 TreeSelect][选择器 Select] 全选和确认配置改为默认false**

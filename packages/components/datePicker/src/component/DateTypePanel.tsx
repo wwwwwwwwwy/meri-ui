@@ -465,7 +465,7 @@ const DateTypePanel = defineComponent({
                 let borderYear = type === 'year' && ((yearInt === 1900 && status === 'minus') || (yearInt === 2050 && status === 'add'))
                 let borderMonth = type === 'month' && ((yearInt === 1900 && monthInt === 1 && status === 'minus') || (yearInt === 2050 && monthInt === 12 && status === 'add'))
 
-                return disabled ? disabledDom : (borderYear || borderMonth ? borderDisabledDom : activeDom)
+                return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear || borderMonth ? borderDisabledDom : activeDom)
             }
 
 
