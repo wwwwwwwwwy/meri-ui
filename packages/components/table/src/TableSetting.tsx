@@ -395,7 +395,11 @@ const TableSetting = defineComponent({
 
 			const deep = (items: Column[]) => {
 				for (const item of items) {
-					item.selChecked = state
+
+					if (!item.onlyShow) {
+						item.selChecked = state
+					}
+
 					if (item.children && item.children.length) {
 						deep(item.children)
 					}
