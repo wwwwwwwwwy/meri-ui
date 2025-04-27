@@ -54,6 +54,9 @@ sidebarDepth: 2
 | errorText | string |    |       | 错误文本 |
 | currentTime     | boolean | true/false      | false      | 下拉展开是否显示当前时间 |
 | width     | number |    | 208      | 触发器宽度 |      |     | 
+| disabled     | boolean | true/false      | false      | 是否禁用 |
+| disabledTipsText     | string |    |       | 组件整体禁用提示文案 |
+| scopeDisabledTipsText     | string |    |       | 时间禁用提示文案 |
 | popoverAttrs     | PopoverProps | {}      | --      | popover组件的属性 属性参考 [Popover props](https://dev.meos.center/meri-plus/packages/components/popover/#popover-props) |
 ### Events
 

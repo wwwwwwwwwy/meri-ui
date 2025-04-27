@@ -8,14 +8,26 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
+
 ### 更新日志
 
+
+#### 待发版
+   - 组件[日期 DatePicker]修复无scopeDisabledTipsText属性时，tips显示错误问题
+
 #### 3.3.51
-
--   组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框 disable 时
+   -   组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框 disable 时
     hover 的提示文字，修复设置弹窗中全选按钮，会将 设置 onlyShow 的列也取消选中的问题
--   组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
-
+   -   组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
+#### 3.3.50
+   - 组件【TimePicker】 增加了两种禁用文案粗入参**
+   - 组件[树选择器 TreeSelect][选择器 Select] 全选和确认配置改为默认false**
+#### 3.3.49
+   - 组件[提示说明 Popover] 修改自定义manually时不触发scroll事件问题
+#### 3.3.48
+   - 组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框disable 时hover 的提示文字
+   - 组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
+   - 组件[提示说明 Popover] 抛出scroll事件
 #### 3.3.47
 
 -   组件[日期 DatePicker]新增 scope 范围外的年月选择、左右切换禁用规则及文案、修改弹出动画
@@ -36,11 +48,17 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   组件[级联选择 Cascader]修复 width=auto 时，暂无数据样式；修复手动清空选中值时，触发器回显未清空问题
 
 #### 3.3.44
+<<<<<<< HEAD
 
 -   组件[提示说明 Popover] 修改交互，滚动自动隐藏组件
 -   组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
 -   组件[级联选择 Cascader]修复 clear 事件未触发问题
 
+=======
+   - 组件[提示说明 Popover] 修改交互，滚动自动隐藏组件(支持hover， click)
+   - 组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
+   - 组件[级联选择 Cascader]修复clear事件未触发问题
+>>>>>>> 8775211fe4fa684cdd07157abc5486d1fa42ecae
 #### 3.3.43
 
 -   组件[文件上传 Upload]修改监听 props 的方式，添加 deep

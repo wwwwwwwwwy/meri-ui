@@ -9,7 +9,7 @@
 -->
 <template>
   <p>format hm</p>
-  <m-time-picker v-model="testTime" scopeTime="10:20-14:45" format="hm"></m-time-picker>
+  <m-time-picker v-model="testTime" scopeDisabledTipsText="请选择时间" scopeTime="10:20-14:45" format="hm"></m-time-picker>
    <p>format hms</p>
   <m-time-picker v-model="testTime2" format="hms" scopeTime="01:10:20-05:14:45"></m-time-picker>
    <p>format s</p>

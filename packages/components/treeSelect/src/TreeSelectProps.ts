@@ -93,7 +93,7 @@ const treeSelectProps = {
     // 多选时是否出现确认按钮
     hasConfirm:{
         type:Boolean as PropType<boolean>,
-        default:true
+        default:false
     },
     //树容器高度
     height:{
@@ -204,7 +204,7 @@ const treeSelectProps = {
     // 添加 hasCheckAll 属性
     hasCheckAll: {
         type: Boolean as PropType<boolean>,
-        default: true
+        default: false
     },
     maxMenuWidth:{
         type: Number as PropType<number>,
