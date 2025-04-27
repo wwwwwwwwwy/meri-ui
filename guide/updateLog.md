@@ -34,7 +34,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 #### 3.3.45
    - 组件[级联选择 Cascader]修复width=auto时，暂无数据样式；修复手动清空选中值时，触发器回显未清空问题
 #### 3.3.44
-   - 组件[提示说明 Popover] 修改交互，滚动自动隐藏组件
+   - 组件[提示说明 Popover] 修改交互，滚动自动隐藏组件(支持hover， click)
    - 组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
    - 组件[级联选择 Cascader]修复clear事件未触发问题
 #### 3.3.43
