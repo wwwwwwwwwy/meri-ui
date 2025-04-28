@@ -700,31 +700,33 @@ const Cascader: any = defineComponent({
         }
 
         /* 透传selectHeader属性*/
-        const selectHeaderProps = {
-            disabled: props.disabled,
-            prefix: props.caption ? `${props.caption}：` : '',
-            clearable: props.clearable,
-            searchable: props.filterable,
-            autoClearSearch: props.autoClearSearch,
-            multiple: props.multiple,
-            // multipleLimit: props.multipleLimit,
-            mode: props.showSelectCount ? 'multiple' : 'tags',
-            placeholder: props.placeholder,
-            placeholderColor: props.placeholderStyle?.color,
-            size: props.width,
-            maxWidth: props.maxWidth,
-            maxTagCount: props.maxTagCount,
-            // maxTagTextLength: props.maxTagTextLength,
-            maxTagWidth: props.maxTagWidth,
-            noborder: props.simpleStyle,
-            tipsTagHandleName: props.tipsTagHandleName,
-            onSearch: handleSearchInput,
-            onRemove: handleCheckClose,
-            onClear: () => {
-                handleClear(true)
-            },
-            onClick: handleClickTrigger,
-        }
+        const selectHeaderProps = computed(()=>{
+            return {
+                disabled: props.disabled,
+                prefix: props.caption ? `${props.caption}：` : '',
+                clearable: props.clearable,
+                searchable: props.filterable,
+                autoClearSearch: props.autoClearSearch,
+                multiple: props.multiple,
+                // multipleLimit: props.multipleLimit,
+                mode: props.showSelectCount ? 'multiple' : 'tags',
+                placeholder: props.placeholder,
+                placeholderColor: props.placeholderStyle?.color,
+                size: props.width,
+                maxWidth: props.maxWidth,
+                maxTagCount: props.maxTagCount,
+                // maxTagTextLength: props.maxTagTextLength,
+                maxTagWidth: props.maxTagWidth,
+                noborder: props.simpleStyle,
+                tipsTagHandleName: props.tipsTagHandleName,
+                onSearch: handleSearchInput,
+                onRemove: handleCheckClose,
+                onClear: () => {
+                    handleClear(true)
+                },
+                onClick: handleClickTrigger,
+            }
+        })
 
         const selectHeaderSlots = {
             prefix: slots.prefix,
@@ -754,7 +756,7 @@ const Cascader: any = defineComponent({
                     ref="trigger"
                     v-model={selectHeaderValue.value}
                     v-slots={selectHeaderSlots}
-                    {...selectHeaderProps}
+                    {...selectHeaderProps.value}
                 ></MSelectHeader>
             )
 
