@@ -192,7 +192,7 @@ const TreeSelect = defineComponent({
 		const isOpen = ref(false)
 		const selectOpen =  (type = true) => {
 			setTimeout(async() => {
-				let top = await tree.value!.scrollToSelected()
+				let top = await tree.value?.scrollToSelected()
 				nextTick(() => {
 					select.value?.scrollToPos(top as number)
 				})
