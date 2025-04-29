@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-27
+ * @LastEditTime: 2025-04-28
  */
 import {
 	defineComponent,
@@ -421,6 +421,13 @@ const Select = defineComponent({
 		const hasFooter = computed(()=>{
 			return ((props.hasConfirm || props.hasCheckAll) && props.multiple) || slots.panelFooter
 		})
+		const currentAllOptions = computed(()=>{
+			const keyword = searchVal.value.trim()
+			if (keyword === '' || slots.searchSlot) {
+				return optionsArray.value
+			}
+			return getSearchOptions.value.map(item=>optionsMap.value[item[props.valueKey]])
+		})
 		// 添加全选方法
 		const selectAll = () => {
 			if (!props.multiple) {
@@ -428,28 +435,28 @@ const Select = defineComponent({
 				return
 			}
 			// 获取所有选项和非禁用的选项（可选节点）
-			const allOptions = optionsArray.value;
+			const allOptions = currentAllOptions.value;
+			// 可选择的值集合
+			const selectableIds = allOptions.map(item => item[props.valueKey]);
 			let allSelectableOptions = allOptions.filter(item => !(item.disabled || item.uncheckable));
 			
 			if (allSelectableOptions.length === 0) return;
-			
+			const currentShowSelectItems = currentSelectItems.value.filter(item=>selectableIds.includes(item[props.valueKey]))
 			// 当前已选择的值集合
-			const currentSelectedIds = new Set(currentSelectItems.value.map(item => item[props.valueKey]));
-			
-			// 可选择的值集合
-			const selectableIds = allOptions.map(item => item[props.valueKey]);
+			const currentSelectedIds = new Set(currentShowSelectItems.map(item => item[props.valueKey]));
 			
 			// 计算当前已选中的可选节点数量
 			const selectedSelectableCount = [...new Set(selectableIds)].filter(id => currentSelectedIds.has(id)).length;
 			// 保留当前已选择的禁用节点
-			const disabledSelectedItems = currentSelectItems.value.filter(item => 
+			const disabledSelectedItems = currentShowSelectItems.filter(item => 
 				(item.disabled || item.uncheckable) || !new Set(selectableIds).has(item[props.valueKey])
 			)
 			if (selectedSelectableCount === Number(props.multipleLimit || (allSelectableOptions.length + disabledSelectedItems.length)) && selectedSelectableCount > 0) {
-				// 取消全选：只保留已选择的禁用节点
-				selectItems.value = currentSelectItems.value.filter(item => 
-					(item.disabled || item.uncheckable) || !new Set(selectableIds).has(item[props.valueKey])
-				)
+				// 取消全选：去除
+				const uncheckIds = currentShowSelectItems.filter(item => 
+					!((item.disabled || item.uncheckable) || !new Set(selectableIds).has(item[props.valueKey]))
+				).map(item => item[props.valueKey]);
+				selectItems.value = selectItems.value.filter(item => !uncheckIds.includes(item[props.valueKey]))
 			} else {
 				// 检查是否有多选限制,有的话只选出限制数量的选项
 				if (props.multipleLimit > 0 && (allSelectableOptions.length + disabledSelectedItems.length) > props.multipleLimit) {
@@ -462,10 +469,10 @@ const Select = defineComponent({
 							return false
 						}
 					})
-					allSelectableOptions = [...newArr,...currentSelectItems.value]
+					allSelectableOptions = [...newArr,...currentShowSelectItems]
 				}
 				// 更新选中项 = 已选的禁用节点 + 所有可选节点
-				let result = new Set([...disabledSelectedItems, ...allSelectableOptions].map(i=>i[props.valueKey]))
+				let result = new Set([...selectItems.value,...disabledSelectedItems, ...allSelectableOptions].map(i=>i[props.valueKey]))
 				selectItems.value = allOptions.filter(item => result.has(item[props.valueKey]))
 			}
 			if(props.treeSelectCache){
@@ -483,7 +490,7 @@ const Select = defineComponent({
 		// 修改 finalCheckAllState 计算属性
 		const finalCheckAllState = computed(() => {
 			const currentSelectedIds = new Set(currentSelectItems.value.map(item => item[props.valueKey]));
-			const selectableIds = optionsArray.value.map(item => item[props.valueKey]);
+			const selectableIds = currentAllOptions.value.map(item => item[props.valueKey]);
 			const selectedSelectableCount = selectableIds.filter(id => currentSelectedIds.has(id)).length;
 			if (selectedSelectableCount === selectableIds.length && selectableIds.length > 0) {
 				return State.checked;
@@ -493,6 +500,9 @@ const Select = defineComponent({
 				return State.uncheck;
 			}
 		});
+		const checkAllDisabledState = computed(()=>{
+			return currentAllOptions.value.filter(item => !(item.disabled || item.uncheckable))?.length === 0
+		})
 
 		expose({ 
 			selectItems, 
@@ -641,6 +651,7 @@ const Select = defineComponent({
 							<MCheckbox
 								modelValue={finalCheckAllState.value}
 								onClick={(value, event) => handleCheckAllClick(event)}
+								disabled={checkAllDisabledState.value}
 								label="全选"
 							/>
 						</div>
@@ -743,7 +754,11 @@ const Select = defineComponent({
 					)}
 					transition="m-select-zoom"
 					trigger="manually"
-					onScroll={()=>selfOpen.value=false}
+					onScroll={()=>{
+						if (selfOpen.value) {
+							handleCancel()
+						}
+					}}
 					isOpen={selfOpen.value}
 					showArrow={false}
 					placement={props.placement as any}

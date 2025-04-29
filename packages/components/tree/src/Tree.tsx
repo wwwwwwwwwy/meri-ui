@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-03
+ * @LastEditTime: 2025-04-27
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -662,19 +662,26 @@ const Tree = defineComponent({
         })
         // search列表数据处理
         // 1、搜索结果常规显示数据处理只命中单个节点
-        const searchItems = computed(()=>nodeList.value.filter((i)=>{
-            // if(!i.disabled){  //去除禁用不显示
-                if(!hasFilter.value){
-                    return true
-                }
-                if(typeof props.filterNodeMethod ==='function'){
-                    return props.filterNodeMethod(i,nodeList.value,keyword.value)
-                }else{
-                    const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
-                    return ![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].search(Reg) !== -1
-                }
-            // }
-        }))
+        const searchItems = computed(()=>{
+            let aa = nodeList.value.filter((i)=>{
+                // if(!i.disabled){  //去除禁用不显示
+                    if(!hasFilter.value){
+                        return true
+                    }
+                    if(typeof props.filterNodeMethod ==='function'){
+                        return props.filterNodeMethod(i,nodeList.value,keyword.value)
+                    }else{
+                        const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
+                        return ![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].search(Reg) !== -1
+                    }
+                // }
+            })
+            console.log(aa,9999)
+            setTimeout(()=>{
+                console.log(searchListData,9999)
+            },1000)
+            return aa
+        })
         const searchVirtualData = useVirtualList(
             ref(searchItems),
             {
