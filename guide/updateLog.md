@@ -10,7 +10,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 
 ### 更新日志
-#### 待发版
+#### 3.3.54
    - 组件[级联选择 Cascader]新增全选功能(hasCheckAll=false);修复selectHeader相关属性变更不生效问题；
    - 组件[树选择器 TreeSelect][选择器 Select]修复搜索面板状态下的全选按钮;添加全选按钮禁用状态
 #### 3.3.53
