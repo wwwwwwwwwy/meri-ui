@@ -231,7 +231,7 @@ export default defineComponent({
       	children: []
       }
     ]
-    const selected = ref(['SDCU','EL','XXCD','XXCR','XXUA'])
+    const selected = ref(['SDCU','XXCD','XXCR','XXUA','EL'])
     watch(selected, () => {
       console.log(selected.value)
     })
