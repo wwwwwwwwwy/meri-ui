@@ -134,12 +134,14 @@ export default defineComponent({
 				class={[classNamespace('bar'), `is-${bar.value.key}`]}
 				onMousedown={clickTrackHandler}
 			>
-				<div
-					ref={thumb}
-					class={classNamespace('thumb')}
-					style={thumbStyle.value}
-					onMousedown={clickThumbHandler}
-				></div>
+				<m-popover disabled={props.vertical} content="按住【shift】滚动滚轮，可横向滚动鼠标所在区域" showArrow={false} theme="darkTransparent">
+					<div
+						ref={thumb}
+						class={classNamespace('thumb')}
+						style={thumbStyle.value}
+						onMousedown={clickThumbHandler}
+					></div>
+				</m-popover>
 			</div>
 		)
 	}

@@ -2,6 +2,7 @@ import type { ExtractPropTypes } from 'vue'
 import type Thumb from './thumb.vue'
 
 export const thumbProps = {
+
 	vertical: Boolean,
 	size: String,
 	move: Number,
