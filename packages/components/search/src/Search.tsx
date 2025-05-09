@@ -284,7 +284,7 @@ const Search = defineComponent({
 					'm-search-icon search',
 					props.disabled && 'disabled',
 				]}>
-					<IconMeriActionSearch size={16} />
+					<IconMeriActionSearch size={16} color={props.disabled?`var(--gray-400)`:`var(--gray-900)`} />
 				</span>
 			)
 
