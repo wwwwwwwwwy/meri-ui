@@ -10,6 +10,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 待发版
    - 组件[开关 Switch] 修改类型宽高计算方式
+   - 组件[滚动条 Scrollbar] 修改滚动容器更新时机
 
 ### 更新日志
 #### 3.3.55

@@ -174,7 +174,13 @@ export default defineComponent({
 				mergedContainerRef.value?.addEventListener('scroll', handleScroll)
 			}
 		})
-		onUpdated(() => update())
+		onUpdated(() =>{
+			nextTick(() => {
+				requestAnimationFrame(() => {
+					update()
+				})
+			})
+		})
 		expose({
 			// 滚动条包裹的 ref 对象
 			boxRef: containerRef,
