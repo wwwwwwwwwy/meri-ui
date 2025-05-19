@@ -209,7 +209,12 @@ const treeSelectProps = {
     maxMenuWidth:{
         type: Number as PropType<number>,
         default: SizeStrategy.max
-    }
+    },
+    // 搜索结果是否以tree结构展示，跟命中节点无关系的节点过滤不作展示
+	searchAsTree:{
+		type: Boolean as PropType<boolean>,
+		default: false
+	},
 } as const;
 
 

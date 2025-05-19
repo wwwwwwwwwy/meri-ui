@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-28
+ * @LastEditTime: 2025-05-19
  */
 import {
 	defineComponent,
@@ -63,6 +63,8 @@ const Select = defineComponent({
 		const refPopupContent = templateRef<any>('refPopupContent', null)
 
 		const refSearch = templateRef<any>('refSearch', null)
+
+		const nodeChildren = props.props.children || 'children'
 
 		/* 私有的展开收起状态 */
 		const selfOpen = ref(false)
@@ -424,7 +426,36 @@ const Select = defineComponent({
 		const currentAllOptions = computed(()=>{
 			const keyword = searchVal.value.trim()
 			if (keyword === '' || slots.searchSlot) {
+				if(props.isTree && !props.checkStrictly){
+					return optionsArray.value.filter(item=>!item[nodeChildren] || item[nodeChildren].length === 0)
+				}
 				return optionsArray.value
+			}
+			if(props.isTree && props.searchAsTree){
+				// 递归获取children下的节点id
+				const deepFn = (list: ItemType[], ids: Set<string | number> = new Set()): Array<ItemType> => {
+					const result: Array<ItemType> = [];
+					for (const node of list) {
+						// 如果该节点id已存在于ids中，跳过该节点及其子节点
+						if (ids.has(node[props.valueKey])) {
+							continue;
+						}
+						ids.add(node[props.valueKey]);
+						// 将当前节点id加入ids集合并将节点加入结果数组
+						if(props.checkStrictly){
+							result.push(node);
+						}else if (!node[nodeChildren] || node[nodeChildren].length === 0){
+							result.push(node);
+						}
+						// 如果有子节点且子节点数组不为空，递归处理子节点
+						if (node[nodeChildren] && node[nodeChildren].length > 0) {
+							result.push(...deepFn(node[nodeChildren], ids));
+						}
+					}
+					return result;
+				}
+				// 获取所有搜索结果中的节点
+				return deepFn(getSearchOptions.value);
 			}
 			return getSearchOptions.value.map(item=>optionsMap.value[item[props.valueKey]])
 		})
@@ -487,18 +518,23 @@ const Select = defineComponent({
 			event.stopPropagation();
 			selectAll();
 		};
+		const lastState = ref(State.uncheck)
 		// 修改 finalCheckAllState 计算属性
 		const finalCheckAllState = computed(() => {
+			if(!selfOpen.value){
+				return lastState.value
+			}
 			const currentSelectedIds = new Set(currentSelectItems.value.map(item => item[props.valueKey]));
 			const selectableIds = currentAllOptions.value.map(item => item[props.valueKey]);
 			const selectedSelectableCount = selectableIds.filter(id => currentSelectedIds.has(id)).length;
 			if (selectedSelectableCount === selectableIds.length && selectableIds.length > 0) {
-				return State.checked;
+				lastState.value = State.checked;
 			}else if(selectedSelectableCount > 0){
-				return State.notNull;
+				lastState.value = State.notNull;
 			}else{
-				return State.uncheck;
+				lastState.value = State.uncheck;
 			}
+			return lastState.value
 		});
 		const checkAllDisabledState = computed(()=>{
 			return currentAllOptions.value.filter(item => !(item.disabled || item.uncheckable))?.length === 0
