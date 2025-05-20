@@ -190,4 +190,11 @@ const treeProps = {
 	}
 }
 
+export interface TreeExpose {
+	scrollToSelected: () => Promise<number>;
+	checkAll: (status?: boolean) => void;
+	changeExpand: (status?: boolean) => void;
+	checkByIds: (ids: selectIds[], status: "checked" | "uncheck" | "notNull") => void;
+}
+
 export default treeProps

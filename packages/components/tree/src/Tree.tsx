@@ -1,14 +1,14 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-05-19
+ * @LastEditTime: 2025-05-20
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
  */
 import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList,useIntersectionObserver,useElementVisibility } from '@vueuse/core';
 import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect, inject, ComputedRef } from 'vue';
-import treeProps, {selectIds, TreeNode} from "./TreeProps"
+import treeProps, {selectIds, TreeNode, TreeExpose} from "./TreeProps"
 // import '../styles/index.less'
 import Checkbox from '../../checkbox/src/Checkbox';
 import {State} from'../../checkbox/src/CheckboxProps'
@@ -24,7 +24,7 @@ const Tree = defineComponent({
     directives: {
         ellipsis: vEllipsis
     },
-    setup(props, { slots, attrs, emit }) {
+    setup(props, { slots, attrs, emit, expose }) {
         const FormItemContext = inject(FormItemContextKey, undefined)
         //获取容器高度赋值给虚拟列表
         const mTree = templateRef<HTMLElement>('mTree', null)
@@ -853,8 +853,8 @@ const Tree = defineComponent({
             return list.join('/')
         }
         //判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
-        const scrollToSelected = (node?:TreeNode)=>{
-            return new Promise((resolve,reject)=>{
+        const scrollToSelected = (node?:TreeNode):Promise<number>=>{
+            return new Promise((resolve)=>{
                 currentNode.value = null
                 let firstNode = Array.from(selected.value).find(i=>{
                     // 第一个有效选中项(非lastStage情况下第一个节点;其余情况第一个叶节点)
@@ -862,6 +862,7 @@ const Tree = defineComponent({
                 })
                 let current = node || firstNode
                 if(!current){
+                    resolve(0)
                     return
                 }
                 let tempList:Array<TreeNode> = []
@@ -879,22 +880,25 @@ const Tree = defineComponent({
                             if(index*props.itemHeight>maxHeight){
                                 scrollTo(index)
                                 resolve(index*props.itemHeight)
+                            } else {
+                                resolve(0)
                             }
                         } catch (error) {
-                            // 默认虚拟树是展示最多40个节点，如果已选项在40个节点之外则查找不到，不做滚动处理
+                            resolve(0)
                         }
                     })
                 }else{
                     nextTick(()=>{
-                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]].offsetTop
+                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]]?.offsetTop || 0
                         if(top>maxHeight){
                             mTree.value.scrollTo(0,top)
                             resolve(top)
+                        } else {
+                            resolve(0)
                         }
                     })
                 }
             })
-
         }
 
         //全选操作
@@ -930,6 +934,22 @@ const Tree = defineComponent({
             }
             return true
         }
+        const checkByIds = (ids: selectIds[], status: "checked" | "uncheck" | "notNull") => {
+            ids.forEach(id => {
+                const node = nodeMap.value[id]
+                if (node) {
+                    node.checked = status
+                }
+            })
+            updateSelected()
+            emitChange()
+        }
+        expose<TreeExpose>({
+            scrollToSelected,
+            checkAll,
+            changeExpand,
+            checkByIds
+        })
         const renderFn = () => {
             //icon 展开图标
             const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{

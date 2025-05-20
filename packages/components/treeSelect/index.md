@@ -137,3 +137,4 @@ sidebarDepth: 2
 | 名称     | 参数       | 说明             |
 | :------- | :--------- | :--------------- |
 | checkAll | true/false | 全选或者取消全选 |
+| checkByIds |  (ids:[],status:`checked/uncheck/notNull`) | 操作树选中节点，注:仅适用于父子级不联动情况 |

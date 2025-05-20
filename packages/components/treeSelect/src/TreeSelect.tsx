@@ -12,7 +12,7 @@ import {
 	inject,
 	ComputedRef
 } from 'vue'
-import { selectIds, TreeNode } from '../../tree/src/TreeProps'
+import { selectIds, TreeNode, TreeExpose } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
 // import '../styles/index.less'
 import _, { isEqual } from 'lodash'
@@ -20,6 +20,7 @@ import Tree from '../../tree/src/Tree'
 import Select from '../../select/src/Select'
 import { Item } from '../../utils/types'
 import { FormItemContextKey } from '../../utils/injectionKey'
+import { SelectExpose } from '../../select/src/token'
 
 const TreeSelect = defineComponent({
 	name: 'TreeSelect',
@@ -27,8 +28,8 @@ const TreeSelect = defineComponent({
 	emits: ['focus', 'blur', 'update:modelValue', 'change', 'currentNode','confirm','cancel','clear','open','nodeClick','nodeEnter','nodeLeave','nodeCollapse','nodeExpand'],
 	setup(props, { slots, attrs, emit, expose }) {
 		const FormItemContext = inject(FormItemContextKey, undefined)
-		const tree = ref<InstanceType<typeof Tree>>()
-		const select = ref<InstanceType<typeof Select>>()
+		const tree = ref<InstanceType<typeof Tree> & TreeExpose>()
+		const select = ref<InstanceType<typeof Select> & SelectExpose>()
 		const classNames = ref(new Set(['m-tree-select']))
 		//节点props字段处理
 		const nodeLabel = props.props.label || 'name'
@@ -380,6 +381,12 @@ const TreeSelect = defineComponent({
 				emit('nodeLeave',...arguments)
 			}
 		}
+		const checkByIds = (ids:selectIds[],status:"checked"|"uncheck"|"notNull")=>{
+			tree.value?.checkByIds(ids,status)
+		}
+		expose({
+			checkByIds
+		})
 		const renderFn = () => {
 			let loadingSlot = props.loading?{empty:()=><div class="m-treeselect-loading" v-loading={props.loading} element-loading-lottiename="circle" ></div>}:{}
 			return (
