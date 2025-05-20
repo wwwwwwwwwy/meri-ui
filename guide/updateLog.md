@@ -7,11 +7,13 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   修订版本号：每周末会进行日常 bugfix 更新。（如果有紧急的 bugfix，则任何时候都可发布）
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
-
-### 4.0.1
-   - 组件[树选择器 TreeSelect] 修复searchAsTree配置下全选功能问题
+-   
+### 待发版
+   - 组件[树选择器 TreeSelect] 修复v-model改变全选状态同步问题
 
 ### 更新日志
+### 4.0.1
+   - 组件[树选择器 TreeSelect] 修复searchAsTree配置下全选功能问题
 ### 3.3.56
    - 组件[开关 Switch] 修改类型宽高计算方式
    - 组件[滚动条 Scrollbar] 修改滚动容器更新时机

@@ -54,7 +54,8 @@ const TreeSelect = defineComponent({
 			nodeKey,
 			maxMenuWidth,
 			hasCheckAll,
-			searchAsTree
+			searchAsTree,
+			checkStrictly
 		} = props
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
@@ -359,7 +360,8 @@ const TreeSelect = defineComponent({
 			labelKey:nodeLabel,
 			maxMenuWidth,
 			hasCheckAll,
-			searchAsTree
+			searchAsTree,
+			checkStrictly
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)
