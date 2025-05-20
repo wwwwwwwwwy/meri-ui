@@ -525,7 +525,7 @@ const Select = defineComponent({
 				return lastState.value
 			}
 			const currentSelectedIds = new Set(currentSelectItems.value.map(item => item[props.valueKey]));
-			const selectableIds = currentAllOptions.value.map(item => item[props.valueKey]);
+			const selectableIds = currentAllOptions.value.filter(o=>!o.hideCheckbox).map(item => item[props.valueKey]);
 			const selectedSelectableCount = selectableIds.filter(id => currentSelectedIds.has(id)).length;
 			if (selectedSelectableCount === selectableIds.length && selectableIds.length > 0) {
 				lastState.value = State.checked;
