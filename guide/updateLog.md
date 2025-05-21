@@ -9,7 +9,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
   
 
-### 待发版
+### 4.0.3
    - 组件[树选择器 TreeSelect]配置全选兼容hideCheckbox为true的情况
 
 ### 4.0.2
