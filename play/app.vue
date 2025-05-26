@@ -1,32 +1,26 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
 	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :settingAllExpand="true" :checkbox="true">
+		<m-table :columns="list" :dataSource="data" :setting="true" disableSelectAllText="当前表格没有可选择的行" disableSelectAll="true" :checkbox="true">
+			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例</span></template>
 		</m-table>
 	</div>
 </template>
-
 
 <script lang="ts">
 import { defineComponent, h, reactive, ref } from 'vue'
 import _ from 'lodash'
 export default defineComponent({
-	components: {
-
-	},
+	components: {},
 	setup() {
 		const data = ref(
 			_.range(20).map(index => {
 				return {
+					checkDisableTip: '当前行disable 之后的文本提示',
+					disable: true,
 					id: `id-${index}`,
 					'0': index,
 					'1': 100 - index,
-					'2': `占位文字-${index}`,
+					'2': index,
 					'3': `占位文字-${index}`,
 					'4': `占位文字-${index}`,
 					'5': `占位文字`,
@@ -37,15 +31,36 @@ export default defineComponent({
 			})
 		)
 
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				sorter: !index,
+		const list = ref([
+			{
+				dataIndex: '0',
+				title: `纯文字表头`,
 				weight: 1,
-				onlyShow: index === 1
-			}))
-		)
+				onlyShow: true,
+				onlyShowText: '必须显示纯文字表头'
+			},
+			{
+				dataIndex: '1',
+				title: `注释表头1`,
+				desc: '注释内容1',
+				width: 200,
+				headerSlot: 'headerSlot'
+			},
+			{
+				dataIndex: '2',
+				title: `注释表头2`,
+				desc: '注释内容2',
+				width: 200,
+				descIcon: 'IconMeriActionPublish'
+			},
+			{
+				dataIndex: '3',
+				title: `注释表头3`,
+				desc: '注释内容3',
+				weight: 1,
+				descIcon: 'IconMeriActionSetting'
+			}
+		])
 
 		return { list, data }
 	}

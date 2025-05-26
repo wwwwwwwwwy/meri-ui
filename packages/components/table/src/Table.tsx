@@ -789,7 +789,7 @@ const Table = defineComponent({
 			return props.checkbox ? (
 				<td rowspan={rowspan} colspan={1} style={style} class="meri-table-element-td meri-table-checkbox">
 					{row.disable && row.checkDisableTip ? (
-						<Popover content={row.checkDisableTip} theme="dark">
+						<Popover show-arrow={false} content={row.checkDisableTip} theme="darkTransparent">
 							<CheckBox
 								disabled={row.disable}
 								onChange={() => RowCheckChange(row)}
