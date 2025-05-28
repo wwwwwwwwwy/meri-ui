@@ -8,7 +8,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
   
-
+### 待发版
+   - 组件[级联选择 Cascader]兼容teleportTo属性
 
 ### 4.0.4
    - 组件[表格 Table] 修改 checkDisableTip 的弹窗样式，去掉箭头，theme 修改为 darkTransparent
