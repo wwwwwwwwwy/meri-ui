@@ -13,6 +13,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 4.0.5
    - 指令[v-ellipsis] fix: 修复v-ellipsis使用title会显示系统自带的title提示
+   - 组件[级联选择 Cascader]兼容teleportTo属性
 ### 4.0.4
    - 组件[表格 Table] 修改 checkDisableTip 的弹窗样式，去掉箭头，theme 修改为 darkTransparent
 ### 4.0.3
