@@ -3,7 +3,7 @@
  * @Author: yuanxiongfeng
  * @Date: 2023-08-16 11:13:37
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-05-19
+ * @LastEditTime: 2025-06-06
  */
 import {
 	defineComponent,
@@ -259,10 +259,19 @@ const Select = defineComponent({
 		)
 
 		const handleConfirm = (noHasConfirm?:boolean) => {
-			cacheSelectItems.value = [...selectItems.value]
-			!noHasConfirm && blur()
-			updateModelValue()
-			!noHasConfirm && emit('confirm', getSelectIds.value)
+			if(props.beforeConfirm && typeof props.beforeConfirm === 'function'){
+				props.beforeConfirm(getSelectIds.value,()=>{
+					cacheSelectItems.value = [...selectItems.value]
+					!noHasConfirm && blur()
+					updateModelValue()
+					!noHasConfirm && emit('confirm', getSelectIds.value)
+				})
+			}else{
+				cacheSelectItems.value = [...selectItems.value]
+				!noHasConfirm && blur()
+				updateModelValue()
+				!noHasConfirm && emit('confirm', getSelectIds.value)
+			}
 		}
 
 		const handleCancel = () => {

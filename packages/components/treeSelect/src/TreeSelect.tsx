@@ -35,7 +35,16 @@ const TreeSelect = defineComponent({
 		const nodeLabel = props.props.label || 'name'
 		const nodeChildren = props.props.children || 'children'
 		const source:Ref<TreeNode[]> = ref([])
-
+		const beforeConfirm = (ids:string[] | number[],done:()=>void)=>{
+			if(props.beforeConfirm && typeof props.beforeConfirm === 'function'){
+				// 插缝获取已勾选的树节点
+				props.beforeConfirm(getConfirmCurrentIds() as string[] | number[],()=>{
+					done()
+				})
+			}else{
+				done()
+			}
+		}
 		let {
 			clearable,
 			searchable,
@@ -223,6 +232,27 @@ const TreeSelect = defineComponent({
 				emit('update:modelValue', selectData.value)
 			}
 		}
+
+		const getConfirmCurrentIds = () => {
+			let currentIds = treeData.value
+			if(currentIds!==props.modelValue){
+				let changeIds = _.cloneDeep(currentIds)
+				if(!props.checkStrictly && props.returnParentNode){
+						let list:Array<{lv:number,v:string}> = []
+						currentIds.forEach(item => {
+								let target = nodeMap.value[item] as TreeNode
+								list.push({lv:target.lv,v:target[props.nodeKey]})
+								let parent = target.parent
+								while(parent && parent.checked==='checked'){
+										list.push({lv:parent.lv,v:parent[props.nodeKey]})
+										parent = parent.parent
+								}
+						});
+						changeIds = [...new Set(list.sort((a,b)=>a.lv-b.lv).map(i=>i.v))]
+				}
+				return changeIds
+			}
+		}
 		const confirm = () => {
 			selectData.value = treeData.value
 			if(selectData.value!==props.modelValue){
@@ -243,7 +273,6 @@ const TreeSelect = defineComponent({
 				}
 				emit('confirm',changeIds)
 			}
-
 		}
 		const clear = () => {
 			treeData.value = selectData.value
@@ -362,7 +391,8 @@ const TreeSelect = defineComponent({
 			maxMenuWidth,
 			hasCheckAll,
 			searchAsTree,
-			checkStrictly
+			checkStrictly,
+			beforeConfirm
 		}
 		const checkAll = (status?: boolean) => {
 			tree.value?.checkAll(status)

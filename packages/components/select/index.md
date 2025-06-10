@@ -111,7 +111,7 @@ sidebarDepth: 2
 | clickOutSideIgnore     | string/HTMLElement |--                                                                   | ''      | 设置点击外部区域时要忽略的元素来防止下拉面板收起,可传入选择器字符串或dom
 | hasCheckAll     | boolean |--                                                                   | true      | 是否开启全选复选框
 | maxMenuWidth     |  number|--                                                                   | 680      | 下拉面板最大宽度
-
+| beforeConfirm        | (Ids,done)=>void         | --                                                                          | undefined                   | 下拉确定按钮的前置事件，Ids为当前已选择节点id数组
 ### Events
 
 | 名称    | 回调参数                       | 说明                                   |

@@ -5,6 +5,7 @@ import type {ItemType} from './token'
 import type {NodeProps} from '../../treeSelect/src/TreeSelectProps'
 type DoneFn = (cancel?: boolean) => void
 export type BeforeClickItemFn = (el: ItemType, done: DoneFn) => void
+export type BeforeConfirmFn = (ids: string[] | number[], done: DoneFn) => void
 export const SizeStrategy: Record<string, number> = {
     min: 96,
     small: 185,
@@ -188,6 +189,9 @@ export const selectProps = {
     // 点击选项触发事件,可以拦截点击事件
     beforeClickItem: {
         type: Function as PropType<BeforeClickItemFn>
+    },
+    beforeConfirm: {
+        type: Function as PropType<BeforeConfirmFn>
     },
     tipsTagHandleName: Function,
     // popover相关属性
