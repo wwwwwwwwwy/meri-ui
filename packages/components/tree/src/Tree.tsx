@@ -1,7 +1,7 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-05-20
+ * @LastEditTime: 2025-06-10
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
@@ -215,9 +215,59 @@ const Tree = defineComponent({
                 emit("comfirmInit")
             }
         }
+        
+        //判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
+        const scrollToSelected = (node?:TreeNode):Promise<number>=>{
+            return new Promise((resolve)=>{
+                currentNode.value = null
+                let firstNode = Array.from(selected.value).find(i=>{
+                    // 第一个有效选中项(非lastStage情况下第一个节点;其余情况第一个叶节点)
+                    return !props.lastStage || !i[nodeChildren]?.length
+                })
+                let current = node || firstNode
+                if(!current){
+                    resolve(0)
+                    return
+                }
+                let tempList:Array<TreeNode> = []
+                while (current?.parent) {
+                    current.parent.open = true
+                    tempList = [...tempList,...current.parent[nodeChildren]]
+                    current = current.parent
+                }
+                let maxHeight:number = props.isTreeSelect?props.maxScrollHeight:treeHeight
+                if(props.virtual){
+                    tempList.forEach((i)=>i.visible = true)
+                    nextTick(()=>{
+                        try {
+                            let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
+                            if(index*props.itemHeight>maxHeight){
+                                scrollTo(index)
+                                resolve(index*props.itemHeight)
+                            } else {
+                                resolve(0)
+                            }
+                        } catch (error) {
+                            resolve(0)
+                        }
+                    })
+                }else{
+                    nextTick(()=>{
+                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]]?.offsetTop || 0
+                        if(top>maxHeight){
+                            mTree.value.scrollTo(0,top)
+                            resolve(top)
+                        } else {
+                            resolve(0)
+                        }
+                    })
+                }
+            })
+        }
         //处理已选中节点状态
         const changeSelectedNode = () =>{
             treeChangeField(source.value,'checked','uncheck')
+            let firstNode = null
             for(let i = 0;i<props.modelValue.length;i++){
                 let id = props.modelValue[i]
                 let target = nodeMap.value[id] as TreeNode
@@ -235,6 +285,9 @@ const Tree = defineComponent({
                     if(props.selectedExpand && !props.virtual){
                         openNode(target)
                     }
+                    if(!firstNode){
+                        firstNode = target
+                    }
                 }
             }
             if(!props.checkStrictly && props.multiple && !props.lastStage){
@@ -245,6 +298,7 @@ const Tree = defineComponent({
             if(!isEqual(oldSelected,selected.value)){
                 emitChange()
             }
+            firstNode && scrollToSelected(firstNode)
         }
         changeSelectedNode()
 
@@ -852,54 +906,7 @@ const Tree = defineComponent({
 
             return list.join('/')
         }
-        //判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
-        const scrollToSelected = (node?:TreeNode):Promise<number>=>{
-            return new Promise((resolve)=>{
-                currentNode.value = null
-                let firstNode = Array.from(selected.value).find(i=>{
-                    // 第一个有效选中项(非lastStage情况下第一个节点;其余情况第一个叶节点)
-                    return !props.lastStage || !i[nodeChildren]?.length
-                })
-                let current = node || firstNode
-                if(!current){
-                    resolve(0)
-                    return
-                }
-                let tempList:Array<TreeNode> = []
-                while (current?.parent) {
-                    current.parent.open = true
-                    tempList = [...tempList,...current.parent[nodeChildren]]
-                    current = current.parent
-                }
-                let maxHeight:number = props.isTreeSelect?props.maxScrollHeight:treeHeight
-                if(props.virtual){
-                    tempList.forEach((i)=>i.visible = true)
-                    nextTick(()=>{
-                        try {
-                            let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
-                            if(index*props.itemHeight>maxHeight){
-                                scrollTo(index)
-                                resolve(index*props.itemHeight)
-                            } else {
-                                resolve(0)
-                            }
-                        } catch (error) {
-                            resolve(0)
-                        }
-                    })
-                }else{
-                    nextTick(()=>{
-                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]]?.offsetTop || 0
-                        if(top>maxHeight){
-                            mTree.value.scrollTo(0,top)
-                            resolve(top)
-                        } else {
-                            resolve(0)
-                        }
-                    })
-                }
-            })
-        }
+        
 
         //全选操作
         const checkAll=(status?:boolean)=>{
@@ -1204,7 +1211,7 @@ const Tree = defineComponent({
                 const {ref, ...others} = searchTreeContainer
                 const searchTreeContainerCopy = ref.value ? {...others} : {}
                 const searchTreeWrapperCopy = ref.value ? {...searchTreeWrapper.value} : {}
-                return <MScrollbar ref="searchTreeRef" {...searchTreeContainerCopy} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
+                return <MScrollbar ref="searchTreeRef" {...searchTreeContainerCopy} class="virtual-list-container searchAsTree" style={height>0?{height:`${height}px`}:{height:'100%'}}>
                     <div class={Array.from(classNames.value)} {...searchTreeWrapperCopy} style={{width:'auto',minWidth:'100%'}}>
                         {
                             searchTreeShowData.value.map((node:UseVirtualListItem<TreeNode>)=>{

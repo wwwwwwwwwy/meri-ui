@@ -10,6 +10,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 待发版
    - 组件[级联选择 Cascader]兼容teleportTo属性
+   - 组件[选择器 Select]新增beforeConfirm配置
+   - 组件[树 Tree]修复搜索列表hover显示问题；修复已选项赋值未展开问题
 
 ### 4.0.5
    - 指令[v-ellipsis] fix: 修复v-ellipsis使用title会显示系统自带的title提示

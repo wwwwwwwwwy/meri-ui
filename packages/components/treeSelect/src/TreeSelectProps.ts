@@ -215,6 +215,9 @@ const treeSelectProps = {
 		type: Boolean as PropType<boolean>,
 		default: false
 	},
+    beforeConfirm:{
+        type: Function as PropType<(ids: string[] | number[], done: () => void) => void>
+    }
 } as const;
 
 
