@@ -83,6 +83,9 @@ const DaterangePanel = defineComponent({
                 case typeList.YEARRANGE:
                     type = typeList.YEAR;
                     break;
+                case typeList.WEEKRANGE:
+                    type = typeList.DATE;
+                    break;
                 default:
                     return;
             }
@@ -573,6 +576,7 @@ const DaterangePanel = defineComponent({
                                     currentPanelShow: firstPanelShow.value,
                                     ...attrs,
                                     panelDefaultDate: attrs.startPanelDefaultDate,
+                                    type:props.type,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange,
@@ -591,6 +595,7 @@ const DaterangePanel = defineComponent({
                                     currentPanelShow: secondPanelShow.value,
                                     ...attrs,
                                     panelDefaultDate: attrs.endPanelDefaultDate,
+                                    type:props.type,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleSecondPanelShowChange

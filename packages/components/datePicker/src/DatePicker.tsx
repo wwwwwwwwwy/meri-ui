@@ -3,7 +3,7 @@
  * @Description: 日期选择器
  */
 import {defineComponent, h, PropType, computed, ref, watch, Teleport, Transition, inject, nextTick} from 'vue'
-import {DatePickerProps, typeList, timeFormat, IRangeSelectTime} from './DatePickerProps'
+import {DatePickerProps, typeList, timeFormat, IRangeSelectTime, typeSwitchData} from './DatePickerProps'
 import {IconMeriActionCalendar, IconMeriComponentCancel} from 'meri-icon'
 import DateTypePanel from './component/DateTypePanel'
 import YearTypePanel from './component/YearTypePanel'
@@ -18,6 +18,7 @@ import {useZIndex} from '../../utils/z-index'
 import dayjs from './component/compatibleDayjs'
 import Popover from '../../popover/src/Popover'
 import {helpGetTimeFormat} from "./component/dateTool";
+import MTabs from "../../tabs";
 
 const DatePicker = defineComponent({
     name: 'DatePicker',
@@ -54,6 +55,8 @@ const DatePicker = defineComponent({
         let placeholderRange = ref(props.placeholder)
         // datetime类型placeholder，兼容回显当前选中结果
         let placeholderDatetime = ref(props.placeholder)
+        // 看板内切换类型时，选中的类型id
+        const typeSwitchSelected = ref(props.typeSwitchSelectedDefault)
 
         watch(selfOpen, () => {
             if (selfOpen.value) {
@@ -125,6 +128,24 @@ const DatePicker = defineComponent({
         /*下拉框 - end*/
 
         /*计算属性 - start*/
+        // isShowTypeSwitch=true时，显示的tab列表
+        const typeTabList = computed(() => {
+            return props.showTypeSwitch ? typeSwitchData.filter(item => props.typeSwitchList.includes(item.id)) : []
+        })
+
+        // 是否显示看板中日期类型切换
+        const isShowTabSwitch = computed(() => {
+            return typeTabList.value.length && props.showTypeSwitch
+        })
+
+        // 最终看板显示的类型（兼容是否有看板内类型切换的情况）
+        const typeResult = computed(() => {
+            if (isShowTabSwitch.value) {
+                return `${typeSwitchSelected.value}${props.typeSwitchRange ? 'range' : ''}`
+            } else {
+                return props.type
+            }
+        })
         // 日期类型
         const dateType = computed(() => {
             const dateType = {
@@ -135,10 +156,14 @@ const DatePicker = defineComponent({
                 [typeList.MONTHRANGE]: DaterangePanel,
                 [typeList.YEARRANGE]: DaterangePanel,
                 [typeList.DATETIME]: DatetimePanel,
-                [typeList.DATETIMERANGE]: DaterangePanel
+                [typeList.DATETIMERANGE]: DaterangePanel,
+                [typeList.WEEK]: DateTypePanel,
+                [typeList.WEEKRANGE]: DaterangePanel
             }
-            return dateType[props.type]
+            return dateType[typeResult.value]
         })
+
+
         // 是否显示clear图标
         const isShowClearIcon = computed(() => {
             return !props.disabled && props.clearable && inputValue.value
@@ -146,7 +171,8 @@ const DatePicker = defineComponent({
 
         // range类型选中结果格式化
         const inputValueFormatRange = computed(() => {
-            if (!props.format) return inputValue.value
+
+            if (!props.format && inputValueType.value !== typeList.WEEKRANGE) return inputValue.value
 
             let {completion} = helpGetTimeFormat(props.timePicker.format);
 
@@ -154,17 +180,32 @@ const DatePicker = defineComponent({
             const end = `${inputValue.value.split('-')[1]}${completion}`
             const startTime = start && props.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start
             const endTime = end && props.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end
-            return `${dayjs(startTime).format(props.format)}${props.rangeSeparator}${dayjs(endTime).format(props.format)}`
+            // 1. type=weekrange
+            if (inputValueType.value === typeList.WEEKRANGE) {
+                const startWeek = `${dayjs(start).isoWeekYear()} 第${dayjs(start).isoWeek()}周`
+                const endWeek = `${dayjs(end).isoWeekYear()} 第${dayjs(end).isoWeek()}周`
+                return `${startWeek}${props.rangeSeparator}${endWeek}`
+            }
+
+            return props.format ? `${dayjs(startTime).format(props.format)}${props.rangeSeparator}${dayjs(endTime).format(props.format)}` : inputValue.value
         })
         // 最终的placeholder
         const placeholderResult = computed(() => {
             let {completion} = helpGetTimeFormat(props.timePicker.format);
-            let result = inputValue.value ? (props.format ? dayjs(`${inputValue.value}${completion}`).format(props.format) : inputValue.value) : props.placeholder;
-            switch (props.type) {
+            let inputResult = `${inputValue.value}${completion}`
+            let inputResultFormat = props.format ? dayjs(inputResult).format(props.format) : inputValue.value
+            // type=week
+            if (inputValueType.value === typeList.WEEK && inputValue.value) {
+                inputResult = inputValue.value.split('-')[0]
+                inputResultFormat = `${dayjs(inputResult).isoWeekYear()} 第${dayjs(inputResult).isoWeek()}周`
+            }
+            let result = inputValue.value ? inputResultFormat : props.placeholder;
+            switch (inputValueType.value) {
                 case typeList.DATERANGE:
                 case typeList.MONTHRANGE:
                 case typeList.YEARRANGE:
                 case typeList.DATETIMERANGE:
+                case typeList.WEEKRANGE:
                     result = placeholderRange.value;
                     break
                 case typeList.DATETIME:
@@ -174,33 +215,64 @@ const DatePicker = defineComponent({
             return result;
         })
 
-        // 最终的显示结果
-        const formatDate = computed(() => {
+        // 有选中值时，格式化选中结果
+        const formatInputResult = computed(() => {
             let inputResult = inputValue.value
 
             const {completion} = helpGetTimeFormat(props.timePicker.format);
             // 兼容自定义回显格式
-            if (props.format && inputValue.value) {
-                props.type.includes('range') ?
-                    inputResult = inputValueFormatRange.value :
-                    inputResult = dayjs(`${inputValue.value}${completion}`).format(props.format)
+            if ((props.format || inputValueType.value === typeList.WEEKRANGE) && inputValue.value) {
+                inputResult = inputValueType.value.includes('range') ? inputValueFormatRange.value : dayjs(`${inputValue.value}${completion}`).format(props.format)
             }
-            return inputResult && !selfOpen.value ? inputResult : placeholderResult.value
+            // 1. type=week
+            if (inputValueType.value === typeList.WEEK && inputValue.value) {
+                inputResult = inputValue.value.split('-')[0]
+                inputResult = `${dayjs(inputResult).isoWeekYear()} 第${dayjs(inputResult).isoWeek()}周`
+            }
+            return inputResult
         })
+
+        //input框中-最终的显示结果
+        const formatDate = computed(() => {
+            // debugger
+            // let inputResult = inputValue.value
+            //
+            // const {completion} = helpGetTimeFormat(props.timePicker.format);
+            // // 兼容自定义回显格式
+            // if ((props.format || typeResult.value === typeList.WEEKRANGE) && inputValue.value) {
+            //     inputResult = typeResult.value.includes('range') ? inputValueFormatRange.value : dayjs(`${inputValue.value}${completion}`).format(props.format)
+            // }
+            // // 1. type=week
+            // if (inputValueType.value === typeList.WEEK && inputValue.value) {
+            //     inputResult = inputValue.value.split('-')[0]
+            //     inputResult = `${dayjs(inputResult).isoWeekYear()} 第${dayjs(inputResult).isoWeek()}周`
+            // }
+            return formatInputResult.value && !selfOpen.value ? formatInputResult.value : placeholderResult.value
+        })
+
+        // 看板内切换类型，当前选中时间所属的日期类型，在重新选择某一时间时更改（切换tabList不变）
+        let inputValueType = ref(isShowTabSwitch.value ? `${props.typeSwitchSelectedDefault}${props.typeSwitchRange ? 'range' : ''}` : props.type)
+
+        // 看版内切换类型 - 如果当前已有选中值（inputValue）所在看板跟当前展示看板不同时，不需要显示rangClass
+        const otherTypeIgnoreRangeClass = computed(() => {
+            return formatInputResult.value === placeholderResult.value && inputValueType.value !== typeResult.value
+        })
+
         /*计算属性 - end*/
 
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
             inputValue.value = value
+            isShowTabSwitch.value && (inputValueType.value = `${typeSwitchSelected.value}${props.typeSwitchRange ? 'range' : ''}`)
             let rValue = value;
             // 兼容隐藏年份选择时的返回格式
-            if (props.yearSelectHide && props.type === typeList.DATERANGE) {
+            if (props.yearSelectHide && typeResult.value === typeList.DATERANGE) {
                 const rangeList = value.split('-')
                 const rStart = rangeList?.length ? dayjs(rangeList[0]).format('MM.DD') : ''
                 const rEnd = rangeList?.length > 1 ? dayjs(rangeList[1]).format('MM.DD') : ''
                 rStart && rEnd && (rValue = `${rStart}-${rEnd}`)
             }
-            const yearSelectHideValue = value && value.split(props.rangeSeparator)?.length
+
             // 关闭下拉框，使用定时器原因：还未看到选中结果，弹框就已关闭
             setTimeout(() => {
                 !props.forbidPanelHide && (selfOpen.value = false)
@@ -236,6 +308,12 @@ const DatePicker = defineComponent({
                 let {completion} = helpGetTimeFormat(props.timePicker.format);
                 let start = props.format && startTime ? dayjs(`${startTime}${completion}`).format(props.format) : startTime
                 let end = props.format && endTime ? dayjs(`${endTime}${completion}`).format(props.format) : endTime
+
+                if (typeResult.value === typeList.WEEKRANGE) {
+                    start && (start = `${dayjs(start).isoWeekYear()} 第${dayjs(start).isoWeek()}周`)
+                    end && (end = `${dayjs(end).isoWeekYear()} 第${dayjs(end).isoWeek()}周`)
+                }
+
                 placeholderRange.value = `${start}${props.rangeSeparator}${end}`
             } else {
                 // singlePanel = true:切换年份时清空placeholder
@@ -251,6 +329,12 @@ const DatePicker = defineComponent({
             placeholderDatetime.value = value && props.format ? dayjs(`${value}${completion}`).format(props.format) : value
         }
 
+        // 事件 - 看板内切换类型
+        const handleTypeSwitchChange = () => {
+            // 重置提示语
+            placeholderRange.value = formatInputResult.value ? formatInputResult.value : props.placeholder
+        }
+
         // 帮助 - 获取可选择的日期范围
         const helpGetScopeTime = (value: string) => {
             let timeList = value.split('-')
@@ -264,7 +348,7 @@ const DatePicker = defineComponent({
             props.yearSelectHide && (end = `2024.${end}`)
 
             let scopeFormat = ''
-            switch (props.type) {
+            switch (typeResult.value) {
                 case typeList.YEAR:
                 case typeList.YEARRANGE:
                     scopeFormat = 'YYYY'
@@ -346,28 +430,33 @@ const DatePicker = defineComponent({
                     ref="popup"
                     class="date-picker-popup"
                     placement={windowStyle.placement}
-                    key={`${props.type}_${dateKey.value}`}
+                    key={`${typeResult.value}_${dateKey.value}`}
                 >
-                    {slots.panelHeader?.()}
-                    {slots.default ? (
-                        <section
-                            ref="content"
-                            class="m-select-menu-content"
-                        >
-                            {slots.default?.()}
-                        </section>
-                    ) : (
-                        h(dateType.value, {
-                            scopeStart,
-                            scopeEnd,
-                            ...props,
-                            onChange: handleChange,
-                            onCancle: blur,
-                            onRangeSelected: handleRangeSelected,
-                            onDatetimeSelected: handleDatetimeSelected,
-                            ref: rangeRef,
-                        }, slots)
-                    )}
+                    {typeTabList.value && !!typeTabList.value?.length && <div class="date-type-switch-list">
+                        {props.typeSwitchRange &&
+                            <div class="date-type-switch-list__banner"><span class="line"></span><span>选择类型</span>
+                            </div>}
+                        <MTabs
+                            data={typeTabList.value}
+                            type="border"
+                            v-model={typeSwitchSelected.value}
+                            size="small"
+                            onChange={handleTypeSwitchChange}
+                        />
+                    </div>}
+                    {h(dateType.value, {
+                        scopeStart,
+                        scopeEnd,
+                        ...props,
+                        onChange: handleChange,
+                        onCancle: blur,
+                        onRangeSelected: handleRangeSelected,
+                        onDatetimeSelected: handleDatetimeSelected,
+                        ref: rangeRef,
+                        type: typeResult.value,
+                        inputValueType: inputValueType.value,
+                        otherTypeIgnoreRangeClass: otherTypeIgnoreRangeClass.value
+                    }, slots)}
                 </div>
             )
 

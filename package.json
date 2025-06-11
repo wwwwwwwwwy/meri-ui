@@ -94,7 +94,7 @@
     "async-validator": "4.2.5",
     "axios": "0.27.2",
     "core-js": "3.33.3",
-    "dayjs": "1.8.21",
+    "dayjs": "^1.11.13",
     "element-resize-detector": "1.2.4",
     "less": "4.2.0",
     "lodash": "^4.17.21",

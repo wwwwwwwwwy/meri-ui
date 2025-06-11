@@ -8,6 +8,7 @@ import {IconMeriComponentArrowLeft, IconMeriComponentArrowRight} from "meri-icon
 import MSelect from "../../../select";
 import {helpGetIsRange, helpGetRangeSelectResult, helpGetDefaultValue, helpGetTdCurrentClassName} from './dateTool';
 import {DaterangePanelProps} from './DaterangePanelProps'
+import {typeList} from "../DatePickerProps";
 
 const DateTypePanel = defineComponent({
     name: "DateTypePanel",
@@ -32,11 +33,15 @@ const DateTypePanel = defineComponent({
         // 当前选中结果
         let selectedResult = ref('');
         // 周列表
-        const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+        const weeks = ['一', '二', '三', '四', '五', '六', '日'];
         // 区间 - 开始时间选中结果
         const startTimeResult = ref('');
         // 区间 - 结束时间选中结果
         const endTimeResult = ref('');
+        // type=week，当前hover的周数
+        const weekHoverNumber = ref(0)
+        // 周 - 单个 - 选中结果
+        const weekSelectedResult = ref({})
 
         interface DayItem {
             id: number,
@@ -46,7 +51,9 @@ const DateTypePanel = defineComponent({
             actualYear?: number,
             disabled?: Boolean,
             scopeEndDisabled?: Boolean,
-            scopeStartDisabled?: Boolean
+            scopeStartDisabled?: Boolean,
+            week?: number,
+            weekYear?: number
         }
 
         // 范围 - 结束日期年、月下拉框选中项
@@ -69,23 +76,29 @@ const DateTypePanel = defineComponent({
         }
 
         // 设置默认选中项
-        let {
-            year,
-            month,
-            date,
-            singleResult,
-            start,
-            end,
-        } = helpGetDefaultValue((attrs.modelValue) as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM.DD');
+        if (attrs.type === attrs.inputValueType && attrs.modelValue) {
+            let selectModelValue = attrs.modelValue as string
+            if (attrs.type === typeList.WEEK) {
+                selectModelValue = selectModelValue.split('-')[0]
+            }
+            let {
+                year,
+                month,
+                date,
+                singleResult,
+                start,
+                end,
+            } = helpGetDefaultValue(selectModelValue, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM.DD');
 
-        year && (selectedYear.value = attrs.yearSelectHide ? '2024' : year);
-        month && (selectedMonth.value = month);
-        date && (selectedDate.value = date);
-        if (props.isRange) {
-            startTimeResult.value = start && attrs.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start;
-            endTimeResult.value = end && attrs.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end;
-        } else {
-            selectedResult.value = singleResult;
+            year && (selectedYear.value = attrs.yearSelectHide ? '2024' : year);
+            month && (selectedMonth.value = month);
+            date && (selectedDate.value = date);
+            if (props.isRange) {
+                startTimeResult.value = start && attrs.yearSelectHide && !start.includes('2024.') ? `2024.${start}` : start;
+                endTimeResult.value = end && attrs.yearSelectHide && !end.includes('2024.') ? `2024.${end}` : end;
+            } else {
+                selectedResult.value = singleResult;
+            }
         }
 
         // 帮助 - 是否是今天
@@ -95,13 +108,37 @@ const DateTypePanel = defineComponent({
         }
 
         // 帮助 - 是否是当前选中天
-        const helpGetIsCurrent = ({value, actualMonth, actualYear}: DayItem) => {
-            const currentDay = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
-            if (!props.isRange) {
-                return selectedResult.value === currentDay;
+        const helpGetIsCurrent = ({value, actualMonth, actualYear, weekYear, week}: DayItem) => {
+            // 1.选择单独周
+            if (attrs.type === typeList.WEEK) {
+                let isoWeekYear = dayjs(selectedResult.value).isoWeekYear()
+                let isoWeek = dayjs(selectedResult.value).isoWeek()
+                return selectedResult.value && (weekYear === isoWeekYear && isoWeek === week)
+            } else if (attrs.type === typeList.WEEKRANGE) {
+                // 2. 选择周范围
+                let isoWeekYearStart = dayjs(startTimeResult.value).isoWeekYear()
+                let isoWeekStart = dayjs(startTimeResult.value).isoWeek()
+                let isoWeekYearEnd = dayjs(endTimeResult.value).isoWeekYear()
+                let isoWeekStarEnd = dayjs(endTimeResult.value).isoWeek()
+                return (startTimeResult.value && isoWeekYearStart === weekYear && isoWeekStart === week) || (endTimeResult.value && isoWeekYearEnd === weekYear && isoWeekStarEnd === week)
+            } else {
+                const currentDay = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
+                if (!props.isRange) {
+                    return selectedResult.value === currentDay
+                }
+                return startTimeResult.value === currentDay || endTimeResult.value === currentDay;
             }
-            return startTimeResult.value === currentDay || endTimeResult.value === currentDay;
         }
+
+        // 帮助 - 周 - 是否是周一或者周日
+        const helpGetWeekBorder = ({value, actualMonth, actualYear}: DayItem) => {
+            const currentDay = dayjs(`${actualYear}.${actualMonth}.${value}`).day();
+            return {
+                start: currentDay === 1,
+                end: currentDay === 0
+            }
+        }
+
 
         /*计算属性 - start*/
         // scope开始结束时间
@@ -171,7 +208,9 @@ const DateTypePanel = defineComponent({
             // 当前选中月的最后一天
             const currentMonthEndDay = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).endOf('month').date();
             // 选中月第一天为周几
-            const firstDayWeek = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).day();
+            let firstDayWeek = dayjs(`${selectedYear.value}.${selectedMonth.value}.01`).day() as any;
+            firstDayWeek === 0 && (firstDayWeek = 7)
+            firstDayWeek = firstDayWeek - 1
             let list: DayItem[] = [];
             for (let i = 0; i < 42; i++) {
                 let item: DayItem = {id: 0, value: ''}
@@ -230,6 +269,12 @@ const DateTypePanel = defineComponent({
                     item.scopeEndDisabled = !!attrs.scopeStart && (dayjs(actualValue).add(1, 'day').format('YYYY.MM.DD') === attrs.scopeStart) || actualValue === '2051.1.7';
                     item.scopeStartDisabled = !!attrs.scopeEnd && (dayjs(actualValue).subtract(1, 'day').format('YYYY.MM.DD') === attrs.scopeEnd) || actualValue === '1899.12.31'
                 }
+                // 4.获取当前是当年第几周
+                if (attrs.type === typeList.WEEK || attrs.type === typeList.WEEKRANGE) {
+                    const currentItem = `${item.actualYear}-${item.actualMonth}-${item.value}`
+                    item.week = dayjs(currentItem).isoWeek()
+                    item.weekYear = dayjs(currentItem).isoWeekYear()
+                }
                 list.push(item)
             }
             // 修改为二维数组
@@ -282,21 +327,40 @@ const DateTypePanel = defineComponent({
 
         /*事件 - 开始*/
         // 事件 - 天选中事件
-        const handleDayClick = ({value, actualMonth, actualYear, disabled, type}: DayItem, event: Event) => {
+        const handleDayClick = ({
+                                    value,
+                                    actualMonth,
+                                    actualYear,
+                                    disabled,
+                                    type,
+                                    week,
+                                    weekYear
+                                }: DayItem, event: Event) => {
             // 空白、禁用直接返回
             if (!value || disabled) return;
             selectedDate.value = value;
-            const selectValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
+            let selectValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
                 // 1. 单选
                 selectedResult.value = selectValue;
+
+                if (attrs.type === typeList.WEEK) {
+                    selectValue = `${dayjs(selectValue).isoWeekday(1).format('YYYY.MM.DD')}-${dayjs(selectValue).isoWeekday(7).format('YYYY.MM.DD')}`
+                }
+
                 emit('change', selectValue, event);
             } else {
                 // 2. 时间区间
-                const {
+                let {
                     startTime,
                     endTime
                 } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, selectValue);
+
+
+                if (attrs.type === typeList.WEEKRANGE) {
+                    startTime && (startTime = dayjs(startTime).isoWeekday(1).format('YYYY.MM.DD'))
+                    endTime && (endTime = dayjs(endTime).isoWeekday(7).format('YYYY.MM.DD'))
+                }
 
                 emit('change', {startTime, endTime}, selectValue, type);
             }
@@ -357,13 +421,20 @@ const DateTypePanel = defineComponent({
         }
 
         // 事件(区间) - 单元格鼠标移入事件
-        const handleDayMouseenter = ({value, actualMonth, actualYear, disabled}: DayItem) => {
+        const handleDayMouseenter = ({value, actualMonth, actualYear, disabled, week}: DayItem) => {
+            weekHoverNumber.value = week as number
             const {startTime, endTime} = props.selectResult || {};
             // 无需处理鼠标移入事件：1.日期单选；2.开始、结束时间都已选择；3.前后补充的非本月数据；4.禁用
             if ((startTime && endTime) || !value || disabled) return;
 
             let hoverLastValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
+
             emit('handleMouseenter', hoverLastValue)
+        }
+
+        // 事件(type=week) - 单元格鼠标移出事件
+        const handleDayMouseleave = () => {
+            weekHoverNumber.value = 0
         }
 
         /*事件 - 结束*/
@@ -468,6 +539,40 @@ const DateTypePanel = defineComponent({
                 return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear || borderMonth ? borderDisabledDom : activeDom)
             }
 
+            // type=week,node节点
+            const getWeekNodeTextUI = (tdItem: any) => {
+                const weekNode = <m-popover
+                    content={`${tdItem.weekYear} 第${tdItem.week}周`}
+                    theme="darkTransparent"
+                    show-arrow={false}
+                    enterable={false}
+                >
+                    <span
+                        class={[
+                            "date-node__text",
+                            "week",
+                            helpGetIsToday(tdItem) && 'today',
+                            helpGetIsCurrent(tdItem) && 'current',
+                            helpGetWeekBorder(tdItem).start && 'weekstart',
+                            helpGetWeekBorder(tdItem).end && 'weekend',
+                            tdItem.type && 'other',
+                            tdItem.disabled && 'disabled',
+                            tdItem.week === weekHoverNumber.value && 'weekhover'
+                        ]}
+                        onClick={(event: Event) => {
+                            handleDayClick(tdItem, event)
+                        }}
+                        onMouseenter={() => {
+                            handleDayMouseenter(tdItem)
+                        }}
+                        onMouseleave={() => {
+                            handleDayMouseleave()
+                        }}
+                    >{tdItem.value}</span>
+                </m-popover>
+                return weekNode
+            }
+
 
             // UI - 下版内容
             const contentUI = (
@@ -517,8 +622,10 @@ const DateTypePanel = defineComponent({
                                                     props.rangeType,
                                                     'YYYY.MM.DD',
                                                     props.otherPanelShow,
-                                                    props.currentPanelShow
-                                                ) ? 'range' : '',
+                                                    props.currentPanelShow,
+                                                    weekHoverNumber.value,
+                                                    attrs.type as string
+                                                ) && !attrs.otherTypeIgnoreRangeClass ? 'range' : '',
                                                     helpGetTdCurrentClassName(
                                                         props.isRange,
                                                         props.selectResult,
@@ -548,21 +655,22 @@ const DateTypePanel = defineComponent({
                                                                  tdItem.disabled && 'disabled'
                                                              ]}
                                                          >{tdItem.value}</span>
-                                                    </m-popover> : <span
-                                                        class={[
-                                                            "date-node__text",
-                                                            helpGetIsToday(tdItem) && 'today',
-                                                            helpGetIsCurrent(tdItem) && 'current',
-                                                            tdItem.type && 'other',
-                                                            tdItem.disabled && 'disabled'
-                                                        ]}
-                                                        onClick={(event: Event) => {
-                                                            handleDayClick(tdItem, event)
-                                                        }}
-                                                        onMouseenter={() => {
-                                                            handleDayMouseenter(tdItem)
-                                                        }}
-                                                    >{tdItem.value}</span>}
+                                                    </m-popover> : ((attrs.type === typeList.WEEK || attrs.type === typeList.WEEKRANGE) ? getWeekNodeTextUI(tdItem) :
+                                                        <span
+                                                            class={[
+                                                                "date-node__text",
+                                                                helpGetIsToday(tdItem) && 'today',
+                                                                helpGetIsCurrent(tdItem) && 'current',
+                                                                tdItem.type && 'other',
+                                                                tdItem.disabled && 'disabled'
+                                                            ]}
+                                                            onClick={(event: Event) => {
+                                                                handleDayClick(tdItem, event)
+                                                            }}
+                                                            onMouseenter={() => {
+                                                                handleDayMouseenter(tdItem)
+                                                            }}
+                                                        >{tdItem.value}</span>)}
                                                     {helpGetIsToday(tdItem) &&
                                                         <span class="date-node__dot"></span>}
                                                 </div>

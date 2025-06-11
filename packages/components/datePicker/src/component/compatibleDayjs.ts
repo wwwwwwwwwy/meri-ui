@@ -1,8 +1,13 @@
 import { default as djs } from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import isoWeeksInYear from 'dayjs/plugin/isoWeeksInYear'
+import isoWeek from 'dayjs/plugin/isoWeek'
 
 // 解决safari上兼容性问题
 djs.extend(customParseFormat);
+
+djs.extend(isoWeeksInYear)
+djs.extend(isoWeek)
 
 /**
  * @param dateStr 时间字串 如：2024.10.01

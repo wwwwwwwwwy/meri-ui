@@ -43,21 +43,24 @@ const MonthTypePanel = defineComponent({
             selectedYear.value = dayjs(panelDefaultDate).year().toString()
         }
 
-        // 设置默认选中项
-        let {
-            year,
-            month,
-            singleResult,
-            start,
-            end,
-        } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM');
+        // 当选中值和看板切换tab不一致时，不用执行选中
+        if(attrs.type === attrs.inputValueType) {
+            // 设置默认选中项
+            let {
+                year,
+                month,
+                singleResult,
+                start,
+                end,
+            } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY.MM');
 
-        year && (selectedYear.value = year);
-        if (props.isRange) {
-            startTimeResult.value = start;
-            endTimeResult.value = end;
-        } else {
-            selectedResult.value = singleResult;
+            year && (selectedYear.value = year);
+            if (props.isRange) {
+                startTimeResult.value = start;
+                endTimeResult.value = end;
+            } else {
+                selectedResult.value = singleResult;
+            }
         }
 
         // 帮助 - 是否是当前月
@@ -269,7 +272,7 @@ const MonthTypePanel = defineComponent({
                                                         props.selectResult,
                                                         props.hoverLastValue,
                                                         props.rangeType,
-                                                        'YYYY.MM') ? 'range' : '',
+                                                        'YYYY.MM') && !attrs.otherTypeIgnoreRangeClass ? 'range' : '',
                                                         helpGetTdCurrentClassName(
                                                             props.isRange,
                                                             props.selectResult,

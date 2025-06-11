@@ -36,23 +36,25 @@ const YearTypePanel = defineComponent({
             bannerSelectedYear.value = bannerSelectedYear.value + 10;
         }
 
-        // 设置默认选中项
-        let {
-            year,
-            singleResult,
-            start,
-            end,
-        } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY');
+        if (attrs.type === attrs.inputValueType) {
+            // 设置默认选中项
+            let {
+                year,
+                singleResult,
+                start,
+                end,
+            } = helpGetDefaultValue(attrs.modelValue as string, props.isRange, props.selectTime, props.selectResult.startTime, 'YYYY');
 
-        if (props.isRange) {
-            startTimeResult.value = start;
-            endTimeResult.value = end;
-        } else {
-            selectedResult.value = singleResult;
+            if (props.isRange) {
+                startTimeResult.value = start;
+                endTimeResult.value = end;
+            } else {
+                selectedResult.value = singleResult;
+            }
+
+            // 设置顶部年份显示 - 由当前选中项决定
+            year && (bannerSelectedYear.value = _.floor(parseInt(year), -1) + lastNumber);
         }
-
-        // 设置顶部年份显示 - 由当前选中项决定
-        year && (bannerSelectedYear.value = _.floor(parseInt(year), -1) + lastNumber);
 
         /*计算属性 - start*/
         // 行数据，展示10年，如（2020-2029年）
@@ -237,7 +239,7 @@ const YearTypePanel = defineComponent({
                                                         props.rangeType,
                                                         'YYYY',
                                                         props.otherPanelShow
-                                                    ) ? 'range' : '',
+                                                    ) && !attrs.otherTypeIgnoreRangeClass ? 'range' : '',
                                                         helpGetTdCurrentClassName(
                                                             props.isRange,
                                                             props.selectResult,

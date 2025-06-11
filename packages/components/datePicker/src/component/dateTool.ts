@@ -10,7 +10,7 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
 }, currentPanelShow: IRangeSelectTime = {
     startTime: '',
     endTime: ''
-},) => {
+},weekHoverNumber:number,dateType:string) => {
     const selectedValue = dayjs(value).format(formatType);
     const {startTime = '', endTime = '', type = ''} = selectResult as IRangeSelectTime;
     const currentSelect = startTime || endTime;
@@ -46,10 +46,11 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
     // 1. 开始时间 > 结束时间
 
     // 仅仅选择了一个时间，hover时需更改背景色
+    const isWeekRangeHover = dateType === 'weekrange' && dayjs(selectedValue).isoWeek() === weekHoverNumber
     if (hoverLastValue <= currentSelect) {
-        return selectedValue >= hoverLastValue && selectedValue <= currentSelect;
+        return selectedValue >= hoverLastValue && selectedValue <= currentSelect || isWeekRangeHover;
     } else {
-        return selectedValue >= currentSelect && selectedValue <= hoverLastValue;
+        return selectedValue >= currentSelect && selectedValue <= hoverLastValue || isWeekRangeHover;
     }
 }
 

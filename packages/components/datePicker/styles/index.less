@@ -103,6 +103,31 @@
   }
 }
 
+.date-type-switch-list {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 0;
+
+  &__banner {
+    color: var(--gray-800);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    flex: 1;
+
+    .line {
+      width: 3px;
+      height: 14px;
+      background: var(--blue-500);
+      margin-right: 9px;
+    }
+  }
+
+  .m-tabs-border .m-tabs-item {
+    padding: 0 14px!important;
+  }
+}
+
 .m-date-panel {
   &__content {
     //border: 1px solid red;
@@ -299,6 +324,21 @@
         &.current {
           color: #fff;
           background: var(--blue-500);
+
+          &.week{
+            border-radius: 0;
+            &.weekstart {
+              border-top-left-radius: 4px;
+              border-bottom-left-radius: 4px;
+            }
+
+            &.weekend {
+              border-top-right-radius: 4px;
+              border-bottom-right-radius: 4px;
+            }
+          }
+
+
         }
 
         &.other {
@@ -314,6 +354,20 @@
           //color: #fff;
           // background: var(--gray-200);
           background: var(--alpha-30)
+        }
+
+        &.weekhover:not(.current, .disabled) {
+          background: var(--alpha-30);
+          border-radius: 0;
+          &.weekstart {
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+          }
+
+          &.weekend {
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+          }
         }
       }
 
@@ -401,9 +455,11 @@
 .m-datepicker-zoom-leave-active {
   transition: transform 0.2s, opacity 0.2s;
   transform-origin: center top;
+
   &[data-placement^='top'] {
     transform-origin: center bottom;
   }
+
   &[placement^='top'] {
     transform-origin: center bottom;
   }
