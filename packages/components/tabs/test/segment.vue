@@ -25,12 +25,6 @@
     <m-tabs :data="items" :item-width="120" type="segment" v-model="on2" size="large"></m-tabs>
   </div>
 
-  <div class="page-box">
-    <div class="tab-box">
-      <m-tabs :data="items" :style="{ width: '100%' }" type="segment" v-model="on2" size="large"></m-tabs>
-    </div>
-    <div class="remind-text">size：medium + 设置长度显示左右箭头超超超超超超超超超超超超超超超超超超超超超超超超：</div>
-	</div>
 </template>
 
 
@@ -135,19 +129,3 @@ export default defineComponent({
   },
 });
 </script>
-<style lang="less" scoped>
-.page-box {
-  display: flex;
-  align-items: center;
-  width: 100%;
-}
-.tab-box {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-}
-.remind-text {
-  overflow: hidden;
-  white-space: nowrap;
-}
-</style>
