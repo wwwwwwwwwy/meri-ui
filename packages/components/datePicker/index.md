@@ -126,19 +126,20 @@ sidebarDepth: 2
 | scopeDisabledTipsText     | string       | ''                                                                    | --               | 禁用节点的提示文案                                                                                                                  |
 | confirmBtnText     | string       | ''                                                                    | 确定               | 确定按钮文案                                                                                                                     |
 | cancelBtnText     | string       | ''                                                                    | 取消               | 取消按钮文案                                                                                                                     |
-| showTypeSwitch     | boolean      |                                                                  | false               | 看板内是否显示日、周、月、年切换                                                                                                                     |
-| typeSwitchRange     | boolean      |                                                                  | false               | showTypeSwitch=true时，是否开启范围选择                                                                                                                     |
-| typeSwitchList     | Array        |                    'date', 'week', 'month', 'year'                                          | 'date', 'week', 'month', 'year'               | showTypeSwitch=true时，自定义可以切换的类型列表                                                                                                                  |
-| typeSwitchSelectedDefault     | string       |                    'date'                                          | 'date', 'week', 'month', 'year'               | showTypeSwitch=true时，默认选中的时间类型                                                                                                                  |
+| showTypeSwitch     | boolean      |                                                                  | false               | 看板内是否显示日、周、月、年切换                                                                                                           |
+| typeSwitchRange     | boolean      |                                                                  | false               | showTypeSwitch=true时，是否开启范围选择                                                                                              |
+| typeSwitchList     | Array        |                    'date', 'week', 'month', 'year'                                          | 'date', 'week', 'month', 'year'               | showTypeSwitch=true时，自定义可以切换的类型列表                                                                                          |
+| typeSwitchSelected     | string       |                    'date'                                          | 'date', 'week', 'month', 'year'               | showTypeSwitch=true时，当前选中的时间类型（v-model:typeSwitchSelected）                                                                                           |
 
 ### Events
 
-| 名称    | 回调参数                       | 说明                                   |
-| ------- | ------------------------------ | -------------------------------------- |
-| change  | (value: string) | 绑定值变化时触发                       |
-| clear   | event                            | clear 事件                             |
-| blur    | event                             | 使选择器的输入框失去焦点, 并隐藏下拉框                              |
-| focus   | event                             | 使选择器的输入框获取焦点, 并打开下拉框                             |
+| 名称    | 回调参数                       | 说明                          |
+| ------- | ------------------------------ |-----------------------------|
+| change  | (value: string) | 绑定值变化时触发                    |
+| clear   | event                            | clear 事件                    |
+| blur    | event                             | 使选择器的输入框失去焦点, 并隐藏下拉框        |
+| focus   | event                             | 使选择器的输入框获取焦点, 并打开下拉框        |
+| typeSwitchChange   | event                             | showTypeSwitch=true时，切换日期类型 |
 
 ### Slots
 

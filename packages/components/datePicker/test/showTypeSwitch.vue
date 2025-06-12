@@ -14,13 +14,15 @@
           showTypeSwitch
           typeSwitchRange
           v-model="selectValue2"
+          v-model:typeSwitchSelected="typeSwitchSelected"
+          :typeSwitchList="['date', 'month', 'year']"
+          :scope="scopeDate"
           @change="handleChange"
+          @typeSwitchChange="handleTypeSwitchChange"
       ></m-date-picker>
     </section>
   </div>
-
 </template>
-
 <script lang="ts">
 import {defineComponent, ref} from "vue";
 
@@ -29,16 +31,29 @@ export default defineComponent({
     return {
       selectValue1: '',
       selectValue2: '',
+      typeSwitchSelected: 'date',
+    }
+  },
+  computed: {
+    scopeDate() {
+      let scopeObj = {
+        date: '2025.06.01-2025.06.20',
+        month: '2025.06-2026.08',
+        year: '2023-2028'
+      }
+      return scopeObj[this.typeSwitchSelected]
     }
   },
   methods: {
     handleChange(value) {
       console.log("时间变更2222", `value:${value}`, `this.selectValue1:${this.selectValue1}`);
+    },
+    handleTypeSwitchChange(value) {
+      console.log("看板内类型切换：", value)
     }
   }
 });
 </script>
-
 <style
     lang="less"
     scoped

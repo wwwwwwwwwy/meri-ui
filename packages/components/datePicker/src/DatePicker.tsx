@@ -24,7 +24,7 @@ const DatePicker = defineComponent({
     name: 'DatePicker',
     inheritAttrs: false,
     props: DatePickerProps,
-    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear', 'rangSelected'],
+    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear', 'rangSelected', 'update:typeSwitchSelected','typeSwitchChange'],
     components: {
         IconMeriActionCalendar,
         IconMeriComponentCancel,
@@ -56,7 +56,8 @@ const DatePicker = defineComponent({
         // datetime类型placeholder，兼容回显当前选中结果
         let placeholderDatetime = ref(props.placeholder)
         // 看板内切换类型时，选中的类型id
-        const typeSwitchSelected = ref(props.typeSwitchSelectedDefault)
+        let typeSwitchSelected = ref('')
+
 
         watch(selfOpen, () => {
             if (selfOpen.value) {
@@ -251,7 +252,7 @@ const DatePicker = defineComponent({
         })
 
         // 看板内切换类型，当前选中时间所属的日期类型，在重新选择某一时间时更改（切换tabList不变）
-        let inputValueType = ref(isShowTabSwitch.value ? `${props.typeSwitchSelectedDefault}${props.typeSwitchRange ? 'range' : ''}` : props.type)
+        let inputValueType = ref(isShowTabSwitch.value ? `${props.typeSwitchSelected}${props.typeSwitchRange ? 'range' : ''}` : props.type)
 
         // 看版内切换类型 - 如果当前已有选中值（inputValue）所在看板跟当前展示看板不同时，不需要显示rangClass
         const otherTypeIgnoreRangeClass = computed(() => {
@@ -259,6 +260,16 @@ const DatePicker = defineComponent({
         })
 
         /*计算属性 - end*/
+
+        // 看板内切换类型-设置默认选中项
+        if (typeTabList.value?.length) {
+            if (props.typeSwitchSelected) {
+                const typeItem = typeTabList.value.find(item => item.id === props.typeSwitchSelected)
+                typeSwitchSelected.value = typeItem?.id ? typeItem.id : typeTabList.value[0].id
+            } else {
+                typeSwitchSelected.value = typeTabList.value[0].id
+            }
+        }
 
         /*事件 - 选中*/
         const handleChange = (value: string, event: Event) => {
@@ -330,9 +341,11 @@ const DatePicker = defineComponent({
         }
 
         // 事件 - 看板内切换类型
-        const handleTypeSwitchChange = () => {
+        const handleTypeSwitchChange = ({id}) => {
             // 重置提示语
             placeholderRange.value = formatInputResult.value ? formatInputResult.value : props.placeholder
+            emit('update:typeSwitchSelected', id)
+            emit('typeSwitchChange',id)
         }
 
         // 帮助 - 获取可选择的日期范围

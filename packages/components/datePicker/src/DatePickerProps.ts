@@ -212,10 +212,10 @@ const DatePickerProps = {
         type: Array,
         default: () => (['date', 'week', 'month', 'year'])
     },
-    // showTypeSwitch=true时，默认选中的时间类型
-    typeSwitchSelectedDefault: {
+    // showTypeSwitch=true时，选中的时间类型
+    typeSwitchSelected: {
         type: String,
-        default: 'date'
+        default: ''
     }
 }
 

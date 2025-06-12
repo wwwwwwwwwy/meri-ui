@@ -9,6 +9,9 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
 ### 待发版
+   - 组件[日期 DatePicker]新增typeSwitchSelected属性；新增typeSwitchChange方法
+
+### 4.0.7
    - 组件[级联选择 Cascader]兼容teleportTo属性
    - 组件[选择器 Select]新增beforeConfirm配置
    - 组件[树 Tree]修复搜索列表hover显示问题；修复已选项赋值未展开问题
