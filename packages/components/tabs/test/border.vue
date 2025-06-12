@@ -27,6 +27,12 @@
 		<div style="color: #ffa53d; margin-bottom: 10px">size：large + 设置自定义item宽度 120：</div>
 		<m-tabs :data="items" :item-width="120" type="border" v-model="on2" size="large"></m-tabs>
 	</div>
+  <div class="page-box">
+    <div class="tab-box">
+      <m-tabs :data="items" :style="{ width: '100%' }" type="border" size="large" :scrollPosition="'end'" v-model="on2" />
+    </div>
+    <div class="remind-text">size：medium + 设置长度显示左右箭头超超超超超超超超超超超超超超超超超超超超超超：</div>
+	</div>
 </template>
 
 <script lang="ts">
@@ -136,3 +142,19 @@ export default defineComponent({
 	}
 })
 </script>
+<style lang="less" scoped>
+.page-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.tab-box {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.remind-text {
+  overflow: hidden;
+  white-space: nowrap;
+}
+</style>

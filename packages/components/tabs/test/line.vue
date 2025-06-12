@@ -3,15 +3,20 @@
 		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
 		<m-tabs :data="items1" :style="{ width: '375px' }" :scrollPosition="'end'" v-model="on" />
 	</div>
-
+  
 	<div style="width: 100%">
-		<span style="color: #ffa53d">size：large + 插槽：</span>
+		<span style="color: #ffa53d">size：large + 插槽长：</span>
 		<m-tabs :data="items2" size="large" v-model="on">
 			<template #name="{ item, index }"><del style="color: red;font-weight: 700;">{{ item.name  + index}}</del></template>
 		</m-tabs>
 	</div>
-	<div style="width: 100%"></div>
-	<!--  <m-tabs :data="items" v-model="on" size="large"/>-->
+
+  <div class="page-box">
+    <div class="tab-box">
+      <m-tabs :data="items1" :style="{ width: '100%' }"  :scrollPosition="'end'" v-model="on" />
+    </div>
+    <div class="remind-text">size：medium + 设置长度显示左右箭头超超超超超超超超超超超超超超超超超超超超超超超超超超：</div>
+	</div>
 </template>
 
 <script setup lang="ts">
@@ -112,3 +117,19 @@ const items2 = ref<any[]>([
 	}
 ])
 </script>
+<style lang="less" scoped>
+.page-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.tab-box {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.remind-text {
+  overflow: hidden;
+  white-space: nowrap;
+}
+</style>

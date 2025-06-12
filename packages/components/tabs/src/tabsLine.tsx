@@ -8,14 +8,13 @@ import { defineComponent, h, nextTick, computed, ref, watch, provide, inject } f
 import { containsProp, useCurrentElement, useResizeObserver } from '@vueuse/core'
 import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from 'meri-icon'
 import { tabsProps } from './tabsProps'
-import * as components from "meri-icon";
+import * as components from 'meri-icon'
 
 export default defineComponent({
 	name: 'tabsLine',
 	props: tabsProps,
 	emits: ['change'],
 	setup(props, { slots, attrs, emit, expose }) {
-
 		// 当前组件
 		const el = useCurrentElement()
 
@@ -27,8 +26,6 @@ export default defineComponent({
 
 		// bar样式
 		const barStyle = ref<any>({ '--bar-transform': 'translateX(0)', '--bar-width': '0' })
-
-
 		// 计算tabs的class
 		const tabsAttr = computed(() => {
 			return {
@@ -44,7 +41,6 @@ export default defineComponent({
 				}
 			}
 		})
-
 
 		// 设置 bar 样式
 		const setBarStyle = () => {
@@ -65,8 +61,7 @@ export default defineComponent({
 
 				const wh = active.clientWidth
 
-				x = Math.ceil(activeRect.left - listRect.left + ((wh - 40) / 2))
-
+				x = Math.ceil(activeRect.left - listRect.left + (wh - 40) / 2)
 			} else {
 				barStyle.value['--bar-width'] = `${active.clientWidth - 26}px`
 				x = Math.ceil(activeRect.left - listRect.left + 12)
@@ -74,7 +69,6 @@ export default defineComponent({
 
 			barStyle.value['--bar-transform'] = `translateX(${x}px)`
 		}
-
 
 		// item点击事件
 		const itemClick = (item: any, e: any) => {
@@ -114,17 +108,18 @@ export default defineComponent({
 		const initScrollCeil = ref<any>(0)
 		//  检查是否需要显示触发器 是否溢出
 		const overflowScroll = () => {
-			const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement
 			// 元素是否溢出
+			const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement
+			const realWidthDom = el.value.querySelector('.m-tabs-list') as HTMLElement
+			const tabBodyDom = el.value.querySelector('.m-tabs-body') as HTMLElement
 			const isOverflow = (e: HTMLElement) => {
-				navScrollConfig.value.width = e.scrollWidth
+				navScrollConfig.value.width = realWidthDom.scrollWidth
 				navScrollRealWidth.value = navScroll.offsetWidth
-				return e.scrollWidth > e.clientWidth
+				return realWidthDom.scrollWidth > e.clientWidth && realWidthDom.scrollWidth > tabBodyDom.offsetWidth
 			}
-
 			// 监听元素变化
-			useResizeObserver(navScroll, (entries) => {
-				isOverflow(navScroll) ? visibleTrigger.value = true : visibleTrigger.value = false
+			useResizeObserver(navScroll, entries => {
+				isOverflow(navScroll) ? (visibleTrigger.value = true) : (visibleTrigger.value = false)
 				setBarStyle()
 				if (props.scrollPosition === 'start') {
 					iconClick('left')
@@ -132,7 +127,6 @@ export default defineComponent({
 					iconClick('right')
 				}
 			})
-
 		}
 
 		const iconClick = (type: string) => {
@@ -146,22 +140,30 @@ export default defineComponent({
 			} else {
 				initScrollCeil.value--
 				initScrollCeil.value = 0 >= initScrollCeil.value ? 0 : initScrollCeil.value
-
 			}
-			const scrollX = initScrollCeil.value * navScrollRealWidth.value > diffVal ? -diffVal : -initScrollCeil.value * navScrollRealWidth.value
+			const scrollX =
+				initScrollCeil.value * navScrollRealWidth.value > diffVal
+					? -diffVal
+					: -initScrollCeil.value * navScrollRealWidth.value
 			navScrollConfig.value.translateX = scrollX
 		}
 
 		// 监听值变化
-		watch(() => valueId.value, async (cb) => {
-			await nextTick()
-			setBarStyle()
-		})
+		watch(
+			() => valueId.value,
+			async cb => {
+				await nextTick()
+				setBarStyle()
+			}
+		)
 
-		watch(() => props.data, async (cb) => {
-			overflowScroll()
-			setBarStyle()
-		})
+		watch(
+			() => props.data,
+			async cb => {
+				overflowScroll()
+				setBarStyle()
+			}
+		)
 
 		// next
 		void nextTick(() => {
@@ -171,19 +173,24 @@ export default defineComponent({
 
 		expose({ setBarStyle })
 		return () => {
-
 			// 获取后置插槽
 			const getRenderSlot = (item: any) => {
 				if (item?.renderSlot?.component) {
 					return (
-						<div class='m-tabs-slot' style={item?.renderSlot?.style}>
+						<div class="m-tabs-slot" style={item?.renderSlot?.style}>
 							{item?.renderSlot?.component}
-						</div>)
+						</div>
+					)
 				}
 
 				if (item?.renderSlot?.html) {
-					return (<div class='m-tabs-slot' style={item?.renderSlot?.style}
-						innerHTML={item?.renderSlot?.html}></div>)
+					return (
+						<div
+							class="m-tabs-slot"
+							style={item?.renderSlot?.style}
+							innerHTML={item?.renderSlot?.html}
+						></div>
+					)
 				}
 
 				return null
@@ -191,64 +198,83 @@ export default defineComponent({
 			// 获取前置插槽
 			const getRenderPreSlot = (item: any) => {
 				if (item?.renderPreSlot?.iconName) {
-
-					const CurrenIcon = components[item?.renderPreSlot?.iconName];
+					const CurrenIcon = components[item?.renderPreSlot?.iconName]
 					let iconColor = item?.renderPreSlot.iconColor || ''
 					return (
 						<CurrenIcon
 							style={item?.renderPreSlot?.style}
-							class='m-tabs-pre-slot'
+							class="m-tabs-pre-slot"
 							size={item?.renderPreSlot.iconSize || 16}
-							color={valueId.value === item?.id ? `var(--blue-500)` : iconColor}></CurrenIcon>
+							color={valueId.value === item?.id ? `var(--blue-500)` : iconColor}
+						></CurrenIcon>
 					)
 				}
 
 				if (item?.renderPreSlot?.html) {
-					return (<div class='m-tabs-pre-slot' style={item?.renderPreSlot?.style}
-						innerHTML={item?.renderPreSlot?.html}></div>)
+					return (
+						<div
+							class="m-tabs-pre-slot"
+							style={item?.renderPreSlot?.style}
+							innerHTML={item?.renderPreSlot?.html}
+						></div>
+					)
 				}
 
 				if (item?.renderPreSlot?.component) {
 					return (
-						<div class='m-tabs-pre-slot' style={item?.renderPreSlot?.style}>
+						<div class="m-tabs-pre-slot" style={item?.renderPreSlot?.style}>
 							{item?.renderPreSlot?.component}
-						</div>)
+						</div>
+					)
 				}
 				return null
 			}
 			return (
 				<div {...tabsAttr.value}>
-					<div class='m-tabs-body'>
-						<div class='m-tabs-scroll'>
-							<ul class='m-tabs-list'
-								style={`transform: translateX(${navScrollConfig.value.translateX}px)`}>
-								{
-									props.data.map((item: any, index: number) => {
-										return (
-											<li {...itemAttr(item, index)}>
-												{getRenderPreSlot(item)}
-												{slots[item.slotName]?.({ item, index }) || <span class="m-tabs-name">{item.name}</span>}
-												{getRenderSlot(item)}
-											</li>
-										)
-									})
-								}
+					<div class="m-tabs-body">
+						<div class="m-tabs-scroll">
+							<ul
+								class="m-tabs-list"
+								style={`transform: translateX(${navScrollConfig.value.translateX}px)`}
+							>
+								{props.data.map((item: any, index: number) => {
+									return (
+										<li {...itemAttr(item, index)}>
+											{getRenderPreSlot(item)}
+											{slots[item.slotName]?.({ item, index }) || (
+												<span class="m-tabs-name">{item.name}</span>
+											)}
+											{getRenderSlot(item)}
+										</li>
+									)
+								})}
 							</ul>
 						</div>
-						{
-							visibleTrigger.value ? <div class='m-tabs-trigger'>
+						{visibleTrigger.value ? (
+							<div class="m-tabs-trigger">
 								<span
-									class={`icon icon-arrow-left ${navScrollConfig.value.translateX < 0 ? 'clickable' : ''}`}
-									onClick={() => iconClick('left')}>
+									class={`icon icon-arrow-left ${
+										navScrollConfig.value.translateX < 0 ? 'clickable' : ''
+									}`}
+									onClick={() => iconClick('left')}
+								>
 									<IconMeriComponentArrowLeft />
 								</span>
 								<span
-									class={`icon icon-arrow-right ${-(navScrollConfig.value.width - navScrollRealWidth.value) === navScrollConfig.value.translateX ? '' : 'clickable'}`}
-									onClick={() => iconClick('right')}>
+									class={`icon icon-arrow-right ${
+										-(navScrollConfig.value.width - navScrollRealWidth.value) ===
+										navScrollConfig.value.translateX
+											? ''
+											: 'clickable'
+									}`}
+									onClick={() => iconClick('right')}
+								>
 									<IconMeriComponentArrowRight />
 								</span>
-							</div> : ''
-						}
+							</div>
+						) : (
+							''
+						)}
 					</div>
 				</div>
 			)

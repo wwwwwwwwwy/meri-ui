@@ -1,7 +1,15 @@
+<!--
+ * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @Date: 2025-04-03 09:57:02
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2025-06-11 17:58:01
+ * @FilePath: \meri-ui\packages\components\tabs\test\preIcon.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
 <template>
 	<div style="width: 100%">
 		<span style="color: #ffa53d">自定义前置标签：</span>
-		<m-tabs :data="items1" v-model="on" />
+		<!-- <m-tabs :data="items1" v-model="on" /> -->
 	</div>
 	<!--  <m-tabs :data="items" v-model="on" size="large"/>-->
 </template>

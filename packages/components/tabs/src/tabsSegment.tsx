@@ -133,24 +133,25 @@ export default defineComponent({
 
 		//  检查是否需要显示触发器 是否溢出
 		const overflowScroll = () => {
-			const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement
-
 			// 元素是否溢出
+			const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement
+			const realWidthDom = el.value.querySelector('.m-tabs-list') as HTMLElement
+			const tabBodyDom = el.value.querySelector('.m-tabs-body') as HTMLElement
 			const isOverflow = (e: HTMLElement) => {
-				navScrollConfig.value.width = e.scrollWidth
+				navScrollConfig.value.width = realWidthDom.scrollWidth
 				navScrollRealWidth.value = navScroll.offsetWidth
-				return e.scrollWidth > e.clientWidth
+				return realWidthDom.scrollWidth > e.clientWidth && realWidthDom.scrollWidth > tabBodyDom.offsetWidth
 			}
 
 			// 监听元素变化
 			useResizeObserver(navScroll, entries => {
 				isOverflow(navScroll) ? (visibleTrigger.value = true) : (visibleTrigger.value = false)
 				setBarStyle()
-                if(props.scrollPosition==='start'){
-                    iconClick('left')
-                }else if(props.scrollPosition==='end'){
-                    iconClick('right')
-                }
+				if (props.scrollPosition === 'start') {
+					iconClick('left')
+				} else if (props.scrollPosition === 'end') {
+					iconClick('right')
+				}
 			})
 		}
 
@@ -196,7 +197,7 @@ export default defineComponent({
 			overflowScroll()
 			setBarStyle()
 		})
-		expose({setBarStyle})
+		expose({ setBarStyle })
 		return () => {
 			// 获取插槽
 			const getRenderSlot = (item: any) => {
