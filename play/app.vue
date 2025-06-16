@@ -1,74 +1,36 @@
+<!--
+ * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @Date: 2023-09-07 16:56:43
+ * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
+ * @LastEditTime: 2023-10-08 16:27:47
+ * @FilePath: \meri-ui\packages\components\inputNumber\test\index.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" disableSelectAllText="当前表格没有可选择的行" disableSelectAll="true" :checkbox="true">
-			<template #headerSlot="col"> <span v-text="col.title"></span> <span>示例</span></template>
-		</m-table>
-	</div>
+	<!-- /operator 是两侧有button的按钮 operatorIcon两侧只有图标的类型  rightButton 是右侧带单位输入框 -->
+	<m-input-number v-model="dataVal" placeholder="输入数字" controls="operator" :step="2"
+		:autofocus="false"></m-input-number>
+	<m-input-number v-model="dataVal" placeholder="输入数字" controls="operatorIcon" :step="2"></m-input-number>
+	<m-input-number textAlign='left' placeholder="输入数字" controls="rightButton" :step="6">
+		<template #suffix>
+			元
+		</template>
+	</m-input-number>
+	<m-input-number textAlign='left' placeholder="输入数字" controls="rightButton" :step="6">
+	</m-input-number>
 </template>
 
-<script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
-export default defineComponent({
-	components: {},
-	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					checkDisableTip: '当前行disable 之后的文本提示',
-					disable: true,
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': index,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
-
-		const list = ref([
-			{
-				dataIndex: '0',
-				title: `纯文字表头`,
-				weight: 1,
-				onlyShow: true,
-				onlyShowText: '必须显示纯文字表头'
-			},
-			{
-				dataIndex: '1',
-				title: `注释表头1`,
-				desc: '注释内容1',
-				width: 200,
-				headerSlot: 'headerSlot'
-			},
-			{
-				dataIndex: '2',
-				title: `注释表头2`,
-				desc: '注释内容2',
-				width: 200,
-				descIcon: 'IconMeriActionPublish'
-			},
-			{
-				dataIndex: '3',
-				title: `注释表头3`,
-				desc: '注释内容3',
-				weight: 1,
-				descIcon: 'IconMeriActionSetting'
-			}
-		])
-
-		return { list, data }
+<script>
+export default {
+	data() {
+		return {
+			dataVal: 24,
+		};
+	},
+	methods: {
+		blur() {
+			console.log('211')
+		}
 	}
-})
-</script>
-<style>
-.container {
-	width: 100%;
-	height: 450px;
 }
-</style>
+</script>
