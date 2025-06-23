@@ -1,27 +1,66 @@
-<!--
- * @Author: qiaoyingchun yilia_qiaoyingchun@163.com
- * @Date: 2023-09-07 16:56:43
- * @LastEditors: qiaoyingchun yilia_qiaoyingchun@163.com
- * @LastEditTime: 2023-10-08 16:27:47
- * @FilePath: \meri-ui\packages\components\inputNumber\test\index.vue
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
--->
 <template>
-	<!-- /operator 是两侧有button的按钮 operatorIcon两侧只有图标的类型  rightButton 是右侧带单位输入框 -->
-	<m-input-number v-model="dataVal" placeholder="输入数字" :autoFill="false" :precision="2"></m-input-number>
+	<m-tree-select ref="treeSelect" :data="data" v-model="selected" multiple :has-check-all="true" panel-searchable
+		clearable detachHoverAction @node-click="nodeClick">
+	</m-tree-select>
 </template>
 
-<script>
-export default {
-	data() {
-		return {
-			dataVal: 24,
-		};
-	},
-	methods: {
-		blur() {
-			console.log('211')
+
+<script lang="ts">
+import { defineComponent, ref, watch, Ref, onMounted } from "vue";
+export default defineComponent({
+	setup() {
+		const data: Ref<any[]> = ref([])
+
+		const nodeClick = (node: any) => {
+			console.log(node)
 		}
-	}
-}
+		data.value = [
+			{
+				"id": "SE",
+				"name": "强电专业",
+				"children": [
+					{
+						"id": "SE-SETDTF",
+						"name": "变压器1",
+						"children": [
+							{
+								"id": "SE-SETDTF",
+								"name": "变压器11",
+								"children": []
+							},
+							{
+								"id": "1856957782085820418",
+								"name": "名称1",
+								"children": []
+							},
+							{
+								"id": "1856957782085820418",
+								"name": "名称2",
+								"children": []
+							}
+						]
+					}
+				]
+			}
+		]
+		const selected = ref([])
+		watch(selected, () => {
+			console.log(selected.value)
+		})
+
+		const treeSelect = ref<InstanceType<any>>()
+		const checkAll = (status?: boolean) => {
+			treeSelect.value!.checkAll(status)
+		}
+
+
+		onMounted(() => {
+			console.log(treeSelect.value)
+
+		})
+
+
+		return { data, selected, checkAll, treeSelect, nodeClick };
+	},
+});
 </script>
