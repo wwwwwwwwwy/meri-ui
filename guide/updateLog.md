@@ -8,6 +8,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
+
+### 4.0.10
+   - 组件[树选择器 TreeSelect]修改TreeSelect 对外暴露的事件，兼容历史暴露的方法
+
 ### 4.0.9
    - 组件[日期 DatePicker]新增typeSwitchSelected属性；新增typeSwitchChange方法
    - 组件[数字输入框 InputNumber]新增AutoFill 属性，来控制是否自动补0，默认为true
