@@ -162,8 +162,8 @@ const DateTypePanel = defineComponent({
             return {
                 yearLeftDisabled: rScope.value.start && parseInt(selectedYear.value) - 1 < parseInt(rScopeYear),
                 yearRightDisabled: rScope.value.end && parseInt(selectedYear.value) + 1 > parseInt(eScopeYear),
-                monthLeftDisabled: rScopeDate && dayjs(`${selectedYear.value}.${parseInt(selectedMonth.value) - 1}`).isBefore(rScopeDate),
-                monthRightDisabled: eScopeDate && dayjs(`${selectedYear.value}.${parseInt(selectedMonth.value) + 1}`).isAfter(eScopeDate)
+                monthLeftDisabled: rScopeDate && dayjs(`${selectedYear.value}.${parseInt(selectedMonth.value) - 1}`).isBefore(dayjs(rScopeDate)),
+                monthRightDisabled: eScopeDate && dayjs(`${selectedYear.value}.${parseInt(selectedMonth.value) + 1}`).isAfter(dayjs(eScopeDate))
             }
         })
 
