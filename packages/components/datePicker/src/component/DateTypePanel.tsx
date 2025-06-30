@@ -458,7 +458,7 @@ const DateTypePanel = defineComponent({
                     )
                 },
                 nodeSlot: (node: any) => {
-                    return (node.disabled ? <m-popover
+                    return (node.disabled && attrs.scopeDisabledTipsText ? <m-popover
                         content={attrs.scopeDisabledTipsText}
                         theme="darkTransparent"
                         show-arrow={false}
@@ -487,7 +487,7 @@ const DateTypePanel = defineComponent({
                     )
                 },
                 nodeSlot: (node: any) => {
-                    return (node.disabled ? <m-popover
+                    return (node.disabled && attrs.scopeDisabledTipsText ? <m-popover
                         content={attrs.scopeDisabledTipsText}
                         theme="darkTransparent"
                         show-arrow={false}
