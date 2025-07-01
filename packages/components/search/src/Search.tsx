@@ -41,7 +41,7 @@ const Search = defineComponent({
 
 		// 显示清空icon
 		const hasClear = computed(() => {
-			const hasFocus = containerClassNames.value.has('focus');
+			const hasFocus = containerClassNames.value.has('focus')
 			return (hasFocus || !isOutside.value) && !containerClassNames.value.has('disabled')
 		})
 		const useIsShowTips = (target: Ref<HTMLElement>, isAuto = true): Ref<boolean> => {
@@ -156,17 +156,22 @@ const Search = defineComponent({
 			// TODO:什么时候显示建议
 			// openPopup.value = !!suggestions.value.length && !!modelValue.value?.length && !props.triggerOnFocus
 		})
-		watch(() => props.disabled, (value:boolean) => {
-			if(value){
-				containerClassNames.value.add('disabled')
-			}else{
-				containerClassNames.value.delete('disabled')
+		watch(
+			() => props.disabled,
+			(value: boolean) => {
+				if (value) {
+					containerClassNames.value.add('disabled')
+				} else {
+					containerClassNames.value.delete('disabled')
+				}
 			}
-			
-		})
-		watch(() => props.modelValue, (nv) => {
-			modelValue.value = nv as string
-		})
+		)
+		watch(
+			() => props.modelValue,
+			nv => {
+				modelValue.value = nv as string
+			}
+		)
 		// input 事件监听
 		const onInput = debounce((ev: Event) => {
 			const val = (ev.target as any).value
@@ -174,7 +179,6 @@ const Search = defineComponent({
 			if (props.type === SearchType.REAL) {
 				emit('update:modelValue', modelValue.value)
 				emit('change', modelValue.value)
-				
 			}
 			getSuggestions()
 		}, 50)
@@ -195,16 +199,14 @@ const Search = defineComponent({
 			if (ev.keyCode === 13 && props.type === SearchType.ENTER) {
 				emit('update:modelValue', modelValue.value)
 				emit('change', modelValue.value)
-				
 			}
 		}
 		const searchHide = () => {
-			nextTick( () =>{
+			nextTick(() => {
 				containerClassNames.value.delete('focus')
 				openPopup.value = false
 				inputRef.value.blur()
 			})
-			
 		}
 		// input 输入框属性
 		const inputAttrs = {
@@ -215,7 +217,7 @@ const Search = defineComponent({
 			onBlur
 		}
 		// 清空
-		const clearInp = (type?:string) => {
+		const clearInp = (type?: string) => {
 			modelValue.value = ''
 			if (openPopup.value) {
 				getSuggestions()
@@ -224,15 +226,14 @@ const Search = defineComponent({
 				emit('change', modelValue.value)
 			}
 			inputRef.value.focus()
-			emit("update:modelValue", "");
-			emit('clear', '',type);
+			emit('update:modelValue', '')
+			emit('clear', '', type)
 		}
 		//回车
 		const enterConfirm = () => {
 			inputRef.value.focus()
 			emit('update:modelValue', modelValue.value)
 			emit('change', modelValue.value)
-			
 		}
 		// 点击建议项
 		const onClickSuggest = (item: any) => {
@@ -264,11 +265,18 @@ const Search = defineComponent({
 		const inputRef = templateRef<HTMLElement>('input', null)
 		const isSingleTips = useIsShowTips(inputRef)
 		const content = () => {
-			return <span>{modelValue.value}</span>
+			let cont = (
+				<div style="max-width: 420px; overflow: auto">
+					<MScrollbar maxHeight={480}>
+						<div style="word-break:break-all;">{slots.default?.() || <span>{modelValue.value}</span>}</div>
+					</MScrollbar>
+				</div>
+			)
+			return cont
 		}
 		expose({ inputRef, clearInp, searchHide })
 		const render = () => {
-			const input =
+			const input = (
 				<Tips
 					v-slots={{ content }}
 					trigger="manually"
@@ -276,40 +284,47 @@ const Search = defineComponent({
 					isOpen={isSingleTips.value as any}
 					placement="top"
 					theme="dark"
-					showArrow={false}>
-					<input ref="input" type="text" class={[props.disabled && 'disabled']} value={modelValue.value} {...inputAttrs} />
+					showArrow={false}
+				>
+					<input
+						ref="input"
+						type="text"
+						class={[props.disabled && 'disabled']}
+						value={modelValue.value}
+						{...inputAttrs}
+					/>
 				</Tips>
+			)
 			const searchIcon = (
-				<span class={[
-					'm-search-icon search',
-					props.disabled && 'disabled',
-				]}>
-					<IconMeriActionSearch size={16} color={props.disabled?`var(--gray-400)`:`var(--gray-900)`} />
+				<span class={['m-search-icon search', props.disabled && 'disabled']}>
+					<IconMeriActionSearch size={16} color={props.disabled ? `var(--gray-400)` : `var(--gray-900)`} />
 				</span>
 			)
 
 			const enterIcon = showEnterClear.value ? (
-				<span class={[
-					'm-search-icon enter',
-					props.disabled && 'disabled',
-				]} onClick={enterConfirm} {...withEventModifiers(
-					{
-						onKeydown: enterConfirm
-					},
-					['enter']
-				)}>
+				<span
+					class={['m-search-icon enter', props.disabled && 'disabled']}
+					onClick={enterConfirm}
+					{...withEventModifiers(
+						{
+							onKeydown: enterConfirm
+						},
+						['enter']
+					)}
+				>
 					<IconMeriSearchEnter size={22} />
 				</span>
-			) : ''
+			) : (
+				''
+			)
 
 			const clearIcon = hasClear.value ? (
-				<span class={[
-					'm-search-icon clear',
-					props.disabled && 'disabled',
-				]} onClick={() => clearInp('in')}>
+				<span class={['m-search-icon clear', props.disabled && 'disabled']} onClick={() => clearInp('in')}>
 					<IconMeriComponentCancel size={16} hoverColor={`var(--blue-500)`} />
 				</span>
-			) : ''
+			) : (
+				''
+			)
 
 			const suggestion = (item: any) => {
 				return slots.default ? (
@@ -339,12 +354,17 @@ const Search = defineComponent({
 							{openPopup.value ? (
 								<div ref="popup" class="m-search-suggestion">
 									<ul class="m-search-suggestion-wrap">
-										{suggestions.value.length ? (<MScrollbar maxHeight={308}>
-											<div class="m-search-suggestion-content">
-												{...suggestions.value.map(suggestion)}
-											</div>
-										</MScrollbar>) : slots.empty?.() || <div class="m-search-suggestion-wrap-nodata">暂无内容</div>}
-
+										{suggestions.value.length ? (
+											<MScrollbar maxHeight={308}>
+												<div class="m-search-suggestion-content">
+													{...suggestions.value.map(suggestion)}
+												</div>
+											</MScrollbar>
+										) : (
+											slots.empty?.() || (
+												<div class="m-search-suggestion-wrap-nodata">暂无内容</div>
+											)
+										)}
 									</ul>
 								</div>
 							) : null}
