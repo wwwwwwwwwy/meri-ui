@@ -85,9 +85,8 @@ const Sidebar = defineComponent({
 				dom_ref_line.value.contains(e.target)
 			) {
 				draging.value = true
-
 				document.addEventListener('mousemove', mousemove, false)
-				dom_ref_line.value.addEventListener('mouseleave', lineMouseLeave, false)
+				// dom_ref_line.value.addEventListener('mouseleave', lineMouseLeave, false)
 			}
 		}
 
@@ -98,7 +97,7 @@ const Sidebar = defineComponent({
 		const mouseup = () => {
 			// draging.value = false
 			document.removeEventListener('mousemove', mousemove, false)
-			dom_ref_line.value.removeEventListener('mouseleave', lineMouseLeave, false)
+			// dom_ref_line.value.removeEventListener('mouseleave', lineMouseLeave, false)
 			draging.value = false
 		}
 
@@ -113,12 +112,12 @@ const Sidebar = defineComponent({
 				if (num < props.minwidth) {
 					num = props.minwidth
 
-					draging.value = false
+					// draging.value = false
 				}
 
 				if (num > props.maxwidth) {
 					num = props.maxwidth
-					draging.value = false
+					// draging.value = false
 				}
 
 				emit('update:width', num)
@@ -142,13 +141,13 @@ const Sidebar = defineComponent({
 		onMounted(() => {
 			document.addEventListener('mousedown', mousedonw, false)
 			document.addEventListener('mouseup', mouseup, false)
-			document.addEventListener('mousemove', documentMouseMove)
+			// document.addEventListener('mousemove', documentMouseMove)
 		})
 
 		onUnmounted(() => {
 			document.removeEventListener('mousedown', mousedonw, false)
 			document.removeEventListener('mouseup', mouseup, false)
-			document.removeEventListener('mousemove', documentMouseMove)
+			// document.removeEventListener('mousemove', documentMouseMove)
 		})
 
 		const toggle = () => {
@@ -202,10 +201,11 @@ const Sidebar = defineComponent({
 				<div
 					class={['meri-sidebar', draging.value ? '' : 'meri-sidebar-transition', ...props.classList]}
 					style={meriSidebarStyle}
+					onMouseleave={onSiderMouseleave} onMouseenter={onSiderMouseenter}
 				>
 					{line}
 					{showToggleIcon ? btn() : null}
-					<div class="meri-sidebar-content" onMouseleave={onSiderMouseleave} onMouseenter={onSiderMouseenter}>{props.show ? slots.default && slots.default() : close()}</div>
+					<div class="meri-sidebar-content">{props.show ? slots.default && slots.default() : close()}</div>
 				</div>
 			)
 		}
