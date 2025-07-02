@@ -1,6 +1,7 @@
 import 'core-js/actual'
 import { App } from 'vue'
 export * from './components'
+export * from './utils/teleportScope'
 import * as components from './components'
 import { vEllipsis } from './utils/ellipsis'
 import 'vite/modulepreload-polyfill'

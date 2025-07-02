@@ -6,13 +6,14 @@
  * @Description: 扩展配置
  */
 import DefaultTheme from 'vitepress/theme'; //引入默认主题
-import meri from '../../packages/components';// 组件库组件
+import meri, { setTeleportScopeClass } from '../../packages/components';// 组件库组件
 import '../../packages/theme/index.less';// 组件库组件
 import './index.css'; // 文档样式
 // 导出vitepress配置
 export default {
     ...DefaultTheme,
     enhanceApp({ app }) {
+        setTeleportScopeClass('meri-plus-docs');
         app.use(meri);
     }
 }

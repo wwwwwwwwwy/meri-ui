@@ -55,6 +55,7 @@ import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 import { isFunction } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import { Size } from '../../utils/types'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon
 
@@ -514,11 +515,13 @@ const Table = defineComponent({
 				</div>
 			) : (
 				<Teleport to={'body'}>
-					<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
-						<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
-						<span class="meri-table-tooltips—cancel" onClick={click}>
-							取消选择
-						</span>
+					<div class={getTeleportScopeClass.value}>
+						<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
+							<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
+							<span class="meri-table-tooltips—cancel" onClick={click}>
+								取消选择
+							</span>
+						</div>
 					</div>
 				</Teleport>
 			)

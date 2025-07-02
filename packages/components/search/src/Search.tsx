@@ -8,6 +8,7 @@ import { useZIndex } from '../../utils/z-index'
 import MScrollbar from '../../scrollbar'
 import Tips from '../../popover/src/Popover'
 import { withEventModifiers } from '../../utils/withEventModifiers'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 const Search = defineComponent({
 	name: 'Search',
 	props: searchProps,
@@ -343,32 +344,34 @@ const Search = defineComponent({
 
 			const popup = openPopup.value ? (
 				<Teleport to="body">
-					<div
-						style={{
-							...windowStyle,
-							width: `${popupWidth.value + 2}px`,
-							...{ 'z-index': useZIndex().nextZIndex() }
-						}}
-					>
-						<Transition name="zoom-in-top">
-							{openPopup.value ? (
-								<div ref="popup" class="m-search-suggestion">
-									<ul class="m-search-suggestion-wrap">
-										{suggestions.value.length ? (
-											<MScrollbar maxHeight={308}>
-												<div class="m-search-suggestion-content">
-													{...suggestions.value.map(suggestion)}
-												</div>
-											</MScrollbar>
-										) : (
-											slots.empty?.() || (
-												<div class="m-search-suggestion-wrap-nodata">暂无内容</div>
-											)
-										)}
-									</ul>
-								</div>
-							) : null}
-						</Transition>
+					<div class={getTeleportScopeClass.value}>
+						<div
+							style={{
+								...windowStyle,
+								width: `${popupWidth.value + 2}px`,
+								...{ 'z-index': useZIndex().nextZIndex() }
+							}}
+						>
+							<Transition name="zoom-in-top">
+								{openPopup.value ? (
+									<div ref="popup" class="m-search-suggestion">
+										<ul class="m-search-suggestion-wrap">
+											{suggestions.value.length ? (
+												<MScrollbar maxHeight={308}>
+													<div class="m-search-suggestion-content">
+														{...suggestions.value.map(suggestion)}
+													</div>
+												</MScrollbar>
+											) : (
+												slots.empty?.() || (
+													<div class="m-search-suggestion-wrap-nodata">暂无内容</div>
+												)
+											)}
+										</ul>
+									</div>
+								) : null}
+							</Transition>
+						</div>
 					</div>
 				</Teleport>
 			) : null

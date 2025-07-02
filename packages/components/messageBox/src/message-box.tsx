@@ -5,6 +5,7 @@ import { Action, messageBoxProps } from './message-box-type'
 import { IconMeriComponentClose, IconMeriComponentDialogWarning, IconMeriComponentDialogDelete } from 'meri-icon'
 import MButton from '../../button'
 import { vEllipsis } from '../../utils/ellipsis'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 export default defineComponent({
 	name: 'MessageBox',
 	props: messageBoxProps,
@@ -136,35 +137,37 @@ export default defineComponent({
 		}
 		return () => (
 			<Teleport to="body">
-				<FixedOverlay
-					v-model={visible.value}
-					style={{ 'z-index': zIndex.value }}
-					transitionName={props.transitionName}
-					{...FixedOverlayProps}
-				>
-					<div
-						onClick={onClick}
-						class={'m-messagebox ' + (props.customClass || '')}
-						style={props.customStyle}
+				<div class={getTeleportScopeClass.value}>
+					<FixedOverlay
+						v-model={visible.value}
+						style={{ 'z-index': zIndex.value }}
+						transitionName={props.transitionName}
+						{...FixedOverlayProps}
 					>
-						{closeTsx()}
-						<div class="m-messagebox__content">
-							{iconTsx()}
-							<div class="m-messagebox__main">
-								{props.title &&
-									(props.titleHidden ? (
-										<div class="m-messagebox__main-title m-ellipsis" v-ellipsis>
-											{props.title}
-										</div>
-									) : (
-										<div class="m-messagebox__main-title">{props.title}</div>
-									))}
-								{isVNodeTextTsx()}
+						<div
+							onClick={onClick}
+							class={'m-messagebox ' + (props.customClass || '')}
+							style={props.customStyle}
+						>
+							{closeTsx()}
+							<div class="m-messagebox__content">
+								{iconTsx()}
+								<div class="m-messagebox__main">
+									{props.title &&
+										(props.titleHidden ? (
+											<div class="m-messagebox__main-title m-ellipsis" v-ellipsis>
+												{props.title}
+											</div>
+										) : (
+											<div class="m-messagebox__main-title">{props.title}</div>
+										))}
+									{isVNodeTextTsx()}
+								</div>
 							</div>
+							{footerTsx()}
 						</div>
-						{footerTsx()}
-					</div>
-				</FixedOverlay>
+					</FixedOverlay>
+				</div>
 			</Teleport>
 		)
 	}

@@ -1,22 +1,125 @@
-
 <template>
-    <div class="container">
-      <m-sidebar v-model:width="width" :changeSize="true" v-model:show="show" :resident="false">
-      </m-sidebar>
-    </div>
-  </template>
+	<m-button type="primary" @click="openDrawer" class="testClose">底部跟随</m-button>
+	<m-drawer
+		:show="drawerStatus"
+		customCloseClassName="testClose"
+		@close="closeDrawer"
+		shadowClick="{true}"
+		:footFixed="false"
+	>
+		<template #title>
+			标题111
+			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
+			<m-input v-model="inputValue"> </m-input>
+		</template>
+		<template #content>
+			<div style="font-size: 20px; width: 500px; margin: 16px 0">标题11122</div>
+		</template>
+		<template #handle>
+			<m-button type="primary" size="medium">主要按钮</m-button>
+			<m-button type="default" size="medium">主要按钮</m-button>
+		</template>
+	</m-drawer>
 
+	<m-button type="primary" @click="openDrawer2">底部固定+mask高度</m-button>
+	<m-drawer
+		:show="drawerStatus2"
+		@close="closeDrawer2"
+		shadowClick="{true}"
+		customCloseClassName="testClose"
+		shadow="{true}"
+		height="calc(100vh - 60px)"
+	>
+		<template #title>
+			标题222
+			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
+		</template>
+		<template #content>
+			<div style="font-size: 20px; width: 500px; height: 100vh">标题222</div>
+		</template>
+		<template #handle>
+			<m-button type="primary" size="medium">主要按钮</m-button>
+			<m-button type="default" size="medium">主要按钮</m-button>
+		</template>
+	</m-drawer>
 
-<script lang="ts" setup>
-import { ref } from "vue"
+	<m-button type="primary" @click="openDrawer3">无蒙层</m-button>
+	<m-drawer :show="drawerStatus3" @close="closeDrawer3" shadowClick="{true}">
+		<template #title>
+			标题222
+			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
+		</template>
+		<template #content>
+			<div style="font-size: 20px; width: 500px; height: 100vh">标题222</div>
+		</template>
+		<template #handle>
+			<m-button type="primary" size="medium">主要按钮</m-button>
+			<m-button type="default" size="medium">主要按钮</m-button>
+		</template>
+	</m-drawer>
+	<m-button type="primary" @click="openDrawer4">无底部</m-button>
+	<m-drawer :show="drawerStatus4" @close="closeDrawer4" shadowClick="{true}">
+		<template #title>
+			标题222
+			<!-- <m-button type="default" size="small">默认按钮</m-button> -->
+		</template>
+		<template #content>
+			<div style="font-size: 20px; width: 500px; height: 100vh">标题444</div>
+		</template>
+	</m-drawer>
+</template>
 
-const width = ref(400);
-const show = ref(true);
+<script lang="ts">
+import { defineComponent, ref } from 'vue'
+
+export default defineComponent({
+	setup() {
+		const inputValue = ref<string>('')
+		const drawerStatus = ref<boolean>(false)
+		const drawerStatus2 = ref<boolean>(false)
+		const drawerStatus3 = ref<boolean>(false)
+		const drawerStatus4 = ref<boolean>(false)
+		const openDrawer = () => {
+			drawerStatus.value = true
+		}
+		const closeDrawer = () => {
+			drawerStatus.value = false
+		}
+
+		const openDrawer2 = () => {
+			drawerStatus2.value = true
+		}
+		const closeDrawer2 = () => {
+			drawerStatus2.value = false
+		}
+
+		const openDrawer4 = () => {
+			drawerStatus4.value = true
+		}
+		const closeDrawer4 = () => {
+			drawerStatus4.value = false
+		}
+		const openDrawer3 = () => {
+			drawerStatus3.value = true
+		}
+		const closeDrawer3 = () => {
+			drawerStatus3.value = false
+		}
+		return {
+			inputValue,
+			openDrawer,
+			drawerStatus,
+			closeDrawer,
+			openDrawer2,
+			closeDrawer2,
+			drawerStatus2,
+			drawerStatus3,
+			drawerStatus4,
+			closeDrawer3,
+			openDrawer3,
+			openDrawer4,
+			closeDrawer4
+		}
+	}
+})
 </script>
-
-
-<style scoped>
-.container{
-  height: 320px;
-}
-</style>

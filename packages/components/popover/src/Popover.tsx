@@ -31,6 +31,7 @@ import { usePopover, usePopoverEvent } from './use-popover'
 import { uniqueId } from 'lodash'
 import { PopoverKey } from '../../utils/injectionKey'
 import { useZIndex } from '../../utils/z-index'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 export default defineComponent({
 	name: 'Popover',
@@ -168,34 +169,36 @@ export default defineComponent({
 			return (
 				<>
 					<Teleport to={to}>
-						<Transition
-							name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}
-						>
-							<FlexibleOverlay
-								v-model={visible.value}
-								ref={popoverRef}
-								origin={origin.value}
-								placement={placement as any}
-								offset={offset.value}
-								class={[...popoverClass, classId.value]}
-								is-arrow-center={false}
-								style={overlayStyles.value}
-								showArrow={props.showArrow}
-								autoUpdatePosition={props.autoUpdatePosition}
-								arrowOverflow={props.arrowOverflow}
-								isArrowCenter={props.isArrowCenter}
-								mainAxis={props.mainAxis}
-								observerDom={props.observerDom}
-								mutationObserverDom={props.mutationObserverDom}
-								zIndex={props.zIndex}
-								scrollHide={props.scrollHide}
-								trigger={props.trigger}
-								{...attrs}
-								{...flexFun}
+					<div class={getTeleportScopeClass.value}>
+							<Transition
+								name={showAnimation.value ? props.transition || `m-popover--fade-${placement}` : ''}
 							>
-								{slots.content?.() || <span>{content.value}</span>}
-							</FlexibleOverlay>
-						</Transition>
+								<FlexibleOverlay
+									v-model={visible.value}
+									ref={popoverRef}
+									origin={origin.value}
+									placement={placement as any}
+									offset={offset.value}
+									class={[...popoverClass, classId.value]}
+									is-arrow-center={false}
+									style={overlayStyles.value}
+									showArrow={props.showArrow}
+									autoUpdatePosition={props.autoUpdatePosition}
+									arrowOverflow={props.arrowOverflow}
+									isArrowCenter={props.isArrowCenter}
+									mainAxis={props.mainAxis}
+									observerDom={props.observerDom}
+									mutationObserverDom={props.mutationObserverDom}
+									zIndex={props.zIndex}
+									scrollHide={props.scrollHide}
+									trigger={props.trigger}
+									{...attrs}
+									{...flexFun}
+								>
+									{slots.content?.() || <span>{content.value}</span>}
+								</FlexibleOverlay>
+							</Transition>
+						</div>
 					</Teleport>
 				</>
 			)
