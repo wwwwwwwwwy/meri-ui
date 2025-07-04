@@ -11,9 +11,7 @@ import {
 	ref,
 	Ref,
 	computed,
-	Teleport,
 	watch,
-	Transition,
 	nextTick,
 	provide,
 	reactive,
@@ -24,7 +22,7 @@ import {
 import { templateRef, onClickOutside, useVirtualList, useDebounceFn, MaybeElement } from '@vueuse/core'
 import { cloneDeep, escapeRegExp, isEqual, isNil } from 'lodash'
 
-import type { SelectContext, ItemType, SelectExpose, ScrollBarExpose, SearchExpose } from './token'
+import type { SelectContext, ItemType } from './token'
 import { Size } from '../../utils/types'
 import { selectProps, selectEmits, SizeStrategy } from './SelectProps'
 import { usePopupStyle } from './usePopupStyle'

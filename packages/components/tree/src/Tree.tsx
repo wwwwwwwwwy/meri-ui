@@ -17,6 +17,7 @@ import _, { isEqual,cloneDeep,escapeRegExp } from 'lodash'
 import { FormItemContextKey } from '../../utils/injectionKey';
 import {vEllipsis} from '../../utils/ellipsis'
 import MScrollbar from '../../scrollbar'
+import { updateParentCheckedState } from '../../utils/tree'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
@@ -124,34 +125,7 @@ const Tree = defineComponent({
         })
         // 处理父级勾选状态
         const updateTree = ()=>{
-            const findTarget = (list:Array<TreeNode>)=>{
-                for(let i = 0;i<list.length;i++){
-                    let item = list[i]
-                    let children:Array<TreeNode> = item[nodeChildren]
-                    if(children && children.length){
-                        findTarget(children)
-                        let num = 0
-                        children.some((i:TreeNode)=>{
-                            //正常节点判断勾选状态
-                            if(i.checked ==='notNull'){
-                                num=-1
-                                return true
-                            }else if(i.checked === 'checked'){
-                                num++
-                            }
-                        })
-                        let list = children
-                        if(num===0){
-                            item.checked = 'uncheck'
-                        }else if(num<0 || num!==list.length){
-                            item.checked = 'notNull'
-                        }else{
-                            item.checked = 'checked'
-                        }
-                    }
-                }
-            }
-            findTarget(source.value)
+            source.value = updateParentCheckedState(source.value as any,nodeChildren)
         }
         // 更新选中节点信息
         const updateSelected = ()=>{
@@ -210,7 +184,9 @@ const Tree = defineComponent({
                 }
             }
             emit("change", changeIds, changeNode,node)
-            emit("update:modelValue",ids)
+            
+            emit("update:modelValue",props.isTreeSelect?changeIds:ids);
+
             if(props.isTreeSelect && !node){
                 emit("comfirmInit")
             }
@@ -268,6 +244,9 @@ const Tree = defineComponent({
         const changeSelectedNode = () =>{
             treeChangeField(source.value,'checked','uncheck')
             let firstNode = null
+            /**
+             * 处理所有的末级节点，将已经选中的末级节点 checked 状态设置为 checked
+             */
             for(let i = 0;i<props.modelValue.length;i++){
                 let id = props.modelValue[i]
                 let target = nodeMap.value[id] as TreeNode

@@ -5,16 +5,12 @@ import {
 	Ref,
 	computed,
 	watch,
-	watchEffect,
-	onUnmounted,
-	onMounted,
 	nextTick,
 	inject,
 	ComputedRef
 } from 'vue'
 import { selectIds, TreeNode, TreeExpose } from '../../tree/src/TreeProps'
 import treeSelectProps from './TreeSelectProps'
-// import '../styles/index.less'
 import _, { isEqual } from 'lodash'
 import Tree from '../../tree/src/Tree'
 import Select from '../../select/src/Select'
@@ -215,6 +211,7 @@ const TreeSelect = defineComponent({
 			}
 
 		}
+		// 监听搜索的值，如果搜索的值为空，则关闭下拉面板
 		watch(
 			() => search.value,
 			(newVal, oldVal) => {
@@ -224,6 +221,9 @@ const TreeSelect = defineComponent({
 			}
 		)
 		const selectData: Ref<selectIds[]> = ref([])
+		/**
+		 * 树组件的选中数据 id 集合
+		 */
 		const treeData: Ref<selectIds[]> = ref([])
 
 		const updateData = () => {
@@ -293,6 +293,7 @@ const TreeSelect = defineComponent({
 			}
 
 		}
+		// 监听modelValue，如果modelValue发生变化，则更新selectData
 		watch(
 			() => props.modelValue,
 			newVal => {
@@ -303,6 +304,7 @@ const TreeSelect = defineComponent({
 			{ immediate: true, deep: true }
 		)
 
+		// 监听selectData，如果selectData发生变化，则更新treeData
 		watch(
 			selectData,
 			() => {
@@ -328,6 +330,7 @@ const TreeSelect = defineComponent({
 			},
 			{ immediate: true, deep: true }
 		)
+		// 监听treeData，如果treeData发生变化，则更新selectData
 		watch(
 			treeData,
 			() => {
@@ -337,6 +340,7 @@ const TreeSelect = defineComponent({
 			},
 			{ immediate: true }
 		)
+		// 监听data，如果data发生变化，则更新source
 		watch(
 			() => props.data,
 			() => {
@@ -441,7 +445,12 @@ const TreeSelect = defineComponent({
 							ref="tree"
 							class={props.menuSize === 'auto' ? 'isMenuSize' : ''}
 							{...props}
-							v-model={treeData.value}
+							modelValue={treeData.value}
+							onUpdate:modelValue={(ids: selectIds[]) => {
+								console.log(`Tree 更新的值ids:${ids}`)
+								treeData.value = ids
+							}}
+							returnParentNode={true}
 							filterValue={search.value}
 							onChange={treeChange}
 							// onNodeClick={(node)=>emit('nodeClick',node)}
