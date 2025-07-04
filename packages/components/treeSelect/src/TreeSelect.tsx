@@ -439,7 +439,7 @@ const TreeSelect = defineComponent({
 						onUpdateTreeSelectData={(ids: selectIds[]) => {
 							treeData.value = ids
 						}}
-						isShowEmpty={false}
+						isShowEmpty={!nodeList.value.length}
 					>
 						<Tree
 							ref="tree"
