@@ -211,7 +211,6 @@ const Search = defineComponent({
 		}
 		// input 输入框属性
 		const inputAttrs = {
-			placeholder: props.placeholder,
 			onInput,
 			onKeyup,
 			onFocus,
@@ -292,6 +291,7 @@ const Search = defineComponent({
 						type="text"
 						class={[props.disabled && 'disabled']}
 						value={modelValue.value}
+						placeholder={props.placeholder}
 						{...inputAttrs}
 					/>
 				</Tips>
