@@ -35,6 +35,8 @@ setTeleportScopeClass('meri-plus-docs');
 app.use(meri);
 ```
 
+### 待发版
+-   组件[日期 DatePicker]调整看板内部切换日期类型时，tab宽度
 ### 4.0.12
 
 -   组件[日期 DatePicker]修复无 scopeDisabledTipsText 属性时，年月选择禁用 tips 显示错误问题

@@ -124,7 +124,21 @@
   }
 
   .m-tabs-border .m-tabs-item {
-    padding: 0 14px!important;
+    padding: 0 8px !important;
+  }
+
+  &.switch-single {
+    .m-tabs-border {
+      width: 100%;
+
+      .m-tabs-list {
+        display: flex;
+
+        .m-tabs-item {
+          flex: 1;
+        }
+      }
+    }
   }
 }
 
@@ -325,8 +339,9 @@
           color: #fff;
           background: var(--blue-500);
 
-          &.week{
+          &.week {
             border-radius: 0;
+
             &.weekstart {
               border-top-left-radius: 4px;
               border-bottom-left-radius: 4px;
@@ -359,6 +374,7 @@
         &.weekhover:not(.current, .disabled) {
           background: var(--alpha-30);
           border-radius: 0;
+
           &.weekstart {
             border-top-left-radius: 4px;
             border-bottom-left-radius: 4px;

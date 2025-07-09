@@ -445,7 +445,7 @@ const DatePicker = defineComponent({
                     placement={windowStyle.placement}
                     key={`${typeResult.value}_${dateKey.value}`}
                 >
-                    {typeTabList.value && !!typeTabList.value?.length && <div class="date-type-switch-list">
+                    {typeTabList.value && !!typeTabList.value?.length && <div class={["date-type-switch-list",!typeResult.value.includes('range') ? 'switch-single' : '']}>
                         {props.typeSwitchRange &&
                             <div class="date-type-switch-list__banner"><span class="line"></span><span>选择类型</span>
                             </div>}
