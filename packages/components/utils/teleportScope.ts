@@ -1,7 +1,6 @@
 
 import { ref, computed } from "vue";
 
-
 export const teleportScopeClass = ref<string>("");
 
 // 设置相关项目名称

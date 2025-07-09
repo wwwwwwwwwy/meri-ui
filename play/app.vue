@@ -1,136 +1,142 @@
 <template>
-	<MTreeSelect v-model="filterValues.floorIds" :size="240" :prefix="'所在楼层：'" :data="buildingListOptions"
-		:clearable="true" :multiple="true" :hasConfirm="true" :panelSearchable="true" :searchAsTree="true"
-		:hasCheckAll="true" :props="{
-			label: 'localName',
-			children: 'floorList'
-		}" />
+	<m-button type="primary" @click="openSuccessTitle">支持传递标题</m-button>
+	<m-button type="primary" @click="openDefaultMessage">普通信息提示</m-button>
+	<m-button type="primary" @click="closeAll">关闭所有</m-button>
+	<m-button type="primary" @click="success">成功信息提示</m-button>
+	<m-button type="default" @click="error">错误信息提示</m-button>
+	<m-button type="default" @click="openInfoMessage">功能操作提示</m-button>
+	<m-button type="primary" @click="openOneCustomIcon">单行自定义icon</m-button>
+	<m-button type="primary" @click="openAreaDefault">多行文本</m-button>
+	<m-button type="default" @click="openAreaError">多行文本错误状态</m-button>
+	<m-button type="primary" @click="openCustomIcon">多行自定义icon</m-button>
 </template>
 
+<script lang="ts">
+import { defineComponent } from 'vue'
+import { $Message } from '../packages/components/message/src/Message'
+import { setTeleportScopeClass } from '../packages/components/utils/teleportScope'
+setTeleportScopeClass('123')
+export default defineComponent({
+	components: {},
+	setup() {
+		const openSuccessTitle = () => {
+			$Message.success('仅传递标题')
+		}
+		const closeAll = () => {
+			$Message.closeAll()
+		}
+		const openOneCustomIcon = () => {
+			$Message.customIcon({
+				title: '成功信息提示',
+				duration: 3000,
+				customIcon: 'IconMeriComponentShow',
+				className: 'message_custom',
+				defaultPadding: '200',
+				button: 'default',
+				buttonClick: () => {
+					console.log(1111)
+				}
+			})
+		}
+		const openCustomIcon = () => {
+			$Message.customIcon({
+				title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
+				showClose: true,
+				duration: 3000,
+				customIcon: 'IconMeriComponentShow',
+				className: 'message_custom',
+				// button: 'default',
+				buttonClick: () => {
+					console.log(1111)
+				}
+			})
+		}
+		const openAreaDefault = () => {
+			$Message.Default({
+				title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
+				showClose: true,
+				duration: 3000,
+				className: 'message_custom',
+				button: 'default',
+				buttonClick: () => {
+					console.log(1111)
+				}
+			})
+		}
+		const openAreaError = () => {
+			$Message.error({
+				title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
+				showClose: true,
+				duration: 3000,
+				className: 'message_custom',
+				button: 'error',
+				buttonClick: () => {
+					console.log(1111)
+				}
+			})
+		}
+		const openDefaultMessage = () => {
+			$Message.Default({
+				title: '成功信息提示',
+				showClose: true,
+				duration: 3000,
+				className: 'message_custom',
+				button: 'default',
+				buttonClick: () => {
+					console.log(1111)
+				}
+			})
+		}
+		const openInfoMessage = () => {
+			$Message.Info({
+				title: '成功信息提示',
+				showClose: true,
+				duration: 3000,
+				className: 'message_custom'
+				// button: 'default',
+				// buttonClick: ()=>{
+				//   console.log(list)
+				// }
+			})
+		}
+		const success = () => {
+			// $Message.success('成功信息提示成功信息提示成功信息提示')
+			$Message.success({
+				title: '成功信息提示成功信息提示成功信息提示',
+				showClose: true,
+				duration: 3000,
+				className: 'message_custom',
+				button: 'default',
+				buttonClick: () => {
+					console.log(1111)
+				}
+			})
+		}
 
-<script lang="ts" setup>
-import { defineComponent, reactive, watch, ref } from "vue";
+		const error = () => {
+			$Message.error({
+				title: '错误信息提示',
+				duration: 3000,
+				showClose: true,
+				button: 'default'
+				// buttonClick: ()=>{
+				//   console.log(list)
+				// }
+			})
+		}
 
-const filterValues = reactive({
-	floorIds: []
-})
-
-const buildingListOptions = ref([
-	{
-		"bimId": null,
-		"id":1,
-		"bimLocation": null,
-		"buildDirectAngle": "0",
-		"buildId": "Bd61011220109396782598344e14b546aaa58430fddd",
-		"buildName": "2#楼",
-		"classCode": "building",
-		"className": null,
-		"floorId": null,
-		"floorList": [{
-			"area": "1187.40",
-			"bimId": null,
-			"bimIdPre": "Pj9909990007Fl610112201066066618864e486ca998fc733b6e7179",
-			"bimLocation": null,
-			"buildingName": "2#楼",
-			"classCode": "floor",
-			"className": null,
-			"floorElevation": "152.70",
-			"floorId": null,
-			"floorLocalId": null,
-			"floorMap": "06225ff7d764481f866ff03df1e95b7b.jsonz",
-			"floorName": null,
-			"floorSequenceID": 36,
-			"floorType": "4",
-			"groupId": null,
-			"groupName": null,
-			"height": "11.00",
-			"iconType": null,
-			"id": "Fl610112201066066618864e486ca998fc733b6e7179",
-			"localId": "机房层屋面",
-			"localName": "机房层屋面",
-			"name": "机房层屋面",
-			"netHeight": null,
-			"nodeCode": null,
-			"objType": "floor",
-			"outline": [],
-			"projectName": null,
-			"skeletonLine": [],
-			"spaceId": null
-		}],
-		"floorLocalId": null,
-		"floorName": null,
-		"groupId": null,
-		"groupName": null,
-		"iconType": null,
-		"id": "Bd61011220109396782598344e14b546aaa58430fddd",
-		"localId": "9909990007",
-		"localName": "2#楼",
-		"name": "2#楼",
-		"nodeCode": null,
-		"objType": "building",
-		"outline": [],
-		"skeletonLine": [],
-		"spaceId": null
-	},
-	{
-		"bimId": null,
-		"bimLocation": null,
-		"id":2,
-		"buildDirectAngle": "0.0",
-		"buildId": "Bd6101122010ef8c274593954a229d600dd9983955dc",
-		"buildName": "2#楼外广场",
-		"classCode": "building",
-		"className": null,
-		"floorId": null,
-		"floorList": [
-			{
-				"area": "17175.50",
-				"bimId": null,
-				"bimIdPre": "Pj9909990007Fl61011220104d04e64160f2455f86c8b71b4218fa22",
-				"bimLocation": null,
-				"buildingName": "2#楼外广场",
-				"classCode": "floor",
-				"className": null,
-				"floorElevation": "0.00",
-				"floorId": null,
-				"floorLocalId": null,
-				"floorMap": "0eb8928df1f6464fa845338732bfcc0d.jsonz",
-				"floorName": null,
-				"floorSequenceID": 1,
-				"floorType": "99",
-				"groupId": null,
-				"groupName": null,
-				"height": "6.00",
-				"iconType": null,
-				"id": "Fl61011220104d04e64160f2455f86c8b71b4218fa22",
-				"localId": "外广场",
-				"localName": "外广场",
-				"name": "外广场",
-				"netHeight": null,
-				"nodeCode": null,
-				"objType": "floor",
-				"outline": [],
-				"projectName": null,
-				"skeletonLine": [],
-				"spaceId": null
-			}
-		],
-		"floorLocalId": null,
-		"floorName": null,
-		"groupId": null,
-		"groupName": null,
-		"iconType": null,
-		"id": "Bd6101122010ef8c274593954a229d600dd9983955dc",
-		"localId": "990999000701",
-		"localName": "2#楼外广场",
-		"name": "2#楼外广场",
-		"nodeCode": null,
-		"objType": "building",
-		"outline": [],
-		"skeletonLine": [],
-		"spaceId": null
+		return {
+			success,
+			error,
+			openDefaultMessage,
+			openInfoMessage,
+			openAreaError,
+			openAreaDefault,
+			openCustomIcon,
+			openOneCustomIcon,
+			closeAll,
+			openSuccessTitle
+		}
 	}
-]
-)
-
+})
 </script>

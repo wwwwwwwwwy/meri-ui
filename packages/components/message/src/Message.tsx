@@ -22,6 +22,7 @@ import {
 	IconMeriComponentMessageError,
 	IconMeriComponentMessageInfo
 } from 'meri-icon'
+import { teleportScopeClass } from '../../utils/teleportScope'
 // import { IconMeriComponentClose} from 'meri-icon';
 // import SuccessIcon from './success';
 // import ErrorIcon from './error';
@@ -303,6 +304,10 @@ function handleData(type: string, obj: Object): void {
 	// 判断当前示例是否存在
 	if (!instance.value) {
 		div = document.createElement('div')
+	
+		if(teleportScopeClass.value){
+			div.classList.add(teleportScopeClass.value)
+		}
 		const root = document.body
 		root.appendChild(div)
 
