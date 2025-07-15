@@ -278,6 +278,7 @@ const Search = defineComponent({
 		const render = () => {
 			const input = (
 				<Tips
+					{...props.popoverAttrs}
 					v-slots={{ content }}
 					trigger="manually"
 					style="padding:8px;"

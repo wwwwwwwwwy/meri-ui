@@ -10,7 +10,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 待发版
 
--   组件[搜索 Search]修复动态placeholder问题
+-   组件[搜索 Search]修复动态placeholder问题,增加popoverAttrs
 -   组件[日期 DatePicker]调整看板内部切换日期类型时，tab宽度
 
 ### 4.0.13
