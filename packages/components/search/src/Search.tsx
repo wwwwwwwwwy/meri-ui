@@ -284,7 +284,7 @@ const Search = defineComponent({
 					style="padding:8px;"
 					isOpen={isSingleTips.value as any}
 					placement="top"
-					theme="dark"
+					theme="darkTransparent"
 					showArrow={false}
 				>
 					<input
