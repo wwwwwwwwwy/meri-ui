@@ -8,7 +8,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
-### 待发版
+### 4.0.14
 
 -   组件[搜索 Search]修复动态placeholder问题,增加popoverAttrs
 -   组件[日期 DatePicker]调整看板内部切换日期类型时，tab宽度
