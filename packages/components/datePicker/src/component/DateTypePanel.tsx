@@ -362,7 +362,7 @@ const DateTypePanel = defineComponent({
                     endTime && (endTime = dayjs(endTime).isoWeekday(7).format('YYYY.MM.DD'))
                 }
 
-                emit('change', {startTime, endTime}, selectValue, type);
+                emit('change', {startTime, endTime}, selectValue, type, attrs.type);
             }
         }
 

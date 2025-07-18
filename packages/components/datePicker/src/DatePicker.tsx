@@ -272,9 +272,19 @@ const DatePicker = defineComponent({
         }
 
         /*事件 - 选中*/
-        const handleChange = (value: string, event: Event) => {
+        const handleChange = (value: string, event: Event,lastClickPanelType:string) => {
             inputValue.value = value
-            isShowTabSwitch.value && (inputValueType.value = `${typeSwitchSelected.value}${props.typeSwitchRange ? 'range' : ''}`)
+            // isShowTabSwitch.value && (inputValueType.value = `${typeSwitchSelected.value}${props.typeSwitchRange ? 'range' : ''}`)
+            // 1. 看板内切换 - 单看板
+            if(isShowTabSwitch.value && props.typeSwitchRange && lastClickPanelType) {
+                inputValueType.value = lastClickPanelType
+            }
+
+            // 2. 看板内切换 - 范围
+            if(isShowTabSwitch.value && !props.typeSwitchRange) {
+                inputValueType.value = typeSwitchSelected.value
+            }
+
             let rValue = value;
             // 兼容隐藏年份选择时的返回格式
             if (props.yearSelectHide && typeResult.value === typeList.DATERANGE) {
@@ -467,6 +477,7 @@ const DatePicker = defineComponent({
                         onDatetimeSelected: handleDatetimeSelected,
                         ref: rangeRef,
                         type: typeResult.value,
+                        typeResult:typeResult.value,
                         inputValueType: inputValueType.value,
                         otherTypeIgnoreRangeClass: otherTypeIgnoreRangeClass.value
                     }, slots)}

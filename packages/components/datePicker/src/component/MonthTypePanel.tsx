@@ -42,7 +42,6 @@ const MonthTypePanel = defineComponent({
         if (panelDefaultDate && dayjs(panelDefaultDate).isValid()) {
             selectedYear.value = dayjs(panelDefaultDate).year().toString()
         }
-
         // 当选中值和看板切换tab不一致时，不用执行选中
         if(attrs.type === attrs.inputValueType) {
             // 设置默认选中项
@@ -161,7 +160,7 @@ const MonthTypePanel = defineComponent({
                     startTime,
                     endTime
                 } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, result);
-                emit('change', {startTime, endTime}, result);
+                emit('change', {startTime, endTime}, result,'',attrs.type);
             }
         }
 

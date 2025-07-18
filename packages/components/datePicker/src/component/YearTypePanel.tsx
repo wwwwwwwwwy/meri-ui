@@ -160,7 +160,7 @@ const YearTypePanel = defineComponent({
             } else {
                 // 2. 时间区间
                 const {startTime, endTime} = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, value)
-                emit('change', {startTime, endTime}, value, type);
+                emit('change', {startTime, endTime}, value, type,attrs.type);
             }
         }
         // 事件 - 单元格鼠标移入事件

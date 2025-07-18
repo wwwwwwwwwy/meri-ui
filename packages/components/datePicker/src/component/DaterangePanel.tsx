@@ -48,6 +48,8 @@ const DaterangePanel = defineComponent({
         let firstTimeValue = ref('');
         // 天 + 时间点 - 范围 - 第二个看板绑定的时间
         let secondTimeValue = ref('');
+        // 最新点击的面板类型
+        let lastClickPanelType = ref(attrs.inputValueType)
 
         /*计算属性 - start*/
         // 最终的选中结果
@@ -270,7 +272,7 @@ const DaterangePanel = defineComponent({
         }
 
         // 事件 - 第一个面板选中
-        const handleFirstPanelChange = (value: object, selectValue: string, type: string) => {
+        const handleFirstPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = secondPanelShow.value;
@@ -303,11 +305,13 @@ const DaterangePanel = defineComponent({
             // 日期选中变更时初始化选中时间
             firstTimeValue.value = ''
             secondTimeValue.value = ''
+            // 更改最后点击的看板类型
+            lastClickPanelType.value = panelType
             // 触发父组件看板日期选中
             emit('rangeSelected', confirmResult.value)
         }
         // 事件 - 第二个面板选中
-        const handleSecondPanelChange = (value: object, selectValue: string, type: string) => {
+        const handleSecondPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = firstPanelShow.value;
@@ -343,6 +347,8 @@ const DaterangePanel = defineComponent({
             // 日期选中变更时初始化选中时间
             firstTimeValue.value = ''
             secondTimeValue.value = ''
+            // 更改最后点击的看板类型
+            lastClickPanelType.value = panelType
             // 触发父组件看板日期选中
             emit('rangeSelected', confirmResult.value)
         }
@@ -359,10 +365,10 @@ const DaterangePanel = defineComponent({
 
             if (attrs.beforeConfirmClick && typeof attrs.beforeConfirmClick === 'function') {
                 attrs.beforeConfirmClick(emitResult, () => {
-                    emit('change', emitResult, event);
+                    emit('change', emitResult, event, lastClickPanelType.value);
                 })
             } else {
-                emit('change', emitResult, event);
+                emit('change', emitResult, event, lastClickPanelType.value);
             }
         }
 
@@ -619,7 +625,7 @@ const DaterangePanel = defineComponent({
                                 onClick={handleCancle}
                                 size="small"
                             >{attrs.cancelBtnText}</MButton>
-                            {!(selectResult.value.startTime && selectResult.value.endTime) ?
+                            {!(selectResult.value.startTime && selectResult.value.endTime) || (selectResult.value.startTime && selectResult.value.endTime && attrs.showTypeSwitch && lastClickPanelType.value !== attrs.typeResult) ?
                                 <m-tips
                                     enterable={false}
                                     content={attrs.disabledTips}

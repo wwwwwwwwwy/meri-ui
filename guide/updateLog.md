@@ -8,7 +8,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
-
+### 待发版
+-   组件[日期 DatePicker]showTypeSwitch=true时，切换日期类型确定按钮禁用
 ### 4.0.15
 
 -   组件[树选择器 TreeSelect] 修改父子级联动的时候父级id获取不到的问题

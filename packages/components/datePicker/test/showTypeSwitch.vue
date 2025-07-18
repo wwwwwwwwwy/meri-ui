@@ -15,8 +15,6 @@
           typeSwitchRange
           v-model="selectValue2"
           v-model:typeSwitchSelected="typeSwitchSelected"
-          :typeSwitchList="['date', 'month', 'year']"
-          :scope="scopeDate"
           @change="handleChange"
           @typeSwitchChange="handleTypeSwitchChange"
       ></m-date-picker>
