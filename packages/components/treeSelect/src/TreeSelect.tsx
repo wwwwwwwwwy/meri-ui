@@ -66,6 +66,7 @@ const TreeSelect = defineComponent({
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
+			debugger;
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
@@ -74,15 +75,17 @@ const TreeSelect = defineComponent({
 				node.showName = props.showParentName ? searchLabel(node) : node[nodeLabel]
 				// 多选情况下
 				if (props.multiple) {
-					// 父子不联动情况下，所有节点都传入options
-					if (props.checkStrictly || props.searchAsTree) {
-						arr.push(node)
-					} else {
-						// 父子联动情况下，只传入叶节点
-						if (!node[nodeChildren] || node[nodeChildren].length === 0) {
-							arr.push(node)
-						}
-					}
+					// // 父子不联动情况下，所有节点都传入options
+					// if (props.checkStrictly || props.searchAsTree) {
+					// 	arr.push(node)
+					// } else {
+					// 	// 父子联动情况下，只传入叶节点
+					// 	if (!node[nodeChildren] || node[nodeChildren].length === 0) {
+					// 		arr.push(node)
+					// 	}
+					// }
+
+					arr.push(node)
 				} else {
 					// 单选情况下，判断是否仅末级节点可选
 					if (props.lastStage) {

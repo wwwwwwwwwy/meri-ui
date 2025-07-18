@@ -1,141 +1,245 @@
 <template>
-	<m-button type="primary" @click="openSuccessTitle">支持传递标题</m-button>
-	<m-button type="primary" @click="openDefaultMessage">普通信息提示</m-button>
-	<m-button type="primary" @click="closeAll">关闭所有</m-button>
-	<m-button type="primary" @click="success">成功信息提示</m-button>
-	<m-button type="default" @click="error">错误信息提示</m-button>
-	<m-button type="default" @click="openInfoMessage">功能操作提示</m-button>
-	<m-button type="primary" @click="openOneCustomIcon">单行自定义icon</m-button>
-	<m-button type="primary" @click="openAreaDefault">多行文本</m-button>
-	<m-button type="default" @click="openAreaError">多行文本错误状态</m-button>
-	<m-button type="primary" @click="openCustomIcon">多行自定义icon</m-button>
+	<m-tree-select :data="data" v-model="selected" multiple :tipsTagHandleName="tipsTagHandleName" ref="treeSelect"
+		:popoverAttrs="{ popoverClass: 'testClass' }">
+	</m-tree-select>
 </template>
-
 <script lang="ts">
-import { defineComponent } from 'vue'
-import { $Message } from '../packages/components/message/src/Message'
-import { setTeleportScopeClass } from '../packages/components/utils/teleportScope'
-setTeleportScopeClass('123')
+import { defineComponent, ref, watch, Ref } from 'vue'
+
 export default defineComponent({
-	components: {},
 	setup() {
-		const openSuccessTitle = () => {
-			$Message.success('仅传递标题')
-		}
-		const closeAll = () => {
-			$Message.closeAll()
-		}
-		const openOneCustomIcon = () => {
-			$Message.customIcon({
-				title: '成功信息提示',
-				duration: 3000,
-				customIcon: 'IconMeriComponentShow',
-				className: 'message_custom',
-				defaultPadding: '200',
-				button: 'default',
-				buttonClick: () => {
-					console.log(1111)
-				}
-			})
-		}
-		const openCustomIcon = () => {
-			$Message.customIcon({
-				title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
-				showClose: true,
-				duration: 3000,
-				customIcon: 'IconMeriComponentShow',
-				className: 'message_custom',
-				// button: 'default',
-				buttonClick: () => {
-					console.log(1111)
-				}
-			})
-		}
-		const openAreaDefault = () => {
-			$Message.Default({
-				title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
-				showClose: true,
-				duration: 3000,
-				className: 'message_custom',
-				button: 'default',
-				buttonClick: () => {
-					console.log(1111)
-				}
-			})
-		}
-		const openAreaError = () => {
-			$Message.error({
-				title: '成功信息提示，且需要让用户明确该操作对产品、其他模块和任务的影响文本文本文本文本文本文本文本文本文本',
-				showClose: true,
-				duration: 3000,
-				className: 'message_custom',
-				button: 'error',
-				buttonClick: () => {
-					console.log(1111)
-				}
-			})
-		}
-		const openDefaultMessage = () => {
-			$Message.Default({
-				title: '成功信息提示',
-				showClose: true,
-				duration: 3000,
-				className: 'message_custom',
-				button: 'default',
-				buttonClick: () => {
-					console.log(1111)
-				}
-			})
-		}
-		const openInfoMessage = () => {
-			$Message.Info({
-				title: '成功信息提示',
-				showClose: true,
-				duration: 3000,
-				className: 'message_custom'
-				// button: 'default',
-				// buttonClick: ()=>{
-				//   console.log(list)
-				// }
-			})
-		}
-		const success = () => {
-			// $Message.success('成功信息提示成功信息提示成功信息提示')
-			$Message.success({
-				title: '成功信息提示成功信息提示成功信息提示',
-				showClose: true,
-				duration: 3000,
-				className: 'message_custom',
-				button: 'default',
-				buttonClick: () => {
-					console.log(1111)
-				}
-			})
-		}
+		const data: Ref<any[]> = ref([])
+		data.value = [
+			{
+				id: 'SE',
+				name: '强电专业强电专业强电专业强电专业强电专业强电专业',
+				children: [
+					{
+						id: 'SESD',
+						name: '强电人防系统强电人防系统强电人防系统强电人防系统',
+						children: [
+							{
+								id: 'SDCU',
+								obj_code: 'SDCU',
+								name: '强电人防控制模块士大夫随风倒'
+							}
+						]
+					},
+					{
+						id: 'SELT',
+						name: '照明系统照明系统照明系统照明系统',
+						children: [
+							{
+								id: 'LTCU',
+								obj_code: 'LTCU',
+								name: '照明控制模块照明控制模块照明控制模块'
+							},
+							{
+								id: 'LTLT',
+								obj_code: 'LTLT',
+								name: '照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块'
+							},
+							{
+								id: 'LTCC',
+								obj_code: 'LTCC',
+								name: '照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块'
+							},
+							{
+								id: 'LTLG',
+								obj_code: 'LTLG',
+								name: '照明灯组照明灯组照明灯组照明灯组照明灯组照明灯组照明灯组照明灯组'
+							}
+						]
+					}
+				]
+			},
+			{
+				id: 'LT',
+				name: '照明专业',
+				children: []
+			},
+			{
+				id: 'FG',
+				name: '燃气专业',
+				children: []
+			},
+			{
+				id: 'SP',
+				name: '安防专业',
+				children: [
+					{
+						id: 'SPNP',
+						name: '巡更系统',
+						children: [
+							{
+								id: 'NPCU',
+								obj_code: 'NPCU',
+								name: '巡更控制模块'
+							},
+							{
+								id: 'NPPS',
+								obj_code: 'NPPS',
+								name: '巡更棒'
+							},
+							{
+								id: 'NPCP',
+								obj_code: 'NPCP',
+								name: '巡更通讯座'
+							}
+						]
+					},
+					{
+						id: 'SPVS',
+						name: '视频监控系统',
+						children: [
+							{
+								id: 'VSCM',
+								obj_code: 'VSCM',
+								name: '监控摄像头'
+							},
+							{
+								id: 'VSSD',
+								obj_code: 'VSSD',
+								name: '监控视频存储设备 '
+							},
+							{
+								id: 'VSCU',
+								obj_code: 'VSCU',
+								name: '监控控制模块'
+							},
+							{
+								id: 'VSVM',
+								obj_code: 'VSVM',
+								name: '监视器'
+							},
+							{
+								id: 'VSHT',
+								obj_code: 'VSHT',
+								name: '监控主机'
+							}
+						]
+					},
+					{
+						id: 'SPEG',
+						name: '门禁系统',
+						children: [
+							{
+								id: 'EGCR',
+								obj_code: 'EGCR',
+								name: '门禁读卡器'
+							},
+							{
+								id: 'EGWT',
+								obj_code: 'EGWT',
+								name: '门禁对讲机'
+							},
+							{
+								id: 'EGHT',
+								obj_code: 'EGHT',
+								name: '门禁主机'
+							},
+							{
+								id: 'EGCP',
+								obj_code: 'EGCP',
+								name: '门禁控制面板'
+							},
+						]
+					},
+				]
+			},
+			{
+				id: 'OT',
+				name: '其他',
+				children: [
+					{
+						id: 'OTAA',
+						name: '气体管道及附件',
+						children: [
+							{
+								id: 'AAPS',
+								obj_code: 'AAPS',
+								name: '气体管道支吊架'
+							},
+							{
+								id: 'AAPL',
+								obj_code: 'AAPL',
+								name: '气体管道'
+							}
+						]
+					},
+					{
+						id: 'OTAE',
+						name: '执行器',
+						children: [
+							{
+								id: 'AERL',
+								obj_code: 'AERL',
+								name: '继电器'
+							},
+							{
+								id: 'AEIL',
+								obj_code: 'AEIL',
+								name: '提示灯'
+							},
+							{
+								id: 'AEAL',
+								obj_code: 'AEAL',
+								name: '声光报警器'
+							},
+							{
+								id: 'AEFC',
+								obj_code: 'AEFC',
+								name: '变频器'
+							}
+						]
+					},
+					{
+						id: 'OTXX',
+						name: '其他系统',
+						children: [
+							{
+								id: 'XXCD',
+								obj_code: 'XXCD',
+								name: '打码机'
+							},
+							{
+								id: 'XXCR',
+								obj_code: 'XXCR',
+								name: '扫地机器人'
+							},
+							{
+								id: 'XXUA',
+								obj_code: 'XXUA',
+								name: '无人机'
+							},
 
-		const error = () => {
-			$Message.error({
-				title: '错误信息提示',
-				duration: 3000,
-				showClose: true,
-				button: 'default'
-				// buttonClick: ()=>{
-				//   console.log(list)
-				// }
-			})
-		}
+						]
+					}
+				]
+			},
+			{
+				id: 'EL',
+				name: '电梯专业',
+				children: []
+			}
+		]
+		const selected = ref(['SDCU', 'XXCD', 'XXCR', 'XXUA', 'EL'])
+		watch(selected, () => {
+			console.log(selected.value)
+		})
 
+		const treeSelect = ref<any>()
+		const checkAll = (status?: boolean) => {
+			treeSelect.value!.checkAll(status)
+		}
 		return {
-			success,
-			error,
-			openDefaultMessage,
-			openInfoMessage,
-			openAreaError,
-			openAreaDefault,
-			openCustomIcon,
-			openOneCustomIcon,
-			closeAll,
-			openSuccessTitle
+			data,
+			selected,
+			checkAll,
+			treeSelect,
+			tipsTagHandleName: (name: string) => {
+				return name + '测试'
+			}
 		}
 	}
 })
