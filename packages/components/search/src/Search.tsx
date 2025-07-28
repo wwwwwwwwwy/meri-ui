@@ -264,11 +264,11 @@ const Search = defineComponent({
 		})
 		const inputRef = templateRef<HTMLElement>('input', null)
 		const isSingleTips = useIsShowTips(inputRef)
-		const content = () => {
+		const contentSlots = () => {
 			let cont = (
 				<div style="max-width: 420px; overflow: auto">
 					<MScrollbar maxHeight={480}>
-						<div style="word-break:break-all;">{slots.default?.() || <span>{modelValue.value}</span>}</div>
+						<div style="word-break:break-all;">{<span>{modelValue.value}</span>}</div>
 					</MScrollbar>
 				</div>
 			)
@@ -279,7 +279,7 @@ const Search = defineComponent({
 			const input = (
 				<Tips
 					{...props.popoverAttrs}
-					v-slots={{ content }}
+					v-slots={{ content: contentSlots }}
 					trigger="manually"
 					style="padding:8px;"
 					isOpen={isSingleTips.value as any}

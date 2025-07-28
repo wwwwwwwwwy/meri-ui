@@ -8,6 +8,9 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
+### 代法版
+-   组件[Search]修复自定义建议tips问题
+
 ### 4.0.16
 -   组件[日期 DatePicker]showTypeSwitch=true时，切换日期类型确定按钮禁用
 ### 4.0.15
