@@ -1,246 +1,43 @@
 <template>
-	<m-tree-select :data="data" v-model="selected" multiple :tipsTagHandleName="tipsTagHandleName" ref="treeSelect"
-		:popoverAttrs="{ popoverClass: 'testClass' }">
-	</m-tree-select>
+	<div>
+		{{ positionArr.join(',') }}
+		<m-tree-select v-model="positionArr" :return-parent-node="false" placeholder="不选择时，表示不限制位置" multiple searchable
+			panel-searchable :data="positionTreeData" :size="375" mode="tags" :max-tag-count="3" :max-tag-width="90"
+			clearable>
+		</m-tree-select>
+	</div>
 </template>
-<script lang="ts">
-import { defineComponent, ref, watch, Ref } from 'vue'
+<script setup>
+import { ref } from 'vue';
 
-export default defineComponent({
-	setup() {
-		const data: Ref<any[]> = ref([])
-		data.value = [
+const treeData = [
+	{
+		id: 'kjlx',
+		name: '空间类型',
+		children: [
 			{
-				id: 'SE',
-				name: '强电专业强电专业强电专业强电专业强电专业强电专业',
+				code: 'SFT-01.00.00',
+				name: '建筑附属功能',
+				sort: 1,
 				children: [
 					{
-						id: 'SESD',
-						name: '强电人防系统强电人防系统强电人防系统强电人防系统',
+						code: 'SFT-01.06.00',
+						name: '卫生间',
+						sort: 3,
 						children: [
-							{
-								id: 'SDCU',
-								obj_code: 'SDCU',
-								name: '强电人防控制模块士大夫随风倒'
-							}
-						]
+							{ code: 'SFT-01.06.01', name: '男卫生间', sort: 1, count: 33, id: 'SFT-01.06.01' }
+						],
+						count: 55,
+						id: 'SFT-01.06.00'
 					},
-					{
-						id: 'SELT',
-						name: '照明系统照明系统照明系统照明系统',
-						children: [
-							{
-								id: 'LTCU',
-								obj_code: 'LTCU',
-								name: '照明控制模块照明控制模块照明控制模块'
-							},
-							{
-								id: 'LTLT',
-								obj_code: 'LTLT',
-								name: '照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块'
-							},
-							{
-								id: 'LTCC',
-								obj_code: 'LTCC',
-								name: '照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块照明控制模块'
-							},
-							{
-								id: 'LTLG',
-								obj_code: 'LTLG',
-								name: '照明灯组照明灯组照明灯组照明灯组照明灯组照明灯组照明灯组照明灯组'
-							}
-						]
-					}
-				]
-			},
-			{
-				id: 'LT',
-				name: '照明专业',
-				children: []
-			},
-			{
-				id: 'FG',
-				name: '燃气专业',
-				children: []
-			},
-			{
-				id: 'SP',
-				name: '安防专业',
-				children: [
-					{
-						id: 'SPNP',
-						name: '巡更系统',
-						children: [
-							{
-								id: 'NPCU',
-								obj_code: 'NPCU',
-								name: '巡更控制模块'
-							},
-							{
-								id: 'NPPS',
-								obj_code: 'NPPS',
-								name: '巡更棒'
-							},
-							{
-								id: 'NPCP',
-								obj_code: 'NPCP',
-								name: '巡更通讯座'
-							}
-						]
-					},
-					{
-						id: 'SPVS',
-						name: '视频监控系统',
-						children: [
-							{
-								id: 'VSCM',
-								obj_code: 'VSCM',
-								name: '监控摄像头'
-							},
-							{
-								id: 'VSSD',
-								obj_code: 'VSSD',
-								name: '监控视频存储设备 '
-							},
-							{
-								id: 'VSCU',
-								obj_code: 'VSCU',
-								name: '监控控制模块'
-							},
-							{
-								id: 'VSVM',
-								obj_code: 'VSVM',
-								name: '监视器'
-							},
-							{
-								id: 'VSHT',
-								obj_code: 'VSHT',
-								name: '监控主机'
-							}
-						]
-					},
-					{
-						id: 'SPEG',
-						name: '门禁系统',
-						children: [
-							{
-								id: 'EGCR',
-								obj_code: 'EGCR',
-								name: '门禁读卡器'
-							},
-							{
-								id: 'EGWT',
-								obj_code: 'EGWT',
-								name: '门禁对讲机'
-							},
-							{
-								id: 'EGHT',
-								obj_code: 'EGHT',
-								name: '门禁主机'
-							},
-							{
-								id: 'EGCP',
-								obj_code: 'EGCP',
-								name: '门禁控制面板'
-							},
-						]
-					},
-				]
-			},
-			{
-				id: 'OT',
-				name: '其他',
-				children: [
-					{
-						id: 'OTAA',
-						name: '气体管道及附件',
-						children: [
-							{
-								id: 'AAPS',
-								obj_code: 'AAPS',
-								name: '气体管道支吊架'
-							},
-							{
-								id: 'AAPL',
-								obj_code: 'AAPL',
-								name: '气体管道'
-							}
-						]
-					},
-					{
-						id: 'OTAE',
-						name: '执行器',
-						children: [
-							{
-								id: 'AERL',
-								obj_code: 'AERL',
-								name: '继电器'
-							},
-							{
-								id: 'AEIL',
-								obj_code: 'AEIL',
-								name: '提示灯'
-							},
-							{
-								id: 'AEAL',
-								obj_code: 'AEAL',
-								name: '声光报警器'
-							},
-							{
-								id: 'AEFC',
-								obj_code: 'AEFC',
-								name: '变频器'
-							}
-						]
-					},
-					{
-						id: 'OTXX',
-						name: '其他系统',
-						children: [
-							{
-								id: 'XXCD',
-								obj_code: 'XXCD',
-								name: '打码机'
-							},
-							{
-								id: 'XXCR',
-								obj_code: 'XXCR',
-								name: '扫地机器人'
-							},
-							{
-								id: 'XXUA',
-								obj_code: 'XXUA',
-								name: '无人机'
-							},
-
-						]
-					}
-				]
-			},
-			{
-				id: 'EL',
-				name: '电梯专业',
-				children: []
+				],
+				count: 260,
+				id: 'SFT-01.00.00'
 			}
 		]
-		const selected = ref(['SDCU', 'XXCD', 'XXCR', 'XXUA', 'EL'])
-		watch(selected, () => {
-			console.log(selected.value)
-		})
-
-		const treeSelect = ref<any>()
-		const checkAll = (status?: boolean) => {
-			treeSelect.value!.checkAll(status)
-		}
-		return {
-			data,
-			selected,
-			checkAll,
-			treeSelect,
-			tipsTagHandleName: (name: string) => {
-				return name + '测试'
-			}
-		}
 	}
-})
+
+];
+const positionTreeData = ref(treeData);
+const positionArr = ref([]);
 </script>

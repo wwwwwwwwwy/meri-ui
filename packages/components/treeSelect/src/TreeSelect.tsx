@@ -229,10 +229,32 @@ const TreeSelect = defineComponent({
 		 */
 		const treeData: Ref<selectIds[]> = ref([])
 
+		/**
+		 * 更新modelValue
+		 * 统一进行是否返回父级的处理
+		 * @param ids 
+		 */
+		const updateModelValue = (ids: selectIds[]) => {
+
+			let result = ids;
+			// 如果不返回父级ID
+			if(!props.returnParentNode){
+				result = ids.filter(id => {
+					const node = nodeMap.value[id] as TreeNode;
+					if(node[nodeChildren] && node[nodeChildren].length){
+						return false;
+					}
+					return true;
+				});
+			}
+
+			emit('update:modelValue', result)
+		}
+
 		const updateData = () => {
 			selectData.value = treeData.value
 			if (selectData.value !== props.modelValue) {
-				emit('update:modelValue', selectData.value)
+				updateModelValue(selectData.value)
 			}
 		}
 
@@ -241,7 +263,6 @@ const TreeSelect = defineComponent({
 			if (currentIds !== props.modelValue) {
 				let changeIds = _.cloneDeep(currentIds)
 				if (!props.checkStrictly && props.returnParentNode) {
-					debugger
 					let list: Array<{ lv: number, v: string }> = []
 					currentIds.forEach(item => {
 						let target = nodeMap.value[item] as TreeNode
@@ -260,11 +281,10 @@ const TreeSelect = defineComponent({
 		const confirm = () => {
 			selectData.value = treeData.value
 			if (selectData.value !== props.modelValue) {
-				emit('update:modelValue', selectData.value)
+				updateModelValue(selectData.value)
 				let changeIds = _.cloneDeep(selectData.value)
 				if (!props.checkStrictly && props.returnParentNode) {
 					let list: Array<{ lv: number, v: string }> = []
-					debugger;
 					selectData.value.forEach(item => {
 						let target = nodeMap.value[item] as TreeNode
 						list.push({ lv: target.lv, v: target[props.nodeKey] })

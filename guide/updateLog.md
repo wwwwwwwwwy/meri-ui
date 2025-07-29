@@ -10,6 +10,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 代法版
 -   组件[Search]修复自定义建议tips问题
+-   组件[treeSelect] 修改 returnParentNode 不生效的问题
 
 ### 4.0.16
 -   组件[日期 DatePicker]showTypeSwitch=true时，切换日期类型确定按钮禁用
