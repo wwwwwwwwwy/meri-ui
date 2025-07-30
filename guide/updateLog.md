@@ -8,7 +8,10 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
-### 代法版
+### 4.0.18
+-   组件[侧边栏 Sidebar] 修改收起的时候从v-if 修改为v-show
+
+### 4.0.17
 -   组件[Search]修复自定义建议tips问题
 -   组件[treeSelect] 修改 returnParentNode 不生效的问题
 
