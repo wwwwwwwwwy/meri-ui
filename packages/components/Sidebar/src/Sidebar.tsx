@@ -205,7 +205,12 @@ const Sidebar = defineComponent({
 				>
 					{line}
 					{showToggleIcon ? btn() : null}
-					<div class="meri-sidebar-content">{props.show ? slots.default && slots.default() : close()}</div>
+					<div class="meri-sidebar-content">
+						<div class={['meri-sidebar-content-container', props.show ? 'meri-sidebar-content-container-show' : 'meri-sidebar-content-container-hide']}>
+							{slots.default && slots.default()}
+						</div>
+						{!props.show ? close() : null}
+					</div>
 				</div>
 			)
 		}
