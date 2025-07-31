@@ -66,7 +66,7 @@ const TreeSelect = defineComponent({
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
-			debugger;
+			
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
@@ -230,14 +230,14 @@ const TreeSelect = defineComponent({
 		const treeData: Ref<selectIds[]> = ref([])
 
 		/**
-		 * 更新modelValue
-		 * 统一进行是否返回父级的处理
+		 * 获取结果ID
+		 * 如果返回父级ID，则返回所有ID
+		 * 如果不返回父级ID，则返回所有叶节点ID
 		 * @param ids 
+		 * @returns 
 		 */
-		const updateModelValue = (ids: selectIds[]) => {
-
+		const getResultIds = (ids: selectIds[]) => {
 			let result = ids;
-			// 如果不返回父级ID
 			if(!props.returnParentNode){
 				result = ids.filter(id => {
 					const node = nodeMap.value[id] as TreeNode;
@@ -247,8 +247,16 @@ const TreeSelect = defineComponent({
 					return true;
 				});
 			}
+			return result;
+		}
 
-			emit('update:modelValue', result)
+		/**
+		 * 更新modelValue
+		 * 统一进行是否返回父级的处理
+		 * @param ids 
+		 */
+		const updateModelValue = (ids: selectIds[]) => {
+			emit('update:modelValue', getResultIds(ids))
 		}
 
 		const updateData = () => {
@@ -336,7 +344,7 @@ const TreeSelect = defineComponent({
 					!isOpen.value && changeSelectedNode()
 					// popover未渲染元素时 代替树组件触发change事件 兼容没有初次触发的问题
 					if (!tree.value) {
-						emit("change", treeData.value)
+						emit("change", getResultIds(treeData.value))
 					}
 				}
 
@@ -381,7 +389,7 @@ const TreeSelect = defineComponent({
 			nextTick(() => {
 				FormItemContext && data && FormItemContext?.validate('change').catch(() => { })
 			})
-			emit("change", ids, node, data)
+			emit("change", getResultIds(ids), node, data)
 		}
 		const blur = () => {
 			select.value?.blur()
@@ -470,7 +478,6 @@ const TreeSelect = defineComponent({
 							{...props}
 							modelValue={treeData.value}
 							onUpdate:modelValue={(ids: selectIds[]) => {
-								console.log(`Tree 更新的值ids:${ids}`)
 								treeData.value = ids
 							}}
 							returnParentNode={true}
