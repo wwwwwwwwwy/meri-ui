@@ -241,7 +241,7 @@ const TreeSelect = defineComponent({
 			if(!props.returnParentNode){
 				result = ids.filter(id => {
 					const node = nodeMap.value[id] as TreeNode;
-					if(node[nodeChildren] && node[nodeChildren].length){
+					if(node && node[nodeChildren] && node[nodeChildren].length){
 						return false;
 					}
 					return true;
