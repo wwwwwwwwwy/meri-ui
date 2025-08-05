@@ -8,6 +8,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
+### 4.0.22
+-   组件[treeSelect] 修改单选树是选择父级的情况
 
 ### 4.0.21
 -   组件[treeSelect] 修改不联动时treeSelect 设置不返回父级时的问题
