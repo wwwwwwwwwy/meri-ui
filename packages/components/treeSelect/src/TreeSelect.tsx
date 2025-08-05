@@ -237,8 +237,9 @@ const TreeSelect = defineComponent({
 		 * @returns 
 		 */
 		const getResultIds = (ids: selectIds[]) => {
+	
 			let result = ids;
-			if (!props.returnParentNode && !props.checkStrictly) {
+			if (props.multiple && !props.returnParentNode && !props.checkStrictly) {
 				result = ids.filter(id => {
 					const node = nodeMap.value[id] as TreeNode;
 					if (node && node[nodeChildren] && node[nodeChildren].length) {
@@ -381,6 +382,7 @@ const TreeSelect = defineComponent({
 			{ immediate: true }
 		)
 		const treeChange = (ids: selectIds[], node: TreeNode, data: any) => {
+			debugger;
 			// 单选且初始化时不再触发change事件
 			// if(!multiple && !data) return
 			if (!multiple && data) {
