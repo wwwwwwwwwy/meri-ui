@@ -66,7 +66,7 @@ const TreeSelect = defineComponent({
 		hasConfirm = props.multiple ? hasConfirm : false
 		//树扁平化
 		const flatten = (list: Array<TreeNode>, lv: number, parent: TreeNode | null) => {
-			
+
 			let arr: Array<TreeNode> = []
 			list.forEach(node => {
 				//添加select回显文本
@@ -238,10 +238,10 @@ const TreeSelect = defineComponent({
 		 */
 		const getResultIds = (ids: selectIds[]) => {
 			let result = ids;
-			if(!props.returnParentNode){
+			if (!props.returnParentNode && !props.checkStrictly) {
 				result = ids.filter(id => {
 					const node = nodeMap.value[id] as TreeNode;
-					if(node && node[nodeChildren] && node[nodeChildren].length){
+					if (node && node[nodeChildren] && node[nodeChildren].length) {
 						return false;
 					}
 					return true;
