@@ -22,6 +22,7 @@ export * from './transfer'
 export * from './tree'
 export * from './treeSelect'
 export * from './inputNumber'
+export * from './inputNum'
 
 export * from './steps'
 export * from './step'

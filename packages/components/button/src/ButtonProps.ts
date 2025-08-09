@@ -48,6 +48,10 @@ const buttonProps = {
     },
     width: {
         type: String as PropType<string | number>,
+    },
+    icon:{
+        type: String as PropType<string>,
+        default: ''
     }
 } as const;
 export default buttonProps

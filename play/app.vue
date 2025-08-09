@@ -1,16 +1,28 @@
 <template>
-    <div>
-        {{ value.join(',') }}
-        <m-tree-select v-model="value" :data="options" prefix="" :size="346" :loading="true"
-            clearable :searchable="true" :panel-searchable="true" menu-size="auto" :has-check-all="true"></m-tree-select>
-    </div>
+  <m-input-num v-model="dataVal" placeholder="不做限制"></m-input-num>
+  <m-input-num v-model="dataVal1" placeholder="只能输入整数数字" :precision="0" width="300px"></m-input-num>
+  <m-input-num v-model="dataVal2" placeholder="输入数字" :precision="2"></m-input-num>
+  <m-input-num v-model="dataVal3" placeholder="输入数字" :precision="3"></m-input-num>
 </template>
-<script setup>
-import { ref } from 'vue';
-import option from './option.json';
-
-const value =ref(['Fl61011220101bc101e0978941c68884a1eacaccf322']);
-
-const options = ref(option)
-
+<script>
+export default {
+  data() {
+    return {
+      dataVal: '',
+      dataVal1: '',
+      dataVal2: '',
+      dataVal3: '',
+    };
+  },
+  methods:{
+    blur(){
+      console.log('blur')
+    }
+  },
+  watch:{
+    dataVal(){
+      console.log(this.dataVal);
+    }
+  }
+}
 </script>
