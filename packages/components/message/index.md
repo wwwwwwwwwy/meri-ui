@@ -10,6 +10,11 @@ componentIndex: 2
 <demo src="./test/message.vue" langue="vue"  title="类型演示" desc="根据调用不同的方法实现的，样式待优化">
 </demo>
 
+### 消息实例
+
+<demo src="./test/delete.vue" langue="vue"  title="类型演示" desc="根据返回的实例方法单独删除某条提醒">
+</demo>
+
 
 ### Attributes
 
@@ -24,6 +29,15 @@ componentIndex: 2
 | shadowClick | boolean | -- | false | 点击蒙层是否关闭弹窗 |
 | button | string | -- | default | 显示按钮、按钮显示名称 |
 | defaultPadding | string | -- | 100 | 设置右侧padding（单行使用）|
+
+### instance
+
+``` typescript
+type MessageInstance = {
+    // 删除当前消息实例
+    close:()=>void
+}
+```
 
 
 

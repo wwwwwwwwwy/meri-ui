@@ -1,5 +1,6 @@
-import {PropType} from "vue";
-import {Size} from "../../utils/types";
+import { PropType } from "vue";
+import { Size, Item } from "../../utils/types";
+import { CSSProperties } from "vue"
 
 export const tabsProps = {
     // 类型
@@ -24,19 +25,19 @@ export const tabsProps = {
     },
     // 当前的选项
     data: {
-        type: Array as PropType<any>,
+        type: Array as PropType<Item[]>,
         default: () => []
     },
     // 回调函数
     change: {
-        type: Function as PropType<(value: string) => void>,
+        type: Function as PropType<(item: Item) => void>,
     },
     style: {
-        type: Object as PropType<Record<string, any>>,
-        default: () => {}
+        type: Object as PropType<CSSProperties>,
+        default: () => { }
     },
     // 滑块滚动最终停留的位置
-    scrollPosition:{
+    scrollPosition: {
         type: String,
         default: 'start'
     }

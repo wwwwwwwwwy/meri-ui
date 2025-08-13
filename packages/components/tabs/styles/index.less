@@ -1,29 +1,82 @@
 @import '../../../theme/tools.less';
 
-
 .m-tabs {
-  user-select: none;
-  ul, li {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  ul {
-    display: flex;
-    align-items: center
-  }
+	user-select: none;
+	ul,
+	li {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	ul {
+		display: flex;
+		align-items: center;
+	}
 
+	&-trigger {
+		position: absolute;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		vertical-align: middle;
+		margin: auto;
+		right: 0;
+		top: 0;
+		bottom: 0;
+		width: 30px;
+		height: 40px;
+		z-index: 10;
+
+		&-icon {
+			display: flex;
+			width: 24px;
+			height: 24px;
+			flex-flow: column;
+			justify-content: center;
+			align-items: center;
+			border-radius: 4px;
+			cursor: pointer;
+			box-sizing: border-box;
+
+			&:hover {
+				background-color: rgba(196, 201, 207, 0.3);
+			}
+			&-line {
+				width: 16px;
+				height: 2px;
+				border-radius: 1px;
+				background-color: var(--gray-900);
+				margin: 1px 0;
+			}
+		}
+	}
 }
 
-@import "line.less";
-@import "segment.less";
-@import "border.less";
+.m-tabs-trigger-list {
+	display: flex;
+	flex-flow: column;
+  margin:0 -4px;
+	&-item {
+		padding: 8px;
+		border-radius: 4px;
+    cursor: pointer;
+		&:hover,&-active {
+			font-size: 14px;
+			font-weight: 400;
+			background-color: rgba(196, 201, 207, 0.3);
+		}
+	}
+}
+
+@import 'line.less';
+@import 'segment.less';
+@import 'border.less';
 // .m-tabs-slot:has(.m-badge) {
 //   position: absolute;
 //   right: 0;
 //   top: 10px;
 // }
 .m-badge .badge {
-  line-height: normal;
-  font-weight: 400;
+	line-height: normal;
+	font-weight: 400;
 }

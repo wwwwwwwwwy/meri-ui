@@ -9,6 +9,8 @@ import { containsProp, useCurrentElement, useResizeObserver } from '@vueuse/core
 import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from 'meri-icon'
 import { tabsProps } from './tabsProps'
 import * as components from 'meri-icon'
+import Trigger from './trigger'
+import { Item } from '../../utils/types'
 
 export default defineComponent({
 	name: 'tabsLine',
@@ -148,6 +150,26 @@ export default defineComponent({
 			navScrollConfig.value.translateX = scrollX
 		}
 
+
+		const scrollTo = (item: Item) => {
+			nextTick(()=>{
+				const index = props.data.findIndex(info=>info.id === item.id);
+				const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement;
+				if(!active) return;
+				let left = active.offsetLeft;
+				left = Math.min(left,navScrollConfig.value.width - navScrollRealWidth.value);
+				navScrollConfig.value.translateX = left * -1;
+			})
+		}
+
+		const click = (item: Item) => {
+			if (item.disabled) return
+
+			scrollTo(item);
+			// 触发相关点击事件
+			itemClick(item, null)
+		}
+
 		// 监听值变化
 		watch(
 			() => valueId.value,
@@ -251,27 +273,10 @@ export default defineComponent({
 							</ul>
 						</div>
 						{visibleTrigger.value ? (
-							<div class="m-tabs-trigger">
-								<span
-									class={`icon icon-arrow-left ${
-										navScrollConfig.value.translateX < 0 ? 'clickable' : ''
-									}`}
-									onClick={() => iconClick('left')}
-								>
-									<IconMeriComponentArrowLeft />
-								</span>
-								<span
-									class={`icon icon-arrow-right ${
-										-(navScrollConfig.value.width - navScrollRealWidth.value) ===
-										navScrollConfig.value.translateX
-											? ''
-											: 'clickable'
-									}`}
-									onClick={() => iconClick('right')}
-								>
-									<IconMeriComponentArrowRight />
-								</span>
-							</div>
+							<Trigger
+								data={props.data}
+								onClick={click}
+							/>
 						) : (
 							''
 						)}

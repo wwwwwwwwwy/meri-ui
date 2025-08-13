@@ -74,7 +74,6 @@ const InputNum = defineComponent({
 		 * @param value 输入框的值
 		 */
 		const updateValue = (value: string) => {
-			console.log('updateValue', value)
 			// 返回的值
 			let result = value;
 
@@ -89,8 +88,17 @@ const InputNum = defineComponent({
 				if (numberValue < props.min) {
 					numberValue = props.min;
 				}
-				// 针对精度进行处理
-				result = precisionValue(numberValue, props.precision, props.precisionMode);
+				// 获取小数点的位数
+				const [target, n] = /\.(\d+)/.exec(value) || [];
+
+				if (n && n.length > props.precision) {
+					// 针对精度进行处理
+					result = precisionValue(numberValue, props.precision, props.precisionMode);
+					// 直接 emit 值之后，不会重新出发input值的更新，手动赋值
+					if(inputRef.value){
+						(inputRef.value as any).value = result
+					}
+				}
 			}
 
 			emit('input', result);
@@ -349,7 +357,7 @@ const InputNum = defineComponent({
 						props.controls,
 						props.errorText.trim() !== '' && 'error'
 					]);
-				}else if(props.controls == 'normal'){
+				} else if (props.controls == 'normal') {
 					classVars.push(...[
 						'm-input-num-normal-box',
 						props.controls,

@@ -279,6 +279,7 @@ const instance = ref<VNode>()
 
 // 处理数据
 function handleData(type: string, obj: Object): void {
+
 	if (type == 'closeAll') {
 		for (let i = state.messageList.length; i >= 0; i--) {
 			closeMessage(i, state.messageList[i]?.id)
@@ -324,6 +325,12 @@ function handleData(type: string, obj: Object): void {
 	setTimeout(() => {
 		document.querySelector('.m-message').style.transform = `translate(-50%, 0)`
 	}, 200)
+
+	return {
+		close(){
+			closeMessage(0, id)
+		}
+	}
 }
 
 interface MessageImplements {
@@ -331,30 +338,34 @@ interface MessageImplements {
 	error(obj: object): void
 }
 
+type MessageInstance = {
+	close:()=>void
+};
+
 class MessageClass implements MessageImplements {
 	//关闭所有
 	closeAll() {
 		handleData('closeAll')
 	}
 	// 普通提示
-	success(obj: object | string): void {
-		handleData('success', typeof (obj) === 'object' ? { ...obj } : { title: obj })
+	success(obj: object | string): MessageInstance {
+		return handleData('success', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 	// 错误提示
-	error(obj: object): void {
-		handleData('error', typeof (obj) === 'object' ? { ...obj } : { title: obj })
+	error(obj: object): MessageInstance {
+		return handleData('error', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 
-	Info(obj: object): void {
-		handleData('info', typeof (obj) === 'object' ? { ...obj } : { title: obj })
+	Info(obj: object): MessageInstance {
+		return handleData('info', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 
-	Default(obj: object): void {
-		handleData('default', typeof (obj) === 'object' ? { ...obj } : { title: obj })
+	Default(obj: object): MessageInstance {
+		return handleData('default', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 
-	customIcon(obj: object): void {
-		handleData('customIcon', typeof (obj) === 'object' ? { ...obj } : { title: obj })
+	customIcon(obj: object): MessageInstance {
+		return handleData('customIcon', typeof (obj) === 'object' ? { ...obj } : { title: obj })
 	}
 }
 

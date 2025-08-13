@@ -9,13 +9,10 @@ import {
 	h,
 	nextTick,
 	PropType,
-	computed,
 	ref,
 	resolveComponent,
 	watch,
-	inject,
 	provide,
-	toRefs
 } from 'vue'
 import { tabsProps } from './tabsProps'
 import lineCop from './tabsLine'
@@ -42,7 +39,9 @@ const Tabs = defineComponent({
 			}
 		})
 
-		//valueId
+		/**
+		 * 当前选中的标签
+		 */
 		const valueId = ref(props.modelValue)
 
 		// 监听

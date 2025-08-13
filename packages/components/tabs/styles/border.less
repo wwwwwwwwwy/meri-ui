@@ -119,52 +119,52 @@
 
 
     //触发器
-    &-trigger {
-      position: absolute;
-      width: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      vertical-align: middle;
-      margin: auto;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      z-index: 10;
-      //box-shadow: 0 3px 12px rgba(27, 33, 41, 0.12), 0 0.5px 3px rgba(27, 33, 41, 0.08);
-      border-radius: 0 4px 4px 0;
-      padding: 0 6px;
+    // &-trigger {
+    //   position: absolute;
+    //   width: 40px;
+    //   display: inline-flex;
+    //   align-items: center;
+    //   justify-content: space-between;
+    //   vertical-align: middle;
+    //   margin: auto;
+    //   right: 0;
+    //   top: 0;
+    //   bottom: 0;
+    //   z-index: 10;
+    //   //box-shadow: 0 3px 12px rgba(27, 33, 41, 0.12), 0 0.5px 3px rgba(27, 33, 41, 0.08);
+    //   border-radius: 0 4px 4px 0;
+    //   padding: 0 6px;
 
-      .icon {
-        width: 16px;
-        height: 16px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        transition: background-color 0.2s;
-        cursor: not-allowed;
+    //   .icon {
+    //     width: 16px;
+    //     height: 16px;
+    //     display: inline-flex;
+    //     justify-content: center;
+    //     align-items: center;
+    //     transition: background-color 0.2s;
+    //     cursor: not-allowed;
 
 
-        &:is(.clickable):hover {
-          cursor: pointer;
-          background-color: var(--alpha-30);
-          border-radius: 2px;
-        }
+    //     &:is(.clickable):hover {
+    //       cursor: pointer;
+    //       background-color: var(--alpha-30);
+    //       border-radius: 2px;
+    //     }
 
-        &.clickable {
-          svg path {
-            fill: var(--gray-500);
-          }
-        }
-      }
-    }
+    //     &.clickable {
+    //       svg path {
+    //         fill: var(--gray-500);
+    //       }
+    //     }
+    //   }
+    // }
 
   }
 
   &.visible-trigger {
     .m-tabs {
       &-body {
-        padding-right: 40px;
+        padding-right: 30px;
       }
     }
   }
