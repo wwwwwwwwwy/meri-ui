@@ -354,7 +354,7 @@ const DateTypePanel = defineComponent({
                 let {
                     startTime,
                     endTime
-                } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, selectValue);
+                } = helpGetRangeSelectResult(startTimeResult.value  || props.selectResult.startTime, endTimeResult.value || props.selectResult.endTime, selectValue);
 
 
                 if (attrs.type === typeList.WEEKRANGE) {

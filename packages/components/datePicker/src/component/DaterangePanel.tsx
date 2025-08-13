@@ -336,9 +336,15 @@ const DaterangePanel = defineComponent({
                 //     2.1.1 当前选中的开始时间属于第二个面板，需要将原有的startTime赋值给endTime，startTime重新赋值为当前选中时间
                 //     2.1.2 当前选中的开始时间属于第一个面板，需要给第二看板的开始时间赋值
                 if (type) {
-                    startTime ?
+
+                    // 8.13 点击第一个面板选择下月的数据 （This matter is too deeply related, I really dare not move）
+                    if(props.type ==='weekrange'){
+                        secondPanel.value = {startTime: value.startTime, endTime: value.endTime}
+                    }else{
+                        startTime ?
                         secondPanel.value = {startTime: selectValue, endTime: startTime} :
                         secondPanel.value = {startTime: selectValue, endTime: ''};
+                    }
                 } else {
                     // 2.2 正常触发第二个面板的选中，直接赋当前的开始、结束时间
                     secondPanel.value = value as IRangeSelectTime;
