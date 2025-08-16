@@ -1,177 +1,260 @@
+<!--
+ * @Autor: gaoming
+ * @LastEditors: 高铭 gaoming@persagy.com
+ * @LastEditTime: 2023-07-03
+ * @Description: 
+ * @Date: 2023-07-03
+ * @FilePath: \meri-ui\packages\components\tree\test\check-tree-checkStrictly-detachHoverAction.vue
+-->
+<!--
+ * @Author: Devin
+ * @Date: 2022-06-15 11:17:07
+ * @LastEditors: gaoming
+ * @LastEditTime: 2022-07-29 15:32:00
+-->
 <template>
-	<div style="width: 100%">
-		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
-		<m-tabs :data="items1" :style="{ width: '375px' }" :scrollPosition="'end'" v-model="on" />
-	</div>
-
-</template>
-
-<script setup lang="ts">
-import { ref, h, render } from 'vue'
-import MBadge from '../packages/components/badge'
-
-const on = ref('6')
-
-const items1 = ref<any[]>([
-	{
-		id: '1',
-		name: `页签一`,
-		disabled: false,
-
-	},
-	{
-		id: '2',
-		name: `页签二`,
-		disabled: true,
-	},
-	{
-		id: '3',
-		name: `页签三322`,
-		disabled: false
-		// renderSlot: {
-		//   html: `<div>(<span style="color: red">23</span>/100)</div>`,
-		// }
-		// renderSlot: {
-		//   component: h(MLogo, {count: 10, show: true}),
-		//   style: {
-		//     margin: '-7px 0px 4px 16px'
-		//   }
-		// },
-	},
-	{
-		id: '4',
-		name: `页签四`,
-		disabled: false
-	},
-	{
-		id: '5',
-		name: `页签五`
-	},
-	{
-		id: '6',
-    name: `页签六333`,
-    renderSlot: {
-			component: h(MBadge, { count: 100, show: true }),
-			style: {
-				margin: '-10px 0px 4px 16px'
-			}
-		}
-	},
-	{
-		id: '7',
-		name: `页签七`
-	}
-])
-
-const items2 = ref<any[]>([
-	{
-		id: '1',
-		name: `页签一`,
-		disabled: false,
-    slotName: 'name'
-	},
-	{
-		id: '2',
-		name: `页签二`,
-		disabled: true
-	},
-	{
-		id: '3',
-		name: `页签三322`,
-		disabled: false,
-		renderSlot: {
-			component: h(MBadge, { count: 100, show: true }),
-			style: {
-				margin: '-7px 0px 4px 16px'
-			}
-		}
-	},
-	{
-		id: '4',
-		name: `页签四`,
-		disabled: false
-	},
-	{
-		id: '5',
-		name: `页签五`,
-		renderSlot: {
-			html: `<div>(<span style="color: red">23</span>/100)</div>`
-		}
-	},
-	{
-		id: '6',
-		name: `页签六333`
-	}
-])
-const items3 = ref<any[]>([
-	{
-		id: '1',
-		name: `页签一`,
-		disabled: false,
-
-	},
-	{
-		id: '2',
-		name: `页签二`,
-		disabled: true,
-	},
-	{
-		id: '3',
-		name: `页签三322`,
-	},
-	{
-		id: '4',
-		name: `页签四`,
-		disabled: false
-	},
-	{
-		id: '5',
-		name: `页签五`
-	},
-	{
-		id: '6',
-    name: `页签六333`,
-    renderSlot: {
-			component: h(MBadge, { count: 100, show: true }),
-			style: {
-				margin: '-10px 0px 4px 16px'
-			}
-		}
-	},
-	{
-		id: '7',
-		name: `页签八`
-	},{
-		id: '8',
-		name: `页签九`
-	},{
-		id: '9',
-		name: `页签十`
-	},{
-		id: '10',
-		name: `页签十一`
-	},{
-		id: '11',
-		name: `页签十二`
-	},{
-		id: '12',
-		name: `页签十三`
-	}
-])
-</script>
-<style lang="less" scoped>
-.page-box {
-  display: flex;
-  align-items: center;
-  width: 100%;
-}
-.tab-box {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-}
-.remind-text {
-  overflow: hidden;
-  white-space: nowrap;
-}
-</style>
+	<m-tree
+	  :data="data"
+	  ref="tree"
+	  multiple
+	  @change="treeChange"
+		  detachHoverAction
+		  checkStrictly
+	>
+	</m-tree>
+  </template>
+  
+  <script lang="ts">
+  import { defineComponent, ref, onMounted, Ref, watch } from 'vue'
+  import {TreeNode} from '../src/TreeProps'
+  export default defineComponent({
+	  setup() {
+		  const data:Ref<TreeNode[]> = ref([])
+		  data.value = [
+			  {
+				  id: 'SE',
+				  name: '强电专业',
+				  children: [
+					  {
+						  id: 'SESD',
+						  name: '强电人防系统',
+						  children: [
+							  {
+								  id: 'SDCU',
+								  obj_code: 'SDCU',
+								  name: '强电人防控制模块',
+								  hideCheckbox:true
+							  }
+						  ]
+					  },
+					  {
+						  id: 'SELT',
+						  name: '照明系统',
+						  children: [
+							  {
+								  id: 'LTCU',
+								  obj_code: 'LTCU',
+								  name: '照明控制模块'
+							  },
+							  {
+								  id: 'LTLT',
+								  obj_code: 'LTLT',
+								  name: '照明灯具'
+							  },
+							  {
+								  id: 'LTCC',
+								  obj_code: 'LTCC',
+								  name: '照明回路'
+							  },
+							  {
+								  id: 'LTLG',
+								  obj_code: 'LTLG',
+								  name: '照明灯组'
+							  }
+						  ]
+					  }
+				  ]
+			  },
+			  {
+				  id: 'LT',
+				  name: '照明专业',
+				  children: []
+			  },
+			  {
+				  id: 'FG',
+				  name: '燃气专业',
+				  children: []
+			  },
+			  
+			  {
+				  id: 'SP',
+				  name: '安防专业',
+				  children: [
+					  {
+						  id: 'SPNP',
+						  name: '巡更系统',
+						  children: [
+							  {
+								  id: 'NPCU',
+								  obj_code: 'NPCU',
+								  name: '巡更控制模块'
+							  },
+							  {
+								  id: 'NPPS',
+								  obj_code: 'NPPS',
+								  name: '巡更棒'
+							  },
+							  {
+								  id: 'NPCP',
+								  obj_code: 'NPCP',
+								  name: '巡更通讯座'
+							  }
+						  ]
+					  },
+					  {
+						  id: 'SPVS',
+						  name: '视频监控系统',
+						  children: [
+							  {
+								  id: 'VSCM',
+								  obj_code: 'VSCM',
+								  name: '监控摄像头'
+							  },
+							  {
+								  id: 'VSSD',
+								  obj_code: 'VSSD',
+								  name: '监控视频存储设备 '
+							  },
+							  {
+								  id: 'VSCU',
+								  obj_code: 'VSCU',
+								  name: '监控控制模块'
+							  },
+							  {
+								  id: 'VSVM',
+								  obj_code: 'VSVM',
+								  name: '监视器'
+							  },
+							  {
+								  id: 'VSHT',
+								  obj_code: 'VSHT',
+								  name: '监控主机'
+							  }
+						  ]
+					  },
+					  {
+						  id: 'SPEG',
+						  name: '门禁系统',
+						  children: [
+							  {
+								  id: 'EGCR',
+								  obj_code: 'EGCR',
+								  name: '门禁读卡器'
+							  },
+							  {
+								  id: 'EGWT',
+								  obj_code: 'EGWT',
+								  name: '门禁对讲机'
+							  },
+							  {
+								  id: 'EGHT',
+								  obj_code: 'EGHT',
+								  name: '门禁主机'
+							  },
+							  {
+								  id: 'EGCP',
+								  obj_code: 'EGCP',
+								  name: '门禁控制面板'
+							  },
+						  ]
+					  },
+				  ]
+			  },
+			  {
+				  id: 'OT',
+				  name: '其他',
+				  children: [
+					  {
+						  id: 'OTAA',
+						  name: '气体管道及附件',
+						  children: [
+							  {
+								  id: 'AAPS',
+								  obj_code: 'AAPS',
+								  name: '气体管道支吊架'
+							  },
+							  {
+								  id: 'AAPL',
+								  obj_code: 'AAPL',
+								  name: '气体管道'
+							  }
+						  ]
+					  },
+					  {
+						  id: 'OTAE',
+						  name: '执行器',
+						  children: [
+							  {
+								  id: 'AERL',
+								  obj_code: 'AERL',
+								  name: '继电器'
+							  },
+							  {
+								  id: 'AEIL',
+								  obj_code: 'AEIL',
+								  name: '提示灯'
+							  },
+							  {
+								  id: 'AEAL',
+								  obj_code: 'AEAL',
+								  name: '声光报警器'
+							  },
+							  {
+								  id: 'AEFC',
+								  obj_code: 'AEFC',
+								  name: '变频器'
+							  }
+						  ]
+					  },
+					  {
+						  id: 'OTXX',
+						  name: '其他系统',
+						  children: [
+							  {
+								  id: 'XXCD',
+								  obj_code: 'XXCD',
+								  name: '打码机'
+							  },
+							  {
+								  id: 'XXCR',
+								  obj_code: 'XXCR',
+								  name: '扫地机器人'
+							  },
+							  {
+								  id: 'XXUA',
+								  obj_code: 'XXUA',
+								  name: '无人机'
+							  },
+							  
+						  ]
+					  }
+				  ]
+			  },
+			  {
+				  id: 'EL',
+				  name: '电梯专业',
+				  children: []
+			  }
+		  ]
+		  const treeChange = (selectedList:number[],selected:TreeNode) => {
+		console.log(selectedList)
+		console.log(selected)
+	  }
+		  return { data, treeChange }
+	  }
+  })
+  </script>
+  
+  <style lang="less" scoped>
+  </style>
+  

@@ -3,7 +3,7 @@ export type TreeNode = {
 	/**
 	 * 节点id
 	 */
-	id?: string | number
+	id: string | number
 	/**
 	 * 节点名称
 	 */
@@ -12,7 +12,9 @@ export type TreeNode = {
 	 * 节点是否展开
 	 */
 	open?: boolean
-	/** */
+	/**
+	 * 是否选中
+	 */
 	checked?: string
 	/**
 	 * 节点是否可见
@@ -30,11 +32,28 @@ export type TreeNode = {
 	 * 节点是否禁用
 	 */
 	uncheckable?: boolean
+	/**
+	 * 节点层级
+	 */
+	lv: number
+	/**
+	 * 节点是否禁用（默认 false）
+	 */
+	disabled?: boolean
 	[key: string]: any
 }
 export type NodeProps = {
+	/**
+	 * 节点label字段 默认 name
+	 */
 	label?: string
+	/**
+	 * 需要添加到节点DOM上面的样式类
+	 */
 	class?: string
+	/**
+	 * 节点子节点字段 默认 children
+	 */
 	children?: string
 }
 export type selectIds = string | number

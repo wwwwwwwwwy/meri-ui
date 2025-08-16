@@ -1,11 +1,4 @@
-// 定义节点接口
-interface TreeNode {
-    id: string | number
-    name: string
-    checked: 'checked' | 'uncheck' | 'notNull'
-    children?: TreeNode[]
-    [key: string]: any
-}
+import type { TreeNode } from '../tree/src/TreeProps'
 
 /**
  * 根据子节点的 checked 状态更新父节点的 checked 状态
@@ -15,7 +8,7 @@ interface TreeNode {
  */
 export function updateParentCheckedState(
     treeData: TreeNode[],
-    childrenKey: string = 'children'
+    childrenKey: keyof TreeNode = 'children'
 ): TreeNode[] {
 
     /**
@@ -183,40 +176,3 @@ function findNodeById(treeData: TreeNode[], id: string | number): TreeNode | nul
 
     return null
 }
-
-// 使用示例
-export const exampleUsage = () => {
-    const treeData: TreeNode[] = [
-        {
-            id: 1,
-            name: '根节点',
-            checked: 'uncheck',
-            children: [
-                {
-                    id: 2,
-                    name: '子节点1',
-                    checked: 'checked',
-                    children: [
-                        { id: 4, name: '叶子节点1', checked: 'checked' },
-                        { id: 5, name: '叶子节点2', checked: 'checked' }
-                    ]
-                },
-                {
-                    id: 3,
-                    name: '子节点2',
-                    checked: 'uncheck',
-                    children: [
-                        { id: 6, name: '叶子节点3', checked: 'uncheck' },
-                        { id: 7, name: '叶子节点4', checked: 'uncheck' }
-                    ]
-                }
-            ]
-        }
-    ]
-
-    // 更新整个树的父级状态
-    const updatedTree = updateParentCheckedState(treeData)
-    console.log('更新后的树:', updatedTree)
-
-    return updatedTree
-} 
