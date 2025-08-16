@@ -47,7 +47,6 @@ const InputNum = defineComponent({
 
 				return s
 			}
-			console.log('结果', value)
 			return value
 		}
 		/**
@@ -73,12 +72,12 @@ const InputNum = defineComponent({
 		 * 更新输入框的值
 		 * @param value 输入框的值
 		 */
-		const updateValue = (value: string) => {
+		const updateValue = (value: string,type: 'input' | 'blur' = 'input') => {
 			// 返回的值
 			let result = value;
 
 			// 如果输入的是数字则进行相关的处理
-			if (isNumber(value)) {
+			if (type === 'blur' && isNumber(value)) {
 				let numberValue = Number(result);
 				// 如果输入的值大于最大值则返回最大值
 				if (numberValue > props.max) {
@@ -163,6 +162,8 @@ const InputNum = defineComponent({
 		const onBlur = (event: Event) => {
 			// 如果输入的非数字（--,++等）
 			if (props.disabled) return
+			const value = (event.target as HTMLInputElement)?.value
+			updateValue(value, 'blur')
 			emit('blur', event)
 			nextTick(() => {
 				FormItemContext && FormItemContext?.validate('blur').catch(() => { })

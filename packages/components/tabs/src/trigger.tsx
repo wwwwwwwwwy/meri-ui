@@ -1,7 +1,8 @@
 import { defineComponent, h, PropType, computed, Fragment, ref, inject } from "vue";
 import Popover from '../../popover/src/Popover.tsx'
 import { Item } from "../../utils/types";
-import { MaybeElement, onClickOutside } from "@vueuse/core"
+import { onClickOutside } from "@vueuse/core"
+import MScrollbar from "../../scrollbar"
 
 export default defineComponent({
     name: 'trigger',
@@ -59,18 +60,22 @@ export default defineComponent({
                             </div>
                         },
                         content: () => {
-                            return <div class="m-tabs-trigger-list" ref={elList}>
-                                {props.data.map(item => {
-                                    const classList = ['m-tabs-trigger-list-item'];
-                                    if(item.id === valueId.value){
-                                        classList.push('m-tabs-trigger-list-item-active');
-                                    }
-                                    return <div class={classList} onClick={() => {
-                                        click(item)
-                                    }}>
-                                        {item.name}
-                                    </div>
-                                })}
+                            return <div ref={elList}>
+                                <MScrollbar
+                                    class="m-tabs-trigger-list" ref={elList}
+                                    max-height={252}>
+                                    {props.data.map(item => {
+                                        const classList = ['m-tabs-trigger-list-item'];
+                                        if (item.id === valueId.value) {
+                                            classList.push('m-tabs-trigger-list-item-active');
+                                        }
+                                        return <div class={classList} onClick={() => {
+                                            click(item)
+                                        }}>
+                                            {item.name}
+                                        </div>
+                                    })}
+                                </MScrollbar>
                             </div>
                         }
                     }}
