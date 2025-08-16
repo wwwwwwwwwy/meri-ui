@@ -660,11 +660,11 @@ const Table = defineComponent({
 						{/* 标题描述 */}
 						{col.desc ? (
 							<div class="meri-table-header-cell-icon">
-								<Popover content={col.desc} theme="dark">
+								<Popover content={col.desc} popover-class={'meri-table-header-cell-icon-popover'} theme="darkTransparent" trigger="click" show-arrow={true}>
 									{/* 修改动态组件 */}
 									{h(
 										resolveDynamicComponent(
-											meriIcon[col.descIcon || 'IconMeriActionTips']
+											meriIcon[col.descIcon || 'IconMeriComponentDialogLinear']
 										) as string,
 										{
 											size: 14
@@ -998,6 +998,12 @@ const Table = defineComponent({
 
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
 			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
+
+			console.log(row)
+			const isLastStage = !row.children || (row.children && row.children.length === 0)
+			if(props.lastStageGray && isLastStage){
+				rowClass.push('meri-table-body-tr-last-stage-gray')
+			}
 
 			// 如果有自定义样式则添加
 			if (props.rowClassName) {

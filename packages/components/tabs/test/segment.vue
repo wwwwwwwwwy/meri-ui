@@ -22,7 +22,7 @@
 
   <div style="width: 100%">
     <div style="color: #ffa53d;margin-bottom: 10px">size：large + 设置自定义item宽度 120：</div>
-    <m-tabs :data="items" :item-width="120" type="segment" v-model="on2" size="large"></m-tabs>
+    <m-tabs :data="items" :item-width="120" type="segment" v-model="on2" background-color="var(--blue-100)" size="large"></m-tabs>
   </div>
 
 </template>

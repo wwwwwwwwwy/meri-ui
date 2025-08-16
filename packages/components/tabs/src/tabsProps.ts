@@ -40,5 +40,9 @@ export const tabsProps = {
     scrollPosition: {
         type: String,
         default: 'start'
+    },
+    backgroundColor: {
+        type: String,
+        default: ''
     }
 };

@@ -4,7 +4,7 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import { defineComponent, h, nextTick, computed, ref, watch, inject } from 'vue'
+import { defineComponent, h, nextTick, computed, ref, watch, inject, CSSProperties } from 'vue'
 import { useCurrentElement, useResizeObserver } from '@vueuse/core'
 import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from 'meri-icon'
 import { tabsProps } from './tabsProps'
@@ -32,6 +32,14 @@ export default defineComponent({
 
 		// 计算tabs的class
 		const tabsAttr = computed(() => {
+
+
+			const style :CSSProperties= {};
+
+			if(props.backgroundColor){
+				style.backgroundColor = props.backgroundColor;
+			}
+
 			return {
 				class: [
 					'm-tabs',
@@ -41,7 +49,8 @@ export default defineComponent({
 				],
 				style: {
 					...barStyle.value,
-					...props.style
+					...props.style,
+					...style
 				}
 			}
 		})
