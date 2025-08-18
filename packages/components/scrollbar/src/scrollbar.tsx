@@ -210,8 +210,10 @@ export default defineComponent({
 						ratioY={ratioY.value}
 						always={props.always}
 						barBackgroundColor={props.barBackgroundColor}
-						barSize={props.barSize}
-						barHoverString={props.barHoverString}
+						barYSize={props.barYSize}
+						barXSize={props.barXSize}
+						barYHoverSize={props.barYHoverSize}
+						barXHoverSize={props.barXHoverSize}
 						thumbColor={props.thumbColor}
 						thumbHoverColor={props.thumbHoverColor}
 					></Bar>

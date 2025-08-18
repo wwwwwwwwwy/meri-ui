@@ -3,6 +3,7 @@ import { thumbProps } from './thumb-types'
 import { BAROFFSET, BAR_VAR, classNamespace, renderThumbStyle } from './utils'
 import { scrollbarContextKey } from './constants'
 import { isClient, useEventListener } from '@vueuse/core'
+import { toNumber } from 'lodash'
 export default defineComponent({
 	props: thumbProps,
 	setup(props, { expose, attrs }) {
@@ -18,12 +19,14 @@ export default defineComponent({
 			: null
 		const bar = computed(() => BAR_VAR[props.vertical ? 'vertical' : 'horizontal'])
 		const barStyle = computed(() => {
+			const hoverSize: string | undefined = props.barSize?.split('px')?.[0]
 			const style: CSSProperties = {
 				backgroundColor: props.barBackgroundColor,
 				'--m-scrollbar-bar-size': props.barSize,
-				'--m-scrollbar-hover-bar-size': props.barHoverString,
+				'--m-scrollbar-hover-bar-size': props.barHoverSize,
 				'--m-scrollbar-bg-color': props.thumbColor,
-				'--m-scrollbar-hover-bg-color': props.thumbHoverColor
+				'--m-scrollbar-hover-bg-color': props.thumbHoverColor,
+				'--m-scrollbar-border-radius': hoverSize ? (toNumber(hoverSize) / 2) + 'px' : '8px'
 			}
 			if (props.always || visible.value) {
 			} else {

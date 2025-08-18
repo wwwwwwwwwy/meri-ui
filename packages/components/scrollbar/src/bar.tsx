@@ -25,8 +25,8 @@ export default defineComponent({
 					size={props.width}
 					always={props.always}
 					barBackgroundColor={props.barBackgroundColor}
-					barSize={props.barSize}
-					barHoverString={props.barHoverString}
+					barSize={props.barXSize}
+					barHoverSize={props.barXHoverSize}
 					thumbColor={props.thumbColor}
 					thumbHoverColor={props.thumbHoverColor}
 				></Thumb>
@@ -37,8 +37,8 @@ export default defineComponent({
 					always={props.always}
 					vertical
 					barBackgroundColor={props.barBackgroundColor}
-					barSize={props.barSize}
-					barHoverString={props.barHoverString}
+					barSize={props.barYSize}
+					barHoverSize={props.barYHoverSize}
 					thumbColor={props.thumbColor}
 					thumbHoverColor={props.thumbHoverColor}
 				></Thumb>

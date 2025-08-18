@@ -18,7 +18,7 @@ export const thumbProps = {
 	thumbColor: String,
 	thumbHoverColor: String,
 	barSize: String,
-	barHoverString: String
+	barHoverSize: String
 }
 export type ThumbProps = ExtractPropTypes<typeof thumbProps>
 
