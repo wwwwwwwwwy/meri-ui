@@ -345,8 +345,6 @@ const Table = defineComponent({
 		// 表格体复选框改变
 		const RowCheckChange = (row: Row) => {
 
-
-			debugger;
 			let rows = []
 			// 如果当前勾选的内容是多个合并则的对所有合并的行进行处理
 			const merge = mergeRelation.get(row)

@@ -273,8 +273,7 @@ const DaterangePanel = defineComponent({
         }
 
         // 事件 - 第一个面板选中
-        const handleFirstPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
-            debugger;
+        const handleFirstPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {      
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = secondPanelShow.value;
@@ -321,7 +320,7 @@ const DaterangePanel = defineComponent({
         }
         // 事件 - 第二个面板选中
         const handleSecondPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
-            debugger;
+ 
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = firstPanelShow.value;

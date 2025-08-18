@@ -338,7 +338,7 @@ const DateTypePanel = defineComponent({
                                 }: DayItem, event: Event) => {
             // 空白、禁用直接返回
             if (!value || disabled) return;
-            debugger;
+   
             selectedDate.value = value;
             let selectValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
