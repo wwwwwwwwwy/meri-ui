@@ -660,7 +660,7 @@ const Table = defineComponent({
 						{/* 标题描述 */}
 						{col.desc ? (
 							<div class="meri-table-header-cell-icon">
-								<Popover content={col.desc} popover-class={'meri-table-header-cell-icon-popover'} theme="darkTransparent" trigger="click" show-arrow={true}>
+								<Popover content={col.desc} popover-class={'meri-table-header-cell-icon-popover'} theme="darkTransparent" show-arrow={true}>
 									{/* 修改动态组件 */}
 									{h(
 										resolveDynamicComponent(

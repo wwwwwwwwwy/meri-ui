@@ -401,7 +401,7 @@ export const settingCancelText = {
  */
 export const lastStageGray = {
 	type: Boolean as PropType<boolean>,
-	default: false
+	default: true
 }
 
 export default {
