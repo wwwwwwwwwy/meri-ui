@@ -997,9 +997,9 @@ const Table = defineComponent({
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
 			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
 
-			console.log(row)
+			
 			const isLastStage = !row.children || (row.children && row.children.length === 0)
-			if(props.lastStageGray && isLastStage){
+			if(props.lastStageGray && isLastStage && row.level){
 				rowClass.push('meri-table-body-tr-last-stage-gray')
 			}
 

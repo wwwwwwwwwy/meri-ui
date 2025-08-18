@@ -259,6 +259,7 @@ const InputNum = defineComponent({
 				style.width = props.suffixWidth + 'px';
 			}else{
 				style.width = 'auto';
+				style.minWidth = '48px';
 			}
 
 			if (slots.suffix) {
