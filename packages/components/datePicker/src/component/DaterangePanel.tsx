@@ -61,6 +61,7 @@ const DaterangePanel = defineComponent({
             const resultList = [fStart, fEnd, sStart, sEnd].filter(o => o && o.length);
             const startTime = resultList.length ? resultList[0] : '';
             const endTime = resultList.length > 1 ? resultList[1] : '';
+
             return {
                 startTime: startTime && attrs.yearSelectHide && !startTime.includes('2024.') ? `2024.${startTime}` : startTime,
                 endTime: endTime && attrs.yearSelectHide && !endTime.includes('2024.') ? `2024.${endTime}` : endTime,
@@ -273,6 +274,7 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 第一个面板选中
         const handleFirstPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
+            debugger;
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = secondPanelShow.value;
@@ -289,13 +291,20 @@ const DaterangePanel = defineComponent({
                 firstPanel.value = {startTime: selectValue, endTime: ''};
                 // 1.3 重置hover值
                 hoverLastValue.value = '';
+
+                if(panelType === 'weekrange'){
+                    firstPanel.value = {startTime: value.startTime, endTime: ''};
+                }
+
             } else {
                 // 2. 只有一个被选中或者都未选中
                 const {startTime} = firstPanel.value;
                 //    2.1 通过第二个面板触发第一个面板的选中：
                 //        2.1.1 当前选中的开始时间在第一个面板上：当前选中值赋给第一个看板的endTime
                 //        2.1.2 当前选中的开始时间在第二个面板上：当前选中值赋给第一个看板的startTime
-                if (type) {
+                if(panelType === 'weekrange'){
+                    firstPanel.value = value as IRangeSelectTime;
+                }else if (type) {
                     startTime ? firstPanel.value.endTime = selectValue : firstPanel.value.startTime = selectValue;
                 } else {
                     // 2.2 常规触发第一个面板的选中，直接给第一个看板的开始、结束时间赋值
@@ -312,6 +321,7 @@ const DaterangePanel = defineComponent({
         }
         // 事件 - 第二个面板选中
         const handleSecondPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
+            debugger;
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
             const {startTime, endTime} = firstPanelShow.value;

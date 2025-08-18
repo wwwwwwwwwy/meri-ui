@@ -338,6 +338,7 @@ const DateTypePanel = defineComponent({
                                 }: DayItem, event: Event) => {
             // 空白、禁用直接返回
             if (!value || disabled) return;
+            debugger;
             selectedDate.value = value;
             let selectValue = dayjs(`${actualYear}.${actualMonth}.${value}`).format('YYYY.MM.DD');
             if (!props.isRange) {
@@ -354,7 +355,7 @@ const DateTypePanel = defineComponent({
                 let {
                     startTime,
                     endTime
-                } = helpGetRangeSelectResult(startTimeResult.value  || props.selectResult.startTime, endTimeResult.value || props.selectResult.endTime, selectValue);
+                } = helpGetRangeSelectResult(startTimeResult.value, endTimeResult.value, selectValue);
 
 
                 if (attrs.type === typeList.WEEKRANGE) {

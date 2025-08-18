@@ -54,7 +54,13 @@ export const helpGetIsRange = (value: string, selectResult: object, hoverLastVal
     }
 }
 
-// 帮助 - 点击时获取选中结果
+/**
+ * 帮助 - 点击时获取选中结果
+ * @param startTimeResult 已经选中的开始时间
+ * @param endTimeResult 已经选中的结束时间
+ * @param selectValue 当前选中的时间
+ * @returns 
+ */
 export const helpGetRangeSelectResult = (startTimeResult: string, endTimeResult: string, selectValue: string) => {
     let startTime = startTimeResult;
     let endTime = endTimeResult;
