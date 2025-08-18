@@ -42,10 +42,10 @@ export default defineComponent({
 
         return () => {
             return <div class="m-tabs-trigger">
-                <Popover content="我是提示文字" isOpen={isOpen.value} show-arrow={false} trigger="manually" placement="bottom-end">
+                <Popover offset={4} content="我是提示文字" isOpen={isOpen.value} show-arrow={false} trigger="manually" placement="bottom-end">
                     {{
                         default: () => {
-                            return <div class="m-tabs-trigger-icon" onClick={() => {
+                            return <div class={['m-tabs-trigger-icon',isOpen.value ? 'm-tabs-trigger-icon-active' : '']} onClick={() => {
                                 isOpen.value = !isOpen.value
                             }}>
                                 {/* <div class="m-tabs-trigger-icon-line"></div>

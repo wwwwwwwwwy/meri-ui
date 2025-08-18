@@ -96,5 +96,9 @@ export default {
 	autoFill: {
 		type: Boolean,
 		default: true
-	}
+	},
+	suffixWidth:{
+		type: Number,
+		default: 48,
+	},
 }

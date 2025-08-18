@@ -19,12 +19,12 @@
 		align-items: center;
 		justify-content: center;
 		vertical-align: middle;
-		margin: auto;
+		// margin: auto;
 		right: 0;
-		top: 0;
+		top: 9px;
 		bottom: 0;
-		width: 30px;
-		height: 40px;
+		width: 24px;
+		height: 24px;
 		z-index: 10;
 
 		&-icon {
@@ -37,6 +37,10 @@
 			border-radius: 4px;
 			cursor: pointer;
 			box-sizing: border-box;
+
+			&.m-tabs-trigger-icon-active{
+				background-color: rgba(196, 201, 207, 0.3);
+			}
 
 			&:hover {
 				background-color: rgba(196, 201, 207, 0.3);

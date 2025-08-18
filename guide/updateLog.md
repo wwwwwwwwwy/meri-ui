@@ -14,6 +14,11 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 ### 待发版
 -   组件[inputNum] Message 新增实例，提供当前实例销毁方法
+-   组件[Tab ] 左右滚动的按钮修改为下拉菜单
+-   组件[inputNum] 组件交互优化
+-   组件[DataPicker] 修改日期点击错误的问题
+-   组件[Table] 注释图标修改，树形菜单二级以下的叶子节点变色
+-   组件[FileUpload] 文件上传组件交互样式优化
 
 ### 4.0.23
 -   组件[inputNum] 新增数字输入框

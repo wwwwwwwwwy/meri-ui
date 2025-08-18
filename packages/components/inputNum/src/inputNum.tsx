@@ -1,4 +1,4 @@
-import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref } from 'vue'
+import { h, computed, defineComponent, ref, inject, watch, nextTick, Ref, CSSProperties } from 'vue'
 import props from './InputNumProps'
 import { MIcon } from '../../icon'
 import { MButton } from '../../button'
@@ -251,8 +251,18 @@ const InputNum = defineComponent({
 			// 带数字输入框的后插槽内容
 			let suffixText
 			let input = null
+
+
+			const style:CSSProperties = {};
+
+			if(props.suffixWidth){
+				style.width = props.suffixWidth + 'px';
+			}else{
+				style.width = 'auto';
+			}
+
 			if (slots.suffix) {
-				suffixText = <div class="suffix-text">{slots.suffix()}</div>
+				suffixText = <div class="suffix-text" style={style}>{slots.suffix()}</div>
 			}
 			//前缀文字
 			let prefix

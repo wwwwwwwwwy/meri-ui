@@ -47,22 +47,23 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称                  | 类型               | 可选值                            | 默认值    | 说明                              |
-| :-------------------- | :----------------- | :-------------------------------- | :-------- | :-------------------------------- |
-| model-value / v-model | number / undefined | —                                 | —         | 选中项绑定值                      |
-| defaultValue          | number             | —                                 | —         | 默认数字值                        |
-| min                   | number             | —                                 | -Infinity | 设置计数器允许的最小值            |
-| max                   | number             | —                                 | Infinity  | 设置计数器允许的最大值            |
-| step                  | number             | —                                 | 1         | 计数器步长                        |
-| precision             | number             | —                                 | 0         | 数值精度                          |
-| disabled              | boolean            | —                                 | false     | 是否禁用计数器                    |
-| controls              | string             | operator/rightButton/operatorIcon | operator  | 操作按钮的控制按钮                |
-| placeholder           | string             | —                                 | —         | 输入框默认 placeholder            |
-| textAlign             | string             | left/center/right                 | —         | 数字的显示位置                    |
-| errorText             | string             | —                                 | —         | 错误提示文字                      |
-| size                  | string             | large/medium                      | medium    | size 大小                         |
-| autofocus             | boolean            | —                                 | false     | 是否自动获取焦点                  |
-| autoFill              | boolean            | —                                 | true      | 当前值是否需要自动补 0 来满足精度 |
+| 名称                  | 类型               | 可选值                            | 默认值    | 说明                                                          |
+| :-------------------- | :----------------- | :-------------------------------- | :-------- | :------------------------------------------------------------ |
+| model-value / v-model | number / undefined | —                                 | —         | 选中项绑定值                                                  |
+| defaultValue          | number             | —                                 | —         | 默认数字值                                                    |
+| min                   | number             | —                                 | -Infinity | 设置计数器允许的最小值                                        |
+| max                   | number             | —                                 | Infinity  | 设置计数器允许的最大值                                        |
+| step                  | number             | —                                 | 1         | 计数器步长                                                    |
+| precision             | number             | —                                 | 0         | 数值精度                                                      |
+| disabled              | boolean            | —                                 | false     | 是否禁用计数器                                                |
+| controls              | string             | operator/rightButton/operatorIcon | operator  | 操作按钮的控制按钮                                            |
+| placeholder           | string             | —                                 | —         | 输入框默认 placeholder                                        |
+| textAlign             | string             | left/center/right                 | —         | 数字的显示位置                                                |
+| errorText             | string             | —                                 | —         | 错误提示文字                                                  |
+| size                  | string             | large/medium                      | medium    | size 大小                                                     |
+| autofocus             | boolean            | —                                 | false     | 是否自动获取焦点                                              |
+| autoFill              | boolean            | —                                 | true      | 当前值是否需要自动补 0 来满足精度                             |
+| suffixWidth           | number             | —                                 | 48        | 设置后缀插槽的宽度，设置为 0 时不设置宽度，根据文字宽度自适应 |
 
 ### Events
 
