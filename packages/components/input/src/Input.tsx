@@ -171,7 +171,13 @@ const Input = defineComponent({
                 // 前内容
                 if (slots.prepend) {
                     inputClassNames.push('input-inherit')
-                    prefixText = <div class="prefix-text">{slots.prepend()}</div>
+                    const style:CSSProperties = {};
+                    if(props.prependSuffixWidth){
+                        style.width = props.prependSuffixWidth + 'px';
+                    }else{
+                        style.minWidth = '48px';
+                    }
+                    prefixText = <div class="prefix-text" style={style}>{slots.prepend()}</div>
                     classNamesInner.value.add("prefix-border");
                 }
 
@@ -183,7 +189,13 @@ const Input = defineComponent({
                 // 后内容
                 if (slots.append) {
                     inputClassNames.push('input-inherit')
-                    suffixText = <div class="suffix-text">{slots.append()}</div>
+                    const style:CSSProperties = {};
+                    if(props.appendSuffixHeight){
+                        style.width = props.appendSuffixHeight + 'px';
+                    }else{
+                        style.minWidth = '48px';
+                    }
+                    suffixText = <div class="suffix-text" style={style}>{slots.append()}</div>
                     classNamesInner.value.add("suffix-border");
                 }
                 // 验证码插槽
