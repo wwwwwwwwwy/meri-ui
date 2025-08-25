@@ -99,6 +99,6 @@ export default {
 	},
 	suffixWidth:{
 		type: Number,
-		default: 48,
+		default: 0,
 	},
 }

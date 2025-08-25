@@ -63,7 +63,7 @@ sidebarDepth: 2
 | size                  | string             | large/medium                      | medium    | size 大小                                                     |
 | autofocus             | boolean            | —                                 | false     | 是否自动获取焦点                                              |
 | autoFill              | boolean            | —                                 | true      | 当前值是否需要自动补 0 来满足精度                             |
-| suffixWidth           | number             | —                                 | 48        | 设置后缀插槽的宽度，设置为 0 时不设置宽度，根据文字宽度自适应 |
+| suffixWidth           | number             | —                                 | 0        | 设置后缀插槽的宽度，设置为 0 时不设置宽度，根据文字宽度自适应 |
 
 ### Events
 
