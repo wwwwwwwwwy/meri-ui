@@ -625,7 +625,7 @@ const Tree = defineComponent({
             if (props.beforeClick && typeof props.beforeClick === 'function') {
                 props.beforeClick(node, currentNode.value, () => {
                     clickItem(e, node, type)
-                })
+                },type)
             } else {
                 clickItem(e, node, type)
             }

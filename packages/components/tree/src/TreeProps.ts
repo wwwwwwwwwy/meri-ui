@@ -275,7 +275,7 @@ const treeProps = {
 	 * 点击节点前回调
 	 */
 	beforeClick:{
-		type: Function as PropType<(curNode: TreeNode,prevNode: TreeNode|null,fn:Function) => void>
+		type: Function as PropType<(curNode: TreeNode,prevNode: TreeNode|null,fn:Function,type:string) => void>
 	},
 	/**
 	 * 是否根据data变化自动计算节点选中状态
