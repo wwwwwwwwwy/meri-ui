@@ -12,7 +12,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 
 
-### 待发版
+### 4.1.0
 -   组件[inputNum] Message 新增实例，提供当前实例销毁方法
 -   组件[Tab ] 左右滚动的按钮修改为下拉菜单
 -   组件[inputNum] 组件交互优化
