@@ -435,6 +435,7 @@ const Tree = defineComponent({
 
 
         watch(() => props.highlightItem, (newVal, oldSelected) => {
+            debugger;
             let oldVal = currentNode.value ? currentNode.value[props.nodeKey] : ''
             if (!isEqual(newVal, oldVal) && newVal && typeof newVal === 'string') {
                 let target = nodeList.value.find(node => node[props.nodeKey] === newVal)

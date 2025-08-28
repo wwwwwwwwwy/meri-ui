@@ -176,3 +176,4 @@ sidebarDepth: 2
 | children  | 节点子集 |
 | uncheckable | 节点是否不可选 |
 | disabled | 节点是否禁用 |
+| class | 需要添加到节点DOM上的样式类 string类型 |
