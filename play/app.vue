@@ -1,21 +1,26 @@
 <template>
     <m-tree ref="tree" v-model="selected" :highlight-item="highlightItem" multiple virtual :data="data"
-        return-parent-node :multiple-highlight="multipleHighlight" :check-highlight="false" :detach-check-action="false"
-        @currentChange="currentChange">
+        return-parent-node :multiple-highlight="multipleHighlight" :check-highlight="false" :detach-check-action="true"
+        @currentChange="currentChange" :setNodeClass="setNodeClass">
     </m-tree>
 </template>
 <script setup>
-import { nextTick, ref } from 'vue';
+import { ref } from 'vue';
 const selected = ref(['SDCU']);
 const highlightItem = ref('SDCU');
-let sel = 'SDCU';
 
 const multipleHighlight = ref(false);
+
+
+const setNodeClass = (node) => {
+    return node.id === 'SDCU' ? 'custom-class' : '';
+}
 const data = ref([
     {
         id: 'SE',
         name: '强电专业',
         open: true,
+        class: 'se',
         hideCheckbox: true,
         children: [
             {
@@ -67,22 +72,10 @@ const data = ref([
     }
 ]);
 
-
-
-const currentChange = async (node) => {
-    debugger;
-    if (node.lv < 2) {
-        await nextTick(() => {
-            highlightItem.value = new Date().getTime().toString();
-        })
-
-        await nextTick(() => {
-            highlightItem.value = sel;
-            console.log(`highlightItem.value = ${sel};`)
-        })
-    } else {
-        highlightItem.value = node.id;
-        sel = node.id;
-    }
-}
 </script>
+
+<style>
+.custom-class {
+    background: red !important;
+}
+</style>
