@@ -144,7 +144,7 @@ sidebarDepth: 2
 | beforeClick  | Function |                                                            |        | 节点点击事件前钩子函数，会返回当前点击节点，上一个点击节点，和放行函数，若放行函数不执行则该次点击无效|
 | lazy         | Boolean         | true/ false                                                | false  | 懒加载节点，需配合load属性使用,可懒加载节点通过children对应字段标记        |
 | load         | Function         |  (node,done)=>done(\[])                                              |   | lazy为true时生效,节点展开前触发,函数形参为当前节点和回调函数，回调函数中需返回数据为当前节点的子节点数据 |
-| setNodeClass         | Function         |  (node)=>string                                              |   | 渲染节点时，给单个节点DOM添加样式类 |
+| setNodeClass         | Function         |  (node)=>string                                                  |   | 渲染节点时，给单个节点DOM添加样式类 |
 
 ### 事件
 
