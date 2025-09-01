@@ -1,10 +1,9 @@
-***
-
+---
 index: 0
 componentIndex: 4
 text: 树 Tree
 sidebarDepth: 2
----------------
+---
 
 # 树1 3Tree
 
@@ -33,11 +32,8 @@ sidebarDepth: 2
 </figure>
 
 ### 多选树
-
 #### multiple 为 true 开启多选
-
- 
-
+&emsp;
 <figure style="display:flex">
     <demo style="flex:1;flex-shrink:0;" src="./test/check-tree-hideCheckbox.vue" langue="vue"  title="只有顶级可选" desc="节点属性hideCheckbox设置为true时，多选下的节点前checkbox不做展示">
     </demo>
@@ -45,7 +41,7 @@ sidebarDepth: 2
 
 #### 多选树有两种点击交互逻辑，可通过 detachCheckAction 字段来设置是否将 check 事件同文字点击事件分离出来，默认为 false 不分离
 
- 
+&emsp;
 
 #### 若子父级都单独作为一个选项存在
 
@@ -95,14 +91,12 @@ sidebarDepth: 2
 </figure>
 
 ## 节点点击前回调
-
 <figure>
     <demo src="./test/radio-tree-beforeClick.vue" langue="vue"  title="节点点击前回调" desc="解决部分业务节点点击前处理或拦截">
     </demo>
 </figure>
 
 ## 节点懒加载
-
 <figure>
     <demo src="./test/radio-tree-lazy.vue" langue="vue"  title="节点懒加载" desc="解决业务节点过多或异步请求的问题">
     </demo>
@@ -114,8 +108,8 @@ sidebarDepth: 2
 
 | 名称              | 类型            | 可选值/示例                                                | 默认值 | 说明                                                                                                                   |
 | :---------------- | :-------------- | :--------------------------------------------------------- | :----- | :--------------------------------------------------------------------------------------------------------------------- |
-| data              | Array           |                                                            | \[]     | 树结构数据                                                                                                             |
-| v-model           | Array           |                                                            | \[]     | 已选中选中节点信息                                                                                                     |
+| data              | Array           |                                                            | []     | 树结构数据                                                                                                             |
+| v-model           | Array           |                                                            | []     | 已选中选中节点信息                                                                                                     |
 | props             | Object          | 例如：`{label:"name",children:"list",class:"mytree-node"}` | {}     | 可配置节点信息，如节点显示的 label 对应字段、children 对应字段，以及节点 class 名配置                                  |
 | nodeKey           | String          |                                                            | id     | 节点唯一标识                                                                                                           |
 | multiple          | Boolean         | true / false                                               | false  | 是否开启多选                                                                                                           |
@@ -133,7 +127,7 @@ sidebarDepth: 2
 | itemHeight        | Number          |                                                            | 40     | 节点默认高度，虚拟列表渲染时计算使用                                                                                   |
 | indent            | Number          |                                                            | 14     | 水平缩进长度                                                                                                           |
 | detachHoverAction | Boolean         | true/ false                                                | false  | 是否将hover动作分离                                                                                                    |
-| widthAuto         | Boolean         | true/ false                                                | false  | 树宽度是否自适应\
+| widthAuto         | Boolean         | true/ false                                                | false  | 树宽度是否自适应    
 | selectedExpand         | Boolean         | true/ false                                                | true  | 选中项是否展开，默认展开                                   |
 | multipleHighlight         | Boolean         | true/ false                                                | false  | 多选情况下行是否高亮        |
 | highlightDisabled         | Boolean         | true/ false                                                | true  | 多选情况下禁用节点是否可以高亮        |
@@ -143,14 +137,13 @@ sidebarDepth: 2
 | dataAutoSelect         | Boolean         | true/ false                                                | true  | 特殊场景适用，为false时树data节点checked状态由数据控制且不会触发自动计算关联节点勾选状态        |
 | beforeClick  | Function |                                                            |        | 节点点击事件前钩子函数，会返回当前点击节点，上一个点击节点，和放行函数，若放行函数不执行则该次点击无效|
 | lazy         | Boolean         | true/ false                                                | false  | 懒加载节点，需配合load属性使用,可懒加载节点通过children对应字段标记        |
-| load         | Function         |  (node,done)=>done(\[])                                              |   | lazy为true时生效,节点展开前触发,函数形参为当前节点和回调函数，回调函数中需返回数据为当前节点的子节点数据 |
-| setNodeClass         | Function         |  (node)=>string                                                  |   | 渲染节点时，给单个节点DOM添加样式类 |
+| load         | Function         |  (node,done)=>done([])                                              |   | lazy为true时生效,节点展开前触发,函数形参为当前节点和回调函数，回调函数中需返回数据为当前节点的子节点数据 |
 
 ### 事件
 
 | 名称     | 参数                                 | 说明                                                                |
 | :------- | :----------------------------------- | :------------------------------------------------------------------ |
-| change | (ids:TreeNode\[],selectNode:TreeNode,currentNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息,currentNode 为当前操作的节点信息,如为空则该change事件非交互产生 |
+| change | (ids:TreeNode[],selectNode:TreeNode,currentNode:TreeNode) | 选中回调，ids 为已选中节点 id 数组，selectNode 为当前选中的节点信息,currentNode 为当前操作的节点信息,如为空则该change事件非交互产生 |
 | nodeClick | (currentNode:TreeNode) | 节点点击回调，currentNode 为当前操作的节点信息 |
 | nodeEnter | (e:Event,currentNode:TreeNode) | 节点鼠标移入回调，currentNode 为当前的节点信息 |
 | nodeLeave | (e:Event,currentNode:TreeNode) | 节点鼠标移出回调，currentNode 为当前的节点信息 |
