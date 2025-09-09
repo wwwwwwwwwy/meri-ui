@@ -100,7 +100,11 @@ const loadingProps = {
     setTimeoutOs: {
         default: 0,
         type: Number
-    }
+    },
+	zIndex: {
+		type: Number,
+		default: null
+	}
 };
 
 
@@ -135,7 +139,7 @@ export default defineComponent({
 
         // 样式
         const style = ref({
-            zIndex: useZIndex().nextZIndex(), //  获取index
+            zIndex: props.zIndex || useZIndex().nextZIndex(), //  获取index
             background: props.background,
         });
 

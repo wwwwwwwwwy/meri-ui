@@ -23,6 +23,7 @@ export interface LoadingOptions {
     lottieName?: "plane" | "ball" | "circle",
     failText?: string,
     loadIconStyle?: CSSProperties,
+	zIndex?: number
 }
 
 export type LoadingReturn = {
@@ -37,8 +38,10 @@ export type LoadingReturn = {
  * @param options
  */
 export function createLoadingComponent(options?: LoadingOptions): LoadingReturn {
-
+	// 创建应用实例
     const vm: App = createApp(component, options as any);
+	// 提供卸载方法
+	console.log(options);
 
 
     vm.provide('loading-notice-api', () => vm.unmount()); //卸载组件

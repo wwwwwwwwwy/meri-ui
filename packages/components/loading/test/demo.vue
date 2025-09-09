@@ -11,7 +11,6 @@
 	</div>
 </template>
 
-
 <script lang="ts">
 import { defineComponent, onMounted } from 'vue'
 import loading from '../index'
@@ -22,7 +21,8 @@ export default defineComponent({
 			target: '.t1',
 			fullscreen: false,
 			progressBar: true,
-			duration: 300
+			duration: 300,
+			zIndex: 2000
 		})
 
 		const t3 = loading.service({
