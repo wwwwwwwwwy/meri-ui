@@ -10,7 +10,8 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 
 修改日期组件选择周多选，选择第一个面板中下月的数据返回值问题
 
-
+### 4.1.1
+-   组件[loading] 添加zIndex属性到Loading组件，支持自定义层级
 
 ### 4.1.0
 -   组件[inputNum] Message 新增实例，提供当前实例销毁方法
