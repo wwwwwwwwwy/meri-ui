@@ -32,12 +32,10 @@ export default defineComponent({
 
 		// 计算tabs的class
 		const tabsAttr = computed(() => {
+			const style: CSSProperties = {}
 
-
-			const style :CSSProperties= {};
-
-			if(props.backgroundColor){
-				style.backgroundColor = props.backgroundColor;
+			if (props.backgroundColor) {
+				style.backgroundColor = props.backgroundColor
 			}
 
 			return {
@@ -188,19 +186,19 @@ export default defineComponent({
 
 		const scrollTo = (item: Item) => {
 			nextTick(() => {
-				const index = props.data.findIndex(info => info.id === item.id);
-				const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement;
-				if (!active) return;
-				let left = active.offsetLeft;
-				left = Math.min(left, navScrollConfig.value.width - navScrollRealWidth.value);
-				navScrollConfig.value.translateX = left * -1;
+				const index = props.data.findIndex(info => info.id === item.id)
+				const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement
+				if (!active) return
+				let left = active.offsetLeft
+				left = Math.min(left, navScrollConfig.value.width - navScrollRealWidth.value)
+				navScrollConfig.value.translateX = left * -1
 			})
 		}
 
 		const click = (item: Item) => {
 			if (item.disabled) return
 
-			scrollTo(item);
+			scrollTo(item)
 			// 触发相关点击事件
 			itemClick(item, null)
 		}
@@ -295,7 +293,7 @@ export default defineComponent({
 							>
 								{props.data.map((item: any, index: number) => {
 									return (
-										<li {...itemAttr(item, index)}>
+										<li {...itemAttr(item, index)} onClick={() => click(item)}>
 											{getRenderPreSlot(item)}
 											{slots[item.slotName]?.({ item, index }) || (
 												<span {...textAttr(item)} class="m-tabs-name">
@@ -309,14 +307,7 @@ export default defineComponent({
 							</ul>
 						</div>
 						<div class="m-tabs-bar"></div>
-						{visibleTrigger.value ? (
-							<Trigger
-								data={props.data}
-								onClick={click}
-							/>
-						) : (
-							''
-						)}
+						{visibleTrigger.value ? <Trigger data={props.data} onClick={click} /> : ''}
 					</div>
 				</div>
 			)

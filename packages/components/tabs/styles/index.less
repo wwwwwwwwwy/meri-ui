@@ -12,7 +12,10 @@
 		display: flex;
 		align-items: center;
 	}
-
+  &-body {
+    display: flex;
+    align-items: center;
+  }
 	&-trigger {
 		position: absolute;
 		display: inline-flex;
@@ -21,10 +24,10 @@
 		vertical-align: middle;
 		// margin: auto;
 		right: 0;
-		top: 9px;
+		top: 0;
 		bottom: 0;
 		width: 24px;
-		height: 24px;
+		height: 100%;
 		z-index: 10;
 
 		&-icon {
@@ -67,11 +70,27 @@
 		padding: 8px;
 		border-radius: 4px;
     cursor: pointer;
-		&:hover,&-active {
+    font-size: 14px;
+    font-weight: 400;
+		&:hover {
 			font-size: 14px;
 			font-weight: 400;
-			background-color: rgba(196, 201, 207, 0.3);
+			background: var(--alpha-30);
 		}
+    &-active {
+      font-size: 14px;
+			font-weight: 400;
+      background: var(--blue-100);
+      color: var(--primary-color);
+      &:hover {
+        background: var(--blue-100);
+        color: var(--primary-color);
+      }
+    }
+    &-disabled {
+      cursor: not-allowed;
+      color: var(--disable-title);
+    }
 	}
 }
 

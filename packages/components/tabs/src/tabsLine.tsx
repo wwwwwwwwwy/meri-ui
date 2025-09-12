@@ -150,22 +150,21 @@ export default defineComponent({
 			navScrollConfig.value.translateX = scrollX
 		}
 
-
 		const scrollTo = (item: Item) => {
-			nextTick(()=>{
-				const index = props.data.findIndex(info=>info.id === item.id);
-				const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement;
-				if(!active) return;
-				let left = active.offsetLeft;
-				left = Math.min(left,navScrollConfig.value.width - navScrollRealWidth.value);
-				navScrollConfig.value.translateX = left * -1;
+			nextTick(() => {
+				const index = props.data.findIndex(info => info.id === item.id)
+				const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement
+				if (!active) return
+				let left = active.offsetLeft
+				left = Math.min(left, navScrollConfig.value.width - navScrollRealWidth.value)
+				navScrollConfig.value.translateX = left * -1
 			})
 		}
 
 		const click = (item: Item) => {
 			if (item.disabled) return
 
-			scrollTo(item);
+			scrollTo(item)
 			// 触发相关点击事件
 			itemClick(item, null)
 		}
@@ -261,7 +260,7 @@ export default defineComponent({
 							>
 								{props.data.map((item: any, index: number) => {
 									return (
-										<li {...itemAttr(item, index)}>
+										<li {...itemAttr(item, index)} onClick={() => click(item)}>
 											{getRenderPreSlot(item)}
 											{slots[item.slotName]?.({ item, index }) || (
 												<span class="m-tabs-name">{item.name}</span>
@@ -272,14 +271,7 @@ export default defineComponent({
 								})}
 							</ul>
 						</div>
-						{visibleTrigger.value ? (
-							<Trigger
-								data={props.data}
-								onClick={click}
-							/>
-						) : (
-							''
-						)}
+						{visibleTrigger.value ? <Trigger data={props.data} onClick={click} /> : ''}
 					</div>
 				</div>
 			)
