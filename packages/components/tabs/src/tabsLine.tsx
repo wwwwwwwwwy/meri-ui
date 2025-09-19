@@ -46,30 +46,32 @@ export default defineComponent({
 
 		// 设置 bar 样式
 		const setBarStyle = () => {
-			const active: HTMLElement = el.value.querySelector('.m-tabs-item--active') as HTMLElement
-			if (!active) {
-				return
-			}
-			const activeRect = active?.getBoundingClientRect()
+			nextTick(() => {
+				const active: HTMLElement = el.value.querySelector('.m-tabs-item--active') as HTMLElement
+				if (!active) {
+					return
+				}
+				const activeRect = active?.getBoundingClientRect()
 
-			const listDom = el.value.querySelector('.m-tabs-list') as HTMLElement
+				const listDom = el.value.querySelector('.m-tabs-list') as HTMLElement
 
-			const listRect = listDom.getBoundingClientRect()
+				const listRect = listDom.getBoundingClientRect()
 
-			let x = 0
+				let x = 0
 
-			if (props.size === 'medium') {
-				barStyle.value['--bar-width'] = `40px`
+				if (props.size === 'medium') {
+					barStyle.value['--bar-width'] = `40px`
 
-				const wh = active.clientWidth
+					const wh = active.clientWidth
 
-				x = Math.ceil(activeRect.left - listRect.left + (wh - 40) / 2)
-			} else {
-				barStyle.value['--bar-width'] = `${active.clientWidth - 26}px`
-				x = Math.ceil(activeRect.left - listRect.left + 12)
-			}
+					x = Math.ceil(activeRect.left - listRect.left + (wh - 40) / 2)
+				} else {
+					barStyle.value['--bar-width'] = `${active.clientWidth - 26}px`
+					x = Math.ceil(activeRect.left - listRect.left + 12)
+				}
 
-			barStyle.value['--bar-transform'] = `translateX(${x}px)`
+				barStyle.value['--bar-transform'] = `translateX(${x}px)`
+			})
 		}
 
 		// item点击事件
