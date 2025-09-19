@@ -37,4 +37,8 @@ export const DaterangePanelProps = {
         type: Object as PropType<IRangeSelectTime>,
         default: () => ({})
     },
+	itemMapHandle: {
+        type: Function,
+        default: undefined
+    },
 }
