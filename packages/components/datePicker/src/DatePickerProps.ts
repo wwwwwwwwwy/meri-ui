@@ -86,6 +86,11 @@ const DatePickerProps = {
         type: String,
         default: ''
     },
+	itemMapHandle: {
+        type: Function,
+        default: undefined
+    },
+
     // 自定义弹框className
     popoverClass: {
         type: String,

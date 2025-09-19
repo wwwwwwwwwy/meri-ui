@@ -28,6 +28,10 @@ sidebarDepth: 2
 <demo src="./test/disabled.vue" langue="vue"  title="禁用" desc="通过设置disabled属性，禁用选择器">
 </demo>
 
+### 自定义每项样式以及禁用逻辑
+<demo src="./test/custom.vue" langue="vue"  title="自定义每项样式以及禁用逻辑" desc="通过设置itemMapHandle属性">
+</demo>
+
 ### 关闭清空选中项
 <demo src="./test/clearable.vue" langue="vue"  title="去掉清空按钮" desc="通过设置clearable为false，去掉清空按钮">
 </demo>
@@ -107,6 +111,7 @@ sidebarDepth: 2
 | type               | string       | year/month/date/datetime/yearrange/monthrange/daterange/datetimerange | date             | 日期类型                                                                                                                       |
 | placeholder        | string       | --                                                                    | 选择日期             | 提示文案                                                                                                                       |
 | scope              | string       | --                                                                    | ''               | 限定可选时间段                                                                                                                    |
+| itemMapHandle | Function | -- | undefined | 自定义每项样式以及禁用逻辑 |
 | timePicker         | object       | '{format:"hms",stepH:1,stepM:15,stepS:15}'                            | '{format:"hms"}' | 日期+时间点类型（datetime），timePicker组件相关属性（注意：仅仅支持时间格式相关，如，format,stepH等，modelValue,scope依然由日期组件控制）                               |
 | format | string       | --                                                                    | ''               | 显示在输入框中的格式                                                                                                                 |
 | range-separator | string       | --                                                                    | -                | 选择范围时的分隔符,配合format使用                                                                                                       |
@@ -130,6 +135,8 @@ sidebarDepth: 2
 | typeSwitchRange     | boolean      |                                                                  | false               | showTypeSwitch=true时，是否开启范围选择                                                                                              |
 | typeSwitchList     | Array        |                    'date', 'week', 'month', 'year'                                          | 'date', 'week', 'month', 'year'               | showTypeSwitch=true时，自定义可以切换的类型列表                                                                                          |
 | typeSwitchSelected     | string       |                    'date'                                          | 'date', 'week', 'month', 'year'               | showTypeSwitch=true时，当前选中的时间类型（v-model:typeSwitchSelected）                                                                                           |
+
+
 
 ### Events
 
