@@ -1,7 +1,7 @@
 <template>
 	<div style="width: 100%">
 		<div style="color: #ffa53d; margin-bottom: 10px">size：small：</div>
-		<m-tabs :data="items" type="border" v-model="on" size="small">
+		<m-tabs :data="items" type="border" v-model="on" size="small" @change="tabChange">
       <template #name>
         123123123
       </template>
@@ -130,9 +130,11 @@ export default defineComponent({
 		])
 
 		const on = ref('1')
-		const on2 = ref('12')
-
-		return { items, on, on2, items2 }
+    const on2 = ref('12')
+    const tabChange = (val: string) => {
+      console.log('tab---',val)
+    }
+		return { items, on, on2, items2, tabChange }
 	}
 })
 </script>
