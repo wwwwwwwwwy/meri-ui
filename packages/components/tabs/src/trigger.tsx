@@ -38,7 +38,6 @@ export default defineComponent({
 				return
 			}
 			isOpen.value = !isOpen.value
-
 			emit('click', item)
 		}
 		// 打开悬浮框

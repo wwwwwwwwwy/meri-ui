@@ -1,7 +1,7 @@
 <template>
 	<div style="width: 100%">
 		<span style="color: #ffa53d">size：medium + 设置长度显示左右箭头：</span>
-		<m-tabs :data="items1" :style="{ width: '375px' }" :scrollPosition="'end'" v-model="on" />
+		<m-tabs :data="items1" :style="{ width: '375px' }" :scrollPosition="'end'" v-model="on" @change="tabChange" />
 	</div>
   
 	<div style="width: 100%">
@@ -171,6 +171,9 @@ const items3 = ref<any[]>([
 		name: `页签十三`
 	}
 ])
+const tabChange = (val: string) => {
+  console.log('tab---',val)
+}
 </script>
 <style lang="less" scoped>
 .page-box {

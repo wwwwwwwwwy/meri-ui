@@ -27,6 +27,9 @@ export default defineComponent({
 		// 是否显示触发器
 		const visibleTrigger = ref(false)
 
+		// 当前点击的tab
+		const currentTabId = ref<any>('')
+
 		// bar样式
 
 		// 计算tabs的class
@@ -46,7 +49,8 @@ export default defineComponent({
 
 		// item点击事件
 		const itemClick = (item: any, e: any) => {
-			if (item.disabled) return
+			if (item.disabled || currentTabId.value === item.id) return
+			currentTabId.value = item.id
 			emit('change', item)
 		}
 
@@ -154,10 +158,30 @@ export default defineComponent({
 				if (!active) return
 				let left = active.offsetLeft
 				left = Math.min(left, navScrollConfig.value.width - navScrollRealWidth.value)
+				if (isElementInViewport(item)) {
+					return
+				}
 				navScrollConfig.value.translateX = left * -1
 			})
 		}
+		// 判断当前的元素是否完全在可视区域内
+		const isElementInViewport = (item: Item) => {
+			const index = props.data.findIndex(info => info.id === item.id)
+			const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement
+			if (!active) return false
 
+			const elementOffsetLeft = active.offsetLeft
+			const elementWidth = active.offsetWidth
+			const currentTranslateX = navScrollConfig.value.translateX
+			const containerVisibleWidth = navScrollRealWidth.value
+
+			// 判断元素是否至少部分在视口内
+			const isFullyVisible =
+				elementOffsetLeft >= Math.abs(currentTranslateX) && // 元素左边界在可视区域左侧内
+				elementOffsetLeft + elementWidth <= Math.abs(currentTranslateX) + containerVisibleWidth // 元素右边界在可视区域右侧内
+
+			return isFullyVisible
+		}
 		const click = (item: Item) => {
 			if (item.disabled) return
 
