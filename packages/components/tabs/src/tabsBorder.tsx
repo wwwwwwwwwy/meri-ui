@@ -208,6 +208,7 @@ export default defineComponent({
 		// next
 		void nextTick(() => {
 			overflowScroll()
+			scrollTo({ id: valueId.value, name: '' })
 		})
 
 		return () => {

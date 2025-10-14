@@ -248,6 +248,7 @@ export default defineComponent({
 		void nextTick(() => {
 			overflowScroll()
 			setBarStyle()
+			scrollTo({ id: valueId.value, name: '' })
 		})
 		expose({ setBarStyle })
 		return () => {
