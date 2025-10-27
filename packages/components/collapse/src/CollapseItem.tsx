@@ -58,7 +58,7 @@ export default defineComponent({
 			if (this.mergeIconPosition === 'left') {
 				return <Fragment>
 					{this.$slots.icon?.(slotData) ??
-						<span class={[...this.getClass('header-icon'), 'icon-left']} onClick={this.mergeOnlyIconClick ? this.iconClick : () => { }}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
+						<span class={[...this.getClass('header-icon'), 'icon-left']} onClick={this.mergeOnlyIconClick ? this.iconClick : () => { }}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight color={this.disabled ? 'var(--gray-400)' : 'var(--gray-500)'}></IconMeriComponentArrowRight>}</span>
 					}
 					{this.$slots.title?.(slotData) ?? this.title}
 				</Fragment>
@@ -66,7 +66,7 @@ export default defineComponent({
 			return <Fragment>
 				{this.$slots.title?.(slotData) ?? this.title}
 				{this.$slots.icon?.(slotData) ??
-					<span class={[...this.getClass('header-icon'), 'icon-right']} onClick={this.mergeOnlyIconClick ? this.iconClick : () => { }}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight></IconMeriComponentArrowRight>}</span>
+					<span class={[...this.getClass('header-icon'), 'icon-right']} onClick={this.mergeOnlyIconClick ? this.iconClick : () => { }}>{this.icon ? h(this.icon) : <IconMeriComponentArrowRight color={this.disabled ? 'var(--gray-400)' : 'var(--gray-500)'}></IconMeriComponentArrowRight>}</span>
 				}
 			</Fragment>
 		}

@@ -30,17 +30,21 @@ const InputNumber = defineComponent({
 			if (n+'') {
 				// const f = Math.round(value * Math.pow(10, n)) / Math.pow(10, n)
 				const factor = Math.pow(10, n);
-    			const f =  Math.round((Number(value) + 0.0000001) * factor) / factor;
-				console.log('fomatFloat-f',f)
+				// 对数字进行四舍五入
+    			const f =  Math.round(Number(value) * factor) / factor;
+				// 将数字转换为字符串
 				let s = f.toString()
-				const rs = s.indexOf('.')
-				if (rs < 0 && n > 0) {
-					s += '.'
-				}
-				for (var i = s.length - s.indexOf('.'); i <= n; i++) {
-					s += '0'
-				}
-				console.log('fomatFloat-s',s)
+				// 如果需要自动补0
+				if (props.autoFill) {
+					const rs = s.indexOf('.')
+					if (rs < 0 && n > 0) {
+						s += '.'
+					}
+					for (let i = s.length - s.indexOf('.'); i <= n; i++) {
+						s += '0'
+					}	
+				}	
+
 				return s
 			}
 			console.log('结果',value)
@@ -111,7 +115,8 @@ const InputNumber = defineComponent({
 			props.controls == 'rightButton' && 'm-input-number-rightButton',
 			props.controls,
 			props.errorText.trim() !== '' && 'error',
-			props.disabled && 'disabled'
+			props.disabled && 'disabled',
+			!slots.suffix && 'no-suffix'
 		])
 		const iconBoxClass = computed(() => [
 			(props.controls == 'operator' || props.controls == 'normal') && 'm-input-number-box',

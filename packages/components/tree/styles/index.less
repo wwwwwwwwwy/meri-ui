@@ -15,6 +15,7 @@
     -webkit-user-select:none;
     display: inline-block;
     width:100%;
+    min-height: 80px;
     &.m-tree_select{
         padding: 0;
         .is-selected{
@@ -76,6 +77,11 @@
                     align-items: center;
                     &-search{
                         width: 100%;
+                    }
+
+                    .tree-node-empty-checkbox{
+                        width: 22px;
+                        height: 14px;
                     }
                 }
             }
@@ -261,8 +267,11 @@
         color: var(--describe-color);
     }
     .virtual-list-container{
-        // .container-content{
-        //     width: 100%;
-        // }
+        &.searchAsTree{
+            .container-content{
+                width: 100%;
+            }
+        }
+        
     }
 }

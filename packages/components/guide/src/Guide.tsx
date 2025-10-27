@@ -11,6 +11,7 @@ import guideProps from "./GuideProps"
 import Button from '../../button/src/Button';
 import { templateRef } from '@vueuse/core';
 import { Size } from '../../utils/types'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 const Guide = defineComponent({
     name: "Guide",
     props: guideProps,
@@ -75,23 +76,25 @@ const Guide = defineComponent({
             // const arrow = 
             const window = (
                 props.visible ? <Teleport to="body">
-                    <Transition name="zoom-in-top">
-                        {
-                            <div>
-                                <div
-                                    ref="popup"
-                                    class={classNames}
-                                    style={{ ...cssStyleVars }}
-                                >
-                                    {slots.guidtitle ? slots?.guidtitle?.() : title}
-                                    {slots.guidcontent ? slots.guidcontent?.() : content}
-                                    {slots.guidstep ? slots.guidstep?.() : props.step === "single" ? single : multiple}
+                    <div class={getTeleportScopeClass.value}>
+                        <Transition name="zoom-in-top">
+                            {
+                                <div>
+                                    <div
+                                        ref="popup"
+                                        class={classNames}
+                                        style={{ ...cssStyleVars }}
+                                    >
+                                        {slots.guidtitle ? slots?.guidtitle?.() : title}
+                                        {slots.guidcontent ? slots.guidcontent?.() : content}
+                                        {slots.guidstep ? slots.guidstep?.() : props.step === "single" ? single : multiple}
 
+                                    </div>
+                                    <div style={{ ...arrowStyleVars }} class="m-guide-arrow"></div>
                                 </div>
-                                <div style={{ ...arrowStyleVars }} class="m-guide-arrow"></div>
-                            </div>
-                        }
-                    </Transition>
+                            }
+                        </Transition>
+                    </div>
                 </Teleport> : null
             )
             const trigerOptions = {

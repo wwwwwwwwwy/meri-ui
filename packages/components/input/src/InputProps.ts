@@ -69,6 +69,14 @@ const inputProps = {
     autosize:{ 
         type: [Boolean, Object] as PropType<boolean | Object>,
         default: false
+    },
+    prependSuffixWidth:{
+        type: Number as PropType<number>,
+        default: 0
+    },
+    appendSuffixHeight:{
+        type: Number as PropType<number>,
+        default: 0
     }
 } as const;
 

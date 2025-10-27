@@ -36,7 +36,7 @@ sidebarDepth: 2
 | 名称     | 类型    | 可选值                                   | 默认值  | 说明                                                       |
 | :------- | :------ | :--------------------------------------- | :------ | :--------------------------------------------------------- |
 | type     | String  | info / error / warn                       | info  | 类型控制 |
-| closeable     | Boolean  | true/false | false | 是否关闭按钮                                                   |
+| closable     | Boolean  | true/false | false | 是否关闭按钮                                                   |
 | message | String | | ''   | 横幅内容       
 | width | Number | | 232  | 宽度                                              |
 

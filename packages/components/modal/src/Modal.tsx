@@ -18,6 +18,7 @@ import ModalProps from './ModalProps'
 import { useZIndex } from '../../utils/z-index'
 import { useMutationObserver } from '@vueuse/core'
 import { lockScroll } from '../../overlay/src/fixed-overlay/lock-scroll'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 const Modal = defineComponent({
 	name: 'Modal',
@@ -149,7 +150,7 @@ const Modal = defineComponent({
 					: parseInt(processedValue.value) * 2
 			} else {
 				if (props.alignCenter) {
-					topYHeight = (10 / 100) * offsetHeight.value * 2
+					topYHeight = (8 / 100) * offsetHeight.value * 2
 				} else {
 					topYHeight = (5 / 100) * offsetHeight.value * 2
 				}
@@ -179,7 +180,7 @@ const Modal = defineComponent({
 					: parseInt(processedValue.value) * 2
 			} else {
 				if (props.alignCenter) {
-					topYHeight = (10 / 100) * offsetHeight.value * 2
+					topYHeight = (8 / 100) * offsetHeight.value * 2
 				} else {
 					topYHeight = (5 / 100) * offsetHeight.value * 2
 				}
@@ -439,15 +440,17 @@ const Modal = defineComponent({
 			return (
 				<div class="m-modal">
 					<Teleport to={props.appendTo}>
-						<Transition
-							name={
-								type.value === 'info' || type.value === 'error'
-									? 'm-model-bg-show-type'
-									: 'm-model-bg-show'
-							}
-						>
-							{visible.value ? bg(() => create_modal()) : null}
-						</Transition>
+						<div class={getTeleportScopeClass.value}>
+							<Transition
+								name={
+									type.value === 'info' || type.value === 'error'
+										? 'm-model-bg-show-type'
+										: 'm-model-bg-show'
+								}
+							>
+								{visible.value ? bg(() => create_modal()) : null}
+							</Transition>
+						</div>
 					</Teleport>
 				</div>
 			)

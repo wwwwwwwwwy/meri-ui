@@ -9,28 +9,178 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
 
+修改日期组件选择周多选，选择第一个面板中下月的数据返回值问题
+
+### 待发版
+-   组件[Tabs] 解决初始化选中tab没在可视区
+-   组件[Modal] 修改默认最大高度10%为8%
+
+### 4.1.3
+-   组件[Tabs] 解决change事件执行两次的问题；Tabs滚动时点击在可视区域内的内容时禁止滚动
+
+### 4.1.2
+-   组件[Tabs] 还原度修改
+
+### 4.1.1
+-   组件[loading] 添加zIndex属性到Loading组件，支持自定义层级
+
+### 4.1.0
+-   组件[inputNum] Message 新增实例，提供当前实例销毁方法
+-   组件[Tab ] 左右滚动的按钮修改为下拉菜单
+-   组件[inputNum] 组件交互优化
+-   组件[DataPicker] 修改日期点击错误的问题
+-   组件[Table] 注释图标修改，树形菜单二级以下的叶子节点变色
+-   组件[FileUpload] 文件上传组件交互样式优化
+
+### 4.0.23
+-   组件[inputNum] 新增数字输入框
+-   组件[Radio] 默认大小由16 变更为 14
+-   组件[DatePicker] 多选周的情况下，选择第一个面板中下个月的数据，返回值异常的问题
+
+### 4.0.22
+-   组件[treeSelect] 修改单选树是选择父级的情况
+
+### 4.0.21
+-   组件[treeSelect] 修改不联动时treeSelect 设置不返回父级时的问题
+
+### 4.0.20
+-   组件[treeSelect] 修改 设置 returnParentNode，change 事件 不生效的问题
+
+### 4.0.19
+-   组件[treeSelect] 修改 设置 returnParentNode，change 事件 不生效的问题
+
+### 4.0.18
+-   组件[侧边栏 Sidebar] 修改收起的时候从v-if 修改为v-show
+
+### 4.0.17
+-   组件[Search]修复自定义建议tips问题
+-   组件[treeSelect] 修改v-model 设置 returnParentNode 不生效的问题
+
+### 4.0.16
+-   组件[日期 DatePicker]showTypeSwitch=true时，切换日期类型确定按钮禁用
+### 4.0.15
+-   组件[树选择器 TreeSelect] 修改父子级联动的时候父级id获取不到的问题
+### 4.0.14
+
+-   组件[搜索 Search]修复动态placeholder问题,增加popoverAttrs
+-   组件[日期 DatePicker]调整看板内部切换日期类型时，tab宽度
+
+### 4.0.13
+
+-   组件[树选择器 TreeSelect] 修改 loading 状态不生效的问题
+-   组件中用到的 teleport 组件添加项目样式类，设计组件如下
+    -   [ 侧弹窗 drawer ]
+    -   [ 新手指导 Guide ]
+    -   [ 上传图片 imageUpload ]
+    -   [ 消息弹出框MessageBox ]
+    -   [ 对话框 Modal ]
+    -   [ 提示说明Tips ]
+    -   [ 气泡确认框 Popover ]
+    -   [ 搜索 Search ]
+    -   [ 选择器 Select]
+    -   [ 选择器 Select]
+    -   [ 表格 Table]
+
+```
+import { setTeleportScopeClass } from "meri-plus"
+
+setTeleportScopeClass('meri-plus-docs');
+app.use(meri);
+```
+
+### 4.0.12
+
+-   组件[日期 DatePicker]修复无 scopeDisabledTipsText 属性时，年月选择禁用 tips 显示错误问题
+
+### 4.0.11
+
+-   组件[日期 DatePicker]type="daterange"修复月份左右切换按钮禁用逻辑错误问题
+
+### 4.0.10
+
+-   组件[树选择器 TreeSelect]修改 TreeSelect 对外暴露的事件，兼容历史暴露的方法
+
+### 4.0.9
+
+-   组件[日期 DatePicker]新增 typeSwitchSelected 属性；新增 typeSwitchChange 方法
+-   组件[数字输入框 InputNumber]新增 AutoFill 属性，来控制是否自动补 0，默认为 true
+
+### 4.0.7
+
+-   组件[级联选择 Cascader]兼容 teleportTo 属性
+-   组件[选择器 Select]新增 beforeConfirm 配置
+-   组件[树 Tree]修复搜索列表 hover 显示问题；修复已选项赋值未展开问题
+-   组件[日期 DatePicker] 新增 type=week|weekrange 类型选择；新增看板内可切换日期类型功能
+-   组件[页签 Tabs] 修复页签在窗口缩放时滚动左右按钮不消失的问题
+
+### 4.0.5
+
+-   指令[v-ellipsis] fix: 修复 v-ellipsis 使用 title 会显示系统自带的 title 提示
+-   组件[级联选择 Cascader]兼容 teleportTo 属性
+
+### 4.0.4
+
+-   组件[表格 Table] 修改 checkDisableTip 的弹窗样式，去掉箭头，theme 修改为 darkTransparent
+
+### 4.0.3
+
+-   组件[树选择器 TreeSelect]配置全选兼容 hideCheckbox 为 true 的情况
+
+### 4.0.2
+
+-   组件[树选择器 TreeSelect] 修复 v-model 改变全选状态同步问题
+
 ### 更新日志
+
+### 4.0.1
+
+-   组件[树选择器 TreeSelect] 修复 searchAsTree 配置下全选功能问题
+
+### 3.3.56
+
+-   组件[开关 Switch] 修改类型宽高计算方式
+-   组件[滚动条 Scrollbar] 修改滚动容器更新时机
+
+#### 3.3.55
+
+-   组件[树选择器 TreeSelect]暂无内容使用树组件内部的空面板
+-   组件[时间选择 TimePicker]去掉内联默认宽度
+
 #### 3.3.54
-   - 组件[级联选择 Cascader]新增全选功能(hasCheckAll=false);修复selectHeader相关属性变更不生效问题；
-   - 组件[树选择器 TreeSelect][选择器 Select]修复搜索面板状态下的全选按钮;添加全选按钮禁用状态
+
+-   组件[级联选择 Cascader]新增全选功能(hasCheckAll=false);修复 selectHeader 相关属性变更不生效问题；
+-   组件[树选择器 TreeSelect][选择器 Select]修复搜索面板状态下的全选按钮;添加全选按钮禁用状态
+
 #### 3.3.53
-   - 组件[树选择器 TreeSelect][选择器 Select]滚动时收起面板
+
+-   组件[树选择器 TreeSelect][选择器 Select]滚动时收起面板
+
 #### 3.3.52
-   - 组件[日期 DatePicker]修复无scopeDisabledTipsText属性时，tips显示错误问题
+
+-   组件[日期 DatePicker]修复无 scopeDisabledTipsText 属性时，tips 显示错误问题
 
 #### 3.3.51
-   -   组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框 disable 时
+
+-   组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框 disable 时
     hover 的提示文字，修复设置弹窗中全选按钮，会将 设置 onlyShow 的列也取消选中的问题
-   -   组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
+-   组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
+
 #### 3.3.50
-   - 组件【TimePicker】 增加了两种禁用文案粗入参**
-   - 组件[树选择器 TreeSelect][选择器 Select] 全选和确认配置改为默认false**
+
+-   组件【TimePicker】 增加了两种禁用文案粗入参\*\*
+-   组件[树选择器 TreeSelect][选择器 Select] 全选和确认配置改为默认 false\*\*
+
 #### 3.3.49
-   - 组件[提示说明 Popover] 修改自定义manually时不触发scroll事件问题
+
+-   组件[提示说明 Popover] 修改自定义 manually 时不触发 scroll 事件问题
+
 #### 3.3.48
-   - 组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框disable 时hover 的提示文字
-   - 组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
-   - 组件[提示说明 Popover] 抛出scroll事件
+
+-   组件[表格 Table]扩展 三个属性 checkDisableTip、onlyShowText、disableSelectAllText 用于控制表格的复选框 disable 时
+    hover 的提示文字
+-   组件[日期 DatePicker]新增年、月份切换到边界时禁用逻辑
+-   组件[提示说明 Popover] 抛出 scroll 事件
+
 #### 3.3.47
 
 -   组件[日期 DatePicker]新增 scope 范围外的年月选择、左右切换禁用规则及文案、修改弹出动画
@@ -51,9 +201,11 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   组件[级联选择 Cascader]修复 width=auto 时，暂无数据样式；修复手动清空选中值时，触发器回显未清空问题
 
 #### 3.3.44
-   - 组件[提示说明 Popover] 修改交互，滚动自动隐藏组件(支持hover， click)
-   - 组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
-   - 组件[级联选择 Cascader]修复clear事件未触发问题
+
+-   组件[提示说明 Popover] 修改交互，滚动自动隐藏组件(支持 hover， click)
+-   组件[树选择器 TreeSelect][选择器 Select]修改容器内下边距;修复树选择单选下回显问题
+-   组件[级联选择 Cascader]修复 clear 事件未触发问题
+
 #### 3.3.43
 
 -   组件[文件上传 Upload]修改监听 props 的方式，添加 deep

@@ -4,11 +4,13 @@
  * @date: 2022/7/4
  * @fileName: Tabs
  */
-import { defineComponent, h, nextTick, computed, ref, watch, inject } from 'vue'
+import { defineComponent, h, nextTick, computed, ref, watch, inject, CSSProperties } from 'vue'
 import { useCurrentElement, useResizeObserver } from '@vueuse/core'
 import { IconMeriComponentArrowLeft, IconMeriComponentArrowRight } from 'meri-icon'
 import { tabsProps } from './tabsProps'
 import * as components from 'meri-icon'
+import Trigger from './trigger'
+import { Item } from '../../utils/types'
 
 export default defineComponent({
 	name: 'tabsSegment',
@@ -25,11 +27,20 @@ export default defineComponent({
 		// 是否显示触发器
 		const visibleTrigger = ref(false)
 
+		// 当前点击的tab
+		const currentTabId = ref<any>('')
+
 		// bar样式
 		const barStyle = ref<any>({ '--bar-transform': 'translateX(0)', '--bar-width': '0', '--bar-padding': '0 2px' })
 
 		// 计算tabs的class
 		const tabsAttr = computed(() => {
+			const style: CSSProperties = {}
+
+			if (props.backgroundColor) {
+				style.backgroundColor = props.backgroundColor
+			}
+
 			return {
 				class: [
 					'm-tabs',
@@ -39,7 +50,8 @@ export default defineComponent({
 				],
 				style: {
 					...barStyle.value,
-					...props.style
+					...props.style,
+					...style
 				}
 			}
 		})
@@ -75,7 +87,8 @@ export default defineComponent({
 
 		// item点击事件
 		const itemClick = (item: any, e: any) => {
-			if (item.disabled) return
+			if (item.disabled || currentTabId.value === item.id) return
+			currentTabId.value = item.id
 			emit('change', item)
 		}
 
@@ -133,24 +146,25 @@ export default defineComponent({
 
 		//  检查是否需要显示触发器 是否溢出
 		const overflowScroll = () => {
-			const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement
-
 			// 元素是否溢出
+			const navScroll: HTMLElement = el.value.querySelector('.m-tabs-scroll') as HTMLElement
+			const realWidthDom = el.value.querySelector('.m-tabs-list') as HTMLElement
+			const tabBodyDom = el.value.querySelector('.m-tabs-body') as HTMLElement
 			const isOverflow = (e: HTMLElement) => {
-				navScrollConfig.value.width = e.scrollWidth
+				navScrollConfig.value.width = realWidthDom.scrollWidth
 				navScrollRealWidth.value = navScroll.offsetWidth
-				return e.scrollWidth > e.clientWidth
+				return realWidthDom.scrollWidth > e.clientWidth && realWidthDom.scrollWidth > tabBodyDom.offsetWidth
 			}
 
 			// 监听元素变化
 			useResizeObserver(navScroll, entries => {
 				isOverflow(navScroll) ? (visibleTrigger.value = true) : (visibleTrigger.value = false)
 				setBarStyle()
-                if(props.scrollPosition==='start'){
-                    iconClick('left')
-                }else if(props.scrollPosition==='end'){
-                    iconClick('right')
-                }
+				if (props.scrollPosition === 'start') {
+					iconClick('left')
+				} else if (props.scrollPosition === 'end') {
+					iconClick('right')
+				}
 			})
 		}
 
@@ -174,6 +188,45 @@ export default defineComponent({
 			setBarStyle()
 		}
 
+		const scrollTo = (item: Item) => {
+			nextTick(() => {
+				const index = props.data.findIndex(info => info.id === item.id)
+				const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement
+				if (!active) return
+				let left = active.offsetLeft
+				left = Math.min(left, navScrollConfig.value.width - navScrollRealWidth.value)
+				if (isElementInViewport(item)) {
+					return
+				}
+				navScrollConfig.value.translateX = left * -1
+			})
+		}
+		// 判断当前的元素是否完全在可视区域内
+		const isElementInViewport = (item: Item) => {
+			const index = props.data.findIndex(info => info.id === item.id)
+			const active = el.value.querySelector(`[data-index="${index}"]`) as HTMLElement
+			if (!active) return false
+
+			const elementOffsetLeft = active.offsetLeft
+			const elementWidth = active.offsetWidth
+			const currentTranslateX = navScrollConfig.value.translateX
+			const containerVisibleWidth = navScrollRealWidth.value
+
+			// 判断元素是否至少部分在视口内
+			const isFullyVisible =
+				elementOffsetLeft >= Math.abs(currentTranslateX) && // 元素左边界在可视区域左侧内
+				elementOffsetLeft + elementWidth <= Math.abs(currentTranslateX) + containerVisibleWidth // 元素右边界在可视区域右侧内
+
+			return isFullyVisible
+		}
+		const click = (item: Item) => {
+			if (item.disabled) return
+
+			scrollTo(item)
+			// 触发相关点击事件
+			itemClick(item, null)
+		}
+
 		// 监听值变化
 		watch(
 			() => valueId.value,
@@ -195,8 +248,9 @@ export default defineComponent({
 		void nextTick(() => {
 			overflowScroll()
 			setBarStyle()
+			scrollTo({ id: valueId.value, name: '' })
 		})
-		expose({setBarStyle})
+		expose({ setBarStyle })
 		return () => {
 			// 获取插槽
 			const getRenderSlot = (item: any) => {
@@ -264,7 +318,7 @@ export default defineComponent({
 							>
 								{props.data.map((item: any, index: number) => {
 									return (
-										<li {...itemAttr(item, index)}>
+										<li {...itemAttr(item, index)} onClick={() => click(item)}>
 											{getRenderPreSlot(item)}
 											{slots[item.slotName]?.({ item, index }) || (
 												<span {...textAttr(item)} class="m-tabs-name">
@@ -278,31 +332,7 @@ export default defineComponent({
 							</ul>
 						</div>
 						<div class="m-tabs-bar"></div>
-						{visibleTrigger.value ? (
-							<div class="m-tabs-trigger">
-								<span
-									class={`icon icon-arrow-left ${
-										navScrollConfig.value.translateX < 0 ? 'clickable' : ''
-									}`}
-									onClick={() => iconClick('left')}
-								>
-									<IconMeriComponentArrowLeft />
-								</span>
-								<span
-									class={`icon icon-arrow-right ${
-										-(navScrollConfig.value.width - navScrollRealWidth.value) ===
-										navScrollConfig.value.translateX
-											? ''
-											: 'clickable'
-									}`}
-									onClick={() => iconClick('right')}
-								>
-									<IconMeriComponentArrowRight />
-								</span>
-							</div>
-						) : (
-							''
-						)}
+						{visibleTrigger.value ? <Trigger data={props.data} onClick={click} /> : ''}
 					</div>
 				</div>
 			)

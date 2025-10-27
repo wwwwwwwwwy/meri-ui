@@ -23,6 +23,7 @@ import { moveItem, linkageChangeCheckState, getDragScope } from './utils'
 import dots from '../../../static/img/drag.png'
 import { useZIndex } from '../../utils/z-index'
 import draggableComponent from 'vuedraggable'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 const TableSetting = defineComponent({
 	name: 'TableSetting',
@@ -431,49 +432,51 @@ const TableSetting = defineComponent({
 					<IconMeriActionSetting></IconMeriActionSetting>
 					{open.value ? (
 						<Teleport to="body">
-							<div style={position.value} ref={list} class={listClass}>
-								<div class="meri-table-setting-view-list">
-									{isTree.value ? (
-										columns.value.map((col, index) => renderColumsTree(col, index))
-									) : <draggableComponent {...{
-										animation: 200,
-										group: "description",
-										disabled: false,
-										dragClass: "column-item-ghost",
-										fallbackClass: true,
-										forceFallback: true,
-									}}
-										filter=".drag-ignore"
-										onEnd={dragend}
-										modelValue={dragList.value}
-										item-key="dataIndex">
-										{{
-											item: ({ element: col, index }: any) => renderColums(col, index)
+							<div class={getTeleportScopeClass.value}>
+								<div style={position.value} ref={list} class={listClass}>
+									<div class="meri-table-setting-view-list">
+										{isTree.value ? (
+											columns.value.map((col, index) => renderColumsTree(col, index))
+										) : <draggableComponent {...{
+											animation: 200,
+											group: "description",
+											disabled: false,
+											dragClass: "column-item-ghost",
+											fallbackClass: true,
+											forceFallback: true,
 										}}
-									</draggableComponent>}
-								</div>
-								<div class="meri-table-setting-view-footer">
-									<span class="meri-table-setting-view-footer-group">
-										{props.allExpand ? <m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox> : null}
+											filter=".drag-ignore"
+											onEnd={dragend}
+											modelValue={dragList.value}
+											item-key="dataIndex">
+											{{
+												item: ({ element: col, index }: any) => renderColums(col, index)
+											}}
+										</draggableComponent>}
+									</div>
+									<div class="meri-table-setting-view-footer">
+										<span class="meri-table-setting-view-footer-group">
+											{props.allExpand ? <m-checkbox modelValue={allExpandState.value} onClick={allExpandClick}>全选</m-checkbox> : null}
 
-										<m-button onClick={reset} type="link" size="small">
-											重置
-										</m-button>
-									</span>
+											<m-button onClick={reset} type="link" size="small">
+												重置
+											</m-button>
+										</span>
 
-									<span class="meri-table-setting-view-footer-group">
-										<m-button
-											class="meri-table-setting-view-footer-padding"
-											type="default"
-											size="small"
-											onClick={cancel}
-										>
-											{props.cancelText || "取消"}
-										</m-button>
-										<m-button onClick={submit} type="primary" size="small">
-											{props.confirmText || "确定"}
-										</m-button>
-									</span>
+										<span class="meri-table-setting-view-footer-group">
+											<m-button
+												class="meri-table-setting-view-footer-padding"
+												type="default"
+												size="small"
+												onClick={cancel}
+											>
+												{props.cancelText || "取消"}
+											</m-button>
+											<m-button onClick={submit} type="primary" size="small">
+												{props.confirmText || "确定"}
+											</m-button>
+										</span>
+									</div>
 								</div>
 							</div>
 						</Teleport>

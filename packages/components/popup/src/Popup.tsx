@@ -9,6 +9,7 @@ import { defineComponent, h, ref, computed, Teleport, Component, StyleValue, CSS
 import position from "../../utils/position"
 import popupProps from "./PopupProps";
 import { Rect } from '../../utils/types';
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 
 const Popup = defineComponent({
@@ -33,10 +34,12 @@ const Popup = defineComponent({
 
             return (
                 <Teleport to="body" >
-                    <div {...attrs} style={style.value}>
-                        {/* x:{x.value}
+                   <div class={getTeleportScopeClass.value}>
+                        <div {...attrs} style={style.value}>
+                            {/* x:{x.value}
                         y:{y.value} */}
-                        {slots.default?.()}
+                            {slots.default?.()}
+                        </div>
                     </div>
                 </Teleport>
             )

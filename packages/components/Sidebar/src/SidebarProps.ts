@@ -19,6 +19,9 @@ export const SidebarProps = {
 		type: Boolean as PropType<boolean>,
 		default: true
 	},
+	/**
+	 * 常驻收缩按钮，默认true，如果为false，则需要手动调用toggle方法来收缩
+	 */
 	resident: {
 		type: Boolean as PropType<boolean>,
 		default: true

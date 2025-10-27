@@ -7,18 +7,18 @@ sidebarDepth: 2
 
 # 页签 Tabs
 
-### line状态, renderSlot
+### line 状态, renderSlot
 
 <demo src="./test/line.vue" langue="vue"  title="Demo演示" desc="type为line状态下显示">
 </demo>
 
-### segment状态
+### segment 状态
 
 <demo src="./test/segment.vue" langue="vue"  title="Demo演示" desc="type为segment状态下显示">
 
 </demo>
 
-### border状态
+### border 状态
 
 <demo src="./test/border.vue" langue="vue"  title="Demo演示" desc="type为border状态下显示">
 
@@ -34,28 +34,31 @@ sidebarDepth: 2
 
 ### Attributes
 
-| 名称                    | 类型     | 可选值                                               | 默认值    | 说明                                   |
-|:----------------------|:-------|:--------------------------------------------------|:-------|:-------------------------------------|
-| model-value / v-model | String | -                                                 | -      | 选中的对象ID                              |
-| data                  | [ ]    | -                                                 | [ ]    | 选项集合 详细解释如下                          |
-| type                  | string | `line` - `segment` - `border`                     | line   | 类型                                   |
-| size                  | string | `large` - `medium` - `small`                      | medium | tabs大小，line模式下只有`large` - `medium`可选 |
-| scrollPosition        | string | `start` - `end`                                   | start  | Tab较多的时候，选中滑块滚动最终停留的位置    |
-| item-width            | string | -                                                 | -      | 每一个tabs-item的width设置                 |
-| renderSlot            | object | ` {component:component,html:string,style:object}` | -      | item中的插槽渲染                           |
-| renderPreSlot            | object | ` {component:component,html:string,style:object,iconName: string,iconSize: number,iconColor: string}` | -      | item中的前置插槽渲染
+| 名称                  | 类型   | 可选值                                                                                                | 默认值 | 说明                                             |
+| :-------------------- | :----- | :---------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------- |
+| model-value / v-model | String | -                                                                                                     | -      | 选中的对象 ID                                    |
+| data                  | [ ]    | -                                                                                                     | [ ]    | 选项集合 详细解释如下                            |
+| type                  | string | `line` - `segment` - `border`                                                                         | line   | 类型                                             |
+| backgroundColor       | string | CSS ColorValue                                                                                        | ''     | 背景颜色                                         |
+| size                  | string | `large` - `medium` - `small`                                                                          | medium | tabs 大小，line 模式下只有`large` - `medium`可选 |
+| scrollPosition        | string | `start` - `end`                                                                                       | start  | Tab 较多的时候，选中滑块滚动最终停留的位置       |
+| item-width            | string | -                                                                                                     | -      | 每一个 tabs-item 的 width 设置                   |
+| renderSlot            | object | ` {component:component,html:string,style:object}`                                                     | -      | item 中的插槽渲染                                |
+| renderPreSlot         | object | ` {component:component,html:string,style:object,iconName: string,iconSize: number,iconColor: string}` | -      | item 中的前置插槽渲染                            |
+
 ### Events
 
-| 名称     | 类型                                   | 可选值 | 默认值 | 说明     |
-|:-------|:-------------------------------------|:----|:----|:-------|
-| change | function(item: object, event: Event) | -   | -   | 点击回调事件 |
+| 名称   | 类型                                 | 可选值 | 默认值 | 说明         |
+| :----- | :----------------------------------- | :----- | :----- | :----------- |
+| change | function(item: object, event: Event) | -      | -      | 点击回调事件 |
 
 ### Tabs 方法
 
-| 名称 | 类型 | 说明                   |
-| :----- | :--- | :--------------------- |
-| setBarStyle   | -    | 计算tab宽度 |
-``` javascript
+| 名称        | 类型 | 说明          |
+| :---------- | :--- | :------------ |
+| setBarStyle | -    | 计算 tab 宽度 |
+
+```javascript
 // 单个对象
 export type Item = {
     id: string;

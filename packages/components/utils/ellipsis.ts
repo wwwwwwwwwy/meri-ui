@@ -2,7 +2,7 @@
  * @Author: Devin
  * @Date: 2022-06-16 17:57:03
  * @LastEditors: chenpeng1 chenpeng1@persagy.com
- * @LastEditTime: 2025-01-08 13:58:29
+ * @LastEditTime: 2025-06-03 11:36:18
  */
 import { createApp, h, nextTick, ref } from 'vue'
 import Popover from '../popover/src/Popover'
@@ -83,6 +83,7 @@ const handleFun = (el: any, binding: any) => {
 					appdenTo: 'body',
 					...options,
 					class: ['ellipsis-popover', ...(options.class || [])],
+					title: '',
 					onMouseEnter: () => {
 						if (options?.enterable == undefined || options?.enterable) {
 							clearTimeout(levelTimer)

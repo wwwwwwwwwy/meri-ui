@@ -60,7 +60,26 @@
 	}
 
 	&.m-switch-small {
-		transform: scale(0.7);
+		// transform: scale(0.7);
+		.m-switch__content {
+			height: 14px;
+			width: 28px;
+			&_circle {
+				width: 10px;
+				height: 10px;
+				top: 1px;
+			}
+		}
+	}
+
+	&.m-switch-small&.is-checked {
+		.m-switch__content {
+			&_circle {
+				left: 100%;
+				margin-left: -11px;
+			}
+		}
+		
 	}
 }
 

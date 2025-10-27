@@ -51,6 +51,15 @@ app.use(Button).mount('#app');
 app.config.globalProperties.$message = message;
 ```
 
+### teleport 统一添加项目样式类
+
+```
+import { setTeleportScopeClass } from "meri-plus"
+
+setTeleportScopeClass('meri-plus-docs');
+app.use(meri);
+```
+
 ### 局部注册组件
 此种方式需要分别注册组件子组件，如 Button、ButtonGroup，并且注册后仅在当前组件中有效。所以我们推荐使用上述两种方式。
 

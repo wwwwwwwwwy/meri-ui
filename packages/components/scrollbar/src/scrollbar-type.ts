@@ -47,13 +47,21 @@ export const scrollbarProps = {
 		type: String,
 		default: 'transparent'
 	},
-	barSize: {
+	barYSize: {
 		type: String,
 		default: '6px'
 	},
-	barHoverString: {
+	barYHoverSize: {
 		type: String,
 		default: '8px'
+	},
+	barXSize: {
+		type: String,
+		default: '12px'
+	},
+	barXHoverSize: {
+		type: String,
+		default: '16px'
 	},
 	thumbColor: {
 		type: String,

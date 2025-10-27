@@ -6,6 +6,7 @@ import color from "../../utils/color";
 import { onClickOutside, useMutationObserver } from '@vueuse/core'
 import { useZIndex } from '../../utils/z-index'
 import { watch } from 'vue'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 const DrawerProps = {
 	//组件是否显示
 	show: {
@@ -185,64 +186,66 @@ const Drawer = defineComponent({
 			console.log(props.footFixed)
 			return (
 				<Teleport to="body">
-					<Transition name="m-drawer">
-						{props.show || props.modelValue ? (
-							<div
-								class={['m-drawer', props.drawerClass]}
-								style={[{ 'z-index': zIndex }]}
-							>
-								{/* 遮罩层 */}
-								{props.shadow ? (
-									<div
-										className="m-drawer-mask"
-										onClick={clickShadow}
-										style={{ height: props.height ? props.height : '100%' }}
-									></div>
-								) : (
-									''
-								)}
+					<div class={getTeleportScopeClass.value}>
+						<Transition name="m-drawer">
+							{props.show || props.modelValue ? (
 								<div
-									class="m-drawer-container"
-									ref={drawerRef}
-									style={{
-										width: props.width ? props.width : 'auto',
-										height: props.height ? props.height : '100%'
-									}}
+									class={['m-drawer', props.drawerClass]}
+									style={[{ 'z-index': zIndex }]}
 								>
-									{/* 头部 */}
-									<div className="m-drawer-container-header">
-										<span class={titleClassList}>
-											{slots.title ? slots.title() : props.title}
-										</span>
-										<span className="m-drawer-container-header-icon" onclick={onCloseDrawer}>
-											{/* color={color.gray[500]} */}
-											{slots.icon ? slots.icon() : <IconMeriActionClose size={20} />}
-										</span>
-									</div>
-									{/* 内容部分 */}
+									{/* 遮罩层 */}
+									{props.shadow ? (
+										<div
+											className="m-drawer-mask"
+											onClick={clickShadow}
+											style={{ height: props.height ? props.height : '100%' }}
+										></div>
+									) : (
+										''
+									)}
 									<div
-										ref={contentRef}
-										class={['m-drawer-container-content', props.footFixed ? 'draw_fixed' : '']}
+										class="m-drawer-container"
+										ref={drawerRef}
+										style={{
+											width: props.width ? props.width : 'auto',
+											height: props.height ? props.height : '100%'
+										}}
 									>
-										{slots.content ? slots.content() : null}
+										{/* 头部 */}
+										<div className="m-drawer-container-header">
+											<span class={titleClassList}>
+												{slots.title ? slots.title() : props.title}
+											</span>
+											<span className="m-drawer-container-header-icon" onclick={onCloseDrawer}>
+												{/* color={color.gray[500]} */}
+												{slots.icon ? slots.icon() : <IconMeriActionClose size={20} />}
+											</span>
+										</div>
+										{/* 内容部分 */}
+										<div
+											ref={contentRef}
+											class={['m-drawer-container-content', props.footFixed ? 'draw_fixed' : '']}
+										>
+											{slots.content ? slots.content() : null}
 
-										{!props.footFixed ? (
-											<div class={['m-drawer-container-footer-follow']}>
+											{!props.footFixed ? (
+												<div class={['m-drawer-container-footer-follow']}>
+													{slots.handle ? slots.handle() : null}
+												</div>
+											) : null}
+										</div>
+										{slots.handle && props.footFixed ? (
+											<div class={['m-drawer-container-footer', classList]}>
 												{slots.handle ? slots.handle() : null}
 											</div>
 										) : null}
 									</div>
-									{slots.handle && props.footFixed ? (
-										<div class={['m-drawer-container-footer', classList]}>
-											{slots.handle ? slots.handle() : null}
-										</div>
-									) : null}
 								</div>
-							</div>
-						) : (
-							''
-						)}
-					</Transition>
+							) : (
+								''
+							)}
+						</Transition>
+					</div>
 				</Teleport>
 			)
 		}

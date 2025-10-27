@@ -95,7 +95,7 @@ const Button = defineComponent({
 				small: 13
 			}
 			let iconSize = props.iconSize ? props.iconSize : iconSizeEum[props.size]
-			const CurrenIcon = components[attrs.icon]
+			const CurrenIcon = components[props.icon]
 
 			const loading = props.loading ? (
 				props.type == 'link' ? (
@@ -155,14 +155,14 @@ const Button = defineComponent({
 				)
 			) : null
 			let icon = null
-			if (props.type == 'icon' && attrs.icon) {
+			if (props.type == 'icon' && props.icon) {
 				icon = (
 					<div class="m-button-icon">
 						{' '}
 						<CurrenIcon class="svg" size={iconSize}></CurrenIcon>{' '}
 					</div>
 				)
-			} else if (attrs.icon) {
+			} else if (props.icon) {
 				icon = (
 					<div
 						class={[

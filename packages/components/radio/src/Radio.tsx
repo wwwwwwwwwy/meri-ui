@@ -20,7 +20,7 @@ const CheckboxProps = {
 	},
 	size: {
 		type: Number as PropType<number>,
-		default: 16
+		default: 14
 	},
 	label: {
 		type: [String, Number, Boolean] as PropType<string | number | boolean>,

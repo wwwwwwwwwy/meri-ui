@@ -396,6 +396,14 @@ export const settingCancelText = {
 	default: ''
 }
 
+/**
+ * 最后一级灰色
+ */
+export const lastStageGray = {
+	type: Boolean as PropType<boolean>,
+	default: true
+}
+
 export default {
 	checkbox,
 	disableSelectAll,
@@ -425,5 +433,6 @@ export default {
 	settingAllExpand,
 	settingConfirmText,
 	settingCancelText,
-	disableSelectAllText
+	disableSelectAllText,
+	lastStageGray
 }

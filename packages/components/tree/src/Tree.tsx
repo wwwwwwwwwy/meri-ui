@@ -1,291 +1,397 @@
 /*
  * @Autor: gaoming
  * @LastEditors: 高铭 gaoming@persagy.com
- * @LastEditTime: 2025-04-27
+ * @LastEditTime: 2025-06-10
  * @Description:
  * @Date: 2023-11-13
  * @FilePath: \meri-ui\packages\components\tree\src\Tree.tsx
  */
-import { templateRef, useEventListener,useVirtualList,UseVirtualListItem,useElementSize,useTemplateRefsList,useIntersectionObserver,useElementVisibility } from '@vueuse/core';
-import { defineComponent, h, ref ,Transition,PropType,toRaw, Ref, VNode, computed,Fragment,watch, nextTick,reactive,onMounted, watchEffect, inject, ComputedRef } from 'vue';
-import treeProps, {selectIds, TreeNode} from "./TreeProps"
-// import '../styles/index.less'
+import { templateRef, useEventListener, useVirtualList, UseVirtualListItem, useElementSize } from '@vueuse/core';
+import { defineComponent, h, ref, Transition, PropType, toRaw, Ref, VNode, computed, Fragment, watch, nextTick, reactive, watchEffect, ComputedRef } from 'vue';
+import treeProps, { selectIds, TreeNode, TreeExpose } from "./TreeProps"
 import Checkbox from '../../checkbox/src/Checkbox';
-import {State} from'../../checkbox/src/CheckboxProps'
-import {IconMeriComponentArrowDown,IconMeriComponentButtonGrey} from 'meri-icon'
-import _, { isEqual,cloneDeep,escapeRegExp } from 'lodash'
-import { FormItemContextKey } from '../../utils/injectionKey';
-import {vEllipsis} from '../../utils/ellipsis'
+import { State } from '../../checkbox/src/CheckboxProps'
+import { IconMeriComponentArrowDown, IconMeriComponentButtonGrey } from 'meri-icon'
+import _, { isEqual, cloneDeep, escapeRegExp } from 'lodash'
+import { vEllipsis } from '../../utils/ellipsis'
 import MScrollbar from '../../scrollbar'
+import { updateParentCheckedState } from '../../utils/tree'
 const Tree = defineComponent({
     name: "Tree",
     props: treeProps,
-    emits: ["focus", "blur", "update:modelValue","change","currentChange","comfirmInit","nodeClick","nodeEnter","nodeLeave","nodeCollapse","nodeExpand"],
+    emits: ["focus", "blur", "update:modelValue", "change", "currentChange", "comfirmInit", "nodeClick", "nodeEnter", "nodeLeave", "nodeCollapse", "nodeExpand"],
     directives: {
         ellipsis: vEllipsis
     },
-    setup(props, { slots, attrs, emit }) {
-        const FormItemContext = inject(FormItemContextKey, undefined)
-        //获取容器高度赋值给虚拟列表
+    setup(props, { slots, emit, expose }) {
+        /**
+         * el Tree 组件RootDOM (获取容器高度赋值给虚拟列表)
+         */
         const mTree = templateRef<HTMLElement>('mTree', null)
+        /**
+         * 树组件高度
+         */
         const treeHeight = props.height || reactive(useElementSize(mTree)).height
+        /**
+         * 树组件classNames
+         */
         const classNames = ref(new Set(['m-tree']));
-        const source:Ref<TreeNode[]> = ref([])
-        //节点props字段处理
+        /**
+         * props.data 数据的镜像数据
+         */
+        const source: Ref<TreeNode[]> = ref([])
+        /**
+         * 扁平后的列表
+         */
+        const nodeList: Ref<TreeNode[]> = ref([])
+        /**
+         * Item 的 lable 字段（用于显示文字）
+         */
         const nodeLabel = props.props.label || 'name'
+        /**
+         * Item 的 children 字段（用于子节点）
+         */
         const nodeChildren = props.props.children || 'children'
+        /**
+         * Item 的 classNames 字段（用于节点样式）
+         */
         const nodeClassNames = ref(new Set(['m-tree-node']));
-        if(props.props.class){
+        if (props.props.class) {
             nodeClassNames.value.add(props.props.class)
         }
-        //当前高亮节点
-        const currentNode:Ref<TreeNode|null> = ref(null)
+        /**
+         * 当前选中的节点（单选模式下 用于高亮显示）
+         */
+        const currentNode: Ref<TreeNode | null> = ref(null)
 
-        const selected:Ref<Set<TreeNode>> = ref(new Set())
-        const searchSelected:Ref<Set<TreeNode>> = ref(new Set())
-        //当前选中节点
-        const currentSelectNode:Ref<TreeNode|null> = ref(null)
+        /**
+         * 已经选中的Item集合 (多选模式下)
+         */
+        const selected: Ref<Set<TreeNode>> = ref(new Set<TreeNode>())
+        /**
+         * 搜索结果
+         */
+        const searchSelected: Ref<Set<TreeNode>> = ref(new Set<TreeNode>())
+        // //当前选中节点
+        // const currentSelectNode: Ref<TreeNode | null> = ref(null)
+        /**
+         * 记录树形结构的最大层级
+         */
         const maxLv = ref(0)
-        //将树扁平化转为一维数组，解决虚拟列表问题
-        const flatten = (list:Array<TreeNode>,lv:number,parent:TreeNode|null)=>{
-            let arr:Array<TreeNode> = []
-            list.forEach((node)=>{
-                maxLv.value = Math.max(maxLv.value,lv)
+        /**
+         * 将树扁平化转为一维数组，解决虚拟列表问题
+         * @param list 树形结构数据
+         * @param lv 层级(默认 0)
+         * @param parent 父节点（默认null）
+         * @returns 扁平化后的数组 (初始化 lv、parent、disabled、visible 树形 )
+         */
+        const flatten = (list: Array<TreeNode>, lv: number = 0, parent: TreeNode | null = null) => {
+            let arr: Array<TreeNode> = []
+            list.forEach((node) => {
+                // 每次保存最大的层级
+                maxLv.value = Math.max(maxLv.value, lv)
+                // 保存当前层级
                 node.lv = lv
-                if(!('visible' in node)){
-                    node.visible = props.defaultExpandAll || lv===0
+                // 如果当前节点没有设置 visible 属性
+                if (!('visible' in node)) {
+                    // 如果配置了默认展开全部 或者 当前层级为0 则默认展开
+                    node.visible = props.defaultExpandAll || lv === 0
                 }
+                // 保存父节点
                 node.parent = parent
+                // 如果当前节点没有设置 disabled 属性 则默认禁用
                 node.disabled = node.disabled || node.uncheckable || false
+                // 将当前节点添加到数组中
                 arr.push(node)
-                if(node[nodeChildren]&&node[nodeChildren].length){
-                    arr = [...arr,...flatten(node[nodeChildren],lv+1,node)]
+                // 如果当前节点有子节点，则递归扁平化子节点
+                if (node[nodeChildren] && node[nodeChildren].length) {
+                    // 递归扁平化子节点
+                    arr = [...arr, ...flatten(node[nodeChildren], lv + 1, node)]
                 }
             })
             return arr
         }
-        // 展开到节点
-        const openNode = (node:TreeNode,openStatus:boolean=true)=>{
+        /**
+         * 展开至当前节点
+         * @param node 当前节点
+         * @param openStatus 是否展开（默认 true）
+         */
+        const openNode = (node: TreeNode, openStatus: boolean = true) => {
             node.visible = true
             let parent = node.parent
-            while(parent && !parent.open){
+            while (parent && !parent.open) {
                 parent.open = true
                 parent.visible = true
                 parent = parent.parent
             }
         }
-        // 全部节点展开或收起
-        const changeExpand = (openStatus:boolean=true)=>{
-            nodeList.value.forEach(node=>{
+        /**
+         * 全部节点展开或收起
+         * @param openStatus 是否展开（默认 true）
+         */
+        const changeExpand = (openStatus: boolean = true) => {
+            nodeList.value.forEach(node => {
                 node.open = !!openStatus
                 node.visible = !!openStatus
             })
         }
         // 改变节点下子级数据
-        const treeChangeField = (list:Array<TreeNode>=[],field:string,value:any,once:boolean=false) =>{
-            let ids:selectIds[] = []
-            list.map((node)=>{
+        const treeChangeField = (list: Array<TreeNode> = [], field: string, value: any, once: boolean = false) => {
+            let ids: selectIds[] = []
+            list.map((node) => {
                 //忽略禁用项
                 ids.push(node[props.nodeKey])
                 // if(!(node.disabled && ignoreDisabled)){
                 //     node[field] = value
                 // }
-                if (!(node.disabled && field === 'checked')) { 
+                if (!(node.disabled && field === 'checked')) {
                     node[field] = value
-                    if(field==='open'){
+                    if (field === 'open') {
                         node.visible = value
                     }
                 }
-                if(!once && node[nodeChildren] && node[nodeChildren].length){
-                    ids = [...ids,...treeChangeField(node[nodeChildren],field,value)]
+                if (!once && node[nodeChildren] && node[nodeChildren].length) {
+                    ids = [...ids, ...treeChangeField(node[nodeChildren], field, value)]
                 }
             })
             return ids
         }
-        const nodeList:Ref<TreeNode[]> = ref([])
-        const nodeMap:ComputedRef<TreeNode> = computed(()=>{
-            let obj = {}
-            if(nodeList.value.length>0){
-                nodeList.value.forEach((i:TreeNode)=>{
-					obj[i[props.nodeKey]]=i
-				})
+
+        /**
+         * 扁平化后的Hash 对象 (key: nodeKey, value: node)
+         */
+        const nodeMap: ComputedRef<Record<string, TreeNode>> = computed(() => {
+            let obj: Record<string, TreeNode> = {}
+            if (nodeList.value.length > 0) {
+                nodeList.value.forEach((i: TreeNode) => {
+                    obj[i[props.nodeKey]] = i
+                })
             }
             return obj
         })
-        const updateSource = ()=>{
+        /**
+         * 根据props.data 更新source和nodeList
+         */
+        const updateSource = () => {
             source.value = props.data
-            nodeList.value = flatten(source.value,0,null)
+            nodeList.value = flatten(source.value, 0, null)
         }
-        props.modelValue.forEach(item=>{
-            let target = nodeList.value.find(i=>{
-                return i[props.nodeKey]===item
+        /**
+         * 根据props.modelValue 更新selected
+         */
+        props.modelValue.forEach(item => {
+            let target = nodeList.value.find(i => {
+                return i[props.nodeKey] === item
             })
             target && selected.value.add(target)
         })
-        // 处理父级勾选状态
-        const updateTree = ()=>{
-            const findTarget = (list:Array<TreeNode>)=>{
-                for(let i = 0;i<list.length;i++){
-                    let item = list[i]
-                    let children:Array<TreeNode> = item[nodeChildren]
-                    if(children && children.length){
-                        findTarget(children)
-                        let num = 0
-                        children.some((i:TreeNode)=>{
-                            //正常节点判断勾选状态
-                            if(i.checked ==='notNull'){
-                                num=-1
-                                return true
-                            }else if(i.checked === 'checked'){
-                                num++
-                            }
-                        })
-                        let list = children
-                        if(num===0){
-                            item.checked = 'uncheck'
-                        }else if(num<0 || num!==list.length){
-                            item.checked = 'notNull'
-                        }else{
-                            item.checked = 'checked'
-                        }
-                    }
-                }
-            }
-            findTarget(source.value)
+        /**
+         * 根据子节点的 checked 状态更新父节点的 checked 状态
+         */
+        const updateTree = () => {
+            source.value = updateParentCheckedState(source.value, nodeChildren)
         }
-        // 更新选中节点信息
-        const updateSelected = ()=>{
+        /**
+         *  跟根据list 中的选中状态更新 selected 的值
+         */
+        const updateSelected = () => {
             selected.value.clear()
-            const changeSelected = (list:Array<TreeNode>)=>{
-                list.forEach((node:TreeNode)=>{
-                    if(node.checked==='checked' || (node.checked==='notNull' && props.notNull)){
-                        if(props.multiple && !props.checkStrictly){
-                            if(!node[nodeChildren]?.length){
+            const changeSelected = (list: Array<TreeNode>) => {
+                list.forEach((node: TreeNode) => {
+                    if (node.checked === 'checked' || (node.checked === 'notNull' && props.notNull)) {
+                        if (props.multiple && !props.checkStrictly) {
+                            if (!node[nodeChildren]?.length) {
                                 selected.value.add(node)
                             }
-                        }else if(!(props.lastStage && node[nodeChildren]?.length) || !node.disabled){
+                        } else if (!(props.lastStage && node[nodeChildren]?.length) || !node.disabled) {
                             selected.value.add(node)
                         }
                     }
-                    if(node[nodeChildren] && node[nodeChildren].length){
+                    if (node[nodeChildren] && node[nodeChildren].length) {
                         changeSelected(node[nodeChildren])
                     }
                 })
             }
             changeSelected(source.value)
         }
-        // 节点点击事件
-        const emitNodeClick = (node:TreeNode)=>{
+        /**
+         * 节点点击事件 触发 nodeClick 事件
+         * @param node 当前节点
+         */
+        const emitNodeClick = (node: TreeNode) => {
             emit("nodeClick", node)
         }
         //触发change事件
-        const emitChange = (node?:TreeNode)=>{
+        const emitChange = (node?: TreeNode) => {
             let allSelected = Array.from(toRaw(selected.value))
-            // debugger
-            // allSelected = props.checkStrictly?allSelected:props.returnParentNode?allSelected:allSelected.filter((node:TreeNode)=>!node[nodeChildren] || node[nodeChildren].length<1)
-            currentSelectNode.value = node || null
-            let ids = allSelected.map((node)=>node[props.nodeKey])
+            // 当前选中的ID数组
+            let ids = allSelected.map((node) => node[props.nodeKey])
+            // 可能包含的父级节点的ID数组
             let changeIds = cloneDeep(ids)
-            if(!props.checkStrictly && props.returnParentNode){
-                let list:Array<{lv:number,v:string}> = []
+            if (!props.checkStrictly && props.returnParentNode) {
+                let list: Array<{ lv: number, v: string }> = []
                 allSelected.forEach(item => {
-                    list.push({lv:item.lv,v:item[props.nodeKey]})
+                    list.push({ lv: item.lv, v: item[props.nodeKey] })
                     let parent = item.parent
-                    while(parent && parent.checked==='checked'){
+                    while (parent && parent.checked === 'checked') {
                         // if(parent.checked==='checked' || (parent.checked==='notNull' && props.notNull)){
-                        list.push({lv:parent.lv,v:parent[props.nodeKey]})
+                        list.push({ lv: parent.lv, v: parent[props.nodeKey] })
                         parent = parent.parent
                     }
                 });
-                changeIds = [...new Set(list.sort((a,b)=>a.lv-b.lv).map(i=>i.v))]
+                changeIds = [...new Set(list.sort((a, b) => a.lv - b.lv).map(i => i.v))]
             }
-            let changeNode = node
-            if(!changeNode){
-                changeNode = []
-                selected.value.forEach((node)=>{
-                    (changeNode as TreeNode[]).push(node)
-                })
-                if(!props.multiple){
+            let changeNode: TreeNode[] | TreeNode | undefined = node
+            if (!changeNode) {
+                changeNode = Array.from(selected.value);
+                if (!props.multiple) {
                     changeNode = changeNode[0]
                 }
             }
-            emit("change", changeIds, changeNode,node)
-            emit("update:modelValue",ids)
-            if(props.isTreeSelect && !node){
+            // 返回当前改动的节点
+            emit("change", changeIds, changeNode, node)
+
+            // 更新modelValue
+            emit("update:modelValue", props.isTreeSelect ? changeIds : ids);
+
+            if (props.isTreeSelect && !node) {
                 emit("comfirmInit")
             }
         }
-        //处理已选中节点状态
-        const changeSelectedNode = () =>{
-            treeChangeField(source.value,'checked','uncheck')
-            for(let i = 0;i<props.modelValue.length;i++){
+
+        /**
+         * 判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
+         * @param node 目标节点
+         * @returns 滚动位置
+         */
+        const scrollToSelected = (node?: TreeNode): Promise<number> => {
+            return new Promise((resolve) => {
+                currentNode.value = null
+                let firstNode = Array.from(selected.value).find(i => {
+                    // 第一个有效选中项(非lastStage情况下第一个节点;其余情况第一个叶节点)
+                    return !props.lastStage || !i[nodeChildren]?.length
+                })
+                let current = node || firstNode
+                if (!current) {
+                    resolve(0)
+                    return
+                }
+                let tempList: Array<TreeNode> = []
+                while (current?.parent) {
+                    current.parent.open = true
+                    tempList = [...tempList, ...current.parent[nodeChildren]]
+                    current = current.parent
+                }
+                let maxHeight: number = props.isTreeSelect ? props.maxScrollHeight : treeHeight
+                if (props.virtual) {
+                    tempList.forEach((i) => i.visible = true)
+                    nextTick(() => {
+                        try {
+                            let index = (list.value.find((k: UseVirtualListItem<TreeNode>) => k.data === firstNode) as UseVirtualListItem<TreeNode>).index
+                            if (index * props.itemHeight > maxHeight) {
+                                scrollTo(index)
+                                resolve(index * props.itemHeight)
+                            } else {
+                                resolve(0)
+                            }
+                        } catch (error) {
+                            resolve(0)
+                        }
+                    })
+                } else {
+                    nextTick(() => {
+                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]]?.offsetTop || 0
+                        if (top > maxHeight) {
+                            mTree.value.scrollTo(0, top)
+                            resolve(top)
+                        } else {
+                            resolve(0)
+                        }
+                    })
+                }
+            })
+        }
+        /**
+         * 通过 props.modelValue 更新props.data 的 checked 状态
+         */
+        const changeSelectedNode = () => {
+            treeChangeField(source.value, 'checked', 'uncheck')
+            let firstNode = null
+            /**
+             * 处理所有的末级节点，将已经选中的末级节点 checked 状态设置为 checked
+             */
+            for (let i = 0; i < props.modelValue.length; i++) {
                 let id = props.modelValue[i]
                 let target = nodeMap.value[id] as TreeNode
                 //如果父子关联 删除父级 子级同步删除
-                if(target){
-                    if(!props.checkStrictly && props.multiple && !props.lastStage){
+                if (target) {
+                    if (!props.checkStrictly && props.multiple && !props.lastStage) {
                         //逻辑修改父子联动情况下数据处理
-                        if(!target[nodeChildren]?.length){
+                        if (!target[nodeChildren]?.length) {
                             target.checked = 'checked'
                         }
-                    }else{
-                            target.checked = 'checked'
+                    } else {
+                        target.checked = 'checked'
                     }
                     // 当前选中节点展开，如果配置currentExpand为false或者为虚拟列表 则不展开选中项
-                    if(props.selectedExpand && !props.virtual){
+                    if (props.selectedExpand && !props.virtual) {
                         openNode(target)
+                    }
+                    if (!firstNode) {
+                        firstNode = target
                     }
                 }
             }
-            if(!props.checkStrictly && props.multiple && !props.lastStage){
+            if (!props.checkStrictly && props.multiple && !props.lastStage) {
                 updateTree()
             }
             let oldSelected = cloneDeep(selected.value)
             updateSelected()
-            if(!isEqual(oldSelected,selected.value)){
+            if (!isEqual(oldSelected, selected.value)) {
                 emitChange()
             }
+            firstNode && scrollToSelected(firstNode)
         }
         changeSelectedNode()
 
         //节点点击事件
         //更新当前节点信息
-        const updateCurrentNode = (node?:TreeNode | undefined)=>{
+        const updateCurrentNode = (node?: TreeNode | undefined) => {
             // 如果没有节点信息 查询高亮节点是否存在
-            if(!node){
-                if(props.highlightItem && typeof props.highlightItem ==='string'){
-                    node = nodeList.value.find(node=>node[props.nodeKey]===props.highlightItem)
-                    if(!node){
+            if (!node) {
+                if (props.highlightItem && typeof props.highlightItem === 'string') {
+                    node = nodeList.value.find(node => node[props.nodeKey] === props.highlightItem)
+                    if (!node) {
                         return
                     }
-                }else{
+                } else {
                     return
                 }
             }
-            if(currentNode.value === node){
+            if (currentNode.value === node) {
                 return
             }
             // 配置禁用节点禁用高亮后 阻止交互
-            if(!props.highlightDisabled && node.disabled){
+            if (!props.highlightDisabled && node.disabled) {
                 return
             }
             // 当前高亮节点展开父节点
             openNode(node)
             currentNode.value = node
-            emit('currentChange',node)
+            emit('currentChange', node)
         }
         //全部展开菜单
-        watch(()=>props.data,(newVal,oldVal)=>{
-            if(!isEqual(newVal,source.value)){
+        watch(() => props.data, (newVal, oldVal) => {
+            if (!isEqual(newVal, source.value)) {
                 // 更新数据源
                 updateSource()
                 // 若配置全部展开 则修改节点展开状态
-                if(props.defaultExpandAll){
-                    treeChangeField(source.value,'open',true)
-                }else{
+                if (props.defaultExpandAll) {
+                    treeChangeField(source.value, 'open', true)
+                } else {
                     // 根据父级节点展开状态展开节点
-                    nodeList.value.forEach((node:TreeNode)=>{
-                        if(node.parent && node.parent.open){
+                    nodeList.value.forEach((node: TreeNode) => {
+                        if (node.parent && node.parent.open) {
                             openNode(node)
                         }
                     })
@@ -294,77 +400,24 @@ const Tree = defineComponent({
                 props.dataAutoSelect && changeSelectedNode()
                 updateCurrentNode()
             }
-        },{immediate:true,deep:true})
+        }, { immediate: true, deep: true })
 
         //监听modelValue变化
-        watch(()=>props.modelValue,(newVal,oldVal)=>{
-            let oldSelected = Array.from(selected.value).map(i=>i[props.nodeKey])
-            if(!isEqual(newVal,oldSelected)){
-                // treeChangeField(source.value,'checked','uncheck')
-                // for(let i = 0;i<props.modelValue.length;i++){
-                //     let id = props.modelValue[i]
-                //     let target = nodeList.value.find((node:TreeNode)=>node[props.nodeKey]===id) as TreeNode
-                //     //如果父子关联 删除父级 子级同步删除
-                //     if(target){
-                //         if(!props.checkStrictly && props.multiple && !props.lastStage){
-                //             // if(props.returnParentNode){
-                //             //     if(target.parent && (!props.modelValue.includes(target.parent[props.nodeKey]) || target.parent.checked==='uncheck')){
-                //             //         target.checked = 'uncheck'
-                //             //     }else{
-                //             //         if(target[nodeChildren]?.length){
-                //             //             let num = 0;
-                //             //             let children:Array<TreeNode> = target[nodeChildren]
-                //             //             children.forEach((node:TreeNode)=>{
-                //             //                 if(props.modelValue.includes(node[props.nodeKey])){
-                //             //                     num++
-                //             //                 }
-                //             //             })
-                //             //             let list = props.ignoreDisabled?children.filter(k=>!k.disabled):children
-                //             //             if(num===0){
-                //             //                 target.checked = 'uncheck'
-                //             //             }else if(num<0 || num!==list.length){
-                //             //                 target.checked = 'notNull'
-                //             //             }else{
-                //             //                 target.checked = 'checked'
-                //             //             }
-
-                //             //         }else{
-                //             //             target.checked = 'checked'
-                //             //         }
-                //             //     }
-                //             // }else{
-                //             //     !target[nodeChildren]?.length && (target.checked = 'checked')
-                //             // }
-
-                //             //逻辑修改父子联动情况下数据处理
-                //             if(!target[nodeChildren]?.length){
-                //                 target.checked = 'checked'
-                //             }
-                //         }else{
-                //             target.checked = 'checked'
-                //         }
-                //     }
-                // }
-                // if(!props.checkStrictly && props.multiple && !props.lastStage){
-                //     updateTree()
-                // }
-                // let oldSelected = cloneDeep(selected.value)
-                // updateSelected()
-                // if(!isEqual(oldSelected,selected.value)){
-                //     emitChange()
-                // }
+        watch(() => props.modelValue, (newVal, oldVal) => {
+            let oldSelected = Array.from(selected.value).map(i => i[props.nodeKey])
+            if (!isEqual(newVal, oldSelected)) {
                 changeSelectedNode()
             }
-        },{immediate:false,deep:true})
+        }, { immediate: false, deep: true })
 
 
         //判断当前节点下可选项是否全部选中
-        const allChecked = (node:TreeNode)=>{
-            return node[nodeChildren].every((item:TreeNode)=>{
-                if(!item.disabled && (!item.checked || item.checked==='uncheck')){
+        const allChecked = (node: TreeNode) => {
+            return node[nodeChildren].every((item: TreeNode) => {
+                if (!item.disabled && (!item.checked || item.checked === 'uncheck')) {
                     return false
                 }
-                if(item[nodeChildren]){
+                if (item[nodeChildren]) {
                     return allChecked(item)
                 }
                 return true
@@ -381,66 +434,67 @@ const Tree = defineComponent({
         })
 
 
-        watch(()=>props.highlightItem,(newVal,oldSelected)=>{
-            let oldVal = currentNode.value?currentNode.value[props.nodeKey]:''
-            if(!isEqual(newVal,oldVal) && newVal && typeof newVal ==='string'){
-                let target =nodeList.value.find(node=>node[props.nodeKey]===newVal)
-                if(target){
+        watch(() => props.highlightItem, (newVal, oldSelected) => {
+            debugger;
+            let oldVal = currentNode.value ? currentNode.value[props.nodeKey] : ''
+            if (!isEqual(newVal, oldVal) && newVal && typeof newVal === 'string') {
+                let target = nodeList.value.find(node => node[props.nodeKey] === newVal)
+                if (target) {
                     updateCurrentNode(target)
                 }
             }
-        },{immediate:true,deep:true})
+        }, { immediate: true, deep: true })
 
-        watch(()=>props.filterValue,(newVal,oldVal)=>{
-            if(!isEqual(newVal,oldVal) && !newVal){
-                Array.from(searchSelected.value).forEach(node=>{
-                    if(node.checked==='checked'){
+        watch(() => props.filterValue, (newVal, oldVal) => {
+            if (!isEqual(newVal, oldVal) && !newVal) {
+                Array.from(searchSelected.value).forEach(node => {
+                    if (node.checked === 'checked') {
                         openNode(node)
                     }
                 })
                 searchSelected.value.clear()
             }
-        },{deep:true})
-        watch(()=>props.filterNodeMethod,(newVal,oldVal)=>{
-            if(!isEqual(newVal,oldVal) && !newVal){
-                Array.from(searchSelected.value).forEach(node=>{
-                    if(node.checked==='checked'){
+        }, { deep: true })
+        watch(() => props.filterNodeMethod, (newVal, oldVal) => {
+            if (!isEqual(newVal, oldVal) && !newVal) {
+                Array.from(searchSelected.value).forEach(node => {
+                    if (node.checked === 'checked') {
                         openNode(node)
                     }
                 })
                 searchSelected.value.clear()
             }
-        },{deep:true})
+        }, { deep: true })
         //操作父级展开操作
-        const handleOpen =async (node:TreeNode)=>{
+        const handleOpen = async (node: TreeNode) => {
             // let field = props.searchAsTree && (props.filterValue || props.filterNodeMethod)?'_tree_search_isOpen':'open'
             // const showSearch = typeof props.filterNodeMethod==='function'?props.filterValue:props.filterNodeMethod || props.filterValue
-            let field = hasFilter.value && props.searchAsTree && searchTreeData.value.length>0?'_tree_search_isOpen':'open'
-            const open = ()=>{
-                if(node[nodeChildren]?.length){
-                    emit(node[field]?'nodeCollapse':'nodeExpand',node)
+            let field = hasFilter.value && props.searchAsTree && searchTreeData.value.length > 0 ? '_tree_search_isOpen' : 'open'
+            const open = () => {
+                if (node[nodeChildren]?.length) {
+                    emit(node[field] ? 'nodeCollapse' : 'nodeExpand', node)
                     node[field] = !node[field]
-                    if(node[field]){
-                        treeChangeField(node[nodeChildren],'visible',true,true)
-                    }else{
-                        treeChangeField(node[nodeChildren],'visible',false,false)
-                        treeChangeField(node[nodeChildren],field,false,false)
+                    if (node[field]) {
+                        treeChangeField(node[nodeChildren], 'visible', true, true)
+                    } else {
+                        treeChangeField(node[nodeChildren], 'visible', false, false)
+                        treeChangeField(node[nodeChildren], field, false, false)
                     }
                 }
             }
             // // 此处添加逻辑判断lazy情况下调用load方法
-            if(props.lazy && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)){
-                if(props.load){
+            if (props.lazy && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)) {
+                if (props.load) {
                     node._tree_lazy_loading = true
-                    props.load(node,(children:TreeNode[])=>{
-                        if(Array.isArray(children)){
+                    props.load(node, (children: TreeNode[]) => {
+                        if (Array.isArray(children)) {
                             node[nodeChildren] = children
                         }
                         node._tree_lazy_isLoaded = true
                         node._tree_lazy_loading = false
                         // 多选且父子联动情况下 同步勾选状态
-                        if(props.multiple && !props.checkStrictly && node.checked==='checked'){
-                            treeChangeField([node],'checked','checked')
+                        if (props.multiple && !props.checkStrictly && node.checked === 'checked') {
+                            treeChangeField([node], 'checked', 'checked')
                             updateTree()
                             updateSelected()
                             emitChange()
@@ -448,65 +502,65 @@ const Tree = defineComponent({
                         open()
                     })
                 }
-            }else{
+            } else {
                 open()
             }
         }
-        const hasChildren = (node:TreeNode)=>{
-            if(props.lazy){
+        const hasChildren = (node: TreeNode) => {
+            if (props.lazy) {
                 // 加载后且无子节点
-                if(node._tree_lazy_isLoaded){
+                if (node._tree_lazy_isLoaded) {
                     return !!node[nodeChildren]?.length
-                }else{
+                } else {
                     return node.hasOwnProperty(nodeChildren)
                 }
-            }else{
+            } else {
                 return node[nodeChildren]?.length
             }
         }
         //两套点击事件处理方式
-        const clickTypeOne = (e:Event,node:TreeNode,type:string)=>{
-            if(node.disabled && !hasChildren(node))return
-            if((node.uncheckable && hasChildren(node)) || ((node.hideCheckbox && props.multiple))){
+        const clickTypeOne = (e: Event, node: TreeNode, type: string) => {
+            if (node.disabled && !hasChildren(node)) return
+            if ((node.uncheckable && hasChildren(node)) || ((node.hideCheckbox && props.multiple))) {
                 handleOpen(node)
                 return
             }
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
-                    if(props.detachHoverAction && !props.lastStage){
+                    if (props.detachHoverAction && !props.lastStage) {
                         let className = (e.target as HTMLElement)?.className
-                        if(className.includes('m-tree-node__content') || className.includes('icon')){
+                        if (className.includes('m-tree-node__content') || className.includes('icon')) {
                             return
                         }
                     }
-                    if(!props.multiple){
-                        if(props.lastStage && hasChildren(node)){
+                    if (!props.multiple) {
+                        if (props.lastStage && hasChildren(node)) {
                             // node.open = !node.open
                             handleOpen(node)
-                        }else{
-                            if(node.disabled || props.readonly){
+                        } else {
+                            if (node.disabled || props.readonly) {
                                 emitNodeClick(node)
                                 return
                             }
-                            selected.value.forEach((node:TreeNode)=>node.checked='uncheck')
+                            selected.value.forEach((node: TreeNode) => node.checked = 'uncheck')
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
-                            if(props.isTreeSelect){
+                            if (props.isTreeSelect) {
                                 scrollToSelected(node)
                             }
                             emitChange(node)
                         }
-                    }else{
-                        if(props.lastStage){
-                            if(hasChildren(node)){
+                    } else {
+                        if (props.lastStage) {
+                            if (hasChildren(node)) {
                                 handleOpen(node)
-                            }else{
-                                !node.disabled && !props.readonly && clickCheckbox(node,e)
+                            } else {
+                                !node.disabled && !props.readonly && clickCheckbox(node, e)
                             }
-                        }else{
-                            !node.disabled && !props.readonly && clickCheckbox(node,e)
+                        } else {
+                            !node.disabled && !props.readonly && clickCheckbox(node, e)
                         }
                     }
                     emitNodeClick(node)
@@ -518,36 +572,36 @@ const Tree = defineComponent({
                     break;
             }
         }
-        const clickTypeTwo = (e:Event,node:TreeNode,type:string)=>{
-            if(node.disabled && !hasChildren(node))return
+        const clickTypeTwo = (e: Event, node: TreeNode, type: string) => {
+            if (node.disabled && !hasChildren(node)) return
             switch (type) {
                 case 'content':
                     updateCurrentNode(node)
-                    if(props.detachHoverAction && !props.lastStage){
+                    if (props.detachHoverAction && !props.lastStage) {
                         let className = (e.target as HTMLElement)?.className
-                        if(className.includes('m-tree-node__content') || className.includes('icon')){
+                        if (className.includes('m-tree-node__content') || className.includes('icon')) {
                             return
                         }
                     }
-                    if(!props.multiple){
-                        if(props.lastStage && hasChildren(node)){
+                    if (!props.multiple) {
+                        if (props.lastStage && hasChildren(node)) {
                             // node.open = !node.open
                             handleOpen(node)
-                        }else{
-                            if(node.disabled || props.readonly){
+                        } else {
+                            if (node.disabled || props.readonly) {
                                 emitNodeClick(node)
                                 return
                             }
-                            selected.value.forEach((node:TreeNode)=>node.checked='uncheck')
+                            selected.value.forEach((node: TreeNode) => node.checked = 'uncheck')
                             selected.value.clear()
                             node.checked = 'checked'
                             selected.value.add(node)
-                            if(props.isTreeSelect){
+                            if (props.isTreeSelect) {
                                 scrollToSelected(node)
                             }
                             emitChange(node)
                         }
-                    }else{
+                    } else {
                         // if(props.lastStage){
                         //     handleOpen(node)
                         // }
@@ -563,29 +617,29 @@ const Tree = defineComponent({
                     break;
             }
         }
-        const clickItem=(e:Event,node:TreeNode,type:string)=>{
-            props.detachCheckAction?clickTypeTwo(e,node,type):clickTypeOne(e,node,type)
+        const clickItem = (e: Event, node: TreeNode, type: string) => {
+            props.detachCheckAction ? clickTypeTwo(e, node, type) : clickTypeOne(e, node, type)
         }
-        const handleClickItem = (e:Event,node:TreeNode,type:string)=>{
+        const handleClickItem = (e: Event, node: TreeNode, type: string) => {
             e.stopPropagation()
             // 节点点击前钩子函数
-            if(props.beforeClick && typeof props.beforeClick ==='function'){
-                props.beforeClick(node,currentNode.value,()=>{
-                    clickItem(e,node,type)
-                })
-            }else{
-                clickItem(e,node,type)
+            if (props.beforeClick && typeof props.beforeClick === 'function') {
+                props.beforeClick(node, currentNode.value, () => {
+                    clickItem(e, node, type)
+                },type)
+            } else {
+                clickItem(e, node, type)
             }
         }
 
 
         //pre处理
-        const pre = (str:string)=>{
+        const pre = (str: string) => {
             return `m-tree-node__${str}`
         };
 
         //节点class名处理
-        const nodeClass = (node:TreeNode) =>{
+        const nodeClass = (node: TreeNode) => {
             const iClassNames = _.cloneDeep(nodeClassNames.value)
             node.open && iClassNames.add('is-expanded')
             // node===currentNode.value && iClassNames.add('is-current')
@@ -600,44 +654,44 @@ const Tree = defineComponent({
             return Array.from(iClassNames)
         }
         // 勾选当前节点
-        const clickCheckbox = (node:TreeNode,e?:Event)=>{
-            if(!(props.multiple && props.multipleHighlight && !props.checkHighlight)){
+        const clickCheckbox = (node: TreeNode, e?: Event) => {
+            if (!(props.multiple && props.multipleHighlight && !props.checkHighlight)) {
                 updateCurrentNode(node)
             }
             //判断是否需要关联父子状态
-            if(!props.checkStrictly){
-                if(node.checked === 'checked') {
-                    treeChangeField([node],'checked','uncheck')
-                }else if(node.checked === 'notNull'){
-                    if(allChecked(node)){
-                        treeChangeField([node],'checked','uncheck')
-                    }else{
-                        treeChangeField([node],'checked','checked')
+            if (!props.checkStrictly) {
+                if (node.checked === 'checked') {
+                    treeChangeField([node], 'checked', 'uncheck')
+                } else if (node.checked === 'notNull') {
+                    if (allChecked(node)) {
+                        treeChangeField([node], 'checked', 'uncheck')
+                    } else {
+                        treeChangeField([node], 'checked', 'checked')
                     }
-                }else{
-                    treeChangeField([node],'checked','checked')
+                } else {
+                    treeChangeField([node], 'checked', 'checked')
                 }
                 //关联父子关系时更新状态
                 !props.lastStage && updateTree()
-            }else{
-                node.checked=node.checked==='checked'?'uncheck':'checked'
+            } else {
+                node.checked = node.checked === 'checked' ? 'uncheck' : 'checked'
             }
             e?.stopPropagation()
             updateSelected()
             emitChange(node)
             // 树型搜索情况下 节点追加到集合中 方便回显
-            if(props.searchAsTree && hasFilter.value){
+            if (props.searchAsTree && hasFilter.value) {
                 searchSelected.value.add(node)
             }
         }
 
         //虚拟列表数据处理
-        const filterItems = computed(()=>nodeList.value.filter((i)=>i.visible))
+        const filterItems = computed(() => nodeList.value.filter((i) => i.visible))
         const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(
             ref(filterItems),
             {
-              itemHeight: props.itemHeight,
-              overscan: 30,
+                itemHeight: props.itemHeight,
+                overscan: 30,
             },
         )
 
@@ -647,46 +701,41 @@ const Tree = defineComponent({
 
 
         // 关键字
-        const keyword = computed(()=>{
-            if(![undefined,'',null].includes(props.filterValue) && typeof props.filterValue ==='string'){
+        const keyword = computed(() => {
+            if (![undefined, '', null].includes(props.filterValue) && typeof props.filterValue === 'string') {
                 return props.filterValue.trim()
             }
             return ''
         })
         // 是否存在搜索选项
-        const hasFilter = computed(()=>{
-            if((props.filterNodeMethod && typeof props.filterNodeMethod === 'function' && keyword.value.length>0) || keyword.value.length>0){
+        const hasFilter = computed(() => {
+            if ((props.filterNodeMethod && typeof props.filterNodeMethod === 'function' && keyword.value.length > 0) || keyword.value.length > 0) {
                 return true
             }
             return false
         })
         // search列表数据处理
         // 1、搜索结果常规显示数据处理只命中单个节点
-        const searchItems = computed(()=>{
-            let aa = nodeList.value.filter((i)=>{
+        const searchItems = computed(() => {
+            return nodeList.value.filter((i) => {
                 // if(!i.disabled){  //去除禁用不显示
-                    if(!hasFilter.value){
-                        return true
-                    }
-                    if(typeof props.filterNodeMethod ==='function'){
-                        return props.filterNodeMethod(i,nodeList.value,keyword.value)
-                    }else{
-                        const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
-                        return ![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].search(Reg) !== -1
-                    }
+                if (!hasFilter.value) {
+                    return true
+                }
+                if (typeof props.filterNodeMethod === 'function') {
+                    return props.filterNodeMethod(i, nodeList.value, keyword.value)
+                } else {
+                    const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
+                    return ![undefined, '', null].includes(i[nodeLabel]) && i[nodeLabel].search(Reg) !== -1
+                }
                 // }
             })
-            console.log(aa,9999)
-            setTimeout(()=>{
-                console.log(searchListData,9999)
-            },1000)
-            return aa
         })
         const searchVirtualData = useVirtualList(
             ref(searchItems),
             {
-              itemHeight: props.itemHeight,
-              overscan: 30,
+                itemHeight: props.itemHeight,
+                overscan: 30,
             },
         )
         const searchListData = searchVirtualData.list
@@ -695,15 +744,15 @@ const Tree = defineComponent({
 
 
 
-        const searchTreeDataAll:Ref<TreeNode[]> = ref([])
-        const searchTreeData = computed(()=>{
-            return searchTreeDataAll.value.filter(i=>i.visible) || []
+        const searchTreeDataAll: Ref<TreeNode[]> = ref([])
+        const searchTreeData = computed(() => {
+            return searchTreeDataAll.value.filter(i => i.visible) || []
         })
         const searchTreeInfo = useVirtualList(
             ref(searchTreeData),
             {
-              itemHeight: props.itemHeight,
-              overscan: 30,
+                itemHeight: props.itemHeight,
+                overscan: 30,
             },
         )
         const searchTreeShowData = searchTreeInfo.list
@@ -712,27 +761,27 @@ const Tree = defineComponent({
 
         const searchRef = templateRef<any>('searchRef', null)
         const searchTreeRef = templateRef<any>('searchTreeRef', null)
-        watchEffect(()=>{
+        watchEffect(() => {
             searchTreeContainer.ref.value = searchTreeRef.value?.boxRef
             containerProps.ref.value = virtualRef.value?.boxRef
             searchContainer.ref.value = searchRef.value?.boxRef
         })
-        const deepFn = (IList:Array<TreeNode>,parentIsTarget:boolean)=>{
-            let arr:Array<TreeNode> = []
-            IList.forEach((node)=>{
+        const deepFn = (IList: Array<TreeNode>, parentIsTarget: boolean) => {
+            let arr: Array<TreeNode> = []
+            IList.forEach((node) => {
                 node._tree_search_parentIsTarget = parentIsTarget
                 arr.push(node)
-                if(node[nodeChildren]&&node[nodeChildren].length){
-                    arr = [...arr,...deepFn(node[nodeChildren],parentIsTarget || node._tree_search_istarget)]
+                if (node[nodeChildren] && node[nodeChildren].length) {
+                    arr = [...arr, ...deepFn(node[nodeChildren], parentIsTarget || node._tree_search_istarget)]
                 }
             })
-            return arr.filter(i=>i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget )
+            return arr.filter(i => i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget)
         }
-        const updateSearchList = ()=>{
-            if(hasFilter.value && props.searchAsTree){
-                nextTick(()=>{
+        const updateSearchList = () => {
+            if (hasFilter.value && props.searchAsTree) {
+                nextTick(() => {
                     let list = nodeList.value
-                    list.forEach((i)=>{
+                    list.forEach((i) => {
                         // 当前节点是否命中
                         i._tree_search_istarget = false
                         // 当前节点子级是否有命中
@@ -743,27 +792,27 @@ const Tree = defineComponent({
                         i._tree_search_parentIsTarget = false
                         i.visible = true
                     })
-                    list.forEach((i)=>{
-                        if(i._tree_search_istarget || i._tree_search_istargetParent){
+                    list.forEach((i) => {
+                        if (i._tree_search_istarget || i._tree_search_istargetParent) {
                             i._tree_search_isOpen = true
                             return
                         }
                         i._tree_search_istarget = false
-                        if(!hasFilter.value){
+                        if (!hasFilter.value) {
                             return
                         }
-                        if(typeof props.filterNodeMethod ==='function'){
-                            if(props.filterNodeMethod(i,nodeList.value,keyword.value)){
+                        if (typeof props.filterNodeMethod === 'function') {
+                            if (props.filterNodeMethod(i, nodeList.value, keyword.value)) {
                                 i._tree_search_istarget = true
                             }
-                        }else{
-                            if(![undefined,'',null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)){
+                        } else {
+                            if (![undefined, '', null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)) {
                                 i._tree_search_istarget = true
                             }
                         }
-                        if(i._tree_search_istarget){
+                        if (i._tree_search_istarget) {
                             let parent = i.parent
-                            while(parent){
+                            while (parent) {
                                 parent._tree_search_istargetParent = true
                                 parent._tree_search_isOpen = true
                                 parent = parent.parent
@@ -771,9 +820,9 @@ const Tree = defineComponent({
                         }
                     })
                     // 只保留root节点即可
-                    let arr = deepFn(list.filter(i=>i.lv===0),false)
-                    arr.forEach(i=>{
-                        if(i.parent && !i.parent._tree_search_isOpen){
+                    let arr = deepFn(list.filter(i => i.lv === 0), false)
+                    arr.forEach(i => {
+                        if (i.parent && !i.parent._tree_search_isOpen) {
                             i.visible = false
                         }
                     })
@@ -781,17 +830,17 @@ const Tree = defineComponent({
                 })
             }
         }
-        watch(()=>[props.filterNodeMethod,props.filterValue,keyword.value],()=>{
-            if(keyword.value==='' && props.searchAsTree){
+        watch(() => [props.filterNodeMethod, props.filterValue, keyword.value], () => {
+            if (keyword.value === '' && props.searchAsTree) {
                 // 搜索清空时重置节点私有属性防止影响其他操作
-                nodeList.value.forEach((i)=>{
+                nodeList.value.forEach((i) => {
                     i._tree_search_isOpen = props.defaultExpandAll || i.open || false
-                    i.visible =i.parent? i.parent?.visible && i.parent?._tree_search_isOpen : true
+                    i.visible = i.parent ? i.parent?.visible && i.parent?._tree_search_isOpen : true
                 })
-            }else{
+            } else {
                 updateSearchList()
             }
-        },{immediate:true,deep:true})
+        }, { immediate: true, deep: true })
         // 2、搜索结果树结构展示
         // const searchTreeData = props.searchAsTree?computed(()=>{
         //     nodeList.value.forEach((i)=>{
@@ -836,152 +885,152 @@ const Tree = defineComponent({
         //     return list.filter(k=>(k._tree_search_istarget || k._tree_search_istargetParent) && k.lv===0)
         // }):ref([])
         //节点定位滚动
-        let itemRefs = ref({})
-        const setItemRef = (el:HTMLElement,key:string|number) => {
+        let itemRefs = ref<Record<string, HTMLElement>>({})
+        const setItemRef = (el: HTMLElement, key: string | number) => {
             if (el) {
                 itemRefs.value[key] = el
             }
         }
 
-         //搜索状态获取显示label
-         const searchLabel = (node:TreeNode)=>{
+        //搜索状态获取显示label
+        const searchLabel = (node: TreeNode) => {
             let current = node
             const Reg = new RegExp(escapeRegExp(keyword.value), 'gi')
-            let list = [node[nodeLabel].replace(Reg,`<span class="search-keyword">$&</span>`)]
-            if((!props.checkStrictly || props.searchShowParentName) && !props.searchAsTree){
-                while(current.parent){
-                    list.unshift(current.parent[nodeLabel].replace(Reg,`<span class="search-keyword">$&</span>`))
+            let list = [node[nodeLabel].replace(Reg, `<span class="search-keyword">$&</span>`)]
+            if ((!props.checkStrictly || props.searchShowParentName) && !props.searchAsTree) {
+                while (current.parent) {
+                    list.unshift(current.parent[nodeLabel].replace(Reg, `<span class="search-keyword">$&</span>`))
                     current = current.parent
                 }
             }
 
             return list.join('/')
         }
-        //判断当前选中第一节点是否出现在视野中，否则滚动定位到当第一个选中项
-        const scrollToSelected = (node?:TreeNode)=>{
-            return new Promise((resolve,reject)=>{
-                currentNode.value = null
-                let firstNode = Array.from(selected.value).find(i=>{
-                    // 第一个有效选中项(非lastStage情况下第一个节点;其余情况第一个叶节点)
-                    return !props.lastStage || !i[nodeChildren]?.length
-                })
-                let current = node || firstNode
-                if(!current){
-                    return
-                }
-                let tempList:Array<TreeNode> = []
-                while (current?.parent) {
-                    current.parent.open = true
-                    tempList = [...tempList,...current.parent[nodeChildren]]
-                    current = current.parent
-                }
-                let maxHeight:number = props.isTreeSelect?props.maxScrollHeight:treeHeight
-                if(props.virtual){
-                    tempList.forEach((i)=>i.visible = true)
-                    nextTick(()=>{
-                        try {
-                            let index = (list.value.find((k:UseVirtualListItem<TreeNode>)=>k.data===firstNode) as UseVirtualListItem<TreeNode>).index
-                            if(index*props.itemHeight>maxHeight){
-                                scrollTo(index)
-                                resolve(index*props.itemHeight)
-                            }
-                        } catch (error) {
-                            // 默认虚拟树是展示最多40个节点，如果已选项在40个节点之外则查找不到，不做滚动处理
-                        }
-                    })
-                }else{
-                    nextTick(()=>{
-                        let top = itemRefs.value[(firstNode as TreeNode)[props.nodeKey]].offsetTop
-                        if(top>maxHeight){
-                            mTree.value.scrollTo(0,top)
-                            resolve(top)
-                        }
-                    })
-                }
-            })
 
-        }
 
         //全选操作
-        const checkAll=(status?:boolean)=>{
-            if(!props.multiple)return
-            
+        const checkAll = (status?: boolean) => {
+            if (!props.multiple) return
+
             // 获取所有非禁用节点（可选节点）
-            const selectableNodes = nodeList.value.filter(node => 
+            const selectableNodes = nodeList.value.filter(node =>
                 !node.disabled && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length === 0)) || !props.lastStage)
             );
-            
-            if(selectableNodes.length === 0) return;
-            
-            if(status !== undefined) {
+
+            if (selectableNodes.length === 0) return;
+
+            if (status !== undefined) {
                 // 如果明确指定了状态，则直接设置
                 treeChangeField(source.value, 'checked', status ? 'checked' : 'uncheck')
             } else {
                 // 检查是否所有可选节点都已选中
                 const allSelectableChecked = selectableNodes.every(node => node.checked === 'checked');
-                
+
                 // 如果所有可选节点都已选中，则取消全选，否则全选
                 treeChangeField(source.value, 'checked', allSelectableChecked ? 'uncheck' : 'checked')
             }
-            
+
             updateSelected()
             emitChange()
         }
-        const allowHighlight = (node:TreeNode)=>{
-            if(props.highlightDisabled){
+        const allowHighlight = (node: TreeNode) => {
+            if (props.highlightDisabled) {
                 return true
-            }else if(node.disabled){
+            } else if (node.disabled) {
                 return false
             }
             return true
         }
+        const checkByIds = (ids: selectIds[], status: "checked" | "uncheck" | "notNull") => {
+            ids.forEach(id => {
+                const node = nodeMap.value[id]
+                if (node) {
+                    node.checked = status
+                }
+            })
+            updateSelected()
+            emitChange()
+        }
+        expose<TreeExpose>({
+            scrollToSelected,
+            checkAll,
+            changeExpand,
+            checkByIds
+        })
+
+        /**
+         * 渲染树组件的主函数
+         * @returns VNode
+         */
         const renderFn = () => {
             //icon 展开图标
-            const icon = (node:TreeNode,field:string='open',parentIsTarget:boolean=false)=>{
-                if(maxLv.value===0 && !props.lazy){
+            const icon = (node: TreeNode, field: string = 'open', parentIsTarget: boolean = false) => {
+                if (maxLv.value === 0 && !props.lazy) {
                     return null
                 }
                 // 懒加载相关代码
-                let hasChildren=false;
-                if(props.lazy && node.hasOwnProperty(nodeChildren) && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)){
+                let hasChildren = false;
+                if (props.lazy && node.hasOwnProperty(nodeChildren) && (!node[nodeChildren]?.length && !node._tree_lazy_isLoaded)) {
                     hasChildren = true
-                }else{
-                    hasChildren = hasFilter.value && props.searchAsTree?
-                    ((parentIsTarget || !node.parent || node._tree_search_istarget)?node[nodeChildren]?.length:node[nodeChildren]?.filter((i:TreeNode)=>i._tree_search_istarget || i._tree_search_istargetParent).length)
-                    :node[nodeChildren]?.length
+                } else {
+                    hasChildren = hasFilter.value && props.searchAsTree ?
+                        ((parentIsTarget || !node.parent || node._tree_search_istarget) ? node[nodeChildren]?.length : node[nodeChildren]?.filter((i: TreeNode) => i._tree_search_istarget || i._tree_search_istargetParent).length)
+                        : node[nodeChildren]?.length
                 }
-                return hasChildren?
-                <span class={['icon icon-arrow',node[field]?'icon-open':'',node._tree_lazy_loading?'icon-loading':'']} onClick={(e)=>handleClickItem(e,node,'icon')}>
-                    {
-                        node._tree_lazy_loading?
-                        <IconMeriComponentButtonGrey size={16} color="#626C78"></IconMeriComponentButtonGrey>
-                        :
-                        <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
-                    }
+                return hasChildren ?
+                    <span class={['icon icon-arrow', node[field] ? 'icon-open' : '', node._tree_lazy_loading ? 'icon-loading' : '']} onClick={(e) => handleClickItem(e, node, 'icon')}>
+                        {
+                            node._tree_lazy_loading ?
+                                <IconMeriComponentButtonGrey size={16} color="#626C78"></IconMeriComponentButtonGrey>
+                                :
+                                <IconMeriComponentArrowDown size={16} color="#8B949E"></IconMeriComponentArrowDown>
+                        }
 
-                </span>
-                :<span class="icon"></span>
+                    </span>
+                    : <span class="icon"></span>
             }
 
+            /**
+             * 渲染节点label，使用v-ellipsis指令进行省略
+             * @param text 节点label
+             * @returns VNode
+             */
+            const label = (text: string) => <span class="label" v-ellipsis>{text}</span>
 
-            const label = (text:string)=><span class="label" v-ellipsis>{text}</span>
-            //复选框
-            const checkbox = (node:TreeNode)=>(
-                //只有末级可选时过滤非末级节点
-                !node.hideCheckbox && !props.readonly && props.multiple && ((props.lastStage && (!node[nodeChildren] || node[nodeChildren].length===0) )|| !props.lastStage)?<Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status,e)=>clickCheckbox(node,e)}></Checkbox>:''
-            )
+            /**
+             * 渲染节点复选框
+             * @param node 节点
+             * @returns VNode
+             */
+            const checkbox = (node: TreeNode) => {
+                let result: VNode | null = null;
+
+                // 需要显示复选框
+                if (!props.readonly && props.multiple) {
+                    
+                    if( (props.lastStage && 
+                        (!node[nodeChildren] || node[nodeChildren].length === 0)
+                    ) || !props.lastStage){
+                        result = node.hideCheckbox?<div class="tree-node-empty-checkbox"></div>:
+                            <Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status, e) => clickCheckbox(node, e)}></Checkbox>
+                    }
+                    
+                }
+
+                return result;
+            }
 
             //节点样式处理
-            const nodeStyle = (node:TreeNode,lv:number)=>{
+            const nodeStyle = (node: TreeNode, lv: number) => {
                 let style;
-                if(lv===0){
-                    style ={
-                        'padding-left':'8px',
+                if (lv === 0) {
+                    style = {
+                        'padding-left': '8px',
                     }
-                }else{
-                    style ={
+                } else {
+                    style = {
                         // 'padding-left':lv*(props.indent+16)+8+'px',
-                        'padding-left':lv*(props.indent)+8+'px',
+                        'padding-left': lv * (props.indent) + 8 + 'px',
                     }
                 }
 
@@ -989,85 +1038,85 @@ const Tree = defineComponent({
             }
 
             // 节点插槽
-            const nodeSlot = (node:TreeNode)=>{
+            const nodeSlot = (node: TreeNode) => {
                 if (slots.nodeSlot) {
                     return (
-						<div class="nodeSlot" style={{ overflow: 'hidden' }}>
-							{slots.nodeSlot(node)}
-						</div>
-					)
-                }else{
+                        <div class="nodeSlot" style={{ overflow: 'hidden' }}>
+                            {slots.nodeSlot(node)}
+                        </div>
+                    )
+                } else {
                     return null
                 }
             }
 
             // 前插槽
-            const prefixSlot = (node:TreeNode)=>{
+            const prefixSlot = (node: TreeNode) => {
                 if (slots.nodePrefix) {
                     return <div class="prefix">{slots.nodePrefix(node)}</div>
-                }else{
+                } else {
                     return null
                 }
             }
             // 后插槽
-            const suffixSlot = (node:TreeNode)=>{
+            const suffixSlot = (node: TreeNode) => {
                 if (slots.nodeSuffix) {
                     return <div class="suffix">{slots.nodeSuffix(node)}</div>
-                }else{
+                } else {
                     return null
                 }
             }
 
             // 行后插槽
-            const rowSuffixSlot = (node:TreeNode)=>{
+            const rowSuffixSlot = (node: TreeNode) => {
                 if (slots.rowSuffix) {
                     return <div class="rowSuffix">{slots.rowSuffix(node)}</div>
-                }else{
+                } else {
                     return null
                 }
             }
 
             //展开收起处理
             const on = {
-                onBeforeEnter(el:Element) {
-                  if(el instanceof HTMLElement){
-                    if (!el.dataset) (el as any).dataset = {}
-                    el.dataset.oldPaddingTop = el.style.paddingTop
-                    el.dataset.oldPaddingBottom = el.style.paddingBottom
+                onBeforeEnter(el: Element) {
+                    if (el instanceof HTMLElement) {
+                        if (!el.dataset) (el as any).dataset = {}
+                        el.dataset.oldPaddingTop = el.style.paddingTop
+                        el.dataset.oldPaddingBottom = el.style.paddingBottom
 
-                    el.style.maxHeight = '0'
-                    el.style.paddingTop = '0'
-                    el.style.paddingBottom = '0'
-                  }
-                },
-
-                onEnter(el:Element) {
-                  if(el instanceof HTMLElement){
-                    el.dataset.oldOverflow = el.style.overflow
-                    if (el.scrollHeight !== 0) {
-                        el.style.maxHeight = `${el.scrollHeight}px`
-                        el.style.paddingTop = el.dataset.oldPaddingTop as string
-                        el.style.paddingBottom = el.dataset.oldPaddingBottom as string
-                    } else {
                         el.style.maxHeight = '0'
-                        el.style.paddingTop = el.dataset.oldPaddingTop as string
-                        el.style.paddingBottom = el.dataset.oldPaddingBottom as string
+                        el.style.paddingTop = '0'
+                        el.style.paddingBottom = '0'
                     }
-                    el.style.overflow = 'hidden'
-                  }
+                },
+
+                onEnter(el: Element) {
+                    if (el instanceof HTMLElement) {
+                        el.dataset.oldOverflow = el.style.overflow
+                        if (el.scrollHeight !== 0) {
+                            el.style.maxHeight = `${el.scrollHeight}px`
+                            el.style.paddingTop = el.dataset.oldPaddingTop as string
+                            el.style.paddingBottom = el.dataset.oldPaddingBottom as string
+                        } else {
+                            el.style.maxHeight = '0'
+                            el.style.paddingTop = el.dataset.oldPaddingTop as string
+                            el.style.paddingBottom = el.dataset.oldPaddingBottom as string
+                        }
+                        el.style.overflow = 'hidden'
+                    }
 
                 },
 
-                onAfterEnter(el:Element) {
-                    if(el instanceof HTMLElement){
+                onAfterEnter(el: Element) {
+                    if (el instanceof HTMLElement) {
                         el.style.maxHeight = ''
                         el.style.overflow = el.dataset.oldOverflow as string
                     }
 
                 },
 
-                onBeforeLeave(el:Element) {
-                    if(el instanceof HTMLElement){
+                onBeforeLeave(el: Element) {
+                    if (el instanceof HTMLElement) {
                         if (!el.dataset) (el as any).dataset = {}
                         el.dataset.oldPaddingTop = el.style.paddingTop
                         el.dataset.oldPaddingBottom = el.style.paddingBottom
@@ -1079,19 +1128,19 @@ const Tree = defineComponent({
 
                 },
 
-                onLeave(el:Element) {
-                    if(el instanceof HTMLElement){
+                onLeave(el: Element) {
+                    if (el instanceof HTMLElement) {
                         if (el.scrollHeight !== 0) {
                             el.style.maxHeight = '0'
                             el.style.paddingTop = '0'
                             el.style.paddingBottom = '0'
-                          }
+                        }
                     }
 
                 },
 
-                onAfterLeave(el:Element) {
-                    if(el instanceof HTMLElement){
+                onAfterLeave(el: Element) {
+                    if (el instanceof HTMLElement) {
                         el.style.maxHeight = ''
                         el.style.overflow = el.dataset.oldOverflow as string
                         el.style.paddingTop = el.dataset.oldPaddingTop as string
@@ -1099,13 +1148,13 @@ const Tree = defineComponent({
                     }
                 },
             }
-            const nodeOn =(node:TreeNode)=> {
+            const nodeOn = (node: TreeNode) => {
                 return {
-                    onMouseenter(e:MouseEvent){
-                        emit('nodeEnter',e,node)
+                    onMouseenter(e: MouseEvent) {
+                        emit('nodeEnter', e, node)
                     },
-                    onMouseleave(e:MouseEvent){
-                        emit('nodeLeave',e,node)
+                    onMouseleave(e: MouseEvent) {
+                        emit('nodeLeave', e, node)
                     },
                 }
             }
@@ -1113,30 +1162,30 @@ const Tree = defineComponent({
             //tree节点渲染
 
 
-            const deepDom = (nodeList:Array<TreeNode>,lv:number) =>{
+            const deepDom = (nodeList: Array<TreeNode>, lv: number) => {
                 return (
-                    nodeList.map((node:TreeNode)=>{
+                    nodeList.map((node: TreeNode) => {
                         const children = node[nodeChildren]
                         const open = children?.length
                         return (
-                            <div class={nodeClass(node)} ref={(el)=>setItemRef(el as HTMLElement,node[props.nodeKey])} {...on}>
-                                <div class={[pre('content'),(node.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(node) && currentNode.value===node)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,node,'content')} style={nodeStyle(node,lv)} {...nodeOn(node)}>
+                            <div class={nodeClass(node)} ref={(el) => setItemRef(el as HTMLElement, node[props.nodeKey])} {...on}>
+                                <div class={[pre('content'), (node.checked === 'checked' && !props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(node) && currentNode.value === node) ? 'is-selected' : '', props.detachHoverAction && !props.lastStage ? 'detach-content' : 'default-content']} onClick={(e) => handleClickItem(e, node, 'content')} style={nodeStyle(node, lv)} {...nodeOn(node)}>
                                     {icon(node)}
                                     <div class="container">
-                                       <div class="container-content">
+                                        <div class="container-content">
                                             {checkbox(node)}
                                             {prefixSlot(node)}
-                                            {slots.nodeSlot?nodeSlot(node):label(node[nodeLabel])}
+                                            {slots.nodeSlot ? nodeSlot(node) : label(node[nodeLabel])}
                                             {suffixSlot(node)}
-                                       </div>
+                                        </div>
                                         {rowSuffixSlot(node)}
                                     </div>
                                 </div>
                                 <Transition {...on} >
                                     {
-                                        open && node.open?<div class={pre('children')}>
-                                            {deepDom(children,lv+1)}
-                                        </div>:null
+                                        open && node.open ? <div class={pre('children')}>
+                                            {deepDom(children, lv + 1)}
+                                        </div> : null
                                     }
                                 </Transition>
                             </div>
@@ -1179,36 +1228,36 @@ const Tree = defineComponent({
             //     )
             // }
 
-            const searchAsTreeDom = () =>{
+            const searchAsTreeDom = () => {
                 let height = treeHeight
                 // 如果是树选择且树高度为0
-                if(props.isTreeSelect && !treeHeight){
-                    height = Math.min(308,searchTreeData.value.length*(props.itemHeight || 40))
+                if (props.isTreeSelect && !treeHeight) {
+                    height = Math.min(308, searchTreeData.value.length * (props.itemHeight || 40))
                 }
 
-                const {ref, ...others} = searchTreeContainer
-                const searchTreeContainerCopy = ref.value ? {...others} : {}
-                const searchTreeWrapperCopy = ref.value ? {...searchTreeWrapper.value} : {}
-                return <MScrollbar ref="searchTreeRef" {...searchTreeContainerCopy} class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
-                    <div class={Array.from(classNames.value)} {...searchTreeWrapperCopy} style={{width:'auto',minWidth:'100%'}}>
+                const { ref, ...others } = searchTreeContainer
+                const searchTreeContainerCopy = ref.value ? { ...others } : {}
+                const searchTreeWrapperCopy = ref.value ? { ...searchTreeWrapper.value } : {}
+                return <MScrollbar ref="searchTreeRef" {...searchTreeContainerCopy} class="virtual-list-container searchAsTree" style={height > 0 ? { height: `${height}px` } : { height: '100%' }}>
+                    <div class={Array.from(classNames.value)} {...searchTreeWrapperCopy} style={{ width: 'auto', minWidth: '100%' }}>
                         {
-                            searchTreeShowData.value.map((node:UseVirtualListItem<TreeNode>)=>{
-                                let {data,index} = node
+                            searchTreeShowData.value.map((node: UseVirtualListItem<TreeNode>) => {
+                                let { data, index } = node
                                 const option = {
-                                    key:data.id+'_'+index,
-                                    style:{
-                                        height:`${props.itemHeight}px`
+                                    key: data.id + '_' + index,
+                                    style: {
+                                        height: `${props.itemHeight}px`
                                     }
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) &&  currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(data)}>
-                                            {icon(data,'_tree_search_isOpen',data._tree_search_istargetParent || data._tree_search_parentIsTarget)}
+                                        <div class={[pre('content'), (data.checked === 'checked' && !props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value === data) ? 'is-selected' : '', props.detachHoverAction && !props.lastStage ? 'detach-content' : 'default-content']} onClick={(e) => handleClickItem(e, data, 'content')} style={nodeStyle(data, data.lv)} {...nodeOn(data)}>
+                                            {icon(data, '_tree_search_isOpen', data._tree_search_istargetParent || data._tree_search_parentIsTarget)}
                                             <div class="container">
                                                 <div class="container-content">
                                                     {checkbox(data)}
                                                     {prefixSlot(data)}
-                                                    {slots.nodeSlot?nodeSlot(data):<span class="m-tree-node__label" v-html={searchLabel(data)}></span>}
+                                                    {slots.nodeSlot ? nodeSlot(data) : <span class="m-tree-node__label" v-html={searchLabel(data)}></span>}
                                                     {suffixSlot(data)}
                                                 </div>
                                                 {rowSuffixSlot(data)}
@@ -1223,40 +1272,40 @@ const Tree = defineComponent({
             }
 
             //虚拟列表
-            const virtualList = ():VNode =>{
+            const virtualList = (): VNode => {
                 let height = treeHeight
                 // 如果是树选择且树高度为0
-                if(props.isTreeSelect && !treeHeight){
-                    height = Math.min(308,list.value.length*(props.itemHeight || 40))
+                if (props.isTreeSelect && !treeHeight) {
+                    height = Math.min(308, list.value.length * (props.itemHeight || 40))
                 }
-                const {ref, ...others} = containerProps
-                const containerPropsCopy = ref.value ? {...others} : {}
-                const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
+                const { ref, ...others } = containerProps
+                const containerPropsCopy = ref.value ? { ...others } : {}
+                const wrapperPropsCopy = ref.value ? { ...wrapperProps.value } : {}
                 return <MScrollbar
-                ref="virtualRef"
-                {...containerPropsCopy}
-                class="virtual-list-container" style={height>0?{height:`${height}px`}:{height:'100%'}}>
+                    ref="virtualRef"
+                    {...containerPropsCopy}
+                    class="virtual-list-container" style={height > 0 ? { height: `${height}px` } : { height: '100%' }}>
                     <div class={Array.from(classNames.value)} {...wrapperPropsCopy}>
                         {
-                            list.value.map((node:UseVirtualListItem<TreeNode>)=>{
-                                let {data,index} = node
+                            list.value.map((node: UseVirtualListItem<TreeNode>) => {
+                                let { data, index } = node
                                 const children = data[nodeChildren]
                                 const open = children?.length
                                 const option = {
-                                    key:data.id+'_'+index,
-                                    style:{
-                                        height:`${props.itemHeight}px`
+                                    key: data.id + '_' + index,
+                                    style: {
+                                        height: `${props.itemHeight}px`
                                     }
                                 }
                                 return (
                                     <div class={nodeClass(data)} {...option}>
-                                        <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'',props.detachHoverAction && !props.lastStage?'detach-content':'default-content']} onClick={(e)=>handleClickItem(e,data,'content')} style={nodeStyle(data,data.lv)} {...nodeOn(data)}>
+                                        <div class={[pre('content'), (data.checked === 'checked' && !props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value === data) ? 'is-selected' : '', props.detachHoverAction && !props.lastStage ? 'detach-content' : 'default-content']} onClick={(e) => handleClickItem(e, data, 'content')} style={nodeStyle(data, data.lv)} {...nodeOn(data)}>
                                             {icon(data)}
                                             <div class="container">
                                                 <div class="container-content">
                                                     {checkbox(data)}
                                                     {prefixSlot(data)}
-                                                    {slots.nodeSlot?nodeSlot(data):label(data[nodeLabel])}
+                                                    {slots.nodeSlot ? nodeSlot(data) : label(data[nodeLabel])}
                                                     {suffixSlot(data)}
 
                                                 </div>
@@ -1275,66 +1324,66 @@ const Tree = defineComponent({
 
 
             //search列表
-            const searchList = ():VNode =>{
+            const searchList = (): VNode => {
                 let height = treeHeight
                 // 如果是树选择且树高度为0
-                if(props.isTreeSelect && !treeHeight){
-                    height = Math.min(308,searchItems.value.length*(props.itemHeight || 40))
+                if (props.isTreeSelect && !treeHeight) {
+                    height = Math.min(308, searchItems.value.length * (props.itemHeight || 40))
                 }
-                if(slots.searchSlot){
+                if (slots.searchSlot) {
                     return <>{slots.searchSlot(nodeList.value)}</>
                 }
-                const {ref, ...others} = searchContainer
-                const searchContainerCopy = ref.value ? {...others} : {}
-                const searchWrapperCopy = ref.value ? {...searchWrapper.value} : {}
+                const { ref, ...others } = searchContainer
+                const searchContainerCopy = ref.value ? { ...others } : {}
+                const searchWrapperCopy = ref.value ? { ...searchWrapper.value } : {}
                 return <>{
-                    props.searchAsTree?(searchTreeData.value.length>0?searchAsTreeDom():<div class="search-list-empty">暂无内容</div>)
-                    :
-                    <MScrollbar ref="searchRef" {...searchContainerCopy} style={height>0?{height:`${height}px`}:{}} class="search-list">
-                        {
-                            searchListData.value.length>0?<div class={Array.from(classNames.value)} {...searchWrapperCopy} style={{width:'auto',minWidth:'100%'}}>
+                    props.searchAsTree ? (searchTreeData.value.length > 0 ? searchAsTreeDom() : <div class="search-list-empty">暂无内容</div>)
+                        :
+                        <MScrollbar ref="searchRef" {...searchContainerCopy} style={height > 0 ? { height: `${height}px` } : {}} class="search-list">
                             {
-                                searchListData.value.map((node:UseVirtualListItem<TreeNode>)=>{
-                                    let {data,index} = node
-                                    const children = data[nodeChildren]
-                                    const option = {
-                                        key:data.id+'_'+index,
-                                        style:{
-                                            height:`${props.itemHeight}px`
-                                        }
-                                    }
-                                    return (
-                                        <div class={nodeClass(data)} {...option}>
-                                            <div class={[pre('content'),(data.checked==='checked'&&!props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value===data)?'is-selected':'','default-content']} onClick={(e)=>handleClickItem(e,data,'content')} {...nodeOn(data)}>
-                                                <div class="container-content container-content-search">
-                                                    {checkbox(data)}
-                                                    {prefixSlot(data)}
-                                                    {slots.nodeSlot?nodeSlot(data):<span class="m-tree-node__label" v-html={searchLabel(data)}></span>}
-                                                    {suffixSlot(data)}
+                                searchListData.value.length > 0 ? <div class={Array.from(classNames.value)} {...searchWrapperCopy} style={{ width: 'auto', minWidth: '100%' }}>
+                                    {
+                                        searchListData.value.map((node: UseVirtualListItem<TreeNode>) => {
+                                            let { data, index } = node
+                                            const children = data[nodeChildren]
+                                            const option = {
+                                                key: data.id + '_' + index,
+                                                style: {
+                                                    height: `${props.itemHeight}px`
+                                                }
+                                            }
+                                            return (
+                                                <div class={nodeClass(data)} {...option}>
+                                                    <div class={[pre('content'), (data.checked === 'checked' && !props.multiple) || (props.multiple && props.multipleHighlight && allowHighlight(data) && currentNode.value === data) ? 'is-selected' : '', 'default-content']} onClick={(e) => handleClickItem(e, data, 'content')} {...nodeOn(data)}>
+                                                        <div class="container-content container-content-search">
+                                                            {checkbox(data)}
+                                                            {prefixSlot(data)}
+                                                            {slots.nodeSlot ? nodeSlot(data) : <span class="m-tree-node__label" v-html={searchLabel(data)}></span>}
+                                                            {suffixSlot(data)}
+                                                        </div>
+                                                        {rowSuffixSlot(data)}
+                                                    </div>
                                                 </div>
-                                                {rowSuffixSlot(data)}
-                                            </div>
-                                        </div>
 
-                                    )
-                                })
+                                            )
+                                        })
+                                    }
+                                </div>
+                                    : <div class="search-list-empty">暂无内容</div>
                             }
-                        </div>
-                        :<div class="search-list-empty">暂无内容</div>
-                        }
-                    </MScrollbar>
+                        </MScrollbar>
                 }
-            </>
+                </>
             }
 
 
-            const treeStyle = props.virtual?{}:treeHeight>0?{height:`${treeHeight}px`}:{}
+            const treeStyle = props.virtual ? {} : treeHeight > 0 ? { height: `${treeHeight}px` } : {}
             return (
-                <div class={["m-tree",props.isTreeSelect?'m-tree_select':'',props.widthAuto?'isMenuSize':'',props.readonly?'m-tree_readonly':'']} ref="mTree" style={{...treeStyle,...(props.widthAuto?{}:{display:'block'})}}>
+                <div class={["m-tree", props.isTreeSelect ? 'm-tree_select' : '', props.widthAuto ? 'isMenuSize' : '', props.readonly ? 'm-tree_readonly' : '']} ref="mTree" style={{ ...treeStyle, ...(props.widthAuto ? {} : { display: 'block' }) }}>
                     {
-                        nodeList.value.length>0?hasFilter.value?searchList():props.virtual?virtualList():deepDom(source.value,0)
-                        :
-                        <div class="m-tree-empty">暂无内容</div>
+                        nodeList.value.length > 0 ? hasFilter.value ? searchList() : props.virtual ? virtualList() : deepDom(source.value, 0)
+                            :
+                            <div class="m-tree-empty">暂无内容</div>
                     }
                 </div>
             )
@@ -1346,7 +1395,7 @@ const Tree = defineComponent({
             changeExpand
         }
     },
-    render(){
+    render() {
         return this.renderFn()
     }
 })

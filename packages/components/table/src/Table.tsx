@@ -55,6 +55,7 @@ import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
 import { isFunction } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import { Size } from '../../utils/types'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 const { IconMeriComponentArrowUp, IconMeriComponentArrowDown, IconMeriComponentArrowRight } = meriIcon
 
@@ -344,8 +345,6 @@ const Table = defineComponent({
 		// 表格体复选框改变
 		const RowCheckChange = (row: Row) => {
 
-
-			debugger;
 			let rows = []
 			// 如果当前勾选的内容是多个合并则的对所有合并的行进行处理
 			const merge = mergeRelation.get(row)
@@ -514,11 +513,13 @@ const Table = defineComponent({
 				</div>
 			) : (
 				<Teleport to={'body'}>
-					<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
-						<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
-						<span class="meri-table-tooltips—cancel" onClick={click}>
-							取消选择
-						</span>
+					<div class={getTeleportScopeClass.value}>
+						<div key={checkeds.value.length} style={tooltipStyle} class="meri-table-tooltips">
+							<span>{slots.tooltip ? slots.tooltip({ checkeds: checkeds.value }) : null}</span>
+							<span class="meri-table-tooltips—cancel" onClick={click}>
+								取消选择
+							</span>
+						</div>
 					</div>
 				</Teleport>
 			)
@@ -657,11 +658,11 @@ const Table = defineComponent({
 						{/* 标题描述 */}
 						{col.desc ? (
 							<div class="meri-table-header-cell-icon">
-								<Popover content={col.desc} theme="dark">
+								<Popover content={col.desc} popover-class={'meri-table-header-cell-icon-popover'} theme="darkTransparent" show-arrow={true}>
 									{/* 修改动态组件 */}
 									{h(
 										resolveDynamicComponent(
-											meriIcon[col.descIcon || 'IconMeriActionTips']
+											meriIcon[col.descIcon || 'IconMeriComponentDialogLinear']
 										) as string,
 										{
 											size: 14
@@ -789,7 +790,7 @@ const Table = defineComponent({
 			return props.checkbox ? (
 				<td rowspan={rowspan} colspan={1} style={style} class="meri-table-element-td meri-table-checkbox">
 					{row.disable && row.checkDisableTip ? (
-						<Popover content={row.checkDisableTip} theme="dark">
+						<Popover show-arrow={false} content={row.checkDisableTip} theme="darkTransparent">
 							<CheckBox
 								disabled={row.disable}
 								onChange={() => RowCheckChange(row)}
@@ -995,6 +996,12 @@ const Table = defineComponent({
 
 		const renderBodyRow: (row: Row, rowIndex: number) => VNode = (row: Row, rowIndex: number) => {
 			let rowClass = ['meri-table-element-tr', 'meri-table-body-tr']
+
+			
+			const isLastStage = !row.children || (row.children && row.children.length === 0)
+			if(props.lastStageGray && isLastStage && row.level){
+				rowClass.push('meri-table-body-tr-last-stage-gray')
+			}
 
 			// 如果有自定义样式则添加
 			if (props.rowClassName) {

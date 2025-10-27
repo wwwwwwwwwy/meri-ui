@@ -12,7 +12,6 @@ export function getScrollParents(element: HTMLElement): Array<HTMLElement | (Win
 			// return parent
 		}
 	}
-	console.log(doms);
 
 	return doms
 }

@@ -37,9 +37,9 @@ export interface SelectExpose {
 	cacheSelectItems: ItemType[]
 	selfOpen: Ref<boolean>
 	optionsArray: ItemType[]
-	blur(): void
-	focus(): void
-	scrollToPos(top: number): void
+	blur: () => void
+	focus: () => void
+	scrollToPos: (top: number) => void
 	setScrollTop(top: number): void
 	update(): void
 }

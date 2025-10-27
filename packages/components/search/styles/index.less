@@ -12,6 +12,7 @@
   min-height: 20px;
   border-radius: var(--big-radius);
   border: 1px solid var(--gray-400);
+  background-color: var(--gray-0);
   .g-disabled-bg();
   .g-disabled-border();
 
@@ -73,7 +74,7 @@
     display: inline-flex;
     min-width: 0;
     height: 100%;
-    line-height: 100%;
+    font-size: 14px;
     outline: none;
     box-shadow: none;
     border: none;
@@ -144,14 +145,13 @@
     &:hover:not(.disabled),
     &.active,
     &.focus {
-      border-color: var(--alpha-30);
-      background: var(--alpha-30);
-
+      border-color: transparent;
       >input {
-        background: var(--alpha-30) !important;
+        background: var(--alpha-30);
+        border-radius: 0;
       }
       .m-search-ellipsis {
-        background: var(--alpha-30) !important;
+        background: var(--alpha-30);
       }
       .search,.clear,.enter {
         background-color: var(--alpha-30);

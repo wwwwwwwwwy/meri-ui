@@ -2,9 +2,10 @@ import {PropType, Ref} from 'vue'
 import {Flow} from '../../utils/types'
 import {Disabled, Item} from '../../utils/types'
 import type {ItemType} from './token'
-
+import type {NodeProps} from '../../treeSelect/src/TreeSelectProps'
 type DoneFn = (cancel?: boolean) => void
 export type BeforeClickItemFn = (el: ItemType, done: DoneFn) => void
+export type BeforeConfirmFn = (ids: string[] | number[], done: DoneFn) => void
 export const SizeStrategy: Record<string, number> = {
     min: 96,
     small: 185,
@@ -189,6 +190,9 @@ export const selectProps = {
     beforeClickItem: {
         type: Function as PropType<BeforeClickItemFn>
     },
+    beforeConfirm: {
+        type: Function as PropType<BeforeConfirmFn>
+    },
     tipsTagHandleName: Function,
     // popover相关属性
     popoverAttrs: {
@@ -215,7 +219,21 @@ export const selectProps = {
     maxMenuWidth:{
         type: Number as PropType<number>,
         default: SizeStrategy.max
-    }
+    },
+    searchAsTree:{
+        type: Boolean as PropType<boolean>,
+        default: false
+    },
+    checkStrictly:{
+        type: Boolean as PropType<boolean>,
+        default: false
+    },
+    props:{
+        type: Object as PropType<NodeProps>,
+        default: ()=>{
+            return {}
+        }
+    },
 } as const
 
 /* 下拉框的插槽 */

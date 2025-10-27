@@ -551,6 +551,15 @@
 	&-tr {
 		height: var(--line-height);
 		max-height: var(--line-height);
+
+
+		&-last-stage-gray{
+			.@{meri-element}-td{
+				background: var(--gray-50) !important;
+			}
+		}
+
+
 		&&-active {
 			.@{meri-element}-td {
 				background: var(--blue-100) !important;
@@ -814,4 +823,12 @@
 
 .meri-table-body-cell-title-tips{
 	max-height: 300px;
+}
+
+.meri-table-header-cell-icon-popover{
+	max-width: 420px;
+
+	.m-flexible-overlay__arrow{
+		display: none;
+	}
 }

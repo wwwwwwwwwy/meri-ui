@@ -137,6 +137,9 @@ sidebarDepth: 2
 <demo src="./test/RreeTable.vue" langue="vue"  title="自定义列宽" desc="有分割线的时候，按钮是不显示的">
 </demo>
 
+<demo src="./test/lastStageGray.vue" langue="vue"  title="末级变为灰色" desc="将树形菜单中二级以下的末级节点的底色变为灰色">
+</demo>
+
 ### 普通树形表格整体展开收起
 
 <demo src="./test/RreeTableAllExpand.vue" langue="vue"  title="树形行内容整体展开收起" desc="通过属性控制树形表格整体展开收起">
@@ -219,6 +222,7 @@ sidebarDepth: 2
 | settingConfirmText   | string                                                                                                                 | ""                                   | "确定"    | 列设置弹窗中确定按钮的文本                                      |
 | settingCancelText    | string                                                                                                                 | ""                                   | "取消"    | 列设置弹窗中取消按钮的文本                                      |
 | disableSelectAllText | string                                                                                                                 | ""                                   | ""        | disableSelectAll 设置为 true 时，hover 显示的提示文字           |
+| lastStageGray        | Boolean                                                                                                                | true/ false                          | fales     | 将树形表格中，层级为非顶级节点的最末级行底色修改为--gray-50     |
 
 ### Column Attr
 

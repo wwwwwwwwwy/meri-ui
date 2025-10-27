@@ -26,6 +26,7 @@ import planeJson from "../../../static/json/plane.json"
 import ballJson from "../../../static/json/ball.json"
 // @ts-ignore
 import circleJson from "../../../static/json/circle.json"
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 
 const animationDataMap = {
@@ -99,7 +100,11 @@ const loadingProps = {
     setTimeoutOs: {
         default: 0,
         type: Number
-    }
+    },
+	zIndex: {
+		type: Number,
+		default: null
+	}
 };
 
 
@@ -134,7 +139,7 @@ export default defineComponent({
 
         // 样式
         const style = ref({
-            zIndex: useZIndex().nextZIndex(), //  获取index
+            zIndex: props.zIndex || useZIndex().nextZIndex(), //  获取index
             background: props.background,
         });
 
@@ -278,52 +283,54 @@ export default defineComponent({
                 visible.value ?
                     <Transition name="m-loading-fade">
                         <Teleport to={props.target}>
-                            <div
-                                ref="target"
-                                class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null, props.customClass ? props.customClass : null]}
-                                style={
-                                    {
-                                        ...style.value, ...{ "--progress-bar": `${progress.value}%` },
-                                    }
-                                }
-                            >
-                                <div class="m-loading-spinner">
-
-                                    {/*加载中状态*/}
-                                    <div v-Show={state.value === 0} class="m-loading-load">
-                                        <div
-                                            class={['m-loading-animation', 'm-loading-lottieName-' + props.lottieName]}>
-                                            <lottie loadIconStyle={props.loadIconStyle} animationData={animationDataMap[props.lottieName]} />
-                                        </div>
+                        <div class={getTeleportScopeClass.value}>
+                                <div
+                                    ref="target"
+                                    class={["m-loading-mask", props.fullscreen ? "is-fullscreen" : null, props.customClass ? props.customClass : null]}
+                                    style={
                                         {
-                                            !props.progressBar && props?.loadTextOptions?.text ?
-                                                <div style={props.loadTextOptions.style}
-                                                    class="m-loading-load-text">{props?.loadTextOptions?.text}</div> : <div style={props.loadTextOptions.style}
-                                                        class="m-loading-load-text"></div>
+                                            ...style.value, ...{ "--progress-bar": `${progress.value}%` },
+                                        }
+                                    }
+                                >
+                                    <div class="m-loading-spinner">
+
+                                        {/*加载中状态*/}
+                                        <div v-Show={state.value === 0} class="m-loading-load">
+                                            <div
+                                                class={['m-loading-animation', 'm-loading-lottieName-' + props.lottieName]}>
+                                                <lottie loadIconStyle={props.loadIconStyle} animationData={animationDataMap[props.lottieName]} />
+                                            </div>
+                                            {
+                                                !props.progressBar && props?.loadTextOptions?.text ?
+                                                    <div style={props.loadTextOptions.style}
+                                                        class="m-loading-load-text">{props?.loadTextOptions?.text}</div> : <div style={props.loadTextOptions.style}
+                                                            class="m-loading-load-text"></div>
+                                            }
+                                        </div>
+
+                                        {/*加载失败状态*/}
+                                        <div v-Show={state.value === 1} class="m-loading-fail">
+                                            <m-illustration
+                                                v-slots={{
+                                                    footer: () =>
+                                                        <m-button
+                                                            size="small"
+                                                            onClick={props.loadButton}
+                                                            type="primary">重新加载
+                                                        </m-button>
+                                                }}
+                                                type="pageLoadFailure"
+                                                size="small"
+                                                title={props.failText}>
+                                            </m-illustration>
+                                        </div>
+
+                                        {/* 如果有进度条*/
+                                            state.value === 0 && props.progressBar ?
+                                                <div class="m-loading-bar"></div> : null
                                         }
                                     </div>
-
-                                    {/*加载失败状态*/}
-                                    <div v-Show={state.value === 1} class="m-loading-fail">
-                                        <m-illustration
-                                            v-slots={{
-                                                footer: () =>
-                                                    <m-button
-                                                        size="small"
-                                                        onClick={props.loadButton}
-                                                        type="primary">重新加载
-                                                    </m-button>
-                                            }}
-                                            type="pageLoadFailure"
-                                            size="small"
-                                            title={props.failText}>
-                                        </m-illustration>
-                                    </div>
-
-                                    {/* 如果有进度条*/
-                                        state.value === 0 && props.progressBar ?
-                                            <div class="m-loading-bar"></div> : null
-                                    }
                                 </div>
                             </div>
                         </Teleport>

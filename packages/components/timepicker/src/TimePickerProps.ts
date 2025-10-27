@@ -75,7 +75,7 @@ export const TimePickerTriggerProps = {
 	},
 	width:{
 		type: Number as PropType<number>,//触发器宽度
-		default: 208
+		default: null
 	},
 	scopeDisabledTipsText:{
 		type: String as PropType<string>,//触发器宽度
@@ -151,7 +151,7 @@ export const TimePickerProps = {
 	},
 	width:{
 		type: Number as PropType<number>,//触发器宽度
-		default: 208
+		default: null
 	},
 	scopeDisabledTipsText:{
 		type: String as PropType<string>,//触发器宽度

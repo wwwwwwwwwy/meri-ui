@@ -854,8 +854,6 @@ export const changeCheckState = (row: Row, state?: CheckboxState) => {
  */
 export function moveItem(arr: Column[], oldIndex: number, newIndex: number): Column[] {
 
-	// console.log(`old:${oldIndex}=>${newIndex}`)
-	debugger;
 	// 边界检查
 	const { minIndex, maxIndex } = getDragScope(arr as Column[])
 	if (newIndex < minIndex) {

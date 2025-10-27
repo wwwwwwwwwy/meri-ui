@@ -11,7 +11,9 @@ enum typeList {
     YEARRANGE = 'yearrange', // 年 + 区间
     MONTHRANGE = 'monthrange', // 月 + 区间
     DATERANGE = 'daterange', // 日 + 区间
-    DATETIMERANGE = 'datetimerange' // 时间点 + 区间
+    DATETIMERANGE = 'datetimerange', // 时间点 + 区间
+    WEEK = 'week', // 周
+    WEEKRANGE = 'weekrange', // 周范围
 }
 
 enum timeFormat {
@@ -20,11 +22,16 @@ enum timeFormat {
     hms = 'HH:mm:ss' // 小时 + 分钟 + 秒
 }
 
+
 export interface IRangeSelectTime {
     startTime: string
     endTime: string
     type?: string
 }
+
+export const typeSwitchData = [
+    {id: 'date', name: '日'}, {id: 'week', name: '周'}, {id: 'month', name: '月'}, {id: 'year', name: '年'}
+]
 
 const DatePickerProps = {
     // 为空时的文案提示
@@ -79,6 +86,11 @@ const DatePickerProps = {
         type: String,
         default: ''
     },
+	itemMapHandle: {
+        type: Function,
+        default: undefined
+    },
+
     // 自定义弹框className
     popoverClass: {
         type: String,
@@ -189,6 +201,26 @@ const DatePickerProps = {
     cancelBtnText: {
         type: String,
         default: "取消"
+    },
+    // 看板内是否显示日、周、月、年切换
+    showTypeSwitch: {
+        type: Boolean,
+        default: false
+    },
+    // showTypeSwitch=true时，是否开启范围选择
+    typeSwitchRange: {
+        type: Boolean,
+        default: false
+    },
+    // showTypeSwitch=true时，自定义可以切换的类型列表
+    typeSwitchList: {
+        type: Array,
+        default: () => (['date', 'week', 'month', 'year'])
+    },
+    // showTypeSwitch=true时，选中的时间类型
+    typeSwitchSelected: {
+        type: String,
+        default: ''
     }
 }
 

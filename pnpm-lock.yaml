@@ -27,8 +27,8 @@ importers:
         specifier: 3.33.3
         version: 3.33.3
       dayjs:
-        specifier: 1.8.21
-        version: 1.8.21
+        specifier: ^1.11.13
+        version: 1.11.13
       element-resize-detector:
         specifier: 1.2.4
         version: 1.2.4
@@ -39,8 +39,8 @@ importers:
         specifier: ^4.17.21
         version: 4.17.21
       meri-icon:
-        specifier: ^1.3.6
-        version: 1.3.10(typescript@4.9.5)
+        specifier: ^1.5.2
+        version: 1.5.2(typescript@4.9.5)
       npm-auto-bump-patch:
         specifier: ^1.0.4
         version: 1.0.4
@@ -1526,8 +1526,8 @@ packages:
   dateformat@3.0.3:
     resolution: {integrity: sha512-jyCETtSl3VMZMWeRo7iY1FL19ges1t55hMo5yaam4Jrsm5EPL89UQkoQRyiI+Yf4k8r2ZpdngkV8hr1lIdjb3Q==}
 
-  dayjs@1.8.21:
-    resolution: {integrity: sha512-1kbWK0hziklUHkGgiKr7xm59KwAg/K3Tp7H/8X+f58DnNCwY3pKYjOCJpIlVs125FRBukGVZdKZojC073D0IeQ==}
+  dayjs@1.11.13:
+    resolution: {integrity: sha512-oaMBel6gjolK862uaPQOVTA7q3TZhuSvuMQAAglQDOWYO9A91IrAOUJEyKVlqJlHE0vq5p5UXxzdPfMH/x6xNg==}
 
   debug@2.6.9:
     resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
@@ -3154,8 +3154,8 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
-  meri-icon@1.3.10:
-    resolution: {integrity: sha512-JGCDcxTPBUTNZkRYNDf0qMHpVj7nsaTYSTpKj8j9y1h/d4hP6eT1tRo78/mi8OyEzQsrGQLOO7whHp3F0cTLLA==}
+  meri-icon@1.5.2:
+    resolution: {integrity: sha512-3oTzuW8pgcxhdDJNmiR13REcNUyFIQ/vwhFS7Ys4Fv2mvI0y6Tqj0ghhBTMjuzV23eR640H0Cie8qSisM+lsRg==}
 
   micromatch@3.1.10:
     resolution: {integrity: sha512-MWikgl9n9M3w+bpsY3He8L+w9eF9338xRl8IAO5viDizwSzziFEyUzo2xrrloB64ADbTf8uA8vRqqttDTOmccg==}
@@ -6514,7 +6514,7 @@ snapshots:
 
   dateformat@3.0.3: {}
 
-  dayjs@1.8.21: {}
+  dayjs@1.11.13: {}
 
   debug@2.6.9:
     dependencies:
@@ -8474,7 +8474,7 @@ snapshots:
 
   merge2@1.4.1: {}
 
-  meri-icon@1.3.10(typescript@4.9.5):
+  meri-icon@1.5.2(typescript@4.9.5):
     dependencies:
       core-js: 3.33.3
       vue: 3.3.9(typescript@4.9.5)

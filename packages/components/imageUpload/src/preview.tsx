@@ -18,8 +18,7 @@ import {
 	CSSProperties,
 	computed
 } from 'vue'
-import Button from '../../button/src/Button'
-import axios from 'axios'
+
 import {
 	IconMeriActionAdd,
 	IconMeriActionMinus,
@@ -33,6 +32,7 @@ import color from '../../utils/color'
 import { useDraggable } from '@vueuse/core'
 import { round } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
+import { getTeleportScopeClass } from '../../utils/teleportScope'
 
 const Preview = defineComponent({
 	name: 'Preview',
@@ -187,54 +187,56 @@ const Preview = defineComponent({
 		return () => {
 			return (
 				<Teleport to="body">
-					<div class="m-image-preview" style={{ 'z-index': useZIndex().nextZIndex() }}>
-						{/* 遮罩层 */}
-						<div class="m-image-preview-mask" onClick={cancel}></div>
+					<div class={getTeleportScopeClass.value}>
+						<div class="m-image-preview" style={{ 'z-index': useZIndex().nextZIndex() }}>
+							{/* 遮罩层 */}
+							<div class="m-image-preview-mask" onClick={cancel}></div>
 
-						{/* 预览的图片 */}
-						{src.value ? (
-							<div class="m-image-preview-image" style={[style.value]}>
-								{/* <div class="m-image-preview-image-mask" style={scaleStyle.value} ref={image}></div> */}
-								<img ref={img} onLoad={onLoad} style={scaleStyle.value} src={src.value} />
-							</div>
-						) : null}
+							{/* 预览的图片 */}
+							{src.value ? (
+								<div class="m-image-preview-image" style={[style.value]}>
+									{/* <div class="m-image-preview-image-mask" style={scaleStyle.value} ref={image}></div> */}
+									<img ref={img} onLoad={onLoad} style={scaleStyle.value} src={src.value} />
+								</div>
+							) : null}
 
-						{/* 左右切换按钮 */}
-						{showLeft.value ? (
-							<div
-								class="m-image-preview-btn m-image-preview-btn-left"
-								onClick={() => getSrc(--index.value)}
-							>
-								<IconMeriComponentChevronLeft></IconMeriComponentChevronLeft>
-							</div>
-						) : null}
-						{showRight.value ? (
-							<div
-								class="m-image-preview-btn m-image-preview-btn-right"
-								onClick={() => getSrc(++index.value)}
-							>
-								<IconMeriComponentChevronRight></IconMeriComponentChevronRight>
-							</div>
-						) : null}
+							{/* 左右切换按钮 */}
+							{showLeft.value ? (
+								<div
+									class="m-image-preview-btn m-image-preview-btn-left"
+									onClick={() => getSrc(--index.value)}
+								>
+									<IconMeriComponentChevronLeft></IconMeriComponentChevronLeft>
+								</div>
+							) : null}
+							{showRight.value ? (
+								<div
+									class="m-image-preview-btn m-image-preview-btn-right"
+									onClick={() => getSrc(++index.value)}
+								>
+									<IconMeriComponentChevronRight></IconMeriComponentChevronRight>
+								</div>
+							) : null}
 
-						{/* 取消弹窗按钮 */}
-						<div class="m-image-preview-cancel" onClick={cancel}>
-							<div class="m-image-preview-cancel-back"></div>
-							<IconMeriActionClose size={10}></IconMeriActionClose>
-						</div>
+							{/* 取消弹窗按钮 */}
+							<div class="m-image-preview-cancel" onClick={cancel}>
+								<div class="m-image-preview-cancel-back"></div>
+								<IconMeriActionClose size={10}></IconMeriActionClose>
+							</div>
 
-						{/* 放大缩小 */}
-						<div class="m-image-preview-control">
-							<div class="m-image-preview-control-item" onClick={scaleInit}>
-								<IconMeriActionProportion color={color.gray[900]}></IconMeriActionProportion>
-							</div>
-							<div class="m-image-preview-control-line"></div>
-							<div class="m-image-preview-control-item" onClick={scaleAdd}>
-								<IconMeriActionAdd color={color.gray[900]}></IconMeriActionAdd>
-							</div>
-							<div class="m-image-preview-control-line"></div>
-							<div class="m-image-preview-control-item" onClick={scaleSubtract}>
-								<IconMeriActionMinus color={color.gray[900]}></IconMeriActionMinus>
+							{/* 放大缩小 */}
+							<div class="m-image-preview-control">
+								<div class="m-image-preview-control-item" onClick={scaleInit}>
+									<IconMeriActionProportion color={color.gray[900]}></IconMeriActionProportion>
+								</div>
+								<div class="m-image-preview-control-line"></div>
+								<div class="m-image-preview-control-item" onClick={scaleAdd}>
+									<IconMeriActionAdd color={color.gray[900]}></IconMeriActionAdd>
+								</div>
+								<div class="m-image-preview-control-line"></div>
+								<div class="m-image-preview-control-item" onClick={scaleSubtract}>
+									<IconMeriActionMinus color={color.gray[900]}></IconMeriActionMinus>
+								</div>
 							</div>
 						</div>
 					</div>

@@ -19,8 +19,10 @@ export const barProps = {
   barBackgroundColor: String,
   thumbColor: String,
 	thumbHoverColor: String,
-  barSize: String,
-  barHoverString: String
+  barYSize: String,
+  barYHoverSize: String,
+  barXSize: String,
+  barXHoverSize: String,
 }
 export type BarProps = ExtractPropTypes<typeof barProps>
 

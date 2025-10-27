@@ -52,11 +52,11 @@ const TimePickerPanel = defineComponent({
                 //如果是单个时间点或者两个
                 if (props.format.length !== 3) {
                     return {
-                        width: props.range ? '304px' : '140px'
+                        width: props.range ? '304px' : '156px'
                     }
                 } else {
                     return {
-                        width: props.range ? '440px' : '208px'
+                        width: props.range ? '440px' : '233px'
                     }
                 }
             })

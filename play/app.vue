@@ -1,59 +1,70 @@
-<!--
- * @Author: Devin
- * @Date: 2022-06-15 11:17:07
- * @LastEditors: yuanxiongfeng
- * @LastEditTime: 2022-07-18 12:44:58
--->
 <template>
-	<div class="container">
-		<m-table :columns="list" :dataSource="data" :setting="true" :settingAllExpand="true" :checkbox="true">
-		</m-table>
+	<div class="select">
+		<section>
+			<div>基础用法</div>
+			<m-date-picker
+				scopeDisabledTipsText="禁用提示文案"
+				scope="2024.03.04-2026.03.20"
+				v-model="selectValue1"
+				:itemMapHandle="itemMapHandle"
+				@change="handleChange"
+			></m-date-picker>
+		</section>
+		<section>
+			<div>基础用法</div>
+			<m-date-picker
+				type="month"
+				scopeDisabledTipsText="禁用提示文案"
+				scope="2024.03-2026.03"
+				v-model="selectValue2"
+				@change="handleChange"
+			></m-date-picker>
+		</section>
 	</div>
 </template>
 
-
 <script lang="ts">
-import { defineComponent, h, reactive, ref } from 'vue'
-import _ from 'lodash'
+import { defineComponent, ref } from 'vue'
+
 export default defineComponent({
-	components: {
-
+	data() {
+		return {
+			selectValue1: '',
+			selectValue2: ''
+		}
 	},
-	setup() {
-		const data = ref(
-			_.range(20).map(index => {
-				return {
-					id: `id-${index}`,
-					'0': index,
-					'1': 100 - index,
-					'2': `占位文字-${index}`,
-					'3': `占位文字-${index}`,
-					'4': `占位文字-${index}`,
-					'5': `占位文字`,
-					'6': `占位文字-${index}`,
-					'7': `占位文字`,
-					'8': `占位文字-${index}`
-				}
-			})
-		)
-
-		const list = ref(
-			_.range(4).map(index => ({
-				dataIndex: index.toString(),
-				title: `占位文字-${index}`,
-				sorter: !index,
-				weight: 1,
-				onlyShow: index === 1
-			}))
-		)
-
-		return { list, data }
+	methods: {
+		handleChange(value) {
+			console.log('时间变更', value)
+		},
+		itemMapHandle(item) {
+			console.log(item, 'item')
+			if (item.timeStr === '2025-9-14') {
+				item.disabled = true
+				item.disabledTips = '自定义禁用提示'
+			}
+			if (item.timeStr === '2025-9-25') {
+				item.disabled = true
+				item.disabledTips = '自定义禁用提示'
+			}
+			return item
+		}
 	}
 })
 </script>
-<style>
-.container {
-	width: 100%;
-	height: 450px;
+
+<style lang="less" scoped>
+.select {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--font-m);
+
+	& > section {
+		margin-right: 20px;
+
+		> div {
+			margin-bottom: 5px;
+		}
+	}
 }
 </style>
