@@ -150,7 +150,7 @@ const Modal = defineComponent({
 					: parseInt(processedValue.value) * 2
 			} else {
 				if (props.alignCenter) {
-					topYHeight = (10 / 100) * offsetHeight.value * 2
+					topYHeight = (8 / 100) * offsetHeight.value * 2
 				} else {
 					topYHeight = (5 / 100) * offsetHeight.value * 2
 				}
@@ -180,7 +180,7 @@ const Modal = defineComponent({
 					: parseInt(processedValue.value) * 2
 			} else {
 				if (props.alignCenter) {
-					topYHeight = (10 / 100) * offsetHeight.value * 2
+					topYHeight = (8 / 100) * offsetHeight.value * 2
 				} else {
 					topYHeight = (5 / 100) * offsetHeight.value * 2
 				}
@@ -440,7 +440,7 @@ const Modal = defineComponent({
 			return (
 				<div class="m-modal">
 					<Teleport to={props.appendTo}>
-					<div class={getTeleportScopeClass.value}>
+						<div class={getTeleportScopeClass.value}>
 							<Transition
 								name={
 									type.value === 'info' || type.value === 'error'
