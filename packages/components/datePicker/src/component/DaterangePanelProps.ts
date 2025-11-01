@@ -44,5 +44,9 @@ export const DaterangePanelProps = {
     isRangeItem:{
         type: Boolean,
         default: true
+    },
+    toggleRange:{
+        type: Boolean,
+        default: false
     }
 }

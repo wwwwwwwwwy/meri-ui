@@ -482,6 +482,7 @@ const DatePicker = defineComponent({
                         onRangeSelected: handleRangeSelected,
                         onDatetimeSelected: handleDatetimeSelected,
                         onRangeChange: handleRangeChange,
+                        toggleRange:props.toggleRange,
                         isRangeItem: isRangeItem.value,
                         ref: rangeRef,
                         type: typeResult.value,

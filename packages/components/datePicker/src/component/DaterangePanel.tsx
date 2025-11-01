@@ -24,6 +24,10 @@ const DaterangePanel = defineComponent({
         isRange: {
             type: Boolean,
             default: true
+        },
+        toggleRange:{
+            type: Boolean,
+            default: false
         }
     },
     emits: ['change', 'cancle', 'rangeSelected', 'rangeChange'],
@@ -646,10 +650,11 @@ const DaterangePanel = defineComponent({
                         }
                         {slots?.footerOperate?.()}
                         <div class="m-date-range-panel__operate_btn">
-                            <div class="m-date-range-panel__operate_btn_addScope">
+                            {props.toggleRange && <div class="m-date-range-panel__operate_btn_addScope">
                                 <MSwitch modelValue={props.isRange ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
                                 <span class="m-date-range-panel__operate_btn_addScope_text">添加时间段</span>
                             </div>
+                            }
                             <MButton
                                 onClick={handleCancle}
                                 size="small"

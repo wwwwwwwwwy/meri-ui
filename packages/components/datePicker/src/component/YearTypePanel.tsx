@@ -302,7 +302,7 @@ const YearTypePanel = defineComponent({
 							}
 						</table>
 					</div>
-					{!props.isRangeItem && <div class="m-date-picker__content_footer">
+					{props.toggleRange && !props.isRangeItem && <div class="m-date-picker__content_footer">
 						<MSwitch modelValue={props.isRangeItem ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
 						<span class="m-date-picker__content_footer_text">添加时间段</span>
 					</div>

@@ -17,6 +17,7 @@
 			v-model="selectValue2"
 			v-model:typeSwitchSelected="typeSwitchSelected"
 			@change="handleChange"
+			:toggleRange="true"
 			@typeSwitchChange="handleTypeSwitchChange"
 		></m-date-picker>
 	  </section>
@@ -30,7 +31,7 @@
 	  return {
 		selectValue1: '',
 		selectValue2: '',
-		type: 'daterange',
+		type: 'date',
 		typeSwitchSelected: 'date',
 	  }
 	},
