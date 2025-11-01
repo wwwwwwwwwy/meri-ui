@@ -12,7 +12,7 @@ import { DaterangePanelProps } from './DaterangePanelProps'
 const MonthTypePanel = defineComponent({
 	name: "MonthTypePanel",
 	props: DaterangePanelProps,
-	emits: ['change', 'handleMouseenter', 'handleClear', 'handlePanelShowChange'],
+	emits: ['change', 'handleMouseenter', 'handleClear', 'handlePanelShowChange', 'rangeChange'],
 	components: {
 		IconMeriComponentArrowLeft,
 		IconMeriComponentArrowRight,
@@ -217,6 +217,10 @@ const MonthTypePanel = defineComponent({
 			return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear ? borderDisabledDom : activeDom)
 		}
 
+		const handleRangeChange = () => {
+			emit('rangeChange', !props.isRangeItem);
+		}
+
 		const renderUI = () => {
 			// 年下拉框插槽内容
 			const yearSelectSlot = {
@@ -328,7 +332,11 @@ const MonthTypePanel = defineComponent({
 							}
 						</table>
 					</div>
-					<div class="m-date-picker__content_footer"></div>
+					{!props.isRangeItem && <div class="m-date-picker__content_footer">
+						<MSwitch modelValue={props.isRangeItem ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
+						<span class="m-date-picker__content_footer_text">添加时间段</span>
+					</div>
+					}
 				</div>
 			)
 			return (

@@ -221,6 +221,10 @@ const DatePickerProps = {
     typeSwitchSelected: {
         type: String,
         default: ''
+    },
+    toggleRange: {
+        type: Boolean,
+        default: false
     }
 }
 

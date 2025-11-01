@@ -3,15 +3,15 @@
  * @Description: 日期选择器
  */
 import dayjs from './compatibleDayjs';
-import _, {at} from "lodash";
-import {defineComponent, h, PropType, computed, ref, watch} from 'vue';
+import _, { at } from "lodash";
+import { defineComponent, h, PropType, computed, ref, watch } from 'vue';
 import MButton from '../../../button';
 import DateTypePanel from "./DateTypePanel";
 import MonthTypePanel from "./MonthTypePanel";
 import YearTypePanel from "./YearTypePanel";
 import TimePickerPanel from '../../../timepicker/src/TimePickerPanel'
-import {typeList, IRangeSelectTime} from "../DatePickerProps";
-import {helpGetTimeFormat} from './dateTool';
+import { typeList, IRangeSelectTime } from "../DatePickerProps";
+import { helpGetTimeFormat } from './dateTool';
 
 const DaterangePanel = defineComponent({
     name: "DaterangePanel",
@@ -21,8 +21,12 @@ const DaterangePanel = defineComponent({
             type: String,
             default: 'date'
         },
+        isRange: {
+            type: Boolean,
+            default: true
+        }
     },
-    emits: ['change', 'cancle', 'rangeSelected'],
+    emits: ['change', 'cancle', 'rangeSelected', 'rangeChange'],
     components: {
         MButton,
         DateTypePanel,
@@ -30,14 +34,14 @@ const DaterangePanel = defineComponent({
         YearTypePanel,
         TimePickerPanel
     },
-    setup(props, {slots, attrs, emit}) {
+    setup(props, { slots, attrs, emit }) {
         // 选中类型：1. 全部在开始面板；2. 全部在结束面板；3. 一个在开始面板、一个在结束面板
-        let firstPanel = ref({startTime: '', endTime: ''});
-        let secondPanel = ref({startTime: '', endTime: ''});
+        let firstPanel = ref({ startTime: '', endTime: '' });
+        let secondPanel = ref({ startTime: '', endTime: '' });
         // 第一个面板上显示的数据（用于判断当前选中日期在另一个面板中是否存在）
-        let firstPanelShow = ref({startTime: '', endTime: ''});
+        let firstPanelShow = ref({ startTime: '', endTime: '' });
         // 第二个面板上显示的数据
-        let secondPanelShow = ref({startTime: '', endTime: ''});
+        let secondPanelShow = ref({ startTime: '', endTime: '' });
         // 鼠标hover的最后一个时间点
         let hoverLastValue = ref('');
         // 天 + 时间点 - 范围 - 是否显示选择时间
@@ -103,7 +107,7 @@ const DaterangePanel = defineComponent({
 
         // 点击确定后的结果
         const confirmResult = computed(() => {
-            const {startTime, endTime} = selectResult.value;
+            const { startTime, endTime } = selectResult.value;
             let startResult = startTime;
             let endResult = endTime;
             if (startTime || endTime) {
@@ -111,7 +115,7 @@ const DaterangePanel = defineComponent({
                 if (props.type === typeList.DATETIMERANGE) {
                     let start = startTime;
                     let end = endTime;
-                    let {formatResult, completion} = helpGetTimeFormat(attrs.timePicker.format);
+                    let { formatResult, completion } = helpGetTimeFormat(attrs.timePicker.format);
                     // 是否选择了时间点
                     // if (timeValue.value && timeValue.value.split('-').length > 1) {
                     //     let st = timeValue.value.split('-')[0];
@@ -130,7 +134,7 @@ const DaterangePanel = defineComponent({
                         // 2. 只选择了日期，需要默认赋值开始、结束时间点
                         // 2.1 无scope,开始时间默认选中00:00:00;结束时间默认选中23:59:59
                         // 2.2 有scope，需要根据scope动态赋值
-                        const {firstScopeTime, secondScopeTime} = scopeData.value
+                        const { firstScopeTime, secondScopeTime } = scopeData.value
                         const startScopeTimeArr = firstScopeTime ? firstScopeTime.split('-') : []
                         const endScopeTimeArr = secondScopeTime ? secondScopeTime.split('-') : []
                         let startScopeTime = `${startScopeTimeArr.length ? `${startScopeTimeArr[0]}${completion}` : '00:00:00'}`
@@ -147,7 +151,7 @@ const DaterangePanel = defineComponent({
                         let eM = endScopeTimeList?.length > 1 ? parseInt(endScopeTimeList[1]) : 59
                         let eS = endScopeTimeList?.length > 2 ? parseInt(endScopeTimeList[2]) : 59
 
-                        const {stepH, stepM, stepS} = attrs.timePicker
+                        const { stepH, stepM, stepS } = attrs.timePicker
 
                         if (stepH && stepH > 1) {
                             sH = Math.floor(sH / stepH) * stepH
@@ -215,10 +219,10 @@ const DaterangePanel = defineComponent({
                 secondTimeValue.value = et;
             }
             if (startMonth === endMonth) {
-                firstPanel.value = {startTime: sd, endTime: ed}
+                firstPanel.value = { startTime: sd, endTime: ed }
             } else {
-                firstPanel.value = {startTime: sd, endTime: ''};
-                secondPanel.value = {startTime: ed, endTime: ''};
+                firstPanel.value = { startTime: sd, endTime: '' };
+                secondPanel.value = { startTime: ed, endTime: '' };
             }
         } else {
             if (!dayjs(startTime).isValid() && dayjs(endTime).isValid()) return;
@@ -237,11 +241,11 @@ const DaterangePanel = defineComponent({
             }
             // 1. 选中项在同一个看板上：年、月相同
             if (start === end) {
-                firstPanel.value = {startTime, endTime}
+                firstPanel.value = { startTime, endTime }
             } else {
                 // 2. 选中项在两个不同的看板上，年月不同
-                firstPanel.value = {startTime, endTime: ''};
-                secondPanel.value = {startTime: endTime, endTime: ''};
+                firstPanel.value = { startTime, endTime: '' };
+                secondPanel.value = { startTime: endTime, endTime: '' };
             }
         }
         // }
@@ -260,7 +264,7 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 第一个看板(singlePanel=true) - 清空
         const handleClear = () => {
-            firstPanel.value = {startTime: '', endTime: ''};
+            firstPanel.value = { startTime: '', endTime: '' };
             // 1.3 重置hover值
             hoverLastValue.value = '';
             // 触发父组件看板日期选中
@@ -273,10 +277,10 @@ const DaterangePanel = defineComponent({
         }
 
         // 事件 - 第一个面板选中
-        const handleFirstPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {      
+        const handleFirstPanelChange = (value: object, selectValue: string, type: string, panelType: string) => {
             // 当前选中的是第一个看板上的下个月数据，需要触发第二个面板的选中
             // 1. 下一个面板上包含当前点击日期；2. 下个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
-            const {startTime, endTime} = secondPanelShow.value;
+            const { startTime, endTime } = secondPanelShow.value;
             const isBetween = endTime && !(dayjs(selectValue).isAfter(dayjs(endTime)) || startTime && dayjs(selectValue).isBefore(dayjs(startTime)));
             if (type && isBetween) {
                 handleSecondPanelChange(value, selectValue, type)
@@ -285,25 +289,25 @@ const DaterangePanel = defineComponent({
             // 1. 开始、结束时间都已选中，需要重置开始时间
             if (helpGetSelectCount(2)) {
                 // 1.1 清空第二个面板选中项
-                secondPanel.value = {startTime: '', endTime: ''};
+                secondPanel.value = { startTime: '', endTime: '' };
                 // 1.2 给第一个面板赋开始时间
-                firstPanel.value = {startTime: selectValue, endTime: ''};
+                firstPanel.value = { startTime: selectValue, endTime: '' };
                 // 1.3 重置hover值
                 hoverLastValue.value = '';
 
-                if(panelType === 'weekrange'){
-                    firstPanel.value = {startTime: value.startTime, endTime: ''};
+                if (panelType === 'weekrange') {
+                    firstPanel.value = { startTime: value.startTime, endTime: '' };
                 }
 
             } else {
                 // 2. 只有一个被选中或者都未选中
-                const {startTime} = firstPanel.value;
+                const { startTime } = firstPanel.value;
                 //    2.1 通过第二个面板触发第一个面板的选中：
                 //        2.1.1 当前选中的开始时间在第一个面板上：当前选中值赋给第一个看板的endTime
                 //        2.1.2 当前选中的开始时间在第二个面板上：当前选中值赋给第一个看板的startTime
-                if(panelType === 'weekrange'){
+                if (panelType === 'weekrange') {
                     firstPanel.value = value as IRangeSelectTime;
-                }else if (type) {
+                } else if (type) {
                     startTime ? firstPanel.value.endTime = selectValue : firstPanel.value.startTime = selectValue;
                 } else {
                     // 2.2 常规触发第一个面板的选中，直接给第一个看板的开始、结束时间赋值
@@ -319,11 +323,11 @@ const DaterangePanel = defineComponent({
             emit('rangeSelected', confirmResult.value)
         }
         // 事件 - 第二个面板选中
-        const handleSecondPanelChange = (value: object, selectValue: string, type: string,panelType:string) => {
- 
+        const handleSecondPanelChange = (value: object, selectValue: string, type: string, panelType: string) => {
+
             // 当前选中第二个面板上的上个月数据，需要触发第一个面板的选中
             // 1. 上一个面板上包含当前点击日期；2. 上个面板上不包含当前点击日期（日：月份相邻；年：年份范围相邻）
-            const {startTime, endTime} = firstPanelShow.value;
+            const { startTime, endTime } = firstPanelShow.value;
             const isBetween = endTime && !(dayjs(selectValue).isAfter(dayjs(endTime)) || startTime && dayjs(selectValue).isBefore(dayjs(startTime)));
             if (type && isBetween) {
                 handleFirstPanelChange(value, selectValue, type)
@@ -333,26 +337,26 @@ const DaterangePanel = defineComponent({
             // 1. 开始、结束时间都已选中，需要重置选中时间
             if (helpGetSelectCount(2)) {
                 // 1.1 清空第一个面板选中项
-                firstPanel.value = {startTime: '', endTime: ''};
+                firstPanel.value = { startTime: '', endTime: '' };
                 // 1.2 给第二个面板赋开始时间
-                secondPanel.value = {startTime: selectValue, endTime: ''};
+                secondPanel.value = { startTime: selectValue, endTime: '' };
                 // 重置hover值
                 hoverLastValue.value = '';
             } else {
                 // 2. 开始时间已选中，设置结束时间/开始、结束时间都未选中
-                const {startTime} = secondPanel.value;
+                const { startTime } = secondPanel.value;
                 // 2.1 通过第一个面板触发的第二个面板的选中：
                 //     2.1.1 当前选中的开始时间属于第二个面板，需要将原有的startTime赋值给endTime，startTime重新赋值为当前选中时间
                 //     2.1.2 当前选中的开始时间属于第一个面板，需要给第二看板的开始时间赋值
                 if (type) {
 
                     // 8.13 点击第一个面板选择下月的数据 （This matter is too deeply related, I really dare not move）
-                    if(props.type ==='weekrange'){
-                        secondPanel.value = {startTime: value.startTime, endTime: value.endTime}
-                    }else{
+                    if (props.type === 'weekrange') {
+                        secondPanel.value = { startTime: value.startTime, endTime: value.endTime }
+                    } else {
                         startTime ?
-                        secondPanel.value = {startTime: selectValue, endTime: startTime} :
-                        secondPanel.value = {startTime: selectValue, endTime: ''};
+                            secondPanel.value = { startTime: selectValue, endTime: startTime } :
+                            secondPanel.value = { startTime: selectValue, endTime: '' };
                     }
                 } else {
                     // 2.2 正常触发第二个面板的选中，直接赋当前的开始、结束时间
@@ -375,7 +379,7 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 确定
         const handleConfim = (event: Event) => {
-            const {startTime, endTime} = confirmResult.value
+            const { startTime, endTime } = confirmResult.value
             const emitResult = startTime > endTime ? `${endTime}-${startTime}` : `${startTime}-${endTime}`
 
             if (attrs.beforeConfirmClick && typeof attrs.beforeConfirmClick === 'function') {
@@ -394,7 +398,7 @@ const DaterangePanel = defineComponent({
 
         // 事件 - 选择时间
         const handleTimePickerSwitch = () => {
-            const {startTime, endTime} = selectResult.value;
+            const { startTime, endTime } = selectResult.value;
             if (!isShowTimePicker.value && !(startTime && endTime)) return
             isShowTimePicker.value = !isShowTimePicker.value;
         }
@@ -422,7 +426,7 @@ const DaterangePanel = defineComponent({
             let timeEnd = endArr.length > 1 ? endArr[1] : '';
             let firstScopeTime = '';
             let secondScopeTime = '';
-            const {startTime, endTime} = selectResult.value;
+            const { startTime, endTime } = selectResult.value;
 
             // 日期看板已选择
             // 1. 选中开始时间和scope开始时间相同
@@ -447,7 +451,7 @@ const DaterangePanel = defineComponent({
 
 
         // 事件 - 手动更改
-        const handleSetRangeSelected = ({startTime, endTime}) => {
+        const handleSetRangeSelected = ({ startTime, endTime }) => {
             // 帮助 - 设置firstPanel、secondPanel
             const helpSetPanelSelected = (rStart, rEnd) => {
                 const helpGetRangeBetween = (selectValue) => {
@@ -467,15 +471,15 @@ const DaterangePanel = defineComponent({
                     const isBetweenFirstA = selectValue && !(dayjs(selectValue).isAfter(dayjs(firstEndA)) || firstStartA && dayjs(selectValue).isBefore(dayjs(firstStartA)));
                     const isBetweenSecondA = selectValue && !(dayjs(selectValue).isAfter(dayjs(secondEndA)) || secondStartA && dayjs(selectValue).isBefore(dayjs(secondStartA)));
 
-                    const bResult = {isFirst: false, isSecond: false}
+                    const bResult = { isFirst: false, isSecond: false }
                     bResult.isFirst = isBetweenFirst || (!isBetweenSecond && isBetweenFirstA)
                     bResult.isSecond = isBetweenSecond || (!isBetweenFirst && isBetweenSecondA)
 
                     return bResult
                 }
 
-                firstPanel.value = {startTime: '', endTime: ''}
-                secondPanel.value = {startTime: '', endTime: ''}
+                firstPanel.value = { startTime: '', endTime: '' }
+                secondPanel.value = { startTime: '', endTime: '' }
                 const isFirstRstart = helpGetRangeBetween(rStart).isFirst
                 const isSecondRstart = helpGetRangeBetween(rStart).isSecond;
                 const isFirstRend = helpGetRangeBetween(rEnd).isFirst
@@ -483,25 +487,25 @@ const DaterangePanel = defineComponent({
                 if (rStart && rEnd) {
                     // 1. 开始结束时间在第一个看板上
                     if (isFirstRstart && isFirstRend) {
-                        firstPanel.value = {startTime: rStart, endTime: rEnd}
+                        firstPanel.value = { startTime: rStart, endTime: rEnd }
                         return
                     }
                     // 2. 开始结束时间在第二个看板上
                     if (isSecondRstart && isSecondRend) {
-                        secondPanel.value = {startTime: rStart, endTime: rEnd}
+                        secondPanel.value = { startTime: rStart, endTime: rEnd }
                         return;
                     }
                     // 3. 开始结束时间在不同看板上
                     // 3.1 开始时间在第一个看板、结束时间在第二个看板
                     if (isFirstRstart && isSecondRend) {
-                        firstPanel.value = {startTime: rStart, endTime: ''};
-                        secondPanel.value = {startTime: rEnd, endTime: ''};
+                        firstPanel.value = { startTime: rStart, endTime: '' };
+                        secondPanel.value = { startTime: rEnd, endTime: '' };
                         return;
                     }
                     // 3.2 结束时间在第一个看板、开始时间在第二个看板
                     if (isSecondRstart && isFirstRend) {
-                        secondPanel.value = {startTime: rStart, endTime: ''};
-                        firstPanel.value = {startTime: rEnd, endTime: ''};
+                        secondPanel.value = { startTime: rStart, endTime: '' };
+                        firstPanel.value = { startTime: rEnd, endTime: '' };
                         return;
                     }
                     // 4. 开始时间只有一个在看板上
@@ -513,7 +517,7 @@ const DaterangePanel = defineComponent({
                             secondPanel.value.startTime = rEnd
                             // 4.1.2 开始时间在第二个看板上
                         } else if (isSecondRstart) {
-                            secondPanel.value = {startTime: rStart, endTime: rEnd};
+                            secondPanel.value = { startTime: rStart, endTime: rEnd };
                         }
                         return;
                     }
@@ -523,7 +527,7 @@ const DaterangePanel = defineComponent({
                         if (isFirstRend) {
                             // firstPanel.value.startTime = rEnd
                             // secondPanel.value.startTime = rStart
-                            firstPanel.value = {startTime: rStart, endTime: rEnd}
+                            firstPanel.value = { startTime: rStart, endTime: rEnd }
                             // 4.2.2 结束时间在第二个看板上
                         } else if (isSecondRend) {
                             secondPanel.value.startTime = rEnd
@@ -562,6 +566,10 @@ const DaterangePanel = defineComponent({
             emit('rangeSelected', confirmResult.value)
         }
 
+        const handleRangeChange = () => {
+            emit('rangeChange', !props.isRange);
+        }
+
         const renderUI = () => {
             return (
                 <div
@@ -571,19 +579,19 @@ const DaterangePanel = defineComponent({
                     ]}
                 >
                     {isShowTimePicker.value ? (<div class="m-date-range-panel__content">
-                            <TimePickerPanel
-                                v-model={firstTimeValue.value}
-                                {...attrs.timePicker}
-                                scopeTime={scopeData.value.firstScopeTime}
-                                onChange={(data) => handleTimePickerChange(data, 'start')}
-                            />
-                            <TimePickerPanel
-                                v-model={secondTimeValue.value}
-                                {...attrs.timePicker}
-                                scopeTime={scopeData.value.secondScopeTime}
-                                onChange={(data) => handleTimePickerChange(data, 'end')}
-                            />
-                        </div>) :
+                        <TimePickerPanel
+                            v-model={firstTimeValue.value}
+                            {...attrs.timePicker}
+                            scopeTime={scopeData.value.firstScopeTime}
+                            onChange={(data) => handleTimePickerChange(data, 'start')}
+                        />
+                        <TimePickerPanel
+                            v-model={secondTimeValue.value}
+                            {...attrs.timePicker}
+                            scopeTime={scopeData.value.secondScopeTime}
+                            onChange={(data) => handleTimePickerChange(data, 'end')}
+                        />
+                    </div>) :
                         (<div class="m-date-range-panel__content">
                             {
                                 h(dateType.value, {
@@ -597,7 +605,8 @@ const DaterangePanel = defineComponent({
                                     currentPanelShow: firstPanelShow.value,
                                     ...attrs,
                                     panelDefaultDate: attrs.startPanelDefaultDate,
-                                    type:props.type,
+                                    type: props.type,
+                                    isRangeItem: props.isRangeItem,
                                     onChange: handleFirstPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleFirstPanelShowChange,
@@ -616,7 +625,8 @@ const DaterangePanel = defineComponent({
                                     currentPanelShow: secondPanelShow.value,
                                     ...attrs,
                                     panelDefaultDate: attrs.endPanelDefaultDate,
-                                    type:props.type,
+                                    type: props.type,
+                                    isRangeItem: props.isRangeItem,
                                     onChange: handleSecondPanelChange,
                                     onHandleMouseenter: handleMouseenter,
                                     onHandlePanelShowChange: handleSecondPanelShowChange
@@ -636,6 +646,10 @@ const DaterangePanel = defineComponent({
                         }
                         {slots?.footerOperate?.()}
                         <div class="m-date-range-panel__operate_btn">
+                            <div class="m-date-range-panel__operate_btn_addScope">
+                                <MSwitch modelValue={props.isRange ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
+                                <span class="m-date-range-panel__operate_btn_addScope_text">添加时间段</span>
+                            </div>
                             <MButton
                                 onClick={handleCancle}
                                 size="small"

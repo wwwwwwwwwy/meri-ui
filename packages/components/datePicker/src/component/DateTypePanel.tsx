@@ -13,7 +13,7 @@ import { typeList } from "../DatePickerProps";
 const DateTypePanel = defineComponent({
 	name: "DateTypePanel",
 	props: DaterangePanelProps,
-	emits: ['change', 'handleMouseenter', 'handlePanelShowChange'],
+	emits: ['change', 'handleMouseenter', 'handlePanelShowChange', 'rangeChange'],
 	components: {
 		IconMeriComponentArrowLeft,
 		IconMeriComponentArrowRight,
@@ -548,6 +548,11 @@ const DateTypePanel = defineComponent({
 				return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear || borderMonth ? borderDisabledDom : activeDom)
 			}
 
+
+			const handleRangeChange = () => {
+				emit('rangeChange', !props.isRangeItem);
+			}
+
 			// type=week,node节点
 			const getWeekNodeTextUI = (tdItem: any) => {
 				const weekNode = <m-popover
@@ -691,7 +696,11 @@ const DateTypePanel = defineComponent({
 							}
 						</table>
 					</div>
-					<div class="m-date-picker__content_footer"></div>
+					{!props.isRangeItem && <div class="m-date-picker__content_footer">
+						<MSwitch modelValue={props.isRangeItem ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
+						<span class="m-date-picker__content_footer_text">添加时间段</span>
+					</div>
+					}
 				</div>
 			)
 			return (
