@@ -43,7 +43,7 @@ const MonthTypePanel = defineComponent({
 			selectedYear.value = dayjs(panelDefaultDate).year().toString()
 		}
 		// 当选中值和看板切换tab不一致时，不用执行选中
-		if (attrs.type === attrs.inputValueType) {
+		if (attrs.type === attrs.inputValueType || true) {
 			// 设置默认选中项
 			let {
 				year,

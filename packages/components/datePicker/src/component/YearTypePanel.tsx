@@ -36,7 +36,7 @@ const YearTypePanel = defineComponent({
 			bannerSelectedYear.value = bannerSelectedYear.value + 10;
 		}
 
-		if (attrs.type === attrs.inputValueType) {
+		if (attrs.type === attrs.inputValueType || true) {
 			// 设置默认选中项
 			let {
 				year,
