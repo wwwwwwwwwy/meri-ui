@@ -80,7 +80,8 @@ const DateTypePanel = defineComponent({
 		}
 
 		// 设置默认选中项
-		if (attrs.type === attrs.inputValueType && attrs.modelValue) {
+		// if (attrs.type === attrs.inputValueType && attrs.modelValue) {
+		if (attrs.modelValue) {
 			let selectModelValue = attrs.modelValue as string
 			if (attrs.type === typeList.WEEK) {
 				selectModelValue = selectModelValue.split('-')[0]

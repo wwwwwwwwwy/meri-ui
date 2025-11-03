@@ -30,7 +30,7 @@
 	data() {
 	  return {
 		selectValue1: '',
-		selectValue2: '',
+		selectValue2: '2025.06.01',
 		type: 'date',
 		typeSwitchSelected: 'date',
 	  }
