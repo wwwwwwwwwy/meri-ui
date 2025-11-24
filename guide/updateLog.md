@@ -12,7 +12,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 修改日期组件选择周多选，选择第一个面板中下月的数据返回值问题
 
 ### 待发版
--   组件[Tabs] 解决初始化选中tab没在可视区;解决通过js更改v-model 值后再点击上一次选中tab不会触发change事件
+-   组件[Tabs] 解决初始化选中tab没在可视区;解决通过js更改v-model 值后再点击上一次选中tab不会触发change事件；页签class名m-tabs-scroll的div默认宽度为100%
 -   组件[Modal] 修改默认最大高度10%为8%
 
 ### 4.1.3
