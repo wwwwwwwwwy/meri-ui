@@ -194,6 +194,7 @@ export default defineComponent({
 		watch(
 			() => valueId.value,
 			async cb => {
+				currentTabId.value = valueId.value
 				await nextTick()
 			}
 		)
