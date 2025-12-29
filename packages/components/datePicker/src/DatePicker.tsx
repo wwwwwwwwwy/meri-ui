@@ -142,11 +142,17 @@ const DatePicker = defineComponent({
         // 最终看板显示的类型（兼容是否有看板内类型切换的情况）
         const typeResult = computed(() => {
             if (isShowTabSwitch.value) {
-                return `${typeSwitchSelected.value}${props.typeSwitchRange ? 'range' : ''}`
+                return `${typeSwitchSelected.value}${props.typeSwitchRange ? (isRangeItem.value ? 'range' : '') : ''}`
             } else {
                 return props.type
             }
         })
+
+        const isRangeItem = ref(props.type.includes('range'));
+
+        const handleRangeChange = (value: boolean) => {
+            isRangeItem.value = value;
+        }
         // 日期类型
         const dateType = computed(() => {
             const dateType = {
@@ -456,7 +462,7 @@ const DatePicker = defineComponent({
                     key={`${typeResult.value}_${dateKey.value}`}
                 >
                     {typeTabList.value && !!typeTabList.value?.length && <div class={["date-type-switch-list",!typeResult.value.includes('range') ? 'switch-single' : '']}>
-                        {props.typeSwitchRange &&
+                        {props.typeSwitchRange && isRangeItem.value &&
                             <div class="date-type-switch-list__banner"><span class="line"></span><span>选择类型</span>
                             </div>}
                         <MTabs
@@ -475,6 +481,9 @@ const DatePicker = defineComponent({
                         onCancle: blur,
                         onRangeSelected: handleRangeSelected,
                         onDatetimeSelected: handleDatetimeSelected,
+                        onRangeChange: handleRangeChange,
+                        toggleRange:props.toggleRange,
+                        isRangeItem: isRangeItem.value,
                         ref: rangeRef,
                         type: typeResult.value,
                         typeResult:typeResult.value,

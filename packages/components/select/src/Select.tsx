@@ -214,6 +214,10 @@ const Select = defineComponent({
 			return { height: `${dynamicHeight > staticHeight ? staticHeight : dynamicHeight}px`, padding: '8px 4px' }
 		})
 
+		const scrollBottomStyle = computed(()=>{
+			return { paddingBottom: (hasFooter.value && false) ? '8px' : '0px' }
+		})
+
 		const updateModelValue = (cb?:()=>void) => {
 			emit('update:modelValue', cloneDeep(getSelectIds.value))
 			nextTick(() => {
@@ -627,7 +631,7 @@ const Select = defineComponent({
 			const wrapperPropsCopy = ref.value ? {...wrapperProps.value} : {}
 			/* 下拉弹窗 */
 			const option = props.virtual ? (
-				<MScrollbar ref="virtualRef" {...containerPropsCopy} style={getVirtualProp.value} content-style={{paddingBottom: hasFooter.value ? '8px' : '0px'}}>
+				<MScrollbar ref="virtualRef" {...containerPropsCopy} style={getVirtualProp.value} content-style={scrollBottomStyle.value}>
 					<div {...wrapperPropsCopy}>
 						{list.value.map(item => {
 							return (
@@ -663,7 +667,7 @@ const Select = defineComponent({
 					max-height={props.maxScrollHeight || 308}
 					data-isEmpty={getIsEmpty.value}
 					key={searchVal.value}
-					content-style={{paddingBottom: hasFooter.value ? '8px' : '0px'}}
+					content-style={scrollBottomStyle.value}
 				>
 					{getSearchOptions.value.map((el: ItemType) => (
 						slots.nodeSlot?
@@ -739,7 +743,7 @@ const Select = defineComponent({
 							max-height={props.maxScrollHeight || 308}
 							data-isEmpty={getIsEmpty.value}
 							key={searchVal.value}
-							content-style={{paddingBottom: hasFooter.value ? '8px' : '0px'}}
+							content-style={scrollBottomStyle.value}
 						>
 							{slots.default?.()}
 						</MScrollbar>

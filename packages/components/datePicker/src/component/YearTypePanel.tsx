@@ -12,7 +12,7 @@ import dayjs from "./compatibleDayjs";
 const YearTypePanel = defineComponent({
 	name: "YearTypePanel",
 	props: DaterangePanelProps,
-	emits: ['change', 'handleMouseenter', 'handlePanelShowChange'],
+	emits: ['change', 'handleMouseenter', 'handlePanelShowChange', 'rangeChange'],
 	components: {
 		IconMeriComponentArrowLeft,
 		IconMeriComponentArrowRight,
@@ -36,7 +36,7 @@ const YearTypePanel = defineComponent({
 			bannerSelectedYear.value = bannerSelectedYear.value + 10;
 		}
 
-		if (attrs.type === attrs.inputValueType) {
+		if (attrs.type === attrs.inputValueType || true) {
 			// 设置默认选中项
 			let {
 				year,
@@ -216,6 +216,10 @@ const YearTypePanel = defineComponent({
 				return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear ? borderDisabledDom : activeDom)
 			}
 
+			const handleRangeChange = () => {
+				emit('rangeChange', !props.isRangeItem);
+			}
+
 			// UI - 下版内容
 			const contentUI = (
 				<div class="m-date-panel__content">
@@ -298,7 +302,11 @@ const YearTypePanel = defineComponent({
 							}
 						</table>
 					</div>
-					<div class="m-date-picker__content_footer"></div>
+					{props.toggleRange && !props.isRangeItem && <div class="m-date-picker__content_footer">
+						<MSwitch modelValue={props.isRangeItem ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
+						<span class="m-date-picker__content_footer_text">添加时间段</span>
+					</div>
+					}
 				</div>
 			)
 			return (

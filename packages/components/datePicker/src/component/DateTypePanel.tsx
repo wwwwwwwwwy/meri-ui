@@ -13,7 +13,7 @@ import { typeList } from "../DatePickerProps";
 const DateTypePanel = defineComponent({
 	name: "DateTypePanel",
 	props: DaterangePanelProps,
-	emits: ['change', 'handleMouseenter', 'handlePanelShowChange'],
+	emits: ['change', 'handleMouseenter', 'handlePanelShowChange', 'rangeChange'],
 	components: {
 		IconMeriComponentArrowLeft,
 		IconMeriComponentArrowRight,
@@ -80,7 +80,8 @@ const DateTypePanel = defineComponent({
 		}
 
 		// 设置默认选中项
-		if (attrs.type === attrs.inputValueType && attrs.modelValue) {
+		// if (attrs.type === attrs.inputValueType && attrs.modelValue) {
+		if (attrs.modelValue) {
 			let selectModelValue = attrs.modelValue as string
 			if (attrs.type === typeList.WEEK) {
 				selectModelValue = selectModelValue.split('-')[0]
@@ -548,6 +549,11 @@ const DateTypePanel = defineComponent({
 				return disabled ? (attrs.scopeDisabledTipsText ? disabledDom : borderDisabledDom) : (borderYear || borderMonth ? borderDisabledDom : activeDom)
 			}
 
+
+			const handleRangeChange = () => {
+				emit('rangeChange', !props.isRangeItem);
+			}
+
 			// type=week,node节点
 			const getWeekNodeTextUI = (tdItem: any) => {
 				const weekNode = <m-popover
@@ -691,7 +697,11 @@ const DateTypePanel = defineComponent({
 							}
 						</table>
 					</div>
-					<div class="m-date-picker__content_footer"></div>
+					{props.toggleRange && !props.isRangeItem && <div class="m-date-picker__content_footer">
+						<MSwitch modelValue={props.isRangeItem ? 'checked' : 'unchecked'} onChange={handleRangeChange} />
+						<span class="m-date-picker__content_footer_text">添加时间段</span>
+					</div>
+					}
 				</div>
 			)
 			return (

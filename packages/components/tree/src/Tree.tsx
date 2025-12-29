@@ -287,7 +287,9 @@ const Tree = defineComponent({
                     tempList.forEach((i) => i.visible = true)
                     nextTick(() => {
                         try {
-                            let index = (list.value.find((k: UseVirtualListItem<TreeNode>) => k.data === firstNode) as UseVirtualListItem<TreeNode>).index
+
+                            const info: any = node || firstNode;
+                            const index = nodeList.value.filter(item => item.visible).findIndex(item => item[props.nodeKey] === info[props.nodeKey])
                             if (index * props.itemHeight > maxHeight) {
                                 scrollTo(index)
                                 resolve(index * props.itemHeight)
@@ -435,7 +437,7 @@ const Tree = defineComponent({
 
 
         watch(() => props.highlightItem, (newVal, oldSelected) => {
-            debugger;
+
             let oldVal = currentNode.value ? currentNode.value[props.nodeKey] : ''
             if (!isEqual(newVal, oldVal) && newVal && typeof newVal === 'string') {
                 let target = nodeList.value.find(node => node[props.nodeKey] === newVal)
@@ -626,7 +628,7 @@ const Tree = defineComponent({
             if (props.beforeClick && typeof props.beforeClick === 'function') {
                 props.beforeClick(node, currentNode.value, () => {
                     clickItem(e, node, type)
-                },type)
+                }, type)
             } else {
                 clickItem(e, node, type)
             }
@@ -1007,14 +1009,14 @@ const Tree = defineComponent({
 
                 // 需要显示复选框
                 if (!props.readonly && props.multiple) {
-                    
-                    if( (props.lastStage && 
+
+                    if ((props.lastStage &&
                         (!node[nodeChildren] || node[nodeChildren].length === 0)
-                    ) || !props.lastStage){
-                        result = node.hideCheckbox?<div class="tree-node-empty-checkbox"></div>:
+                    ) || !props.lastStage) {
+                        result = node.hideCheckbox ? <div class="tree-node-empty-checkbox"></div> :
                             <Checkbox class={pre('checkbox')} modelValue={(node.checked as State)} disabled={node.disabled} onClick={(status, e) => clickCheckbox(node, e)}></Checkbox>
                     }
-                    
+
                 }
 
                 return result;
