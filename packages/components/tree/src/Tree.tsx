@@ -780,6 +780,7 @@ const Tree = defineComponent({
             return arr.filter(i => i._tree_search_istarget || i._tree_search_istargetParent || i._tree_search_parentIsTarget)
         }
         const updateSearchList = () => {
+
             if (hasFilter.value && props.searchAsTree) {
                 nextTick(() => {
                     let list = nodeList.value
@@ -808,7 +809,7 @@ const Tree = defineComponent({
                                 i._tree_search_istarget = true
                             }
                         } else {
-                            if (![undefined, '', null].includes(i[nodeLabel]) && i[nodeLabel].includes(keyword.value)) {
+                            if (![undefined, '', null].includes(i[nodeLabel]) && i[nodeLabel].toLowerCase().includes(keyword.value.toLowerCase())) {
                                 i._tree_search_istarget = true
                             }
                         }
