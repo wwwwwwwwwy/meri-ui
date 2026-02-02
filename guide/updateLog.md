@@ -8,7 +8,7 @@ Meri Plus 遵循 [Semver](https://semver.org/lang/zh-CN/) 语义化版本规范�
 -   次版本号：每月发布一个带有新特性的向下兼容的版本。
 -   主版本号：含有破坏性更新和新特性，不在发布周期内。
 
-### 待发版
+### 4.1.10
 - 组件[DataPicker]新增toggleRange属性，可切换时间点、时间段
 
 ### 4.1.9
