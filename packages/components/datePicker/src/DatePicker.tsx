@@ -24,7 +24,7 @@ const DatePicker = defineComponent({
     name: 'DatePicker',
     inheritAttrs: false,
     props: DatePickerProps,
-    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear', 'rangSelected', 'update:typeSwitchSelected','typeSwitchChange'],
+    emits: ['change', 'update:modelValue', 'visibleChange', 'focus', 'blur', 'clear', 'rangSelected', 'update:typeSwitchSelected', 'typeSwitchChange'],
     components: {
         IconMeriActionCalendar,
         IconMeriComponentCancel,
@@ -143,6 +143,8 @@ const DatePicker = defineComponent({
         const typeResult = computed(() => {
             if (isShowTabSwitch.value) {
                 return `${typeSwitchSelected.value}${props.typeSwitchRange ? (isRangeItem.value ? 'range' : '') : ''}`
+            } else if (props.toggleRange && isRangeItem.value) {
+                return `${props.type}range`
             } else {
                 return props.type
             }
@@ -278,16 +280,16 @@ const DatePicker = defineComponent({
         }
 
         /*事件 - 选中*/
-        const handleChange = (value: string, event: Event,lastClickPanelType:string) => {
+        const handleChange = (value: string, event: Event, lastClickPanelType: string) => {
             inputValue.value = value
             // isShowTabSwitch.value && (inputValueType.value = `${typeSwitchSelected.value}${props.typeSwitchRange ? 'range' : ''}`)
             // 1. 看板内切换 - 单看板
-            if(isShowTabSwitch.value && props.typeSwitchRange && lastClickPanelType) {
+            if (isShowTabSwitch.value && props.typeSwitchRange && lastClickPanelType) {
                 inputValueType.value = lastClickPanelType
             }
 
             // 2. 看板内切换 - 范围
-            if(isShowTabSwitch.value && !props.typeSwitchRange) {
+            if (isShowTabSwitch.value && !props.typeSwitchRange) {
                 inputValueType.value = typeSwitchSelected.value
             }
 
@@ -331,6 +333,11 @@ const DatePicker = defineComponent({
 
         // 事件 - 范围看板选择回调
         const handleRangeSelected = ({startTime, endTime}: IRangeSelectTime) => {
+            // “添加时间段”已开启，再次选中某一时间，需要手动变更inputValueType.value
+            if(props.toggleRange && isRangeItem.value && !inputValueType.value.includes('range')) {
+                inputValueType.value = `${inputValueType.value}range`
+            }
+
             if (startTime || endTime) {
                 let {completion} = helpGetTimeFormat(props.timePicker.format);
                 let start = props.format && startTime ? dayjs(`${startTime}${completion}`).format(props.format) : startTime
@@ -361,7 +368,7 @@ const DatePicker = defineComponent({
             // 重置提示语
             placeholderRange.value = formatInputResult.value ? formatInputResult.value : props.placeholder
             emit('update:typeSwitchSelected', id)
-            emit('typeSwitchChange',id)
+            emit('typeSwitchChange', id)
         }
 
         // 帮助 - 获取可选择的日期范围
@@ -461,18 +468,20 @@ const DatePicker = defineComponent({
                     placement={windowStyle.placement}
                     key={`${typeResult.value}_${dateKey.value}`}
                 >
-                    {typeTabList.value && !!typeTabList.value?.length && <div class={["date-type-switch-list",!typeResult.value.includes('range') ? 'switch-single' : '']}>
-                        {props.typeSwitchRange && isRangeItem.value &&
-                            <div class="date-type-switch-list__banner"><span class="line"></span><span>选择类型</span>
-                            </div>}
-                        <MTabs
-                            data={typeTabList.value}
-                            type="border"
-                            v-model={typeSwitchSelected.value}
-                            size="small"
-                            onChange={handleTypeSwitchChange}
-                        />
-                    </div>}
+                    {typeTabList.value && !!typeTabList.value?.length &&
+                        <div class={["date-type-switch-list", !typeResult.value.includes('range') ? 'switch-single' : '']}>
+                            {props.typeSwitchRange && isRangeItem.value &&
+                                <div class="date-type-switch-list__banner">
+                                    <span class="line"></span><span>选择类型</span>
+                                </div>}
+                            <MTabs
+                                data={typeTabList.value}
+                                type="border"
+                                v-model={typeSwitchSelected.value}
+                                size="small"
+                                onChange={handleTypeSwitchChange}
+                            />
+                        </div>}
                     {h(dateType.value, {
                         scopeStart,
                         scopeEnd,
@@ -482,11 +491,11 @@ const DatePicker = defineComponent({
                         onRangeSelected: handleRangeSelected,
                         onDatetimeSelected: handleDatetimeSelected,
                         onRangeChange: handleRangeChange,
-                        toggleRange:props.toggleRange,
+                        toggleRange: props.toggleRange,
                         isRangeItem: isRangeItem.value,
                         ref: rangeRef,
                         type: typeResult.value,
-                        typeResult:typeResult.value,
+                        typeResult: typeResult.value,
                         inputValueType: inputValueType.value,
                         otherTypeIgnoreRangeClass: otherTypeIgnoreRangeClass.value
                     }, slots)}
