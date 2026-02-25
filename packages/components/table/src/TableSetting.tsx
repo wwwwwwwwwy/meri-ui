@@ -10,11 +10,15 @@ import {
 	VNode,
 	Fragment,
 	PropType,
-	withModifiers
+	withModifiers,
+	watch,
+	nextTick,
+	onBeforeUnmount
 } from 'vue'
 import { Column, columns, resizable, settingAllExpand as allExpand, settingConfirmText as confirmText, settingCancelText as cancelText } from './TableProps'
 import { IconMeriActionSetting, IconMeriComponentArrowDown, IconMeriComponentArrowRight } from 'meri-icon'
 import { onClickOutside, useElementBounding } from '@vueuse/core'
+import { autoUpdate } from '@floating-ui/dom'
 import CheckBox from '../../checkbox/index'
 import Popover from '../../popover/index'
 import { State as CheckboxState } from '../../checkbox/src/CheckboxProps'
@@ -122,7 +126,39 @@ const TableSetting = defineComponent({
 
 		// 计算弹窗的定位信息
 		const refIcon = ref<HTMLDivElement>()
-		const { right, bottom } = useElementBounding(refIcon)
+		const { right, bottom, update } = useElementBounding(refIcon, {
+			reset: false,
+			windowResize: false,
+			windowScroll: false,
+			immediate: true
+		})
+		const cleanup = ref<(() => void) | undefined>()
+
+		const stopAutoUpdate = () => {
+			if (cleanup.value) {
+				cleanup.value()
+				cleanup.value = undefined
+			}
+		}
+
+		watch(open, async value => {
+			if (!value) {
+				stopAutoUpdate()
+				return
+			}
+
+			await nextTick()
+			update()
+
+			if (refIcon.value && list.value) {
+				stopAutoUpdate()
+				cleanup.value = autoUpdate(refIcon.value, list.value, update, { animationFrame: true })
+			}
+		})
+
+		onBeforeUnmount(() => {
+			stopAutoUpdate()
+		})
 
 		const position = computed<CSSProperties>(() => {
 			const o: CSSProperties = {
@@ -139,6 +175,8 @@ const TableSetting = defineComponent({
 				const height = Math.floor(clientHeight / 44) * 44
 				o.maxHeight = `${height}px`
 			}
+
+			console.log(o);
 
 			return o
 		})

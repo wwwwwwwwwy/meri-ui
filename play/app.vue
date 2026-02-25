@@ -1,81 +1,94 @@
+<!--
+ * setting的弹出位置有点问题
+-->
 <template>
-	<div class="select">
-	  <!-- <section>
-		<div>单个日期</div>
-		<m-date-picker
-			showTypeSwitch
-			v-model="selectValue1"
-			@change="handleChange"
-		></m-date-picker>
-	  </section> -->
-	  <section>
-		<div>日期范围</div>
-		<m-date-picker
-			showTypeSwitch
-			typeSwitchRange
-			:type="type"
-			v-model="selectValue2"
-			v-model:typeSwitchSelected="typeSwitchSelected"
-			@change="handleChange"
-			:toggleRange="true"
-			@typeSwitchChange="handleTypeSwitchChange"
-		></m-date-picker>
-	  </section>
+  <div style="height:100%;overflow: auto;">
+	<div class="container">
+	  <div style="height: 860px;"></div>
+	  <div>
+		<m-table :columns="list" :lastStageGray="true" :dataSource="data" :setting="true">
+		</m-table>
+	  </div>
 	</div>
-  </template>
-  <script lang="ts">
-  import {defineComponent, ref} from "vue";
-  
-  export default defineComponent({
-	data() {
-	  return {
-		selectValue1: '',
-		selectValue2: '2025.06.01',
-		type: 'date',
-		typeSwitchSelected: 'date',
-	  }
-	},
-	computed: {
-	  scopeDate() {
-		let scopeObj = {
-		  date: '2025.06.01-2025.06.20',
-		  month: '2025.06-2026.08',
-		  year: '2023-2028'
-		}
-		return scopeObj[this.typeSwitchSelected]
-	  }
-	},
-	methods: {
-	  handleChange(value) {
-		console.log("时间变更2222", `value:${value}`, `this.selectValue1:${this.selectValue1}`);
-	  },
-	  handleTypeSwitchChange(value) {
-		console.log("看板内类型切换：", value)
-	  }
-	},
-	mounted() {
-		// setInterval(() => {
-		// 	this.type = this.type === 'daterange' ? 'date' : 'daterange';
-		// 	console.log('type', this.type);
-		// }, 1000);
-	}
-  });
-  </script>
-  <style
-	  lang="less"
-	  scoped
-  >
-  .select {
-	display: flex;
-	justify-content: space-between;
-	font-size: var(--font-m);
-  
-	& > section {
-	  margin-right: 20px;
-  
-	  > div {
-		margin-bottom: 5px;
-	  }
-	}
+  </div>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from 'vue'
+import _ from 'lodash'
+export default defineComponent({
+  components: {
+  },
+  setup() {
+	const data = ref(
+		_.range(1).map(index => {
+		  return {
+			id: `id-${index}`,
+			'0': `内容0-${index}`,
+			'1': `内容1-${index}`,
+			'2': `内容2-${index}`,
+			'3': index,
+			'4': 1000 - index,
+			'5': `内容5-${index}`,
+			'6': `内容6-${index}`,
+			'7': `内容7-${index}`,
+			open: true,
+			checkbox: true,
+			children: _.range(2).map(i => ({
+			  id: `id-${index}-${i}`,
+			  '0': `内容0-${index}-${i}`,
+			  '1': `内容1-${index}-${i}`,
+			  '2': `内容2-${index}-${i}`,
+			  '3': index + i,
+			  '4': 1000 - index - i,
+			  '5': `内容5-${index}-${i}`,
+			  '6': `内容6-${index}-${i}`,
+			  '7': `内容7-${index}-${i}`,
+			  checkbox: true,
+			  open: true,
+			  children: _.range(2).map(ii => ({
+				id: `id-${index}-${i}-${ii}`,
+				'0': `内容0-${index}-${i}-${ii}`,
+				'1': `内容1-${index}-${i}-${ii}`,
+				'2': `内容2-${index}-${i}-${ii}`,
+				'3': index + i + ii,
+				'4': 1000 - index - i - ii,
+				'5': `内容5-${index}-${i}-${ii}`,
+				'6': `内容6-${index}-${i}-${ii}`,
+				'7': `内容7-${index}-${i}-${ii}`,
+				checkbox: true,
+				open: true,
+			  }))
+			}))
+		  }
+		})
+	)
+
+	const list = ref(
+		_.range(5).map(index => ({
+		  dataIndex: index.toString(),
+		  fixed: !index ? "left" : index === 4 ? "right" : "center",
+		  title: `标题-${index}`,
+		  sorter: index === 3,
+		  resizable: index === 2,
+		  ellipsis: true,
+		  weight: 1
+		}))
+	)
+
+	return { list, data }
   }
-  </style>
+})
+</script>
+<style>
+html,body{
+  height: 100%;
+  margin:0;
+}
+#app{
+  height: 100%;
+}
+.container {
+  width: 100%;
+}
+</style>
