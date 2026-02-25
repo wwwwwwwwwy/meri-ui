@@ -359,7 +359,7 @@ const DaterangePanel = defineComponent({
                         secondPanel.value = { startTime: value.startTime, endTime: value.endTime }
                     } else {
                         startTime ?
-                            secondPanel.value = { startTime: selectValue, endTime: startTime } :
+                            (secondPanel.value = dayjs(startTime).isAfter(selectValue) ? { startTime: selectValue, endTime: startTime } : { startTime:startTime, endTime: selectValue }) :
                             secondPanel.value = { startTime: selectValue, endTime: '' };
                     }
                 } else {
