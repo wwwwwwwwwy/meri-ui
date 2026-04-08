@@ -72,7 +72,8 @@ const InputNum = defineComponent({
 		 * 更新输入框的值
 		 * @param value 输入框的值
 		 */
-		const updateValue = (value: string,type: 'input' | 'blur' = 'input') => {
+		const updateValue = (value: string, type: 'input' | 'blur' = 'input') => {
+
 			// 返回的值
 			let result = value;
 
@@ -93,10 +94,19 @@ const InputNum = defineComponent({
 				if (n && n.length > props.precision) {
 					// 针对精度进行处理
 					result = precisionValue(numberValue, props.precision, props.precisionMode);
+					// 如果处理后的值大于最大值则返回最大值，否则返回处理后的值
+					if (Number(result) > props.max) {
+						result = props.max.toString();
+					}
+					if (Number(result) < props.min) {
+						result = props.min.toString();
+					}
 					// 直接 emit 值之后，不会重新出发input值的更新，手动赋值
-					if(inputRef.value){
+					if (inputRef.value) {
 						(inputRef.value as any).value = result
 					}
+				} else {
+					result = numberValue.toString()
 				}
 			}
 
@@ -160,6 +170,7 @@ const InputNum = defineComponent({
 
 		// 失焦
 		const onBlur = (event: Event) => {
+			debugger
 			// 如果输入的非数字（--,++等）
 			if (props.disabled) return
 			const value = (event.target as HTMLInputElement)?.value
@@ -253,11 +264,11 @@ const InputNum = defineComponent({
 			let input = null
 
 
-			const style:CSSProperties = {};
+			const style: CSSProperties = {};
 
-			if(props.suffixWidth){
+			if (props.suffixWidth) {
 				style.width = props.suffixWidth + 'px';
-			}else{
+			} else {
 				style.width = 'auto';
 				style.minWidth = '48px';
 			}
