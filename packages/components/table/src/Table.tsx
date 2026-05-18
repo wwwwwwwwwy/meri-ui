@@ -52,7 +52,7 @@ import Popover from '../../popover/src/Popover'
 import TableHeaderColumnDrag from './TableHeaderColumnDrag'
 import loading from './Loading'
 import Scrollbar, { ScrollbarInstance } from '../../scrollbar'
-import { isFunction } from 'lodash'
+import { isFunction,cloneDeep } from 'lodash'
 import { useZIndex } from '../../utils/z-index'
 import { Size } from '../../utils/types'
 import { getTeleportScopeClass } from '../../utils/teleportScope'
@@ -686,7 +686,7 @@ const Table = defineComponent({
 					key={col.dataIndex}
 				>
 					<div class="meri-table-header-cell" style={GetTextStyle(col)}>
-						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.(col) : headerFun()}
+						{col.headerSlot && slots[col.headerSlot] ? slots[col.headerSlot]?.({...col,parent:null,children:[]}) : headerFun()}
 						{/* 排序 */}
 						{col.sorter ? (
 							<div class="meri-table-sort">

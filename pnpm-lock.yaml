@@ -39,8 +39,8 @@ importers:
         specifier: ^4.17.21
         version: 4.17.21
       meri-icon:
-        specifier: ^1.5.2
-        version: 1.5.2(typescript@4.9.5)
+        specifier: ^1.5.5
+        version: 1.5.5(typescript@4.9.5)
       npm-auto-bump-patch:
         specifier: ^1.0.4
         version: 1.0.4
@@ -3154,8 +3154,8 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
-  meri-icon@1.5.2:
-    resolution: {integrity: sha512-3oTzuW8pgcxhdDJNmiR13REcNUyFIQ/vwhFS7Ys4Fv2mvI0y6Tqj0ghhBTMjuzV23eR640H0Cie8qSisM+lsRg==}
+  meri-icon@1.5.5:
+    resolution: {integrity: sha512-LSZGmhiIUmweyXbnPBb1pkoDbFQ3TbK2sjAGe49Zw9js7aPjLEKTMnkLLMLYfMTbbRiF0OEdWK/ko4bNWw7WhQ==}
 
   micromatch@3.1.10:
     resolution: {integrity: sha512-MWikgl9n9M3w+bpsY3He8L+w9eF9338xRl8IAO5viDizwSzziFEyUzo2xrrloB64ADbTf8uA8vRqqttDTOmccg==}
@@ -8474,7 +8474,7 @@ snapshots:
 
   merge2@1.4.1: {}
 
-  meri-icon@1.5.2(typescript@4.9.5):
+  meri-icon@1.5.5(typescript@4.9.5):
     dependencies:
       core-js: 3.33.3
       vue: 3.3.9(typescript@4.9.5)

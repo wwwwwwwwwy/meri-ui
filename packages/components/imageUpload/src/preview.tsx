@@ -25,7 +25,9 @@ import {
 	IconMeriActionProportion,
 	IconMeriActionClose,
 	IconMeriComponentChevronLeft,
-	IconMeriComponentChevronRight
+	IconMeriComponentChevronRight,
+	IconMeriImgLeftTurn,
+	IconMeriImgRightTurn
 } from 'meri-icon'
 import imageUploadProps, { FileType, FileMessage } from './ImageUploadProps'
 import color from '../../utils/color'
@@ -104,6 +106,8 @@ const Preview = defineComponent({
 		let left = ref(0)
 		// 放大缩小的比例
 		let scale = ref(1)
+		// 图片旋转角度
+		let rotate = ref(0)
 
 		const style = computed<CSSProperties>(() => {
 			return {
@@ -114,7 +118,7 @@ const Preview = defineComponent({
 		// 图片的宽高样式用于被放大缩小
 		const scaleStyle = computed<CSSProperties>(() => {
 			return {
-				transform: `translate(-50%, -50%) scale(${scale.value || 1})`
+				transform: `translate(-50%, -50%) scale(${scale.value || 1}) rotate(${rotate.value}deg)`
 			}
 		})
 
@@ -152,6 +156,16 @@ const Preview = defineComponent({
 			}
 		}
 
+		// 左旋转
+		const rotateLeft = () => {
+			rotate.value -= 90
+		}
+
+		// 右旋转
+		const rotateRight = () => {
+			rotate.value += 90
+		}
+
 		const onLoad = () => {
 			if (img.value) {
 				// 获取图片的宽高
@@ -173,6 +187,7 @@ const Preview = defineComponent({
 
 				left.value = document.documentElement.clientWidth / 2
 				top.value = document.documentElement.clientHeight / 2
+				rotate.value = 0
 				// 重置比例
 				scaleInit()
 			}
@@ -228,6 +243,14 @@ const Preview = defineComponent({
 							<div class="m-image-preview-control">
 								<div class="m-image-preview-control-item" onClick={scaleInit}>
 									<IconMeriActionProportion color={color.gray[900]}></IconMeriActionProportion>
+								</div>
+								<div class="m-image-preview-control-line"></div>
+								<div class="m-image-preview-control-item" onClick={rotateRight}>
+									<IconMeriImgRightTurn color={color.gray[900]}></IconMeriImgRightTurn>
+								</div>
+								<div class="m-image-preview-control-line"></div>
+								<div class="m-image-preview-control-item" onClick={rotateLeft}>
+									<IconMeriImgLeftTurn color={color.gray[900]}></IconMeriImgLeftTurn>
 								</div>
 								<div class="m-image-preview-control-line"></div>
 								<div class="m-image-preview-control-item" onClick={scaleAdd}>

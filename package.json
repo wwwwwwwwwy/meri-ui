@@ -1,6 +1,6 @@
 {
   "name": "meri-plus",
-  "version": "4.1.12",
+  "version": "4.1.18",
   "description": "A Vue 3 Component Library",
   "author": "wangying",
   "license": "MIT",
@@ -98,7 +98,7 @@
     "element-resize-detector": "1.2.4",
     "less": "4.2.0",
     "lodash": "^4.17.21",
-    "meri-icon": "^1.5.2",
+    "meri-icon": "^1.5.5",
     "npm-auto-bump-patch": "^1.0.4",
     "pnpm": "^8.15.7",
     "vite-plugin-dts": "1.7.3",
